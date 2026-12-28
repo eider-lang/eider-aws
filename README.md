@@ -1,13 +1,13 @@
 # eider-aws
 
-An AWS SDK for [Eider](https://github.com/klxdev/eider-lang), for building services on AWS.
+An AWS SDK for [Eider](https://github.com/eider-lang/eider-lang), for building services on AWS.
 One package, `aws`: depend on it once and import the parts you use. Native Eider throughout;
 SHA-256 and HMAC come from the toolchain's crypto package, HTTPS from
-[eider-http](https://github.com/klxdev/eider-http), and what isn't AWS-specific (the
+[eider-http](https://github.com/eider-lang/eider-http), and what isn't AWS-specific (the
 protocols' encodings, XML, the endpoint rules engine, the request and error types) from
-[eider-smithy](https://github.com/klxdev/eider-smithy).
+[eider-smithy](https://github.com/eider-lang/eider-smithy).
 
-The plan and its issues are in [#13](https://github.com/klxdev/eider-aws/issues/13).
+The plan and its issues are in [#13](https://github.com/eider-lang/eider-aws/issues/13).
 
 | Module | What |
 |---|---|
