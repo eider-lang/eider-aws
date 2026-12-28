@@ -36,7 +36,7 @@ eider.toml:
 ```toml
 [deps.aws]
 git = "https://github.com/klxdev/eider-aws.git"
-version = "0.10.2"
+version = "0.11.0"
 uses = ["clock", "fs", "io", "net", "threads"]
 
 [deps.crypto]
@@ -44,10 +44,7 @@ toolchain = true
 uses = ["io"]
 ```
 
-It needs Eider 0.10.3 or newer (`eider = ">=0.10.3, <0.11"`): the endpoint rules engine matches the
-partitions' region patterns with `std.regex`, which the toolchain has from 0.10.2 on, and
-0.10.3 is the first that reads a patch floor. With an older toolchain, `eider toolchain install 0.10`.
-Use 0.10.6 or newer if you can: older ones take about two minutes to fetch this package.
+It needs an Eider 0.11 toolchain (`eider toolchain install 0.11`).
 
 ### Calling a service
 
@@ -97,7 +94,7 @@ fn put_and_get(table: String) -> Result[Option[dynamodb.AttributeValue], client.
   `client.code(e)` gives the error code (`ResourceNotFoundException`, `NoSuchKey`), and
   `client.error_text(e)` a line for logs. To `match` on the variants themselves, add
   eider-smithy to your own package (`[deps.smithy]`, as above for `aws`, with its git URL
-  `https://github.com/klxdev/eider-smithy.git`, `version = "0.10.2"` and `uses = ["clock", "io"]`)
+  `https://github.com/klxdev/eider-smithy.git`, `version = "0.11.0"` and `uses = ["clock", "io"]`)
   and `import smithy.client`.
 - **Pagination**: `<op>_pages(c, input, max_pages)` follows the operation's tokens.
 - **Waiters**: `wait_<name>(c, input, max_wait_secs)`, such as `dynamodb.wait_table_exists`
