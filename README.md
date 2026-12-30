@@ -21,7 +21,7 @@
 ## Get started
 
 ```sh
-eider add aws --git https://github.com/eider-lang/eider-aws.git --version 0.11.1
+eider add aws --git https://github.com/eider-lang/eider-aws.git --version 0.12.0
 ```
 
 This grants the package `clock`, `fs`, `io`, `net` and `threads`. Then `import aws.client` and the services you use, such as

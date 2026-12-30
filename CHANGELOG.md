@@ -3,7 +3,7 @@
 eider-aws's versions (semver). Before 1.0 the MAJOR.MINOR is the Eider toolchain's it goes
 with (`eider` in eider.toml), the PATCH its own.
 
-## Unreleased
+## 0.12.0
 
 - **Breaking, for Eider 0.12: what reads files or goes over the network fails with an `ioerror.Error`** (std.ioerror: `kind`, `message`, `code`) in
   place of a String: `client.load`, `client.from_env`, `credentials.fetch_for`, `default_chain` and `profile`, and `lambda_runtime`'s `next`,
