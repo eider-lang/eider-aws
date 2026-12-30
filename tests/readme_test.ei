@@ -4,6 +4,7 @@
 import core.sys
 import std.bytes
 import std.io
+import std.ioerror
 import std.time
 import aws.sigv4
 import smithy.xml
@@ -15,7 +16,7 @@ import aws.lambda_runtime
 fn put_and_get(table: String) -> Result[Option[dynamodb.AttributeValue], client.Error] uses net, io, clock, threads, fs {
     let cfg = match client.load() {
         Ok(c) => c
-        Err(m) => return Err(client.invalid(m))
+        Err(m) => return Err(client.invalid(m.message))
     }
     let db = match dynamodb.new(cfg) {
         Ok(d) => d
@@ -36,7 +37,7 @@ fn put_and_get(table: String) -> Result[Option[dynamodb.AttributeValue], client.
     }
 }
 
-fn configured() -> Result[client.Config, String] uses io, fs {
+fn configured() -> Result[client.Config, ioerror.Error] uses io, fs {
     let cfg = client.load()?
     Ok(cfg.with_region("eu-west-1").with_max_attempts(5).with_timeout(time.seconds(10)))
 }

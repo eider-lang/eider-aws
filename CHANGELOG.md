@@ -3,6 +3,14 @@
 eider-aws's versions (semver). Before 1.0 the MAJOR.MINOR is the Eider toolchain's it goes
 with (`eider` in eider.toml), the PATCH its own.
 
+## Unreleased
+
+- **Breaking, for Eider 0.12: what reads files or goes over the network fails with an `ioerror.Error`** (std.ioerror: `kind`, `message`, `code`) in
+  place of a String: `client.load`, `client.from_env`, `credentials.fetch_for`, `default_chain` and `profile`, and `lambda_runtime`'s `next`,
+  `respond`, `fail` and `init_failed`. The function given to `streaming.source` returns one as well.
+- **Breaking:** `client.Transport` (eider-smithy's) carries that error: `Err(client.Transport(e)) => if e.kind == ioerror.TimedOut { .. }`.
+  `transport.Error` and `transport.error_text` are gone; `transport` fails with an `ioerror.Error`.
+
 ## 0.11.1
 
 - **New address: `https://github.com/eider-lang/eider-aws.git`** (it was under `klxdev`; eider-lang#314). A package is known by its address, so change

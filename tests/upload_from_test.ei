@@ -8,7 +8,7 @@ import std.bytes
 import std.encoding
 import std.fs
 import std.net
-import std.stream
+import std.ioerror
 import std.sync
 import std.task
 import std.time
@@ -151,7 +151,7 @@ fn main() uses net, io, clock, threads, fs {
     print("read only once")
     asked.modify(|inout x: i32| -> () { x = 0 })
     let left = sync.lock(body)
-    let r = http.Body(|max: usize, _dl: time.Deadline| -> Result[List[u8], stream.Error] {
+    let r = http.Body(|max: usize, _dl: time.Deadline| -> Result[List[u8], ioerror.Error] {
         Ok(left.modify(|inout b: List[u8]| -> List[u8] {
             let n = if b.len() < max { b.len() } else { max }
             let x = bytes.slice(b, 0, n)

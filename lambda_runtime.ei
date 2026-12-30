@@ -20,6 +20,7 @@
 import core.sys
 import std.bytes
 import std.env
+import std.ioerror
 import std.time
 import http
 import http.pool
@@ -66,18 +67,18 @@ fn header(r: http.Response, name: str) -> Option[String] {
 }
 
 /// Waits for the next invocation.
-pub fn next(rt: Runtime) -> Result[Invocation, String] uses net, io, clock, threads {
+pub fn next(rt: Runtime) -> Result[Invocation, ioerror.Error] uses net, io, clock, threads {
     // the call blocks until an event arrives: no deadline but a day
     let call = pool.call("GET", url(rt, "/invocation/next")).with_timeout(time.seconds(86400))
     let r = rt.http.send(call)?
     if r.status != 200 {
         let mut m = String.from("runtime API: next answered ")
         m.append(txt(bytes.from_i64(r.status as i64)))
-        return Err(m)
+        return Err(ioerror.new(ioerror.InvalidInput, m))
     }
     let id = match header(r, "Lambda-Runtime-Aws-Request-Id") {
         Some(x) => x
-        None => return Err(String.from("runtime API: no Lambda-Runtime-Aws-Request-Id"))
+        None => return Err(ioerror.new(ioerror.InvalidInput, "runtime API: no Lambda-Runtime-Aws-Request-Id"))
     }
     let deadline = match header(r, "Lambda-Runtime-Deadline-Ms") {
         Some(x) => match bytes.parse_u64(x.bytes()) { Some(n) => n as i64, None => 0 }
@@ -87,7 +88,7 @@ pub fn next(rt: Runtime) -> Result[Invocation, String] uses net, io, clock, thre
     Ok(Invocation(id, r.body.copy(), deadline, header(r, "Lambda-Runtime-Invoked-Function-Arn").unwrap_or(String.from("")), trace, header(r, "Lambda-Runtime-Client-Context"), header(r, "Lambda-Runtime-Cognito-Identity")))
 }
 
-fn post(rt: Runtime, path: List[u8], body: List[u8], err_type: Option[String]) -> Result[(), String] uses net, io, clock, threads {
+fn post(rt: Runtime, path: List[u8], body: List[u8], err_type: Option[String]) -> Result[(), ioerror.Error] uses net, io, clock, threads {
     let mut u = rt.base.bytes()
     bytes.append(inout u, path)
     let mut call = pool.call("POST", u).with_timeout(time.seconds(30))
@@ -105,7 +106,7 @@ fn post(rt: Runtime, path: List[u8], body: List[u8], err_type: Option[String]) -
         m.append(txt(bytes.from_i64(r.status as i64)))
         m.push_str(": ")
         m.append(txt(r.body.copy()))
-        return Err(m)
+        return Err(ioerror.new(ioerror.InvalidInput, m))
     }
     Ok(())
 }
@@ -118,7 +119,7 @@ fn inv_path(inv: Invocation, what: str) -> List[u8] {
 }
 
 /// The function's result for `inv` (the body the caller gets).
-pub fn respond(rt: Runtime, inv: Invocation, body: List[u8]) -> Result[(), String] uses net, io, clock, threads {
+pub fn respond(rt: Runtime, inv: Invocation, body: List[u8]) -> Result[(), ioerror.Error] uses net, io, clock, threads {
     post(rt, inv_path(inv, "/response"), body, None)
 }
 
@@ -134,12 +135,12 @@ fn error_doc(err_type: str, msg: String) -> List[u8] {
 }
 
 /// Reports that `inv` failed: the caller gets `{"errorMessage": msg, "errorType": err_type}`.
-pub fn fail(rt: Runtime, inv: Invocation, err_type: str, msg: String) -> Result[(), String] uses net, io, clock, threads {
+pub fn fail(rt: Runtime, inv: Invocation, err_type: str, msg: String) -> Result[(), ioerror.Error] uses net, io, clock, threads {
     post(rt, inv_path(inv, "/error"), error_doc(err_type, msg), Some(String.from(err_type)))
 }
 
 /// Reports that the function could not start (before the first `next`); Lambda then stops it.
-pub fn init_failed(rt: Runtime, err_type: str, msg: String) -> Result[(), String] uses net, io, clock, threads {
+pub fn init_failed(rt: Runtime, err_type: str, msg: String) -> Result[(), ioerror.Error] uses net, io, clock, threads {
     post(rt, sys.lit("/init/error"), error_doc(err_type, msg), Some(String.from(err_type)))
 }
 

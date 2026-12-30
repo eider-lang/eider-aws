@@ -105,10 +105,11 @@ fn put_and_get(table: String) -> Result[Option[dynamodb.AttributeValue], client.
 ### Configuration
 
 ```eider
+import std.ioerror
 import std.time
 import aws.client
 
-fn configured() -> Result[client.Config, String] uses io, fs {
+fn configured() -> Result[client.Config, ioerror.Error] uses io, fs {
     let cfg = client.load()?
     Ok(cfg.with_region("eu-west-1").with_max_attempts(5).with_timeout(time.seconds(10)))
 }

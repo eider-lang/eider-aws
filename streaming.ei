@@ -14,6 +14,7 @@
 
 import core.sys
 import std.bytes
+import std.ioerror
 import std.stream
 import std.sync
 import std.time
@@ -38,12 +39,12 @@ pub type Source = pool.Source
 pub fn from_file(path: List[u8]) -> Result[Source, sc.Error] uses fs, io {
     match pool.file_source(path) {
         Ok(s) => Ok(s)
-        Err(m) => Err(sc.Invalid(m))
+        Err(m) => Err(sc.Invalid(m.message))
     }
 }
 
 /// `size` bytes from the readers `open` makes, each from the beginning.
-pub fn source(size: u64, open: fn() -> Result[http.Body, String]) -> Source { pool.Source(Some(size), open) }
+pub fn source(size: u64, open: fn() -> Result[http.Body, ioerror.Error]) -> Source { pool.Source(Some(size), open) }
 
 pub fn from_bytes(b: List[u8]) -> Source { pool.bytes_source(b) }
 
@@ -58,7 +59,7 @@ pub type Cancel = pool.Cancel
 pub fn canceller() -> Cancel { pool.canceller() }
 
 /// A response body read as it arrives, a `stream.Reader`: 1 to `max` bytes a read, empty at the
-/// end. A read waits at most the client's timeout; one that timed out (`stream.TimedOut`) can be
+/// end. A read waits at most the client's timeout; one that timed out (`ioerror.TimedOut`) can be
 /// repeated, any other error ends the body. Read it to its end or `close` it.
 pub type Body = { from: pool.Incoming, stop: Cancel }
 
@@ -66,8 +67,8 @@ pub type Body = { from: pool.Incoming, stop: Cancel }
 pub fn body(from: pool.Incoming, stop: Cancel) -> Body { Body(from, stop) }
 
 impl stream.Reader for Body {
-    fn read(inout self, max: usize) -> Result[List[u8], stream.Error] uses io { self.from.read(max) }
-    fn read_by(inout self, max: usize, dl: time.Deadline) -> Result[List[u8], stream.Error] uses io, clock { self.from.read_by(max, dl) }
+    fn read(inout self, max: usize) -> Result[List[u8], ioerror.Error] uses io { self.from.read(max) }
+    fn read_by(inout self, max: usize, dl: time.Deadline) -> Result[List[u8], ioerror.Error] uses io, clock { self.from.read_by(max, dl) }
 }
 
 impl Body {
@@ -94,13 +95,16 @@ fn failed(why: str) -> sc.Error {
     sc.Decode(m)
 }
 
-const TIMED_OUT: str = "event stream: timed out waiting for the next event"
+// what went wrong while an event stream was read or written
+fn broken[T: Show](kind: ioerror.Kind, why: T) -> sc.Error { sc.Transport(ioerror.new(kind, "event stream: {why}")) }
+
+fn late() -> sc.Error { sc.Transport(ioerror.new(ioerror.TimedOut, "event stream: timed out waiting for the next event")) }
 
 /// Whether `e` is a `next_by` (or `next`) that ran out of time: the stream is still open and
 /// may be read again.
 pub fn timed_out(e: sc.Error) -> bool {
     match e {
-        sc.Transport(m) => m == String.from(TIMED_OUT)
+        sc.Transport(x) => x.kind == ioerror.TimedOut
         _ => false
     }
 }
@@ -209,11 +213,9 @@ impl Events {
                         self.close()
                         break
                     }
-                    if e.kind == stream.TimedOut { return Err(sc.Transport(String.from(TIMED_OUT))) }
+                    if e.kind == ioerror.TimedOut { return Err(late()) }
                     self.close()
-                    let mut m = String.from("event stream: ")
-                    m.append(e.message.copy())
-                    return Err(sc.Transport(m))
+                    return Err(broken(e.kind, e.message))
                 }
             }
         }
@@ -271,7 +273,7 @@ impl Sender {
         let st = self.stream
         let wait = self.wait
         self.box.modify(|inout b: Outbox| -> Result[(), sc.Error] {
-            if b.over { return if last { Ok(()) } else { Err(sc.Transport(String.from("event stream: closed for sending"))) } }
+            if b.over { return if last { Ok(()) } else { Err(broken(ioerror.BrokenPipe, "closed for sending")) } }
             // to the second, as the signature's own time is
             let at = time.unix(time.now_utc().unix_seconds())
             let date = eventstream.Header(sys.lit(":date"), 8, at.unix_seconds() * 1000, List.new())
@@ -284,9 +286,7 @@ impl Sender {
                 Ok(_) => Ok(())
                 Err(e) => {
                     b.over = true
-                    let mut m = String.from("event stream: ")
-                    m.append(e.why)
-                    Err(sc.Transport(m))
+                    Err(broken(e.to_io().kind, e.why))
                 }
             }
         })
@@ -320,19 +320,19 @@ pub fn duplex(t: transport.TwoWay, proto: sc.Protocol, wait: time.Duration) -> D
     let stop = canceller()
     let sender = Sender(st, sync.lock(Outbox(t.signer, false)), wait)
     let ended = sync.lock(false)
-    let pull = |max: usize, dl: time.Deadline| -> Result[List[u8], stream.Error] {
+    let pull = |max: usize, dl: time.Deadline| -> Result[List[u8], ioerror.Error] {
         let limit = dl.earlier(time.after(wait))
         while true {
-            if stop.cancelled() { return Err(stream.error(stream.NotConnected, "the read was cancelled")) }
+            if stop.cancelled() { return Err(ioerror.new(ioerror.NotConnected, "the read was cancelled")) }
             match st.read(max, limit.earlier(time.after_ms(pool.CANCEL_STEP_MS))) {
                 Ok(b) => return Ok(b)
                 Err(e) => {
-                    if e.kind != h2.ERR_TIMEOUT { return Err(stream.error_text(stream.ConnectionReset, e.why)) }
-                    if limit.expired() { return Err(stream.error_text(stream.TimedOut, e.why)) }
+                    if e.kind != h2.ERR_TIMEOUT { return Err(ioerror.new(ioerror.ConnectionReset, e.why)) }
+                    if limit.expired() { return Err(ioerror.new(ioerror.TimedOut, e.why)) }
                 }
             }
         }
-        Err(stream.error(stream.Other, "unreachable"))
+        Err(ioerror.new(ioerror.Other, "unreachable"))
     }
     let box = sender.box
     let end = || -> () {
@@ -369,17 +369,15 @@ impl Duplex {
                 }
                 None => {}
             }
-            if self.events.stop.cancelled() { return Err(sc.Transport(String.from("event stream: cancelled"))) }
+            if self.events.stop.cancelled() { return Err(broken(ioerror.Interrupted, "cancelled")) }
             let fields = match st.headers(limit.earlier(time.after_ms(pool.CANCEL_STEP_MS))) {
                 Ok(x) => x
                 Err(e) => {
                     if e.kind == h2.ERR_TIMEOUT {
-                        if limit.expired() { return Err(sc.Transport(String.from(TIMED_OUT))) }
+                        if limit.expired() { return Err(late()) }
                         continue
                     }
-                    let mut m = String.from("event stream: ")
-                    m.append(e.why)
-                    return Err(sc.Transport(m))
+                    return Err(broken(e.to_io().kind, e.why))
                 }
             }
             let mut head = sc.Response(0, List.new(), List.new())

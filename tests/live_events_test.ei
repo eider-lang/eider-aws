@@ -3,7 +3,7 @@
 
 import core.sys
 import std.bytes
-import std.stream
+import std.ioerror
 import std.sync
 import std.time
 import http
@@ -49,7 +49,7 @@ fn part(b: List[u8], from: usize, to: usize) -> List[u8] { bytes.slice(b, from, 
 /// the body ends. Prints each read, and `closed`.
 fn body_of(pieces: List[List[u8]]) -> pool.Incoming uses io {
     let left = sync.lock(pieces)
-    let pull = |_max: usize, _dl: time.Deadline| -> Result[List[u8], stream.Error] {
+    let pull = |_max: usize, _dl: time.Deadline| -> Result[List[u8], ioerror.Error] {
         let next = left.modify(|inout l: List[List[u8]]| -> Option[List[u8]] {
             if l.len() == 0 { return None }
             let x = l[0].copy()
@@ -66,7 +66,7 @@ fn body_of(pieces: List[List[u8]]) -> pool.Incoming uses io {
             Some(x) => {
                 if x.len() == 0 {
                     print("  read: nothing in time")
-                    return Err(stream.error(stream.TimedOut, "timed out"))
+                    return Err(ioerror.new(ioerror.TimedOut, "timed out"))
                 }
                 let n = x.len()
                 print("  read: {n} bytes")

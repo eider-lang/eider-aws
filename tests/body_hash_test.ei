@@ -6,7 +6,7 @@ import core.sys
 import crypto
 import std.bytes
 import std.net
-import std.stream
+import std.ioerror
 import std.sync
 import std.task
 import std.time
@@ -148,7 +148,7 @@ fn main() uses net, io, clock, threads, fs {
     let pk = codeartifact.new_publish_package_version_request(s("d"), s("r"), s("generic"), s("p"), s("1.0"), List.new(), s("a.bin"), text(bytes.hex(crypto.sha256(body))))
     show("codeartifact", codeartifact.publish_package_version_from(ca, pk.copy(), from))
     let left = sync.lock(body)
-    let pipe = http.Body(|max: usize, _dl: time.Deadline| -> Result[List[u8], stream.Error] {
+    let pipe = http.Body(|max: usize, _dl: time.Deadline| -> Result[List[u8], ioerror.Error] {
         Ok(left.modify(|inout b: List[u8]| -> List[u8] {
             let n = if b.len() < max { b.len() } else { max }
             let x = bytes.slice(b, 0, n)
@@ -176,7 +176,7 @@ fn main() uses net, io, clock, threads, fs {
 
     asked.modify(|inout x: i32| -> () { x = 0 })
     show("tried again", lambda_.invoke_async_from(l, lambda_.new_invoke_async_request(s("flaky"), List.new()), from))
-    let once = http.Body(|_max: usize, _dl: time.Deadline| -> Result[List[u8], stream.Error] { Ok(List.new()) })
+    let once = http.Body(|_max: usize, _dl: time.Deadline| -> Result[List[u8], ioerror.Error] { Ok(List.new()) })
     show("read only once", lambda_.invoke_async_from(l, lambda_.new_invoke_async_request(s("f"), List.new()), streaming.once(once, 0)))
     show("another size than said", lambda_.invoke_async_from(l, lambda_.new_invoke_async_request(s("f"), List.new()), pool.Source(Some(7), from.open)))
     tok.cancel()

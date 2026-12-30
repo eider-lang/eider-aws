@@ -19,7 +19,7 @@ import std.bytes
 import std.encoding
 import std.fs
 import std.random
-import std.stream
+import std.ioerror
 import std.strings
 import std.sync
 import std.time
@@ -99,21 +99,21 @@ pub type Opener = fn(transport.Outgoing) -> Result[pool.Opened, Error]
 /// The largest response body read (S3 objects included): 256 MiB.
 pub const MAX_BODY: usize = 268435456
 
-fn http_for(e: config.Env) -> Result[pool.Client, String] uses fs {
+fn http_for(e: config.Env) -> Result[pool.Client, ioerror.Error] uses fs {
     transport.client_for(e, MAX_BODY)
 }
 
 /// The configuration from the environment and the shared files: the default credentials
 /// chain, the region (`AWS_REGION`, the profile's `region`; Err if neither), and the rest.
-pub fn load() -> Result[Config, String] uses io, fs {
+pub fn load() -> Result[Config, ioerror.Error] uses io, fs {
     from_env(config.load())
 }
 
 /// The configuration from an `Env` (tests build one with `config.env_of`).
-pub fn from_env(e: config.Env) -> Result[Config, String] uses fs {
+pub fn from_env(e: config.Env) -> Result[Config, ioerror.Error] uses fs {
     let region = match config.region(e) {
         Some(r) => r
-        None => return Err(String.from("no region: set AWS_REGION or the profile's `region`"))
+        None => return Err(ioerror.new(ioerror.InvalidInput, "no region: set AWS_REGION or the profile's `region`"))
     }
     let h = http_for(e)?
     let p = credentials.with_client(credentials.DefaultChain, e, http_for(e)?)
@@ -450,7 +450,7 @@ fn with_copy_url(c: Config, svc: Service, req: Request, copy: cross_region.Copy)
     let (name, region, _) = auth_of(ep.properties, svc, copy.source_region.copy())
     let (_, host, path) = match transport.split_url(ep.url.copy()) {
         Ok(x) => x
-        Err(e) => return Err(sc.Endpoint(transport.error_text(e)))
+        Err(e) => return Err(sc.Endpoint(e.message))
     }
     let creds = match credentials.resolve(c.creds) {
         Ok(x) => x
@@ -486,10 +486,10 @@ pub fn has_checksum(req: Request) -> bool {
 }
 
 /// `src` started once now, which says whether it can be; that body goes to the first `open`.
-fn started(src: pool.Source) -> Result[pool.Source, String] uses io {
+fn started(src: pool.Source) -> Result[pool.Source, ioerror.Error] uses io {
     let f = src.open
     let first = sync.lock(List[f()?])
-    Ok(pool.Source(src.size, || -> Result[http.Body, String] {
+    Ok(pool.Source(src.size, || -> Result[http.Body, ioerror.Error] {
         match first.modify(|inout l: List[http.Body]| -> Option[http.Body] { l.pop() }) {
             Some(b) => Ok(b)
             None => f()
@@ -498,7 +498,7 @@ fn started(src: pool.Source) -> Result[pool.Source, String] uses io {
 }
 
 /// A body read whole, for `with_sender`'s function.
-fn all_of(src: pool.Source) -> Result[List[u8], String] uses io {
+fn all_of(src: pool.Source) -> Result[List[u8], ioerror.Error] uses io {
     let f = src.open
     let b = f()?
     let pull = b.pull
@@ -509,7 +509,7 @@ fn all_of(src: pool.Source) -> Result[List[u8], String] uses io {
                 if x.len() == 0 { return Ok(out) }
                 bytes.append(inout out, x)
             }
-            Err(e) => return Err(e.message.copy())
+            Err(e) => return Err(e)
         }
     }
     Ok(out)
@@ -613,7 +613,7 @@ fn calling(c: Config, svc: Service, req0: Request, body: Option[pool.Source], ch
                 let tree = svc.id == String.from("Glacier") && sc.header_value(req, "x-amz-sha256-tree-hash").is_none()
                 let (h, th) = match hashes_of(s, tree, c.timeout) {
                     Ok(x) => x
-                    Err(m) => return Err(sc.Invalid(m))
+                    Err(m) => return Err(sc.Invalid(m.message))
                 }
                 hash = h
                 if tree { req.header("x-amz-sha256-tree-hash", th) }
@@ -634,7 +634,7 @@ fn calling(c: Config, svc: Service, req0: Request, body: Option[pool.Source], ch
             Some(s) => match started(s) {
                 Ok(x) => Some(x)
                 Err(m) => {
-                    let why = if hash.len() > 0 && failed.is_none() { "{m} (this service's signature needs the body's hash, so it is read before it is sent)" } else { m }
+                    let why = if hash.len() > 0 && failed.is_none() { "{m} (this service's signature needs the body's hash, so it is read before it is sent)" } else { m.message }
                     return Err(failed.unwrap_or(sc.Invalid(why)))
                 }
             }
@@ -710,7 +710,7 @@ fn calling(c: Config, svc: Service, req0: Request, body: Option[pool.Source], ch
                 if !(throttling(code.copy()) || transient(code, status)) { return Err(e) }
                 (e, 5 as i64)
             }
-            Err(t) => (sc.Transport(transport.error_text(t)), 10 as i64)
+            Err(t) => (sc.Transport(t), 10 as i64)
         }
         if attempt >= c.max_attempts { return Err(err) }
         if !take(c.quota, cost) { return Err(err) }
@@ -723,7 +723,7 @@ fn calling(c: Config, svc: Service, req0: Request, body: Option[pool.Source], ch
 
 /// The SHA-256 of what `src` gives, in hexadecimal, and with `tree` Glacier's tree hash of it.
 /// `timeout` is for each piece.
-fn hashes_of(src: pool.Source, tree: bool, timeout: time.Duration) -> Result[(List[u8], List[u8]), String] uses io, clock {
+fn hashes_of(src: pool.Source, tree: bool, timeout: time.Duration) -> Result[(List[u8], List[u8]), ioerror.Error] uses io, clock {
     let f = src.open
     let b = f()?
     let pull = b.pull
@@ -738,11 +738,11 @@ fn hashes_of(src: pool.Source, tree: bool, timeout: time.Duration) -> Result[(Li
                 sha256.update(inout h, x)
                 if tree { tree_hash.update(inout t, x) }
             }
-            Err(e) => return Err(e.message.copy())
+            Err(e) => return Err(e)
         }
     }
     match src.size {
-        Some(want) => { if want != n { return Err("the request body has {n} bytes, not the {want} it was said to have") } }
+        Some(want) => { if want != n { return Err(ioerror.new(ioerror.InvalidInput, "the request body has {n} bytes, not the {want} it was said to have")) } }
         None => {}
     }
     let of_tree = if tree { bytes.hex(tree_hash.finish(t)) } else { List.new() }
@@ -820,7 +820,7 @@ pub fn open(c: Config, svc: Service, req0: Request, stop: pool.Cancel) -> Result
                     }
                 }
             }
-            Err(t) => (sc.Transport(transport.error_text(t)), 10 as i64)
+            Err(t) => (sc.Transport(t), 10 as i64)
         }
         if attempt >= c.max_attempts { return Err(err) }
         if !take(c.quota, cost) { return Err(err) }
@@ -853,7 +853,7 @@ pub fn duplex(c: Config, svc: Service, req: Request) -> Result[streaming.Duplex,
         sg.s3 = svc.s3 || !double
         let err = match transport.open_two_way(c.http, outgoing_of(c, svc, req, url.copy(), ep, inv.copy(), attempt), sg, c.timeout) {
             Ok(t) => return Ok(streaming.duplex(t, svc.protocol, c.timeout))
-            Err(e) => sc.Transport(transport.error_text(e))
+            Err(e) => sc.Transport(e)
         }
         if attempt >= c.max_attempts { return Err(err) }
         if !take(c.quota, 10) { return Err(err) }
@@ -884,7 +884,7 @@ fn checked(svc: Service, r: pool.Opened) -> Result[pool.Opened, Error] uses io, 
 /// A body that is all there, for `with_sender`'s responses.
 fn whole(all: List[u8]) -> pool.Incoming {
     let left = sync.lock(all)
-    let pull = |max: usize, _dl: time.Deadline| -> Result[List[u8], stream.Error] {
+    let pull = |max: usize, _dl: time.Deadline| -> Result[List[u8], ioerror.Error] {
         Ok(left.modify(|inout b: List[u8]| -> List[u8] {
             let n = if b.len() < max { b.len() } else { max }
             let out = bytes.slice(b, 0, n)
@@ -966,7 +966,7 @@ fn unsigned(out: transport.Outgoing) -> Result[transport.Outgoing, Error] uses c
     }
     match transport.signed(o, None, time.now_utc()) {
         Ok(x) => Ok(x)
-        Err(t) => Err(sc.Transport(transport.error_text(t)))
+        Err(t) => Err(sc.Transport(t))
     }
 }
 

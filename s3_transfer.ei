@@ -49,13 +49,13 @@ pub fn upload(c: s3.Client, bucket: String, key: String, body: List[u8], part_si
 pub fn upload_file(c: s3.Client, bucket: String, key: String, path: List[u8], part_size: usize) -> Result[String, client.Error] uses net, io, clock, threads, fs {
     let size = match fs.stat(path) {
         Ok(s) => s.size
-        Err(m) => return Err(client.Invalid(m))
+        Err(m) => return Err(client.Invalid(m.message))
     }
     let part = part_of(size, part_size)?
     if size <= part {
         let data = match fs.read(path) {
             Ok(d) => d
-            Err(m) => return Err(client.Invalid(m))
+            Err(m) => return Err(client.Invalid(m.message))
         }
         return upload(c, bucket.copy(), key.copy(), data, part_size)
     }
@@ -72,7 +72,7 @@ pub fn upload_file(c: s3.Client, bucket: String, key: String, path: List[u8], pa
                     Err(client.Invalid(String.from("the file got shorter while it was uploaded")))
                 }
             }
-            Err(m) => Err(client.Invalid(m))
+            Err(m) => Err(client.Invalid(m.message))
         }
         match sent {
             Ok(p) => parts.push(p)
@@ -111,7 +111,7 @@ pub fn download_file(c: s3.Client, bucket: String, key: String, path: List[u8], 
     bytes.append(inout tmp, sys.lit(".part"))
     match fs.write(tmp, List.new()) {
         Ok(_) => {}
-        Err(m) => return Err(client.Invalid(m))
+        Err(m) => return Err(client.Invalid(m.message))
     }
     match fill(c, bucket.copy(), key.copy(), etag, tmp.copy(), path, part, size) {
         Ok(_) => Ok(size)
@@ -131,12 +131,12 @@ fn fill(c: s3.Client, bucket: String, key: String, etag: Option[String], tmp: Li
         at += got.len() as i64
         match fs.append(tmp.copy(), got) {
             Ok(_) => {}
-            Err(m) => return Err(client.Invalid(m))
+            Err(m) => return Err(client.Invalid(m.message))
         }
     }
     match fs.rename(tmp, path) {
         Ok(_) => Ok(true)
-        Err(m) => Err(client.Invalid(m))
+        Err(m) => Err(client.Invalid(m.message))
     }
 }
 

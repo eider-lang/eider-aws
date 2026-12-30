@@ -4,6 +4,7 @@
 //! `body_hash <file>` sends the file as a Glacier archive to `AWS_ENDPOINT_URL`, a server of your own (to see the memory it takes).
 
 import std.env
+import std.ioerror
 import std.sync
 import core.sys
 import http
@@ -48,7 +49,7 @@ fn main() uses net, io, clock, threads, fs {
     let n = sync.lock(0 as i32)
     let first = streaming.from_bytes(body)
     let then = streaming.from_bytes(sys.lit(r#"{"a":2}"#))
-    show("lambda, another body than was hashed", lambda_.invoke_async_from(l, none, pool.Source(Some(7), || -> Result[http.Body, String] {
+    show("lambda, another body than was hashed", lambda_.invoke_async_from(l, none, pool.Source(Some(7), || -> Result[http.Body, ioerror.Error] {
         let i = n.modify(|inout x: i32| -> i32 {
             x += 1
             x

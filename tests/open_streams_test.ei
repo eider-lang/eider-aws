@@ -4,7 +4,7 @@
 
 import core.sys
 import std.bytes
-import std.stream
+import std.ioerror
 import std.strings
 import std.sync
 import std.time
@@ -29,7 +29,7 @@ fn event(kind: str, header: str, name: str, payload: str) -> List[u8] {
 /// The pieces a body hands out; an empty one is a read that times out; then the body ends.
 fn body_of(pieces: List[List[u8]]) -> pool.Incoming uses io {
     let left = sync.lock(pieces)
-    let pull = |_max: usize, _dl: time.Deadline| -> Result[List[u8], stream.Error] {
+    let pull = |_max: usize, _dl: time.Deadline| -> Result[List[u8], ioerror.Error] {
         let next = left.modify(|inout l: List[List[u8]]| -> Option[List[u8]] {
             if l.len() == 0 { return None }
             Some(l.remove(0))
@@ -42,7 +42,7 @@ fn body_of(pieces: List[List[u8]]) -> pool.Incoming uses io {
             Some(x) => {
                 if x.len() == 0 {
                     print("  read: nothing in time")
-                    return Err(stream.error(stream.TimedOut, "timed out"))
+                    return Err(ioerror.new(ioerror.TimedOut, "timed out"))
                 }
                 print("  read")
                 Ok(x)
