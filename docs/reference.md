@@ -45,7 +45,7 @@ toolchain = true
 uses = ["io"]
 ```
 
-It needs an Eider 0.12 toolchain (`eider toolchain install 0.12`).
+It needs an Eider 0.12 toolchain (`eider toolchain install 0.13`).
 
 ### Calling a service
 
