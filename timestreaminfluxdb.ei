@@ -15,482 +15,482 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Timestream InfluxDB client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Timestream InfluxDB"), String.from("timestream-influxdb"), client.AwsJson1_0, String.from("2023-01-27"), rules, String.from("AmazonTimestreamInfluxDB"), false)))
 }
 
-pub type CreateDbBackupInput = { name: String, db_resource_id: String, retention_days: Option[i32], tags: Option[Map[String, String]] }
+type CreateDbBackupInput = { name: String, db_resource_id: String, retention_days: Option[i32], tags: Option[Map[String, String]] }
 
 /// Configuration for node modes in the DbCluster.
-pub type ClusterConfiguration = { ingest_query_instances: Option[i32], query_only_instances: Option[i32], dedicated_compactor: Option[bool] }
+type ClusterConfiguration = { ingest_query_instances: Option[i32], query_only_instances: Option[i32], dedicated_compactor: Option[bool] }
 
 /// A group of one or more nodes in a Timestream for InfluxDB cluster that share the same instance modes and instance type.
-pub type NodeGroup = { instance_modes: List[String], instance_type: String, count: i32 }
+type NodeGroup = { instance_modes: List[String], instance_type: String, count: i32 }
 
 /// The compute topology for an InfluxDB 3 Enterprise cluster, expressed as a list of node groups.
-pub type InfluxDBv3EnterpriseDeploymentConfiguration = { node_groups: List[NodeGroup] }
+type InfluxDBv3EnterpriseDeploymentConfiguration = { node_groups: List[NodeGroup] }
 
 /// Defines the compute topology of a Timestream for InfluxDB cluster as a set of node groups for a specific database engine.
-pub type DeploymentConfiguration = | DeploymentConfiguration_InfluxDBv3Enterprise(v: InfluxDBv3EnterpriseDeploymentConfiguration) | DeploymentConfiguration_Unknown(name: String)
+type DeploymentConfiguration = | DeploymentConfiguration_InfluxDBv3Enterprise(v: InfluxDBv3EnterpriseDeploymentConfiguration) | DeploymentConfiguration_Unknown(name: String)
 
 /// Configuration for S3 bucket log delivery.
-pub type S3Configuration = { bucket_name: String, enabled: bool }
+type S3Configuration = { bucket_name: String, enabled: bool }
 
 /// Configuration for sending InfluxDB engine logs to send to specified S3 bucket.
-pub type LogDeliveryConfiguration = { s3_configuration: S3Configuration }
+type LogDeliveryConfiguration = { s3_configuration: S3Configuration }
 
 /// Specifies the maintenance schedule for a DB instance or cluster, defining when maintenance operations such as patching can be performed.
-pub type MaintenanceSchedule = { timezone: String, preferred_maintenance_window: String }
+type MaintenanceSchedule = { timezone: String, preferred_maintenance_window: String }
 
-pub type CreateDbBackupOutput = { id: String, name: Option[String], arn: String, status: Option[String], created_at: Option[time.Timestamp], expires_after: Option[String], db_resource_id: Option[String], type_: Option[String], engine_type: Option[String], deployment_type: Option[String], kms_key_id: Option[String], cluster_configuration: Option[ClusterConfiguration], deployment_configuration: Option[DeploymentConfiguration], db_parameter_group_id: Option[String], db_instance_type: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], failover_mode: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], publicly_accessible: Option[bool], port: Option[i32], network_type: Option[String], influx_auth_parameters_secret_arn: Option[String], maintenance_schedule: Option[MaintenanceSchedule] }
+type CreateDbBackupOutput = { id: String, name: Option[String], arn: String, status: Option[String], created_at: Option[time.Timestamp], expires_after: Option[String], db_resource_id: Option[String], type_: Option[String], engine_type: Option[String], deployment_type: Option[String], kms_key_id: Option[String], cluster_configuration: Option[ClusterConfiguration], deployment_configuration: Option[DeploymentConfiguration], db_parameter_group_id: Option[String], db_instance_type: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], failover_mode: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], publicly_accessible: Option[bool], port: Option[i32], network_type: Option[String], influx_auth_parameters_secret_arn: Option[String], maintenance_schedule: Option[MaintenanceSchedule] }
 
 /// Specifies the configuration for an automated backup schedule.
-pub type DbBackupConfiguration = { type_: String, retention_days: i32, enabled: bool, custom_schedule: Option[String] }
+type DbBackupConfiguration = { type_: String, retention_days: i32, enabled: bool, custom_schedule: Option[String] }
 
-pub type CreateDbClusterInput = { name: String, username: Option[String], password: Option[String], organization: Option[String], bucket: Option[String], port: Option[i32], db_parameter_group_identifier: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], network_type: Option[String], publicly_accessible: Option[bool], vpc_subnet_ids: List[String], vpc_security_group_ids: List[String], deployment_type: Option[String], deployment_configuration: Option[DeploymentConfiguration], failover_mode: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], maintenance_schedule: Option[MaintenanceSchedule], db_backup_configurations: Option[List[DbBackupConfiguration]], kms_key_id: Option[String], tags: Option[Map[String, String]] }
+type CreateDbClusterInput = { name: String, username: Option[String], password: Option[String], organization: Option[String], bucket: Option[String], port: Option[i32], db_parameter_group_identifier: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], network_type: Option[String], publicly_accessible: Option[bool], vpc_subnet_ids: List[String], vpc_security_group_ids: List[String], deployment_type: Option[String], deployment_configuration: Option[DeploymentConfiguration], failover_mode: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], maintenance_schedule: Option[MaintenanceSchedule], db_backup_configurations: Option[List[DbBackupConfiguration]], kms_key_id: Option[String], tags: Option[Map[String, String]] }
 
-pub type CreateDbClusterOutput = { db_cluster_id: Option[String], db_cluster_status: Option[String] }
+type CreateDbClusterOutput = { db_cluster_id: Option[String], db_cluster_status: Option[String] }
 
-pub type CreateDbInstanceInput = { name: String, username: Option[String], password: String, organization: Option[String], bucket: Option[String], db_instance_type: String, vpc_subnet_ids: List[String], vpc_security_group_ids: List[String], publicly_accessible: Option[bool], db_storage_type: Option[String], allocated_storage: i32, db_parameter_group_identifier: Option[String], deployment_type: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], maintenance_schedule: Option[MaintenanceSchedule], tags: Option[Map[String, String]], port: Option[i32], network_type: Option[String], db_backup_configurations: Option[List[DbBackupConfiguration]], kms_key_id: Option[String] }
+type CreateDbInstanceInput = { name: String, username: Option[String], password: String, organization: Option[String], bucket: Option[String], db_instance_type: String, vpc_subnet_ids: List[String], vpc_security_group_ids: List[String], publicly_accessible: Option[bool], db_storage_type: Option[String], allocated_storage: i32, db_parameter_group_identifier: Option[String], deployment_type: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], maintenance_schedule: Option[MaintenanceSchedule], tags: Option[Map[String, String]], port: Option[i32], network_type: Option[String], db_backup_configurations: Option[List[DbBackupConfiguration]], kms_key_id: Option[String] }
 
 /// Contains the configuration and status for an automated backup schedule.
-pub type DbBackupConfigurationOutput = { type_: String, retention_days: i32, enabled: bool, custom_schedule: Option[String], next_automated_backup_time: Option[time.Timestamp] }
+type DbBackupConfigurationOutput = { type_: String, retention_days: i32, enabled: bool, custom_schedule: Option[String], next_automated_backup_time: Option[time.Timestamp] }
 
-pub type CreateDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
+type CreateDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
 
 /// Duration for InfluxDB parameters in Timestream for InfluxDB.
-pub type DurationShape = { duration_type: String, value: i64 }
+type DurationShape = { duration_type: String, value: i64 }
 
 /// All the customer-modifiable InfluxDB v2 parameters in Timestream for InfluxDB.
-pub type InfluxDBv2Parameters = { flux_log_enabled: Option[bool], log_level: Option[String], no_tasks: Option[bool], query_concurrency: Option[i32], query_queue_size: Option[i32], tracing_type: Option[String], metrics_disabled: Option[bool], http_idle_timeout: Option[DurationShape], http_read_header_timeout: Option[DurationShape], http_read_timeout: Option[DurationShape], http_write_timeout: Option[DurationShape], influxql_max_select_buckets: Option[i64], influxql_max_select_point: Option[i64], influxql_max_select_series: Option[i64], pprof_disabled: Option[bool], query_initial_memory_bytes: Option[i64], query_max_memory_bytes: Option[i64], query_memory_bytes: Option[i64], session_length: Option[i32], session_renew_disabled: Option[bool], storage_cache_max_memory_size: Option[i64], storage_cache_snapshot_memory_size: Option[i64], storage_cache_snapshot_write_cold_duration: Option[DurationShape], storage_compact_full_write_cold_duration: Option[DurationShape], storage_compact_throughput_burst: Option[i64], storage_max_concurrent_compactions: Option[i32], storage_max_index_log_file_size: Option[i64], storage_no_validate_field_size: Option[bool], storage_retention_check_interval: Option[DurationShape], storage_series_file_max_concurrent_snapshot_compactions: Option[i32], storage_series_id_set_cache_size: Option[i64], storage_wal_max_concurrent_writes: Option[i32], storage_wal_max_write_delay: Option[DurationShape], ui_disabled: Option[bool] }
+type InfluxDBv2Parameters = { flux_log_enabled: Option[bool], log_level: Option[String], no_tasks: Option[bool], query_concurrency: Option[i32], query_queue_size: Option[i32], tracing_type: Option[String], metrics_disabled: Option[bool], http_idle_timeout: Option[DurationShape], http_read_header_timeout: Option[DurationShape], http_read_timeout: Option[DurationShape], http_write_timeout: Option[DurationShape], influxql_max_select_buckets: Option[i64], influxql_max_select_point: Option[i64], influxql_max_select_series: Option[i64], pprof_disabled: Option[bool], query_initial_memory_bytes: Option[i64], query_max_memory_bytes: Option[i64], query_memory_bytes: Option[i64], session_length: Option[i32], session_renew_disabled: Option[bool], storage_cache_max_memory_size: Option[i64], storage_cache_snapshot_memory_size: Option[i64], storage_cache_snapshot_write_cold_duration: Option[DurationShape], storage_compact_full_write_cold_duration: Option[DurationShape], storage_compact_throughput_burst: Option[i64], storage_max_concurrent_compactions: Option[i32], storage_max_index_log_file_size: Option[i64], storage_no_validate_field_size: Option[bool], storage_retention_check_interval: Option[DurationShape], storage_series_file_max_concurrent_snapshot_compactions: Option[i32], storage_series_id_set_cache_size: Option[i64], storage_wal_max_concurrent_writes: Option[i32], storage_wal_max_write_delay: Option[DurationShape], ui_disabled: Option[bool] }
 
 /// Percent or Absolute Long for InfluxDB parameters
-pub type PercentOrAbsoluteLong = | PercentOrAbsoluteLong_percent(v: String) | PercentOrAbsoluteLong_absolute(v: i64) | PercentOrAbsoluteLong_Unknown(name: String)
+type PercentOrAbsoluteLong = | PercentOrAbsoluteLong_percent(v: String) | PercentOrAbsoluteLong_absolute(v: i64) | PercentOrAbsoluteLong_Unknown(name: String)
 
 /// All the customer-modifiable InfluxDB v3 Core parameters in Timestream for InfluxDB.
-pub type InfluxDBv3CoreParameters = { query_file_limit: Option[i32], query_log_size: Option[i32], log_filter: Option[String], log_format: Option[String], data_fusion_num_threads: Option[i32], data_fusion_runtime_type: Option[String], data_fusion_runtime_disable_lifo_slot: Option[bool], data_fusion_runtime_event_interval: Option[i32], data_fusion_runtime_global_queue_interval: Option[i32], data_fusion_runtime_max_blocking_threads: Option[i32], data_fusion_runtime_max_io_events_per_tick: Option[i32], data_fusion_runtime_thread_keep_alive: Option[DurationShape], data_fusion_runtime_thread_priority: Option[i32], data_fusion_max_parquet_fanout: Option[i32], data_fusion_use_cached_parquet_loader: Option[bool], data_fusion_config: Option[String], max_http_request_size: Option[i64], force_snapshot_mem_threshold: Option[PercentOrAbsoluteLong], wal_snapshot_size: Option[i32], wal_max_write_buffer_size: Option[i32], snapshotted_wal_files_to_keep: Option[i32], preemptive_cache_age: Option[DurationShape], parquet_mem_cache_prune_percentage: Option[f64], parquet_mem_cache_prune_interval: Option[DurationShape], disable_parquet_mem_cache: Option[bool], parquet_mem_cache_query_path_duration: Option[DurationShape], last_cache_eviction_interval: Option[DurationShape], distinct_cache_eviction_interval: Option[DurationShape], gen1_duration: Option[DurationShape], exec_mem_pool_bytes: Option[PercentOrAbsoluteLong], parquet_mem_cache_size: Option[PercentOrAbsoluteLong], wal_replay_fail_on_error: Option[bool], wal_replay_concurrency_limit: Option[i32], table_index_cache_max_entries: Option[i32], table_index_cache_concurrency_limit: Option[i32], gen1_lookback_duration: Option[DurationShape], retention_check_interval: Option[DurationShape], delete_grace_period: Option[DurationShape], hard_delete_default_duration: Option[DurationShape], plugin_repository_url: Option[String], plugin_repository_secret_arn: Option[String] }
+type InfluxDBv3CoreParameters = { query_file_limit: Option[i32], query_log_size: Option[i32], log_filter: Option[String], log_format: Option[String], data_fusion_num_threads: Option[i32], data_fusion_runtime_type: Option[String], data_fusion_runtime_disable_lifo_slot: Option[bool], data_fusion_runtime_event_interval: Option[i32], data_fusion_runtime_global_queue_interval: Option[i32], data_fusion_runtime_max_blocking_threads: Option[i32], data_fusion_runtime_max_io_events_per_tick: Option[i32], data_fusion_runtime_thread_keep_alive: Option[DurationShape], data_fusion_runtime_thread_priority: Option[i32], data_fusion_max_parquet_fanout: Option[i32], data_fusion_use_cached_parquet_loader: Option[bool], data_fusion_config: Option[String], max_http_request_size: Option[i64], force_snapshot_mem_threshold: Option[PercentOrAbsoluteLong], wal_snapshot_size: Option[i32], wal_max_write_buffer_size: Option[i32], snapshotted_wal_files_to_keep: Option[i32], preemptive_cache_age: Option[DurationShape], parquet_mem_cache_prune_percentage: Option[f64], parquet_mem_cache_prune_interval: Option[DurationShape], disable_parquet_mem_cache: Option[bool], parquet_mem_cache_query_path_duration: Option[DurationShape], last_cache_eviction_interval: Option[DurationShape], distinct_cache_eviction_interval: Option[DurationShape], gen1_duration: Option[DurationShape], exec_mem_pool_bytes: Option[PercentOrAbsoluteLong], parquet_mem_cache_size: Option[PercentOrAbsoluteLong], wal_replay_fail_on_error: Option[bool], wal_replay_concurrency_limit: Option[i32], table_index_cache_max_entries: Option[i32], table_index_cache_concurrency_limit: Option[i32], gen1_lookback_duration: Option[DurationShape], retention_check_interval: Option[DurationShape], delete_grace_period: Option[DurationShape], hard_delete_default_duration: Option[DurationShape], plugin_repository_url: Option[String], plugin_repository_secret_arn: Option[String] }
 
 /// All the customer-modifiable InfluxDB v3 Enterprise parameters in Timestream for InfluxDB.
-pub type InfluxDBv3EnterpriseParameters = { query_file_limit: Option[i32], query_log_size: Option[i32], log_filter: Option[String], log_format: Option[String], data_fusion_num_threads: Option[i32], data_fusion_runtime_type: Option[String], data_fusion_runtime_disable_lifo_slot: Option[bool], data_fusion_runtime_event_interval: Option[i32], data_fusion_runtime_global_queue_interval: Option[i32], data_fusion_runtime_max_blocking_threads: Option[i32], data_fusion_runtime_max_io_events_per_tick: Option[i32], data_fusion_runtime_thread_keep_alive: Option[DurationShape], data_fusion_runtime_thread_priority: Option[i32], data_fusion_max_parquet_fanout: Option[i32], data_fusion_use_cached_parquet_loader: Option[bool], data_fusion_config: Option[String], max_http_request_size: Option[i64], force_snapshot_mem_threshold: Option[PercentOrAbsoluteLong], wal_snapshot_size: Option[i32], wal_max_write_buffer_size: Option[i32], snapshotted_wal_files_to_keep: Option[i32], preemptive_cache_age: Option[DurationShape], parquet_mem_cache_prune_percentage: Option[f64], parquet_mem_cache_prune_interval: Option[DurationShape], disable_parquet_mem_cache: Option[bool], parquet_mem_cache_query_path_duration: Option[DurationShape], last_cache_eviction_interval: Option[DurationShape], distinct_cache_eviction_interval: Option[DurationShape], gen1_duration: Option[DurationShape], exec_mem_pool_bytes: Option[PercentOrAbsoluteLong], parquet_mem_cache_size: Option[PercentOrAbsoluteLong], wal_replay_fail_on_error: Option[bool], wal_replay_concurrency_limit: Option[i32], table_index_cache_max_entries: Option[i32], table_index_cache_concurrency_limit: Option[i32], gen1_lookback_duration: Option[DurationShape], retention_check_interval: Option[DurationShape], delete_grace_period: Option[DurationShape], hard_delete_default_duration: Option[DurationShape], plugin_repository_url: Option[String], plugin_repository_secret_arn: Option[String], ingest_query_instances: i32, query_only_instances: i32, dedicated_compactor: bool, compaction_row_limit: Option[i32], compaction_max_num_files_per_plan: Option[i32], compaction_gen2_duration: Option[DurationShape], compaction_multipliers: Option[String], compaction_cleanup_wait: Option[DurationShape], compaction_check_interval: Option[DurationShape], last_value_cache_disable_from_history: Option[bool], distinct_value_cache_disable_from_history: Option[bool], replication_interval: Option[DurationShape], catalog_sync_interval: Option[DurationShape], upgrade_pacha_tree: Option[bool], wal_buffer_size: Option[i64], snapshot_size: Option[PercentOrAbsoluteLong], snapshot_duration: Option[DurationShape] }
+type InfluxDBv3EnterpriseParameters = { query_file_limit: Option[i32], query_log_size: Option[i32], log_filter: Option[String], log_format: Option[String], data_fusion_num_threads: Option[i32], data_fusion_runtime_type: Option[String], data_fusion_runtime_disable_lifo_slot: Option[bool], data_fusion_runtime_event_interval: Option[i32], data_fusion_runtime_global_queue_interval: Option[i32], data_fusion_runtime_max_blocking_threads: Option[i32], data_fusion_runtime_max_io_events_per_tick: Option[i32], data_fusion_runtime_thread_keep_alive: Option[DurationShape], data_fusion_runtime_thread_priority: Option[i32], data_fusion_max_parquet_fanout: Option[i32], data_fusion_use_cached_parquet_loader: Option[bool], data_fusion_config: Option[String], max_http_request_size: Option[i64], force_snapshot_mem_threshold: Option[PercentOrAbsoluteLong], wal_snapshot_size: Option[i32], wal_max_write_buffer_size: Option[i32], snapshotted_wal_files_to_keep: Option[i32], preemptive_cache_age: Option[DurationShape], parquet_mem_cache_prune_percentage: Option[f64], parquet_mem_cache_prune_interval: Option[DurationShape], disable_parquet_mem_cache: Option[bool], parquet_mem_cache_query_path_duration: Option[DurationShape], last_cache_eviction_interval: Option[DurationShape], distinct_cache_eviction_interval: Option[DurationShape], gen1_duration: Option[DurationShape], exec_mem_pool_bytes: Option[PercentOrAbsoluteLong], parquet_mem_cache_size: Option[PercentOrAbsoluteLong], wal_replay_fail_on_error: Option[bool], wal_replay_concurrency_limit: Option[i32], table_index_cache_max_entries: Option[i32], table_index_cache_concurrency_limit: Option[i32], gen1_lookback_duration: Option[DurationShape], retention_check_interval: Option[DurationShape], delete_grace_period: Option[DurationShape], hard_delete_default_duration: Option[DurationShape], plugin_repository_url: Option[String], plugin_repository_secret_arn: Option[String], ingest_query_instances: i32, query_only_instances: i32, dedicated_compactor: bool, compaction_row_limit: Option[i32], compaction_max_num_files_per_plan: Option[i32], compaction_gen2_duration: Option[DurationShape], compaction_multipliers: Option[String], compaction_cleanup_wait: Option[DurationShape], compaction_check_interval: Option[DurationShape], last_value_cache_disable_from_history: Option[bool], distinct_value_cache_disable_from_history: Option[bool], replication_interval: Option[DurationShape], catalog_sync_interval: Option[DurationShape], upgrade_pacha_tree: Option[bool], wal_buffer_size: Option[i64], snapshot_size: Option[PercentOrAbsoluteLong], snapshot_duration: Option[DurationShape] }
 
 /// The parameters that comprise the parameter group.
-pub type Parameters = | Parameters_InfluxDBv2(v: InfluxDBv2Parameters) | Parameters_InfluxDBv3Core(v: InfluxDBv3CoreParameters) | Parameters_InfluxDBv3Enterprise(v: InfluxDBv3EnterpriseParameters) | Parameters_Unknown(name: String)
+type Parameters = | Parameters_InfluxDBv2(v: InfluxDBv2Parameters) | Parameters_InfluxDBv3Core(v: InfluxDBv3CoreParameters) | Parameters_InfluxDBv3Enterprise(v: InfluxDBv3EnterpriseParameters) | Parameters_Unknown(name: String)
 
-pub type CreateDbParameterGroupInput = { name: String, description: Option[String], parameters: Option[Parameters], tags: Option[Map[String, String]] }
+type CreateDbParameterGroupInput = { name: String, description: Option[String], parameters: Option[Parameters], tags: Option[Map[String, String]] }
 
-pub type CreateDbParameterGroupOutput = { id: String, name: String, arn: String, description: Option[String], parameters: Option[Parameters] }
+type CreateDbParameterGroupOutput = { id: String, name: String, arn: String, description: Option[String], parameters: Option[Parameters] }
 
-pub type DeleteDbBackupInput = { identifier: String }
+type DeleteDbBackupInput = { identifier: String }
 
-pub type DeleteDbBackupOutput = { id: String, name: Option[String], arn: String, status: Option[String], created_at: Option[time.Timestamp], expires_after: Option[String], db_resource_id: Option[String], type_: Option[String], engine_type: Option[String], deployment_type: Option[String], kms_key_id: Option[String], cluster_configuration: Option[ClusterConfiguration], deployment_configuration: Option[DeploymentConfiguration], db_parameter_group_id: Option[String], db_instance_type: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], failover_mode: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], publicly_accessible: Option[bool], port: Option[i32], network_type: Option[String], influx_auth_parameters_secret_arn: Option[String], maintenance_schedule: Option[MaintenanceSchedule] }
+type DeleteDbBackupOutput = { id: String, name: Option[String], arn: String, status: Option[String], created_at: Option[time.Timestamp], expires_after: Option[String], db_resource_id: Option[String], type_: Option[String], engine_type: Option[String], deployment_type: Option[String], kms_key_id: Option[String], cluster_configuration: Option[ClusterConfiguration], deployment_configuration: Option[DeploymentConfiguration], db_parameter_group_id: Option[String], db_instance_type: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], failover_mode: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], publicly_accessible: Option[bool], port: Option[i32], network_type: Option[String], influx_auth_parameters_secret_arn: Option[String], maintenance_schedule: Option[MaintenanceSchedule] }
 
-pub type DeleteDbClusterInput = { db_cluster_id: String, retain_automated_backups: Option[bool] }
+type DeleteDbClusterInput = { db_cluster_id: String, retain_automated_backups: Option[bool] }
 
-pub type DeleteDbClusterOutput = { db_cluster_status: Option[String] }
+type DeleteDbClusterOutput = { db_cluster_status: Option[String] }
 
-pub type DeleteDbInstanceInput = { identifier: String, retain_automated_backups: Option[bool] }
+type DeleteDbInstanceInput = { identifier: String, retain_automated_backups: Option[bool] }
 
-pub type DeleteDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
+type DeleteDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
 
-pub type GetDbBackupInput = { identifier: String }
+type GetDbBackupInput = { identifier: String }
 
-pub type GetDbBackupOutput = { id: String, name: Option[String], arn: String, status: Option[String], created_at: Option[time.Timestamp], expires_after: Option[String], db_resource_id: Option[String], type_: Option[String], engine_type: Option[String], deployment_type: Option[String], kms_key_id: Option[String], cluster_configuration: Option[ClusterConfiguration], deployment_configuration: Option[DeploymentConfiguration], db_parameter_group_id: Option[String], db_instance_type: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], failover_mode: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], publicly_accessible: Option[bool], port: Option[i32], network_type: Option[String], influx_auth_parameters_secret_arn: Option[String], maintenance_schedule: Option[MaintenanceSchedule] }
+type GetDbBackupOutput = { id: String, name: Option[String], arn: String, status: Option[String], created_at: Option[time.Timestamp], expires_after: Option[String], db_resource_id: Option[String], type_: Option[String], engine_type: Option[String], deployment_type: Option[String], kms_key_id: Option[String], cluster_configuration: Option[ClusterConfiguration], deployment_configuration: Option[DeploymentConfiguration], db_parameter_group_id: Option[String], db_instance_type: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], failover_mode: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], publicly_accessible: Option[bool], port: Option[i32], network_type: Option[String], influx_auth_parameters_secret_arn: Option[String], maintenance_schedule: Option[MaintenanceSchedule] }
 
-pub type GetDbClusterInput = { db_cluster_id: String }
+type GetDbClusterInput = { db_cluster_id: String }
 
-pub type GetDbClusterOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], reader_endpoint: Option[String], port: Option[i32], deployment_type: Option[String], db_instance_type: Option[String], network_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], engine_type: Option[String], publicly_accessible: Option[bool], db_parameter_group_identifier: Option[String], effective_db_parameter_group_identifier: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], influx_auth_parameters_secret_arn: Option[String], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], failover_mode: Option[String], cluster_configuration: Option[ClusterConfiguration], deployment_configuration: Option[DeploymentConfiguration], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
+type GetDbClusterOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], reader_endpoint: Option[String], port: Option[i32], deployment_type: Option[String], db_instance_type: Option[String], network_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], engine_type: Option[String], publicly_accessible: Option[bool], db_parameter_group_identifier: Option[String], effective_db_parameter_group_identifier: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], influx_auth_parameters_secret_arn: Option[String], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], failover_mode: Option[String], cluster_configuration: Option[ClusterConfiguration], deployment_configuration: Option[DeploymentConfiguration], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
 
-pub type GetDbInstanceInput = { identifier: String }
+type GetDbInstanceInput = { identifier: String }
 
-pub type GetDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
+type GetDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
 
-pub type GetDbParameterGroupInput = { identifier: String }
+type GetDbParameterGroupInput = { identifier: String }
 
-pub type GetDbParameterGroupOutput = { id: String, name: String, arn: String, description: Option[String], parameters: Option[Parameters] }
+type GetDbParameterGroupOutput = { id: String, name: String, arn: String, description: Option[String], parameters: Option[Parameters] }
 
-pub type ListDbBackupsInput = { db_resource_id: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListDbBackupsInput = { db_resource_id: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Contains a summary of a Timestream for InfluxDB backup.
-pub type DbBackupSummary = { id: String, name: Option[String], arn: String, status: Option[String], created_at: Option[time.Timestamp], expires_after: Option[String], db_resource_id: Option[String], type_: Option[String], engine_type: Option[String], deployment_type: Option[String], kms_key_id: Option[String] }
+type DbBackupSummary = { id: String, name: Option[String], arn: String, status: Option[String], created_at: Option[time.Timestamp], expires_after: Option[String], db_resource_id: Option[String], type_: Option[String], engine_type: Option[String], deployment_type: Option[String], kms_key_id: Option[String] }
 
-pub type ListDbBackupsOutput = { items: List[DbBackupSummary], next_token: Option[String] }
+type ListDbBackupsOutput = { items: List[DbBackupSummary], next_token: Option[String] }
 
-pub type ListDbClustersInput = { next_token: Option[String], max_results: Option[i32] }
+type ListDbClustersInput = { next_token: Option[String], max_results: Option[i32] }
 
 /// Describes a summary of a Timestream for InfluxDB cluster.
-pub type DbClusterSummary = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], reader_endpoint: Option[String], port: Option[i32], deployment_type: Option[String], db_instance_type: Option[String], network_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], engine_type: Option[String] }
+type DbClusterSummary = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], reader_endpoint: Option[String], port: Option[i32], deployment_type: Option[String], db_instance_type: Option[String], network_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], engine_type: Option[String] }
 
-pub type ListDbClustersOutput = { items: List[DbClusterSummary], next_token: Option[String] }
+type ListDbClustersOutput = { items: List[DbClusterSummary], next_token: Option[String] }
 
-pub type ListDbInstancesInput = { next_token: Option[String], max_results: Option[i32] }
+type ListDbInstancesInput = { next_token: Option[String], max_results: Option[i32] }
 
 /// Contains a summary of a DB instance.
-pub type DbInstanceSummary = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String] }
+type DbInstanceSummary = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String] }
 
-pub type ListDbInstancesOutput = { items: List[DbInstanceSummary], next_token: Option[String] }
+type ListDbInstancesOutput = { items: List[DbInstanceSummary], next_token: Option[String] }
 
-pub type ListDbInstancesForClusterInput = { db_cluster_id: String, next_token: Option[String], max_results: Option[i32] }
+type ListDbInstancesForClusterInput = { db_cluster_id: String, next_token: Option[String], max_results: Option[i32] }
 
 /// Contains a summary of a DB instance belonging to a DB cluster.
-pub type DbInstanceForClusterSummary = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]] }
+type DbInstanceForClusterSummary = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]] }
 
-pub type ListDbInstancesForClusterOutput = { items: List[DbInstanceForClusterSummary], next_token: Option[String] }
+type ListDbInstancesForClusterOutput = { items: List[DbInstanceForClusterSummary], next_token: Option[String] }
 
-pub type ListDbParameterGroupsInput = { next_token: Option[String], max_results: Option[i32] }
+type ListDbParameterGroupsInput = { next_token: Option[String], max_results: Option[i32] }
 
 /// Contains a summary of a DB parameter group.
-pub type DbParameterGroupSummary = { id: String, name: String, arn: String, description: Option[String] }
+type DbParameterGroupSummary = { id: String, name: String, arn: String, description: Option[String] }
 
-pub type ListDbParameterGroupsOutput = { items: List[DbParameterGroupSummary], next_token: Option[String] }
+type ListDbParameterGroupsOutput = { items: List[DbParameterGroupSummary], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type RebootDbClusterInput = { db_cluster_id: String, instance_ids: Option[List[String]] }
+type RebootDbClusterInput = { db_cluster_id: String, instance_ids: Option[List[String]] }
 
-pub type RebootDbClusterOutput = { db_cluster_status: Option[String] }
+type RebootDbClusterOutput = { db_cluster_status: Option[String] }
 
-pub type RebootDbInstanceInput = { identifier: String }
+type RebootDbInstanceInput = { identifier: String }
 
-pub type RebootDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
+type RebootDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
 
-pub type RestoreFromDbBackupInput = { name: String, db_backup_id: String, restore_to_time: Option[time.Timestamp], restore_mode: Option[String], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], publicly_accessible: Option[bool], log_delivery_configuration: Option[LogDeliveryConfiguration], maintenance_schedule: Option[MaintenanceSchedule], tags: Option[Map[String, String]], port: Option[i32], network_type: Option[String], deployment_type: Option[String], db_backup_configurations: Option[List[DbBackupConfiguration]], kms_key_id: Option[String] }
+type RestoreFromDbBackupInput = { name: String, db_backup_id: String, restore_to_time: Option[time.Timestamp], restore_mode: Option[String], vpc_subnet_ids: Option[List[String]], vpc_security_group_ids: Option[List[String]], publicly_accessible: Option[bool], log_delivery_configuration: Option[LogDeliveryConfiguration], maintenance_schedule: Option[MaintenanceSchedule], tags: Option[Map[String, String]], port: Option[i32], network_type: Option[String], deployment_type: Option[String], db_backup_configurations: Option[List[DbBackupConfiguration]], kms_key_id: Option[String] }
 
-pub type RestoreFromDbBackupOutput = { restored_db_resource_id: Option[String], restore_status: Option[String], resource_type: Option[String], engine_type: Option[String], deployment_type: Option[String] }
+type RestoreFromDbBackupOutput = { restored_db_resource_id: Option[String], restore_status: Option[String], resource_type: Option[String], engine_type: Option[String], deployment_type: Option[String] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UpdateDbClusterInput = { db_cluster_id: String, log_delivery_configuration: Option[LogDeliveryConfiguration], db_parameter_group_identifier: Option[String], port: Option[i32], db_instance_type: Option[String], deployment_configuration: Option[DeploymentConfiguration], failover_mode: Option[String], maintenance_schedule: Option[MaintenanceSchedule], db_backup_configurations: Option[List[DbBackupConfiguration]] }
+type UpdateDbClusterInput = { db_cluster_id: String, log_delivery_configuration: Option[LogDeliveryConfiguration], db_parameter_group_identifier: Option[String], port: Option[i32], db_instance_type: Option[String], deployment_configuration: Option[DeploymentConfiguration], failover_mode: Option[String], maintenance_schedule: Option[MaintenanceSchedule], db_backup_configurations: Option[List[DbBackupConfiguration]] }
 
-pub type UpdateDbClusterOutput = { db_cluster_status: Option[String] }
+type UpdateDbClusterOutput = { db_cluster_status: Option[String] }
 
-pub type UpdateDbInstanceInput = { identifier: String, log_delivery_configuration: Option[LogDeliveryConfiguration], db_parameter_group_identifier: Option[String], port: Option[i32], db_instance_type: Option[String], deployment_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], maintenance_schedule: Option[MaintenanceSchedule], db_backup_configurations: Option[List[DbBackupConfiguration]] }
+type UpdateDbInstanceInput = { identifier: String, log_delivery_configuration: Option[LogDeliveryConfiguration], db_parameter_group_identifier: Option[String], port: Option[i32], db_instance_type: Option[String], deployment_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], maintenance_schedule: Option[MaintenanceSchedule], db_backup_configurations: Option[List[DbBackupConfiguration]] }
 
-pub type UpdateDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
+type UpdateDbInstanceOutput = { id: String, name: String, arn: String, status: Option[String], endpoint: Option[String], port: Option[i32], network_type: Option[String], db_instance_type: Option[String], db_storage_type: Option[String], allocated_storage: Option[i32], deployment_type: Option[String], vpc_subnet_ids: List[String], publicly_accessible: Option[bool], vpc_security_group_ids: Option[List[String]], db_parameter_group_identifier: Option[String], availability_zone: Option[String], secondary_availability_zone: Option[String], log_delivery_configuration: Option[LogDeliveryConfiguration], influx_auth_parameters_secret_arn: Option[String], db_cluster_id: Option[String], instance_mode: Option[String], instance_modes: Option[List[String]], maintenance_schedule: Option[MaintenanceSchedule], last_maintenance_time: Option[time.Timestamp], next_maintenance_time: Option[time.Timestamp], db_backup_configurations: Option[List[DbBackupConfigurationOutput]], kms_key_id: Option[String] }
 
 /// A CreateDbBackupInput with its required members, the others unset.
-pub fn new_create_db_backup_input(name: String, db_resource_id: String) -> CreateDbBackupInput { CreateDbBackupInput(name, db_resource_id, None, None) }
+fn new_create_db_backup_input(name: String, db_resource_id: String) -> CreateDbBackupInput { CreateDbBackupInput(name, db_resource_id, None, None) }
 
-fn zero_CreateDbBackupInput() -> CreateDbBackupInput { CreateDbBackupInput(String.from(""), String.from(""), None, None) }
+private fn zero_CreateDbBackupInput() -> CreateDbBackupInput { CreateDbBackupInput(String.from(""), String.from(""), None, None) }
 
 /// A ClusterConfiguration with its required members, the others unset.
-pub fn new_cluster_configuration() -> ClusterConfiguration { ClusterConfiguration(None, None, None) }
+fn new_cluster_configuration() -> ClusterConfiguration { ClusterConfiguration(None, None, None) }
 
-fn zero_ClusterConfiguration() -> ClusterConfiguration { ClusterConfiguration(None, None, None) }
+private fn zero_ClusterConfiguration() -> ClusterConfiguration { ClusterConfiguration(None, None, None) }
 
 /// A NodeGroup with its required members, the others unset.
-pub fn new_node_group(instance_type: String, count: i32) -> NodeGroup { NodeGroup(List.new(), instance_type, count) }
+fn new_node_group(instance_type: String, count: i32) -> NodeGroup { NodeGroup(List.new(), instance_type, count) }
 
-fn zero_NodeGroup() -> NodeGroup { NodeGroup(List.new(), String.from(""), 0) }
+private fn zero_NodeGroup() -> NodeGroup { NodeGroup(List.new(), String.from(""), 0) }
 
 /// A InfluxDBv3EnterpriseDeploymentConfiguration with its required members, the others unset.
-pub fn new_influx_d_bv3_enterprise_deployment_configuration() -> InfluxDBv3EnterpriseDeploymentConfiguration { InfluxDBv3EnterpriseDeploymentConfiguration(List.new()) }
+fn new_influx_d_bv3_enterprise_deployment_configuration() -> InfluxDBv3EnterpriseDeploymentConfiguration { InfluxDBv3EnterpriseDeploymentConfiguration(List.new()) }
 
-fn zero_InfluxDBv3EnterpriseDeploymentConfiguration() -> InfluxDBv3EnterpriseDeploymentConfiguration { InfluxDBv3EnterpriseDeploymentConfiguration(List.new()) }
+private fn zero_InfluxDBv3EnterpriseDeploymentConfiguration() -> InfluxDBv3EnterpriseDeploymentConfiguration { InfluxDBv3EnterpriseDeploymentConfiguration(List.new()) }
 
 /// A S3Configuration with its required members, the others unset.
-pub fn new_s3_configuration(bucket_name: String, enabled: bool) -> S3Configuration { S3Configuration(bucket_name, enabled) }
+fn new_s3_configuration(bucket_name: String, enabled: bool) -> S3Configuration { S3Configuration(bucket_name, enabled) }
 
-fn zero_S3Configuration() -> S3Configuration { S3Configuration(String.from(""), false) }
+private fn zero_S3Configuration() -> S3Configuration { S3Configuration(String.from(""), false) }
 
 /// A LogDeliveryConfiguration with its required members, the others unset.
-pub fn new_log_delivery_configuration(s3_configuration: S3Configuration) -> LogDeliveryConfiguration { LogDeliveryConfiguration(s3_configuration) }
+fn new_log_delivery_configuration(s3_configuration: S3Configuration) -> LogDeliveryConfiguration { LogDeliveryConfiguration(s3_configuration) }
 
-fn zero_LogDeliveryConfiguration() -> LogDeliveryConfiguration { LogDeliveryConfiguration(zero_S3Configuration()) }
+private fn zero_LogDeliveryConfiguration() -> LogDeliveryConfiguration { LogDeliveryConfiguration(zero_S3Configuration()) }
 
 /// A MaintenanceSchedule with its required members, the others unset.
-pub fn new_maintenance_schedule(timezone: String, preferred_maintenance_window: String) -> MaintenanceSchedule { MaintenanceSchedule(timezone, preferred_maintenance_window) }
+fn new_maintenance_schedule(timezone: String, preferred_maintenance_window: String) -> MaintenanceSchedule { MaintenanceSchedule(timezone, preferred_maintenance_window) }
 
-fn zero_MaintenanceSchedule() -> MaintenanceSchedule { MaintenanceSchedule(String.from(""), String.from("")) }
+private fn zero_MaintenanceSchedule() -> MaintenanceSchedule { MaintenanceSchedule(String.from(""), String.from("")) }
 
 /// A CreateDbBackupOutput with its required members, the others unset.
-pub fn new_create_db_backup_output(id: String, arn: String) -> CreateDbBackupOutput { CreateDbBackupOutput(id, None, arn, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_create_db_backup_output(id: String, arn: String) -> CreateDbBackupOutput { CreateDbBackupOutput(id, None, arn, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateDbBackupOutput() -> CreateDbBackupOutput { CreateDbBackupOutput(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateDbBackupOutput() -> CreateDbBackupOutput { CreateDbBackupOutput(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DbBackupConfiguration with its required members, the others unset.
-pub fn new_db_backup_configuration(type_: String, retention_days: i32, enabled: bool) -> DbBackupConfiguration { DbBackupConfiguration(type_, retention_days, enabled, None) }
+fn new_db_backup_configuration(type_: String, retention_days: i32, enabled: bool) -> DbBackupConfiguration { DbBackupConfiguration(type_, retention_days, enabled, None) }
 
-fn zero_DbBackupConfiguration() -> DbBackupConfiguration { DbBackupConfiguration(String.from(""), 0, false, None) }
+private fn zero_DbBackupConfiguration() -> DbBackupConfiguration { DbBackupConfiguration(String.from(""), 0, false, None) }
 
 /// A CreateDbClusterInput with its required members, the others unset.
-pub fn new_create_db_cluster_input(name: String) -> CreateDbClusterInput { CreateDbClusterInput(name, None, None, None, None, None, None, None, None, None, None, None, List.new(), List.new(), None, None, None, None, None, None, None, None) }
+fn new_create_db_cluster_input(name: String) -> CreateDbClusterInput { CreateDbClusterInput(name, None, None, None, None, None, None, None, None, None, None, None, List.new(), List.new(), None, None, None, None, None, None, None, None) }
 
-fn zero_CreateDbClusterInput() -> CreateDbClusterInput { CreateDbClusterInput(String.from(""), None, None, None, None, None, None, None, None, None, None, None, List.new(), List.new(), None, None, None, None, None, None, None, None) }
+private fn zero_CreateDbClusterInput() -> CreateDbClusterInput { CreateDbClusterInput(String.from(""), None, None, None, None, None, None, None, None, None, None, None, List.new(), List.new(), None, None, None, None, None, None, None, None) }
 
 /// A CreateDbClusterOutput with its required members, the others unset.
-pub fn new_create_db_cluster_output() -> CreateDbClusterOutput { CreateDbClusterOutput(None, None) }
+fn new_create_db_cluster_output() -> CreateDbClusterOutput { CreateDbClusterOutput(None, None) }
 
-fn zero_CreateDbClusterOutput() -> CreateDbClusterOutput { CreateDbClusterOutput(None, None) }
+private fn zero_CreateDbClusterOutput() -> CreateDbClusterOutput { CreateDbClusterOutput(None, None) }
 
 /// A CreateDbInstanceInput with its required members, the others unset.
-pub fn new_create_db_instance_input(name: String, password: String, db_instance_type: String, allocated_storage: i32) -> CreateDbInstanceInput { CreateDbInstanceInput(name, None, password, None, None, db_instance_type, List.new(), List.new(), None, None, allocated_storage, None, None, None, None, None, None, None, None, None) }
+fn new_create_db_instance_input(name: String, password: String, db_instance_type: String, allocated_storage: i32) -> CreateDbInstanceInput { CreateDbInstanceInput(name, None, password, None, None, db_instance_type, List.new(), List.new(), None, None, allocated_storage, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateDbInstanceInput() -> CreateDbInstanceInput { CreateDbInstanceInput(String.from(""), None, String.from(""), None, None, String.from(""), List.new(), List.new(), None, None, 0, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateDbInstanceInput() -> CreateDbInstanceInput { CreateDbInstanceInput(String.from(""), None, String.from(""), None, None, String.from(""), List.new(), List.new(), None, None, 0, None, None, None, None, None, None, None, None, None) }
 
 /// A DbBackupConfigurationOutput with its required members, the others unset.
-pub fn new_db_backup_configuration_output(type_: String, retention_days: i32, enabled: bool) -> DbBackupConfigurationOutput { DbBackupConfigurationOutput(type_, retention_days, enabled, None, None) }
+fn new_db_backup_configuration_output(type_: String, retention_days: i32, enabled: bool) -> DbBackupConfigurationOutput { DbBackupConfigurationOutput(type_, retention_days, enabled, None, None) }
 
-fn zero_DbBackupConfigurationOutput() -> DbBackupConfigurationOutput { DbBackupConfigurationOutput(String.from(""), 0, false, None, None) }
+private fn zero_DbBackupConfigurationOutput() -> DbBackupConfigurationOutput { DbBackupConfigurationOutput(String.from(""), 0, false, None, None) }
 
 /// A CreateDbInstanceOutput with its required members, the others unset.
-pub fn new_create_db_instance_output(id: String, name: String, arn: String) -> CreateDbInstanceOutput { CreateDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_create_db_instance_output(id: String, name: String, arn: String) -> CreateDbInstanceOutput { CreateDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateDbInstanceOutput() -> CreateDbInstanceOutput { CreateDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateDbInstanceOutput() -> CreateDbInstanceOutput { CreateDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DurationShape with its required members, the others unset.
-pub fn new_duration_shape(duration_type: String, value: i64) -> DurationShape { DurationShape(duration_type, value) }
+fn new_duration_shape(duration_type: String, value: i64) -> DurationShape { DurationShape(duration_type, value) }
 
-fn zero_DurationShape() -> DurationShape { DurationShape(String.from(""), 0) }
+private fn zero_DurationShape() -> DurationShape { DurationShape(String.from(""), 0) }
 
 /// A InfluxDBv2Parameters with its required members, the others unset.
-pub fn new_influx_d_bv2_parameters() -> InfluxDBv2Parameters { InfluxDBv2Parameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_influx_d_bv2_parameters() -> InfluxDBv2Parameters { InfluxDBv2Parameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_InfluxDBv2Parameters() -> InfluxDBv2Parameters { InfluxDBv2Parameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_InfluxDBv2Parameters() -> InfluxDBv2Parameters { InfluxDBv2Parameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A InfluxDBv3CoreParameters with its required members, the others unset.
-pub fn new_influx_d_bv3_core_parameters() -> InfluxDBv3CoreParameters { InfluxDBv3CoreParameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_influx_d_bv3_core_parameters() -> InfluxDBv3CoreParameters { InfluxDBv3CoreParameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_InfluxDBv3CoreParameters() -> InfluxDBv3CoreParameters { InfluxDBv3CoreParameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_InfluxDBv3CoreParameters() -> InfluxDBv3CoreParameters { InfluxDBv3CoreParameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A InfluxDBv3EnterpriseParameters with its required members, the others unset.
-pub fn new_influx_d_bv3_enterprise_parameters() -> InfluxDBv3EnterpriseParameters { InfluxDBv3EnterpriseParameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 1, 0, false, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_influx_d_bv3_enterprise_parameters() -> InfluxDBv3EnterpriseParameters { InfluxDBv3EnterpriseParameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 1, 0, false, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_InfluxDBv3EnterpriseParameters() -> InfluxDBv3EnterpriseParameters { InfluxDBv3EnterpriseParameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 1, 0, false, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_InfluxDBv3EnterpriseParameters() -> InfluxDBv3EnterpriseParameters { InfluxDBv3EnterpriseParameters(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 1, 0, false, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateDbParameterGroupInput with its required members, the others unset.
-pub fn new_create_db_parameter_group_input(name: String) -> CreateDbParameterGroupInput { CreateDbParameterGroupInput(name, None, None, None) }
+fn new_create_db_parameter_group_input(name: String) -> CreateDbParameterGroupInput { CreateDbParameterGroupInput(name, None, None, None) }
 
-fn zero_CreateDbParameterGroupInput() -> CreateDbParameterGroupInput { CreateDbParameterGroupInput(String.from(""), None, None, None) }
+private fn zero_CreateDbParameterGroupInput() -> CreateDbParameterGroupInput { CreateDbParameterGroupInput(String.from(""), None, None, None) }
 
 /// A CreateDbParameterGroupOutput with its required members, the others unset.
-pub fn new_create_db_parameter_group_output(id: String, name: String, arn: String) -> CreateDbParameterGroupOutput { CreateDbParameterGroupOutput(id, name, arn, None, None) }
+fn new_create_db_parameter_group_output(id: String, name: String, arn: String) -> CreateDbParameterGroupOutput { CreateDbParameterGroupOutput(id, name, arn, None, None) }
 
-fn zero_CreateDbParameterGroupOutput() -> CreateDbParameterGroupOutput { CreateDbParameterGroupOutput(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_CreateDbParameterGroupOutput() -> CreateDbParameterGroupOutput { CreateDbParameterGroupOutput(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A DeleteDbBackupInput with its required members, the others unset.
-pub fn new_delete_db_backup_input(identifier: String) -> DeleteDbBackupInput { DeleteDbBackupInput(identifier) }
+fn new_delete_db_backup_input(identifier: String) -> DeleteDbBackupInput { DeleteDbBackupInput(identifier) }
 
-fn zero_DeleteDbBackupInput() -> DeleteDbBackupInput { DeleteDbBackupInput(String.from("")) }
+private fn zero_DeleteDbBackupInput() -> DeleteDbBackupInput { DeleteDbBackupInput(String.from("")) }
 
 /// A DeleteDbBackupOutput with its required members, the others unset.
-pub fn new_delete_db_backup_output(id: String, arn: String) -> DeleteDbBackupOutput { DeleteDbBackupOutput(id, None, arn, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_delete_db_backup_output(id: String, arn: String) -> DeleteDbBackupOutput { DeleteDbBackupOutput(id, None, arn, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DeleteDbBackupOutput() -> DeleteDbBackupOutput { DeleteDbBackupOutput(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DeleteDbBackupOutput() -> DeleteDbBackupOutput { DeleteDbBackupOutput(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DeleteDbClusterInput with its required members, the others unset.
-pub fn new_delete_db_cluster_input(db_cluster_id: String) -> DeleteDbClusterInput { DeleteDbClusterInput(db_cluster_id, None) }
+fn new_delete_db_cluster_input(db_cluster_id: String) -> DeleteDbClusterInput { DeleteDbClusterInput(db_cluster_id, None) }
 
-fn zero_DeleteDbClusterInput() -> DeleteDbClusterInput { DeleteDbClusterInput(String.from(""), None) }
+private fn zero_DeleteDbClusterInput() -> DeleteDbClusterInput { DeleteDbClusterInput(String.from(""), None) }
 
 /// A DeleteDbClusterOutput with its required members, the others unset.
-pub fn new_delete_db_cluster_output() -> DeleteDbClusterOutput { DeleteDbClusterOutput(None) }
+fn new_delete_db_cluster_output() -> DeleteDbClusterOutput { DeleteDbClusterOutput(None) }
 
-fn zero_DeleteDbClusterOutput() -> DeleteDbClusterOutput { DeleteDbClusterOutput(None) }
+private fn zero_DeleteDbClusterOutput() -> DeleteDbClusterOutput { DeleteDbClusterOutput(None) }
 
 /// A DeleteDbInstanceInput with its required members, the others unset.
-pub fn new_delete_db_instance_input(identifier: String) -> DeleteDbInstanceInput { DeleteDbInstanceInput(identifier, None) }
+fn new_delete_db_instance_input(identifier: String) -> DeleteDbInstanceInput { DeleteDbInstanceInput(identifier, None) }
 
-fn zero_DeleteDbInstanceInput() -> DeleteDbInstanceInput { DeleteDbInstanceInput(String.from(""), None) }
+private fn zero_DeleteDbInstanceInput() -> DeleteDbInstanceInput { DeleteDbInstanceInput(String.from(""), None) }
 
 /// A DeleteDbInstanceOutput with its required members, the others unset.
-pub fn new_delete_db_instance_output(id: String, name: String, arn: String) -> DeleteDbInstanceOutput { DeleteDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_delete_db_instance_output(id: String, name: String, arn: String) -> DeleteDbInstanceOutput { DeleteDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DeleteDbInstanceOutput() -> DeleteDbInstanceOutput { DeleteDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DeleteDbInstanceOutput() -> DeleteDbInstanceOutput { DeleteDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetDbBackupInput with its required members, the others unset.
-pub fn new_get_db_backup_input(identifier: String) -> GetDbBackupInput { GetDbBackupInput(identifier) }
+fn new_get_db_backup_input(identifier: String) -> GetDbBackupInput { GetDbBackupInput(identifier) }
 
-fn zero_GetDbBackupInput() -> GetDbBackupInput { GetDbBackupInput(String.from("")) }
+private fn zero_GetDbBackupInput() -> GetDbBackupInput { GetDbBackupInput(String.from("")) }
 
 /// A GetDbBackupOutput with its required members, the others unset.
-pub fn new_get_db_backup_output(id: String, arn: String) -> GetDbBackupOutput { GetDbBackupOutput(id, None, arn, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_db_backup_output(id: String, arn: String) -> GetDbBackupOutput { GetDbBackupOutput(id, None, arn, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetDbBackupOutput() -> GetDbBackupOutput { GetDbBackupOutput(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetDbBackupOutput() -> GetDbBackupOutput { GetDbBackupOutput(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetDbClusterInput with its required members, the others unset.
-pub fn new_get_db_cluster_input(db_cluster_id: String) -> GetDbClusterInput { GetDbClusterInput(db_cluster_id) }
+fn new_get_db_cluster_input(db_cluster_id: String) -> GetDbClusterInput { GetDbClusterInput(db_cluster_id) }
 
-fn zero_GetDbClusterInput() -> GetDbClusterInput { GetDbClusterInput(String.from("")) }
+private fn zero_GetDbClusterInput() -> GetDbClusterInput { GetDbClusterInput(String.from("")) }
 
 /// A GetDbClusterOutput with its required members, the others unset.
-pub fn new_get_db_cluster_output(id: String, name: String, arn: String) -> GetDbClusterOutput { GetDbClusterOutput(id, name, arn, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_db_cluster_output(id: String, name: String, arn: String) -> GetDbClusterOutput { GetDbClusterOutput(id, name, arn, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetDbClusterOutput() -> GetDbClusterOutput { GetDbClusterOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetDbClusterOutput() -> GetDbClusterOutput { GetDbClusterOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetDbInstanceInput with its required members, the others unset.
-pub fn new_get_db_instance_input(identifier: String) -> GetDbInstanceInput { GetDbInstanceInput(identifier) }
+fn new_get_db_instance_input(identifier: String) -> GetDbInstanceInput { GetDbInstanceInput(identifier) }
 
-fn zero_GetDbInstanceInput() -> GetDbInstanceInput { GetDbInstanceInput(String.from("")) }
+private fn zero_GetDbInstanceInput() -> GetDbInstanceInput { GetDbInstanceInput(String.from("")) }
 
 /// A GetDbInstanceOutput with its required members, the others unset.
-pub fn new_get_db_instance_output(id: String, name: String, arn: String) -> GetDbInstanceOutput { GetDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_db_instance_output(id: String, name: String, arn: String) -> GetDbInstanceOutput { GetDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetDbInstanceOutput() -> GetDbInstanceOutput { GetDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetDbInstanceOutput() -> GetDbInstanceOutput { GetDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetDbParameterGroupInput with its required members, the others unset.
-pub fn new_get_db_parameter_group_input(identifier: String) -> GetDbParameterGroupInput { GetDbParameterGroupInput(identifier) }
+fn new_get_db_parameter_group_input(identifier: String) -> GetDbParameterGroupInput { GetDbParameterGroupInput(identifier) }
 
-fn zero_GetDbParameterGroupInput() -> GetDbParameterGroupInput { GetDbParameterGroupInput(String.from("")) }
+private fn zero_GetDbParameterGroupInput() -> GetDbParameterGroupInput { GetDbParameterGroupInput(String.from("")) }
 
 /// A GetDbParameterGroupOutput with its required members, the others unset.
-pub fn new_get_db_parameter_group_output(id: String, name: String, arn: String) -> GetDbParameterGroupOutput { GetDbParameterGroupOutput(id, name, arn, None, None) }
+fn new_get_db_parameter_group_output(id: String, name: String, arn: String) -> GetDbParameterGroupOutput { GetDbParameterGroupOutput(id, name, arn, None, None) }
 
-fn zero_GetDbParameterGroupOutput() -> GetDbParameterGroupOutput { GetDbParameterGroupOutput(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_GetDbParameterGroupOutput() -> GetDbParameterGroupOutput { GetDbParameterGroupOutput(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A ListDbBackupsInput with its required members, the others unset.
-pub fn new_list_db_backups_input() -> ListDbBackupsInput { ListDbBackupsInput(None, None, None) }
+fn new_list_db_backups_input() -> ListDbBackupsInput { ListDbBackupsInput(None, None, None) }
 
-fn zero_ListDbBackupsInput() -> ListDbBackupsInput { ListDbBackupsInput(None, None, None) }
+private fn zero_ListDbBackupsInput() -> ListDbBackupsInput { ListDbBackupsInput(None, None, None) }
 
 /// A DbBackupSummary with its required members, the others unset.
-pub fn new_db_backup_summary(id: String, arn: String) -> DbBackupSummary { DbBackupSummary(id, None, arn, None, None, None, None, None, None, None, None) }
+fn new_db_backup_summary(id: String, arn: String) -> DbBackupSummary { DbBackupSummary(id, None, arn, None, None, None, None, None, None, None, None) }
 
-fn zero_DbBackupSummary() -> DbBackupSummary { DbBackupSummary(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_DbBackupSummary() -> DbBackupSummary { DbBackupSummary(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A ListDbBackupsOutput with its required members, the others unset.
-pub fn new_list_db_backups_output() -> ListDbBackupsOutput { ListDbBackupsOutput(List.new(), None) }
+fn new_list_db_backups_output() -> ListDbBackupsOutput { ListDbBackupsOutput(List.new(), None) }
 
-fn zero_ListDbBackupsOutput() -> ListDbBackupsOutput { ListDbBackupsOutput(List.new(), None) }
+private fn zero_ListDbBackupsOutput() -> ListDbBackupsOutput { ListDbBackupsOutput(List.new(), None) }
 
 /// A ListDbClustersInput with its required members, the others unset.
-pub fn new_list_db_clusters_input() -> ListDbClustersInput { ListDbClustersInput(None, None) }
+fn new_list_db_clusters_input() -> ListDbClustersInput { ListDbClustersInput(None, None) }
 
-fn zero_ListDbClustersInput() -> ListDbClustersInput { ListDbClustersInput(None, None) }
+private fn zero_ListDbClustersInput() -> ListDbClustersInput { ListDbClustersInput(None, None) }
 
 /// A DbClusterSummary with its required members, the others unset.
-pub fn new_db_cluster_summary(id: String, name: String, arn: String) -> DbClusterSummary { DbClusterSummary(id, name, arn, None, None, None, None, None, None, None, None, None, None) }
+fn new_db_cluster_summary(id: String, name: String, arn: String) -> DbClusterSummary { DbClusterSummary(id, name, arn, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DbClusterSummary() -> DbClusterSummary { DbClusterSummary(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DbClusterSummary() -> DbClusterSummary { DbClusterSummary(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListDbClustersOutput with its required members, the others unset.
-pub fn new_list_db_clusters_output() -> ListDbClustersOutput { ListDbClustersOutput(List.new(), None) }
+fn new_list_db_clusters_output() -> ListDbClustersOutput { ListDbClustersOutput(List.new(), None) }
 
-fn zero_ListDbClustersOutput() -> ListDbClustersOutput { ListDbClustersOutput(List.new(), None) }
+private fn zero_ListDbClustersOutput() -> ListDbClustersOutput { ListDbClustersOutput(List.new(), None) }
 
 /// A ListDbInstancesInput with its required members, the others unset.
-pub fn new_list_db_instances_input() -> ListDbInstancesInput { ListDbInstancesInput(None, None) }
+fn new_list_db_instances_input() -> ListDbInstancesInput { ListDbInstancesInput(None, None) }
 
-fn zero_ListDbInstancesInput() -> ListDbInstancesInput { ListDbInstancesInput(None, None) }
+private fn zero_ListDbInstancesInput() -> ListDbInstancesInput { ListDbInstancesInput(None, None) }
 
 /// A DbInstanceSummary with its required members, the others unset.
-pub fn new_db_instance_summary(id: String, name: String, arn: String) -> DbInstanceSummary { DbInstanceSummary(id, name, arn, None, None, None, None, None, None, None, None) }
+fn new_db_instance_summary(id: String, name: String, arn: String) -> DbInstanceSummary { DbInstanceSummary(id, name, arn, None, None, None, None, None, None, None, None) }
 
-fn zero_DbInstanceSummary() -> DbInstanceSummary { DbInstanceSummary(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_DbInstanceSummary() -> DbInstanceSummary { DbInstanceSummary(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A ListDbInstancesOutput with its required members, the others unset.
-pub fn new_list_db_instances_output() -> ListDbInstancesOutput { ListDbInstancesOutput(List.new(), None) }
+fn new_list_db_instances_output() -> ListDbInstancesOutput { ListDbInstancesOutput(List.new(), None) }
 
-fn zero_ListDbInstancesOutput() -> ListDbInstancesOutput { ListDbInstancesOutput(List.new(), None) }
+private fn zero_ListDbInstancesOutput() -> ListDbInstancesOutput { ListDbInstancesOutput(List.new(), None) }
 
 /// A ListDbInstancesForClusterInput with its required members, the others unset.
-pub fn new_list_db_instances_for_cluster_input(db_cluster_id: String) -> ListDbInstancesForClusterInput { ListDbInstancesForClusterInput(db_cluster_id, None, None) }
+fn new_list_db_instances_for_cluster_input(db_cluster_id: String) -> ListDbInstancesForClusterInput { ListDbInstancesForClusterInput(db_cluster_id, None, None) }
 
-fn zero_ListDbInstancesForClusterInput() -> ListDbInstancesForClusterInput { ListDbInstancesForClusterInput(String.from(""), None, None) }
+private fn zero_ListDbInstancesForClusterInput() -> ListDbInstancesForClusterInput { ListDbInstancesForClusterInput(String.from(""), None, None) }
 
 /// A DbInstanceForClusterSummary with its required members, the others unset.
-pub fn new_db_instance_for_cluster_summary(id: String, name: String, arn: String) -> DbInstanceForClusterSummary { DbInstanceForClusterSummary(id, name, arn, None, None, None, None, None, None, None, None, None, None) }
+fn new_db_instance_for_cluster_summary(id: String, name: String, arn: String) -> DbInstanceForClusterSummary { DbInstanceForClusterSummary(id, name, arn, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DbInstanceForClusterSummary() -> DbInstanceForClusterSummary { DbInstanceForClusterSummary(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DbInstanceForClusterSummary() -> DbInstanceForClusterSummary { DbInstanceForClusterSummary(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListDbInstancesForClusterOutput with its required members, the others unset.
-pub fn new_list_db_instances_for_cluster_output() -> ListDbInstancesForClusterOutput { ListDbInstancesForClusterOutput(List.new(), None) }
+fn new_list_db_instances_for_cluster_output() -> ListDbInstancesForClusterOutput { ListDbInstancesForClusterOutput(List.new(), None) }
 
-fn zero_ListDbInstancesForClusterOutput() -> ListDbInstancesForClusterOutput { ListDbInstancesForClusterOutput(List.new(), None) }
+private fn zero_ListDbInstancesForClusterOutput() -> ListDbInstancesForClusterOutput { ListDbInstancesForClusterOutput(List.new(), None) }
 
 /// A ListDbParameterGroupsInput with its required members, the others unset.
-pub fn new_list_db_parameter_groups_input() -> ListDbParameterGroupsInput { ListDbParameterGroupsInput(None, None) }
+fn new_list_db_parameter_groups_input() -> ListDbParameterGroupsInput { ListDbParameterGroupsInput(None, None) }
 
-fn zero_ListDbParameterGroupsInput() -> ListDbParameterGroupsInput { ListDbParameterGroupsInput(None, None) }
+private fn zero_ListDbParameterGroupsInput() -> ListDbParameterGroupsInput { ListDbParameterGroupsInput(None, None) }
 
 /// A DbParameterGroupSummary with its required members, the others unset.
-pub fn new_db_parameter_group_summary(id: String, name: String, arn: String) -> DbParameterGroupSummary { DbParameterGroupSummary(id, name, arn, None) }
+fn new_db_parameter_group_summary(id: String, name: String, arn: String) -> DbParameterGroupSummary { DbParameterGroupSummary(id, name, arn, None) }
 
-fn zero_DbParameterGroupSummary() -> DbParameterGroupSummary { DbParameterGroupSummary(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_DbParameterGroupSummary() -> DbParameterGroupSummary { DbParameterGroupSummary(String.from(""), String.from(""), String.from(""), None) }
 
 /// A ListDbParameterGroupsOutput with its required members, the others unset.
-pub fn new_list_db_parameter_groups_output() -> ListDbParameterGroupsOutput { ListDbParameterGroupsOutput(List.new(), None) }
+fn new_list_db_parameter_groups_output() -> ListDbParameterGroupsOutput { ListDbParameterGroupsOutput(List.new(), None) }
 
-fn zero_ListDbParameterGroupsOutput() -> ListDbParameterGroupsOutput { ListDbParameterGroupsOutput(List.new(), None) }
+private fn zero_ListDbParameterGroupsOutput() -> ListDbParameterGroupsOutput { ListDbParameterGroupsOutput(List.new(), None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A RebootDbClusterInput with its required members, the others unset.
-pub fn new_reboot_db_cluster_input(db_cluster_id: String) -> RebootDbClusterInput { RebootDbClusterInput(db_cluster_id, None) }
+fn new_reboot_db_cluster_input(db_cluster_id: String) -> RebootDbClusterInput { RebootDbClusterInput(db_cluster_id, None) }
 
-fn zero_RebootDbClusterInput() -> RebootDbClusterInput { RebootDbClusterInput(String.from(""), None) }
+private fn zero_RebootDbClusterInput() -> RebootDbClusterInput { RebootDbClusterInput(String.from(""), None) }
 
 /// A RebootDbClusterOutput with its required members, the others unset.
-pub fn new_reboot_db_cluster_output() -> RebootDbClusterOutput { RebootDbClusterOutput(None) }
+fn new_reboot_db_cluster_output() -> RebootDbClusterOutput { RebootDbClusterOutput(None) }
 
-fn zero_RebootDbClusterOutput() -> RebootDbClusterOutput { RebootDbClusterOutput(None) }
+private fn zero_RebootDbClusterOutput() -> RebootDbClusterOutput { RebootDbClusterOutput(None) }
 
 /// A RebootDbInstanceInput with its required members, the others unset.
-pub fn new_reboot_db_instance_input(identifier: String) -> RebootDbInstanceInput { RebootDbInstanceInput(identifier) }
+fn new_reboot_db_instance_input(identifier: String) -> RebootDbInstanceInput { RebootDbInstanceInput(identifier) }
 
-fn zero_RebootDbInstanceInput() -> RebootDbInstanceInput { RebootDbInstanceInput(String.from("")) }
+private fn zero_RebootDbInstanceInput() -> RebootDbInstanceInput { RebootDbInstanceInput(String.from("")) }
 
 /// A RebootDbInstanceOutput with its required members, the others unset.
-pub fn new_reboot_db_instance_output(id: String, name: String, arn: String) -> RebootDbInstanceOutput { RebootDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_reboot_db_instance_output(id: String, name: String, arn: String) -> RebootDbInstanceOutput { RebootDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_RebootDbInstanceOutput() -> RebootDbInstanceOutput { RebootDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_RebootDbInstanceOutput() -> RebootDbInstanceOutput { RebootDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A RestoreFromDbBackupInput with its required members, the others unset.
-pub fn new_restore_from_db_backup_input(name: String, db_backup_id: String) -> RestoreFromDbBackupInput { RestoreFromDbBackupInput(name, db_backup_id, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_restore_from_db_backup_input(name: String, db_backup_id: String) -> RestoreFromDbBackupInput { RestoreFromDbBackupInput(name, db_backup_id, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_RestoreFromDbBackupInput() -> RestoreFromDbBackupInput { RestoreFromDbBackupInput(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_RestoreFromDbBackupInput() -> RestoreFromDbBackupInput { RestoreFromDbBackupInput(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A RestoreFromDbBackupOutput with its required members, the others unset.
-pub fn new_restore_from_db_backup_output() -> RestoreFromDbBackupOutput { RestoreFromDbBackupOutput(None, None, None, None, None) }
+fn new_restore_from_db_backup_output() -> RestoreFromDbBackupOutput { RestoreFromDbBackupOutput(None, None, None, None, None) }
 
-fn zero_RestoreFromDbBackupOutput() -> RestoreFromDbBackupOutput { RestoreFromDbBackupOutput(None, None, None, None, None) }
+private fn zero_RestoreFromDbBackupOutput() -> RestoreFromDbBackupOutput { RestoreFromDbBackupOutput(None, None, None, None, None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UpdateDbClusterInput with its required members, the others unset.
-pub fn new_update_db_cluster_input(db_cluster_id: String) -> UpdateDbClusterInput { UpdateDbClusterInput(db_cluster_id, None, None, None, None, None, None, None, None) }
+fn new_update_db_cluster_input(db_cluster_id: String) -> UpdateDbClusterInput { UpdateDbClusterInput(db_cluster_id, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateDbClusterInput() -> UpdateDbClusterInput { UpdateDbClusterInput(String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_UpdateDbClusterInput() -> UpdateDbClusterInput { UpdateDbClusterInput(String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A UpdateDbClusterOutput with its required members, the others unset.
-pub fn new_update_db_cluster_output() -> UpdateDbClusterOutput { UpdateDbClusterOutput(None) }
+fn new_update_db_cluster_output() -> UpdateDbClusterOutput { UpdateDbClusterOutput(None) }
 
-fn zero_UpdateDbClusterOutput() -> UpdateDbClusterOutput { UpdateDbClusterOutput(None) }
+private fn zero_UpdateDbClusterOutput() -> UpdateDbClusterOutput { UpdateDbClusterOutput(None) }
 
 /// A UpdateDbInstanceInput with its required members, the others unset.
-pub fn new_update_db_instance_input(identifier: String) -> UpdateDbInstanceInput { UpdateDbInstanceInput(identifier, None, None, None, None, None, None, None, None, None) }
+fn new_update_db_instance_input(identifier: String) -> UpdateDbInstanceInput { UpdateDbInstanceInput(identifier, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateDbInstanceInput() -> UpdateDbInstanceInput { UpdateDbInstanceInput(String.from(""), None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateDbInstanceInput() -> UpdateDbInstanceInput { UpdateDbInstanceInput(String.from(""), None, None, None, None, None, None, None, None, None) }
 
 /// A UpdateDbInstanceOutput with its required members, the others unset.
-pub fn new_update_db_instance_output(id: String, name: String, arn: String) -> UpdateDbInstanceOutput { UpdateDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_update_db_instance_output(id: String, name: String, arn: String) -> UpdateDbInstanceOutput { UpdateDbInstanceOutput(id, name, arn, None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateDbInstanceOutput() -> UpdateDbInstanceOutput { UpdateDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateDbInstanceOutput() -> UpdateDbInstanceOutput { UpdateDbInstanceOutput(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn js_CRequestTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CRequestTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -499,7 +499,7 @@ fn js_CRequestTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn js_CreateDbBackupInput(inout w: json.Writer, v: CreateDbBackupInput) {
+private fn js_CreateDbBackupInput(inout w: json.Writer, v: CreateDbBackupInput) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -522,7 +522,7 @@ fn js_CreateDbBackupInput(inout w: json.Writer, v: CreateDbBackupInput) {
     w.end_object()
 }
 
-fn jd_ClusterConfiguration(d: json.Doc, id: u32) -> ClusterConfiguration {
+private fn jd_ClusterConfiguration(d: json.Doc, id: u32) -> ClusterConfiguration {
     ClusterConfiguration(
         match codec.member(d, id, "ingestQueryInstances") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "queryOnlyInstances") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -530,7 +530,7 @@ fn jd_ClusterConfiguration(d: json.Doc, id: u32) -> ClusterConfiguration {
     )
 }
 
-fn js_CInstanceModeList(inout w: json.Writer, v: List[String]) {
+private fn js_CInstanceModeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -538,7 +538,7 @@ fn js_CInstanceModeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CInstanceModeList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CInstanceModeList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -547,7 +547,7 @@ fn jd_CInstanceModeList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_NodeGroup(inout w: json.Writer, v: NodeGroup) {
+private fn js_NodeGroup(inout w: json.Writer, v: NodeGroup) {
     w.begin_object()
     w.key(sys.lit("instanceModes"))
     js_CInstanceModeList(inout w, v.instance_modes)
@@ -558,7 +558,7 @@ fn js_NodeGroup(inout w: json.Writer, v: NodeGroup) {
     w.end_object()
 }
 
-fn jd_NodeGroup(d: json.Doc, id: u32) -> NodeGroup {
+private fn jd_NodeGroup(d: json.Doc, id: u32) -> NodeGroup {
     NodeGroup(
         match codec.member(d, id, "instanceModes") { Some(n) => jd_CInstanceModeList(d, n), None => List.new() },
         match codec.member(d, id, "instanceType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -566,7 +566,7 @@ fn jd_NodeGroup(d: json.Doc, id: u32) -> NodeGroup {
     )
 }
 
-fn js_CNodeGroupList(inout w: json.Writer, v: List[NodeGroup]) {
+private fn js_CNodeGroupList(inout w: json.Writer, v: List[NodeGroup]) {
     w.begin_array()
     for x in v {
         js_NodeGroup(inout w, x)
@@ -574,7 +574,7 @@ fn js_CNodeGroupList(inout w: json.Writer, v: List[NodeGroup]) {
     w.end_array()
 }
 
-fn jd_CNodeGroupList(d: json.Doc, id: u32) -> List[NodeGroup] {
+private fn jd_CNodeGroupList(d: json.Doc, id: u32) -> List[NodeGroup] {
     let mut out: List[NodeGroup] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -583,20 +583,20 @@ fn jd_CNodeGroupList(d: json.Doc, id: u32) -> List[NodeGroup] {
     out
 }
 
-fn js_InfluxDBv3EnterpriseDeploymentConfiguration(inout w: json.Writer, v: InfluxDBv3EnterpriseDeploymentConfiguration) {
+private fn js_InfluxDBv3EnterpriseDeploymentConfiguration(inout w: json.Writer, v: InfluxDBv3EnterpriseDeploymentConfiguration) {
     w.begin_object()
     w.key(sys.lit("nodeGroups"))
     js_CNodeGroupList(inout w, v.node_groups)
     w.end_object()
 }
 
-fn jd_InfluxDBv3EnterpriseDeploymentConfiguration(d: json.Doc, id: u32) -> InfluxDBv3EnterpriseDeploymentConfiguration {
+private fn jd_InfluxDBv3EnterpriseDeploymentConfiguration(d: json.Doc, id: u32) -> InfluxDBv3EnterpriseDeploymentConfiguration {
     InfluxDBv3EnterpriseDeploymentConfiguration(
         match codec.member(d, id, "nodeGroups") { Some(n) => jd_CNodeGroupList(d, n), None => List.new() }
     )
 }
 
-fn js_DeploymentConfiguration(inout w: json.Writer, v: DeploymentConfiguration) {
+private fn js_DeploymentConfiguration(inout w: json.Writer, v: DeploymentConfiguration) {
     w.begin_object()
     match v {
         DeploymentConfiguration_InfluxDBv3Enterprise(x) => {
@@ -608,7 +608,7 @@ fn js_DeploymentConfiguration(inout w: json.Writer, v: DeploymentConfiguration) 
     w.end_object()
 }
 
-fn jd_DeploymentConfiguration(d: json.Doc, id: u32) -> DeploymentConfiguration {
+private fn jd_DeploymentConfiguration(d: json.Doc, id: u32) -> DeploymentConfiguration {
     match codec.member(d, id, "InfluxDBv3Enterprise") {
         Some(n) => return DeploymentConfiguration_InfluxDBv3Enterprise(jd_InfluxDBv3EnterpriseDeploymentConfiguration(d, n))
         None => {}
@@ -622,7 +622,7 @@ fn jd_DeploymentConfiguration(d: json.Doc, id: u32) -> DeploymentConfiguration {
     DeploymentConfiguration_Unknown(String.from(""))
 }
 
-fn js_S3Configuration(inout w: json.Writer, v: S3Configuration) {
+private fn js_S3Configuration(inout w: json.Writer, v: S3Configuration) {
     w.begin_object()
     w.key(sys.lit("bucketName"))
     w.string(v.bucket_name.bytes())
@@ -631,27 +631,27 @@ fn js_S3Configuration(inout w: json.Writer, v: S3Configuration) {
     w.end_object()
 }
 
-fn jd_S3Configuration(d: json.Doc, id: u32) -> S3Configuration {
+private fn jd_S3Configuration(d: json.Doc, id: u32) -> S3Configuration {
     S3Configuration(
         match codec.member(d, id, "bucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "enabled") { Some(n) => codec.j_bool(d, n), None => false }
     )
 }
 
-fn js_LogDeliveryConfiguration(inout w: json.Writer, v: LogDeliveryConfiguration) {
+private fn js_LogDeliveryConfiguration(inout w: json.Writer, v: LogDeliveryConfiguration) {
     w.begin_object()
     w.key(sys.lit("s3Configuration"))
     js_S3Configuration(inout w, v.s3_configuration)
     w.end_object()
 }
 
-fn jd_LogDeliveryConfiguration(d: json.Doc, id: u32) -> LogDeliveryConfiguration {
+private fn jd_LogDeliveryConfiguration(d: json.Doc, id: u32) -> LogDeliveryConfiguration {
     LogDeliveryConfiguration(
         match codec.member(d, id, "s3Configuration") { Some(n) => jd_S3Configuration(d, n), None => zero_S3Configuration() }
     )
 }
 
-fn js_CVpcSubnetIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CVpcSubnetIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -659,7 +659,7 @@ fn js_CVpcSubnetIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CVpcSubnetIdList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CVpcSubnetIdList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -668,7 +668,7 @@ fn jd_CVpcSubnetIdList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CVpcSecurityGroupIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CVpcSecurityGroupIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -676,7 +676,7 @@ fn js_CVpcSecurityGroupIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CVpcSecurityGroupIdList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CVpcSecurityGroupIdList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -685,7 +685,7 @@ fn jd_CVpcSecurityGroupIdList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_MaintenanceSchedule(inout w: json.Writer, v: MaintenanceSchedule) {
+private fn js_MaintenanceSchedule(inout w: json.Writer, v: MaintenanceSchedule) {
     w.begin_object()
     w.key(sys.lit("timezone"))
     w.string(v.timezone.bytes())
@@ -694,14 +694,14 @@ fn js_MaintenanceSchedule(inout w: json.Writer, v: MaintenanceSchedule) {
     w.end_object()
 }
 
-fn jd_MaintenanceSchedule(d: json.Doc, id: u32) -> MaintenanceSchedule {
+private fn jd_MaintenanceSchedule(d: json.Doc, id: u32) -> MaintenanceSchedule {
     MaintenanceSchedule(
         match codec.member(d, id, "timezone") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "preferredMaintenanceWindow") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CreateDbBackupOutput(d: json.Doc, id: u32) -> CreateDbBackupOutput {
+private fn jd_CreateDbBackupOutput(d: json.Doc, id: u32) -> CreateDbBackupOutput {
     CreateDbBackupOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -732,7 +732,7 @@ fn jd_CreateDbBackupOutput(d: json.Doc, id: u32) -> CreateDbBackupOutput {
     )
 }
 
-fn js_DbBackupConfiguration(inout w: json.Writer, v: DbBackupConfiguration) {
+private fn js_DbBackupConfiguration(inout w: json.Writer, v: DbBackupConfiguration) {
     w.begin_object()
     w.key(sys.lit("type"))
     w.string(v.type_.bytes())
@@ -750,7 +750,7 @@ fn js_DbBackupConfiguration(inout w: json.Writer, v: DbBackupConfiguration) {
     w.end_object()
 }
 
-fn js_CDbBackupConfigurationInputList(inout w: json.Writer, v: List[DbBackupConfiguration]) {
+private fn js_CDbBackupConfigurationInputList(inout w: json.Writer, v: List[DbBackupConfiguration]) {
     w.begin_array()
     for x in v {
         js_DbBackupConfiguration(inout w, x)
@@ -758,7 +758,7 @@ fn js_CDbBackupConfigurationInputList(inout w: json.Writer, v: List[DbBackupConf
     w.end_array()
 }
 
-fn js_CreateDbClusterInput(inout w: json.Writer, v: CreateDbClusterInput) {
+private fn js_CreateDbClusterInput(inout w: json.Writer, v: CreateDbClusterInput) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -902,14 +902,14 @@ fn js_CreateDbClusterInput(inout w: json.Writer, v: CreateDbClusterInput) {
     w.end_object()
 }
 
-fn jd_CreateDbClusterOutput(d: json.Doc, id: u32) -> CreateDbClusterOutput {
+private fn jd_CreateDbClusterOutput(d: json.Doc, id: u32) -> CreateDbClusterOutput {
     CreateDbClusterOutput(
         match codec.member(d, id, "dbClusterId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "dbClusterStatus") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CreateDbInstanceInput(inout w: json.Writer, v: CreateDbInstanceInput) {
+private fn js_CreateDbInstanceInput(inout w: json.Writer, v: CreateDbInstanceInput) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1024,7 +1024,7 @@ fn js_CreateDbInstanceInput(inout w: json.Writer, v: CreateDbInstanceInput) {
     w.end_object()
 }
 
-fn jd_DbBackupConfigurationOutput(d: json.Doc, id: u32) -> DbBackupConfigurationOutput {
+private fn jd_DbBackupConfigurationOutput(d: json.Doc, id: u32) -> DbBackupConfigurationOutput {
     DbBackupConfigurationOutput(
         match codec.member(d, id, "type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "retentionDays") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1034,7 +1034,7 @@ fn jd_DbBackupConfigurationOutput(d: json.Doc, id: u32) -> DbBackupConfiguration
     )
 }
 
-fn jd_CDbBackupConfigurationOutputList(d: json.Doc, id: u32) -> List[DbBackupConfigurationOutput] {
+private fn jd_CDbBackupConfigurationOutputList(d: json.Doc, id: u32) -> List[DbBackupConfigurationOutput] {
     let mut out: List[DbBackupConfigurationOutput] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1043,7 +1043,7 @@ fn jd_CDbBackupConfigurationOutputList(d: json.Doc, id: u32) -> List[DbBackupCon
     out
 }
 
-fn jd_CreateDbInstanceOutput(d: json.Doc, id: u32) -> CreateDbInstanceOutput {
+private fn jd_CreateDbInstanceOutput(d: json.Doc, id: u32) -> CreateDbInstanceOutput {
     CreateDbInstanceOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1075,7 +1075,7 @@ fn jd_CreateDbInstanceOutput(d: json.Doc, id: u32) -> CreateDbInstanceOutput {
     )
 }
 
-fn js_DurationShape(inout w: json.Writer, v: DurationShape) {
+private fn js_DurationShape(inout w: json.Writer, v: DurationShape) {
     w.begin_object()
     w.key(sys.lit("durationType"))
     w.string(v.duration_type.bytes())
@@ -1084,14 +1084,14 @@ fn js_DurationShape(inout w: json.Writer, v: DurationShape) {
     w.end_object()
 }
 
-fn jd_DurationShape(d: json.Doc, id: u32) -> DurationShape {
+private fn jd_DurationShape(d: json.Doc, id: u32) -> DurationShape {
     DurationShape(
         match codec.member(d, id, "durationType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "value") { Some(n) => codec.j_i64(d, n), None => 0 }
     )
 }
 
-fn js_InfluxDBv2Parameters(inout w: json.Writer, v: InfluxDBv2Parameters) {
+private fn js_InfluxDBv2Parameters(inout w: json.Writer, v: InfluxDBv2Parameters) {
     w.begin_object()
     match v.flux_log_enabled {
         Some(x) => {
@@ -1334,7 +1334,7 @@ fn js_InfluxDBv2Parameters(inout w: json.Writer, v: InfluxDBv2Parameters) {
     w.end_object()
 }
 
-fn jd_InfluxDBv2Parameters(d: json.Doc, id: u32) -> InfluxDBv2Parameters {
+private fn jd_InfluxDBv2Parameters(d: json.Doc, id: u32) -> InfluxDBv2Parameters {
     InfluxDBv2Parameters(
         match codec.member(d, id, "fluxLogEnabled") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "logLevel") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1373,7 +1373,7 @@ fn jd_InfluxDBv2Parameters(d: json.Doc, id: u32) -> InfluxDBv2Parameters {
     )
 }
 
-fn js_PercentOrAbsoluteLong(inout w: json.Writer, v: PercentOrAbsoluteLong) {
+private fn js_PercentOrAbsoluteLong(inout w: json.Writer, v: PercentOrAbsoluteLong) {
     w.begin_object()
     match v {
         PercentOrAbsoluteLong_percent(x) => {
@@ -1389,7 +1389,7 @@ fn js_PercentOrAbsoluteLong(inout w: json.Writer, v: PercentOrAbsoluteLong) {
     w.end_object()
 }
 
-fn jd_PercentOrAbsoluteLong(d: json.Doc, id: u32) -> PercentOrAbsoluteLong {
+private fn jd_PercentOrAbsoluteLong(d: json.Doc, id: u32) -> PercentOrAbsoluteLong {
     match codec.member(d, id, "percent") {
         Some(n) => return PercentOrAbsoluteLong_percent(codec.j_string(d, n))
         None => {}
@@ -1407,7 +1407,7 @@ fn jd_PercentOrAbsoluteLong(d: json.Doc, id: u32) -> PercentOrAbsoluteLong {
     PercentOrAbsoluteLong_Unknown(String.from(""))
 }
 
-fn js_InfluxDBv3CoreParameters(inout w: json.Writer, v: InfluxDBv3CoreParameters) {
+private fn js_InfluxDBv3CoreParameters(inout w: json.Writer, v: InfluxDBv3CoreParameters) {
     w.begin_object()
     match v.query_file_limit {
         Some(x) => {
@@ -1699,7 +1699,7 @@ fn js_InfluxDBv3CoreParameters(inout w: json.Writer, v: InfluxDBv3CoreParameters
     w.end_object()
 }
 
-fn jd_InfluxDBv3CoreParameters(d: json.Doc, id: u32) -> InfluxDBv3CoreParameters {
+private fn jd_InfluxDBv3CoreParameters(d: json.Doc, id: u32) -> InfluxDBv3CoreParameters {
     InfluxDBv3CoreParameters(
         match codec.member(d, id, "queryFileLimit") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "queryLogSize") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1745,7 +1745,7 @@ fn jd_InfluxDBv3CoreParameters(d: json.Doc, id: u32) -> InfluxDBv3CoreParameters
     )
 }
 
-fn js_InfluxDBv3EnterpriseParameters(inout w: json.Writer, v: InfluxDBv3EnterpriseParameters) {
+private fn js_InfluxDBv3EnterpriseParameters(inout w: json.Writer, v: InfluxDBv3EnterpriseParameters) {
     w.begin_object()
     match v.query_file_limit {
         Some(x) => {
@@ -2141,7 +2141,7 @@ fn js_InfluxDBv3EnterpriseParameters(inout w: json.Writer, v: InfluxDBv3Enterpri
     w.end_object()
 }
 
-fn jd_InfluxDBv3EnterpriseParameters(d: json.Doc, id: u32) -> InfluxDBv3EnterpriseParameters {
+private fn jd_InfluxDBv3EnterpriseParameters(d: json.Doc, id: u32) -> InfluxDBv3EnterpriseParameters {
     InfluxDBv3EnterpriseParameters(
         match codec.member(d, id, "queryFileLimit") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "queryLogSize") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -2204,7 +2204,7 @@ fn jd_InfluxDBv3EnterpriseParameters(d: json.Doc, id: u32) -> InfluxDBv3Enterpri
     )
 }
 
-fn js_Parameters(inout w: json.Writer, v: Parameters) {
+private fn js_Parameters(inout w: json.Writer, v: Parameters) {
     w.begin_object()
     match v {
         Parameters_InfluxDBv2(x) => {
@@ -2224,7 +2224,7 @@ fn js_Parameters(inout w: json.Writer, v: Parameters) {
     w.end_object()
 }
 
-fn jd_Parameters(d: json.Doc, id: u32) -> Parameters {
+private fn jd_Parameters(d: json.Doc, id: u32) -> Parameters {
     match codec.member(d, id, "InfluxDBv2") {
         Some(n) => return Parameters_InfluxDBv2(jd_InfluxDBv2Parameters(d, n))
         None => {}
@@ -2246,7 +2246,7 @@ fn jd_Parameters(d: json.Doc, id: u32) -> Parameters {
     Parameters_Unknown(String.from(""))
 }
 
-fn js_CreateDbParameterGroupInput(inout w: json.Writer, v: CreateDbParameterGroupInput) {
+private fn js_CreateDbParameterGroupInput(inout w: json.Writer, v: CreateDbParameterGroupInput) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -2274,7 +2274,7 @@ fn js_CreateDbParameterGroupInput(inout w: json.Writer, v: CreateDbParameterGrou
     w.end_object()
 }
 
-fn jd_CreateDbParameterGroupOutput(d: json.Doc, id: u32) -> CreateDbParameterGroupOutput {
+private fn jd_CreateDbParameterGroupOutput(d: json.Doc, id: u32) -> CreateDbParameterGroupOutput {
     CreateDbParameterGroupOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2284,14 +2284,14 @@ fn jd_CreateDbParameterGroupOutput(d: json.Doc, id: u32) -> CreateDbParameterGro
     )
 }
 
-fn js_DeleteDbBackupInput(inout w: json.Writer, v: DeleteDbBackupInput) {
+private fn js_DeleteDbBackupInput(inout w: json.Writer, v: DeleteDbBackupInput) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn jd_DeleteDbBackupOutput(d: json.Doc, id: u32) -> DeleteDbBackupOutput {
+private fn jd_DeleteDbBackupOutput(d: json.Doc, id: u32) -> DeleteDbBackupOutput {
     DeleteDbBackupOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2322,7 +2322,7 @@ fn jd_DeleteDbBackupOutput(d: json.Doc, id: u32) -> DeleteDbBackupOutput {
     )
 }
 
-fn js_DeleteDbClusterInput(inout w: json.Writer, v: DeleteDbClusterInput) {
+private fn js_DeleteDbClusterInput(inout w: json.Writer, v: DeleteDbClusterInput) {
     w.begin_object()
     w.key(sys.lit("dbClusterId"))
     w.string(v.db_cluster_id.bytes())
@@ -2336,13 +2336,13 @@ fn js_DeleteDbClusterInput(inout w: json.Writer, v: DeleteDbClusterInput) {
     w.end_object()
 }
 
-fn jd_DeleteDbClusterOutput(d: json.Doc, id: u32) -> DeleteDbClusterOutput {
+private fn jd_DeleteDbClusterOutput(d: json.Doc, id: u32) -> DeleteDbClusterOutput {
     DeleteDbClusterOutput(
         match codec.member(d, id, "dbClusterStatus") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteDbInstanceInput(inout w: json.Writer, v: DeleteDbInstanceInput) {
+private fn js_DeleteDbInstanceInput(inout w: json.Writer, v: DeleteDbInstanceInput) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
@@ -2356,7 +2356,7 @@ fn js_DeleteDbInstanceInput(inout w: json.Writer, v: DeleteDbInstanceInput) {
     w.end_object()
 }
 
-fn jd_DeleteDbInstanceOutput(d: json.Doc, id: u32) -> DeleteDbInstanceOutput {
+private fn jd_DeleteDbInstanceOutput(d: json.Doc, id: u32) -> DeleteDbInstanceOutput {
     DeleteDbInstanceOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2388,14 +2388,14 @@ fn jd_DeleteDbInstanceOutput(d: json.Doc, id: u32) -> DeleteDbInstanceOutput {
     )
 }
 
-fn js_GetDbBackupInput(inout w: json.Writer, v: GetDbBackupInput) {
+private fn js_GetDbBackupInput(inout w: json.Writer, v: GetDbBackupInput) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn jd_GetDbBackupOutput(d: json.Doc, id: u32) -> GetDbBackupOutput {
+private fn jd_GetDbBackupOutput(d: json.Doc, id: u32) -> GetDbBackupOutput {
     GetDbBackupOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2426,14 +2426,14 @@ fn jd_GetDbBackupOutput(d: json.Doc, id: u32) -> GetDbBackupOutput {
     )
 }
 
-fn js_GetDbClusterInput(inout w: json.Writer, v: GetDbClusterInput) {
+private fn js_GetDbClusterInput(inout w: json.Writer, v: GetDbClusterInput) {
     w.begin_object()
     w.key(sys.lit("dbClusterId"))
     w.string(v.db_cluster_id.bytes())
     w.end_object()
 }
 
-fn jd_GetDbClusterOutput(d: json.Doc, id: u32) -> GetDbClusterOutput {
+private fn jd_GetDbClusterOutput(d: json.Doc, id: u32) -> GetDbClusterOutput {
     GetDbClusterOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2466,14 +2466,14 @@ fn jd_GetDbClusterOutput(d: json.Doc, id: u32) -> GetDbClusterOutput {
     )
 }
 
-fn js_GetDbInstanceInput(inout w: json.Writer, v: GetDbInstanceInput) {
+private fn js_GetDbInstanceInput(inout w: json.Writer, v: GetDbInstanceInput) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn jd_GetDbInstanceOutput(d: json.Doc, id: u32) -> GetDbInstanceOutput {
+private fn jd_GetDbInstanceOutput(d: json.Doc, id: u32) -> GetDbInstanceOutput {
     GetDbInstanceOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2505,14 +2505,14 @@ fn jd_GetDbInstanceOutput(d: json.Doc, id: u32) -> GetDbInstanceOutput {
     )
 }
 
-fn js_GetDbParameterGroupInput(inout w: json.Writer, v: GetDbParameterGroupInput) {
+private fn js_GetDbParameterGroupInput(inout w: json.Writer, v: GetDbParameterGroupInput) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn jd_GetDbParameterGroupOutput(d: json.Doc, id: u32) -> GetDbParameterGroupOutput {
+private fn jd_GetDbParameterGroupOutput(d: json.Doc, id: u32) -> GetDbParameterGroupOutput {
     GetDbParameterGroupOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2522,7 +2522,7 @@ fn jd_GetDbParameterGroupOutput(d: json.Doc, id: u32) -> GetDbParameterGroupOutp
     )
 }
 
-fn js_ListDbBackupsInput(inout w: json.Writer, v: ListDbBackupsInput) {
+private fn js_ListDbBackupsInput(inout w: json.Writer, v: ListDbBackupsInput) {
     w.begin_object()
     match v.db_resource_id {
         Some(x) => {
@@ -2548,7 +2548,7 @@ fn js_ListDbBackupsInput(inout w: json.Writer, v: ListDbBackupsInput) {
     w.end_object()
 }
 
-fn jd_DbBackupSummary(d: json.Doc, id: u32) -> DbBackupSummary {
+private fn jd_DbBackupSummary(d: json.Doc, id: u32) -> DbBackupSummary {
     DbBackupSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2564,7 +2564,7 @@ fn jd_DbBackupSummary(d: json.Doc, id: u32) -> DbBackupSummary {
     )
 }
 
-fn jd_CDbBackupSummaryList(d: json.Doc, id: u32) -> List[DbBackupSummary] {
+private fn jd_CDbBackupSummaryList(d: json.Doc, id: u32) -> List[DbBackupSummary] {
     let mut out: List[DbBackupSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2573,14 +2573,14 @@ fn jd_CDbBackupSummaryList(d: json.Doc, id: u32) -> List[DbBackupSummary] {
     out
 }
 
-fn jd_ListDbBackupsOutput(d: json.Doc, id: u32) -> ListDbBackupsOutput {
+private fn jd_ListDbBackupsOutput(d: json.Doc, id: u32) -> ListDbBackupsOutput {
     ListDbBackupsOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CDbBackupSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListDbClustersInput(inout w: json.Writer, v: ListDbClustersInput) {
+private fn js_ListDbClustersInput(inout w: json.Writer, v: ListDbClustersInput) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -2599,7 +2599,7 @@ fn js_ListDbClustersInput(inout w: json.Writer, v: ListDbClustersInput) {
     w.end_object()
 }
 
-fn jd_DbClusterSummary(d: json.Doc, id: u32) -> DbClusterSummary {
+private fn jd_DbClusterSummary(d: json.Doc, id: u32) -> DbClusterSummary {
     DbClusterSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2617,7 +2617,7 @@ fn jd_DbClusterSummary(d: json.Doc, id: u32) -> DbClusterSummary {
     )
 }
 
-fn jd_CDbClusterSummaryList(d: json.Doc, id: u32) -> List[DbClusterSummary] {
+private fn jd_CDbClusterSummaryList(d: json.Doc, id: u32) -> List[DbClusterSummary] {
     let mut out: List[DbClusterSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2626,14 +2626,14 @@ fn jd_CDbClusterSummaryList(d: json.Doc, id: u32) -> List[DbClusterSummary] {
     out
 }
 
-fn jd_ListDbClustersOutput(d: json.Doc, id: u32) -> ListDbClustersOutput {
+private fn jd_ListDbClustersOutput(d: json.Doc, id: u32) -> ListDbClustersOutput {
     ListDbClustersOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CDbClusterSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListDbInstancesInput(inout w: json.Writer, v: ListDbInstancesInput) {
+private fn js_ListDbInstancesInput(inout w: json.Writer, v: ListDbInstancesInput) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -2652,7 +2652,7 @@ fn js_ListDbInstancesInput(inout w: json.Writer, v: ListDbInstancesInput) {
     w.end_object()
 }
 
-fn jd_DbInstanceSummary(d: json.Doc, id: u32) -> DbInstanceSummary {
+private fn jd_DbInstanceSummary(d: json.Doc, id: u32) -> DbInstanceSummary {
     DbInstanceSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2668,7 +2668,7 @@ fn jd_DbInstanceSummary(d: json.Doc, id: u32) -> DbInstanceSummary {
     )
 }
 
-fn jd_CDbInstanceSummaryList(d: json.Doc, id: u32) -> List[DbInstanceSummary] {
+private fn jd_CDbInstanceSummaryList(d: json.Doc, id: u32) -> List[DbInstanceSummary] {
     let mut out: List[DbInstanceSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2677,14 +2677,14 @@ fn jd_CDbInstanceSummaryList(d: json.Doc, id: u32) -> List[DbInstanceSummary] {
     out
 }
 
-fn jd_ListDbInstancesOutput(d: json.Doc, id: u32) -> ListDbInstancesOutput {
+private fn jd_ListDbInstancesOutput(d: json.Doc, id: u32) -> ListDbInstancesOutput {
     ListDbInstancesOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CDbInstanceSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListDbInstancesForClusterInput(inout w: json.Writer, v: ListDbInstancesForClusterInput) {
+private fn js_ListDbInstancesForClusterInput(inout w: json.Writer, v: ListDbInstancesForClusterInput) {
     w.begin_object()
     w.key(sys.lit("dbClusterId"))
     w.string(v.db_cluster_id.bytes())
@@ -2705,7 +2705,7 @@ fn js_ListDbInstancesForClusterInput(inout w: json.Writer, v: ListDbInstancesFor
     w.end_object()
 }
 
-fn jd_DbInstanceForClusterSummary(d: json.Doc, id: u32) -> DbInstanceForClusterSummary {
+private fn jd_DbInstanceForClusterSummary(d: json.Doc, id: u32) -> DbInstanceForClusterSummary {
     DbInstanceForClusterSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2723,7 +2723,7 @@ fn jd_DbInstanceForClusterSummary(d: json.Doc, id: u32) -> DbInstanceForClusterS
     )
 }
 
-fn jd_CDbInstanceForClusterSummaryList(d: json.Doc, id: u32) -> List[DbInstanceForClusterSummary] {
+private fn jd_CDbInstanceForClusterSummaryList(d: json.Doc, id: u32) -> List[DbInstanceForClusterSummary] {
     let mut out: List[DbInstanceForClusterSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2732,14 +2732,14 @@ fn jd_CDbInstanceForClusterSummaryList(d: json.Doc, id: u32) -> List[DbInstanceF
     out
 }
 
-fn jd_ListDbInstancesForClusterOutput(d: json.Doc, id: u32) -> ListDbInstancesForClusterOutput {
+private fn jd_ListDbInstancesForClusterOutput(d: json.Doc, id: u32) -> ListDbInstancesForClusterOutput {
     ListDbInstancesForClusterOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CDbInstanceForClusterSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListDbParameterGroupsInput(inout w: json.Writer, v: ListDbParameterGroupsInput) {
+private fn js_ListDbParameterGroupsInput(inout w: json.Writer, v: ListDbParameterGroupsInput) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -2758,7 +2758,7 @@ fn js_ListDbParameterGroupsInput(inout w: json.Writer, v: ListDbParameterGroupsI
     w.end_object()
 }
 
-fn jd_DbParameterGroupSummary(d: json.Doc, id: u32) -> DbParameterGroupSummary {
+private fn jd_DbParameterGroupSummary(d: json.Doc, id: u32) -> DbParameterGroupSummary {
     DbParameterGroupSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2767,7 +2767,7 @@ fn jd_DbParameterGroupSummary(d: json.Doc, id: u32) -> DbParameterGroupSummary {
     )
 }
 
-fn jd_CDbParameterGroupSummaryList(d: json.Doc, id: u32) -> List[DbParameterGroupSummary] {
+private fn jd_CDbParameterGroupSummaryList(d: json.Doc, id: u32) -> List[DbParameterGroupSummary] {
     let mut out: List[DbParameterGroupSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2776,21 +2776,21 @@ fn jd_CDbParameterGroupSummaryList(d: json.Doc, id: u32) -> List[DbParameterGrou
     out
 }
 
-fn jd_ListDbParameterGroupsOutput(d: json.Doc, id: u32) -> ListDbParameterGroupsOutput {
+private fn jd_ListDbParameterGroupsOutput(d: json.Doc, id: u32) -> ListDbParameterGroupsOutput {
     ListDbParameterGroupsOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CDbParameterGroupSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn jd_CResponseTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CResponseTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -2802,13 +2802,13 @@ fn jd_CResponseTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CResponseTagMap(d, n)), None => None }
     )
 }
 
-fn js_CDbInstanceIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CDbInstanceIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2816,7 +2816,7 @@ fn js_CDbInstanceIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_RebootDbClusterInput(inout w: json.Writer, v: RebootDbClusterInput) {
+private fn js_RebootDbClusterInput(inout w: json.Writer, v: RebootDbClusterInput) {
     w.begin_object()
     w.key(sys.lit("dbClusterId"))
     w.string(v.db_cluster_id.bytes())
@@ -2830,20 +2830,20 @@ fn js_RebootDbClusterInput(inout w: json.Writer, v: RebootDbClusterInput) {
     w.end_object()
 }
 
-fn jd_RebootDbClusterOutput(d: json.Doc, id: u32) -> RebootDbClusterOutput {
+private fn jd_RebootDbClusterOutput(d: json.Doc, id: u32) -> RebootDbClusterOutput {
     RebootDbClusterOutput(
         match codec.member(d, id, "dbClusterStatus") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_RebootDbInstanceInput(inout w: json.Writer, v: RebootDbInstanceInput) {
+private fn js_RebootDbInstanceInput(inout w: json.Writer, v: RebootDbInstanceInput) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn jd_RebootDbInstanceOutput(d: json.Doc, id: u32) -> RebootDbInstanceOutput {
+private fn jd_RebootDbInstanceOutput(d: json.Doc, id: u32) -> RebootDbInstanceOutput {
     RebootDbInstanceOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2875,7 +2875,7 @@ fn jd_RebootDbInstanceOutput(d: json.Doc, id: u32) -> RebootDbInstanceOutput {
     )
 }
 
-fn js_RestoreFromDbBackupInput(inout w: json.Writer, v: RestoreFromDbBackupInput) {
+private fn js_RestoreFromDbBackupInput(inout w: json.Writer, v: RestoreFromDbBackupInput) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -2975,7 +2975,7 @@ fn js_RestoreFromDbBackupInput(inout w: json.Writer, v: RestoreFromDbBackupInput
     w.end_object()
 }
 
-fn jd_RestoreFromDbBackupOutput(d: json.Doc, id: u32) -> RestoreFromDbBackupOutput {
+private fn jd_RestoreFromDbBackupOutput(d: json.Doc, id: u32) -> RestoreFromDbBackupOutput {
     RestoreFromDbBackupOutput(
         match codec.member(d, id, "restoredDbResourceId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "restoreStatus") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2985,7 +2985,7 @@ fn jd_RestoreFromDbBackupOutput(d: json.Doc, id: u32) -> RestoreFromDbBackupOutp
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -2994,7 +2994,7 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -3002,7 +3002,7 @@ fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -3011,7 +3011,7 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn js_UpdateDbClusterInput(inout w: json.Writer, v: UpdateDbClusterInput) {
+private fn js_UpdateDbClusterInput(inout w: json.Writer, v: UpdateDbClusterInput) {
     w.begin_object()
     w.key(sys.lit("dbClusterId"))
     w.string(v.db_cluster_id.bytes())
@@ -3074,13 +3074,13 @@ fn js_UpdateDbClusterInput(inout w: json.Writer, v: UpdateDbClusterInput) {
     w.end_object()
 }
 
-fn jd_UpdateDbClusterOutput(d: json.Doc, id: u32) -> UpdateDbClusterOutput {
+private fn jd_UpdateDbClusterOutput(d: json.Doc, id: u32) -> UpdateDbClusterOutput {
     UpdateDbClusterOutput(
         match codec.member(d, id, "dbClusterStatus") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_UpdateDbInstanceInput(inout w: json.Writer, v: UpdateDbInstanceInput) {
+private fn js_UpdateDbInstanceInput(inout w: json.Writer, v: UpdateDbInstanceInput) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
@@ -3150,7 +3150,7 @@ fn js_UpdateDbInstanceInput(inout w: json.Writer, v: UpdateDbInstanceInput) {
     w.end_object()
 }
 
-fn jd_UpdateDbInstanceOutput(d: json.Doc, id: u32) -> UpdateDbInstanceOutput {
+private fn jd_UpdateDbInstanceOutput(d: json.Doc, id: u32) -> UpdateDbInstanceOutput {
     UpdateDbInstanceOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -3183,7 +3183,7 @@ fn jd_UpdateDbInstanceOutput(d: json.Doc, id: u32) -> UpdateDbInstanceOutput {
 }
 
 /// Creates a new on-demand backup of a Timestream for InfluxDB resource.
-pub fn create_db_backup(c: Client, input: CreateDbBackupInput) -> Result[CreateDbBackupOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_db_backup(c: Client, input: CreateDbBackupInput) -> Result[CreateDbBackupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDbBackup")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.CreateDbBackup"))
@@ -3199,7 +3199,7 @@ pub fn create_db_backup(c: Client, input: CreateDbBackupInput) -> Result[CreateD
 }
 
 /// Creates a new Timestream for InfluxDB cluster.
-pub fn create_db_cluster(c: Client, input: CreateDbClusterInput) -> Result[CreateDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_db_cluster(c: Client, input: CreateDbClusterInput) -> Result[CreateDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDbCluster")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.CreateDbCluster"))
@@ -3215,7 +3215,7 @@ pub fn create_db_cluster(c: Client, input: CreateDbClusterInput) -> Result[Creat
 }
 
 /// Creates a new Timestream for InfluxDB DB instance.
-pub fn create_db_instance(c: Client, input: CreateDbInstanceInput) -> Result[CreateDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_db_instance(c: Client, input: CreateDbInstanceInput) -> Result[CreateDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDbInstance")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.CreateDbInstance"))
@@ -3231,7 +3231,7 @@ pub fn create_db_instance(c: Client, input: CreateDbInstanceInput) -> Result[Cre
 }
 
 /// Creates a new Timestream for InfluxDB DB parameter group to associate with DB instances.
-pub fn create_db_parameter_group(c: Client, input: CreateDbParameterGroupInput) -> Result[CreateDbParameterGroupOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_db_parameter_group(c: Client, input: CreateDbParameterGroupInput) -> Result[CreateDbParameterGroupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDbParameterGroup")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.CreateDbParameterGroup"))
@@ -3247,7 +3247,7 @@ pub fn create_db_parameter_group(c: Client, input: CreateDbParameterGroupInput) 
 }
 
 /// Deletes a Timestream for InfluxDB backup.
-pub fn delete_db_backup(c: Client, input: DeleteDbBackupInput) -> Result[DeleteDbBackupOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_db_backup(c: Client, input: DeleteDbBackupInput) -> Result[DeleteDbBackupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDbBackup")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.DeleteDbBackup"))
@@ -3263,7 +3263,7 @@ pub fn delete_db_backup(c: Client, input: DeleteDbBackupInput) -> Result[DeleteD
 }
 
 /// Deletes a Timestream for InfluxDB cluster.
-pub fn delete_db_cluster(c: Client, input: DeleteDbClusterInput) -> Result[DeleteDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_db_cluster(c: Client, input: DeleteDbClusterInput) -> Result[DeleteDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDbCluster")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.DeleteDbCluster"))
@@ -3279,7 +3279,7 @@ pub fn delete_db_cluster(c: Client, input: DeleteDbClusterInput) -> Result[Delet
 }
 
 /// Deletes a Timestream for InfluxDB DB instance.
-pub fn delete_db_instance(c: Client, input: DeleteDbInstanceInput) -> Result[DeleteDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_db_instance(c: Client, input: DeleteDbInstanceInput) -> Result[DeleteDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDbInstance")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.DeleteDbInstance"))
@@ -3295,7 +3295,7 @@ pub fn delete_db_instance(c: Client, input: DeleteDbInstanceInput) -> Result[Del
 }
 
 /// Returns information about a specific Timestream for InfluxDB backup.
-pub fn get_db_backup(c: Client, input: GetDbBackupInput) -> Result[GetDbBackupOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_db_backup(c: Client, input: GetDbBackupInput) -> Result[GetDbBackupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDbBackup")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.GetDbBackup"))
@@ -3311,7 +3311,7 @@ pub fn get_db_backup(c: Client, input: GetDbBackupInput) -> Result[GetDbBackupOu
 }
 
 /// Retrieves information about a Timestream for InfluxDB cluster.
-pub fn get_db_cluster(c: Client, input: GetDbClusterInput) -> Result[GetDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_db_cluster(c: Client, input: GetDbClusterInput) -> Result[GetDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDbCluster")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.GetDbCluster"))
@@ -3327,7 +3327,7 @@ pub fn get_db_cluster(c: Client, input: GetDbClusterInput) -> Result[GetDbCluste
 }
 
 /// Returns a Timestream for InfluxDB DB instance.
-pub fn get_db_instance(c: Client, input: GetDbInstanceInput) -> Result[GetDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_db_instance(c: Client, input: GetDbInstanceInput) -> Result[GetDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDbInstance")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.GetDbInstance"))
@@ -3343,7 +3343,7 @@ pub fn get_db_instance(c: Client, input: GetDbInstanceInput) -> Result[GetDbInst
 }
 
 /// Returns a Timestream for InfluxDB DB parameter group.
-pub fn get_db_parameter_group(c: Client, input: GetDbParameterGroupInput) -> Result[GetDbParameterGroupOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_db_parameter_group(c: Client, input: GetDbParameterGroupInput) -> Result[GetDbParameterGroupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDbParameterGroup")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.GetDbParameterGroup"))
@@ -3359,7 +3359,7 @@ pub fn get_db_parameter_group(c: Client, input: GetDbParameterGroupInput) -> Res
 }
 
 /// Returns a list of Timestream for InfluxDB backups.
-pub fn list_db_backups(c: Client, input: ListDbBackupsInput) -> Result[ListDbBackupsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_db_backups(c: Client, input: ListDbBackupsInput) -> Result[ListDbBackupsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDbBackups")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.ListDbBackups"))
@@ -3375,7 +3375,7 @@ pub fn list_db_backups(c: Client, input: ListDbBackupsInput) -> Result[ListDbBac
 }
 
 /// Every page of `list_db_backups`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_db_backups_pages(c: Client, input: ListDbBackupsInput, max_pages: usize) -> Result[List[ListDbBackupsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_db_backups_pages(c: Client, input: ListDbBackupsInput, max_pages: usize) -> Result[List[ListDbBackupsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDbBackupsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3398,7 +3398,7 @@ pub fn list_db_backups_pages(c: Client, input: ListDbBackupsInput, max_pages: us
 }
 
 /// Returns a list of Timestream for InfluxDB DB clusters.
-pub fn list_db_clusters(c: Client, input: ListDbClustersInput) -> Result[ListDbClustersOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_db_clusters(c: Client, input: ListDbClustersInput) -> Result[ListDbClustersOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDbClusters")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.ListDbClusters"))
@@ -3414,7 +3414,7 @@ pub fn list_db_clusters(c: Client, input: ListDbClustersInput) -> Result[ListDbC
 }
 
 /// Every page of `list_db_clusters`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_db_clusters_pages(c: Client, input: ListDbClustersInput, max_pages: usize) -> Result[List[ListDbClustersOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_db_clusters_pages(c: Client, input: ListDbClustersInput, max_pages: usize) -> Result[List[ListDbClustersOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDbClustersOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3437,7 +3437,7 @@ pub fn list_db_clusters_pages(c: Client, input: ListDbClustersInput, max_pages: 
 }
 
 /// Returns a list of Timestream for InfluxDB DB instances.
-pub fn list_db_instances(c: Client, input: ListDbInstancesInput) -> Result[ListDbInstancesOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_db_instances(c: Client, input: ListDbInstancesInput) -> Result[ListDbInstancesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDbInstances")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.ListDbInstances"))
@@ -3453,7 +3453,7 @@ pub fn list_db_instances(c: Client, input: ListDbInstancesInput) -> Result[ListD
 }
 
 /// Every page of `list_db_instances`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_db_instances_pages(c: Client, input: ListDbInstancesInput, max_pages: usize) -> Result[List[ListDbInstancesOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_db_instances_pages(c: Client, input: ListDbInstancesInput, max_pages: usize) -> Result[List[ListDbInstancesOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDbInstancesOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3476,7 +3476,7 @@ pub fn list_db_instances_pages(c: Client, input: ListDbInstancesInput, max_pages
 }
 
 /// Returns a list of Timestream for InfluxDB clusters.
-pub fn list_db_instances_for_cluster(c: Client, input: ListDbInstancesForClusterInput) -> Result[ListDbInstancesForClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_db_instances_for_cluster(c: Client, input: ListDbInstancesForClusterInput) -> Result[ListDbInstancesForClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDbInstancesForCluster")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.ListDbInstancesForCluster"))
@@ -3492,7 +3492,7 @@ pub fn list_db_instances_for_cluster(c: Client, input: ListDbInstancesForCluster
 }
 
 /// Every page of `list_db_instances_for_cluster`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_db_instances_for_cluster_pages(c: Client, input: ListDbInstancesForClusterInput, max_pages: usize) -> Result[List[ListDbInstancesForClusterOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_db_instances_for_cluster_pages(c: Client, input: ListDbInstancesForClusterInput, max_pages: usize) -> Result[List[ListDbInstancesForClusterOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDbInstancesForClusterOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3515,7 +3515,7 @@ pub fn list_db_instances_for_cluster_pages(c: Client, input: ListDbInstancesForC
 }
 
 /// Returns a list of Timestream for InfluxDB DB parameter groups.
-pub fn list_db_parameter_groups(c: Client, input: ListDbParameterGroupsInput) -> Result[ListDbParameterGroupsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_db_parameter_groups(c: Client, input: ListDbParameterGroupsInput) -> Result[ListDbParameterGroupsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDbParameterGroups")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.ListDbParameterGroups"))
@@ -3531,7 +3531,7 @@ pub fn list_db_parameter_groups(c: Client, input: ListDbParameterGroupsInput) ->
 }
 
 /// Every page of `list_db_parameter_groups`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_db_parameter_groups_pages(c: Client, input: ListDbParameterGroupsInput, max_pages: usize) -> Result[List[ListDbParameterGroupsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_db_parameter_groups_pages(c: Client, input: ListDbParameterGroupsInput, max_pages: usize) -> Result[List[ListDbParameterGroupsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDbParameterGroupsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3554,7 +3554,7 @@ pub fn list_db_parameter_groups_pages(c: Client, input: ListDbParameterGroupsInp
 }
 
 /// A list of tags applied to the resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.ListTagsForResource"))
@@ -3570,7 +3570,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Reboots a Timestream for InfluxDB cluster.
-pub fn reboot_db_cluster(c: Client, input: RebootDbClusterInput) -> Result[RebootDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn reboot_db_cluster(c: Client, input: RebootDbClusterInput) -> Result[RebootDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RebootDbCluster")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.RebootDbCluster"))
@@ -3586,7 +3586,7 @@ pub fn reboot_db_cluster(c: Client, input: RebootDbClusterInput) -> Result[Reboo
 }
 
 /// Reboots a Timestream for InfluxDB instance.
-pub fn reboot_db_instance(c: Client, input: RebootDbInstanceInput) -> Result[RebootDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
+fn reboot_db_instance(c: Client, input: RebootDbInstanceInput) -> Result[RebootDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RebootDbInstance")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.RebootDbInstance"))
@@ -3602,7 +3602,7 @@ pub fn reboot_db_instance(c: Client, input: RebootDbInstanceInput) -> Result[Reb
 }
 
 /// Restores a Timestream for InfluxDB resource from a backup.
-pub fn restore_from_db_backup(c: Client, input: RestoreFromDbBackupInput) -> Result[RestoreFromDbBackupOutput, client.Error] uses net, io, clock, threads, fs {
+fn restore_from_db_backup(c: Client, input: RestoreFromDbBackupInput) -> Result[RestoreFromDbBackupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RestoreFromDbBackup")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.RestoreFromDbBackup"))
@@ -3618,7 +3618,7 @@ pub fn restore_from_db_backup(c: Client, input: RestoreFromDbBackupInput) -> Res
 }
 
 /// Tags are composed of a Key/Value pairs.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.TagResource"))
@@ -3631,7 +3631,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.E
 }
 
 /// Removes the tag from the specified resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.UntagResource"))
@@ -3644,7 +3644,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), clie
 }
 
 /// Updates a Timestream for InfluxDB cluster.
-pub fn update_db_cluster(c: Client, input: UpdateDbClusterInput) -> Result[UpdateDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_db_cluster(c: Client, input: UpdateDbClusterInput) -> Result[UpdateDbClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateDbCluster")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.UpdateDbCluster"))
@@ -3660,7 +3660,7 @@ pub fn update_db_cluster(c: Client, input: UpdateDbClusterInput) -> Result[Updat
 }
 
 /// Updates a Timestream for InfluxDB DB instance.
-pub fn update_db_instance(c: Client, input: UpdateDbInstanceInput) -> Result[UpdateDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_db_instance(c: Client, input: UpdateDbInstanceInput) -> Result[UpdateDbInstanceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateDbInstance")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonTimestreamInfluxDB.UpdateDbInstance"))
@@ -3675,4 +3675,4 @@ pub fn update_db_instance(c: Client, input: UpdateDbInstanceInput) -> Result[Upd
     Ok(jd_UpdateDbInstanceOutput(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://timestream-influxdb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://timestream-influxdb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://timestream-influxdb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://timestream-influxdb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://timestream-influxdb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://timestream-influxdb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://timestream-influxdb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://timestream-influxdb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

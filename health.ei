@@ -15,554 +15,554 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Health client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Health"), String.from("health"), client.AwsJson1_1, String.from("2016-08-04"), rules, String.from("AWSHealth_20160804"), false)))
 }
 
 /// A resource tag key to configure for Health event tracking.
-pub type ConfigureTagsTagKey = { key: String, enabled_for_event_bridge: bool }
+type ConfigureTagsTagKey = { key: String, enabled_for_event_bridge: bool }
 
-pub type ConfigureTagsRequest = { tag_keys: List[ConfigureTagsTagKey] }
+type ConfigureTagsRequest = { tag_keys: List[ConfigureTagsTagKey] }
 
 /// A resource tag key configured for Health event tracking.
-pub type ResourceTagKey = { key: Option[String], enabled_for_event_bridge: bool, status: Option[String] }
+type ResourceTagKey = { key: Option[String], enabled_for_event_bridge: bool, status: Option[String] }
 
-pub type ConfigureTagsResponse = { configured_tag_keys: Option[List[ResourceTagKey]] }
+type ConfigureTagsResponse = { configured_tag_keys: Option[List[ResourceTagKey]] }
 
 /// A tag key configured for an organization.
-pub type TagKeyForOrganization = { key: String, enabled_for_event_bridge: bool }
+type TagKeyForOrganization = { key: String, enabled_for_event_bridge: bool }
 
-pub type ConfigureTagsForOrganizationRequest = { tag_keys: List[TagKeyForOrganization] }
+type ConfigureTagsForOrganizationRequest = { tag_keys: List[TagKeyForOrganization] }
 
 /// A tag key configured for Health event tracking across an organization.
-pub type OrganizationTagKey = { key: Option[String], enabled_for_event_bridge: bool, status: Option[String] }
+type OrganizationTagKey = { key: Option[String], enabled_for_event_bridge: bool, status: Option[String] }
 
-pub type ConfigureTagsForOrganizationResponse = { configured_tag_keys: Option[List[OrganizationTagKey]] }
+type ConfigureTagsForOrganizationResponse = { configured_tag_keys: Option[List[OrganizationTagKey]] }
 
 /// A filter for narrowing down affected accounts in an organization event.
-pub type AffectedAccountFilter = { event_arn: Option[String], tags: Option[Map[String, List[String]]] }
+type AffectedAccountFilter = { event_arn: Option[String], tags: Option[Map[String, List[String]]] }
 
-pub type DescribeAffectedAccountsForOrganizationRequest = { event_arn: String, next_token: Option[String], max_results: Option[i32], filter: Option[AffectedAccountFilter] }
+type DescribeAffectedAccountsForOrganizationRequest = { event_arn: String, next_token: Option[String], max_results: Option[i32], filter: Option[AffectedAccountFilter] }
 
 /// An entity representing an affected account, including its account ID and associated tags.
-pub type AccountEntity = { account_id: Option[String], account_tags: Option[Map[String, String]] }
+type AccountEntity = { account_id: Option[String], account_tags: Option[Map[String, String]] }
 
-pub type DescribeAffectedAccountsForOrganizationResponse = { affected_accounts: Option[List[String]], affected_account_entities: Option[List[AccountEntity]], event_scope_code: Option[String], next_token: Option[String] }
+type DescribeAffectedAccountsForOrganizationResponse = { affected_accounts: Option[List[String]], affected_account_entities: Option[List[AccountEntity]], event_scope_code: Option[String], next_token: Option[String] }
 
 /// A range of dates and times that is used by the EventFilter and EntityFilter objects.
-pub type DateTimeRange = { from: Option[time.Timestamp], to: Option[time.Timestamp] }
+type DateTimeRange = { from: Option[time.Timestamp], to: Option[time.Timestamp] }
 
 /// The values to use to filter results from the DescribeAffectedEntities operation.
-pub type EntityFilter = { event_arns: List[String], entity_arns: Option[List[String]], entity_values: Option[List[String]], last_updated_times: Option[List[DateTimeRange]], tags: Option[Map[String, List[String]]], status_codes: Option[List[String]] }
+type EntityFilter = { event_arns: List[String], entity_arns: Option[List[String]], entity_values: Option[List[String]], last_updated_times: Option[List[DateTimeRange]], tags: Option[Map[String, List[String]]], status_codes: Option[List[String]] }
 
-pub type DescribeAffectedEntitiesRequest = { filter: EntityFilter, locale: Option[String], next_token: Option[String], max_results: Option[i32] }
+type DescribeAffectedEntitiesRequest = { filter: EntityFilter, locale: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Information about an entity that is affected by a Health event.
-pub type AffectedEntity = { entity_arn: Option[String], event_arn: Option[String], entity_value: Option[String], entity_url: Option[String], aws_account_id: Option[String], last_updated_time: Option[time.Timestamp], status_code: Option[String], resource_tags: Option[Map[String, String]], account_tags: Option[Map[String, String]], entity_metadata: Option[Map[String, String]] }
+type AffectedEntity = { entity_arn: Option[String], event_arn: Option[String], entity_value: Option[String], entity_url: Option[String], aws_account_id: Option[String], last_updated_time: Option[time.Timestamp], status_code: Option[String], resource_tags: Option[Map[String, String]], account_tags: Option[Map[String, String]], entity_metadata: Option[Map[String, String]] }
 
-pub type DescribeAffectedEntitiesResponse = { entities: Option[List[AffectedEntity]], next_token: Option[String] }
+type DescribeAffectedEntitiesResponse = { entities: Option[List[AffectedEntity]], next_token: Option[String] }
 
 /// The values used to filter results from the DescribeEventDetailsForOrganization and DescribeAffectedEntitiesForOrganization operations.
-pub type EventAccountFilter = { event_arn: String, aws_account_id: Option[String] }
+type EventAccountFilter = { event_arn: String, aws_account_id: Option[String] }
 
 /// A JSON set of elements including the awsAccountId, eventArn and a set of statusCodes.
-pub type EntityAccountFilter = { event_arn: String, aws_account_id: Option[String], status_codes: Option[List[String]], tags: Option[Map[String, List[String]]] }
+type EntityAccountFilter = { event_arn: String, aws_account_id: Option[String], status_codes: Option[List[String]], tags: Option[Map[String, List[String]]] }
 
-pub type DescribeAffectedEntitiesForOrganizationRequest = { organization_entity_filters: Option[List[EventAccountFilter]], locale: Option[String], next_token: Option[String], max_results: Option[i32], organization_entity_account_filters: Option[List[EntityAccountFilter]] }
+type DescribeAffectedEntitiesForOrganizationRequest = { organization_entity_filters: Option[List[EventAccountFilter]], locale: Option[String], next_token: Option[String], max_results: Option[i32], organization_entity_account_filters: Option[List[EntityAccountFilter]] }
 
 /// Error information returned when a DescribeAffectedEntitiesForOrganization operation can't find or process a specific entity.
-pub type OrganizationAffectedEntitiesErrorItem = { aws_account_id: Option[String], event_arn: Option[String], error_name: Option[String], error_message: Option[String] }
+type OrganizationAffectedEntitiesErrorItem = { aws_account_id: Option[String], event_arn: Option[String], error_name: Option[String], error_message: Option[String] }
 
-pub type DescribeAffectedEntitiesForOrganizationResponse = { entities: Option[List[AffectedEntity]], failed_set: Option[List[OrganizationAffectedEntitiesErrorItem]], next_token: Option[String] }
+type DescribeAffectedEntitiesForOrganizationResponse = { entities: Option[List[AffectedEntity]], failed_set: Option[List[OrganizationAffectedEntitiesErrorItem]], next_token: Option[String] }
 
 /// A filter for narrowing down the entity aggregates returned by DescribeEntityAggregates.
-pub type EntityAggregateFilter = { tags: Option[Map[String, List[String]]] }
+type EntityAggregateFilter = { tags: Option[Map[String, List[String]]] }
 
-pub type DescribeEntityAggregatesRequest = { event_arns: Option[List[String]], filter: Option[EntityAggregateFilter] }
+type DescribeEntityAggregatesRequest = { event_arns: Option[List[String]], filter: Option[EntityAggregateFilter] }
 
 /// The number of entities that are affected by one or more events.
-pub type EntityAggregate = { event_arn: Option[String], count: i32, statuses: Option[Map[String, i32]] }
+type EntityAggregate = { event_arn: Option[String], count: i32, statuses: Option[Map[String, i32]] }
 
-pub type DescribeEntityAggregatesResponse = { entity_aggregates: Option[List[EntityAggregate]] }
+type DescribeEntityAggregatesResponse = { entity_aggregates: Option[List[EntityAggregate]] }
 
 /// A filter for narrowing down the entity aggregates returned by DescribeEntityAggregatesForOrganization.
-pub type OrganizationEntityAggregateFilter = { tags: Option[Map[String, List[String]]] }
+type OrganizationEntityAggregateFilter = { tags: Option[Map[String, List[String]]] }
 
-pub type DescribeEntityAggregatesForOrganizationRequest = { event_arns: List[String], aws_account_ids: Option[List[String]], filter: Option[OrganizationEntityAggregateFilter] }
+type DescribeEntityAggregatesForOrganizationRequest = { event_arns: List[String], aws_account_ids: Option[List[String]], filter: Option[OrganizationEntityAggregateFilter] }
 
 /// The number of entities in an account that are impacted by a specific event aggregated by the entity status codes.
-pub type AccountEntityAggregate = { account_id: Option[String], count: i32, statuses: Option[Map[String, i32]] }
+type AccountEntityAggregate = { account_id: Option[String], count: i32, statuses: Option[Map[String, i32]] }
 
 /// The aggregate results of entities affected by the specified event in your organization.
-pub type OrganizationEntityAggregate = { event_arn: Option[String], count: i32, statuses: Option[Map[String, i32]], accounts: Option[List[AccountEntityAggregate]] }
+type OrganizationEntityAggregate = { event_arn: Option[String], count: i32, statuses: Option[Map[String, i32]], accounts: Option[List[AccountEntityAggregate]] }
 
-pub type DescribeEntityAggregatesForOrganizationResponse = { organization_entity_aggregates: Option[List[OrganizationEntityAggregate]] }
+type DescribeEntityAggregatesForOrganizationResponse = { organization_entity_aggregates: Option[List[OrganizationEntityAggregate]] }
 
 /// The values to use to filter results from the DescribeEvents and DescribeEventAggregates operations.
-pub type EventFilter = { actionabilities: Option[List[String]], event_arns: Option[List[String]], event_type_codes: Option[List[String]], services: Option[List[String]], regions: Option[List[String]], availability_zones: Option[List[String]], start_times: Option[List[DateTimeRange]], end_times: Option[List[DateTimeRange]], last_updated_times: Option[List[DateTimeRange]], entity_arns: Option[List[String]], entity_values: Option[List[String]], event_type_categories: Option[List[String]], tags: Option[Map[String, List[String]]], event_status_codes: Option[List[String]], personas: Option[List[String]] }
+type EventFilter = { actionabilities: Option[List[String]], event_arns: Option[List[String]], event_type_codes: Option[List[String]], services: Option[List[String]], regions: Option[List[String]], availability_zones: Option[List[String]], start_times: Option[List[DateTimeRange]], end_times: Option[List[DateTimeRange]], last_updated_times: Option[List[DateTimeRange]], entity_arns: Option[List[String]], entity_values: Option[List[String]], event_type_categories: Option[List[String]], tags: Option[Map[String, List[String]]], event_status_codes: Option[List[String]], personas: Option[List[String]] }
 
-pub type DescribeEventAggregatesRequest = { filter: Option[EventFilter], aggregate_field: String, max_results: Option[i32], next_token: Option[String] }
+type DescribeEventAggregatesRequest = { filter: Option[EventFilter], aggregate_field: String, max_results: Option[i32], next_token: Option[String] }
 
 /// The number of events of each issue type.
-pub type EventAggregate = { aggregate_value: Option[String], count: i32 }
+type EventAggregate = { aggregate_value: Option[String], count: i32 }
 
-pub type DescribeEventAggregatesResponse = { event_aggregates: Option[List[EventAggregate]], next_token: Option[String] }
+type DescribeEventAggregatesResponse = { event_aggregates: Option[List[EventAggregate]], next_token: Option[String] }
 
-pub type DescribeEventDetailsRequest = { event_arns: List[String], locale: Option[String] }
+type DescribeEventDetailsRequest = { event_arns: List[String], locale: Option[String] }
 
 /// Summary information about an Health event.
-pub type Event = { arn: Option[String], service: Option[String], event_type_code: Option[String], event_type_category: Option[String], region: Option[String], availability_zone: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], status_code: Option[String], event_scope_code: Option[String], actionability: Option[String], personas: Option[List[String]] }
+type Event = { arn: Option[String], service: Option[String], event_type_code: Option[String], event_type_category: Option[String], region: Option[String], availability_zone: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], status_code: Option[String], event_scope_code: Option[String], actionability: Option[String], personas: Option[List[String]] }
 
 /// The detailed description of the event.
-pub type EventDescription = { latest_description: Option[String] }
+type EventDescription = { latest_description: Option[String] }
 
 /// Detailed information about an event.
-pub type EventDetails = { event: Option[Event], event_description: Option[EventDescription], event_metadata: Option[Map[String, String]] }
+type EventDetails = { event: Option[Event], event_description: Option[EventDescription], event_metadata: Option[Map[String, String]] }
 
 /// Error information returned when a DescribeEventDetails operation can't find a specified event.
-pub type EventDetailsErrorItem = { event_arn: Option[String], error_name: Option[String], error_message: Option[String] }
+type EventDetailsErrorItem = { event_arn: Option[String], error_name: Option[String], error_message: Option[String] }
 
-pub type DescribeEventDetailsResponse = { successful_set: Option[List[EventDetails]], failed_set: Option[List[EventDetailsErrorItem]] }
+type DescribeEventDetailsResponse = { successful_set: Option[List[EventDetails]], failed_set: Option[List[EventDetailsErrorItem]] }
 
-pub type DescribeEventDetailsForOrganizationRequest = { organization_event_detail_filters: List[EventAccountFilter], locale: Option[String] }
+type DescribeEventDetailsForOrganizationRequest = { organization_event_detail_filters: List[EventAccountFilter], locale: Option[String] }
 
 /// Detailed information about an event.
-pub type OrganizationEventDetails = { aws_account_id: Option[String], event: Option[Event], event_description: Option[EventDescription], event_metadata: Option[Map[String, String]] }
+type OrganizationEventDetails = { aws_account_id: Option[String], event: Option[Event], event_description: Option[EventDescription], event_metadata: Option[Map[String, String]] }
 
 /// Error information returned when a DescribeEventDetailsForOrganization operation can't find a specified event.
-pub type OrganizationEventDetailsErrorItem = { aws_account_id: Option[String], event_arn: Option[String], error_name: Option[String], error_message: Option[String] }
+type OrganizationEventDetailsErrorItem = { aws_account_id: Option[String], event_arn: Option[String], error_name: Option[String], error_message: Option[String] }
 
-pub type DescribeEventDetailsForOrganizationResponse = { successful_set: Option[List[OrganizationEventDetails]], failed_set: Option[List[OrganizationEventDetailsErrorItem]] }
+type DescribeEventDetailsForOrganizationResponse = { successful_set: Option[List[OrganizationEventDetails]], failed_set: Option[List[OrganizationEventDetailsErrorItem]] }
 
 /// The values to use to filter results from the DescribeEventTypes operation.
-pub type EventTypeFilter = { event_type_codes: Option[List[String]], services: Option[List[String]], event_type_categories: Option[List[String]], actionabilities: Option[List[String]], personas: Option[List[String]] }
+type EventTypeFilter = { event_type_codes: Option[List[String]], services: Option[List[String]], event_type_categories: Option[List[String]], actionabilities: Option[List[String]], personas: Option[List[String]] }
 
-pub type DescribeEventTypesRequest = { filter: Option[EventTypeFilter], locale: Option[String], next_token: Option[String], max_results: Option[i32] }
+type DescribeEventTypesRequest = { filter: Option[EventTypeFilter], locale: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Contains the metadata about a type of event that is reported by Health.
-pub type EventType = { service: Option[String], code: Option[String], category: Option[String], actionability: Option[String], personas: Option[List[String]] }
+type EventType = { service: Option[String], code: Option[String], category: Option[String], actionability: Option[String], personas: Option[List[String]] }
 
-pub type DescribeEventTypesResponse = { event_types: Option[List[EventType]], next_token: Option[String] }
+type DescribeEventTypesResponse = { event_types: Option[List[EventType]], next_token: Option[String] }
 
-pub type DescribeEventsRequest = { filter: Option[EventFilter], next_token: Option[String], max_results: Option[i32], locale: Option[String] }
+type DescribeEventsRequest = { filter: Option[EventFilter], next_token: Option[String], max_results: Option[i32], locale: Option[String] }
 
-pub type DescribeEventsResponse = { events: Option[List[Event]], next_token: Option[String] }
+type DescribeEventsResponse = { events: Option[List[Event]], next_token: Option[String] }
 
 /// The values to filter results from the DescribeEventsForOrganization operation.
-pub type OrganizationEventFilter = { actionabilities: Option[List[String]], event_type_codes: Option[List[String]], aws_account_ids: Option[List[String]], services: Option[List[String]], regions: Option[List[String]], start_time: Option[DateTimeRange], end_time: Option[DateTimeRange], last_updated_time: Option[DateTimeRange], entity_arns: Option[List[String]], entity_values: Option[List[String]], event_type_categories: Option[List[String]], event_status_codes: Option[List[String]], personas: Option[List[String]], tags: Option[Map[String, List[String]]] }
+type OrganizationEventFilter = { actionabilities: Option[List[String]], event_type_codes: Option[List[String]], aws_account_ids: Option[List[String]], services: Option[List[String]], regions: Option[List[String]], start_time: Option[DateTimeRange], end_time: Option[DateTimeRange], last_updated_time: Option[DateTimeRange], entity_arns: Option[List[String]], entity_values: Option[List[String]], event_type_categories: Option[List[String]], event_status_codes: Option[List[String]], personas: Option[List[String]], tags: Option[Map[String, List[String]]] }
 
-pub type DescribeEventsForOrganizationRequest = { filter: Option[OrganizationEventFilter], next_token: Option[String], max_results: Option[i32], locale: Option[String] }
+type DescribeEventsForOrganizationRequest = { filter: Option[OrganizationEventFilter], next_token: Option[String], max_results: Option[i32], locale: Option[String] }
 
 /// Summary information about an event, returned by the DescribeEventsForOrganization operation.
-pub type OrganizationEvent = { arn: Option[String], service: Option[String], event_type_code: Option[String], event_type_category: Option[String], event_scope_code: Option[String], region: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], status_code: Option[String], actionability: Option[String], personas: Option[List[String]] }
+type OrganizationEvent = { arn: Option[String], service: Option[String], event_type_code: Option[String], event_type_category: Option[String], event_scope_code: Option[String], region: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], status_code: Option[String], actionability: Option[String], personas: Option[List[String]] }
 
-pub type DescribeEventsForOrganizationResponse = { events: Option[List[OrganizationEvent]], next_token: Option[String] }
+type DescribeEventsForOrganizationResponse = { events: Option[List[OrganizationEvent]], next_token: Option[String] }
 
-pub type DescribeHealthServiceStatusForOrganizationResponse = { health_service_access_status_for_organization: Option[String] }
+type DescribeHealthServiceStatusForOrganizationResponse = { health_service_access_status_for_organization: Option[String] }
 
 /// A filter for narrowing down service lifecycle results.
-pub type ServiceLifecycleFilter = { service: Option[String] }
+type ServiceLifecycleFilter = { service: Option[String] }
 
-pub type DescribeServiceLifecycleRequest = { filter: Option[ServiceLifecycleFilter], next_token: Option[String], max_results: Option[i32] }
+type DescribeServiceLifecycleRequest = { filter: Option[ServiceLifecycleFilter], next_token: Option[String], max_results: Option[i32] }
 
 /// A lifecycle event for an Amazon Web Services service version, such as end-of-support or end-of-life.
-pub type LifecycleEvent = { lifecycle_event_type: Option[String], date: Option[time.Timestamp], regions: Option[List[String]], impact_risks: Option[List[String]], description: Option[String] }
+type LifecycleEvent = { lifecycle_event_type: Option[String], date: Option[time.Timestamp], regions: Option[List[String]], impact_risks: Option[List[String]], description: Option[String] }
 
 /// Contains lifecycle information for an Amazon Web Services service version, including lifecycle events and version recommendations.
-pub type ServiceLifecycle = { service: Option[String], version: Option[String], title: Option[String], recommended_version: Option[String], lifecycle_events: Option[List[LifecycleEvent]] }
+type ServiceLifecycle = { service: Option[String], version: Option[String], title: Option[String], recommended_version: Option[String], lifecycle_events: Option[List[LifecycleEvent]] }
 
-pub type DescribeServiceLifecycleResponse = { service_lifecycles: Option[List[ServiceLifecycle]], next_token: Option[String] }
+type DescribeServiceLifecycleResponse = { service_lifecycles: Option[List[ServiceLifecycle]], next_token: Option[String] }
 
-pub type DescribeTagKeysResponse = { keys: Option[List[ResourceTagKey]] }
+type DescribeTagKeysResponse = { keys: Option[List[ResourceTagKey]] }
 
-pub type DescribeTagKeysForOrganizationResponse = { keys: Option[List[OrganizationTagKey]] }
+type DescribeTagKeysForOrganizationResponse = { keys: Option[List[OrganizationTagKey]] }
 
-pub type DescribeTagsRequest = { next_token: Option[String], max_results: Option[i32] }
+type DescribeTagsRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// A tag key-value pair associated with a resource in an account.
-pub type AccountTag = { key: Option[String], value: Option[String], type_: Option[String] }
+type AccountTag = { key: Option[String], value: Option[String], type_: Option[String] }
 
-pub type DescribeTagsResponse = { tags: Option[List[AccountTag]], next_token: Option[String] }
+type DescribeTagsResponse = { tags: Option[List[AccountTag]], next_token: Option[String] }
 
 /// A filter for narrowing down the tags returned by DescribeTagsForOrganization.
-pub type DescribeTagsForOrganizationFilter = { tag_types: Option[List[String]] }
+type DescribeTagsForOrganizationFilter = { tag_types: Option[List[String]] }
 
-pub type DescribeTagsForOrganizationRequest = { filter: Option[DescribeTagsForOrganizationFilter], next_token: Option[String], max_results: Option[i32] }
+type DescribeTagsForOrganizationRequest = { filter: Option[DescribeTagsForOrganizationFilter], next_token: Option[String], max_results: Option[i32] }
 
 /// A tag key-value pair associated with a resource across an organization.
-pub type OrganizationTag = { key: Option[String], value: Option[String], type_: Option[String] }
+type OrganizationTag = { key: Option[String], value: Option[String], type_: Option[String] }
 
-pub type DescribeTagsForOrganizationResponse = { tags: Option[List[OrganizationTag]], next_token: Option[String] }
+type DescribeTagsForOrganizationResponse = { tags: Option[List[OrganizationTag]], next_token: Option[String] }
 
-pub type DescribeTagsOnboardingStatusResponse = { status: Option[String] }
+type DescribeTagsOnboardingStatusResponse = { status: Option[String] }
 
-pub type DescribeTagsOnboardingStatusForOrganizationResponse = { status: Option[String] }
+type DescribeTagsOnboardingStatusForOrganizationResponse = { status: Option[String] }
 
 /// A ConfigureTagsTagKey with its required members, the others unset.
-pub fn new_configure_tags_tag_key(key: String) -> ConfigureTagsTagKey { ConfigureTagsTagKey(key, false) }
+fn new_configure_tags_tag_key(key: String) -> ConfigureTagsTagKey { ConfigureTagsTagKey(key, false) }
 
-fn zero_ConfigureTagsTagKey() -> ConfigureTagsTagKey { ConfigureTagsTagKey(String.from(""), false) }
+private fn zero_ConfigureTagsTagKey() -> ConfigureTagsTagKey { ConfigureTagsTagKey(String.from(""), false) }
 
 /// A ConfigureTagsRequest with its required members, the others unset.
-pub fn new_configure_tags_request() -> ConfigureTagsRequest { ConfigureTagsRequest(List.new()) }
+fn new_configure_tags_request() -> ConfigureTagsRequest { ConfigureTagsRequest(List.new()) }
 
-fn zero_ConfigureTagsRequest() -> ConfigureTagsRequest { ConfigureTagsRequest(List.new()) }
+private fn zero_ConfigureTagsRequest() -> ConfigureTagsRequest { ConfigureTagsRequest(List.new()) }
 
 /// A ResourceTagKey with its required members, the others unset.
-pub fn new_resource_tag_key() -> ResourceTagKey { ResourceTagKey(None, false, None) }
+fn new_resource_tag_key() -> ResourceTagKey { ResourceTagKey(None, false, None) }
 
-fn zero_ResourceTagKey() -> ResourceTagKey { ResourceTagKey(None, false, None) }
+private fn zero_ResourceTagKey() -> ResourceTagKey { ResourceTagKey(None, false, None) }
 
 /// A ConfigureTagsResponse with its required members, the others unset.
-pub fn new_configure_tags_response() -> ConfigureTagsResponse { ConfigureTagsResponse(None) }
+fn new_configure_tags_response() -> ConfigureTagsResponse { ConfigureTagsResponse(None) }
 
-fn zero_ConfigureTagsResponse() -> ConfigureTagsResponse { ConfigureTagsResponse(None) }
+private fn zero_ConfigureTagsResponse() -> ConfigureTagsResponse { ConfigureTagsResponse(None) }
 
 /// A TagKeyForOrganization with its required members, the others unset.
-pub fn new_tag_key_for_organization(key: String) -> TagKeyForOrganization { TagKeyForOrganization(key, false) }
+fn new_tag_key_for_organization(key: String) -> TagKeyForOrganization { TagKeyForOrganization(key, false) }
 
-fn zero_TagKeyForOrganization() -> TagKeyForOrganization { TagKeyForOrganization(String.from(""), false) }
+private fn zero_TagKeyForOrganization() -> TagKeyForOrganization { TagKeyForOrganization(String.from(""), false) }
 
 /// A ConfigureTagsForOrganizationRequest with its required members, the others unset.
-pub fn new_configure_tags_for_organization_request() -> ConfigureTagsForOrganizationRequest { ConfigureTagsForOrganizationRequest(List.new()) }
+fn new_configure_tags_for_organization_request() -> ConfigureTagsForOrganizationRequest { ConfigureTagsForOrganizationRequest(List.new()) }
 
-fn zero_ConfigureTagsForOrganizationRequest() -> ConfigureTagsForOrganizationRequest { ConfigureTagsForOrganizationRequest(List.new()) }
+private fn zero_ConfigureTagsForOrganizationRequest() -> ConfigureTagsForOrganizationRequest { ConfigureTagsForOrganizationRequest(List.new()) }
 
 /// A OrganizationTagKey with its required members, the others unset.
-pub fn new_organization_tag_key() -> OrganizationTagKey { OrganizationTagKey(None, false, None) }
+fn new_organization_tag_key() -> OrganizationTagKey { OrganizationTagKey(None, false, None) }
 
-fn zero_OrganizationTagKey() -> OrganizationTagKey { OrganizationTagKey(None, false, None) }
+private fn zero_OrganizationTagKey() -> OrganizationTagKey { OrganizationTagKey(None, false, None) }
 
 /// A ConfigureTagsForOrganizationResponse with its required members, the others unset.
-pub fn new_configure_tags_for_organization_response() -> ConfigureTagsForOrganizationResponse { ConfigureTagsForOrganizationResponse(None) }
+fn new_configure_tags_for_organization_response() -> ConfigureTagsForOrganizationResponse { ConfigureTagsForOrganizationResponse(None) }
 
-fn zero_ConfigureTagsForOrganizationResponse() -> ConfigureTagsForOrganizationResponse { ConfigureTagsForOrganizationResponse(None) }
+private fn zero_ConfigureTagsForOrganizationResponse() -> ConfigureTagsForOrganizationResponse { ConfigureTagsForOrganizationResponse(None) }
 
 /// A AffectedAccountFilter with its required members, the others unset.
-pub fn new_affected_account_filter() -> AffectedAccountFilter { AffectedAccountFilter(None, None) }
+fn new_affected_account_filter() -> AffectedAccountFilter { AffectedAccountFilter(None, None) }
 
-fn zero_AffectedAccountFilter() -> AffectedAccountFilter { AffectedAccountFilter(None, None) }
+private fn zero_AffectedAccountFilter() -> AffectedAccountFilter { AffectedAccountFilter(None, None) }
 
 /// A DescribeAffectedAccountsForOrganizationRequest with its required members, the others unset.
-pub fn new_describe_affected_accounts_for_organization_request(event_arn: String) -> DescribeAffectedAccountsForOrganizationRequest { DescribeAffectedAccountsForOrganizationRequest(event_arn, None, None, None) }
+fn new_describe_affected_accounts_for_organization_request(event_arn: String) -> DescribeAffectedAccountsForOrganizationRequest { DescribeAffectedAccountsForOrganizationRequest(event_arn, None, None, None) }
 
-fn zero_DescribeAffectedAccountsForOrganizationRequest() -> DescribeAffectedAccountsForOrganizationRequest { DescribeAffectedAccountsForOrganizationRequest(String.from(""), None, None, None) }
+private fn zero_DescribeAffectedAccountsForOrganizationRequest() -> DescribeAffectedAccountsForOrganizationRequest { DescribeAffectedAccountsForOrganizationRequest(String.from(""), None, None, None) }
 
 /// A AccountEntity with its required members, the others unset.
-pub fn new_account_entity() -> AccountEntity { AccountEntity(None, None) }
+fn new_account_entity() -> AccountEntity { AccountEntity(None, None) }
 
-fn zero_AccountEntity() -> AccountEntity { AccountEntity(None, None) }
+private fn zero_AccountEntity() -> AccountEntity { AccountEntity(None, None) }
 
 /// A DescribeAffectedAccountsForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_affected_accounts_for_organization_response() -> DescribeAffectedAccountsForOrganizationResponse { DescribeAffectedAccountsForOrganizationResponse(None, None, None, None) }
+fn new_describe_affected_accounts_for_organization_response() -> DescribeAffectedAccountsForOrganizationResponse { DescribeAffectedAccountsForOrganizationResponse(None, None, None, None) }
 
-fn zero_DescribeAffectedAccountsForOrganizationResponse() -> DescribeAffectedAccountsForOrganizationResponse { DescribeAffectedAccountsForOrganizationResponse(None, None, None, None) }
+private fn zero_DescribeAffectedAccountsForOrganizationResponse() -> DescribeAffectedAccountsForOrganizationResponse { DescribeAffectedAccountsForOrganizationResponse(None, None, None, None) }
 
 /// A DateTimeRange with its required members, the others unset.
-pub fn new_date_time_range() -> DateTimeRange { DateTimeRange(None, None) }
+fn new_date_time_range() -> DateTimeRange { DateTimeRange(None, None) }
 
-fn zero_DateTimeRange() -> DateTimeRange { DateTimeRange(None, None) }
+private fn zero_DateTimeRange() -> DateTimeRange { DateTimeRange(None, None) }
 
 /// A EntityFilter with its required members, the others unset.
-pub fn new_entity_filter() -> EntityFilter { EntityFilter(List.new(), None, None, None, None, None) }
+fn new_entity_filter() -> EntityFilter { EntityFilter(List.new(), None, None, None, None, None) }
 
-fn zero_EntityFilter() -> EntityFilter { EntityFilter(List.new(), None, None, None, None, None) }
+private fn zero_EntityFilter() -> EntityFilter { EntityFilter(List.new(), None, None, None, None, None) }
 
 /// A DescribeAffectedEntitiesRequest with its required members, the others unset.
-pub fn new_describe_affected_entities_request(filter: EntityFilter) -> DescribeAffectedEntitiesRequest { DescribeAffectedEntitiesRequest(filter, None, None, None) }
+fn new_describe_affected_entities_request(filter: EntityFilter) -> DescribeAffectedEntitiesRequest { DescribeAffectedEntitiesRequest(filter, None, None, None) }
 
-fn zero_DescribeAffectedEntitiesRequest() -> DescribeAffectedEntitiesRequest { DescribeAffectedEntitiesRequest(zero_EntityFilter(), None, None, None) }
+private fn zero_DescribeAffectedEntitiesRequest() -> DescribeAffectedEntitiesRequest { DescribeAffectedEntitiesRequest(zero_EntityFilter(), None, None, None) }
 
 /// A AffectedEntity with its required members, the others unset.
-pub fn new_affected_entity() -> AffectedEntity { AffectedEntity(None, None, None, None, None, None, None, None, None, None) }
+fn new_affected_entity() -> AffectedEntity { AffectedEntity(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_AffectedEntity() -> AffectedEntity { AffectedEntity(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_AffectedEntity() -> AffectedEntity { AffectedEntity(None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeAffectedEntitiesResponse with its required members, the others unset.
-pub fn new_describe_affected_entities_response() -> DescribeAffectedEntitiesResponse { DescribeAffectedEntitiesResponse(None, None) }
+fn new_describe_affected_entities_response() -> DescribeAffectedEntitiesResponse { DescribeAffectedEntitiesResponse(None, None) }
 
-fn zero_DescribeAffectedEntitiesResponse() -> DescribeAffectedEntitiesResponse { DescribeAffectedEntitiesResponse(None, None) }
+private fn zero_DescribeAffectedEntitiesResponse() -> DescribeAffectedEntitiesResponse { DescribeAffectedEntitiesResponse(None, None) }
 
 /// A EventAccountFilter with its required members, the others unset.
-pub fn new_event_account_filter(event_arn: String) -> EventAccountFilter { EventAccountFilter(event_arn, None) }
+fn new_event_account_filter(event_arn: String) -> EventAccountFilter { EventAccountFilter(event_arn, None) }
 
-fn zero_EventAccountFilter() -> EventAccountFilter { EventAccountFilter(String.from(""), None) }
+private fn zero_EventAccountFilter() -> EventAccountFilter { EventAccountFilter(String.from(""), None) }
 
 /// A EntityAccountFilter with its required members, the others unset.
-pub fn new_entity_account_filter(event_arn: String) -> EntityAccountFilter { EntityAccountFilter(event_arn, None, None, None) }
+fn new_entity_account_filter(event_arn: String) -> EntityAccountFilter { EntityAccountFilter(event_arn, None, None, None) }
 
-fn zero_EntityAccountFilter() -> EntityAccountFilter { EntityAccountFilter(String.from(""), None, None, None) }
+private fn zero_EntityAccountFilter() -> EntityAccountFilter { EntityAccountFilter(String.from(""), None, None, None) }
 
 /// A DescribeAffectedEntitiesForOrganizationRequest with its required members, the others unset.
-pub fn new_describe_affected_entities_for_organization_request() -> DescribeAffectedEntitiesForOrganizationRequest { DescribeAffectedEntitiesForOrganizationRequest(None, None, None, None, None) }
+fn new_describe_affected_entities_for_organization_request() -> DescribeAffectedEntitiesForOrganizationRequest { DescribeAffectedEntitiesForOrganizationRequest(None, None, None, None, None) }
 
-fn zero_DescribeAffectedEntitiesForOrganizationRequest() -> DescribeAffectedEntitiesForOrganizationRequest { DescribeAffectedEntitiesForOrganizationRequest(None, None, None, None, None) }
+private fn zero_DescribeAffectedEntitiesForOrganizationRequest() -> DescribeAffectedEntitiesForOrganizationRequest { DescribeAffectedEntitiesForOrganizationRequest(None, None, None, None, None) }
 
 /// A OrganizationAffectedEntitiesErrorItem with its required members, the others unset.
-pub fn new_organization_affected_entities_error_item() -> OrganizationAffectedEntitiesErrorItem { OrganizationAffectedEntitiesErrorItem(None, None, None, None) }
+fn new_organization_affected_entities_error_item() -> OrganizationAffectedEntitiesErrorItem { OrganizationAffectedEntitiesErrorItem(None, None, None, None) }
 
-fn zero_OrganizationAffectedEntitiesErrorItem() -> OrganizationAffectedEntitiesErrorItem { OrganizationAffectedEntitiesErrorItem(None, None, None, None) }
+private fn zero_OrganizationAffectedEntitiesErrorItem() -> OrganizationAffectedEntitiesErrorItem { OrganizationAffectedEntitiesErrorItem(None, None, None, None) }
 
 /// A DescribeAffectedEntitiesForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_affected_entities_for_organization_response() -> DescribeAffectedEntitiesForOrganizationResponse { DescribeAffectedEntitiesForOrganizationResponse(None, None, None) }
+fn new_describe_affected_entities_for_organization_response() -> DescribeAffectedEntitiesForOrganizationResponse { DescribeAffectedEntitiesForOrganizationResponse(None, None, None) }
 
-fn zero_DescribeAffectedEntitiesForOrganizationResponse() -> DescribeAffectedEntitiesForOrganizationResponse { DescribeAffectedEntitiesForOrganizationResponse(None, None, None) }
+private fn zero_DescribeAffectedEntitiesForOrganizationResponse() -> DescribeAffectedEntitiesForOrganizationResponse { DescribeAffectedEntitiesForOrganizationResponse(None, None, None) }
 
 /// A EntityAggregateFilter with its required members, the others unset.
-pub fn new_entity_aggregate_filter() -> EntityAggregateFilter { EntityAggregateFilter(None) }
+fn new_entity_aggregate_filter() -> EntityAggregateFilter { EntityAggregateFilter(None) }
 
-fn zero_EntityAggregateFilter() -> EntityAggregateFilter { EntityAggregateFilter(None) }
+private fn zero_EntityAggregateFilter() -> EntityAggregateFilter { EntityAggregateFilter(None) }
 
 /// A DescribeEntityAggregatesRequest with its required members, the others unset.
-pub fn new_describe_entity_aggregates_request() -> DescribeEntityAggregatesRequest { DescribeEntityAggregatesRequest(None, None) }
+fn new_describe_entity_aggregates_request() -> DescribeEntityAggregatesRequest { DescribeEntityAggregatesRequest(None, None) }
 
-fn zero_DescribeEntityAggregatesRequest() -> DescribeEntityAggregatesRequest { DescribeEntityAggregatesRequest(None, None) }
+private fn zero_DescribeEntityAggregatesRequest() -> DescribeEntityAggregatesRequest { DescribeEntityAggregatesRequest(None, None) }
 
 /// A EntityAggregate with its required members, the others unset.
-pub fn new_entity_aggregate() -> EntityAggregate { EntityAggregate(None, 0, None) }
+fn new_entity_aggregate() -> EntityAggregate { EntityAggregate(None, 0, None) }
 
-fn zero_EntityAggregate() -> EntityAggregate { EntityAggregate(None, 0, None) }
+private fn zero_EntityAggregate() -> EntityAggregate { EntityAggregate(None, 0, None) }
 
 /// A DescribeEntityAggregatesResponse with its required members, the others unset.
-pub fn new_describe_entity_aggregates_response() -> DescribeEntityAggregatesResponse { DescribeEntityAggregatesResponse(None) }
+fn new_describe_entity_aggregates_response() -> DescribeEntityAggregatesResponse { DescribeEntityAggregatesResponse(None) }
 
-fn zero_DescribeEntityAggregatesResponse() -> DescribeEntityAggregatesResponse { DescribeEntityAggregatesResponse(None) }
+private fn zero_DescribeEntityAggregatesResponse() -> DescribeEntityAggregatesResponse { DescribeEntityAggregatesResponse(None) }
 
 /// A OrganizationEntityAggregateFilter with its required members, the others unset.
-pub fn new_organization_entity_aggregate_filter() -> OrganizationEntityAggregateFilter { OrganizationEntityAggregateFilter(None) }
+fn new_organization_entity_aggregate_filter() -> OrganizationEntityAggregateFilter { OrganizationEntityAggregateFilter(None) }
 
-fn zero_OrganizationEntityAggregateFilter() -> OrganizationEntityAggregateFilter { OrganizationEntityAggregateFilter(None) }
+private fn zero_OrganizationEntityAggregateFilter() -> OrganizationEntityAggregateFilter { OrganizationEntityAggregateFilter(None) }
 
 /// A DescribeEntityAggregatesForOrganizationRequest with its required members, the others unset.
-pub fn new_describe_entity_aggregates_for_organization_request() -> DescribeEntityAggregatesForOrganizationRequest { DescribeEntityAggregatesForOrganizationRequest(List.new(), None, None) }
+fn new_describe_entity_aggregates_for_organization_request() -> DescribeEntityAggregatesForOrganizationRequest { DescribeEntityAggregatesForOrganizationRequest(List.new(), None, None) }
 
-fn zero_DescribeEntityAggregatesForOrganizationRequest() -> DescribeEntityAggregatesForOrganizationRequest { DescribeEntityAggregatesForOrganizationRequest(List.new(), None, None) }
+private fn zero_DescribeEntityAggregatesForOrganizationRequest() -> DescribeEntityAggregatesForOrganizationRequest { DescribeEntityAggregatesForOrganizationRequest(List.new(), None, None) }
 
 /// A AccountEntityAggregate with its required members, the others unset.
-pub fn new_account_entity_aggregate() -> AccountEntityAggregate { AccountEntityAggregate(None, 0, None) }
+fn new_account_entity_aggregate() -> AccountEntityAggregate { AccountEntityAggregate(None, 0, None) }
 
-fn zero_AccountEntityAggregate() -> AccountEntityAggregate { AccountEntityAggregate(None, 0, None) }
+private fn zero_AccountEntityAggregate() -> AccountEntityAggregate { AccountEntityAggregate(None, 0, None) }
 
 /// A OrganizationEntityAggregate with its required members, the others unset.
-pub fn new_organization_entity_aggregate() -> OrganizationEntityAggregate { OrganizationEntityAggregate(None, 0, None, None) }
+fn new_organization_entity_aggregate() -> OrganizationEntityAggregate { OrganizationEntityAggregate(None, 0, None, None) }
 
-fn zero_OrganizationEntityAggregate() -> OrganizationEntityAggregate { OrganizationEntityAggregate(None, 0, None, None) }
+private fn zero_OrganizationEntityAggregate() -> OrganizationEntityAggregate { OrganizationEntityAggregate(None, 0, None, None) }
 
 /// A DescribeEntityAggregatesForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_entity_aggregates_for_organization_response() -> DescribeEntityAggregatesForOrganizationResponse { DescribeEntityAggregatesForOrganizationResponse(None) }
+fn new_describe_entity_aggregates_for_organization_response() -> DescribeEntityAggregatesForOrganizationResponse { DescribeEntityAggregatesForOrganizationResponse(None) }
 
-fn zero_DescribeEntityAggregatesForOrganizationResponse() -> DescribeEntityAggregatesForOrganizationResponse { DescribeEntityAggregatesForOrganizationResponse(None) }
+private fn zero_DescribeEntityAggregatesForOrganizationResponse() -> DescribeEntityAggregatesForOrganizationResponse { DescribeEntityAggregatesForOrganizationResponse(None) }
 
 /// A EventFilter with its required members, the others unset.
-pub fn new_event_filter() -> EventFilter { EventFilter(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_event_filter() -> EventFilter { EventFilter(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_EventFilter() -> EventFilter { EventFilter(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_EventFilter() -> EventFilter { EventFilter(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeEventAggregatesRequest with its required members, the others unset.
-pub fn new_describe_event_aggregates_request(aggregate_field: String) -> DescribeEventAggregatesRequest { DescribeEventAggregatesRequest(None, aggregate_field, None, None) }
+fn new_describe_event_aggregates_request(aggregate_field: String) -> DescribeEventAggregatesRequest { DescribeEventAggregatesRequest(None, aggregate_field, None, None) }
 
-fn zero_DescribeEventAggregatesRequest() -> DescribeEventAggregatesRequest { DescribeEventAggregatesRequest(None, String.from(""), None, None) }
+private fn zero_DescribeEventAggregatesRequest() -> DescribeEventAggregatesRequest { DescribeEventAggregatesRequest(None, String.from(""), None, None) }
 
 /// A EventAggregate with its required members, the others unset.
-pub fn new_event_aggregate() -> EventAggregate { EventAggregate(None, 0) }
+fn new_event_aggregate() -> EventAggregate { EventAggregate(None, 0) }
 
-fn zero_EventAggregate() -> EventAggregate { EventAggregate(None, 0) }
+private fn zero_EventAggregate() -> EventAggregate { EventAggregate(None, 0) }
 
 /// A DescribeEventAggregatesResponse with its required members, the others unset.
-pub fn new_describe_event_aggregates_response() -> DescribeEventAggregatesResponse { DescribeEventAggregatesResponse(None, None) }
+fn new_describe_event_aggregates_response() -> DescribeEventAggregatesResponse { DescribeEventAggregatesResponse(None, None) }
 
-fn zero_DescribeEventAggregatesResponse() -> DescribeEventAggregatesResponse { DescribeEventAggregatesResponse(None, None) }
+private fn zero_DescribeEventAggregatesResponse() -> DescribeEventAggregatesResponse { DescribeEventAggregatesResponse(None, None) }
 
 /// A DescribeEventDetailsRequest with its required members, the others unset.
-pub fn new_describe_event_details_request() -> DescribeEventDetailsRequest { DescribeEventDetailsRequest(List.new(), None) }
+fn new_describe_event_details_request() -> DescribeEventDetailsRequest { DescribeEventDetailsRequest(List.new(), None) }
 
-fn zero_DescribeEventDetailsRequest() -> DescribeEventDetailsRequest { DescribeEventDetailsRequest(List.new(), None) }
+private fn zero_DescribeEventDetailsRequest() -> DescribeEventDetailsRequest { DescribeEventDetailsRequest(List.new(), None) }
 
 /// A Event with its required members, the others unset.
-pub fn new_event() -> Event { Event(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_event() -> Event { Event(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Event() -> Event { Event(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Event() -> Event { Event(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A EventDescription with its required members, the others unset.
-pub fn new_event_description() -> EventDescription { EventDescription(None) }
+fn new_event_description() -> EventDescription { EventDescription(None) }
 
-fn zero_EventDescription() -> EventDescription { EventDescription(None) }
+private fn zero_EventDescription() -> EventDescription { EventDescription(None) }
 
 /// A EventDetails with its required members, the others unset.
-pub fn new_event_details() -> EventDetails { EventDetails(None, None, None) }
+fn new_event_details() -> EventDetails { EventDetails(None, None, None) }
 
-fn zero_EventDetails() -> EventDetails { EventDetails(None, None, None) }
+private fn zero_EventDetails() -> EventDetails { EventDetails(None, None, None) }
 
 /// A EventDetailsErrorItem with its required members, the others unset.
-pub fn new_event_details_error_item() -> EventDetailsErrorItem { EventDetailsErrorItem(None, None, None) }
+fn new_event_details_error_item() -> EventDetailsErrorItem { EventDetailsErrorItem(None, None, None) }
 
-fn zero_EventDetailsErrorItem() -> EventDetailsErrorItem { EventDetailsErrorItem(None, None, None) }
+private fn zero_EventDetailsErrorItem() -> EventDetailsErrorItem { EventDetailsErrorItem(None, None, None) }
 
 /// A DescribeEventDetailsResponse with its required members, the others unset.
-pub fn new_describe_event_details_response() -> DescribeEventDetailsResponse { DescribeEventDetailsResponse(None, None) }
+fn new_describe_event_details_response() -> DescribeEventDetailsResponse { DescribeEventDetailsResponse(None, None) }
 
-fn zero_DescribeEventDetailsResponse() -> DescribeEventDetailsResponse { DescribeEventDetailsResponse(None, None) }
+private fn zero_DescribeEventDetailsResponse() -> DescribeEventDetailsResponse { DescribeEventDetailsResponse(None, None) }
 
 /// A DescribeEventDetailsForOrganizationRequest with its required members, the others unset.
-pub fn new_describe_event_details_for_organization_request() -> DescribeEventDetailsForOrganizationRequest { DescribeEventDetailsForOrganizationRequest(List.new(), None) }
+fn new_describe_event_details_for_organization_request() -> DescribeEventDetailsForOrganizationRequest { DescribeEventDetailsForOrganizationRequest(List.new(), None) }
 
-fn zero_DescribeEventDetailsForOrganizationRequest() -> DescribeEventDetailsForOrganizationRequest { DescribeEventDetailsForOrganizationRequest(List.new(), None) }
+private fn zero_DescribeEventDetailsForOrganizationRequest() -> DescribeEventDetailsForOrganizationRequest { DescribeEventDetailsForOrganizationRequest(List.new(), None) }
 
 /// A OrganizationEventDetails with its required members, the others unset.
-pub fn new_organization_event_details() -> OrganizationEventDetails { OrganizationEventDetails(None, None, None, None) }
+fn new_organization_event_details() -> OrganizationEventDetails { OrganizationEventDetails(None, None, None, None) }
 
-fn zero_OrganizationEventDetails() -> OrganizationEventDetails { OrganizationEventDetails(None, None, None, None) }
+private fn zero_OrganizationEventDetails() -> OrganizationEventDetails { OrganizationEventDetails(None, None, None, None) }
 
 /// A OrganizationEventDetailsErrorItem with its required members, the others unset.
-pub fn new_organization_event_details_error_item() -> OrganizationEventDetailsErrorItem { OrganizationEventDetailsErrorItem(None, None, None, None) }
+fn new_organization_event_details_error_item() -> OrganizationEventDetailsErrorItem { OrganizationEventDetailsErrorItem(None, None, None, None) }
 
-fn zero_OrganizationEventDetailsErrorItem() -> OrganizationEventDetailsErrorItem { OrganizationEventDetailsErrorItem(None, None, None, None) }
+private fn zero_OrganizationEventDetailsErrorItem() -> OrganizationEventDetailsErrorItem { OrganizationEventDetailsErrorItem(None, None, None, None) }
 
 /// A DescribeEventDetailsForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_event_details_for_organization_response() -> DescribeEventDetailsForOrganizationResponse { DescribeEventDetailsForOrganizationResponse(None, None) }
+fn new_describe_event_details_for_organization_response() -> DescribeEventDetailsForOrganizationResponse { DescribeEventDetailsForOrganizationResponse(None, None) }
 
-fn zero_DescribeEventDetailsForOrganizationResponse() -> DescribeEventDetailsForOrganizationResponse { DescribeEventDetailsForOrganizationResponse(None, None) }
+private fn zero_DescribeEventDetailsForOrganizationResponse() -> DescribeEventDetailsForOrganizationResponse { DescribeEventDetailsForOrganizationResponse(None, None) }
 
 /// A EventTypeFilter with its required members, the others unset.
-pub fn new_event_type_filter() -> EventTypeFilter { EventTypeFilter(None, None, None, None, None) }
+fn new_event_type_filter() -> EventTypeFilter { EventTypeFilter(None, None, None, None, None) }
 
-fn zero_EventTypeFilter() -> EventTypeFilter { EventTypeFilter(None, None, None, None, None) }
+private fn zero_EventTypeFilter() -> EventTypeFilter { EventTypeFilter(None, None, None, None, None) }
 
 /// A DescribeEventTypesRequest with its required members, the others unset.
-pub fn new_describe_event_types_request() -> DescribeEventTypesRequest { DescribeEventTypesRequest(None, None, None, None) }
+fn new_describe_event_types_request() -> DescribeEventTypesRequest { DescribeEventTypesRequest(None, None, None, None) }
 
-fn zero_DescribeEventTypesRequest() -> DescribeEventTypesRequest { DescribeEventTypesRequest(None, None, None, None) }
+private fn zero_DescribeEventTypesRequest() -> DescribeEventTypesRequest { DescribeEventTypesRequest(None, None, None, None) }
 
 /// A EventType with its required members, the others unset.
-pub fn new_event_type() -> EventType { EventType(None, None, None, None, None) }
+fn new_event_type() -> EventType { EventType(None, None, None, None, None) }
 
-fn zero_EventType() -> EventType { EventType(None, None, None, None, None) }
+private fn zero_EventType() -> EventType { EventType(None, None, None, None, None) }
 
 /// A DescribeEventTypesResponse with its required members, the others unset.
-pub fn new_describe_event_types_response() -> DescribeEventTypesResponse { DescribeEventTypesResponse(None, None) }
+fn new_describe_event_types_response() -> DescribeEventTypesResponse { DescribeEventTypesResponse(None, None) }
 
-fn zero_DescribeEventTypesResponse() -> DescribeEventTypesResponse { DescribeEventTypesResponse(None, None) }
+private fn zero_DescribeEventTypesResponse() -> DescribeEventTypesResponse { DescribeEventTypesResponse(None, None) }
 
 /// A DescribeEventsRequest with its required members, the others unset.
-pub fn new_describe_events_request() -> DescribeEventsRequest { DescribeEventsRequest(None, None, None, None) }
+fn new_describe_events_request() -> DescribeEventsRequest { DescribeEventsRequest(None, None, None, None) }
 
-fn zero_DescribeEventsRequest() -> DescribeEventsRequest { DescribeEventsRequest(None, None, None, None) }
+private fn zero_DescribeEventsRequest() -> DescribeEventsRequest { DescribeEventsRequest(None, None, None, None) }
 
 /// A DescribeEventsResponse with its required members, the others unset.
-pub fn new_describe_events_response() -> DescribeEventsResponse { DescribeEventsResponse(None, None) }
+fn new_describe_events_response() -> DescribeEventsResponse { DescribeEventsResponse(None, None) }
 
-fn zero_DescribeEventsResponse() -> DescribeEventsResponse { DescribeEventsResponse(None, None) }
+private fn zero_DescribeEventsResponse() -> DescribeEventsResponse { DescribeEventsResponse(None, None) }
 
 /// A OrganizationEventFilter with its required members, the others unset.
-pub fn new_organization_event_filter() -> OrganizationEventFilter { OrganizationEventFilter(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_organization_event_filter() -> OrganizationEventFilter { OrganizationEventFilter(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_OrganizationEventFilter() -> OrganizationEventFilter { OrganizationEventFilter(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_OrganizationEventFilter() -> OrganizationEventFilter { OrganizationEventFilter(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeEventsForOrganizationRequest with its required members, the others unset.
-pub fn new_describe_events_for_organization_request() -> DescribeEventsForOrganizationRequest { DescribeEventsForOrganizationRequest(None, None, None, None) }
+fn new_describe_events_for_organization_request() -> DescribeEventsForOrganizationRequest { DescribeEventsForOrganizationRequest(None, None, None, None) }
 
-fn zero_DescribeEventsForOrganizationRequest() -> DescribeEventsForOrganizationRequest { DescribeEventsForOrganizationRequest(None, None, None, None) }
+private fn zero_DescribeEventsForOrganizationRequest() -> DescribeEventsForOrganizationRequest { DescribeEventsForOrganizationRequest(None, None, None, None) }
 
 /// A OrganizationEvent with its required members, the others unset.
-pub fn new_organization_event() -> OrganizationEvent { OrganizationEvent(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_organization_event() -> OrganizationEvent { OrganizationEvent(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_OrganizationEvent() -> OrganizationEvent { OrganizationEvent(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_OrganizationEvent() -> OrganizationEvent { OrganizationEvent(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeEventsForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_events_for_organization_response() -> DescribeEventsForOrganizationResponse { DescribeEventsForOrganizationResponse(None, None) }
+fn new_describe_events_for_organization_response() -> DescribeEventsForOrganizationResponse { DescribeEventsForOrganizationResponse(None, None) }
 
-fn zero_DescribeEventsForOrganizationResponse() -> DescribeEventsForOrganizationResponse { DescribeEventsForOrganizationResponse(None, None) }
+private fn zero_DescribeEventsForOrganizationResponse() -> DescribeEventsForOrganizationResponse { DescribeEventsForOrganizationResponse(None, None) }
 
 /// A DescribeHealthServiceStatusForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_health_service_status_for_organization_response() -> DescribeHealthServiceStatusForOrganizationResponse { DescribeHealthServiceStatusForOrganizationResponse(None) }
+fn new_describe_health_service_status_for_organization_response() -> DescribeHealthServiceStatusForOrganizationResponse { DescribeHealthServiceStatusForOrganizationResponse(None) }
 
-fn zero_DescribeHealthServiceStatusForOrganizationResponse() -> DescribeHealthServiceStatusForOrganizationResponse { DescribeHealthServiceStatusForOrganizationResponse(None) }
+private fn zero_DescribeHealthServiceStatusForOrganizationResponse() -> DescribeHealthServiceStatusForOrganizationResponse { DescribeHealthServiceStatusForOrganizationResponse(None) }
 
 /// A ServiceLifecycleFilter with its required members, the others unset.
-pub fn new_service_lifecycle_filter() -> ServiceLifecycleFilter { ServiceLifecycleFilter(None) }
+fn new_service_lifecycle_filter() -> ServiceLifecycleFilter { ServiceLifecycleFilter(None) }
 
-fn zero_ServiceLifecycleFilter() -> ServiceLifecycleFilter { ServiceLifecycleFilter(None) }
+private fn zero_ServiceLifecycleFilter() -> ServiceLifecycleFilter { ServiceLifecycleFilter(None) }
 
 /// A DescribeServiceLifecycleRequest with its required members, the others unset.
-pub fn new_describe_service_lifecycle_request() -> DescribeServiceLifecycleRequest { DescribeServiceLifecycleRequest(None, None, None) }
+fn new_describe_service_lifecycle_request() -> DescribeServiceLifecycleRequest { DescribeServiceLifecycleRequest(None, None, None) }
 
-fn zero_DescribeServiceLifecycleRequest() -> DescribeServiceLifecycleRequest { DescribeServiceLifecycleRequest(None, None, None) }
+private fn zero_DescribeServiceLifecycleRequest() -> DescribeServiceLifecycleRequest { DescribeServiceLifecycleRequest(None, None, None) }
 
 /// A LifecycleEvent with its required members, the others unset.
-pub fn new_lifecycle_event() -> LifecycleEvent { LifecycleEvent(None, None, None, None, None) }
+fn new_lifecycle_event() -> LifecycleEvent { LifecycleEvent(None, None, None, None, None) }
 
-fn zero_LifecycleEvent() -> LifecycleEvent { LifecycleEvent(None, None, None, None, None) }
+private fn zero_LifecycleEvent() -> LifecycleEvent { LifecycleEvent(None, None, None, None, None) }
 
 /// A ServiceLifecycle with its required members, the others unset.
-pub fn new_service_lifecycle() -> ServiceLifecycle { ServiceLifecycle(None, None, None, None, None) }
+fn new_service_lifecycle() -> ServiceLifecycle { ServiceLifecycle(None, None, None, None, None) }
 
-fn zero_ServiceLifecycle() -> ServiceLifecycle { ServiceLifecycle(None, None, None, None, None) }
+private fn zero_ServiceLifecycle() -> ServiceLifecycle { ServiceLifecycle(None, None, None, None, None) }
 
 /// A DescribeServiceLifecycleResponse with its required members, the others unset.
-pub fn new_describe_service_lifecycle_response() -> DescribeServiceLifecycleResponse { DescribeServiceLifecycleResponse(None, None) }
+fn new_describe_service_lifecycle_response() -> DescribeServiceLifecycleResponse { DescribeServiceLifecycleResponse(None, None) }
 
-fn zero_DescribeServiceLifecycleResponse() -> DescribeServiceLifecycleResponse { DescribeServiceLifecycleResponse(None, None) }
+private fn zero_DescribeServiceLifecycleResponse() -> DescribeServiceLifecycleResponse { DescribeServiceLifecycleResponse(None, None) }
 
 /// A DescribeTagKeysResponse with its required members, the others unset.
-pub fn new_describe_tag_keys_response() -> DescribeTagKeysResponse { DescribeTagKeysResponse(None) }
+fn new_describe_tag_keys_response() -> DescribeTagKeysResponse { DescribeTagKeysResponse(None) }
 
-fn zero_DescribeTagKeysResponse() -> DescribeTagKeysResponse { DescribeTagKeysResponse(None) }
+private fn zero_DescribeTagKeysResponse() -> DescribeTagKeysResponse { DescribeTagKeysResponse(None) }
 
 /// A DescribeTagKeysForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_tag_keys_for_organization_response() -> DescribeTagKeysForOrganizationResponse { DescribeTagKeysForOrganizationResponse(None) }
+fn new_describe_tag_keys_for_organization_response() -> DescribeTagKeysForOrganizationResponse { DescribeTagKeysForOrganizationResponse(None) }
 
-fn zero_DescribeTagKeysForOrganizationResponse() -> DescribeTagKeysForOrganizationResponse { DescribeTagKeysForOrganizationResponse(None) }
+private fn zero_DescribeTagKeysForOrganizationResponse() -> DescribeTagKeysForOrganizationResponse { DescribeTagKeysForOrganizationResponse(None) }
 
 /// A DescribeTagsRequest with its required members, the others unset.
-pub fn new_describe_tags_request() -> DescribeTagsRequest { DescribeTagsRequest(None, None) }
+fn new_describe_tags_request() -> DescribeTagsRequest { DescribeTagsRequest(None, None) }
 
-fn zero_DescribeTagsRequest() -> DescribeTagsRequest { DescribeTagsRequest(None, None) }
+private fn zero_DescribeTagsRequest() -> DescribeTagsRequest { DescribeTagsRequest(None, None) }
 
 /// A AccountTag with its required members, the others unset.
-pub fn new_account_tag() -> AccountTag { AccountTag(None, None, None) }
+fn new_account_tag() -> AccountTag { AccountTag(None, None, None) }
 
-fn zero_AccountTag() -> AccountTag { AccountTag(None, None, None) }
+private fn zero_AccountTag() -> AccountTag { AccountTag(None, None, None) }
 
 /// A DescribeTagsResponse with its required members, the others unset.
-pub fn new_describe_tags_response() -> DescribeTagsResponse { DescribeTagsResponse(None, None) }
+fn new_describe_tags_response() -> DescribeTagsResponse { DescribeTagsResponse(None, None) }
 
-fn zero_DescribeTagsResponse() -> DescribeTagsResponse { DescribeTagsResponse(None, None) }
+private fn zero_DescribeTagsResponse() -> DescribeTagsResponse { DescribeTagsResponse(None, None) }
 
 /// A DescribeTagsForOrganizationFilter with its required members, the others unset.
-pub fn new_describe_tags_for_organization_filter() -> DescribeTagsForOrganizationFilter { DescribeTagsForOrganizationFilter(None) }
+fn new_describe_tags_for_organization_filter() -> DescribeTagsForOrganizationFilter { DescribeTagsForOrganizationFilter(None) }
 
-fn zero_DescribeTagsForOrganizationFilter() -> DescribeTagsForOrganizationFilter { DescribeTagsForOrganizationFilter(None) }
+private fn zero_DescribeTagsForOrganizationFilter() -> DescribeTagsForOrganizationFilter { DescribeTagsForOrganizationFilter(None) }
 
 /// A DescribeTagsForOrganizationRequest with its required members, the others unset.
-pub fn new_describe_tags_for_organization_request() -> DescribeTagsForOrganizationRequest { DescribeTagsForOrganizationRequest(None, None, None) }
+fn new_describe_tags_for_organization_request() -> DescribeTagsForOrganizationRequest { DescribeTagsForOrganizationRequest(None, None, None) }
 
-fn zero_DescribeTagsForOrganizationRequest() -> DescribeTagsForOrganizationRequest { DescribeTagsForOrganizationRequest(None, None, None) }
+private fn zero_DescribeTagsForOrganizationRequest() -> DescribeTagsForOrganizationRequest { DescribeTagsForOrganizationRequest(None, None, None) }
 
 /// A OrganizationTag with its required members, the others unset.
-pub fn new_organization_tag() -> OrganizationTag { OrganizationTag(None, None, None) }
+fn new_organization_tag() -> OrganizationTag { OrganizationTag(None, None, None) }
 
-fn zero_OrganizationTag() -> OrganizationTag { OrganizationTag(None, None, None) }
+private fn zero_OrganizationTag() -> OrganizationTag { OrganizationTag(None, None, None) }
 
 /// A DescribeTagsForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_tags_for_organization_response() -> DescribeTagsForOrganizationResponse { DescribeTagsForOrganizationResponse(None, None) }
+fn new_describe_tags_for_organization_response() -> DescribeTagsForOrganizationResponse { DescribeTagsForOrganizationResponse(None, None) }
 
-fn zero_DescribeTagsForOrganizationResponse() -> DescribeTagsForOrganizationResponse { DescribeTagsForOrganizationResponse(None, None) }
+private fn zero_DescribeTagsForOrganizationResponse() -> DescribeTagsForOrganizationResponse { DescribeTagsForOrganizationResponse(None, None) }
 
 /// A DescribeTagsOnboardingStatusResponse with its required members, the others unset.
-pub fn new_describe_tags_onboarding_status_response() -> DescribeTagsOnboardingStatusResponse { DescribeTagsOnboardingStatusResponse(None) }
+fn new_describe_tags_onboarding_status_response() -> DescribeTagsOnboardingStatusResponse { DescribeTagsOnboardingStatusResponse(None) }
 
-fn zero_DescribeTagsOnboardingStatusResponse() -> DescribeTagsOnboardingStatusResponse { DescribeTagsOnboardingStatusResponse(None) }
+private fn zero_DescribeTagsOnboardingStatusResponse() -> DescribeTagsOnboardingStatusResponse { DescribeTagsOnboardingStatusResponse(None) }
 
 /// A DescribeTagsOnboardingStatusForOrganizationResponse with its required members, the others unset.
-pub fn new_describe_tags_onboarding_status_for_organization_response() -> DescribeTagsOnboardingStatusForOrganizationResponse { DescribeTagsOnboardingStatusForOrganizationResponse(None) }
+fn new_describe_tags_onboarding_status_for_organization_response() -> DescribeTagsOnboardingStatusForOrganizationResponse { DescribeTagsOnboardingStatusForOrganizationResponse(None) }
 
-fn zero_DescribeTagsOnboardingStatusForOrganizationResponse() -> DescribeTagsOnboardingStatusForOrganizationResponse { DescribeTagsOnboardingStatusForOrganizationResponse(None) }
+private fn zero_DescribeTagsOnboardingStatusForOrganizationResponse() -> DescribeTagsOnboardingStatusForOrganizationResponse { DescribeTagsOnboardingStatusForOrganizationResponse(None) }
 
-fn js_ConfigureTagsTagKey(inout w: json.Writer, v: ConfigureTagsTagKey) {
+private fn js_ConfigureTagsTagKey(inout w: json.Writer, v: ConfigureTagsTagKey) {
     w.begin_object()
     w.key(sys.lit("key"))
     w.string(v.key.bytes())
@@ -571,7 +571,7 @@ fn js_ConfigureTagsTagKey(inout w: json.Writer, v: ConfigureTagsTagKey) {
     w.end_object()
 }
 
-fn js_CConfigureTagsRequestTagKeyList(inout w: json.Writer, v: List[ConfigureTagsTagKey]) {
+private fn js_CConfigureTagsRequestTagKeyList(inout w: json.Writer, v: List[ConfigureTagsTagKey]) {
     w.begin_array()
     for x in v {
         js_ConfigureTagsTagKey(inout w, x)
@@ -579,14 +579,14 @@ fn js_CConfigureTagsRequestTagKeyList(inout w: json.Writer, v: List[ConfigureTag
     w.end_array()
 }
 
-fn js_ConfigureTagsRequest(inout w: json.Writer, v: ConfigureTagsRequest) {
+private fn js_ConfigureTagsRequest(inout w: json.Writer, v: ConfigureTagsRequest) {
     w.begin_object()
     w.key(sys.lit("tagKeys"))
     js_CConfigureTagsRequestTagKeyList(inout w, v.tag_keys)
     w.end_object()
 }
 
-fn jd_ResourceTagKey(d: json.Doc, id: u32) -> ResourceTagKey {
+private fn jd_ResourceTagKey(d: json.Doc, id: u32) -> ResourceTagKey {
     ResourceTagKey(
         match codec.member(d, id, "key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "enabledForEventBridge") { Some(n) => codec.j_bool(d, n), None => false },
@@ -594,7 +594,7 @@ fn jd_ResourceTagKey(d: json.Doc, id: u32) -> ResourceTagKey {
     )
 }
 
-fn jd_CConfigureTagsResourceTagKeyList(d: json.Doc, id: u32) -> List[ResourceTagKey] {
+private fn jd_CConfigureTagsResourceTagKeyList(d: json.Doc, id: u32) -> List[ResourceTagKey] {
     let mut out: List[ResourceTagKey] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -603,13 +603,13 @@ fn jd_CConfigureTagsResourceTagKeyList(d: json.Doc, id: u32) -> List[ResourceTag
     out
 }
 
-fn jd_ConfigureTagsResponse(d: json.Doc, id: u32) -> ConfigureTagsResponse {
+private fn jd_ConfigureTagsResponse(d: json.Doc, id: u32) -> ConfigureTagsResponse {
     ConfigureTagsResponse(
         match codec.member(d, id, "configuredTagKeys") { Some(n) => Some(jd_CConfigureTagsResourceTagKeyList(d, n)), None => None }
     )
 }
 
-fn js_TagKeyForOrganization(inout w: json.Writer, v: TagKeyForOrganization) {
+private fn js_TagKeyForOrganization(inout w: json.Writer, v: TagKeyForOrganization) {
     w.begin_object()
     w.key(sys.lit("key"))
     w.string(v.key.bytes())
@@ -618,7 +618,7 @@ fn js_TagKeyForOrganization(inout w: json.Writer, v: TagKeyForOrganization) {
     w.end_object()
 }
 
-fn js_CConfigureTagsForOrganizationTagKeyList(inout w: json.Writer, v: List[TagKeyForOrganization]) {
+private fn js_CConfigureTagsForOrganizationTagKeyList(inout w: json.Writer, v: List[TagKeyForOrganization]) {
     w.begin_array()
     for x in v {
         js_TagKeyForOrganization(inout w, x)
@@ -626,14 +626,14 @@ fn js_CConfigureTagsForOrganizationTagKeyList(inout w: json.Writer, v: List[TagK
     w.end_array()
 }
 
-fn js_ConfigureTagsForOrganizationRequest(inout w: json.Writer, v: ConfigureTagsForOrganizationRequest) {
+private fn js_ConfigureTagsForOrganizationRequest(inout w: json.Writer, v: ConfigureTagsForOrganizationRequest) {
     w.begin_object()
     w.key(sys.lit("tagKeys"))
     js_CConfigureTagsForOrganizationTagKeyList(inout w, v.tag_keys)
     w.end_object()
 }
 
-fn jd_OrganizationTagKey(d: json.Doc, id: u32) -> OrganizationTagKey {
+private fn jd_OrganizationTagKey(d: json.Doc, id: u32) -> OrganizationTagKey {
     OrganizationTagKey(
         match codec.member(d, id, "key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "enabledForEventBridge") { Some(n) => codec.j_bool(d, n), None => false },
@@ -641,7 +641,7 @@ fn jd_OrganizationTagKey(d: json.Doc, id: u32) -> OrganizationTagKey {
     )
 }
 
-fn jd_CConfigureTagsForOrganizationResponseTagKeyList(d: json.Doc, id: u32) -> List[OrganizationTagKey] {
+private fn jd_CConfigureTagsForOrganizationResponseTagKeyList(d: json.Doc, id: u32) -> List[OrganizationTagKey] {
     let mut out: List[OrganizationTagKey] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -650,13 +650,13 @@ fn jd_CConfigureTagsForOrganizationResponseTagKeyList(d: json.Doc, id: u32) -> L
     out
 }
 
-fn jd_ConfigureTagsForOrganizationResponse(d: json.Doc, id: u32) -> ConfigureTagsForOrganizationResponse {
+private fn jd_ConfigureTagsForOrganizationResponse(d: json.Doc, id: u32) -> ConfigureTagsForOrganizationResponse {
     ConfigureTagsForOrganizationResponse(
         match codec.member(d, id, "configuredTagKeys") { Some(n) => Some(jd_CConfigureTagsForOrganizationResponseTagKeyList(d, n)), None => None }
     )
 }
 
-fn js_CAffectedAccountsForOrganizationTagValueList(inout w: json.Writer, v: List[String]) {
+private fn js_CAffectedAccountsForOrganizationTagValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -664,7 +664,7 @@ fn js_CAffectedAccountsForOrganizationTagValueList(inout w: json.Writer, v: List
     w.end_array()
 }
 
-fn js_CAffectedAccountsForOrganizationTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
+private fn js_CAffectedAccountsForOrganizationTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -673,7 +673,7 @@ fn js_CAffectedAccountsForOrganizationTagFilter(inout w: json.Writer, v: Map[Str
     w.end_object()
 }
 
-fn js_AffectedAccountFilter(inout w: json.Writer, v: AffectedAccountFilter) {
+private fn js_AffectedAccountFilter(inout w: json.Writer, v: AffectedAccountFilter) {
     w.begin_object()
     match v.event_arn {
         Some(x) => {
@@ -692,7 +692,7 @@ fn js_AffectedAccountFilter(inout w: json.Writer, v: AffectedAccountFilter) {
     w.end_object()
 }
 
-fn js_DescribeAffectedAccountsForOrganizationRequest(inout w: json.Writer, v: DescribeAffectedAccountsForOrganizationRequest) {
+private fn js_DescribeAffectedAccountsForOrganizationRequest(inout w: json.Writer, v: DescribeAffectedAccountsForOrganizationRequest) {
     w.begin_object()
     w.key(sys.lit("eventArn"))
     w.string(v.event_arn.bytes())
@@ -720,7 +720,7 @@ fn js_DescribeAffectedAccountsForOrganizationRequest(inout w: json.Writer, v: De
     w.end_object()
 }
 
-fn jd_CaffectedAccountsList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CaffectedAccountsList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -729,7 +729,7 @@ fn jd_CaffectedAccountsList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CAccountTagSet(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CAccountTagSet(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -741,14 +741,14 @@ fn jd_CAccountTagSet(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_AccountEntity(d: json.Doc, id: u32) -> AccountEntity {
+private fn jd_AccountEntity(d: json.Doc, id: u32) -> AccountEntity {
     AccountEntity(
         match codec.member(d, id, "accountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "accountTags") { Some(n) => Some(jd_CAccountTagSet(d, n)), None => None }
     )
 }
 
-fn jd_CAffectedAccountEntityList(d: json.Doc, id: u32) -> List[AccountEntity] {
+private fn jd_CAffectedAccountEntityList(d: json.Doc, id: u32) -> List[AccountEntity] {
     let mut out: List[AccountEntity] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -757,7 +757,7 @@ fn jd_CAffectedAccountEntityList(d: json.Doc, id: u32) -> List[AccountEntity] {
     out
 }
 
-fn jd_DescribeAffectedAccountsForOrganizationResponse(d: json.Doc, id: u32) -> DescribeAffectedAccountsForOrganizationResponse {
+private fn jd_DescribeAffectedAccountsForOrganizationResponse(d: json.Doc, id: u32) -> DescribeAffectedAccountsForOrganizationResponse {
     DescribeAffectedAccountsForOrganizationResponse(
         match codec.member(d, id, "affectedAccounts") { Some(n) => Some(jd_CaffectedAccountsList(d, n)), None => None },
         match codec.member(d, id, "affectedAccountEntities") { Some(n) => Some(jd_CAffectedAccountEntityList(d, n)), None => None },
@@ -766,7 +766,7 @@ fn jd_DescribeAffectedAccountsForOrganizationResponse(d: json.Doc, id: u32) -> D
     )
 }
 
-fn js_CeventArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CeventArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -774,7 +774,7 @@ fn js_CeventArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CentityArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CentityArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -782,7 +782,7 @@ fn js_CentityArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CentityValueList(inout w: json.Writer, v: List[String]) {
+private fn js_CentityValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -790,7 +790,7 @@ fn js_CentityValueList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DateTimeRange(inout w: json.Writer, v: DateTimeRange) {
+private fn js_DateTimeRange(inout w: json.Writer, v: DateTimeRange) {
     w.begin_object()
     match v.from {
         Some(x) => {
@@ -809,7 +809,7 @@ fn js_DateTimeRange(inout w: json.Writer, v: DateTimeRange) {
     w.end_object()
 }
 
-fn js_CdateTimeRangeList(inout w: json.Writer, v: List[DateTimeRange]) {
+private fn js_CdateTimeRangeList(inout w: json.Writer, v: List[DateTimeRange]) {
     w.begin_array()
     for x in v {
         js_DateTimeRange(inout w, x)
@@ -817,7 +817,7 @@ fn js_CdateTimeRangeList(inout w: json.Writer, v: List[DateTimeRange]) {
     w.end_array()
 }
 
-fn js_CDescribeAffectedEntitiesTagValueList(inout w: json.Writer, v: List[String]) {
+private fn js_CDescribeAffectedEntitiesTagValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -825,7 +825,7 @@ fn js_CDescribeAffectedEntitiesTagValueList(inout w: json.Writer, v: List[String
     w.end_array()
 }
 
-fn js_CDescribeAffectedEntitiesTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
+private fn js_CDescribeAffectedEntitiesTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -834,7 +834,7 @@ fn js_CDescribeAffectedEntitiesTagFilter(inout w: json.Writer, v: Map[String, Li
     w.end_object()
 }
 
-fn js_CentityStatusCodeList(inout w: json.Writer, v: List[String]) {
+private fn js_CentityStatusCodeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -842,7 +842,7 @@ fn js_CentityStatusCodeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_EntityFilter(inout w: json.Writer, v: EntityFilter) {
+private fn js_EntityFilter(inout w: json.Writer, v: EntityFilter) {
     w.begin_object()
     w.key(sys.lit("eventArns"))
     js_CeventArnList(inout w, v.event_arns)
@@ -884,7 +884,7 @@ fn js_EntityFilter(inout w: json.Writer, v: EntityFilter) {
     w.end_object()
 }
 
-fn js_DescribeAffectedEntitiesRequest(inout w: json.Writer, v: DescribeAffectedEntitiesRequest) {
+private fn js_DescribeAffectedEntitiesRequest(inout w: json.Writer, v: DescribeAffectedEntitiesRequest) {
     w.begin_object()
     w.key(sys.lit("filter"))
     js_EntityFilter(inout w, v.filter)
@@ -912,7 +912,7 @@ fn js_DescribeAffectedEntitiesRequest(inout w: json.Writer, v: DescribeAffectedE
     w.end_object()
 }
 
-fn jd_CResourceTagSet(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CResourceTagSet(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -924,7 +924,7 @@ fn jd_CResourceTagSet(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_CentityMetadata(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CentityMetadata(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -936,7 +936,7 @@ fn jd_CentityMetadata(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_AffectedEntity(d: json.Doc, id: u32) -> AffectedEntity {
+private fn jd_AffectedEntity(d: json.Doc, id: u32) -> AffectedEntity {
     AffectedEntity(
         match codec.member(d, id, "entityArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "eventArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -951,7 +951,7 @@ fn jd_AffectedEntity(d: json.Doc, id: u32) -> AffectedEntity {
     )
 }
 
-fn jd_CEntityList(d: json.Doc, id: u32) -> List[AffectedEntity] {
+private fn jd_CEntityList(d: json.Doc, id: u32) -> List[AffectedEntity] {
     let mut out: List[AffectedEntity] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -960,14 +960,14 @@ fn jd_CEntityList(d: json.Doc, id: u32) -> List[AffectedEntity] {
     out
 }
 
-fn jd_DescribeAffectedEntitiesResponse(d: json.Doc, id: u32) -> DescribeAffectedEntitiesResponse {
+private fn jd_DescribeAffectedEntitiesResponse(d: json.Doc, id: u32) -> DescribeAffectedEntitiesResponse {
     DescribeAffectedEntitiesResponse(
         match codec.member(d, id, "entities") { Some(n) => Some(jd_CEntityList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_EventAccountFilter(inout w: json.Writer, v: EventAccountFilter) {
+private fn js_EventAccountFilter(inout w: json.Writer, v: EventAccountFilter) {
     w.begin_object()
     w.key(sys.lit("eventArn"))
     w.string(v.event_arn.bytes())
@@ -981,7 +981,7 @@ fn js_EventAccountFilter(inout w: json.Writer, v: EventAccountFilter) {
     w.end_object()
 }
 
-fn js_COrganizationEntityFiltersList(inout w: json.Writer, v: List[EventAccountFilter]) {
+private fn js_COrganizationEntityFiltersList(inout w: json.Writer, v: List[EventAccountFilter]) {
     w.begin_array()
     for x in v {
         js_EventAccountFilter(inout w, x)
@@ -989,7 +989,7 @@ fn js_COrganizationEntityFiltersList(inout w: json.Writer, v: List[EventAccountF
     w.end_array()
 }
 
-fn js_CAffectedEntitiesForOrganizationTagValueList(inout w: json.Writer, v: List[String]) {
+private fn js_CAffectedEntitiesForOrganizationTagValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -997,7 +997,7 @@ fn js_CAffectedEntitiesForOrganizationTagValueList(inout w: json.Writer, v: List
     w.end_array()
 }
 
-fn js_CAffectedEntitiesForOrganizationTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
+private fn js_CAffectedEntitiesForOrganizationTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1006,7 +1006,7 @@ fn js_CAffectedEntitiesForOrganizationTagFilter(inout w: json.Writer, v: Map[Str
     w.end_object()
 }
 
-fn js_EntityAccountFilter(inout w: json.Writer, v: EntityAccountFilter) {
+private fn js_EntityAccountFilter(inout w: json.Writer, v: EntityAccountFilter) {
     w.begin_object()
     w.key(sys.lit("eventArn"))
     w.string(v.event_arn.bytes())
@@ -1034,7 +1034,7 @@ fn js_EntityAccountFilter(inout w: json.Writer, v: EntityAccountFilter) {
     w.end_object()
 }
 
-fn js_COrganizationEntityAccountFiltersList(inout w: json.Writer, v: List[EntityAccountFilter]) {
+private fn js_COrganizationEntityAccountFiltersList(inout w: json.Writer, v: List[EntityAccountFilter]) {
     w.begin_array()
     for x in v {
         js_EntityAccountFilter(inout w, x)
@@ -1042,7 +1042,7 @@ fn js_COrganizationEntityAccountFiltersList(inout w: json.Writer, v: List[Entity
     w.end_array()
 }
 
-fn js_DescribeAffectedEntitiesForOrganizationRequest(inout w: json.Writer, v: DescribeAffectedEntitiesForOrganizationRequest) {
+private fn js_DescribeAffectedEntitiesForOrganizationRequest(inout w: json.Writer, v: DescribeAffectedEntitiesForOrganizationRequest) {
     w.begin_object()
     match v.organization_entity_filters {
         Some(x) => {
@@ -1082,7 +1082,7 @@ fn js_DescribeAffectedEntitiesForOrganizationRequest(inout w: json.Writer, v: De
     w.end_object()
 }
 
-fn jd_OrganizationAffectedEntitiesErrorItem(d: json.Doc, id: u32) -> OrganizationAffectedEntitiesErrorItem {
+private fn jd_OrganizationAffectedEntitiesErrorItem(d: json.Doc, id: u32) -> OrganizationAffectedEntitiesErrorItem {
     OrganizationAffectedEntitiesErrorItem(
         match codec.member(d, id, "awsAccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "eventArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1091,7 +1091,7 @@ fn jd_OrganizationAffectedEntitiesErrorItem(d: json.Doc, id: u32) -> Organizatio
     )
 }
 
-fn jd_CDescribeAffectedEntitiesForOrganizationFailedSet(d: json.Doc, id: u32) -> List[OrganizationAffectedEntitiesErrorItem] {
+private fn jd_CDescribeAffectedEntitiesForOrganizationFailedSet(d: json.Doc, id: u32) -> List[OrganizationAffectedEntitiesErrorItem] {
     let mut out: List[OrganizationAffectedEntitiesErrorItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1100,7 +1100,7 @@ fn jd_CDescribeAffectedEntitiesForOrganizationFailedSet(d: json.Doc, id: u32) ->
     out
 }
 
-fn jd_DescribeAffectedEntitiesForOrganizationResponse(d: json.Doc, id: u32) -> DescribeAffectedEntitiesForOrganizationResponse {
+private fn jd_DescribeAffectedEntitiesForOrganizationResponse(d: json.Doc, id: u32) -> DescribeAffectedEntitiesForOrganizationResponse {
     DescribeAffectedEntitiesForOrganizationResponse(
         match codec.member(d, id, "entities") { Some(n) => Some(jd_CEntityList(d, n)), None => None },
         match codec.member(d, id, "failedSet") { Some(n) => Some(jd_CDescribeAffectedEntitiesForOrganizationFailedSet(d, n)), None => None },
@@ -1108,7 +1108,7 @@ fn jd_DescribeAffectedEntitiesForOrganizationResponse(d: json.Doc, id: u32) -> D
     )
 }
 
-fn js_CEventArnsList(inout w: json.Writer, v: List[String]) {
+private fn js_CEventArnsList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1116,7 +1116,7 @@ fn js_CEventArnsList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CDescribeEntityAggregatesTagValueList(inout w: json.Writer, v: List[String]) {
+private fn js_CDescribeEntityAggregatesTagValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1124,7 +1124,7 @@ fn js_CDescribeEntityAggregatesTagValueList(inout w: json.Writer, v: List[String
     w.end_array()
 }
 
-fn js_CDescribeEntityAggregatesTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
+private fn js_CDescribeEntityAggregatesTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1133,7 +1133,7 @@ fn js_CDescribeEntityAggregatesTagFilter(inout w: json.Writer, v: Map[String, Li
     w.end_object()
 }
 
-fn js_EntityAggregateFilter(inout w: json.Writer, v: EntityAggregateFilter) {
+private fn js_EntityAggregateFilter(inout w: json.Writer, v: EntityAggregateFilter) {
     w.begin_object()
     match v.tags {
         Some(x) => {
@@ -1145,7 +1145,7 @@ fn js_EntityAggregateFilter(inout w: json.Writer, v: EntityAggregateFilter) {
     w.end_object()
 }
 
-fn js_DescribeEntityAggregatesRequest(inout w: json.Writer, v: DescribeEntityAggregatesRequest) {
+private fn js_DescribeEntityAggregatesRequest(inout w: json.Writer, v: DescribeEntityAggregatesRequest) {
     w.begin_object()
     match v.event_arns {
         Some(x) => {
@@ -1164,7 +1164,7 @@ fn js_DescribeEntityAggregatesRequest(inout w: json.Writer, v: DescribeEntityAgg
     w.end_object()
 }
 
-fn jd_CentityStatuses(d: json.Doc, id: u32) -> Map[String, i32] {
+private fn jd_CentityStatuses(d: json.Doc, id: u32) -> Map[String, i32] {
     let mut out: Map[String, i32] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1176,7 +1176,7 @@ fn jd_CentityStatuses(d: json.Doc, id: u32) -> Map[String, i32] {
     out
 }
 
-fn jd_EntityAggregate(d: json.Doc, id: u32) -> EntityAggregate {
+private fn jd_EntityAggregate(d: json.Doc, id: u32) -> EntityAggregate {
     EntityAggregate(
         match codec.member(d, id, "eventArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1184,7 +1184,7 @@ fn jd_EntityAggregate(d: json.Doc, id: u32) -> EntityAggregate {
     )
 }
 
-fn jd_CEntityAggregateList(d: json.Doc, id: u32) -> List[EntityAggregate] {
+private fn jd_CEntityAggregateList(d: json.Doc, id: u32) -> List[EntityAggregate] {
     let mut out: List[EntityAggregate] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1193,13 +1193,13 @@ fn jd_CEntityAggregateList(d: json.Doc, id: u32) -> List[EntityAggregate] {
     out
 }
 
-fn jd_DescribeEntityAggregatesResponse(d: json.Doc, id: u32) -> DescribeEntityAggregatesResponse {
+private fn jd_DescribeEntityAggregatesResponse(d: json.Doc, id: u32) -> DescribeEntityAggregatesResponse {
     DescribeEntityAggregatesResponse(
         match codec.member(d, id, "entityAggregates") { Some(n) => Some(jd_CEntityAggregateList(d, n)), None => None }
     )
 }
 
-fn js_COrganizationEventArnsList(inout w: json.Writer, v: List[String]) {
+private fn js_COrganizationEventArnsList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1207,7 +1207,7 @@ fn js_COrganizationEventArnsList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_COrganizationAccountIdsList(inout w: json.Writer, v: List[String]) {
+private fn js_COrganizationAccountIdsList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1215,7 +1215,7 @@ fn js_COrganizationAccountIdsList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_COrganizationEntityAggregateTagValueList(inout w: json.Writer, v: List[String]) {
+private fn js_COrganizationEntityAggregateTagValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1223,7 +1223,7 @@ fn js_COrganizationEntityAggregateTagValueList(inout w: json.Writer, v: List[Str
     w.end_array()
 }
 
-fn js_COrganizationEntityAggregateTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
+private fn js_COrganizationEntityAggregateTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1232,7 +1232,7 @@ fn js_COrganizationEntityAggregateTagFilter(inout w: json.Writer, v: Map[String,
     w.end_object()
 }
 
-fn js_OrganizationEntityAggregateFilter(inout w: json.Writer, v: OrganizationEntityAggregateFilter) {
+private fn js_OrganizationEntityAggregateFilter(inout w: json.Writer, v: OrganizationEntityAggregateFilter) {
     w.begin_object()
     match v.tags {
         Some(x) => {
@@ -1244,7 +1244,7 @@ fn js_OrganizationEntityAggregateFilter(inout w: json.Writer, v: OrganizationEnt
     w.end_object()
 }
 
-fn js_DescribeEntityAggregatesForOrganizationRequest(inout w: json.Writer, v: DescribeEntityAggregatesForOrganizationRequest) {
+private fn js_DescribeEntityAggregatesForOrganizationRequest(inout w: json.Writer, v: DescribeEntityAggregatesForOrganizationRequest) {
     w.begin_object()
     w.key(sys.lit("eventArns"))
     js_COrganizationEventArnsList(inout w, v.event_arns)
@@ -1265,7 +1265,7 @@ fn js_DescribeEntityAggregatesForOrganizationRequest(inout w: json.Writer, v: De
     w.end_object()
 }
 
-fn jd_AccountEntityAggregate(d: json.Doc, id: u32) -> AccountEntityAggregate {
+private fn jd_AccountEntityAggregate(d: json.Doc, id: u32) -> AccountEntityAggregate {
     AccountEntityAggregate(
         match codec.member(d, id, "accountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1273,7 +1273,7 @@ fn jd_AccountEntityAggregate(d: json.Doc, id: u32) -> AccountEntityAggregate {
     )
 }
 
-fn jd_CAccountEntityAggregatesList(d: json.Doc, id: u32) -> List[AccountEntityAggregate] {
+private fn jd_CAccountEntityAggregatesList(d: json.Doc, id: u32) -> List[AccountEntityAggregate] {
     let mut out: List[AccountEntityAggregate] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1282,7 +1282,7 @@ fn jd_CAccountEntityAggregatesList(d: json.Doc, id: u32) -> List[AccountEntityAg
     out
 }
 
-fn jd_OrganizationEntityAggregate(d: json.Doc, id: u32) -> OrganizationEntityAggregate {
+private fn jd_OrganizationEntityAggregate(d: json.Doc, id: u32) -> OrganizationEntityAggregate {
     OrganizationEntityAggregate(
         match codec.member(d, id, "eventArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1291,7 +1291,7 @@ fn jd_OrganizationEntityAggregate(d: json.Doc, id: u32) -> OrganizationEntityAgg
     )
 }
 
-fn jd_COrganizationEntityAggregatesList(d: json.Doc, id: u32) -> List[OrganizationEntityAggregate] {
+private fn jd_COrganizationEntityAggregatesList(d: json.Doc, id: u32) -> List[OrganizationEntityAggregate] {
     let mut out: List[OrganizationEntityAggregate] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1300,13 +1300,13 @@ fn jd_COrganizationEntityAggregatesList(d: json.Doc, id: u32) -> List[Organizati
     out
 }
 
-fn jd_DescribeEntityAggregatesForOrganizationResponse(d: json.Doc, id: u32) -> DescribeEntityAggregatesForOrganizationResponse {
+private fn jd_DescribeEntityAggregatesForOrganizationResponse(d: json.Doc, id: u32) -> DescribeEntityAggregatesForOrganizationResponse {
     DescribeEntityAggregatesForOrganizationResponse(
         match codec.member(d, id, "organizationEntityAggregates") { Some(n) => Some(jd_COrganizationEntityAggregatesList(d, n)), None => None }
     )
 }
 
-fn js_CEventActionabilityList(inout w: json.Writer, v: List[String]) {
+private fn js_CEventActionabilityList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1314,7 +1314,7 @@ fn js_CEventActionabilityList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CeventTypeList2(inout w: json.Writer, v: List[String]) {
+private fn js_CeventTypeList2(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1322,7 +1322,7 @@ fn js_CeventTypeList2(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CserviceList(inout w: json.Writer, v: List[String]) {
+private fn js_CserviceList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1330,7 +1330,7 @@ fn js_CserviceList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CregionList(inout w: json.Writer, v: List[String]) {
+private fn js_CregionList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1338,7 +1338,7 @@ fn js_CregionList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CregionList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CregionList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1347,7 +1347,7 @@ fn jd_CregionList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CavailabilityZones(inout w: json.Writer, v: List[String]) {
+private fn js_CavailabilityZones(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1355,7 +1355,7 @@ fn js_CavailabilityZones(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CeventTypeCategoryList2(inout w: json.Writer, v: List[String]) {
+private fn js_CeventTypeCategoryList2(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1363,7 +1363,7 @@ fn js_CeventTypeCategoryList2(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CDescribeEventsTagValueList(inout w: json.Writer, v: List[String]) {
+private fn js_CDescribeEventsTagValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1371,7 +1371,7 @@ fn js_CDescribeEventsTagValueList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CDescribeEventsTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
+private fn js_CDescribeEventsTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1380,7 +1380,7 @@ fn js_CDescribeEventsTagFilter(inout w: json.Writer, v: Map[String, List[String]
     w.end_object()
 }
 
-fn js_CeventStatusCodeList(inout w: json.Writer, v: List[String]) {
+private fn js_CeventStatusCodeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1388,7 +1388,7 @@ fn js_CeventStatusCodeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CEventPersonaList(inout w: json.Writer, v: List[String]) {
+private fn js_CEventPersonaList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1396,7 +1396,7 @@ fn js_CEventPersonaList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CEventPersonaList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CEventPersonaList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1405,7 +1405,7 @@ fn jd_CEventPersonaList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_EventFilter(inout w: json.Writer, v: EventFilter) {
+private fn js_EventFilter(inout w: json.Writer, v: EventFilter) {
     w.begin_object()
     match v.actionabilities {
         Some(x) => {
@@ -1515,7 +1515,7 @@ fn js_EventFilter(inout w: json.Writer, v: EventFilter) {
     w.end_object()
 }
 
-fn js_DescribeEventAggregatesRequest(inout w: json.Writer, v: DescribeEventAggregatesRequest) {
+private fn js_DescribeEventAggregatesRequest(inout w: json.Writer, v: DescribeEventAggregatesRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -1543,14 +1543,14 @@ fn js_DescribeEventAggregatesRequest(inout w: json.Writer, v: DescribeEventAggre
     w.end_object()
 }
 
-fn jd_EventAggregate(d: json.Doc, id: u32) -> EventAggregate {
+private fn jd_EventAggregate(d: json.Doc, id: u32) -> EventAggregate {
     EventAggregate(
         match codec.member(d, id, "aggregateValue") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn jd_CEventAggregateList(d: json.Doc, id: u32) -> List[EventAggregate] {
+private fn jd_CEventAggregateList(d: json.Doc, id: u32) -> List[EventAggregate] {
     let mut out: List[EventAggregate] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1559,14 +1559,14 @@ fn jd_CEventAggregateList(d: json.Doc, id: u32) -> List[EventAggregate] {
     out
 }
 
-fn jd_DescribeEventAggregatesResponse(d: json.Doc, id: u32) -> DescribeEventAggregatesResponse {
+private fn jd_DescribeEventAggregatesResponse(d: json.Doc, id: u32) -> DescribeEventAggregatesResponse {
     DescribeEventAggregatesResponse(
         match codec.member(d, id, "eventAggregates") { Some(n) => Some(jd_CEventAggregateList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeEventDetailsRequest(inout w: json.Writer, v: DescribeEventDetailsRequest) {
+private fn js_DescribeEventDetailsRequest(inout w: json.Writer, v: DescribeEventDetailsRequest) {
     w.begin_object()
     w.key(sys.lit("eventArns"))
     js_CeventArnList(inout w, v.event_arns)
@@ -1580,7 +1580,7 @@ fn js_DescribeEventDetailsRequest(inout w: json.Writer, v: DescribeEventDetailsR
     w.end_object()
 }
 
-fn jd_Event(d: json.Doc, id: u32) -> Event {
+private fn jd_Event(d: json.Doc, id: u32) -> Event {
     Event(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1598,13 +1598,13 @@ fn jd_Event(d: json.Doc, id: u32) -> Event {
     )
 }
 
-fn jd_EventDescription(d: json.Doc, id: u32) -> EventDescription {
+private fn jd_EventDescription(d: json.Doc, id: u32) -> EventDescription {
     EventDescription(
         match codec.member(d, id, "latestDescription") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CeventMetadata(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CeventMetadata(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1616,7 +1616,7 @@ fn jd_CeventMetadata(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_EventDetails(d: json.Doc, id: u32) -> EventDetails {
+private fn jd_EventDetails(d: json.Doc, id: u32) -> EventDetails {
     EventDetails(
         match codec.member(d, id, "event") { Some(n) => Some(jd_Event(d, n)), None => None },
         match codec.member(d, id, "eventDescription") { Some(n) => Some(jd_EventDescription(d, n)), None => None },
@@ -1624,7 +1624,7 @@ fn jd_EventDetails(d: json.Doc, id: u32) -> EventDetails {
     )
 }
 
-fn jd_CDescribeEventDetailsSuccessfulSet(d: json.Doc, id: u32) -> List[EventDetails] {
+private fn jd_CDescribeEventDetailsSuccessfulSet(d: json.Doc, id: u32) -> List[EventDetails] {
     let mut out: List[EventDetails] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1633,7 +1633,7 @@ fn jd_CDescribeEventDetailsSuccessfulSet(d: json.Doc, id: u32) -> List[EventDeta
     out
 }
 
-fn jd_EventDetailsErrorItem(d: json.Doc, id: u32) -> EventDetailsErrorItem {
+private fn jd_EventDetailsErrorItem(d: json.Doc, id: u32) -> EventDetailsErrorItem {
     EventDetailsErrorItem(
         match codec.member(d, id, "eventArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "errorName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1641,7 +1641,7 @@ fn jd_EventDetailsErrorItem(d: json.Doc, id: u32) -> EventDetailsErrorItem {
     )
 }
 
-fn jd_CDescribeEventDetailsFailedSet(d: json.Doc, id: u32) -> List[EventDetailsErrorItem] {
+private fn jd_CDescribeEventDetailsFailedSet(d: json.Doc, id: u32) -> List[EventDetailsErrorItem] {
     let mut out: List[EventDetailsErrorItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1650,14 +1650,14 @@ fn jd_CDescribeEventDetailsFailedSet(d: json.Doc, id: u32) -> List[EventDetailsE
     out
 }
 
-fn jd_DescribeEventDetailsResponse(d: json.Doc, id: u32) -> DescribeEventDetailsResponse {
+private fn jd_DescribeEventDetailsResponse(d: json.Doc, id: u32) -> DescribeEventDetailsResponse {
     DescribeEventDetailsResponse(
         match codec.member(d, id, "successfulSet") { Some(n) => Some(jd_CDescribeEventDetailsSuccessfulSet(d, n)), None => None },
         match codec.member(d, id, "failedSet") { Some(n) => Some(jd_CDescribeEventDetailsFailedSet(d, n)), None => None }
     )
 }
 
-fn js_COrganizationEventDetailFiltersList(inout w: json.Writer, v: List[EventAccountFilter]) {
+private fn js_COrganizationEventDetailFiltersList(inout w: json.Writer, v: List[EventAccountFilter]) {
     w.begin_array()
     for x in v {
         js_EventAccountFilter(inout w, x)
@@ -1665,7 +1665,7 @@ fn js_COrganizationEventDetailFiltersList(inout w: json.Writer, v: List[EventAcc
     w.end_array()
 }
 
-fn js_DescribeEventDetailsForOrganizationRequest(inout w: json.Writer, v: DescribeEventDetailsForOrganizationRequest) {
+private fn js_DescribeEventDetailsForOrganizationRequest(inout w: json.Writer, v: DescribeEventDetailsForOrganizationRequest) {
     w.begin_object()
     w.key(sys.lit("organizationEventDetailFilters"))
     js_COrganizationEventDetailFiltersList(inout w, v.organization_event_detail_filters)
@@ -1679,7 +1679,7 @@ fn js_DescribeEventDetailsForOrganizationRequest(inout w: json.Writer, v: Descri
     w.end_object()
 }
 
-fn jd_OrganizationEventDetails(d: json.Doc, id: u32) -> OrganizationEventDetails {
+private fn jd_OrganizationEventDetails(d: json.Doc, id: u32) -> OrganizationEventDetails {
     OrganizationEventDetails(
         match codec.member(d, id, "awsAccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "event") { Some(n) => Some(jd_Event(d, n)), None => None },
@@ -1688,7 +1688,7 @@ fn jd_OrganizationEventDetails(d: json.Doc, id: u32) -> OrganizationEventDetails
     )
 }
 
-fn jd_CDescribeEventDetailsForOrganizationSuccessfulSet(d: json.Doc, id: u32) -> List[OrganizationEventDetails] {
+private fn jd_CDescribeEventDetailsForOrganizationSuccessfulSet(d: json.Doc, id: u32) -> List[OrganizationEventDetails] {
     let mut out: List[OrganizationEventDetails] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1697,7 +1697,7 @@ fn jd_CDescribeEventDetailsForOrganizationSuccessfulSet(d: json.Doc, id: u32) ->
     out
 }
 
-fn jd_OrganizationEventDetailsErrorItem(d: json.Doc, id: u32) -> OrganizationEventDetailsErrorItem {
+private fn jd_OrganizationEventDetailsErrorItem(d: json.Doc, id: u32) -> OrganizationEventDetailsErrorItem {
     OrganizationEventDetailsErrorItem(
         match codec.member(d, id, "awsAccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "eventArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1706,7 +1706,7 @@ fn jd_OrganizationEventDetailsErrorItem(d: json.Doc, id: u32) -> OrganizationEve
     )
 }
 
-fn jd_CDescribeEventDetailsForOrganizationFailedSet(d: json.Doc, id: u32) -> List[OrganizationEventDetailsErrorItem] {
+private fn jd_CDescribeEventDetailsForOrganizationFailedSet(d: json.Doc, id: u32) -> List[OrganizationEventDetailsErrorItem] {
     let mut out: List[OrganizationEventDetailsErrorItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1715,14 +1715,14 @@ fn jd_CDescribeEventDetailsForOrganizationFailedSet(d: json.Doc, id: u32) -> Lis
     out
 }
 
-fn jd_DescribeEventDetailsForOrganizationResponse(d: json.Doc, id: u32) -> DescribeEventDetailsForOrganizationResponse {
+private fn jd_DescribeEventDetailsForOrganizationResponse(d: json.Doc, id: u32) -> DescribeEventDetailsForOrganizationResponse {
     DescribeEventDetailsForOrganizationResponse(
         match codec.member(d, id, "successfulSet") { Some(n) => Some(jd_CDescribeEventDetailsForOrganizationSuccessfulSet(d, n)), None => None },
         match codec.member(d, id, "failedSet") { Some(n) => Some(jd_CDescribeEventDetailsForOrganizationFailedSet(d, n)), None => None }
     )
 }
 
-fn js_CEventTypeCodeList(inout w: json.Writer, v: List[String]) {
+private fn js_CEventTypeCodeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1730,7 +1730,7 @@ fn js_CEventTypeCodeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CEventTypeCategoryList(inout w: json.Writer, v: List[String]) {
+private fn js_CEventTypeCategoryList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1738,7 +1738,7 @@ fn js_CEventTypeCategoryList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CEventTypeActionabilityList(inout w: json.Writer, v: List[String]) {
+private fn js_CEventTypeActionabilityList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1746,7 +1746,7 @@ fn js_CEventTypeActionabilityList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CEventTypePersonaList(inout w: json.Writer, v: List[String]) {
+private fn js_CEventTypePersonaList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1754,7 +1754,7 @@ fn js_CEventTypePersonaList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CEventTypePersonaList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CEventTypePersonaList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1763,7 +1763,7 @@ fn jd_CEventTypePersonaList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_EventTypeFilter(inout w: json.Writer, v: EventTypeFilter) {
+private fn js_EventTypeFilter(inout w: json.Writer, v: EventTypeFilter) {
     w.begin_object()
     match v.event_type_codes {
         Some(x) => {
@@ -1803,7 +1803,7 @@ fn js_EventTypeFilter(inout w: json.Writer, v: EventTypeFilter) {
     w.end_object()
 }
 
-fn js_DescribeEventTypesRequest(inout w: json.Writer, v: DescribeEventTypesRequest) {
+private fn js_DescribeEventTypesRequest(inout w: json.Writer, v: DescribeEventTypesRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -1836,7 +1836,7 @@ fn js_DescribeEventTypesRequest(inout w: json.Writer, v: DescribeEventTypesReque
     w.end_object()
 }
 
-fn jd_EventType(d: json.Doc, id: u32) -> EventType {
+private fn jd_EventType(d: json.Doc, id: u32) -> EventType {
     EventType(
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "code") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1846,7 +1846,7 @@ fn jd_EventType(d: json.Doc, id: u32) -> EventType {
     )
 }
 
-fn jd_CEventTypeList(d: json.Doc, id: u32) -> List[EventType] {
+private fn jd_CEventTypeList(d: json.Doc, id: u32) -> List[EventType] {
     let mut out: List[EventType] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1855,14 +1855,14 @@ fn jd_CEventTypeList(d: json.Doc, id: u32) -> List[EventType] {
     out
 }
 
-fn jd_DescribeEventTypesResponse(d: json.Doc, id: u32) -> DescribeEventTypesResponse {
+private fn jd_DescribeEventTypesResponse(d: json.Doc, id: u32) -> DescribeEventTypesResponse {
     DescribeEventTypesResponse(
         match codec.member(d, id, "eventTypes") { Some(n) => Some(jd_CEventTypeList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeEventsRequest(inout w: json.Writer, v: DescribeEventsRequest) {
+private fn js_DescribeEventsRequest(inout w: json.Writer, v: DescribeEventsRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -1895,7 +1895,7 @@ fn js_DescribeEventsRequest(inout w: json.Writer, v: DescribeEventsRequest) {
     w.end_object()
 }
 
-fn jd_CEventList(d: json.Doc, id: u32) -> List[Event] {
+private fn jd_CEventList(d: json.Doc, id: u32) -> List[Event] {
     let mut out: List[Event] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1904,14 +1904,14 @@ fn jd_CEventList(d: json.Doc, id: u32) -> List[Event] {
     out
 }
 
-fn jd_DescribeEventsResponse(d: json.Doc, id: u32) -> DescribeEventsResponse {
+private fn jd_DescribeEventsResponse(d: json.Doc, id: u32) -> DescribeEventsResponse {
     DescribeEventsResponse(
         match codec.member(d, id, "events") { Some(n) => Some(jd_CEventList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CawsAccountIdsList(inout w: json.Writer, v: List[String]) {
+private fn js_CawsAccountIdsList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1919,7 +1919,7 @@ fn js_CawsAccountIdsList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_COrganizationEventTagValueList(inout w: json.Writer, v: List[String]) {
+private fn js_COrganizationEventTagValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1927,7 +1927,7 @@ fn js_COrganizationEventTagValueList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_COrganizationEventTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
+private fn js_COrganizationEventTagFilter(inout w: json.Writer, v: Map[String, List[String]]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1936,7 +1936,7 @@ fn js_COrganizationEventTagFilter(inout w: json.Writer, v: Map[String, List[Stri
     w.end_object()
 }
 
-fn js_OrganizationEventFilter(inout w: json.Writer, v: OrganizationEventFilter) {
+private fn js_OrganizationEventFilter(inout w: json.Writer, v: OrganizationEventFilter) {
     w.begin_object()
     match v.actionabilities {
         Some(x) => {
@@ -2039,7 +2039,7 @@ fn js_OrganizationEventFilter(inout w: json.Writer, v: OrganizationEventFilter) 
     w.end_object()
 }
 
-fn js_DescribeEventsForOrganizationRequest(inout w: json.Writer, v: DescribeEventsForOrganizationRequest) {
+private fn js_DescribeEventsForOrganizationRequest(inout w: json.Writer, v: DescribeEventsForOrganizationRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -2072,7 +2072,7 @@ fn js_DescribeEventsForOrganizationRequest(inout w: json.Writer, v: DescribeEven
     w.end_object()
 }
 
-fn jd_OrganizationEvent(d: json.Doc, id: u32) -> OrganizationEvent {
+private fn jd_OrganizationEvent(d: json.Doc, id: u32) -> OrganizationEvent {
     OrganizationEvent(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2089,7 +2089,7 @@ fn jd_OrganizationEvent(d: json.Doc, id: u32) -> OrganizationEvent {
     )
 }
 
-fn jd_COrganizationEventList(d: json.Doc, id: u32) -> List[OrganizationEvent] {
+private fn jd_COrganizationEventList(d: json.Doc, id: u32) -> List[OrganizationEvent] {
     let mut out: List[OrganizationEvent] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2098,20 +2098,20 @@ fn jd_COrganizationEventList(d: json.Doc, id: u32) -> List[OrganizationEvent] {
     out
 }
 
-fn jd_DescribeEventsForOrganizationResponse(d: json.Doc, id: u32) -> DescribeEventsForOrganizationResponse {
+private fn jd_DescribeEventsForOrganizationResponse(d: json.Doc, id: u32) -> DescribeEventsForOrganizationResponse {
     DescribeEventsForOrganizationResponse(
         match codec.member(d, id, "events") { Some(n) => Some(jd_COrganizationEventList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_DescribeHealthServiceStatusForOrganizationResponse(d: json.Doc, id: u32) -> DescribeHealthServiceStatusForOrganizationResponse {
+private fn jd_DescribeHealthServiceStatusForOrganizationResponse(d: json.Doc, id: u32) -> DescribeHealthServiceStatusForOrganizationResponse {
     DescribeHealthServiceStatusForOrganizationResponse(
         match codec.member(d, id, "healthServiceAccessStatusForOrganization") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ServiceLifecycleFilter(inout w: json.Writer, v: ServiceLifecycleFilter) {
+private fn js_ServiceLifecycleFilter(inout w: json.Writer, v: ServiceLifecycleFilter) {
     w.begin_object()
     match v.service {
         Some(x) => {
@@ -2123,7 +2123,7 @@ fn js_ServiceLifecycleFilter(inout w: json.Writer, v: ServiceLifecycleFilter) {
     w.end_object()
 }
 
-fn js_DescribeServiceLifecycleRequest(inout w: json.Writer, v: DescribeServiceLifecycleRequest) {
+private fn js_DescribeServiceLifecycleRequest(inout w: json.Writer, v: DescribeServiceLifecycleRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -2149,7 +2149,7 @@ fn js_DescribeServiceLifecycleRequest(inout w: json.Writer, v: DescribeServiceLi
     w.end_object()
 }
 
-fn jd_CImpactRiskList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CImpactRiskList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2158,7 +2158,7 @@ fn jd_CImpactRiskList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_LifecycleEvent(d: json.Doc, id: u32) -> LifecycleEvent {
+private fn jd_LifecycleEvent(d: json.Doc, id: u32) -> LifecycleEvent {
     LifecycleEvent(
         match codec.member(d, id, "lifecycleEventType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "date") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -2168,7 +2168,7 @@ fn jd_LifecycleEvent(d: json.Doc, id: u32) -> LifecycleEvent {
     )
 }
 
-fn jd_CLifecycleEventList(d: json.Doc, id: u32) -> List[LifecycleEvent] {
+private fn jd_CLifecycleEventList(d: json.Doc, id: u32) -> List[LifecycleEvent] {
     let mut out: List[LifecycleEvent] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2177,7 +2177,7 @@ fn jd_CLifecycleEventList(d: json.Doc, id: u32) -> List[LifecycleEvent] {
     out
 }
 
-fn jd_ServiceLifecycle(d: json.Doc, id: u32) -> ServiceLifecycle {
+private fn jd_ServiceLifecycle(d: json.Doc, id: u32) -> ServiceLifecycle {
     ServiceLifecycle(
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "version") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2187,7 +2187,7 @@ fn jd_ServiceLifecycle(d: json.Doc, id: u32) -> ServiceLifecycle {
     )
 }
 
-fn jd_CServiceLifecycleList(d: json.Doc, id: u32) -> List[ServiceLifecycle] {
+private fn jd_CServiceLifecycleList(d: json.Doc, id: u32) -> List[ServiceLifecycle] {
     let mut out: List[ServiceLifecycle] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2196,14 +2196,14 @@ fn jd_CServiceLifecycleList(d: json.Doc, id: u32) -> List[ServiceLifecycle] {
     out
 }
 
-fn jd_DescribeServiceLifecycleResponse(d: json.Doc, id: u32) -> DescribeServiceLifecycleResponse {
+private fn jd_DescribeServiceLifecycleResponse(d: json.Doc, id: u32) -> DescribeServiceLifecycleResponse {
     DescribeServiceLifecycleResponse(
         match codec.member(d, id, "serviceLifecycles") { Some(n) => Some(jd_CServiceLifecycleList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CResourceTagKeyList(d: json.Doc, id: u32) -> List[ResourceTagKey] {
+private fn jd_CResourceTagKeyList(d: json.Doc, id: u32) -> List[ResourceTagKey] {
     let mut out: List[ResourceTagKey] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2212,13 +2212,13 @@ fn jd_CResourceTagKeyList(d: json.Doc, id: u32) -> List[ResourceTagKey] {
     out
 }
 
-fn jd_DescribeTagKeysResponse(d: json.Doc, id: u32) -> DescribeTagKeysResponse {
+private fn jd_DescribeTagKeysResponse(d: json.Doc, id: u32) -> DescribeTagKeysResponse {
     DescribeTagKeysResponse(
         match codec.member(d, id, "keys") { Some(n) => Some(jd_CResourceTagKeyList(d, n)), None => None }
     )
 }
 
-fn jd_COrganizationTagKeyList(d: json.Doc, id: u32) -> List[OrganizationTagKey] {
+private fn jd_COrganizationTagKeyList(d: json.Doc, id: u32) -> List[OrganizationTagKey] {
     let mut out: List[OrganizationTagKey] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2227,13 +2227,13 @@ fn jd_COrganizationTagKeyList(d: json.Doc, id: u32) -> List[OrganizationTagKey] 
     out
 }
 
-fn jd_DescribeTagKeysForOrganizationResponse(d: json.Doc, id: u32) -> DescribeTagKeysForOrganizationResponse {
+private fn jd_DescribeTagKeysForOrganizationResponse(d: json.Doc, id: u32) -> DescribeTagKeysForOrganizationResponse {
     DescribeTagKeysForOrganizationResponse(
         match codec.member(d, id, "keys") { Some(n) => Some(jd_COrganizationTagKeyList(d, n)), None => None }
     )
 }
 
-fn js_DescribeTagsRequest(inout w: json.Writer, v: DescribeTagsRequest) {
+private fn js_DescribeTagsRequest(inout w: json.Writer, v: DescribeTagsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -2252,7 +2252,7 @@ fn js_DescribeTagsRequest(inout w: json.Writer, v: DescribeTagsRequest) {
     w.end_object()
 }
 
-fn jd_AccountTag(d: json.Doc, id: u32) -> AccountTag {
+private fn jd_AccountTag(d: json.Doc, id: u32) -> AccountTag {
     AccountTag(
         match codec.member(d, id, "key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "value") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2260,7 +2260,7 @@ fn jd_AccountTag(d: json.Doc, id: u32) -> AccountTag {
     )
 }
 
-fn jd_CAccountTagList(d: json.Doc, id: u32) -> List[AccountTag] {
+private fn jd_CAccountTagList(d: json.Doc, id: u32) -> List[AccountTag] {
     let mut out: List[AccountTag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2269,14 +2269,14 @@ fn jd_CAccountTagList(d: json.Doc, id: u32) -> List[AccountTag] {
     out
 }
 
-fn jd_DescribeTagsResponse(d: json.Doc, id: u32) -> DescribeTagsResponse {
+private fn jd_DescribeTagsResponse(d: json.Doc, id: u32) -> DescribeTagsResponse {
     DescribeTagsResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CAccountTagList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_COrganizationTagTypeFilter(inout w: json.Writer, v: List[String]) {
+private fn js_COrganizationTagTypeFilter(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2284,7 +2284,7 @@ fn js_COrganizationTagTypeFilter(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DescribeTagsForOrganizationFilter(inout w: json.Writer, v: DescribeTagsForOrganizationFilter) {
+private fn js_DescribeTagsForOrganizationFilter(inout w: json.Writer, v: DescribeTagsForOrganizationFilter) {
     w.begin_object()
     match v.tag_types {
         Some(x) => {
@@ -2296,7 +2296,7 @@ fn js_DescribeTagsForOrganizationFilter(inout w: json.Writer, v: DescribeTagsFor
     w.end_object()
 }
 
-fn js_DescribeTagsForOrganizationRequest(inout w: json.Writer, v: DescribeTagsForOrganizationRequest) {
+private fn js_DescribeTagsForOrganizationRequest(inout w: json.Writer, v: DescribeTagsForOrganizationRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -2322,7 +2322,7 @@ fn js_DescribeTagsForOrganizationRequest(inout w: json.Writer, v: DescribeTagsFo
     w.end_object()
 }
 
-fn jd_OrganizationTag(d: json.Doc, id: u32) -> OrganizationTag {
+private fn jd_OrganizationTag(d: json.Doc, id: u32) -> OrganizationTag {
     OrganizationTag(
         match codec.member(d, id, "key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "value") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2330,7 +2330,7 @@ fn jd_OrganizationTag(d: json.Doc, id: u32) -> OrganizationTag {
     )
 }
 
-fn jd_COrganizationTagList(d: json.Doc, id: u32) -> List[OrganizationTag] {
+private fn jd_COrganizationTagList(d: json.Doc, id: u32) -> List[OrganizationTag] {
     let mut out: List[OrganizationTag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2339,27 +2339,27 @@ fn jd_COrganizationTagList(d: json.Doc, id: u32) -> List[OrganizationTag] {
     out
 }
 
-fn jd_DescribeTagsForOrganizationResponse(d: json.Doc, id: u32) -> DescribeTagsForOrganizationResponse {
+private fn jd_DescribeTagsForOrganizationResponse(d: json.Doc, id: u32) -> DescribeTagsForOrganizationResponse {
     DescribeTagsForOrganizationResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_COrganizationTagList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_DescribeTagsOnboardingStatusResponse(d: json.Doc, id: u32) -> DescribeTagsOnboardingStatusResponse {
+private fn jd_DescribeTagsOnboardingStatusResponse(d: json.Doc, id: u32) -> DescribeTagsOnboardingStatusResponse {
     DescribeTagsOnboardingStatusResponse(
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_DescribeTagsOnboardingStatusForOrganizationResponse(d: json.Doc, id: u32) -> DescribeTagsOnboardingStatusForOrganizationResponse {
+private fn jd_DescribeTagsOnboardingStatusForOrganizationResponse(d: json.Doc, id: u32) -> DescribeTagsOnboardingStatusForOrganizationResponse {
     DescribeTagsOnboardingStatusForOrganizationResponse(
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
 /// Configures which resource tag keys are tracked by Health for your account.
-pub fn configure_tags(c: Client, input: ConfigureTagsRequest) -> Result[ConfigureTagsResponse, client.Error] uses net, io, clock, threads, fs {
+fn configure_tags(c: Client, input: ConfigureTagsRequest) -> Result[ConfigureTagsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ConfigureTags")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.ConfigureTags"))
@@ -2375,7 +2375,7 @@ pub fn configure_tags(c: Client, input: ConfigureTagsRequest) -> Result[Configur
 }
 
 /// Configures which tag keys are tracked by Health for all accounts in your organization.
-pub fn configure_tags_for_organization(c: Client, input: ConfigureTagsForOrganizationRequest) -> Result[ConfigureTagsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn configure_tags_for_organization(c: Client, input: ConfigureTagsForOrganizationRequest) -> Result[ConfigureTagsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ConfigureTagsForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.ConfigureTagsForOrganization"))
@@ -2391,7 +2391,7 @@ pub fn configure_tags_for_organization(c: Client, input: ConfigureTagsForOrganiz
 }
 
 /// Returns a list of accounts in the organization from Organizations that are affected by the provided event.
-pub fn describe_affected_accounts_for_organization(c: Client, input: DescribeAffectedAccountsForOrganizationRequest) -> Result[DescribeAffectedAccountsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_affected_accounts_for_organization(c: Client, input: DescribeAffectedAccountsForOrganizationRequest) -> Result[DescribeAffectedAccountsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeAffectedAccountsForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeAffectedAccountsForOrganization"))
@@ -2407,7 +2407,7 @@ pub fn describe_affected_accounts_for_organization(c: Client, input: DescribeAff
 }
 
 /// Every page of `describe_affected_accounts_for_organization`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_affected_accounts_for_organization_pages(c: Client, input: DescribeAffectedAccountsForOrganizationRequest, max_pages: usize) -> Result[List[DescribeAffectedAccountsForOrganizationResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_affected_accounts_for_organization_pages(c: Client, input: DescribeAffectedAccountsForOrganizationRequest, max_pages: usize) -> Result[List[DescribeAffectedAccountsForOrganizationResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeAffectedAccountsForOrganizationResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2430,7 +2430,7 @@ pub fn describe_affected_accounts_for_organization_pages(c: Client, input: Descr
 }
 
 /// Returns a list of entities that have been affected by the specified events, based on the specified filter criteria.
-pub fn describe_affected_entities(c: Client, input: DescribeAffectedEntitiesRequest) -> Result[DescribeAffectedEntitiesResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_affected_entities(c: Client, input: DescribeAffectedEntitiesRequest) -> Result[DescribeAffectedEntitiesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeAffectedEntities")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeAffectedEntities"))
@@ -2446,7 +2446,7 @@ pub fn describe_affected_entities(c: Client, input: DescribeAffectedEntitiesRequ
 }
 
 /// Every page of `describe_affected_entities`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_affected_entities_pages(c: Client, input: DescribeAffectedEntitiesRequest, max_pages: usize) -> Result[List[DescribeAffectedEntitiesResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_affected_entities_pages(c: Client, input: DescribeAffectedEntitiesRequest, max_pages: usize) -> Result[List[DescribeAffectedEntitiesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeAffectedEntitiesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2469,7 +2469,7 @@ pub fn describe_affected_entities_pages(c: Client, input: DescribeAffectedEntiti
 }
 
 /// Returns a list of entities that have been affected by one or more events for one or more accounts in your organization in Organizations, based on the filter criteria.
-pub fn describe_affected_entities_for_organization(c: Client, input: DescribeAffectedEntitiesForOrganizationRequest) -> Result[DescribeAffectedEntitiesForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_affected_entities_for_organization(c: Client, input: DescribeAffectedEntitiesForOrganizationRequest) -> Result[DescribeAffectedEntitiesForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeAffectedEntitiesForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeAffectedEntitiesForOrganization"))
@@ -2485,7 +2485,7 @@ pub fn describe_affected_entities_for_organization(c: Client, input: DescribeAff
 }
 
 /// Every page of `describe_affected_entities_for_organization`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_affected_entities_for_organization_pages(c: Client, input: DescribeAffectedEntitiesForOrganizationRequest, max_pages: usize) -> Result[List[DescribeAffectedEntitiesForOrganizationResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_affected_entities_for_organization_pages(c: Client, input: DescribeAffectedEntitiesForOrganizationRequest, max_pages: usize) -> Result[List[DescribeAffectedEntitiesForOrganizationResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeAffectedEntitiesForOrganizationResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2508,7 +2508,7 @@ pub fn describe_affected_entities_for_organization_pages(c: Client, input: Descr
 }
 
 /// Returns the number of entities that are affected by each of the specified events.
-pub fn describe_entity_aggregates(c: Client, input: DescribeEntityAggregatesRequest) -> Result[DescribeEntityAggregatesResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_entity_aggregates(c: Client, input: DescribeEntityAggregatesRequest) -> Result[DescribeEntityAggregatesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEntityAggregates")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeEntityAggregates"))
@@ -2524,7 +2524,7 @@ pub fn describe_entity_aggregates(c: Client, input: DescribeEntityAggregatesRequ
 }
 
 /// Returns a list of entity aggregates for your Organizations that are affected by each of the specified events.
-pub fn describe_entity_aggregates_for_organization(c: Client, input: DescribeEntityAggregatesForOrganizationRequest) -> Result[DescribeEntityAggregatesForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_entity_aggregates_for_organization(c: Client, input: DescribeEntityAggregatesForOrganizationRequest) -> Result[DescribeEntityAggregatesForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEntityAggregatesForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeEntityAggregatesForOrganization"))
@@ -2540,7 +2540,7 @@ pub fn describe_entity_aggregates_for_organization(c: Client, input: DescribeEnt
 }
 
 /// Returns the number of events of each event type (issue, scheduled change, and account notification).
-pub fn describe_event_aggregates(c: Client, input: DescribeEventAggregatesRequest) -> Result[DescribeEventAggregatesResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_event_aggregates(c: Client, input: DescribeEventAggregatesRequest) -> Result[DescribeEventAggregatesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEventAggregates")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeEventAggregates"))
@@ -2556,7 +2556,7 @@ pub fn describe_event_aggregates(c: Client, input: DescribeEventAggregatesReques
 }
 
 /// Every page of `describe_event_aggregates`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_event_aggregates_pages(c: Client, input: DescribeEventAggregatesRequest, max_pages: usize) -> Result[List[DescribeEventAggregatesResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_event_aggregates_pages(c: Client, input: DescribeEventAggregatesRequest, max_pages: usize) -> Result[List[DescribeEventAggregatesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeEventAggregatesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2579,7 +2579,7 @@ pub fn describe_event_aggregates_pages(c: Client, input: DescribeEventAggregates
 }
 
 /// Returns detailed information about one or more specified events.
-pub fn describe_event_details(c: Client, input: DescribeEventDetailsRequest) -> Result[DescribeEventDetailsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_event_details(c: Client, input: DescribeEventDetailsRequest) -> Result[DescribeEventDetailsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEventDetails")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeEventDetails"))
@@ -2595,7 +2595,7 @@ pub fn describe_event_details(c: Client, input: DescribeEventDetailsRequest) -> 
 }
 
 /// Returns detailed information about one or more specified events for one or more Amazon Web Services accounts in your organization.
-pub fn describe_event_details_for_organization(c: Client, input: DescribeEventDetailsForOrganizationRequest) -> Result[DescribeEventDetailsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_event_details_for_organization(c: Client, input: DescribeEventDetailsForOrganizationRequest) -> Result[DescribeEventDetailsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEventDetailsForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeEventDetailsForOrganization"))
@@ -2611,7 +2611,7 @@ pub fn describe_event_details_for_organization(c: Client, input: DescribeEventDe
 }
 
 /// Returns the event types that meet the specified filter criteria.
-pub fn describe_event_types(c: Client, input: DescribeEventTypesRequest) -> Result[DescribeEventTypesResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_event_types(c: Client, input: DescribeEventTypesRequest) -> Result[DescribeEventTypesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEventTypes")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeEventTypes"))
@@ -2627,7 +2627,7 @@ pub fn describe_event_types(c: Client, input: DescribeEventTypesRequest) -> Resu
 }
 
 /// Every page of `describe_event_types`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_event_types_pages(c: Client, input: DescribeEventTypesRequest, max_pages: usize) -> Result[List[DescribeEventTypesResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_event_types_pages(c: Client, input: DescribeEventTypesRequest, max_pages: usize) -> Result[List[DescribeEventTypesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeEventTypesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2650,7 +2650,7 @@ pub fn describe_event_types_pages(c: Client, input: DescribeEventTypesRequest, m
 }
 
 /// Returns information about events that meet the specified filter criteria.
-pub fn describe_events(c: Client, input: DescribeEventsRequest) -> Result[DescribeEventsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_events(c: Client, input: DescribeEventsRequest) -> Result[DescribeEventsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEvents")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeEvents"))
@@ -2666,7 +2666,7 @@ pub fn describe_events(c: Client, input: DescribeEventsRequest) -> Result[Descri
 }
 
 /// Every page of `describe_events`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_events_pages(c: Client, input: DescribeEventsRequest, max_pages: usize) -> Result[List[DescribeEventsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_events_pages(c: Client, input: DescribeEventsRequest, max_pages: usize) -> Result[List[DescribeEventsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeEventsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2689,7 +2689,7 @@ pub fn describe_events_pages(c: Client, input: DescribeEventsRequest, max_pages:
 }
 
 /// Returns information about events across your organization in Organizations.
-pub fn describe_events_for_organization(c: Client, input: DescribeEventsForOrganizationRequest) -> Result[DescribeEventsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_events_for_organization(c: Client, input: DescribeEventsForOrganizationRequest) -> Result[DescribeEventsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEventsForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeEventsForOrganization"))
@@ -2705,7 +2705,7 @@ pub fn describe_events_for_organization(c: Client, input: DescribeEventsForOrgan
 }
 
 /// Every page of `describe_events_for_organization`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_events_for_organization_pages(c: Client, input: DescribeEventsForOrganizationRequest, max_pages: usize) -> Result[List[DescribeEventsForOrganizationResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_events_for_organization_pages(c: Client, input: DescribeEventsForOrganizationRequest, max_pages: usize) -> Result[List[DescribeEventsForOrganizationResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeEventsForOrganizationResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2728,7 +2728,7 @@ pub fn describe_events_for_organization_pages(c: Client, input: DescribeEventsFo
 }
 
 /// This operation provides status information on enabling or disabling Health to work with your organization.
-pub fn describe_health_service_status_for_organization(c: Client) -> Result[DescribeHealthServiceStatusForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_health_service_status_for_organization(c: Client) -> Result[DescribeHealthServiceStatusForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeHealthServiceStatusForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeHealthServiceStatusForOrganization"))
@@ -2742,7 +2742,7 @@ pub fn describe_health_service_status_for_organization(c: Client) -> Result[Desc
 }
 
 /// Returns lifecycle information for Amazon Web Services services, including end-of-life dates, version recommendations, and lifecycle events.
-pub fn describe_service_lifecycle(c: Client, input: DescribeServiceLifecycleRequest) -> Result[DescribeServiceLifecycleResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_service_lifecycle(c: Client, input: DescribeServiceLifecycleRequest) -> Result[DescribeServiceLifecycleResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeServiceLifecycle")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeServiceLifecycle"))
@@ -2758,7 +2758,7 @@ pub fn describe_service_lifecycle(c: Client, input: DescribeServiceLifecycleRequ
 }
 
 /// Every page of `describe_service_lifecycle`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_service_lifecycle_pages(c: Client, input: DescribeServiceLifecycleRequest, max_pages: usize) -> Result[List[DescribeServiceLifecycleResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_service_lifecycle_pages(c: Client, input: DescribeServiceLifecycleRequest, max_pages: usize) -> Result[List[DescribeServiceLifecycleResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeServiceLifecycleResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2781,7 +2781,7 @@ pub fn describe_service_lifecycle_pages(c: Client, input: DescribeServiceLifecyc
 }
 
 /// Returns the list of resource tag keys configured for Health event tracking in your account.
-pub fn describe_tag_keys(c: Client) -> Result[DescribeTagKeysResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_tag_keys(c: Client) -> Result[DescribeTagKeysResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTagKeys")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeTagKeys"))
@@ -2795,7 +2795,7 @@ pub fn describe_tag_keys(c: Client) -> Result[DescribeTagKeysResponse, client.Er
 }
 
 /// Returns the list of tag keys configured for Health event tracking across your organization.
-pub fn describe_tag_keys_for_organization(c: Client) -> Result[DescribeTagKeysForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_tag_keys_for_organization(c: Client) -> Result[DescribeTagKeysForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTagKeysForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeTagKeysForOrganization"))
@@ -2809,7 +2809,7 @@ pub fn describe_tag_keys_for_organization(c: Client) -> Result[DescribeTagKeysFo
 }
 
 /// Returns the resource tags associated with Health events for your account.
-pub fn describe_tags(c: Client, input: DescribeTagsRequest) -> Result[DescribeTagsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_tags(c: Client, input: DescribeTagsRequest) -> Result[DescribeTagsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTags")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeTags"))
@@ -2825,7 +2825,7 @@ pub fn describe_tags(c: Client, input: DescribeTagsRequest) -> Result[DescribeTa
 }
 
 /// Every page of `describe_tags`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_tags_pages(c: Client, input: DescribeTagsRequest, max_pages: usize) -> Result[List[DescribeTagsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_tags_pages(c: Client, input: DescribeTagsRequest, max_pages: usize) -> Result[List[DescribeTagsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeTagsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2848,7 +2848,7 @@ pub fn describe_tags_pages(c: Client, input: DescribeTagsRequest, max_pages: usi
 }
 
 /// Returns the tags associated with Health events across all accounts in your organization.
-pub fn describe_tags_for_organization(c: Client, input: DescribeTagsForOrganizationRequest) -> Result[DescribeTagsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_tags_for_organization(c: Client, input: DescribeTagsForOrganizationRequest) -> Result[DescribeTagsForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTagsForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeTagsForOrganization"))
@@ -2864,7 +2864,7 @@ pub fn describe_tags_for_organization(c: Client, input: DescribeTagsForOrganizat
 }
 
 /// Every page of `describe_tags_for_organization`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn describe_tags_for_organization_pages(c: Client, input: DescribeTagsForOrganizationRequest, max_pages: usize) -> Result[List[DescribeTagsForOrganizationResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_tags_for_organization_pages(c: Client, input: DescribeTagsForOrganizationRequest, max_pages: usize) -> Result[List[DescribeTagsForOrganizationResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeTagsForOrganizationResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2887,7 +2887,7 @@ pub fn describe_tags_for_organization_pages(c: Client, input: DescribeTagsForOrg
 }
 
 /// Returns the current onboarding status of the Health tags feature for your account.
-pub fn describe_tags_onboarding_status(c: Client) -> Result[DescribeTagsOnboardingStatusResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_tags_onboarding_status(c: Client) -> Result[DescribeTagsOnboardingStatusResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTagsOnboardingStatus")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeTagsOnboardingStatus"))
@@ -2901,7 +2901,7 @@ pub fn describe_tags_onboarding_status(c: Client) -> Result[DescribeTagsOnboardi
 }
 
 /// Returns the current onboarding status of the Health tags feature for your organization.
-pub fn describe_tags_onboarding_status_for_organization(c: Client) -> Result[DescribeTagsOnboardingStatusForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_tags_onboarding_status_for_organization(c: Client) -> Result[DescribeTagsOnboardingStatusForOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTagsOnboardingStatusForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DescribeTagsOnboardingStatusForOrganization"))
@@ -2915,7 +2915,7 @@ pub fn describe_tags_onboarding_status_for_organization(c: Client) -> Result[Des
 }
 
 /// Disables Health from working with Organizations.
-pub fn disable_health_service_access_for_organization(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn disable_health_service_access_for_organization(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisableHealthServiceAccessForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DisableHealthServiceAccessForOrganization"))
@@ -2926,7 +2926,7 @@ pub fn disable_health_service_access_for_organization(c: Client) -> Result[(), c
 }
 
 /// Disables the Health tags feature for your account.
-pub fn disable_tags(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn disable_tags(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisableTags")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DisableTags"))
@@ -2937,7 +2937,7 @@ pub fn disable_tags(c: Client) -> Result[(), client.Error] uses net, io, clock, 
 }
 
 /// Disables the Health tags feature for all accounts in your organization.
-pub fn disable_tags_for_organization(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn disable_tags_for_organization(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisableTagsForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.DisableTagsForOrganization"))
@@ -2948,7 +2948,7 @@ pub fn disable_tags_for_organization(c: Client) -> Result[(), client.Error] uses
 }
 
 /// Enables Health to work with Organizations.
-pub fn enable_health_service_access_for_organization(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn enable_health_service_access_for_organization(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("EnableHealthServiceAccessForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.EnableHealthServiceAccessForOrganization"))
@@ -2959,7 +2959,7 @@ pub fn enable_health_service_access_for_organization(c: Client) -> Result[(), cl
 }
 
 /// Enables the Health tags feature for your account.
-pub fn enable_tags(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn enable_tags(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("EnableTags")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.EnableTags"))
@@ -2970,7 +2970,7 @@ pub fn enable_tags(c: Client) -> Result[(), client.Error] uses net, io, clock, t
 }
 
 /// Enables the Health tags feature for all accounts in your organization.
-pub fn enable_tags_for_organization(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn enable_tags_for_organization(c: Client) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("EnableTagsForOrganization")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("AWSHealth_20160804.EnableTagsForOrganization"))
@@ -2980,4 +2980,4 @@ pub fn enable_tags_for_organization(c: Client) -> Result[(), client.Error] uses 
     Ok(())
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}},{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-iso\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-iso-b\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-iso-e\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-iso-f\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://health-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"aws-global\"]}}],\"endpoint\":{{\"url\":\"https://global.health.amazonaws.com\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"health\",\"signingRegion\":\"us-east-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"aws-cn-global\"]}}],\"endpoint\":{{\"url\":\"https://global.health.amazonaws.com.cn\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"health\",\"signingRegion\":\"cn-northwest-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}},{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-iso\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-iso-b\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-iso-e\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-iso-f\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://health-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"aws-global\"]}}],\"endpoint\":{{\"url\":\"https://global.health.amazonaws.com\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"health\",\"signingRegion\":\"us-east-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"aws-cn-global\"]}}],\"endpoint\":{{\"url\":\"https://global.health.amazonaws.com.cn\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"health\",\"signingRegion\":\"cn-northwest-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

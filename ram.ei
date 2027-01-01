@@ -15,663 +15,663 @@ import aws.client as runtime
 import aws.partitions
 
 /// A RAM client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("RAM"), String.from("ram"), client.RestJson1, String.from("2018-01-04"), rules, String.from("AmazonResourceSharing"), false)))
 }
 
-pub type AcceptResourceShareInvitationRequest = { resource_share_invitation_arn: String, client_token: Option[String] }
+type AcceptResourceShareInvitationRequest = { resource_share_invitation_arn: String, client_token: Option[String] }
 
 /// Describes an association between a resource share and either a principal or a resource.
-pub type ResourceShareAssociation = { resource_share_arn: Option[String], resource_share_name: Option[String], associated_entity: Option[String], association_type: Option[String], status: Option[String], status_message: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], external: Option[bool] }
+type ResourceShareAssociation = { resource_share_arn: Option[String], resource_share_name: Option[String], associated_entity: Option[String], association_type: Option[String], status: Option[String], status_message: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], external: Option[bool] }
 
 /// Describes an invitation for an Amazon Web Services account to join a resource share.
-pub type ResourceShareInvitation = { resource_share_invitation_arn: Option[String], resource_share_name: Option[String], resource_share_arn: Option[String], sender_account_id: Option[String], receiver_account_id: Option[String], invitation_timestamp: Option[time.Timestamp], status: Option[String], resource_share_associations: Option[List[ResourceShareAssociation]], receiver_arn: Option[String] }
+type ResourceShareInvitation = { resource_share_invitation_arn: Option[String], resource_share_name: Option[String], resource_share_arn: Option[String], sender_account_id: Option[String], receiver_account_id: Option[String], invitation_timestamp: Option[time.Timestamp], status: Option[String], resource_share_associations: Option[List[ResourceShareAssociation]], receiver_arn: Option[String] }
 
-pub type AcceptResourceShareInvitationResponse = { resource_share_invitation: Option[ResourceShareInvitation], client_token: Option[String] }
+type AcceptResourceShareInvitationResponse = { resource_share_invitation: Option[ResourceShareInvitation], client_token: Option[String] }
 
-pub type AssociateResourceShareRequest = { resource_share_arn: String, resource_arns: Option[List[String]], principals: Option[List[String]], client_token: Option[String], sources: Option[List[String]] }
+type AssociateResourceShareRequest = { resource_share_arn: String, resource_arns: Option[List[String]], principals: Option[List[String]], client_token: Option[String], sources: Option[List[String]] }
 
-pub type AssociateResourceShareResponse = { resource_share_associations: Option[List[ResourceShareAssociation]], client_token: Option[String] }
+type AssociateResourceShareResponse = { resource_share_associations: Option[List[ResourceShareAssociation]], client_token: Option[String] }
 
 /// Contains the name and values to assign to a template parameter when associating a permission template with a resource share.
-pub type PermissionTemplateParameterInput = { name: Option[String], values: Option[List[String]] }
+type PermissionTemplateParameterInput = { name: Option[String], values: Option[List[String]] }
 
-pub type AssociateResourceSharePermissionRequest = { resource_share_arn: String, permission_arn: String, permission_template_parameters: Option[List[PermissionTemplateParameterInput]], replace: Option[bool], client_token: Option[String], permission_version: Option[i32] }
+type AssociateResourceSharePermissionRequest = { resource_share_arn: String, permission_arn: String, permission_template_parameters: Option[List[PermissionTemplateParameterInput]], replace: Option[bool], client_token: Option[String], permission_version: Option[i32] }
 
-pub type AssociateResourceSharePermissionResponse = { return_value: Option[bool], client_token: Option[String] }
+type AssociateResourceSharePermissionResponse = { return_value: Option[bool], client_token: Option[String] }
 
 /// Describes a template parameter declaration for a customer managed permission.
-pub type PermissionTemplateParameterDeclaration = { name: Option[String], type_: Option[String], description: Option[String] }
+type PermissionTemplateParameterDeclaration = { name: Option[String], type_: Option[String], description: Option[String] }
 
 /// A structure containing a tag.
-pub type Tag = { key: Option[String], value: Option[String] }
+type Tag = { key: Option[String], value: Option[String] }
 
-pub type CreatePermissionRequest = { name: String, resource_type: String, policy_template: String, permission_template_parameters: Option[List[PermissionTemplateParameterDeclaration]], client_token: Option[String], tags: Option[List[Tag]] }
+type CreatePermissionRequest = { name: String, resource_type: String, policy_template: String, permission_template_parameters: Option[List[PermissionTemplateParameterDeclaration]], client_token: Option[String], tags: Option[List[Tag]] }
 
 /// Contains the declaration of a template parameter for a customer managed permission.
-pub type PermissionTemplateParameter = { name: Option[String], type_: Option[String], description: Option[String], values: Option[List[String]] }
+type PermissionTemplateParameter = { name: Option[String], type_: Option[String], description: Option[String], values: Option[List[String]] }
 
 /// Information about an RAM permission.
-pub type ResourceSharePermissionSummary = { arn: Option[String], version: Option[String], default_version: Option[bool], name: Option[String], resource_type: Option[String], status: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], is_resource_type_default: Option[bool], permission_type: Option[String], feature_set: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameter]], tags: Option[List[Tag]], resource_owner: Option[String] }
+type ResourceSharePermissionSummary = { arn: Option[String], version: Option[String], default_version: Option[bool], name: Option[String], resource_type: Option[String], status: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], is_resource_type_default: Option[bool], permission_type: Option[String], feature_set: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameter]], tags: Option[List[Tag]], resource_owner: Option[String] }
 
-pub type CreatePermissionResponse = { permission: Option[ResourceSharePermissionSummary], client_token: Option[String] }
+type CreatePermissionResponse = { permission: Option[ResourceSharePermissionSummary], client_token: Option[String] }
 
-pub type CreatePermissionVersionRequest = { permission_arn: String, policy_template: String, permission_template_parameters: Option[List[PermissionTemplateParameterDeclaration]], client_token: Option[String] }
+type CreatePermissionVersionRequest = { permission_arn: String, policy_template: String, permission_template_parameters: Option[List[PermissionTemplateParameterDeclaration]], client_token: Option[String] }
 
 /// Information about a RAM managed permission.
-pub type ResourceSharePermissionDetail = { arn: Option[String], version: Option[String], default_version: Option[bool], name: Option[String], resource_type: Option[String], permission: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameterDeclaration]], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], is_resource_type_default: Option[bool], permission_type: Option[String], feature_set: Option[String], status: Option[String], tags: Option[List[Tag]], resource_owner: Option[String] }
+type ResourceSharePermissionDetail = { arn: Option[String], version: Option[String], default_version: Option[bool], name: Option[String], resource_type: Option[String], permission: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameterDeclaration]], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], is_resource_type_default: Option[bool], permission_type: Option[String], feature_set: Option[String], status: Option[String], tags: Option[List[Tag]], resource_owner: Option[String] }
 
-pub type CreatePermissionVersionResponse = { permission: Option[ResourceSharePermissionDetail], client_token: Option[String] }
+type CreatePermissionVersionResponse = { permission: Option[ResourceSharePermissionDetail], client_token: Option[String] }
 
 /// Contains a permission ARN and its associated template parameter values.
-pub type PermissionArnAndTemplateParameters = { permission_arn: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameterInput]] }
+type PermissionArnAndTemplateParameters = { permission_arn: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameterInput]] }
 
 /// The configuration of the resource share
-pub type ResourceShareConfiguration = { retain_sharing_on_account_leave_organization: Option[bool] }
+type ResourceShareConfiguration = { retain_sharing_on_account_leave_organization: Option[bool] }
 
-pub type CreateResourceShareRequest = { name: String, resource_arns: Option[List[String]], principals: Option[List[String]], tags: Option[List[Tag]], allow_external_principals: Option[bool], client_token: Option[String], permission_arns: Option[List[String]], sources: Option[List[String]], permission_template_parameters: Option[List[PermissionArnAndTemplateParameters]], resource_share_configuration: Option[ResourceShareConfiguration] }
+type CreateResourceShareRequest = { name: String, resource_arns: Option[List[String]], principals: Option[List[String]], tags: Option[List[Tag]], allow_external_principals: Option[bool], client_token: Option[String], permission_arns: Option[List[String]], sources: Option[List[String]], permission_template_parameters: Option[List[PermissionArnAndTemplateParameters]], resource_share_configuration: Option[ResourceShareConfiguration] }
 
 /// Describes a resource share in RAM.
-pub type ResourceShare = { resource_share_arn: Option[String], name: Option[String], owning_account_id: Option[String], allow_external_principals: Option[bool], status: Option[String], status_message: Option[String], tags: Option[List[Tag]], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], feature_set: Option[String], resource_share_configuration: Option[ResourceShareConfiguration] }
+type ResourceShare = { resource_share_arn: Option[String], name: Option[String], owning_account_id: Option[String], allow_external_principals: Option[bool], status: Option[String], status_message: Option[String], tags: Option[List[Tag]], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], feature_set: Option[String], resource_share_configuration: Option[ResourceShareConfiguration] }
 
-pub type CreateResourceShareResponse = { resource_share: Option[ResourceShare], client_token: Option[String] }
+type CreateResourceShareResponse = { resource_share: Option[ResourceShare], client_token: Option[String] }
 
-pub type DeletePermissionRequest = { permission_arn: String, client_token: Option[String] }
+type DeletePermissionRequest = { permission_arn: String, client_token: Option[String] }
 
-pub type DeletePermissionResponse = { return_value: Option[bool], client_token: Option[String], permission_status: Option[String] }
+type DeletePermissionResponse = { return_value: Option[bool], client_token: Option[String], permission_status: Option[String] }
 
-pub type DeletePermissionVersionRequest = { permission_arn: String, permission_version: i32, client_token: Option[String] }
+type DeletePermissionVersionRequest = { permission_arn: String, permission_version: i32, client_token: Option[String] }
 
-pub type DeletePermissionVersionResponse = { return_value: Option[bool], client_token: Option[String], permission_status: Option[String] }
+type DeletePermissionVersionResponse = { return_value: Option[bool], client_token: Option[String], permission_status: Option[String] }
 
-pub type DeleteResourceShareRequest = { resource_share_arn: String, client_token: Option[String] }
+type DeleteResourceShareRequest = { resource_share_arn: String, client_token: Option[String] }
 
-pub type DeleteResourceShareResponse = { return_value: Option[bool], client_token: Option[String] }
+type DeleteResourceShareResponse = { return_value: Option[bool], client_token: Option[String] }
 
-pub type DisassociateResourceShareRequest = { resource_share_arn: String, resource_arns: Option[List[String]], principals: Option[List[String]], client_token: Option[String], sources: Option[List[String]] }
+type DisassociateResourceShareRequest = { resource_share_arn: String, resource_arns: Option[List[String]], principals: Option[List[String]], client_token: Option[String], sources: Option[List[String]] }
 
-pub type DisassociateResourceShareResponse = { resource_share_associations: Option[List[ResourceShareAssociation]], client_token: Option[String] }
+type DisassociateResourceShareResponse = { resource_share_associations: Option[List[ResourceShareAssociation]], client_token: Option[String] }
 
-pub type DisassociateResourceSharePermissionRequest = { resource_share_arn: String, permission_arn: String, client_token: Option[String] }
+type DisassociateResourceSharePermissionRequest = { resource_share_arn: String, permission_arn: String, client_token: Option[String] }
 
-pub type DisassociateResourceSharePermissionResponse = { return_value: Option[bool], client_token: Option[String] }
+type DisassociateResourceSharePermissionResponse = { return_value: Option[bool], client_token: Option[String] }
 
-pub type EnableSharingWithAwsOrganizationRequest = { unused_: bool }
+type EnableSharingWithAwsOrganizationRequest = { unused_: bool }
 
-pub type EnableSharingWithAwsOrganizationResponse = { return_value: Option[bool] }
+type EnableSharingWithAwsOrganizationResponse = { return_value: Option[bool] }
 
-pub type GetPermissionRequest = { permission_arn: String, permission_version: Option[i32], permission_template_parameters: Option[List[PermissionTemplateParameterInput]] }
+type GetPermissionRequest = { permission_arn: String, permission_version: Option[i32], permission_template_parameters: Option[List[PermissionTemplateParameterInput]] }
 
-pub type GetPermissionResponse = { permission: Option[ResourceSharePermissionDetail] }
+type GetPermissionResponse = { permission: Option[ResourceSharePermissionDetail] }
 
-pub type GetResourcePoliciesRequest = { resource_arns: List[String], principal: Option[String], next_token: Option[String], max_results: Option[i32] }
+type GetResourcePoliciesRequest = { resource_arns: List[String], principal: Option[String], next_token: Option[String], max_results: Option[i32] }
 
-pub type GetResourcePoliciesResponse = { policies: Option[List[String]], next_token: Option[String] }
+type GetResourcePoliciesResponse = { policies: Option[List[String]], next_token: Option[String] }
 
-pub type GetResourceShareAssociationsRequest = { association_type: String, resource_share_arns: Option[List[String]], resource_arn: Option[String], principal: Option[String], association_status: Option[String], next_token: Option[String], max_results: Option[i32] }
+type GetResourceShareAssociationsRequest = { association_type: String, resource_share_arns: Option[List[String]], resource_arn: Option[String], principal: Option[String], association_status: Option[String], next_token: Option[String], max_results: Option[i32] }
 
-pub type GetResourceShareAssociationsResponse = { resource_share_associations: Option[List[ResourceShareAssociation]], next_token: Option[String] }
+type GetResourceShareAssociationsResponse = { resource_share_associations: Option[List[ResourceShareAssociation]], next_token: Option[String] }
 
-pub type GetResourceShareInvitationsRequest = { resource_share_invitation_arns: Option[List[String]], resource_share_arns: Option[List[String]], next_token: Option[String], max_results: Option[i32] }
+type GetResourceShareInvitationsRequest = { resource_share_invitation_arns: Option[List[String]], resource_share_arns: Option[List[String]], next_token: Option[String], max_results: Option[i32] }
 
-pub type GetResourceShareInvitationsResponse = { resource_share_invitations: Option[List[ResourceShareInvitation]], next_token: Option[String] }
+type GetResourceShareInvitationsResponse = { resource_share_invitations: Option[List[ResourceShareInvitation]], next_token: Option[String] }
 
 /// A tag key and optional list of possible values that you can use to filter results for tagged resources.
-pub type TagFilter = { tag_key: Option[String], tag_values: Option[List[String]] }
+type TagFilter = { tag_key: Option[String], tag_values: Option[List[String]] }
 
-pub type GetResourceSharesRequest = { resource_share_arns: Option[List[String]], resource_share_status: Option[String], resource_owner: String, name: Option[String], tag_filters: Option[List[TagFilter]], next_token: Option[String], max_results: Option[i32], permission_arn: Option[String], permission_version: Option[i32] }
+type GetResourceSharesRequest = { resource_share_arns: Option[List[String]], resource_share_status: Option[String], resource_owner: String, name: Option[String], tag_filters: Option[List[TagFilter]], next_token: Option[String], max_results: Option[i32], permission_arn: Option[String], permission_version: Option[i32] }
 
-pub type GetResourceSharesResponse = { resource_shares: Option[List[ResourceShare]], next_token: Option[String] }
+type GetResourceSharesResponse = { resource_shares: Option[List[ResourceShare]], next_token: Option[String] }
 
-pub type ListPendingInvitationResourcesRequest = { resource_share_invitation_arn: String, next_token: Option[String], max_results: Option[i32], resource_region_scope: Option[String] }
+type ListPendingInvitationResourcesRequest = { resource_share_invitation_arn: String, next_token: Option[String], max_results: Option[i32], resource_region_scope: Option[String] }
 
 /// Describes a resource associated with a resource share in RAM.
-pub type Resource = { arn: Option[String], type_: Option[String], resource_share_arn: Option[String], resource_group_arn: Option[String], status: Option[String], status_message: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], resource_region_scope: Option[String] }
+type Resource = { arn: Option[String], type_: Option[String], resource_share_arn: Option[String], resource_group_arn: Option[String], status: Option[String], status_message: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], resource_region_scope: Option[String] }
 
-pub type ListPendingInvitationResourcesResponse = { resources: Option[List[Resource]], next_token: Option[String] }
+type ListPendingInvitationResourcesResponse = { resources: Option[List[Resource]], next_token: Option[String] }
 
-pub type ListPermissionAssociationsRequest = { permission_arn: Option[String], permission_version: Option[i32], association_status: Option[String], resource_type: Option[String], feature_set: Option[String], default_version: Option[bool], resource_owner: Option[String], resource_share_arn: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListPermissionAssociationsRequest = { permission_arn: Option[String], permission_version: Option[i32], association_status: Option[String], resource_type: Option[String], feature_set: Option[String], default_version: Option[bool], resource_owner: Option[String], resource_share_arn: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// An object that describes a managed permission associated with a resource share.
-pub type AssociatedPermission = { arn: Option[String], permission_version: Option[String], default_version: Option[bool], resource_type: Option[String], status: Option[String], feature_set: Option[String], last_updated_time: Option[time.Timestamp], resource_share_arn: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameter]] }
+type AssociatedPermission = { arn: Option[String], permission_version: Option[String], default_version: Option[bool], resource_type: Option[String], status: Option[String], feature_set: Option[String], last_updated_time: Option[time.Timestamp], resource_share_arn: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameter]] }
 
-pub type ListPermissionAssociationsResponse = { permissions: Option[List[AssociatedPermission]], next_token: Option[String] }
+type ListPermissionAssociationsResponse = { permissions: Option[List[AssociatedPermission]], next_token: Option[String] }
 
-pub type ListPermissionVersionsRequest = { permission_arn: String, next_token: Option[String], max_results: Option[i32] }
+type ListPermissionVersionsRequest = { permission_arn: String, next_token: Option[String], max_results: Option[i32] }
 
-pub type ListPermissionVersionsResponse = { permissions: Option[List[ResourceSharePermissionSummary]], next_token: Option[String] }
+type ListPermissionVersionsResponse = { permissions: Option[List[ResourceSharePermissionSummary]], next_token: Option[String] }
 
-pub type ListPermissionsRequest = { resource_type: Option[String], resource_owner: Option[String], next_token: Option[String], max_results: Option[i32], permission_type: Option[String], permission_status: Option[String] }
+type ListPermissionsRequest = { resource_type: Option[String], resource_owner: Option[String], next_token: Option[String], max_results: Option[i32], permission_type: Option[String], permission_status: Option[String] }
 
-pub type ListPermissionsResponse = { permissions: Option[List[ResourceSharePermissionSummary]], next_token: Option[String] }
+type ListPermissionsResponse = { permissions: Option[List[ResourceSharePermissionSummary]], next_token: Option[String] }
 
-pub type ListPrincipalsRequest = { resource_owner: String, resource_arn: Option[String], principals: Option[List[String]], resource_type: Option[String], resource_share_arns: Option[List[String]], next_token: Option[String], max_results: Option[i32] }
+type ListPrincipalsRequest = { resource_owner: String, resource_arn: Option[String], principals: Option[List[String]], resource_type: Option[String], resource_share_arns: Option[List[String]], next_token: Option[String], max_results: Option[i32] }
 
 /// Describes a principal for use with Resource Access Manager.
-pub type Principal = { id: Option[String], resource_share_arn: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], external: Option[bool] }
+type Principal = { id: Option[String], resource_share_arn: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], external: Option[bool] }
 
-pub type ListPrincipalsResponse = { principals: Option[List[Principal]], next_token: Option[String] }
+type ListPrincipalsResponse = { principals: Option[List[Principal]], next_token: Option[String] }
 
-pub type ListReplacePermissionAssociationsWorkRequest = { work_ids: Option[List[String]], status: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListReplacePermissionAssociationsWorkRequest = { work_ids: Option[List[String]], status: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// A structure that represents the background work that RAM performs when you invoke the ReplacePermissionAssociations operation.
-pub type ReplacePermissionAssociationsWork = { id: Option[String], from_permission_arn: Option[String], from_permission_version: Option[String], to_permission_arn: Option[String], to_permission_version: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameter]], status: Option[String], status_message: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp] }
+type ReplacePermissionAssociationsWork = { id: Option[String], from_permission_arn: Option[String], from_permission_version: Option[String], to_permission_arn: Option[String], to_permission_version: Option[String], permission_template_parameters: Option[List[PermissionTemplateParameter]], status: Option[String], status_message: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp] }
 
-pub type ListReplacePermissionAssociationsWorkResponse = { replace_permission_associations_works: Option[List[ReplacePermissionAssociationsWork]], next_token: Option[String] }
+type ListReplacePermissionAssociationsWorkResponse = { replace_permission_associations_works: Option[List[ReplacePermissionAssociationsWork]], next_token: Option[String] }
 
-pub type ListResourceSharePermissionsRequest = { resource_share_arn: String, next_token: Option[String], max_results: Option[i32] }
+type ListResourceSharePermissionsRequest = { resource_share_arn: String, next_token: Option[String], max_results: Option[i32] }
 
-pub type ListResourceSharePermissionsResponse = { permissions: Option[List[ResourceSharePermissionSummary]], next_token: Option[String] }
+type ListResourceSharePermissionsResponse = { permissions: Option[List[ResourceSharePermissionSummary]], next_token: Option[String] }
 
-pub type ListResourceTypesRequest = { next_token: Option[String], max_results: Option[i32], resource_region_scope: Option[String] }
+type ListResourceTypesRequest = { next_token: Option[String], max_results: Option[i32], resource_region_scope: Option[String] }
 
 /// Information about a shareable resource type and the Amazon Web Services service to which resources of that type belong.
-pub type ServiceNameAndResourceType = { resource_type: Option[String], service_name: Option[String], resource_region_scope: Option[String] }
+type ServiceNameAndResourceType = { resource_type: Option[String], service_name: Option[String], resource_region_scope: Option[String] }
 
-pub type ListResourceTypesResponse = { resource_types: Option[List[ServiceNameAndResourceType]], next_token: Option[String] }
+type ListResourceTypesResponse = { resource_types: Option[List[ServiceNameAndResourceType]], next_token: Option[String] }
 
-pub type ListResourcesRequest = { resource_owner: String, principal: Option[String], resource_type: Option[String], resource_arns: Option[List[String]], resource_share_arns: Option[List[String]], next_token: Option[String], max_results: Option[i32], resource_region_scope: Option[String] }
+type ListResourcesRequest = { resource_owner: String, principal: Option[String], resource_type: Option[String], resource_arns: Option[List[String]], resource_share_arns: Option[List[String]], next_token: Option[String], max_results: Option[i32], resource_region_scope: Option[String] }
 
-pub type ListResourcesResponse = { resources: Option[List[Resource]], next_token: Option[String] }
+type ListResourcesResponse = { resources: Option[List[Resource]], next_token: Option[String] }
 
-pub type ListSourceAssociationsRequest = { resource_share_arns: Option[List[String]], source_id: Option[String], source_type: Option[String], association_status: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListSourceAssociationsRequest = { resource_share_arns: Option[List[String]], source_id: Option[String], source_type: Option[String], association_status: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Information about a source association in a resource share.
-pub type AssociatedSource = { resource_share_arn: Option[String], source_id: Option[String], source_type: Option[String], status: Option[String], last_updated_time: Option[time.Timestamp], creation_time: Option[time.Timestamp], status_message: Option[String] }
+type AssociatedSource = { resource_share_arn: Option[String], source_id: Option[String], source_type: Option[String], status: Option[String], last_updated_time: Option[time.Timestamp], creation_time: Option[time.Timestamp], status_message: Option[String] }
 
-pub type ListSourceAssociationsResponse = { source_associations: Option[List[AssociatedSource]], next_token: Option[String] }
+type ListSourceAssociationsResponse = { source_associations: Option[List[AssociatedSource]], next_token: Option[String] }
 
-pub type PromotePermissionCreatedFromPolicyRequest = { permission_arn: String, name: String, client_token: Option[String] }
+type PromotePermissionCreatedFromPolicyRequest = { permission_arn: String, name: String, client_token: Option[String] }
 
-pub type PromotePermissionCreatedFromPolicyResponse = { permission: Option[ResourceSharePermissionSummary], client_token: Option[String] }
+type PromotePermissionCreatedFromPolicyResponse = { permission: Option[ResourceSharePermissionSummary], client_token: Option[String] }
 
-pub type PromoteResourceShareCreatedFromPolicyRequest = { resource_share_arn: String }
+type PromoteResourceShareCreatedFromPolicyRequest = { resource_share_arn: String }
 
-pub type PromoteResourceShareCreatedFromPolicyResponse = { return_value: Option[bool] }
+type PromoteResourceShareCreatedFromPolicyResponse = { return_value: Option[bool] }
 
-pub type RejectResourceShareInvitationRequest = { resource_share_invitation_arn: String, client_token: Option[String] }
+type RejectResourceShareInvitationRequest = { resource_share_invitation_arn: String, client_token: Option[String] }
 
-pub type RejectResourceShareInvitationResponse = { resource_share_invitation: Option[ResourceShareInvitation], client_token: Option[String] }
+type RejectResourceShareInvitationResponse = { resource_share_invitation: Option[ResourceShareInvitation], client_token: Option[String] }
 
-pub type ReplacePermissionAssociationsRequest = { from_permission_arn: String, from_permission_version: Option[i32], to_permission_arn: String, permission_template_parameters: Option[List[PermissionTemplateParameterInput]], client_token: Option[String] }
+type ReplacePermissionAssociationsRequest = { from_permission_arn: String, from_permission_version: Option[i32], to_permission_arn: String, permission_template_parameters: Option[List[PermissionTemplateParameterInput]], client_token: Option[String] }
 
-pub type ReplacePermissionAssociationsResponse = { replace_permission_associations_work: Option[ReplacePermissionAssociationsWork], client_token: Option[String] }
+type ReplacePermissionAssociationsResponse = { replace_permission_associations_work: Option[ReplacePermissionAssociationsWork], client_token: Option[String] }
 
-pub type SetDefaultPermissionVersionRequest = { permission_arn: String, permission_version: i32, client_token: Option[String] }
+type SetDefaultPermissionVersionRequest = { permission_arn: String, permission_version: i32, client_token: Option[String] }
 
-pub type SetDefaultPermissionVersionResponse = { return_value: Option[bool], client_token: Option[String] }
+type SetDefaultPermissionVersionResponse = { return_value: Option[bool], client_token: Option[String] }
 
-pub type TagResourceRequest = { resource_share_arn: Option[String], tags: List[Tag], resource_arn: Option[String] }
+type TagResourceRequest = { resource_share_arn: Option[String], tags: List[Tag], resource_arn: Option[String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_share_arn: Option[String], tag_keys: List[String], resource_arn: Option[String] }
+type UntagResourceRequest = { resource_share_arn: Option[String], tag_keys: List[String], resource_arn: Option[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdatePermissionRequest = { permission_arn: String, status: String, client_token: Option[String] }
+type UpdatePermissionRequest = { permission_arn: String, status: String, client_token: Option[String] }
 
-pub type UpdatePermissionResponse = { client_token: Option[String], permission_status: Option[String] }
+type UpdatePermissionResponse = { client_token: Option[String], permission_status: Option[String] }
 
-pub type UpdateResourceShareRequest = { resource_share_arn: String, name: Option[String], allow_external_principals: Option[bool], client_token: Option[String] }
+type UpdateResourceShareRequest = { resource_share_arn: String, name: Option[String], allow_external_principals: Option[bool], client_token: Option[String] }
 
-pub type UpdateResourceShareResponse = { resource_share: Option[ResourceShare], client_token: Option[String] }
+type UpdateResourceShareResponse = { resource_share: Option[ResourceShare], client_token: Option[String] }
 
 /// A AcceptResourceShareInvitationRequest with its required members, the others unset.
-pub fn new_accept_resource_share_invitation_request(resource_share_invitation_arn: String) -> AcceptResourceShareInvitationRequest { AcceptResourceShareInvitationRequest(resource_share_invitation_arn, None) }
+fn new_accept_resource_share_invitation_request(resource_share_invitation_arn: String) -> AcceptResourceShareInvitationRequest { AcceptResourceShareInvitationRequest(resource_share_invitation_arn, None) }
 
-fn zero_AcceptResourceShareInvitationRequest() -> AcceptResourceShareInvitationRequest { AcceptResourceShareInvitationRequest(String.from(""), None) }
+private fn zero_AcceptResourceShareInvitationRequest() -> AcceptResourceShareInvitationRequest { AcceptResourceShareInvitationRequest(String.from(""), None) }
 
 /// A ResourceShareAssociation with its required members, the others unset.
-pub fn new_resource_share_association() -> ResourceShareAssociation { ResourceShareAssociation(None, None, None, None, None, None, None, None, None) }
+fn new_resource_share_association() -> ResourceShareAssociation { ResourceShareAssociation(None, None, None, None, None, None, None, None, None) }
 
-fn zero_ResourceShareAssociation() -> ResourceShareAssociation { ResourceShareAssociation(None, None, None, None, None, None, None, None, None) }
+private fn zero_ResourceShareAssociation() -> ResourceShareAssociation { ResourceShareAssociation(None, None, None, None, None, None, None, None, None) }
 
 /// A ResourceShareInvitation with its required members, the others unset.
-pub fn new_resource_share_invitation() -> ResourceShareInvitation { ResourceShareInvitation(None, None, None, None, None, None, None, None, None) }
+fn new_resource_share_invitation() -> ResourceShareInvitation { ResourceShareInvitation(None, None, None, None, None, None, None, None, None) }
 
-fn zero_ResourceShareInvitation() -> ResourceShareInvitation { ResourceShareInvitation(None, None, None, None, None, None, None, None, None) }
+private fn zero_ResourceShareInvitation() -> ResourceShareInvitation { ResourceShareInvitation(None, None, None, None, None, None, None, None, None) }
 
 /// A AcceptResourceShareInvitationResponse with its required members, the others unset.
-pub fn new_accept_resource_share_invitation_response() -> AcceptResourceShareInvitationResponse { AcceptResourceShareInvitationResponse(None, None) }
+fn new_accept_resource_share_invitation_response() -> AcceptResourceShareInvitationResponse { AcceptResourceShareInvitationResponse(None, None) }
 
-fn zero_AcceptResourceShareInvitationResponse() -> AcceptResourceShareInvitationResponse { AcceptResourceShareInvitationResponse(None, None) }
+private fn zero_AcceptResourceShareInvitationResponse() -> AcceptResourceShareInvitationResponse { AcceptResourceShareInvitationResponse(None, None) }
 
 /// A AssociateResourceShareRequest with its required members, the others unset.
-pub fn new_associate_resource_share_request(resource_share_arn: String) -> AssociateResourceShareRequest { AssociateResourceShareRequest(resource_share_arn, None, None, None, None) }
+fn new_associate_resource_share_request(resource_share_arn: String) -> AssociateResourceShareRequest { AssociateResourceShareRequest(resource_share_arn, None, None, None, None) }
 
-fn zero_AssociateResourceShareRequest() -> AssociateResourceShareRequest { AssociateResourceShareRequest(String.from(""), None, None, None, None) }
+private fn zero_AssociateResourceShareRequest() -> AssociateResourceShareRequest { AssociateResourceShareRequest(String.from(""), None, None, None, None) }
 
 /// A AssociateResourceShareResponse with its required members, the others unset.
-pub fn new_associate_resource_share_response() -> AssociateResourceShareResponse { AssociateResourceShareResponse(None, None) }
+fn new_associate_resource_share_response() -> AssociateResourceShareResponse { AssociateResourceShareResponse(None, None) }
 
-fn zero_AssociateResourceShareResponse() -> AssociateResourceShareResponse { AssociateResourceShareResponse(None, None) }
+private fn zero_AssociateResourceShareResponse() -> AssociateResourceShareResponse { AssociateResourceShareResponse(None, None) }
 
 /// A PermissionTemplateParameterInput with its required members, the others unset.
-pub fn new_permission_template_parameter_input() -> PermissionTemplateParameterInput { PermissionTemplateParameterInput(None, None) }
+fn new_permission_template_parameter_input() -> PermissionTemplateParameterInput { PermissionTemplateParameterInput(None, None) }
 
-fn zero_PermissionTemplateParameterInput() -> PermissionTemplateParameterInput { PermissionTemplateParameterInput(None, None) }
+private fn zero_PermissionTemplateParameterInput() -> PermissionTemplateParameterInput { PermissionTemplateParameterInput(None, None) }
 
 /// A AssociateResourceSharePermissionRequest with its required members, the others unset.
-pub fn new_associate_resource_share_permission_request(resource_share_arn: String, permission_arn: String) -> AssociateResourceSharePermissionRequest { AssociateResourceSharePermissionRequest(resource_share_arn, permission_arn, None, None, None, None) }
+fn new_associate_resource_share_permission_request(resource_share_arn: String, permission_arn: String) -> AssociateResourceSharePermissionRequest { AssociateResourceSharePermissionRequest(resource_share_arn, permission_arn, None, None, None, None) }
 
-fn zero_AssociateResourceSharePermissionRequest() -> AssociateResourceSharePermissionRequest { AssociateResourceSharePermissionRequest(String.from(""), String.from(""), None, None, None, None) }
+private fn zero_AssociateResourceSharePermissionRequest() -> AssociateResourceSharePermissionRequest { AssociateResourceSharePermissionRequest(String.from(""), String.from(""), None, None, None, None) }
 
 /// A AssociateResourceSharePermissionResponse with its required members, the others unset.
-pub fn new_associate_resource_share_permission_response() -> AssociateResourceSharePermissionResponse { AssociateResourceSharePermissionResponse(None, None) }
+fn new_associate_resource_share_permission_response() -> AssociateResourceSharePermissionResponse { AssociateResourceSharePermissionResponse(None, None) }
 
-fn zero_AssociateResourceSharePermissionResponse() -> AssociateResourceSharePermissionResponse { AssociateResourceSharePermissionResponse(None, None) }
+private fn zero_AssociateResourceSharePermissionResponse() -> AssociateResourceSharePermissionResponse { AssociateResourceSharePermissionResponse(None, None) }
 
 /// A PermissionTemplateParameterDeclaration with its required members, the others unset.
-pub fn new_permission_template_parameter_declaration() -> PermissionTemplateParameterDeclaration { PermissionTemplateParameterDeclaration(None, None, None) }
+fn new_permission_template_parameter_declaration() -> PermissionTemplateParameterDeclaration { PermissionTemplateParameterDeclaration(None, None, None) }
 
-fn zero_PermissionTemplateParameterDeclaration() -> PermissionTemplateParameterDeclaration { PermissionTemplateParameterDeclaration(None, None, None) }
+private fn zero_PermissionTemplateParameterDeclaration() -> PermissionTemplateParameterDeclaration { PermissionTemplateParameterDeclaration(None, None, None) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag() -> Tag { Tag(None, None) }
+fn new_tag() -> Tag { Tag(None, None) }
 
-fn zero_Tag() -> Tag { Tag(None, None) }
+private fn zero_Tag() -> Tag { Tag(None, None) }
 
 /// A CreatePermissionRequest with its required members, the others unset.
-pub fn new_create_permission_request(name: String, resource_type: String, policy_template: String) -> CreatePermissionRequest { CreatePermissionRequest(name, resource_type, policy_template, None, None, None) }
+fn new_create_permission_request(name: String, resource_type: String, policy_template: String) -> CreatePermissionRequest { CreatePermissionRequest(name, resource_type, policy_template, None, None, None) }
 
-fn zero_CreatePermissionRequest() -> CreatePermissionRequest { CreatePermissionRequest(String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_CreatePermissionRequest() -> CreatePermissionRequest { CreatePermissionRequest(String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A PermissionTemplateParameter with its required members, the others unset.
-pub fn new_permission_template_parameter() -> PermissionTemplateParameter { PermissionTemplateParameter(None, None, None, None) }
+fn new_permission_template_parameter() -> PermissionTemplateParameter { PermissionTemplateParameter(None, None, None, None) }
 
-fn zero_PermissionTemplateParameter() -> PermissionTemplateParameter { PermissionTemplateParameter(None, None, None, None) }
+private fn zero_PermissionTemplateParameter() -> PermissionTemplateParameter { PermissionTemplateParameter(None, None, None, None) }
 
 /// A ResourceSharePermissionSummary with its required members, the others unset.
-pub fn new_resource_share_permission_summary() -> ResourceSharePermissionSummary { ResourceSharePermissionSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_resource_share_permission_summary() -> ResourceSharePermissionSummary { ResourceSharePermissionSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ResourceSharePermissionSummary() -> ResourceSharePermissionSummary { ResourceSharePermissionSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ResourceSharePermissionSummary() -> ResourceSharePermissionSummary { ResourceSharePermissionSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreatePermissionResponse with its required members, the others unset.
-pub fn new_create_permission_response() -> CreatePermissionResponse { CreatePermissionResponse(None, None) }
+fn new_create_permission_response() -> CreatePermissionResponse { CreatePermissionResponse(None, None) }
 
-fn zero_CreatePermissionResponse() -> CreatePermissionResponse { CreatePermissionResponse(None, None) }
+private fn zero_CreatePermissionResponse() -> CreatePermissionResponse { CreatePermissionResponse(None, None) }
 
 /// A CreatePermissionVersionRequest with its required members, the others unset.
-pub fn new_create_permission_version_request(permission_arn: String, policy_template: String) -> CreatePermissionVersionRequest { CreatePermissionVersionRequest(permission_arn, policy_template, None, None) }
+fn new_create_permission_version_request(permission_arn: String, policy_template: String) -> CreatePermissionVersionRequest { CreatePermissionVersionRequest(permission_arn, policy_template, None, None) }
 
-fn zero_CreatePermissionVersionRequest() -> CreatePermissionVersionRequest { CreatePermissionVersionRequest(String.from(""), String.from(""), None, None) }
+private fn zero_CreatePermissionVersionRequest() -> CreatePermissionVersionRequest { CreatePermissionVersionRequest(String.from(""), String.from(""), None, None) }
 
 /// A ResourceSharePermissionDetail with its required members, the others unset.
-pub fn new_resource_share_permission_detail() -> ResourceSharePermissionDetail { ResourceSharePermissionDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_resource_share_permission_detail() -> ResourceSharePermissionDetail { ResourceSharePermissionDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ResourceSharePermissionDetail() -> ResourceSharePermissionDetail { ResourceSharePermissionDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ResourceSharePermissionDetail() -> ResourceSharePermissionDetail { ResourceSharePermissionDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreatePermissionVersionResponse with its required members, the others unset.
-pub fn new_create_permission_version_response() -> CreatePermissionVersionResponse { CreatePermissionVersionResponse(None, None) }
+fn new_create_permission_version_response() -> CreatePermissionVersionResponse { CreatePermissionVersionResponse(None, None) }
 
-fn zero_CreatePermissionVersionResponse() -> CreatePermissionVersionResponse { CreatePermissionVersionResponse(None, None) }
+private fn zero_CreatePermissionVersionResponse() -> CreatePermissionVersionResponse { CreatePermissionVersionResponse(None, None) }
 
 /// A PermissionArnAndTemplateParameters with its required members, the others unset.
-pub fn new_permission_arn_and_template_parameters() -> PermissionArnAndTemplateParameters { PermissionArnAndTemplateParameters(None, None) }
+fn new_permission_arn_and_template_parameters() -> PermissionArnAndTemplateParameters { PermissionArnAndTemplateParameters(None, None) }
 
-fn zero_PermissionArnAndTemplateParameters() -> PermissionArnAndTemplateParameters { PermissionArnAndTemplateParameters(None, None) }
+private fn zero_PermissionArnAndTemplateParameters() -> PermissionArnAndTemplateParameters { PermissionArnAndTemplateParameters(None, None) }
 
 /// A ResourceShareConfiguration with its required members, the others unset.
-pub fn new_resource_share_configuration() -> ResourceShareConfiguration { ResourceShareConfiguration(None) }
+fn new_resource_share_configuration() -> ResourceShareConfiguration { ResourceShareConfiguration(None) }
 
-fn zero_ResourceShareConfiguration() -> ResourceShareConfiguration { ResourceShareConfiguration(None) }
+private fn zero_ResourceShareConfiguration() -> ResourceShareConfiguration { ResourceShareConfiguration(None) }
 
 /// A CreateResourceShareRequest with its required members, the others unset.
-pub fn new_create_resource_share_request(name: String) -> CreateResourceShareRequest { CreateResourceShareRequest(name, None, None, None, None, None, None, None, None, None) }
+fn new_create_resource_share_request(name: String) -> CreateResourceShareRequest { CreateResourceShareRequest(name, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateResourceShareRequest() -> CreateResourceShareRequest { CreateResourceShareRequest(String.from(""), None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateResourceShareRequest() -> CreateResourceShareRequest { CreateResourceShareRequest(String.from(""), None, None, None, None, None, None, None, None, None) }
 
 /// A ResourceShare with its required members, the others unset.
-pub fn new_resource_share() -> ResourceShare { ResourceShare(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_resource_share() -> ResourceShare { ResourceShare(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ResourceShare() -> ResourceShare { ResourceShare(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ResourceShare() -> ResourceShare { ResourceShare(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateResourceShareResponse with its required members, the others unset.
-pub fn new_create_resource_share_response() -> CreateResourceShareResponse { CreateResourceShareResponse(None, None) }
+fn new_create_resource_share_response() -> CreateResourceShareResponse { CreateResourceShareResponse(None, None) }
 
-fn zero_CreateResourceShareResponse() -> CreateResourceShareResponse { CreateResourceShareResponse(None, None) }
+private fn zero_CreateResourceShareResponse() -> CreateResourceShareResponse { CreateResourceShareResponse(None, None) }
 
 /// A DeletePermissionRequest with its required members, the others unset.
-pub fn new_delete_permission_request(permission_arn: String) -> DeletePermissionRequest { DeletePermissionRequest(permission_arn, None) }
+fn new_delete_permission_request(permission_arn: String) -> DeletePermissionRequest { DeletePermissionRequest(permission_arn, None) }
 
-fn zero_DeletePermissionRequest() -> DeletePermissionRequest { DeletePermissionRequest(String.from(""), None) }
+private fn zero_DeletePermissionRequest() -> DeletePermissionRequest { DeletePermissionRequest(String.from(""), None) }
 
 /// A DeletePermissionResponse with its required members, the others unset.
-pub fn new_delete_permission_response() -> DeletePermissionResponse { DeletePermissionResponse(None, None, None) }
+fn new_delete_permission_response() -> DeletePermissionResponse { DeletePermissionResponse(None, None, None) }
 
-fn zero_DeletePermissionResponse() -> DeletePermissionResponse { DeletePermissionResponse(None, None, None) }
+private fn zero_DeletePermissionResponse() -> DeletePermissionResponse { DeletePermissionResponse(None, None, None) }
 
 /// A DeletePermissionVersionRequest with its required members, the others unset.
-pub fn new_delete_permission_version_request(permission_arn: String, permission_version: i32) -> DeletePermissionVersionRequest { DeletePermissionVersionRequest(permission_arn, permission_version, None) }
+fn new_delete_permission_version_request(permission_arn: String, permission_version: i32) -> DeletePermissionVersionRequest { DeletePermissionVersionRequest(permission_arn, permission_version, None) }
 
-fn zero_DeletePermissionVersionRequest() -> DeletePermissionVersionRequest { DeletePermissionVersionRequest(String.from(""), 0, None) }
+private fn zero_DeletePermissionVersionRequest() -> DeletePermissionVersionRequest { DeletePermissionVersionRequest(String.from(""), 0, None) }
 
 /// A DeletePermissionVersionResponse with its required members, the others unset.
-pub fn new_delete_permission_version_response() -> DeletePermissionVersionResponse { DeletePermissionVersionResponse(None, None, None) }
+fn new_delete_permission_version_response() -> DeletePermissionVersionResponse { DeletePermissionVersionResponse(None, None, None) }
 
-fn zero_DeletePermissionVersionResponse() -> DeletePermissionVersionResponse { DeletePermissionVersionResponse(None, None, None) }
+private fn zero_DeletePermissionVersionResponse() -> DeletePermissionVersionResponse { DeletePermissionVersionResponse(None, None, None) }
 
 /// A DeleteResourceShareRequest with its required members, the others unset.
-pub fn new_delete_resource_share_request(resource_share_arn: String) -> DeleteResourceShareRequest { DeleteResourceShareRequest(resource_share_arn, None) }
+fn new_delete_resource_share_request(resource_share_arn: String) -> DeleteResourceShareRequest { DeleteResourceShareRequest(resource_share_arn, None) }
 
-fn zero_DeleteResourceShareRequest() -> DeleteResourceShareRequest { DeleteResourceShareRequest(String.from(""), None) }
+private fn zero_DeleteResourceShareRequest() -> DeleteResourceShareRequest { DeleteResourceShareRequest(String.from(""), None) }
 
 /// A DeleteResourceShareResponse with its required members, the others unset.
-pub fn new_delete_resource_share_response() -> DeleteResourceShareResponse { DeleteResourceShareResponse(None, None) }
+fn new_delete_resource_share_response() -> DeleteResourceShareResponse { DeleteResourceShareResponse(None, None) }
 
-fn zero_DeleteResourceShareResponse() -> DeleteResourceShareResponse { DeleteResourceShareResponse(None, None) }
+private fn zero_DeleteResourceShareResponse() -> DeleteResourceShareResponse { DeleteResourceShareResponse(None, None) }
 
 /// A DisassociateResourceShareRequest with its required members, the others unset.
-pub fn new_disassociate_resource_share_request(resource_share_arn: String) -> DisassociateResourceShareRequest { DisassociateResourceShareRequest(resource_share_arn, None, None, None, None) }
+fn new_disassociate_resource_share_request(resource_share_arn: String) -> DisassociateResourceShareRequest { DisassociateResourceShareRequest(resource_share_arn, None, None, None, None) }
 
-fn zero_DisassociateResourceShareRequest() -> DisassociateResourceShareRequest { DisassociateResourceShareRequest(String.from(""), None, None, None, None) }
+private fn zero_DisassociateResourceShareRequest() -> DisassociateResourceShareRequest { DisassociateResourceShareRequest(String.from(""), None, None, None, None) }
 
 /// A DisassociateResourceShareResponse with its required members, the others unset.
-pub fn new_disassociate_resource_share_response() -> DisassociateResourceShareResponse { DisassociateResourceShareResponse(None, None) }
+fn new_disassociate_resource_share_response() -> DisassociateResourceShareResponse { DisassociateResourceShareResponse(None, None) }
 
-fn zero_DisassociateResourceShareResponse() -> DisassociateResourceShareResponse { DisassociateResourceShareResponse(None, None) }
+private fn zero_DisassociateResourceShareResponse() -> DisassociateResourceShareResponse { DisassociateResourceShareResponse(None, None) }
 
 /// A DisassociateResourceSharePermissionRequest with its required members, the others unset.
-pub fn new_disassociate_resource_share_permission_request(resource_share_arn: String, permission_arn: String) -> DisassociateResourceSharePermissionRequest { DisassociateResourceSharePermissionRequest(resource_share_arn, permission_arn, None) }
+fn new_disassociate_resource_share_permission_request(resource_share_arn: String, permission_arn: String) -> DisassociateResourceSharePermissionRequest { DisassociateResourceSharePermissionRequest(resource_share_arn, permission_arn, None) }
 
-fn zero_DisassociateResourceSharePermissionRequest() -> DisassociateResourceSharePermissionRequest { DisassociateResourceSharePermissionRequest(String.from(""), String.from(""), None) }
+private fn zero_DisassociateResourceSharePermissionRequest() -> DisassociateResourceSharePermissionRequest { DisassociateResourceSharePermissionRequest(String.from(""), String.from(""), None) }
 
 /// A DisassociateResourceSharePermissionResponse with its required members, the others unset.
-pub fn new_disassociate_resource_share_permission_response() -> DisassociateResourceSharePermissionResponse { DisassociateResourceSharePermissionResponse(None, None) }
+fn new_disassociate_resource_share_permission_response() -> DisassociateResourceSharePermissionResponse { DisassociateResourceSharePermissionResponse(None, None) }
 
-fn zero_DisassociateResourceSharePermissionResponse() -> DisassociateResourceSharePermissionResponse { DisassociateResourceSharePermissionResponse(None, None) }
+private fn zero_DisassociateResourceSharePermissionResponse() -> DisassociateResourceSharePermissionResponse { DisassociateResourceSharePermissionResponse(None, None) }
 
 /// A EnableSharingWithAwsOrganizationRequest with its required members, the others unset.
-pub fn new_enable_sharing_with_aws_organization_request() -> EnableSharingWithAwsOrganizationRequest { EnableSharingWithAwsOrganizationRequest(false) }
+fn new_enable_sharing_with_aws_organization_request() -> EnableSharingWithAwsOrganizationRequest { EnableSharingWithAwsOrganizationRequest(false) }
 
-fn zero_EnableSharingWithAwsOrganizationRequest() -> EnableSharingWithAwsOrganizationRequest { EnableSharingWithAwsOrganizationRequest(false) }
+private fn zero_EnableSharingWithAwsOrganizationRequest() -> EnableSharingWithAwsOrganizationRequest { EnableSharingWithAwsOrganizationRequest(false) }
 
 /// A EnableSharingWithAwsOrganizationResponse with its required members, the others unset.
-pub fn new_enable_sharing_with_aws_organization_response() -> EnableSharingWithAwsOrganizationResponse { EnableSharingWithAwsOrganizationResponse(None) }
+fn new_enable_sharing_with_aws_organization_response() -> EnableSharingWithAwsOrganizationResponse { EnableSharingWithAwsOrganizationResponse(None) }
 
-fn zero_EnableSharingWithAwsOrganizationResponse() -> EnableSharingWithAwsOrganizationResponse { EnableSharingWithAwsOrganizationResponse(None) }
+private fn zero_EnableSharingWithAwsOrganizationResponse() -> EnableSharingWithAwsOrganizationResponse { EnableSharingWithAwsOrganizationResponse(None) }
 
 /// A GetPermissionRequest with its required members, the others unset.
-pub fn new_get_permission_request(permission_arn: String) -> GetPermissionRequest { GetPermissionRequest(permission_arn, None, None) }
+fn new_get_permission_request(permission_arn: String) -> GetPermissionRequest { GetPermissionRequest(permission_arn, None, None) }
 
-fn zero_GetPermissionRequest() -> GetPermissionRequest { GetPermissionRequest(String.from(""), None, None) }
+private fn zero_GetPermissionRequest() -> GetPermissionRequest { GetPermissionRequest(String.from(""), None, None) }
 
 /// A GetPermissionResponse with its required members, the others unset.
-pub fn new_get_permission_response() -> GetPermissionResponse { GetPermissionResponse(None) }
+fn new_get_permission_response() -> GetPermissionResponse { GetPermissionResponse(None) }
 
-fn zero_GetPermissionResponse() -> GetPermissionResponse { GetPermissionResponse(None) }
+private fn zero_GetPermissionResponse() -> GetPermissionResponse { GetPermissionResponse(None) }
 
 /// A GetResourcePoliciesRequest with its required members, the others unset.
-pub fn new_get_resource_policies_request() -> GetResourcePoliciesRequest { GetResourcePoliciesRequest(List.new(), None, None, None) }
+fn new_get_resource_policies_request() -> GetResourcePoliciesRequest { GetResourcePoliciesRequest(List.new(), None, None, None) }
 
-fn zero_GetResourcePoliciesRequest() -> GetResourcePoliciesRequest { GetResourcePoliciesRequest(List.new(), None, None, None) }
+private fn zero_GetResourcePoliciesRequest() -> GetResourcePoliciesRequest { GetResourcePoliciesRequest(List.new(), None, None, None) }
 
 /// A GetResourcePoliciesResponse with its required members, the others unset.
-pub fn new_get_resource_policies_response() -> GetResourcePoliciesResponse { GetResourcePoliciesResponse(None, None) }
+fn new_get_resource_policies_response() -> GetResourcePoliciesResponse { GetResourcePoliciesResponse(None, None) }
 
-fn zero_GetResourcePoliciesResponse() -> GetResourcePoliciesResponse { GetResourcePoliciesResponse(None, None) }
+private fn zero_GetResourcePoliciesResponse() -> GetResourcePoliciesResponse { GetResourcePoliciesResponse(None, None) }
 
 /// A GetResourceShareAssociationsRequest with its required members, the others unset.
-pub fn new_get_resource_share_associations_request(association_type: String) -> GetResourceShareAssociationsRequest { GetResourceShareAssociationsRequest(association_type, None, None, None, None, None, None) }
+fn new_get_resource_share_associations_request(association_type: String) -> GetResourceShareAssociationsRequest { GetResourceShareAssociationsRequest(association_type, None, None, None, None, None, None) }
 
-fn zero_GetResourceShareAssociationsRequest() -> GetResourceShareAssociationsRequest { GetResourceShareAssociationsRequest(String.from(""), None, None, None, None, None, None) }
+private fn zero_GetResourceShareAssociationsRequest() -> GetResourceShareAssociationsRequest { GetResourceShareAssociationsRequest(String.from(""), None, None, None, None, None, None) }
 
 /// A GetResourceShareAssociationsResponse with its required members, the others unset.
-pub fn new_get_resource_share_associations_response() -> GetResourceShareAssociationsResponse { GetResourceShareAssociationsResponse(None, None) }
+fn new_get_resource_share_associations_response() -> GetResourceShareAssociationsResponse { GetResourceShareAssociationsResponse(None, None) }
 
-fn zero_GetResourceShareAssociationsResponse() -> GetResourceShareAssociationsResponse { GetResourceShareAssociationsResponse(None, None) }
+private fn zero_GetResourceShareAssociationsResponse() -> GetResourceShareAssociationsResponse { GetResourceShareAssociationsResponse(None, None) }
 
 /// A GetResourceShareInvitationsRequest with its required members, the others unset.
-pub fn new_get_resource_share_invitations_request() -> GetResourceShareInvitationsRequest { GetResourceShareInvitationsRequest(None, None, None, None) }
+fn new_get_resource_share_invitations_request() -> GetResourceShareInvitationsRequest { GetResourceShareInvitationsRequest(None, None, None, None) }
 
-fn zero_GetResourceShareInvitationsRequest() -> GetResourceShareInvitationsRequest { GetResourceShareInvitationsRequest(None, None, None, None) }
+private fn zero_GetResourceShareInvitationsRequest() -> GetResourceShareInvitationsRequest { GetResourceShareInvitationsRequest(None, None, None, None) }
 
 /// A GetResourceShareInvitationsResponse with its required members, the others unset.
-pub fn new_get_resource_share_invitations_response() -> GetResourceShareInvitationsResponse { GetResourceShareInvitationsResponse(None, None) }
+fn new_get_resource_share_invitations_response() -> GetResourceShareInvitationsResponse { GetResourceShareInvitationsResponse(None, None) }
 
-fn zero_GetResourceShareInvitationsResponse() -> GetResourceShareInvitationsResponse { GetResourceShareInvitationsResponse(None, None) }
+private fn zero_GetResourceShareInvitationsResponse() -> GetResourceShareInvitationsResponse { GetResourceShareInvitationsResponse(None, None) }
 
 /// A TagFilter with its required members, the others unset.
-pub fn new_tag_filter() -> TagFilter { TagFilter(None, None) }
+fn new_tag_filter() -> TagFilter { TagFilter(None, None) }
 
-fn zero_TagFilter() -> TagFilter { TagFilter(None, None) }
+private fn zero_TagFilter() -> TagFilter { TagFilter(None, None) }
 
 /// A GetResourceSharesRequest with its required members, the others unset.
-pub fn new_get_resource_shares_request(resource_owner: String) -> GetResourceSharesRequest { GetResourceSharesRequest(None, None, resource_owner, None, None, None, None, None, None) }
+fn new_get_resource_shares_request(resource_owner: String) -> GetResourceSharesRequest { GetResourceSharesRequest(None, None, resource_owner, None, None, None, None, None, None) }
 
-fn zero_GetResourceSharesRequest() -> GetResourceSharesRequest { GetResourceSharesRequest(None, None, String.from(""), None, None, None, None, None, None) }
+private fn zero_GetResourceSharesRequest() -> GetResourceSharesRequest { GetResourceSharesRequest(None, None, String.from(""), None, None, None, None, None, None) }
 
 /// A GetResourceSharesResponse with its required members, the others unset.
-pub fn new_get_resource_shares_response() -> GetResourceSharesResponse { GetResourceSharesResponse(None, None) }
+fn new_get_resource_shares_response() -> GetResourceSharesResponse { GetResourceSharesResponse(None, None) }
 
-fn zero_GetResourceSharesResponse() -> GetResourceSharesResponse { GetResourceSharesResponse(None, None) }
+private fn zero_GetResourceSharesResponse() -> GetResourceSharesResponse { GetResourceSharesResponse(None, None) }
 
 /// A ListPendingInvitationResourcesRequest with its required members, the others unset.
-pub fn new_list_pending_invitation_resources_request(resource_share_invitation_arn: String) -> ListPendingInvitationResourcesRequest { ListPendingInvitationResourcesRequest(resource_share_invitation_arn, None, None, None) }
+fn new_list_pending_invitation_resources_request(resource_share_invitation_arn: String) -> ListPendingInvitationResourcesRequest { ListPendingInvitationResourcesRequest(resource_share_invitation_arn, None, None, None) }
 
-fn zero_ListPendingInvitationResourcesRequest() -> ListPendingInvitationResourcesRequest { ListPendingInvitationResourcesRequest(String.from(""), None, None, None) }
+private fn zero_ListPendingInvitationResourcesRequest() -> ListPendingInvitationResourcesRequest { ListPendingInvitationResourcesRequest(String.from(""), None, None, None) }
 
 /// A Resource with its required members, the others unset.
-pub fn new_resource() -> Resource { Resource(None, None, None, None, None, None, None, None, None) }
+fn new_resource() -> Resource { Resource(None, None, None, None, None, None, None, None, None) }
 
-fn zero_Resource() -> Resource { Resource(None, None, None, None, None, None, None, None, None) }
+private fn zero_Resource() -> Resource { Resource(None, None, None, None, None, None, None, None, None) }
 
 /// A ListPendingInvitationResourcesResponse with its required members, the others unset.
-pub fn new_list_pending_invitation_resources_response() -> ListPendingInvitationResourcesResponse { ListPendingInvitationResourcesResponse(None, None) }
+fn new_list_pending_invitation_resources_response() -> ListPendingInvitationResourcesResponse { ListPendingInvitationResourcesResponse(None, None) }
 
-fn zero_ListPendingInvitationResourcesResponse() -> ListPendingInvitationResourcesResponse { ListPendingInvitationResourcesResponse(None, None) }
+private fn zero_ListPendingInvitationResourcesResponse() -> ListPendingInvitationResourcesResponse { ListPendingInvitationResourcesResponse(None, None) }
 
 /// A ListPermissionAssociationsRequest with its required members, the others unset.
-pub fn new_list_permission_associations_request() -> ListPermissionAssociationsRequest { ListPermissionAssociationsRequest(None, None, None, None, None, None, None, None, None, None) }
+fn new_list_permission_associations_request() -> ListPermissionAssociationsRequest { ListPermissionAssociationsRequest(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListPermissionAssociationsRequest() -> ListPermissionAssociationsRequest { ListPermissionAssociationsRequest(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ListPermissionAssociationsRequest() -> ListPermissionAssociationsRequest { ListPermissionAssociationsRequest(None, None, None, None, None, None, None, None, None, None) }
 
 /// A AssociatedPermission with its required members, the others unset.
-pub fn new_associated_permission() -> AssociatedPermission { AssociatedPermission(None, None, None, None, None, None, None, None, None) }
+fn new_associated_permission() -> AssociatedPermission { AssociatedPermission(None, None, None, None, None, None, None, None, None) }
 
-fn zero_AssociatedPermission() -> AssociatedPermission { AssociatedPermission(None, None, None, None, None, None, None, None, None) }
+private fn zero_AssociatedPermission() -> AssociatedPermission { AssociatedPermission(None, None, None, None, None, None, None, None, None) }
 
 /// A ListPermissionAssociationsResponse with its required members, the others unset.
-pub fn new_list_permission_associations_response() -> ListPermissionAssociationsResponse { ListPermissionAssociationsResponse(None, None) }
+fn new_list_permission_associations_response() -> ListPermissionAssociationsResponse { ListPermissionAssociationsResponse(None, None) }
 
-fn zero_ListPermissionAssociationsResponse() -> ListPermissionAssociationsResponse { ListPermissionAssociationsResponse(None, None) }
+private fn zero_ListPermissionAssociationsResponse() -> ListPermissionAssociationsResponse { ListPermissionAssociationsResponse(None, None) }
 
 /// A ListPermissionVersionsRequest with its required members, the others unset.
-pub fn new_list_permission_versions_request(permission_arn: String) -> ListPermissionVersionsRequest { ListPermissionVersionsRequest(permission_arn, None, None) }
+fn new_list_permission_versions_request(permission_arn: String) -> ListPermissionVersionsRequest { ListPermissionVersionsRequest(permission_arn, None, None) }
 
-fn zero_ListPermissionVersionsRequest() -> ListPermissionVersionsRequest { ListPermissionVersionsRequest(String.from(""), None, None) }
+private fn zero_ListPermissionVersionsRequest() -> ListPermissionVersionsRequest { ListPermissionVersionsRequest(String.from(""), None, None) }
 
 /// A ListPermissionVersionsResponse with its required members, the others unset.
-pub fn new_list_permission_versions_response() -> ListPermissionVersionsResponse { ListPermissionVersionsResponse(None, None) }
+fn new_list_permission_versions_response() -> ListPermissionVersionsResponse { ListPermissionVersionsResponse(None, None) }
 
-fn zero_ListPermissionVersionsResponse() -> ListPermissionVersionsResponse { ListPermissionVersionsResponse(None, None) }
+private fn zero_ListPermissionVersionsResponse() -> ListPermissionVersionsResponse { ListPermissionVersionsResponse(None, None) }
 
 /// A ListPermissionsRequest with its required members, the others unset.
-pub fn new_list_permissions_request() -> ListPermissionsRequest { ListPermissionsRequest(None, None, None, None, None, None) }
+fn new_list_permissions_request() -> ListPermissionsRequest { ListPermissionsRequest(None, None, None, None, None, None) }
 
-fn zero_ListPermissionsRequest() -> ListPermissionsRequest { ListPermissionsRequest(None, None, None, None, None, None) }
+private fn zero_ListPermissionsRequest() -> ListPermissionsRequest { ListPermissionsRequest(None, None, None, None, None, None) }
 
 /// A ListPermissionsResponse with its required members, the others unset.
-pub fn new_list_permissions_response() -> ListPermissionsResponse { ListPermissionsResponse(None, None) }
+fn new_list_permissions_response() -> ListPermissionsResponse { ListPermissionsResponse(None, None) }
 
-fn zero_ListPermissionsResponse() -> ListPermissionsResponse { ListPermissionsResponse(None, None) }
+private fn zero_ListPermissionsResponse() -> ListPermissionsResponse { ListPermissionsResponse(None, None) }
 
 /// A ListPrincipalsRequest with its required members, the others unset.
-pub fn new_list_principals_request(resource_owner: String) -> ListPrincipalsRequest { ListPrincipalsRequest(resource_owner, None, None, None, None, None, None) }
+fn new_list_principals_request(resource_owner: String) -> ListPrincipalsRequest { ListPrincipalsRequest(resource_owner, None, None, None, None, None, None) }
 
-fn zero_ListPrincipalsRequest() -> ListPrincipalsRequest { ListPrincipalsRequest(String.from(""), None, None, None, None, None, None) }
+private fn zero_ListPrincipalsRequest() -> ListPrincipalsRequest { ListPrincipalsRequest(String.from(""), None, None, None, None, None, None) }
 
 /// A Principal with its required members, the others unset.
-pub fn new_principal() -> Principal { Principal(None, None, None, None, None) }
+fn new_principal() -> Principal { Principal(None, None, None, None, None) }
 
-fn zero_Principal() -> Principal { Principal(None, None, None, None, None) }
+private fn zero_Principal() -> Principal { Principal(None, None, None, None, None) }
 
 /// A ListPrincipalsResponse with its required members, the others unset.
-pub fn new_list_principals_response() -> ListPrincipalsResponse { ListPrincipalsResponse(None, None) }
+fn new_list_principals_response() -> ListPrincipalsResponse { ListPrincipalsResponse(None, None) }
 
-fn zero_ListPrincipalsResponse() -> ListPrincipalsResponse { ListPrincipalsResponse(None, None) }
+private fn zero_ListPrincipalsResponse() -> ListPrincipalsResponse { ListPrincipalsResponse(None, None) }
 
 /// A ListReplacePermissionAssociationsWorkRequest with its required members, the others unset.
-pub fn new_list_replace_permission_associations_work_request() -> ListReplacePermissionAssociationsWorkRequest { ListReplacePermissionAssociationsWorkRequest(None, None, None, None) }
+fn new_list_replace_permission_associations_work_request() -> ListReplacePermissionAssociationsWorkRequest { ListReplacePermissionAssociationsWorkRequest(None, None, None, None) }
 
-fn zero_ListReplacePermissionAssociationsWorkRequest() -> ListReplacePermissionAssociationsWorkRequest { ListReplacePermissionAssociationsWorkRequest(None, None, None, None) }
+private fn zero_ListReplacePermissionAssociationsWorkRequest() -> ListReplacePermissionAssociationsWorkRequest { ListReplacePermissionAssociationsWorkRequest(None, None, None, None) }
 
 /// A ReplacePermissionAssociationsWork with its required members, the others unset.
-pub fn new_replace_permission_associations_work() -> ReplacePermissionAssociationsWork { ReplacePermissionAssociationsWork(None, None, None, None, None, None, None, None, None, None) }
+fn new_replace_permission_associations_work() -> ReplacePermissionAssociationsWork { ReplacePermissionAssociationsWork(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ReplacePermissionAssociationsWork() -> ReplacePermissionAssociationsWork { ReplacePermissionAssociationsWork(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ReplacePermissionAssociationsWork() -> ReplacePermissionAssociationsWork { ReplacePermissionAssociationsWork(None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListReplacePermissionAssociationsWorkResponse with its required members, the others unset.
-pub fn new_list_replace_permission_associations_work_response() -> ListReplacePermissionAssociationsWorkResponse { ListReplacePermissionAssociationsWorkResponse(None, None) }
+fn new_list_replace_permission_associations_work_response() -> ListReplacePermissionAssociationsWorkResponse { ListReplacePermissionAssociationsWorkResponse(None, None) }
 
-fn zero_ListReplacePermissionAssociationsWorkResponse() -> ListReplacePermissionAssociationsWorkResponse { ListReplacePermissionAssociationsWorkResponse(None, None) }
+private fn zero_ListReplacePermissionAssociationsWorkResponse() -> ListReplacePermissionAssociationsWorkResponse { ListReplacePermissionAssociationsWorkResponse(None, None) }
 
 /// A ListResourceSharePermissionsRequest with its required members, the others unset.
-pub fn new_list_resource_share_permissions_request(resource_share_arn: String) -> ListResourceSharePermissionsRequest { ListResourceSharePermissionsRequest(resource_share_arn, None, None) }
+fn new_list_resource_share_permissions_request(resource_share_arn: String) -> ListResourceSharePermissionsRequest { ListResourceSharePermissionsRequest(resource_share_arn, None, None) }
 
-fn zero_ListResourceSharePermissionsRequest() -> ListResourceSharePermissionsRequest { ListResourceSharePermissionsRequest(String.from(""), None, None) }
+private fn zero_ListResourceSharePermissionsRequest() -> ListResourceSharePermissionsRequest { ListResourceSharePermissionsRequest(String.from(""), None, None) }
 
 /// A ListResourceSharePermissionsResponse with its required members, the others unset.
-pub fn new_list_resource_share_permissions_response() -> ListResourceSharePermissionsResponse { ListResourceSharePermissionsResponse(None, None) }
+fn new_list_resource_share_permissions_response() -> ListResourceSharePermissionsResponse { ListResourceSharePermissionsResponse(None, None) }
 
-fn zero_ListResourceSharePermissionsResponse() -> ListResourceSharePermissionsResponse { ListResourceSharePermissionsResponse(None, None) }
+private fn zero_ListResourceSharePermissionsResponse() -> ListResourceSharePermissionsResponse { ListResourceSharePermissionsResponse(None, None) }
 
 /// A ListResourceTypesRequest with its required members, the others unset.
-pub fn new_list_resource_types_request() -> ListResourceTypesRequest { ListResourceTypesRequest(None, None, None) }
+fn new_list_resource_types_request() -> ListResourceTypesRequest { ListResourceTypesRequest(None, None, None) }
 
-fn zero_ListResourceTypesRequest() -> ListResourceTypesRequest { ListResourceTypesRequest(None, None, None) }
+private fn zero_ListResourceTypesRequest() -> ListResourceTypesRequest { ListResourceTypesRequest(None, None, None) }
 
 /// A ServiceNameAndResourceType with its required members, the others unset.
-pub fn new_service_name_and_resource_type() -> ServiceNameAndResourceType { ServiceNameAndResourceType(None, None, None) }
+fn new_service_name_and_resource_type() -> ServiceNameAndResourceType { ServiceNameAndResourceType(None, None, None) }
 
-fn zero_ServiceNameAndResourceType() -> ServiceNameAndResourceType { ServiceNameAndResourceType(None, None, None) }
+private fn zero_ServiceNameAndResourceType() -> ServiceNameAndResourceType { ServiceNameAndResourceType(None, None, None) }
 
 /// A ListResourceTypesResponse with its required members, the others unset.
-pub fn new_list_resource_types_response() -> ListResourceTypesResponse { ListResourceTypesResponse(None, None) }
+fn new_list_resource_types_response() -> ListResourceTypesResponse { ListResourceTypesResponse(None, None) }
 
-fn zero_ListResourceTypesResponse() -> ListResourceTypesResponse { ListResourceTypesResponse(None, None) }
+private fn zero_ListResourceTypesResponse() -> ListResourceTypesResponse { ListResourceTypesResponse(None, None) }
 
 /// A ListResourcesRequest with its required members, the others unset.
-pub fn new_list_resources_request(resource_owner: String) -> ListResourcesRequest { ListResourcesRequest(resource_owner, None, None, None, None, None, None, None) }
+fn new_list_resources_request(resource_owner: String) -> ListResourcesRequest { ListResourcesRequest(resource_owner, None, None, None, None, None, None, None) }
 
-fn zero_ListResourcesRequest() -> ListResourcesRequest { ListResourcesRequest(String.from(""), None, None, None, None, None, None, None) }
+private fn zero_ListResourcesRequest() -> ListResourcesRequest { ListResourcesRequest(String.from(""), None, None, None, None, None, None, None) }
 
 /// A ListResourcesResponse with its required members, the others unset.
-pub fn new_list_resources_response() -> ListResourcesResponse { ListResourcesResponse(None, None) }
+fn new_list_resources_response() -> ListResourcesResponse { ListResourcesResponse(None, None) }
 
-fn zero_ListResourcesResponse() -> ListResourcesResponse { ListResourcesResponse(None, None) }
+private fn zero_ListResourcesResponse() -> ListResourcesResponse { ListResourcesResponse(None, None) }
 
 /// A ListSourceAssociationsRequest with its required members, the others unset.
-pub fn new_list_source_associations_request() -> ListSourceAssociationsRequest { ListSourceAssociationsRequest(None, None, None, None, None, None) }
+fn new_list_source_associations_request() -> ListSourceAssociationsRequest { ListSourceAssociationsRequest(None, None, None, None, None, None) }
 
-fn zero_ListSourceAssociationsRequest() -> ListSourceAssociationsRequest { ListSourceAssociationsRequest(None, None, None, None, None, None) }
+private fn zero_ListSourceAssociationsRequest() -> ListSourceAssociationsRequest { ListSourceAssociationsRequest(None, None, None, None, None, None) }
 
 /// A AssociatedSource with its required members, the others unset.
-pub fn new_associated_source() -> AssociatedSource { AssociatedSource(None, None, None, None, None, None, None) }
+fn new_associated_source() -> AssociatedSource { AssociatedSource(None, None, None, None, None, None, None) }
 
-fn zero_AssociatedSource() -> AssociatedSource { AssociatedSource(None, None, None, None, None, None, None) }
+private fn zero_AssociatedSource() -> AssociatedSource { AssociatedSource(None, None, None, None, None, None, None) }
 
 /// A ListSourceAssociationsResponse with its required members, the others unset.
-pub fn new_list_source_associations_response() -> ListSourceAssociationsResponse { ListSourceAssociationsResponse(None, None) }
+fn new_list_source_associations_response() -> ListSourceAssociationsResponse { ListSourceAssociationsResponse(None, None) }
 
-fn zero_ListSourceAssociationsResponse() -> ListSourceAssociationsResponse { ListSourceAssociationsResponse(None, None) }
+private fn zero_ListSourceAssociationsResponse() -> ListSourceAssociationsResponse { ListSourceAssociationsResponse(None, None) }
 
 /// A PromotePermissionCreatedFromPolicyRequest with its required members, the others unset.
-pub fn new_promote_permission_created_from_policy_request(permission_arn: String, name: String) -> PromotePermissionCreatedFromPolicyRequest { PromotePermissionCreatedFromPolicyRequest(permission_arn, name, None) }
+fn new_promote_permission_created_from_policy_request(permission_arn: String, name: String) -> PromotePermissionCreatedFromPolicyRequest { PromotePermissionCreatedFromPolicyRequest(permission_arn, name, None) }
 
-fn zero_PromotePermissionCreatedFromPolicyRequest() -> PromotePermissionCreatedFromPolicyRequest { PromotePermissionCreatedFromPolicyRequest(String.from(""), String.from(""), None) }
+private fn zero_PromotePermissionCreatedFromPolicyRequest() -> PromotePermissionCreatedFromPolicyRequest { PromotePermissionCreatedFromPolicyRequest(String.from(""), String.from(""), None) }
 
 /// A PromotePermissionCreatedFromPolicyResponse with its required members, the others unset.
-pub fn new_promote_permission_created_from_policy_response() -> PromotePermissionCreatedFromPolicyResponse { PromotePermissionCreatedFromPolicyResponse(None, None) }
+fn new_promote_permission_created_from_policy_response() -> PromotePermissionCreatedFromPolicyResponse { PromotePermissionCreatedFromPolicyResponse(None, None) }
 
-fn zero_PromotePermissionCreatedFromPolicyResponse() -> PromotePermissionCreatedFromPolicyResponse { PromotePermissionCreatedFromPolicyResponse(None, None) }
+private fn zero_PromotePermissionCreatedFromPolicyResponse() -> PromotePermissionCreatedFromPolicyResponse { PromotePermissionCreatedFromPolicyResponse(None, None) }
 
 /// A PromoteResourceShareCreatedFromPolicyRequest with its required members, the others unset.
-pub fn new_promote_resource_share_created_from_policy_request(resource_share_arn: String) -> PromoteResourceShareCreatedFromPolicyRequest { PromoteResourceShareCreatedFromPolicyRequest(resource_share_arn) }
+fn new_promote_resource_share_created_from_policy_request(resource_share_arn: String) -> PromoteResourceShareCreatedFromPolicyRequest { PromoteResourceShareCreatedFromPolicyRequest(resource_share_arn) }
 
-fn zero_PromoteResourceShareCreatedFromPolicyRequest() -> PromoteResourceShareCreatedFromPolicyRequest { PromoteResourceShareCreatedFromPolicyRequest(String.from("")) }
+private fn zero_PromoteResourceShareCreatedFromPolicyRequest() -> PromoteResourceShareCreatedFromPolicyRequest { PromoteResourceShareCreatedFromPolicyRequest(String.from("")) }
 
 /// A PromoteResourceShareCreatedFromPolicyResponse with its required members, the others unset.
-pub fn new_promote_resource_share_created_from_policy_response() -> PromoteResourceShareCreatedFromPolicyResponse { PromoteResourceShareCreatedFromPolicyResponse(None) }
+fn new_promote_resource_share_created_from_policy_response() -> PromoteResourceShareCreatedFromPolicyResponse { PromoteResourceShareCreatedFromPolicyResponse(None) }
 
-fn zero_PromoteResourceShareCreatedFromPolicyResponse() -> PromoteResourceShareCreatedFromPolicyResponse { PromoteResourceShareCreatedFromPolicyResponse(None) }
+private fn zero_PromoteResourceShareCreatedFromPolicyResponse() -> PromoteResourceShareCreatedFromPolicyResponse { PromoteResourceShareCreatedFromPolicyResponse(None) }
 
 /// A RejectResourceShareInvitationRequest with its required members, the others unset.
-pub fn new_reject_resource_share_invitation_request(resource_share_invitation_arn: String) -> RejectResourceShareInvitationRequest { RejectResourceShareInvitationRequest(resource_share_invitation_arn, None) }
+fn new_reject_resource_share_invitation_request(resource_share_invitation_arn: String) -> RejectResourceShareInvitationRequest { RejectResourceShareInvitationRequest(resource_share_invitation_arn, None) }
 
-fn zero_RejectResourceShareInvitationRequest() -> RejectResourceShareInvitationRequest { RejectResourceShareInvitationRequest(String.from(""), None) }
+private fn zero_RejectResourceShareInvitationRequest() -> RejectResourceShareInvitationRequest { RejectResourceShareInvitationRequest(String.from(""), None) }
 
 /// A RejectResourceShareInvitationResponse with its required members, the others unset.
-pub fn new_reject_resource_share_invitation_response() -> RejectResourceShareInvitationResponse { RejectResourceShareInvitationResponse(None, None) }
+fn new_reject_resource_share_invitation_response() -> RejectResourceShareInvitationResponse { RejectResourceShareInvitationResponse(None, None) }
 
-fn zero_RejectResourceShareInvitationResponse() -> RejectResourceShareInvitationResponse { RejectResourceShareInvitationResponse(None, None) }
+private fn zero_RejectResourceShareInvitationResponse() -> RejectResourceShareInvitationResponse { RejectResourceShareInvitationResponse(None, None) }
 
 /// A ReplacePermissionAssociationsRequest with its required members, the others unset.
-pub fn new_replace_permission_associations_request(from_permission_arn: String, to_permission_arn: String) -> ReplacePermissionAssociationsRequest { ReplacePermissionAssociationsRequest(from_permission_arn, None, to_permission_arn, None, None) }
+fn new_replace_permission_associations_request(from_permission_arn: String, to_permission_arn: String) -> ReplacePermissionAssociationsRequest { ReplacePermissionAssociationsRequest(from_permission_arn, None, to_permission_arn, None, None) }
 
-fn zero_ReplacePermissionAssociationsRequest() -> ReplacePermissionAssociationsRequest { ReplacePermissionAssociationsRequest(String.from(""), None, String.from(""), None, None) }
+private fn zero_ReplacePermissionAssociationsRequest() -> ReplacePermissionAssociationsRequest { ReplacePermissionAssociationsRequest(String.from(""), None, String.from(""), None, None) }
 
 /// A ReplacePermissionAssociationsResponse with its required members, the others unset.
-pub fn new_replace_permission_associations_response() -> ReplacePermissionAssociationsResponse { ReplacePermissionAssociationsResponse(None, None) }
+fn new_replace_permission_associations_response() -> ReplacePermissionAssociationsResponse { ReplacePermissionAssociationsResponse(None, None) }
 
-fn zero_ReplacePermissionAssociationsResponse() -> ReplacePermissionAssociationsResponse { ReplacePermissionAssociationsResponse(None, None) }
+private fn zero_ReplacePermissionAssociationsResponse() -> ReplacePermissionAssociationsResponse { ReplacePermissionAssociationsResponse(None, None) }
 
 /// A SetDefaultPermissionVersionRequest with its required members, the others unset.
-pub fn new_set_default_permission_version_request(permission_arn: String, permission_version: i32) -> SetDefaultPermissionVersionRequest { SetDefaultPermissionVersionRequest(permission_arn, permission_version, None) }
+fn new_set_default_permission_version_request(permission_arn: String, permission_version: i32) -> SetDefaultPermissionVersionRequest { SetDefaultPermissionVersionRequest(permission_arn, permission_version, None) }
 
-fn zero_SetDefaultPermissionVersionRequest() -> SetDefaultPermissionVersionRequest { SetDefaultPermissionVersionRequest(String.from(""), 0, None) }
+private fn zero_SetDefaultPermissionVersionRequest() -> SetDefaultPermissionVersionRequest { SetDefaultPermissionVersionRequest(String.from(""), 0, None) }
 
 /// A SetDefaultPermissionVersionResponse with its required members, the others unset.
-pub fn new_set_default_permission_version_response() -> SetDefaultPermissionVersionResponse { SetDefaultPermissionVersionResponse(None, None) }
+fn new_set_default_permission_version_response() -> SetDefaultPermissionVersionResponse { SetDefaultPermissionVersionResponse(None, None) }
 
-fn zero_SetDefaultPermissionVersionResponse() -> SetDefaultPermissionVersionResponse { SetDefaultPermissionVersionResponse(None, None) }
+private fn zero_SetDefaultPermissionVersionResponse() -> SetDefaultPermissionVersionResponse { SetDefaultPermissionVersionResponse(None, None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request() -> TagResourceRequest { TagResourceRequest(None, List.new(), None) }
+fn new_tag_resource_request() -> TagResourceRequest { TagResourceRequest(None, List.new(), None) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(None, List.new(), None) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(None, List.new(), None) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request() -> UntagResourceRequest { UntagResourceRequest(None, List.new(), None) }
+fn new_untag_resource_request() -> UntagResourceRequest { UntagResourceRequest(None, List.new(), None) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(None, List.new(), None) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(None, List.new(), None) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdatePermissionRequest with its required members, the others unset.
-pub fn new_update_permission_request(permission_arn: String, status: String) -> UpdatePermissionRequest { UpdatePermissionRequest(permission_arn, status, None) }
+fn new_update_permission_request(permission_arn: String, status: String) -> UpdatePermissionRequest { UpdatePermissionRequest(permission_arn, status, None) }
 
-fn zero_UpdatePermissionRequest() -> UpdatePermissionRequest { UpdatePermissionRequest(String.from(""), String.from(""), None) }
+private fn zero_UpdatePermissionRequest() -> UpdatePermissionRequest { UpdatePermissionRequest(String.from(""), String.from(""), None) }
 
 /// A UpdatePermissionResponse with its required members, the others unset.
-pub fn new_update_permission_response() -> UpdatePermissionResponse { UpdatePermissionResponse(None, None) }
+fn new_update_permission_response() -> UpdatePermissionResponse { UpdatePermissionResponse(None, None) }
 
-fn zero_UpdatePermissionResponse() -> UpdatePermissionResponse { UpdatePermissionResponse(None, None) }
+private fn zero_UpdatePermissionResponse() -> UpdatePermissionResponse { UpdatePermissionResponse(None, None) }
 
 /// A UpdateResourceShareRequest with its required members, the others unset.
-pub fn new_update_resource_share_request(resource_share_arn: String) -> UpdateResourceShareRequest { UpdateResourceShareRequest(resource_share_arn, None, None, None) }
+fn new_update_resource_share_request(resource_share_arn: String) -> UpdateResourceShareRequest { UpdateResourceShareRequest(resource_share_arn, None, None, None) }
 
-fn zero_UpdateResourceShareRequest() -> UpdateResourceShareRequest { UpdateResourceShareRequest(String.from(""), None, None, None) }
+private fn zero_UpdateResourceShareRequest() -> UpdateResourceShareRequest { UpdateResourceShareRequest(String.from(""), None, None, None) }
 
 /// A UpdateResourceShareResponse with its required members, the others unset.
-pub fn new_update_resource_share_response() -> UpdateResourceShareResponse { UpdateResourceShareResponse(None, None) }
+fn new_update_resource_share_response() -> UpdateResourceShareResponse { UpdateResourceShareResponse(None, None) }
 
-fn zero_UpdateResourceShareResponse() -> UpdateResourceShareResponse { UpdateResourceShareResponse(None, None) }
+private fn zero_UpdateResourceShareResponse() -> UpdateResourceShareResponse { UpdateResourceShareResponse(None, None) }
 
-fn js_AcceptResourceShareInvitationRequest(inout w: json.Writer, v: AcceptResourceShareInvitationRequest) {
+private fn js_AcceptResourceShareInvitationRequest(inout w: json.Writer, v: AcceptResourceShareInvitationRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareInvitationArn"))
     w.string(v.resource_share_invitation_arn.bytes())
@@ -685,7 +685,7 @@ fn js_AcceptResourceShareInvitationRequest(inout w: json.Writer, v: AcceptResour
     w.end_object()
 }
 
-fn jd_ResourceShareAssociation(d: json.Doc, id: u32) -> ResourceShareAssociation {
+private fn jd_ResourceShareAssociation(d: json.Doc, id: u32) -> ResourceShareAssociation {
     ResourceShareAssociation(
         match codec.member(d, id, "resourceShareArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "resourceShareName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -699,7 +699,7 @@ fn jd_ResourceShareAssociation(d: json.Doc, id: u32) -> ResourceShareAssociation
     )
 }
 
-fn jd_CResourceShareAssociationList(d: json.Doc, id: u32) -> List[ResourceShareAssociation] {
+private fn jd_CResourceShareAssociationList(d: json.Doc, id: u32) -> List[ResourceShareAssociation] {
     let mut out: List[ResourceShareAssociation] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -708,7 +708,7 @@ fn jd_CResourceShareAssociationList(d: json.Doc, id: u32) -> List[ResourceShareA
     out
 }
 
-fn jd_ResourceShareInvitation(d: json.Doc, id: u32) -> ResourceShareInvitation {
+private fn jd_ResourceShareInvitation(d: json.Doc, id: u32) -> ResourceShareInvitation {
     ResourceShareInvitation(
         match codec.member(d, id, "resourceShareInvitationArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "resourceShareName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -722,14 +722,14 @@ fn jd_ResourceShareInvitation(d: json.Doc, id: u32) -> ResourceShareInvitation {
     )
 }
 
-fn jd_AcceptResourceShareInvitationResponse(d: json.Doc, id: u32) -> AcceptResourceShareInvitationResponse {
+private fn jd_AcceptResourceShareInvitationResponse(d: json.Doc, id: u32) -> AcceptResourceShareInvitationResponse {
     AcceptResourceShareInvitationResponse(
         match codec.member(d, id, "resourceShareInvitation") { Some(n) => Some(jd_ResourceShareInvitation(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CResourceArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -737,7 +737,7 @@ fn js_CResourceArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CPrincipalArnOrIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CPrincipalArnOrIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -745,7 +745,7 @@ fn js_CPrincipalArnOrIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CSourceArnOrAccountList(inout w: json.Writer, v: List[String]) {
+private fn js_CSourceArnOrAccountList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -753,7 +753,7 @@ fn js_CSourceArnOrAccountList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_AssociateResourceShareRequest(inout w: json.Writer, v: AssociateResourceShareRequest) {
+private fn js_AssociateResourceShareRequest(inout w: json.Writer, v: AssociateResourceShareRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareArn"))
     w.string(v.resource_share_arn.bytes())
@@ -788,14 +788,14 @@ fn js_AssociateResourceShareRequest(inout w: json.Writer, v: AssociateResourceSh
     w.end_object()
 }
 
-fn jd_AssociateResourceShareResponse(d: json.Doc, id: u32) -> AssociateResourceShareResponse {
+private fn jd_AssociateResourceShareResponse(d: json.Doc, id: u32) -> AssociateResourceShareResponse {
     AssociateResourceShareResponse(
         match codec.member(d, id, "resourceShareAssociations") { Some(n) => Some(jd_CResourceShareAssociationList(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CPermissionTemplateParameterValueList(inout w: json.Writer, v: List[String]) {
+private fn js_CPermissionTemplateParameterValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -803,7 +803,7 @@ fn js_CPermissionTemplateParameterValueList(inout w: json.Writer, v: List[String
     w.end_array()
 }
 
-fn jd_CPermissionTemplateParameterValueList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPermissionTemplateParameterValueList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -812,7 +812,7 @@ fn jd_CPermissionTemplateParameterValueList(d: json.Doc, id: u32) -> List[String
     out
 }
 
-fn js_PermissionTemplateParameterInput(inout w: json.Writer, v: PermissionTemplateParameterInput) {
+private fn js_PermissionTemplateParameterInput(inout w: json.Writer, v: PermissionTemplateParameterInput) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -831,7 +831,7 @@ fn js_PermissionTemplateParameterInput(inout w: json.Writer, v: PermissionTempla
     w.end_object()
 }
 
-fn js_CPermissionTemplateParameterInputList(inout w: json.Writer, v: List[PermissionTemplateParameterInput]) {
+private fn js_CPermissionTemplateParameterInputList(inout w: json.Writer, v: List[PermissionTemplateParameterInput]) {
     w.begin_array()
     for x in v {
         js_PermissionTemplateParameterInput(inout w, x)
@@ -839,7 +839,7 @@ fn js_CPermissionTemplateParameterInputList(inout w: json.Writer, v: List[Permis
     w.end_array()
 }
 
-fn js_AssociateResourceSharePermissionRequest(inout w: json.Writer, v: AssociateResourceSharePermissionRequest) {
+private fn js_AssociateResourceSharePermissionRequest(inout w: json.Writer, v: AssociateResourceSharePermissionRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareArn"))
     w.string(v.resource_share_arn.bytes())
@@ -876,14 +876,14 @@ fn js_AssociateResourceSharePermissionRequest(inout w: json.Writer, v: Associate
     w.end_object()
 }
 
-fn jd_AssociateResourceSharePermissionResponse(d: json.Doc, id: u32) -> AssociateResourceSharePermissionResponse {
+private fn jd_AssociateResourceSharePermissionResponse(d: json.Doc, id: u32) -> AssociateResourceSharePermissionResponse {
     AssociateResourceSharePermissionResponse(
         match codec.member(d, id, "returnValue") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PermissionTemplateParameterDeclaration(inout w: json.Writer, v: PermissionTemplateParameterDeclaration) {
+private fn js_PermissionTemplateParameterDeclaration(inout w: json.Writer, v: PermissionTemplateParameterDeclaration) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -909,7 +909,7 @@ fn js_PermissionTemplateParameterDeclaration(inout w: json.Writer, v: Permission
     w.end_object()
 }
 
-fn jd_PermissionTemplateParameterDeclaration(d: json.Doc, id: u32) -> PermissionTemplateParameterDeclaration {
+private fn jd_PermissionTemplateParameterDeclaration(d: json.Doc, id: u32) -> PermissionTemplateParameterDeclaration {
     PermissionTemplateParameterDeclaration(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -917,7 +917,7 @@ fn jd_PermissionTemplateParameterDeclaration(d: json.Doc, id: u32) -> Permission
     )
 }
 
-fn js_CPermissionTemplateParameterDeclarationList(inout w: json.Writer, v: List[PermissionTemplateParameterDeclaration]) {
+private fn js_CPermissionTemplateParameterDeclarationList(inout w: json.Writer, v: List[PermissionTemplateParameterDeclaration]) {
     w.begin_array()
     for x in v {
         js_PermissionTemplateParameterDeclaration(inout w, x)
@@ -925,7 +925,7 @@ fn js_CPermissionTemplateParameterDeclarationList(inout w: json.Writer, v: List[
     w.end_array()
 }
 
-fn jd_CPermissionTemplateParameterDeclarationList(d: json.Doc, id: u32) -> List[PermissionTemplateParameterDeclaration] {
+private fn jd_CPermissionTemplateParameterDeclarationList(d: json.Doc, id: u32) -> List[PermissionTemplateParameterDeclaration] {
     let mut out: List[PermissionTemplateParameterDeclaration] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -934,7 +934,7 @@ fn jd_CPermissionTemplateParameterDeclarationList(d: json.Doc, id: u32) -> List[
     out
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     match v.key {
         Some(x) => {
@@ -953,14 +953,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "value") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -968,7 +968,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -977,7 +977,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CreatePermissionRequest(inout w: json.Writer, v: CreatePermissionRequest) {
+private fn js_CreatePermissionRequest(inout w: json.Writer, v: CreatePermissionRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1009,7 +1009,7 @@ fn js_CreatePermissionRequest(inout w: json.Writer, v: CreatePermissionRequest) 
     w.end_object()
 }
 
-fn jd_PermissionTemplateParameter(d: json.Doc, id: u32) -> PermissionTemplateParameter {
+private fn jd_PermissionTemplateParameter(d: json.Doc, id: u32) -> PermissionTemplateParameter {
     PermissionTemplateParameter(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1018,7 +1018,7 @@ fn jd_PermissionTemplateParameter(d: json.Doc, id: u32) -> PermissionTemplatePar
     )
 }
 
-fn jd_CPermissionTemplateParameterList(d: json.Doc, id: u32) -> List[PermissionTemplateParameter] {
+private fn jd_CPermissionTemplateParameterList(d: json.Doc, id: u32) -> List[PermissionTemplateParameter] {
     let mut out: List[PermissionTemplateParameter] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1027,7 +1027,7 @@ fn jd_CPermissionTemplateParameterList(d: json.Doc, id: u32) -> List[PermissionT
     out
 }
 
-fn jd_ResourceSharePermissionSummary(d: json.Doc, id: u32) -> ResourceSharePermissionSummary {
+private fn jd_ResourceSharePermissionSummary(d: json.Doc, id: u32) -> ResourceSharePermissionSummary {
     ResourceSharePermissionSummary(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "version") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1046,14 +1046,14 @@ fn jd_ResourceSharePermissionSummary(d: json.Doc, id: u32) -> ResourceSharePermi
     )
 }
 
-fn jd_CreatePermissionResponse(d: json.Doc, id: u32) -> CreatePermissionResponse {
+private fn jd_CreatePermissionResponse(d: json.Doc, id: u32) -> CreatePermissionResponse {
     CreatePermissionResponse(
         match codec.member(d, id, "permission") { Some(n) => Some(jd_ResourceSharePermissionSummary(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CreatePermissionVersionRequest(inout w: json.Writer, v: CreatePermissionVersionRequest) {
+private fn js_CreatePermissionVersionRequest(inout w: json.Writer, v: CreatePermissionVersionRequest) {
     w.begin_object()
     w.key(sys.lit("permissionArn"))
     w.string(v.permission_arn.bytes())
@@ -1076,7 +1076,7 @@ fn js_CreatePermissionVersionRequest(inout w: json.Writer, v: CreatePermissionVe
     w.end_object()
 }
 
-fn jd_ResourceSharePermissionDetail(d: json.Doc, id: u32) -> ResourceSharePermissionDetail {
+private fn jd_ResourceSharePermissionDetail(d: json.Doc, id: u32) -> ResourceSharePermissionDetail {
     ResourceSharePermissionDetail(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "version") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1096,14 +1096,14 @@ fn jd_ResourceSharePermissionDetail(d: json.Doc, id: u32) -> ResourceSharePermis
     )
 }
 
-fn jd_CreatePermissionVersionResponse(d: json.Doc, id: u32) -> CreatePermissionVersionResponse {
+private fn jd_CreatePermissionVersionResponse(d: json.Doc, id: u32) -> CreatePermissionVersionResponse {
     CreatePermissionVersionResponse(
         match codec.member(d, id, "permission") { Some(n) => Some(jd_ResourceSharePermissionDetail(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CPermissionArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CPermissionArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1111,7 +1111,7 @@ fn js_CPermissionArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_PermissionArnAndTemplateParameters(inout w: json.Writer, v: PermissionArnAndTemplateParameters) {
+private fn js_PermissionArnAndTemplateParameters(inout w: json.Writer, v: PermissionArnAndTemplateParameters) {
     w.begin_object()
     match v.permission_arn {
         Some(x) => {
@@ -1130,7 +1130,7 @@ fn js_PermissionArnAndTemplateParameters(inout w: json.Writer, v: PermissionArnA
     w.end_object()
 }
 
-fn js_CPermissionArnAndTemplateParametersList(inout w: json.Writer, v: List[PermissionArnAndTemplateParameters]) {
+private fn js_CPermissionArnAndTemplateParametersList(inout w: json.Writer, v: List[PermissionArnAndTemplateParameters]) {
     w.begin_array()
     for x in v {
         js_PermissionArnAndTemplateParameters(inout w, x)
@@ -1138,7 +1138,7 @@ fn js_CPermissionArnAndTemplateParametersList(inout w: json.Writer, v: List[Perm
     w.end_array()
 }
 
-fn js_ResourceShareConfiguration(inout w: json.Writer, v: ResourceShareConfiguration) {
+private fn js_ResourceShareConfiguration(inout w: json.Writer, v: ResourceShareConfiguration) {
     w.begin_object()
     match v.retain_sharing_on_account_leave_organization {
         Some(x) => {
@@ -1150,13 +1150,13 @@ fn js_ResourceShareConfiguration(inout w: json.Writer, v: ResourceShareConfigura
     w.end_object()
 }
 
-fn jd_ResourceShareConfiguration(d: json.Doc, id: u32) -> ResourceShareConfiguration {
+private fn jd_ResourceShareConfiguration(d: json.Doc, id: u32) -> ResourceShareConfiguration {
     ResourceShareConfiguration(
         match codec.member(d, id, "retainSharingOnAccountLeaveOrganization") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn js_CreateResourceShareRequest(inout w: json.Writer, v: CreateResourceShareRequest) {
+private fn js_CreateResourceShareRequest(inout w: json.Writer, v: CreateResourceShareRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1226,7 +1226,7 @@ fn js_CreateResourceShareRequest(inout w: json.Writer, v: CreateResourceShareReq
     w.end_object()
 }
 
-fn jd_ResourceShare(d: json.Doc, id: u32) -> ResourceShare {
+private fn jd_ResourceShare(d: json.Doc, id: u32) -> ResourceShare {
     ResourceShare(
         match codec.member(d, id, "resourceShareArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1242,19 +1242,19 @@ fn jd_ResourceShare(d: json.Doc, id: u32) -> ResourceShare {
     )
 }
 
-fn jd_CreateResourceShareResponse(d: json.Doc, id: u32) -> CreateResourceShareResponse {
+private fn jd_CreateResourceShareResponse(d: json.Doc, id: u32) -> CreateResourceShareResponse {
     CreateResourceShareResponse(
         match codec.member(d, id, "resourceShare") { Some(n) => Some(jd_ResourceShare(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeletePermissionRequest(inout w: json.Writer, v: DeletePermissionRequest) {
+private fn js_DeletePermissionRequest(inout w: json.Writer, v: DeletePermissionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeletePermissionResponse(d: json.Doc, id: u32) -> DeletePermissionResponse {
+private fn jd_DeletePermissionResponse(d: json.Doc, id: u32) -> DeletePermissionResponse {
     DeletePermissionResponse(
         match codec.member(d, id, "returnValue") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1262,12 +1262,12 @@ fn jd_DeletePermissionResponse(d: json.Doc, id: u32) -> DeletePermissionResponse
     )
 }
 
-fn js_DeletePermissionVersionRequest(inout w: json.Writer, v: DeletePermissionVersionRequest) {
+private fn js_DeletePermissionVersionRequest(inout w: json.Writer, v: DeletePermissionVersionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeletePermissionVersionResponse(d: json.Doc, id: u32) -> DeletePermissionVersionResponse {
+private fn jd_DeletePermissionVersionResponse(d: json.Doc, id: u32) -> DeletePermissionVersionResponse {
     DeletePermissionVersionResponse(
         match codec.member(d, id, "returnValue") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1275,19 +1275,19 @@ fn jd_DeletePermissionVersionResponse(d: json.Doc, id: u32) -> DeletePermissionV
     )
 }
 
-fn js_DeleteResourceShareRequest(inout w: json.Writer, v: DeleteResourceShareRequest) {
+private fn js_DeleteResourceShareRequest(inout w: json.Writer, v: DeleteResourceShareRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteResourceShareResponse(d: json.Doc, id: u32) -> DeleteResourceShareResponse {
+private fn jd_DeleteResourceShareResponse(d: json.Doc, id: u32) -> DeleteResourceShareResponse {
     DeleteResourceShareResponse(
         match codec.member(d, id, "returnValue") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DisassociateResourceShareRequest(inout w: json.Writer, v: DisassociateResourceShareRequest) {
+private fn js_DisassociateResourceShareRequest(inout w: json.Writer, v: DisassociateResourceShareRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareArn"))
     w.string(v.resource_share_arn.bytes())
@@ -1322,14 +1322,14 @@ fn js_DisassociateResourceShareRequest(inout w: json.Writer, v: DisassociateReso
     w.end_object()
 }
 
-fn jd_DisassociateResourceShareResponse(d: json.Doc, id: u32) -> DisassociateResourceShareResponse {
+private fn jd_DisassociateResourceShareResponse(d: json.Doc, id: u32) -> DisassociateResourceShareResponse {
     DisassociateResourceShareResponse(
         match codec.member(d, id, "resourceShareAssociations") { Some(n) => Some(jd_CResourceShareAssociationList(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DisassociateResourceSharePermissionRequest(inout w: json.Writer, v: DisassociateResourceSharePermissionRequest) {
+private fn js_DisassociateResourceSharePermissionRequest(inout w: json.Writer, v: DisassociateResourceSharePermissionRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareArn"))
     w.string(v.resource_share_arn.bytes())
@@ -1345,25 +1345,25 @@ fn js_DisassociateResourceSharePermissionRequest(inout w: json.Writer, v: Disass
     w.end_object()
 }
 
-fn jd_DisassociateResourceSharePermissionResponse(d: json.Doc, id: u32) -> DisassociateResourceSharePermissionResponse {
+private fn jd_DisassociateResourceSharePermissionResponse(d: json.Doc, id: u32) -> DisassociateResourceSharePermissionResponse {
     DisassociateResourceSharePermissionResponse(
         match codec.member(d, id, "returnValue") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_EnableSharingWithAwsOrganizationRequest(inout w: json.Writer, v: EnableSharingWithAwsOrganizationRequest) {
+private fn js_EnableSharingWithAwsOrganizationRequest(inout w: json.Writer, v: EnableSharingWithAwsOrganizationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_EnableSharingWithAwsOrganizationResponse(d: json.Doc, id: u32) -> EnableSharingWithAwsOrganizationResponse {
+private fn jd_EnableSharingWithAwsOrganizationResponse(d: json.Doc, id: u32) -> EnableSharingWithAwsOrganizationResponse {
     EnableSharingWithAwsOrganizationResponse(
         match codec.member(d, id, "returnValue") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn js_GetPermissionRequest(inout w: json.Writer, v: GetPermissionRequest) {
+private fn js_GetPermissionRequest(inout w: json.Writer, v: GetPermissionRequest) {
     w.begin_object()
     w.key(sys.lit("permissionArn"))
     w.string(v.permission_arn.bytes())
@@ -1384,13 +1384,13 @@ fn js_GetPermissionRequest(inout w: json.Writer, v: GetPermissionRequest) {
     w.end_object()
 }
 
-fn jd_GetPermissionResponse(d: json.Doc, id: u32) -> GetPermissionResponse {
+private fn jd_GetPermissionResponse(d: json.Doc, id: u32) -> GetPermissionResponse {
     GetPermissionResponse(
         match codec.member(d, id, "permission") { Some(n) => Some(jd_ResourceSharePermissionDetail(d, n)), None => None }
     )
 }
 
-fn js_GetResourcePoliciesRequest(inout w: json.Writer, v: GetResourcePoliciesRequest) {
+private fn js_GetResourcePoliciesRequest(inout w: json.Writer, v: GetResourcePoliciesRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArns"))
     js_CResourceArnList(inout w, v.resource_arns)
@@ -1418,7 +1418,7 @@ fn js_GetResourcePoliciesRequest(inout w: json.Writer, v: GetResourcePoliciesReq
     w.end_object()
 }
 
-fn jd_CPolicyList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPolicyList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1427,14 +1427,14 @@ fn jd_CPolicyList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_GetResourcePoliciesResponse(d: json.Doc, id: u32) -> GetResourcePoliciesResponse {
+private fn jd_GetResourcePoliciesResponse(d: json.Doc, id: u32) -> GetResourcePoliciesResponse {
     GetResourcePoliciesResponse(
         match codec.member(d, id, "policies") { Some(n) => Some(jd_CPolicyList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CResourceShareArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceShareArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1442,7 +1442,7 @@ fn js_CResourceShareArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_GetResourceShareAssociationsRequest(inout w: json.Writer, v: GetResourceShareAssociationsRequest) {
+private fn js_GetResourceShareAssociationsRequest(inout w: json.Writer, v: GetResourceShareAssociationsRequest) {
     w.begin_object()
     w.key(sys.lit("associationType"))
     w.string(v.association_type.bytes())
@@ -1491,14 +1491,14 @@ fn js_GetResourceShareAssociationsRequest(inout w: json.Writer, v: GetResourceSh
     w.end_object()
 }
 
-fn jd_GetResourceShareAssociationsResponse(d: json.Doc, id: u32) -> GetResourceShareAssociationsResponse {
+private fn jd_GetResourceShareAssociationsResponse(d: json.Doc, id: u32) -> GetResourceShareAssociationsResponse {
     GetResourceShareAssociationsResponse(
         match codec.member(d, id, "resourceShareAssociations") { Some(n) => Some(jd_CResourceShareAssociationList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CResourceShareInvitationArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceShareInvitationArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1506,7 +1506,7 @@ fn js_CResourceShareInvitationArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_GetResourceShareInvitationsRequest(inout w: json.Writer, v: GetResourceShareInvitationsRequest) {
+private fn js_GetResourceShareInvitationsRequest(inout w: json.Writer, v: GetResourceShareInvitationsRequest) {
     w.begin_object()
     match v.resource_share_invitation_arns {
         Some(x) => {
@@ -1539,7 +1539,7 @@ fn js_GetResourceShareInvitationsRequest(inout w: json.Writer, v: GetResourceSha
     w.end_object()
 }
 
-fn jd_CResourceShareInvitationList(d: json.Doc, id: u32) -> List[ResourceShareInvitation] {
+private fn jd_CResourceShareInvitationList(d: json.Doc, id: u32) -> List[ResourceShareInvitation] {
     let mut out: List[ResourceShareInvitation] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1548,14 +1548,14 @@ fn jd_CResourceShareInvitationList(d: json.Doc, id: u32) -> List[ResourceShareIn
     out
 }
 
-fn jd_GetResourceShareInvitationsResponse(d: json.Doc, id: u32) -> GetResourceShareInvitationsResponse {
+private fn jd_GetResourceShareInvitationsResponse(d: json.Doc, id: u32) -> GetResourceShareInvitationsResponse {
     GetResourceShareInvitationsResponse(
         match codec.member(d, id, "resourceShareInvitations") { Some(n) => Some(jd_CResourceShareInvitationList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CTagValueList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagValueList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1563,7 +1563,7 @@ fn js_CTagValueList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_TagFilter(inout w: json.Writer, v: TagFilter) {
+private fn js_TagFilter(inout w: json.Writer, v: TagFilter) {
     w.begin_object()
     match v.tag_key {
         Some(x) => {
@@ -1582,7 +1582,7 @@ fn js_TagFilter(inout w: json.Writer, v: TagFilter) {
     w.end_object()
 }
 
-fn js_CTagFilters(inout w: json.Writer, v: List[TagFilter]) {
+private fn js_CTagFilters(inout w: json.Writer, v: List[TagFilter]) {
     w.begin_array()
     for x in v {
         js_TagFilter(inout w, x)
@@ -1590,7 +1590,7 @@ fn js_CTagFilters(inout w: json.Writer, v: List[TagFilter]) {
     w.end_array()
 }
 
-fn js_GetResourceSharesRequest(inout w: json.Writer, v: GetResourceSharesRequest) {
+private fn js_GetResourceSharesRequest(inout w: json.Writer, v: GetResourceSharesRequest) {
     w.begin_object()
     match v.resource_share_arns {
         Some(x) => {
@@ -1653,7 +1653,7 @@ fn js_GetResourceSharesRequest(inout w: json.Writer, v: GetResourceSharesRequest
     w.end_object()
 }
 
-fn jd_CResourceShareList(d: json.Doc, id: u32) -> List[ResourceShare] {
+private fn jd_CResourceShareList(d: json.Doc, id: u32) -> List[ResourceShare] {
     let mut out: List[ResourceShare] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1662,14 +1662,14 @@ fn jd_CResourceShareList(d: json.Doc, id: u32) -> List[ResourceShare] {
     out
 }
 
-fn jd_GetResourceSharesResponse(d: json.Doc, id: u32) -> GetResourceSharesResponse {
+private fn jd_GetResourceSharesResponse(d: json.Doc, id: u32) -> GetResourceSharesResponse {
     GetResourceSharesResponse(
         match codec.member(d, id, "resourceShares") { Some(n) => Some(jd_CResourceShareList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPendingInvitationResourcesRequest(inout w: json.Writer, v: ListPendingInvitationResourcesRequest) {
+private fn js_ListPendingInvitationResourcesRequest(inout w: json.Writer, v: ListPendingInvitationResourcesRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareInvitationArn"))
     w.string(v.resource_share_invitation_arn.bytes())
@@ -1697,7 +1697,7 @@ fn js_ListPendingInvitationResourcesRequest(inout w: json.Writer, v: ListPending
     w.end_object()
 }
 
-fn jd_Resource(d: json.Doc, id: u32) -> Resource {
+private fn jd_Resource(d: json.Doc, id: u32) -> Resource {
     Resource(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1711,7 +1711,7 @@ fn jd_Resource(d: json.Doc, id: u32) -> Resource {
     )
 }
 
-fn jd_CResourceList(d: json.Doc, id: u32) -> List[Resource] {
+private fn jd_CResourceList(d: json.Doc, id: u32) -> List[Resource] {
     let mut out: List[Resource] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1720,14 +1720,14 @@ fn jd_CResourceList(d: json.Doc, id: u32) -> List[Resource] {
     out
 }
 
-fn jd_ListPendingInvitationResourcesResponse(d: json.Doc, id: u32) -> ListPendingInvitationResourcesResponse {
+private fn jd_ListPendingInvitationResourcesResponse(d: json.Doc, id: u32) -> ListPendingInvitationResourcesResponse {
     ListPendingInvitationResourcesResponse(
         match codec.member(d, id, "resources") { Some(n) => Some(jd_CResourceList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPermissionAssociationsRequest(inout w: json.Writer, v: ListPermissionAssociationsRequest) {
+private fn js_ListPermissionAssociationsRequest(inout w: json.Writer, v: ListPermissionAssociationsRequest) {
     w.begin_object()
     match v.permission_arn {
         Some(x) => {
@@ -1802,7 +1802,7 @@ fn js_ListPermissionAssociationsRequest(inout w: json.Writer, v: ListPermissionA
     w.end_object()
 }
 
-fn jd_AssociatedPermission(d: json.Doc, id: u32) -> AssociatedPermission {
+private fn jd_AssociatedPermission(d: json.Doc, id: u32) -> AssociatedPermission {
     AssociatedPermission(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "permissionVersion") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1816,7 +1816,7 @@ fn jd_AssociatedPermission(d: json.Doc, id: u32) -> AssociatedPermission {
     )
 }
 
-fn jd_CAssociatedPermissionList(d: json.Doc, id: u32) -> List[AssociatedPermission] {
+private fn jd_CAssociatedPermissionList(d: json.Doc, id: u32) -> List[AssociatedPermission] {
     let mut out: List[AssociatedPermission] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1825,14 +1825,14 @@ fn jd_CAssociatedPermissionList(d: json.Doc, id: u32) -> List[AssociatedPermissi
     out
 }
 
-fn jd_ListPermissionAssociationsResponse(d: json.Doc, id: u32) -> ListPermissionAssociationsResponse {
+private fn jd_ListPermissionAssociationsResponse(d: json.Doc, id: u32) -> ListPermissionAssociationsResponse {
     ListPermissionAssociationsResponse(
         match codec.member(d, id, "permissions") { Some(n) => Some(jd_CAssociatedPermissionList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPermissionVersionsRequest(inout w: json.Writer, v: ListPermissionVersionsRequest) {
+private fn js_ListPermissionVersionsRequest(inout w: json.Writer, v: ListPermissionVersionsRequest) {
     w.begin_object()
     w.key(sys.lit("permissionArn"))
     w.string(v.permission_arn.bytes())
@@ -1853,7 +1853,7 @@ fn js_ListPermissionVersionsRequest(inout w: json.Writer, v: ListPermissionVersi
     w.end_object()
 }
 
-fn jd_CResourceSharePermissionList(d: json.Doc, id: u32) -> List[ResourceSharePermissionSummary] {
+private fn jd_CResourceSharePermissionList(d: json.Doc, id: u32) -> List[ResourceSharePermissionSummary] {
     let mut out: List[ResourceSharePermissionSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1862,14 +1862,14 @@ fn jd_CResourceSharePermissionList(d: json.Doc, id: u32) -> List[ResourceSharePe
     out
 }
 
-fn jd_ListPermissionVersionsResponse(d: json.Doc, id: u32) -> ListPermissionVersionsResponse {
+private fn jd_ListPermissionVersionsResponse(d: json.Doc, id: u32) -> ListPermissionVersionsResponse {
     ListPermissionVersionsResponse(
         match codec.member(d, id, "permissions") { Some(n) => Some(jd_CResourceSharePermissionList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPermissionsRequest(inout w: json.Writer, v: ListPermissionsRequest) {
+private fn js_ListPermissionsRequest(inout w: json.Writer, v: ListPermissionsRequest) {
     w.begin_object()
     match v.resource_type {
         Some(x) => {
@@ -1916,14 +1916,14 @@ fn js_ListPermissionsRequest(inout w: json.Writer, v: ListPermissionsRequest) {
     w.end_object()
 }
 
-fn jd_ListPermissionsResponse(d: json.Doc, id: u32) -> ListPermissionsResponse {
+private fn jd_ListPermissionsResponse(d: json.Doc, id: u32) -> ListPermissionsResponse {
     ListPermissionsResponse(
         match codec.member(d, id, "permissions") { Some(n) => Some(jd_CResourceSharePermissionList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPrincipalsRequest(inout w: json.Writer, v: ListPrincipalsRequest) {
+private fn js_ListPrincipalsRequest(inout w: json.Writer, v: ListPrincipalsRequest) {
     w.begin_object()
     w.key(sys.lit("resourceOwner"))
     w.string(v.resource_owner.bytes())
@@ -1972,7 +1972,7 @@ fn js_ListPrincipalsRequest(inout w: json.Writer, v: ListPrincipalsRequest) {
     w.end_object()
 }
 
-fn jd_Principal(d: json.Doc, id: u32) -> Principal {
+private fn jd_Principal(d: json.Doc, id: u32) -> Principal {
     Principal(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "resourceShareArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1982,7 +1982,7 @@ fn jd_Principal(d: json.Doc, id: u32) -> Principal {
     )
 }
 
-fn jd_CPrincipalList(d: json.Doc, id: u32) -> List[Principal] {
+private fn jd_CPrincipalList(d: json.Doc, id: u32) -> List[Principal] {
     let mut out: List[Principal] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1991,14 +1991,14 @@ fn jd_CPrincipalList(d: json.Doc, id: u32) -> List[Principal] {
     out
 }
 
-fn jd_ListPrincipalsResponse(d: json.Doc, id: u32) -> ListPrincipalsResponse {
+private fn jd_ListPrincipalsResponse(d: json.Doc, id: u32) -> ListPrincipalsResponse {
     ListPrincipalsResponse(
         match codec.member(d, id, "principals") { Some(n) => Some(jd_CPrincipalList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CReplacePermissionAssociationsWorkIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CReplacePermissionAssociationsWorkIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2006,7 +2006,7 @@ fn js_CReplacePermissionAssociationsWorkIdList(inout w: json.Writer, v: List[Str
     w.end_array()
 }
 
-fn js_ListReplacePermissionAssociationsWorkRequest(inout w: json.Writer, v: ListReplacePermissionAssociationsWorkRequest) {
+private fn js_ListReplacePermissionAssociationsWorkRequest(inout w: json.Writer, v: ListReplacePermissionAssociationsWorkRequest) {
     w.begin_object()
     match v.work_ids {
         Some(x) => {
@@ -2039,7 +2039,7 @@ fn js_ListReplacePermissionAssociationsWorkRequest(inout w: json.Writer, v: List
     w.end_object()
 }
 
-fn jd_ReplacePermissionAssociationsWork(d: json.Doc, id: u32) -> ReplacePermissionAssociationsWork {
+private fn jd_ReplacePermissionAssociationsWork(d: json.Doc, id: u32) -> ReplacePermissionAssociationsWork {
     ReplacePermissionAssociationsWork(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "fromPermissionArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2054,7 +2054,7 @@ fn jd_ReplacePermissionAssociationsWork(d: json.Doc, id: u32) -> ReplacePermissi
     )
 }
 
-fn jd_CReplacePermissionAssociationsWorkList(d: json.Doc, id: u32) -> List[ReplacePermissionAssociationsWork] {
+private fn jd_CReplacePermissionAssociationsWorkList(d: json.Doc, id: u32) -> List[ReplacePermissionAssociationsWork] {
     let mut out: List[ReplacePermissionAssociationsWork] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2063,14 +2063,14 @@ fn jd_CReplacePermissionAssociationsWorkList(d: json.Doc, id: u32) -> List[Repla
     out
 }
 
-fn jd_ListReplacePermissionAssociationsWorkResponse(d: json.Doc, id: u32) -> ListReplacePermissionAssociationsWorkResponse {
+private fn jd_ListReplacePermissionAssociationsWorkResponse(d: json.Doc, id: u32) -> ListReplacePermissionAssociationsWorkResponse {
     ListReplacePermissionAssociationsWorkResponse(
         match codec.member(d, id, "replacePermissionAssociationsWorks") { Some(n) => Some(jd_CReplacePermissionAssociationsWorkList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListResourceSharePermissionsRequest(inout w: json.Writer, v: ListResourceSharePermissionsRequest) {
+private fn js_ListResourceSharePermissionsRequest(inout w: json.Writer, v: ListResourceSharePermissionsRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareArn"))
     w.string(v.resource_share_arn.bytes())
@@ -2091,14 +2091,14 @@ fn js_ListResourceSharePermissionsRequest(inout w: json.Writer, v: ListResourceS
     w.end_object()
 }
 
-fn jd_ListResourceSharePermissionsResponse(d: json.Doc, id: u32) -> ListResourceSharePermissionsResponse {
+private fn jd_ListResourceSharePermissionsResponse(d: json.Doc, id: u32) -> ListResourceSharePermissionsResponse {
     ListResourceSharePermissionsResponse(
         match codec.member(d, id, "permissions") { Some(n) => Some(jd_CResourceSharePermissionList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListResourceTypesRequest(inout w: json.Writer, v: ListResourceTypesRequest) {
+private fn js_ListResourceTypesRequest(inout w: json.Writer, v: ListResourceTypesRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -2124,7 +2124,7 @@ fn js_ListResourceTypesRequest(inout w: json.Writer, v: ListResourceTypesRequest
     w.end_object()
 }
 
-fn jd_ServiceNameAndResourceType(d: json.Doc, id: u32) -> ServiceNameAndResourceType {
+private fn jd_ServiceNameAndResourceType(d: json.Doc, id: u32) -> ServiceNameAndResourceType {
     ServiceNameAndResourceType(
         match codec.member(d, id, "resourceType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "serviceName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2132,7 +2132,7 @@ fn jd_ServiceNameAndResourceType(d: json.Doc, id: u32) -> ServiceNameAndResource
     )
 }
 
-fn jd_CServiceNameAndResourceTypeList(d: json.Doc, id: u32) -> List[ServiceNameAndResourceType] {
+private fn jd_CServiceNameAndResourceTypeList(d: json.Doc, id: u32) -> List[ServiceNameAndResourceType] {
     let mut out: List[ServiceNameAndResourceType] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2141,14 +2141,14 @@ fn jd_CServiceNameAndResourceTypeList(d: json.Doc, id: u32) -> List[ServiceNameA
     out
 }
 
-fn jd_ListResourceTypesResponse(d: json.Doc, id: u32) -> ListResourceTypesResponse {
+private fn jd_ListResourceTypesResponse(d: json.Doc, id: u32) -> ListResourceTypesResponse {
     ListResourceTypesResponse(
         match codec.member(d, id, "resourceTypes") { Some(n) => Some(jd_CServiceNameAndResourceTypeList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListResourcesRequest(inout w: json.Writer, v: ListResourcesRequest) {
+private fn js_ListResourcesRequest(inout w: json.Writer, v: ListResourcesRequest) {
     w.begin_object()
     w.key(sys.lit("resourceOwner"))
     w.string(v.resource_owner.bytes())
@@ -2204,14 +2204,14 @@ fn js_ListResourcesRequest(inout w: json.Writer, v: ListResourcesRequest) {
     w.end_object()
 }
 
-fn jd_ListResourcesResponse(d: json.Doc, id: u32) -> ListResourcesResponse {
+private fn jd_ListResourcesResponse(d: json.Doc, id: u32) -> ListResourcesResponse {
     ListResourcesResponse(
         match codec.member(d, id, "resources") { Some(n) => Some(jd_CResourceList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListSourceAssociationsRequest(inout w: json.Writer, v: ListSourceAssociationsRequest) {
+private fn js_ListSourceAssociationsRequest(inout w: json.Writer, v: ListSourceAssociationsRequest) {
     w.begin_object()
     match v.resource_share_arns {
         Some(x) => {
@@ -2258,7 +2258,7 @@ fn js_ListSourceAssociationsRequest(inout w: json.Writer, v: ListSourceAssociati
     w.end_object()
 }
 
-fn jd_AssociatedSource(d: json.Doc, id: u32) -> AssociatedSource {
+private fn jd_AssociatedSource(d: json.Doc, id: u32) -> AssociatedSource {
     AssociatedSource(
         match codec.member(d, id, "resourceShareArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "sourceId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2270,7 +2270,7 @@ fn jd_AssociatedSource(d: json.Doc, id: u32) -> AssociatedSource {
     )
 }
 
-fn jd_CAssociatedSourceList(d: json.Doc, id: u32) -> List[AssociatedSource] {
+private fn jd_CAssociatedSourceList(d: json.Doc, id: u32) -> List[AssociatedSource] {
     let mut out: List[AssociatedSource] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2279,14 +2279,14 @@ fn jd_CAssociatedSourceList(d: json.Doc, id: u32) -> List[AssociatedSource] {
     out
 }
 
-fn jd_ListSourceAssociationsResponse(d: json.Doc, id: u32) -> ListSourceAssociationsResponse {
+private fn jd_ListSourceAssociationsResponse(d: json.Doc, id: u32) -> ListSourceAssociationsResponse {
     ListSourceAssociationsResponse(
         match codec.member(d, id, "sourceAssociations") { Some(n) => Some(jd_CAssociatedSourceList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PromotePermissionCreatedFromPolicyRequest(inout w: json.Writer, v: PromotePermissionCreatedFromPolicyRequest) {
+private fn js_PromotePermissionCreatedFromPolicyRequest(inout w: json.Writer, v: PromotePermissionCreatedFromPolicyRequest) {
     w.begin_object()
     w.key(sys.lit("permissionArn"))
     w.string(v.permission_arn.bytes())
@@ -2302,25 +2302,25 @@ fn js_PromotePermissionCreatedFromPolicyRequest(inout w: json.Writer, v: Promote
     w.end_object()
 }
 
-fn jd_PromotePermissionCreatedFromPolicyResponse(d: json.Doc, id: u32) -> PromotePermissionCreatedFromPolicyResponse {
+private fn jd_PromotePermissionCreatedFromPolicyResponse(d: json.Doc, id: u32) -> PromotePermissionCreatedFromPolicyResponse {
     PromotePermissionCreatedFromPolicyResponse(
         match codec.member(d, id, "permission") { Some(n) => Some(jd_ResourceSharePermissionSummary(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PromoteResourceShareCreatedFromPolicyRequest(inout w: json.Writer, v: PromoteResourceShareCreatedFromPolicyRequest) {
+private fn js_PromoteResourceShareCreatedFromPolicyRequest(inout w: json.Writer, v: PromoteResourceShareCreatedFromPolicyRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PromoteResourceShareCreatedFromPolicyResponse(d: json.Doc, id: u32) -> PromoteResourceShareCreatedFromPolicyResponse {
+private fn jd_PromoteResourceShareCreatedFromPolicyResponse(d: json.Doc, id: u32) -> PromoteResourceShareCreatedFromPolicyResponse {
     PromoteResourceShareCreatedFromPolicyResponse(
         match codec.member(d, id, "returnValue") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn js_RejectResourceShareInvitationRequest(inout w: json.Writer, v: RejectResourceShareInvitationRequest) {
+private fn js_RejectResourceShareInvitationRequest(inout w: json.Writer, v: RejectResourceShareInvitationRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareInvitationArn"))
     w.string(v.resource_share_invitation_arn.bytes())
@@ -2334,14 +2334,14 @@ fn js_RejectResourceShareInvitationRequest(inout w: json.Writer, v: RejectResour
     w.end_object()
 }
 
-fn jd_RejectResourceShareInvitationResponse(d: json.Doc, id: u32) -> RejectResourceShareInvitationResponse {
+private fn jd_RejectResourceShareInvitationResponse(d: json.Doc, id: u32) -> RejectResourceShareInvitationResponse {
     RejectResourceShareInvitationResponse(
         match codec.member(d, id, "resourceShareInvitation") { Some(n) => Some(jd_ResourceShareInvitation(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ReplacePermissionAssociationsRequest(inout w: json.Writer, v: ReplacePermissionAssociationsRequest) {
+private fn js_ReplacePermissionAssociationsRequest(inout w: json.Writer, v: ReplacePermissionAssociationsRequest) {
     w.begin_object()
     w.key(sys.lit("fromPermissionArn"))
     w.string(v.from_permission_arn.bytes())
@@ -2371,14 +2371,14 @@ fn js_ReplacePermissionAssociationsRequest(inout w: json.Writer, v: ReplacePermi
     w.end_object()
 }
 
-fn jd_ReplacePermissionAssociationsResponse(d: json.Doc, id: u32) -> ReplacePermissionAssociationsResponse {
+private fn jd_ReplacePermissionAssociationsResponse(d: json.Doc, id: u32) -> ReplacePermissionAssociationsResponse {
     ReplacePermissionAssociationsResponse(
         match codec.member(d, id, "replacePermissionAssociationsWork") { Some(n) => Some(jd_ReplacePermissionAssociationsWork(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_SetDefaultPermissionVersionRequest(inout w: json.Writer, v: SetDefaultPermissionVersionRequest) {
+private fn js_SetDefaultPermissionVersionRequest(inout w: json.Writer, v: SetDefaultPermissionVersionRequest) {
     w.begin_object()
     w.key(sys.lit("permissionArn"))
     w.string(v.permission_arn.bytes())
@@ -2394,14 +2394,14 @@ fn js_SetDefaultPermissionVersionRequest(inout w: json.Writer, v: SetDefaultPerm
     w.end_object()
 }
 
-fn jd_SetDefaultPermissionVersionResponse(d: json.Doc, id: u32) -> SetDefaultPermissionVersionResponse {
+private fn jd_SetDefaultPermissionVersionResponse(d: json.Doc, id: u32) -> SetDefaultPermissionVersionResponse {
     SetDefaultPermissionVersionResponse(
         match codec.member(d, id, "returnValue") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     match v.resource_share_arn {
         Some(x) => {
@@ -2422,13 +2422,13 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2436,7 +2436,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     match v.resource_share_arn {
         Some(x) => {
@@ -2457,13 +2457,13 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdatePermissionRequest(inout w: json.Writer, v: UpdatePermissionRequest) {
+private fn js_UpdatePermissionRequest(inout w: json.Writer, v: UpdatePermissionRequest) {
     w.begin_object()
     w.key(sys.lit("permissionArn"))
     w.string(v.permission_arn.bytes())
@@ -2479,14 +2479,14 @@ fn js_UpdatePermissionRequest(inout w: json.Writer, v: UpdatePermissionRequest) 
     w.end_object()
 }
 
-fn jd_UpdatePermissionResponse(d: json.Doc, id: u32) -> UpdatePermissionResponse {
+private fn jd_UpdatePermissionResponse(d: json.Doc, id: u32) -> UpdatePermissionResponse {
     UpdatePermissionResponse(
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "permissionStatus") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_UpdateResourceShareRequest(inout w: json.Writer, v: UpdateResourceShareRequest) {
+private fn js_UpdateResourceShareRequest(inout w: json.Writer, v: UpdateResourceShareRequest) {
     w.begin_object()
     w.key(sys.lit("resourceShareArn"))
     w.string(v.resource_share_arn.bytes())
@@ -2514,7 +2514,7 @@ fn js_UpdateResourceShareRequest(inout w: json.Writer, v: UpdateResourceShareReq
     w.end_object()
 }
 
-fn jd_UpdateResourceShareResponse(d: json.Doc, id: u32) -> UpdateResourceShareResponse {
+private fn jd_UpdateResourceShareResponse(d: json.Doc, id: u32) -> UpdateResourceShareResponse {
     UpdateResourceShareResponse(
         match codec.member(d, id, "resourceShare") { Some(n) => Some(jd_ResourceShare(d, n)), None => None },
         match codec.member(d, id, "clientToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
@@ -2522,7 +2522,7 @@ fn jd_UpdateResourceShareResponse(d: json.Doc, id: u32) -> UpdateResourceShareRe
 }
 
 /// Accepts an invitation to a resource share from another Amazon Web Services account.
-pub fn accept_resource_share_invitation(c: Client, input: AcceptResourceShareInvitationRequest) -> Result[AcceptResourceShareInvitationResponse, client.Error] uses net, io, clock, threads, fs {
+fn accept_resource_share_invitation(c: Client, input: AcceptResourceShareInvitationRequest) -> Result[AcceptResourceShareInvitationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AcceptResourceShareInvitation")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2542,7 +2542,7 @@ pub fn accept_resource_share_invitation(c: Client, input: AcceptResourceShareInv
 }
 
 /// Adds the specified list of principals, resources, and source constraints to a resource share.
-pub fn associate_resource_share(c: Client, input: AssociateResourceShareRequest) -> Result[AssociateResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
+fn associate_resource_share(c: Client, input: AssociateResourceShareRequest) -> Result[AssociateResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AssociateResourceShare")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2562,7 +2562,7 @@ pub fn associate_resource_share(c: Client, input: AssociateResourceShareRequest)
 }
 
 /// Adds or replaces the RAM permission for a resource type included in a resource share.
-pub fn associate_resource_share_permission(c: Client, input: AssociateResourceSharePermissionRequest) -> Result[AssociateResourceSharePermissionResponse, client.Error] uses net, io, clock, threads, fs {
+fn associate_resource_share_permission(c: Client, input: AssociateResourceSharePermissionRequest) -> Result[AssociateResourceSharePermissionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AssociateResourceSharePermission")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2582,7 +2582,7 @@ pub fn associate_resource_share_permission(c: Client, input: AssociateResourceSh
 }
 
 /// Creates a customer managed permission for a specified resource type that you can attach to resource shares.
-pub fn create_permission(c: Client, input: CreatePermissionRequest) -> Result[CreatePermissionResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_permission(c: Client, input: CreatePermissionRequest) -> Result[CreatePermissionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreatePermission")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2602,7 +2602,7 @@ pub fn create_permission(c: Client, input: CreatePermissionRequest) -> Result[Cr
 }
 
 /// Creates a new version of the specified customer managed permission.
-pub fn create_permission_version(c: Client, input: CreatePermissionVersionRequest) -> Result[CreatePermissionVersionResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_permission_version(c: Client, input: CreatePermissionVersionRequest) -> Result[CreatePermissionVersionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreatePermissionVersion")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2622,7 +2622,7 @@ pub fn create_permission_version(c: Client, input: CreatePermissionVersionReques
 }
 
 /// Creates a resource share.
-pub fn create_resource_share(c: Client, input: CreateResourceShareRequest) -> Result[CreateResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_resource_share(c: Client, input: CreateResourceShareRequest) -> Result[CreateResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateResourceShare")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2642,7 +2642,7 @@ pub fn create_resource_share(c: Client, input: CreateResourceShareRequest) -> Re
 }
 
 /// Deletes the specified customer managed permission in the Amazon Web Services Region in which you call this operation.
-pub fn delete_permission(c: Client, input: DeletePermissionRequest) -> Result[DeletePermissionResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_permission(c: Client, input: DeletePermissionRequest) -> Result[DeletePermissionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePermission")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2663,7 +2663,7 @@ pub fn delete_permission(c: Client, input: DeletePermissionRequest) -> Result[De
 }
 
 /// Deletes one version of a customer managed permission.
-pub fn delete_permission_version(c: Client, input: DeletePermissionVersionRequest) -> Result[DeletePermissionVersionResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_permission_version(c: Client, input: DeletePermissionVersionRequest) -> Result[DeletePermissionVersionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePermissionVersion")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2685,7 +2685,7 @@ pub fn delete_permission_version(c: Client, input: DeletePermissionVersionReques
 }
 
 /// Deletes the specified resource share.
-pub fn delete_resource_share(c: Client, input: DeleteResourceShareRequest) -> Result[DeleteResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_resource_share(c: Client, input: DeleteResourceShareRequest) -> Result[DeleteResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteResourceShare")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2706,7 +2706,7 @@ pub fn delete_resource_share(c: Client, input: DeleteResourceShareRequest) -> Re
 }
 
 /// Removes the specified principals, resources, or source constraints from participating in the specified resource share.
-pub fn disassociate_resource_share(c: Client, input: DisassociateResourceShareRequest) -> Result[DisassociateResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
+fn disassociate_resource_share(c: Client, input: DisassociateResourceShareRequest) -> Result[DisassociateResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisassociateResourceShare")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2726,7 +2726,7 @@ pub fn disassociate_resource_share(c: Client, input: DisassociateResourceShareRe
 }
 
 /// Removes a managed permission from a resource share.
-pub fn disassociate_resource_share_permission(c: Client, input: DisassociateResourceSharePermissionRequest) -> Result[DisassociateResourceSharePermissionResponse, client.Error] uses net, io, clock, threads, fs {
+fn disassociate_resource_share_permission(c: Client, input: DisassociateResourceSharePermissionRequest) -> Result[DisassociateResourceSharePermissionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisassociateResourceSharePermission")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2746,7 +2746,7 @@ pub fn disassociate_resource_share_permission(c: Client, input: DisassociateReso
 }
 
 /// Enables resource sharing within your organization in Organizations.
-pub fn enable_sharing_with_aws_organization(c: Client, input: EnableSharingWithAwsOrganizationRequest) -> Result[EnableSharingWithAwsOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn enable_sharing_with_aws_organization(c: Client, input: EnableSharingWithAwsOrganizationRequest) -> Result[EnableSharingWithAwsOrganizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("EnableSharingWithAwsOrganization")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2762,7 +2762,7 @@ pub fn enable_sharing_with_aws_organization(c: Client, input: EnableSharingWithA
 }
 
 /// Retrieves the contents of a managed permission in JSON format.
-pub fn get_permission(c: Client, input: GetPermissionRequest) -> Result[GetPermissionResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_permission(c: Client, input: GetPermissionRequest) -> Result[GetPermissionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPermission")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2782,7 +2782,7 @@ pub fn get_permission(c: Client, input: GetPermissionRequest) -> Result[GetPermi
 }
 
 /// Retrieves the resource policies for the specified resources that you own and have shared.
-pub fn get_resource_policies(c: Client, input: GetResourcePoliciesRequest) -> Result[GetResourcePoliciesResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resource_policies(c: Client, input: GetResourcePoliciesRequest) -> Result[GetResourcePoliciesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResourcePolicies")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2802,7 +2802,7 @@ pub fn get_resource_policies(c: Client, input: GetResourcePoliciesRequest) -> Re
 }
 
 /// Every page of `get_resource_policies`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn get_resource_policies_pages(c: Client, input: GetResourcePoliciesRequest, max_pages: usize) -> Result[List[GetResourcePoliciesResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_resource_policies_pages(c: Client, input: GetResourcePoliciesRequest, max_pages: usize) -> Result[List[GetResourcePoliciesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetResourcePoliciesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2825,7 +2825,7 @@ pub fn get_resource_policies_pages(c: Client, input: GetResourcePoliciesRequest,
 }
 
 /// Retrieves the lists of resources and principals that associated for resource shares that you own.
-pub fn get_resource_share_associations(c: Client, input: GetResourceShareAssociationsRequest) -> Result[GetResourceShareAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resource_share_associations(c: Client, input: GetResourceShareAssociationsRequest) -> Result[GetResourceShareAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResourceShareAssociations")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2845,7 +2845,7 @@ pub fn get_resource_share_associations(c: Client, input: GetResourceShareAssocia
 }
 
 /// Every page of `get_resource_share_associations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn get_resource_share_associations_pages(c: Client, input: GetResourceShareAssociationsRequest, max_pages: usize) -> Result[List[GetResourceShareAssociationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_resource_share_associations_pages(c: Client, input: GetResourceShareAssociationsRequest, max_pages: usize) -> Result[List[GetResourceShareAssociationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetResourceShareAssociationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2868,7 +2868,7 @@ pub fn get_resource_share_associations_pages(c: Client, input: GetResourceShareA
 }
 
 /// Retrieves details about invitations that you have received for resource shares.
-pub fn get_resource_share_invitations(c: Client, input: GetResourceShareInvitationsRequest) -> Result[GetResourceShareInvitationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resource_share_invitations(c: Client, input: GetResourceShareInvitationsRequest) -> Result[GetResourceShareInvitationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResourceShareInvitations")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2888,7 +2888,7 @@ pub fn get_resource_share_invitations(c: Client, input: GetResourceShareInvitati
 }
 
 /// Every page of `get_resource_share_invitations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn get_resource_share_invitations_pages(c: Client, input: GetResourceShareInvitationsRequest, max_pages: usize) -> Result[List[GetResourceShareInvitationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_resource_share_invitations_pages(c: Client, input: GetResourceShareInvitationsRequest, max_pages: usize) -> Result[List[GetResourceShareInvitationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetResourceShareInvitationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2911,7 +2911,7 @@ pub fn get_resource_share_invitations_pages(c: Client, input: GetResourceShareIn
 }
 
 /// Retrieves details about the resource shares that you own or that are shared with you.
-pub fn get_resource_shares(c: Client, input: GetResourceSharesRequest) -> Result[GetResourceSharesResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resource_shares(c: Client, input: GetResourceSharesRequest) -> Result[GetResourceSharesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResourceShares")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2931,7 +2931,7 @@ pub fn get_resource_shares(c: Client, input: GetResourceSharesRequest) -> Result
 }
 
 /// Every page of `get_resource_shares`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn get_resource_shares_pages(c: Client, input: GetResourceSharesRequest, max_pages: usize) -> Result[List[GetResourceSharesResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_resource_shares_pages(c: Client, input: GetResourceSharesRequest, max_pages: usize) -> Result[List[GetResourceSharesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetResourceSharesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2954,7 +2954,7 @@ pub fn get_resource_shares_pages(c: Client, input: GetResourceSharesRequest, max
 }
 
 /// Lists the resources in a resource share that is shared with you but for which the invitation is still PENDING.
-pub fn list_pending_invitation_resources(c: Client, input: ListPendingInvitationResourcesRequest) -> Result[ListPendingInvitationResourcesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_pending_invitation_resources(c: Client, input: ListPendingInvitationResourcesRequest) -> Result[ListPendingInvitationResourcesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPendingInvitationResources")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2974,7 +2974,7 @@ pub fn list_pending_invitation_resources(c: Client, input: ListPendingInvitation
 }
 
 /// Every page of `list_pending_invitation_resources`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_pending_invitation_resources_pages(c: Client, input: ListPendingInvitationResourcesRequest, max_pages: usize) -> Result[List[ListPendingInvitationResourcesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_pending_invitation_resources_pages(c: Client, input: ListPendingInvitationResourcesRequest, max_pages: usize) -> Result[List[ListPendingInvitationResourcesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPendingInvitationResourcesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2997,7 +2997,7 @@ pub fn list_pending_invitation_resources_pages(c: Client, input: ListPendingInvi
 }
 
 /// Lists information about the managed permission and its associations to any resource shares that use this managed permission.
-pub fn list_permission_associations(c: Client, input: ListPermissionAssociationsRequest) -> Result[ListPermissionAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_permission_associations(c: Client, input: ListPermissionAssociationsRequest) -> Result[ListPermissionAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPermissionAssociations")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3017,7 +3017,7 @@ pub fn list_permission_associations(c: Client, input: ListPermissionAssociations
 }
 
 /// Every page of `list_permission_associations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_permission_associations_pages(c: Client, input: ListPermissionAssociationsRequest, max_pages: usize) -> Result[List[ListPermissionAssociationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_permission_associations_pages(c: Client, input: ListPermissionAssociationsRequest, max_pages: usize) -> Result[List[ListPermissionAssociationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPermissionAssociationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3040,7 +3040,7 @@ pub fn list_permission_associations_pages(c: Client, input: ListPermissionAssoci
 }
 
 /// Lists the available versions of the specified RAM permission.
-pub fn list_permission_versions(c: Client, input: ListPermissionVersionsRequest) -> Result[ListPermissionVersionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_permission_versions(c: Client, input: ListPermissionVersionsRequest) -> Result[ListPermissionVersionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPermissionVersions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3060,7 +3060,7 @@ pub fn list_permission_versions(c: Client, input: ListPermissionVersionsRequest)
 }
 
 /// Every page of `list_permission_versions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_permission_versions_pages(c: Client, input: ListPermissionVersionsRequest, max_pages: usize) -> Result[List[ListPermissionVersionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_permission_versions_pages(c: Client, input: ListPermissionVersionsRequest, max_pages: usize) -> Result[List[ListPermissionVersionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPermissionVersionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3083,7 +3083,7 @@ pub fn list_permission_versions_pages(c: Client, input: ListPermissionVersionsRe
 }
 
 /// Retrieves a list of available RAM permissions that you can use for the supported resource types.
-pub fn list_permissions(c: Client, input: ListPermissionsRequest) -> Result[ListPermissionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_permissions(c: Client, input: ListPermissionsRequest) -> Result[ListPermissionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPermissions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3103,7 +3103,7 @@ pub fn list_permissions(c: Client, input: ListPermissionsRequest) -> Result[List
 }
 
 /// Every page of `list_permissions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_permissions_pages(c: Client, input: ListPermissionsRequest, max_pages: usize) -> Result[List[ListPermissionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_permissions_pages(c: Client, input: ListPermissionsRequest, max_pages: usize) -> Result[List[ListPermissionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPermissionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3126,7 +3126,7 @@ pub fn list_permissions_pages(c: Client, input: ListPermissionsRequest, max_page
 }
 
 /// Lists the principals that you are sharing resources with or that are sharing resources with you.
-pub fn list_principals(c: Client, input: ListPrincipalsRequest) -> Result[ListPrincipalsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_principals(c: Client, input: ListPrincipalsRequest) -> Result[ListPrincipalsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPrincipals")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3146,7 +3146,7 @@ pub fn list_principals(c: Client, input: ListPrincipalsRequest) -> Result[ListPr
 }
 
 /// Every page of `list_principals`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_principals_pages(c: Client, input: ListPrincipalsRequest, max_pages: usize) -> Result[List[ListPrincipalsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_principals_pages(c: Client, input: ListPrincipalsRequest, max_pages: usize) -> Result[List[ListPrincipalsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPrincipalsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3169,7 +3169,7 @@ pub fn list_principals_pages(c: Client, input: ListPrincipalsRequest, max_pages:
 }
 
 /// Retrieves the current status of the asynchronous tasks performed by RAM when you perform the ReplacePermissionAssociationsWork operation.
-pub fn list_replace_permission_associations_work(c: Client, input: ListReplacePermissionAssociationsWorkRequest) -> Result[ListReplacePermissionAssociationsWorkResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_replace_permission_associations_work(c: Client, input: ListReplacePermissionAssociationsWorkRequest) -> Result[ListReplacePermissionAssociationsWorkResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListReplacePermissionAssociationsWork")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3189,7 +3189,7 @@ pub fn list_replace_permission_associations_work(c: Client, input: ListReplacePe
 }
 
 /// Every page of `list_replace_permission_associations_work`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_replace_permission_associations_work_pages(c: Client, input: ListReplacePermissionAssociationsWorkRequest, max_pages: usize) -> Result[List[ListReplacePermissionAssociationsWorkResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_replace_permission_associations_work_pages(c: Client, input: ListReplacePermissionAssociationsWorkRequest, max_pages: usize) -> Result[List[ListReplacePermissionAssociationsWorkResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListReplacePermissionAssociationsWorkResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3212,7 +3212,7 @@ pub fn list_replace_permission_associations_work_pages(c: Client, input: ListRep
 }
 
 /// Lists the RAM permissions that are associated with a resource share.
-pub fn list_resource_share_permissions(c: Client, input: ListResourceSharePermissionsRequest) -> Result[ListResourceSharePermissionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_resource_share_permissions(c: Client, input: ListResourceSharePermissionsRequest) -> Result[ListResourceSharePermissionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListResourceSharePermissions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3232,7 +3232,7 @@ pub fn list_resource_share_permissions(c: Client, input: ListResourceSharePermis
 }
 
 /// Every page of `list_resource_share_permissions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_resource_share_permissions_pages(c: Client, input: ListResourceSharePermissionsRequest, max_pages: usize) -> Result[List[ListResourceSharePermissionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_resource_share_permissions_pages(c: Client, input: ListResourceSharePermissionsRequest, max_pages: usize) -> Result[List[ListResourceSharePermissionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListResourceSharePermissionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3255,7 +3255,7 @@ pub fn list_resource_share_permissions_pages(c: Client, input: ListResourceShare
 }
 
 /// Lists the resource types that can be shared by RAM.
-pub fn list_resource_types(c: Client, input: ListResourceTypesRequest) -> Result[ListResourceTypesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_resource_types(c: Client, input: ListResourceTypesRequest) -> Result[ListResourceTypesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListResourceTypes")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3275,7 +3275,7 @@ pub fn list_resource_types(c: Client, input: ListResourceTypesRequest) -> Result
 }
 
 /// Every page of `list_resource_types`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_resource_types_pages(c: Client, input: ListResourceTypesRequest, max_pages: usize) -> Result[List[ListResourceTypesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_resource_types_pages(c: Client, input: ListResourceTypesRequest, max_pages: usize) -> Result[List[ListResourceTypesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListResourceTypesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3298,7 +3298,7 @@ pub fn list_resource_types_pages(c: Client, input: ListResourceTypesRequest, max
 }
 
 /// Lists the resources that you added to a resource share or the resources that are shared with you.
-pub fn list_resources(c: Client, input: ListResourcesRequest) -> Result[ListResourcesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_resources(c: Client, input: ListResourcesRequest) -> Result[ListResourcesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListResources")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3318,7 +3318,7 @@ pub fn list_resources(c: Client, input: ListResourcesRequest) -> Result[ListReso
 }
 
 /// Every page of `list_resources`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_resources_pages(c: Client, input: ListResourcesRequest, max_pages: usize) -> Result[List[ListResourcesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_resources_pages(c: Client, input: ListResourcesRequest, max_pages: usize) -> Result[List[ListResourcesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListResourcesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3341,7 +3341,7 @@ pub fn list_resources_pages(c: Client, input: ListResourcesRequest, max_pages: u
 }
 
 /// Lists source associations for resource shares.
-pub fn list_source_associations(c: Client, input: ListSourceAssociationsRequest) -> Result[ListSourceAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_source_associations(c: Client, input: ListSourceAssociationsRequest) -> Result[ListSourceAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSourceAssociations")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3361,7 +3361,7 @@ pub fn list_source_associations(c: Client, input: ListSourceAssociationsRequest)
 }
 
 /// Every page of `list_source_associations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_source_associations_pages(c: Client, input: ListSourceAssociationsRequest, max_pages: usize) -> Result[List[ListSourceAssociationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_source_associations_pages(c: Client, input: ListSourceAssociationsRequest, max_pages: usize) -> Result[List[ListSourceAssociationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSourceAssociationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3384,7 +3384,7 @@ pub fn list_source_associations_pages(c: Client, input: ListSourceAssociationsRe
 }
 
 /// When you attach a resource-based policy to a resource, RAM automatically creates a resource share of featureSet=CREATED_FROM_POLICY with a managed permission that has the same IAM permissions as...
-pub fn promote_permission_created_from_policy(c: Client, input: PromotePermissionCreatedFromPolicyRequest) -> Result[PromotePermissionCreatedFromPolicyResponse, client.Error] uses net, io, clock, threads, fs {
+fn promote_permission_created_from_policy(c: Client, input: PromotePermissionCreatedFromPolicyRequest) -> Result[PromotePermissionCreatedFromPolicyResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PromotePermissionCreatedFromPolicy")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3404,7 +3404,7 @@ pub fn promote_permission_created_from_policy(c: Client, input: PromotePermissio
 }
 
 /// When you attach a resource-based policy to a resource, RAM automatically creates a resource share of featureSet=CREATED_FROM_POLICY with a managed permission that has the same IAM permissions as...
-pub fn promote_resource_share_created_from_policy(c: Client, input: PromoteResourceShareCreatedFromPolicyRequest) -> Result[PromoteResourceShareCreatedFromPolicyResponse, client.Error] uses net, io, clock, threads, fs {
+fn promote_resource_share_created_from_policy(c: Client, input: PromoteResourceShareCreatedFromPolicyRequest) -> Result[PromoteResourceShareCreatedFromPolicyResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PromoteResourceShareCreatedFromPolicy")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3421,7 +3421,7 @@ pub fn promote_resource_share_created_from_policy(c: Client, input: PromoteResou
 }
 
 /// Rejects an invitation to a resource share from another Amazon Web Services account.
-pub fn reject_resource_share_invitation(c: Client, input: RejectResourceShareInvitationRequest) -> Result[RejectResourceShareInvitationResponse, client.Error] uses net, io, clock, threads, fs {
+fn reject_resource_share_invitation(c: Client, input: RejectResourceShareInvitationRequest) -> Result[RejectResourceShareInvitationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RejectResourceShareInvitation")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3441,7 +3441,7 @@ pub fn reject_resource_share_invitation(c: Client, input: RejectResourceShareInv
 }
 
 /// Updates all resource shares that use a managed permission to a different managed permission.
-pub fn replace_permission_associations(c: Client, input: ReplacePermissionAssociationsRequest) -> Result[ReplacePermissionAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn replace_permission_associations(c: Client, input: ReplacePermissionAssociationsRequest) -> Result[ReplacePermissionAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ReplacePermissionAssociations")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3461,7 +3461,7 @@ pub fn replace_permission_associations(c: Client, input: ReplacePermissionAssoci
 }
 
 /// Designates the specified version number as the default version for the specified customer managed permission.
-pub fn set_default_permission_version(c: Client, input: SetDefaultPermissionVersionRequest) -> Result[SetDefaultPermissionVersionResponse, client.Error] uses net, io, clock, threads, fs {
+fn set_default_permission_version(c: Client, input: SetDefaultPermissionVersionRequest) -> Result[SetDefaultPermissionVersionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SetDefaultPermissionVersion")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3481,7 +3481,7 @@ pub fn set_default_permission_version(c: Client, input: SetDefaultPermissionVers
 }
 
 /// Adds the specified tag keys and values to a resource share or managed permission.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3497,7 +3497,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes the specified tag key and value pairs from the specified resource share or managed permission.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3513,7 +3513,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates the status of the specified customer managed permission.
-pub fn update_permission(c: Client, input: UpdatePermissionRequest) -> Result[UpdatePermissionResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_permission(c: Client, input: UpdatePermissionRequest) -> Result[UpdatePermissionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdatePermission")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3533,7 +3533,7 @@ pub fn update_permission(c: Client, input: UpdatePermissionRequest) -> Result[Up
 }
 
 /// Modifies some of the properties of the specified resource share.
-pub fn update_resource_share(c: Client, input: UpdateResourceShareRequest) -> Result[UpdateResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_resource_share(c: Client, input: UpdateResourceShareRequest) -> Result[UpdateResourceShareResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateResourceShare")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3552,4 +3552,4 @@ pub fn update_resource_share(c: Client, input: UpdateResourceShareRequest) -> Re
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ram-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://ram.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ram-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ram.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ram.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ram-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://ram.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ram-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ram.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ram.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

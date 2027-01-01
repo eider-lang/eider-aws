@@ -15,118 +15,118 @@ import aws.client as runtime
 import aws.partitions
 
 /// A IAM Toolbox client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("IAM Toolbox"), String.from("iam"), client.RestJson1, String.from("2018-05-10"), rules, String.from("AuthRequestService"), false)))
 }
 
-pub type GetRequestAuthorizationDetailsInput = { authorization_id: String, next_token: Option[String] }
+type GetRequestAuthorizationDetailsInput = { authorization_id: String, next_token: Option[String] }
 
 /// A statement that matched during evaluation.
-pub type MatchedStatement = { sid: Option[String], evaluated_effect: Option[String] }
+type MatchedStatement = { sid: Option[String], evaluated_effect: Option[String] }
 
 /// A policy that matched during evaluation, referenced by URI.
-pub type MatchedPolicy = { uri: String, matched_statements: Option[List[MatchedStatement]] }
+type MatchedPolicy = { uri: String, matched_statements: Option[List[MatchedStatement]] }
 
 /// Represents one authorization requirement considered during an evaluation and its result.
-pub type Check = { check_type: String, evaluated_effect: String, target_arn: Option[String], relevant_policy_types: Option[List[String]], matched_policies: Option[List[MatchedPolicy]] }
+type Check = { check_type: String, evaluated_effect: String, target_arn: Option[String], relevant_policy_types: Option[List[String]], matched_policies: Option[List[MatchedPolicy]] }
 
 /// Represents an individual evaluation for a single action and resource pair.
-pub type Evaluation = { action: String, resource: String, context: Option[Map[String, String]], evaluated_effect: Option[String], matched_policies: Option[List[MatchedPolicy]], checks: Option[List[Check]] }
+type Evaluation = { action: String, resource: String, context: Option[Map[String, String]], evaluated_effect: Option[String], matched_policies: Option[List[MatchedPolicy]], checks: Option[List[Check]] }
 
 /// An entity that a policy is attached to, identified by its ARN.
-pub type AttachedTo = { arn: Option[String] }
+type AttachedTo = { arn: Option[String] }
 
 /// Contains details about a policy evaluated during authorization.
-pub type PolicyInfo = { type_: Option[String], inline: Option[bool], uri: Option[String], attached_to: Option[List[AttachedTo]], policy_source: Option[Map[String, String]] }
+type PolicyInfo = { type_: Option[String], inline: Option[bool], uri: Option[String], attached_to: Option[List[AttachedTo]], policy_source: Option[Map[String, String]] }
 
-pub type GetRequestAuthorizationDetailsOutput = { request_context: Map[String, String], evaluations: List[Evaluation], policies: List[PolicyInfo], next_token: Option[String] }
+type GetRequestAuthorizationDetailsOutput = { request_context: Map[String, String], evaluations: List[Evaluation], policies: List[PolicyInfo], next_token: Option[String] }
 
-pub type GetRequestAuthorizationPolicyInput = { authorization_id: String, policy_uri: String }
+type GetRequestAuthorizationPolicyInput = { authorization_id: String, policy_uri: String }
 
-pub type GetRequestAuthorizationPolicyOutput = { policy_document: String }
+type GetRequestAuthorizationPolicyOutput = { policy_document: String }
 
 /// Specifies a policy to replace during the test, including its URI and replacement document.
-pub type PolicyOverride = { policy_uri: String, policy_document: String }
+type PolicyOverride = { policy_uri: String, policy_document: String }
 
-pub type TestRequestAuthorizationPoliciesInput = { authorization_id: String, policy_overrides: List[PolicyOverride] }
+type TestRequestAuthorizationPoliciesInput = { authorization_id: String, policy_overrides: List[PolicyOverride] }
 
-pub type TestRequestAuthorizationPoliciesOutput = { request_context: Map[String, String], evaluations: List[Evaluation] }
+type TestRequestAuthorizationPoliciesOutput = { request_context: Map[String, String], evaluations: List[Evaluation] }
 
 /// A GetRequestAuthorizationDetailsInput with its required members, the others unset.
-pub fn new_get_request_authorization_details_input(authorization_id: String) -> GetRequestAuthorizationDetailsInput { GetRequestAuthorizationDetailsInput(authorization_id, None) }
+fn new_get_request_authorization_details_input(authorization_id: String) -> GetRequestAuthorizationDetailsInput { GetRequestAuthorizationDetailsInput(authorization_id, None) }
 
-fn zero_GetRequestAuthorizationDetailsInput() -> GetRequestAuthorizationDetailsInput { GetRequestAuthorizationDetailsInput(String.from(""), None) }
+private fn zero_GetRequestAuthorizationDetailsInput() -> GetRequestAuthorizationDetailsInput { GetRequestAuthorizationDetailsInput(String.from(""), None) }
 
 /// A MatchedStatement with its required members, the others unset.
-pub fn new_matched_statement() -> MatchedStatement { MatchedStatement(None, None) }
+fn new_matched_statement() -> MatchedStatement { MatchedStatement(None, None) }
 
-fn zero_MatchedStatement() -> MatchedStatement { MatchedStatement(None, None) }
+private fn zero_MatchedStatement() -> MatchedStatement { MatchedStatement(None, None) }
 
 /// A MatchedPolicy with its required members, the others unset.
-pub fn new_matched_policy(uri: String) -> MatchedPolicy { MatchedPolicy(uri, None) }
+fn new_matched_policy(uri: String) -> MatchedPolicy { MatchedPolicy(uri, None) }
 
-fn zero_MatchedPolicy() -> MatchedPolicy { MatchedPolicy(String.from(""), None) }
+private fn zero_MatchedPolicy() -> MatchedPolicy { MatchedPolicy(String.from(""), None) }
 
 /// A Check with its required members, the others unset.
-pub fn new_check(check_type: String, evaluated_effect: String) -> Check { Check(check_type, evaluated_effect, None, None, None) }
+fn new_check(check_type: String, evaluated_effect: String) -> Check { Check(check_type, evaluated_effect, None, None, None) }
 
-fn zero_Check() -> Check { Check(String.from(""), String.from(""), None, None, None) }
+private fn zero_Check() -> Check { Check(String.from(""), String.from(""), None, None, None) }
 
 /// A Evaluation with its required members, the others unset.
-pub fn new_evaluation(action: String, resource: String) -> Evaluation { Evaluation(action, resource, None, None, None, None) }
+fn new_evaluation(action: String, resource: String) -> Evaluation { Evaluation(action, resource, None, None, None, None) }
 
-fn zero_Evaluation() -> Evaluation { Evaluation(String.from(""), String.from(""), None, None, None, None) }
+private fn zero_Evaluation() -> Evaluation { Evaluation(String.from(""), String.from(""), None, None, None, None) }
 
 /// A AttachedTo with its required members, the others unset.
-pub fn new_attached_to() -> AttachedTo { AttachedTo(None) }
+fn new_attached_to() -> AttachedTo { AttachedTo(None) }
 
-fn zero_AttachedTo() -> AttachedTo { AttachedTo(None) }
+private fn zero_AttachedTo() -> AttachedTo { AttachedTo(None) }
 
 /// A PolicyInfo with its required members, the others unset.
-pub fn new_policy_info() -> PolicyInfo { PolicyInfo(None, None, None, None, None) }
+fn new_policy_info() -> PolicyInfo { PolicyInfo(None, None, None, None, None) }
 
-fn zero_PolicyInfo() -> PolicyInfo { PolicyInfo(None, None, None, None, None) }
+private fn zero_PolicyInfo() -> PolicyInfo { PolicyInfo(None, None, None, None, None) }
 
 /// A GetRequestAuthorizationDetailsOutput with its required members, the others unset.
-pub fn new_get_request_authorization_details_output() -> GetRequestAuthorizationDetailsOutput { GetRequestAuthorizationDetailsOutput(Map.deterministic(), List.new(), List.new(), None) }
+fn new_get_request_authorization_details_output() -> GetRequestAuthorizationDetailsOutput { GetRequestAuthorizationDetailsOutput(Map.deterministic(), List.new(), List.new(), None) }
 
-fn zero_GetRequestAuthorizationDetailsOutput() -> GetRequestAuthorizationDetailsOutput { GetRequestAuthorizationDetailsOutput(Map.deterministic(), List.new(), List.new(), None) }
+private fn zero_GetRequestAuthorizationDetailsOutput() -> GetRequestAuthorizationDetailsOutput { GetRequestAuthorizationDetailsOutput(Map.deterministic(), List.new(), List.new(), None) }
 
 /// A GetRequestAuthorizationPolicyInput with its required members, the others unset.
-pub fn new_get_request_authorization_policy_input(authorization_id: String, policy_uri: String) -> GetRequestAuthorizationPolicyInput { GetRequestAuthorizationPolicyInput(authorization_id, policy_uri) }
+fn new_get_request_authorization_policy_input(authorization_id: String, policy_uri: String) -> GetRequestAuthorizationPolicyInput { GetRequestAuthorizationPolicyInput(authorization_id, policy_uri) }
 
-fn zero_GetRequestAuthorizationPolicyInput() -> GetRequestAuthorizationPolicyInput { GetRequestAuthorizationPolicyInput(String.from(""), String.from("")) }
+private fn zero_GetRequestAuthorizationPolicyInput() -> GetRequestAuthorizationPolicyInput { GetRequestAuthorizationPolicyInput(String.from(""), String.from("")) }
 
 /// A GetRequestAuthorizationPolicyOutput with its required members, the others unset.
-pub fn new_get_request_authorization_policy_output(policy_document: String) -> GetRequestAuthorizationPolicyOutput { GetRequestAuthorizationPolicyOutput(policy_document) }
+fn new_get_request_authorization_policy_output(policy_document: String) -> GetRequestAuthorizationPolicyOutput { GetRequestAuthorizationPolicyOutput(policy_document) }
 
-fn zero_GetRequestAuthorizationPolicyOutput() -> GetRequestAuthorizationPolicyOutput { GetRequestAuthorizationPolicyOutput(String.from("")) }
+private fn zero_GetRequestAuthorizationPolicyOutput() -> GetRequestAuthorizationPolicyOutput { GetRequestAuthorizationPolicyOutput(String.from("")) }
 
 /// A PolicyOverride with its required members, the others unset.
-pub fn new_policy_override(policy_uri: String, policy_document: String) -> PolicyOverride { PolicyOverride(policy_uri, policy_document) }
+fn new_policy_override(policy_uri: String, policy_document: String) -> PolicyOverride { PolicyOverride(policy_uri, policy_document) }
 
-fn zero_PolicyOverride() -> PolicyOverride { PolicyOverride(String.from(""), String.from("")) }
+private fn zero_PolicyOverride() -> PolicyOverride { PolicyOverride(String.from(""), String.from("")) }
 
 /// A TestRequestAuthorizationPoliciesInput with its required members, the others unset.
-pub fn new_test_request_authorization_policies_input(authorization_id: String) -> TestRequestAuthorizationPoliciesInput { TestRequestAuthorizationPoliciesInput(authorization_id, List.new()) }
+fn new_test_request_authorization_policies_input(authorization_id: String) -> TestRequestAuthorizationPoliciesInput { TestRequestAuthorizationPoliciesInput(authorization_id, List.new()) }
 
-fn zero_TestRequestAuthorizationPoliciesInput() -> TestRequestAuthorizationPoliciesInput { TestRequestAuthorizationPoliciesInput(String.from(""), List.new()) }
+private fn zero_TestRequestAuthorizationPoliciesInput() -> TestRequestAuthorizationPoliciesInput { TestRequestAuthorizationPoliciesInput(String.from(""), List.new()) }
 
 /// A TestRequestAuthorizationPoliciesOutput with its required members, the others unset.
-pub fn new_test_request_authorization_policies_output() -> TestRequestAuthorizationPoliciesOutput { TestRequestAuthorizationPoliciesOutput(Map.deterministic(), List.new()) }
+fn new_test_request_authorization_policies_output() -> TestRequestAuthorizationPoliciesOutput { TestRequestAuthorizationPoliciesOutput(Map.deterministic(), List.new()) }
 
-fn zero_TestRequestAuthorizationPoliciesOutput() -> TestRequestAuthorizationPoliciesOutput { TestRequestAuthorizationPoliciesOutput(Map.deterministic(), List.new()) }
+private fn zero_TestRequestAuthorizationPoliciesOutput() -> TestRequestAuthorizationPoliciesOutput { TestRequestAuthorizationPoliciesOutput(Map.deterministic(), List.new()) }
 
-fn js_GetRequestAuthorizationDetailsInput(inout w: json.Writer, v: GetRequestAuthorizationDetailsInput) {
+private fn js_GetRequestAuthorizationDetailsInput(inout w: json.Writer, v: GetRequestAuthorizationDetailsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CAuthorizationContext(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CAuthorizationContext(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -138,14 +138,14 @@ fn jd_CAuthorizationContext(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_MatchedStatement(d: json.Doc, id: u32) -> MatchedStatement {
+private fn jd_MatchedStatement(d: json.Doc, id: u32) -> MatchedStatement {
     MatchedStatement(
         match codec.member(d, id, "sid") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "evaluatedEffect") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CMatchedStatementList(d: json.Doc, id: u32) -> List[MatchedStatement] {
+private fn jd_CMatchedStatementList(d: json.Doc, id: u32) -> List[MatchedStatement] {
     let mut out: List[MatchedStatement] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -154,14 +154,14 @@ fn jd_CMatchedStatementList(d: json.Doc, id: u32) -> List[MatchedStatement] {
     out
 }
 
-fn jd_MatchedPolicy(d: json.Doc, id: u32) -> MatchedPolicy {
+private fn jd_MatchedPolicy(d: json.Doc, id: u32) -> MatchedPolicy {
     MatchedPolicy(
         match codec.member(d, id, "uri") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "matchedStatements") { Some(n) => Some(jd_CMatchedStatementList(d, n)), None => None }
     )
 }
 
-fn jd_CMatchedPolicyList(d: json.Doc, id: u32) -> List[MatchedPolicy] {
+private fn jd_CMatchedPolicyList(d: json.Doc, id: u32) -> List[MatchedPolicy] {
     let mut out: List[MatchedPolicy] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -170,7 +170,7 @@ fn jd_CMatchedPolicyList(d: json.Doc, id: u32) -> List[MatchedPolicy] {
     out
 }
 
-fn jd_CPolicyTypeList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPolicyTypeList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -179,7 +179,7 @@ fn jd_CPolicyTypeList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_Check(d: json.Doc, id: u32) -> Check {
+private fn jd_Check(d: json.Doc, id: u32) -> Check {
     Check(
         match codec.member(d, id, "checkType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "evaluatedEffect") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -189,7 +189,7 @@ fn jd_Check(d: json.Doc, id: u32) -> Check {
     )
 }
 
-fn jd_CCheckList(d: json.Doc, id: u32) -> List[Check] {
+private fn jd_CCheckList(d: json.Doc, id: u32) -> List[Check] {
     let mut out: List[Check] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -198,7 +198,7 @@ fn jd_CCheckList(d: json.Doc, id: u32) -> List[Check] {
     out
 }
 
-fn jd_Evaluation(d: json.Doc, id: u32) -> Evaluation {
+private fn jd_Evaluation(d: json.Doc, id: u32) -> Evaluation {
     Evaluation(
         match codec.member(d, id, "action") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "resource") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -209,7 +209,7 @@ fn jd_Evaluation(d: json.Doc, id: u32) -> Evaluation {
     )
 }
 
-fn jd_CEvaluations(d: json.Doc, id: u32) -> List[Evaluation] {
+private fn jd_CEvaluations(d: json.Doc, id: u32) -> List[Evaluation] {
     let mut out: List[Evaluation] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -218,13 +218,13 @@ fn jd_CEvaluations(d: json.Doc, id: u32) -> List[Evaluation] {
     out
 }
 
-fn jd_AttachedTo(d: json.Doc, id: u32) -> AttachedTo {
+private fn jd_AttachedTo(d: json.Doc, id: u32) -> AttachedTo {
     AttachedTo(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CAttachedToList(d: json.Doc, id: u32) -> List[AttachedTo] {
+private fn jd_CAttachedToList(d: json.Doc, id: u32) -> List[AttachedTo] {
     let mut out: List[AttachedTo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -233,7 +233,7 @@ fn jd_CAttachedToList(d: json.Doc, id: u32) -> List[AttachedTo] {
     out
 }
 
-fn jd_CPolicySource(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CPolicySource(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -245,7 +245,7 @@ fn jd_CPolicySource(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_PolicyInfo(d: json.Doc, id: u32) -> PolicyInfo {
+private fn jd_PolicyInfo(d: json.Doc, id: u32) -> PolicyInfo {
     PolicyInfo(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "inline") { Some(n) => Some(codec.j_bool(d, n)), None => None },
@@ -255,7 +255,7 @@ fn jd_PolicyInfo(d: json.Doc, id: u32) -> PolicyInfo {
     )
 }
 
-fn jd_CPolicyInfoList(d: json.Doc, id: u32) -> List[PolicyInfo] {
+private fn jd_CPolicyInfoList(d: json.Doc, id: u32) -> List[PolicyInfo] {
     let mut out: List[PolicyInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -264,7 +264,7 @@ fn jd_CPolicyInfoList(d: json.Doc, id: u32) -> List[PolicyInfo] {
     out
 }
 
-fn jd_GetRequestAuthorizationDetailsOutput(d: json.Doc, id: u32) -> GetRequestAuthorizationDetailsOutput {
+private fn jd_GetRequestAuthorizationDetailsOutput(d: json.Doc, id: u32) -> GetRequestAuthorizationDetailsOutput {
     GetRequestAuthorizationDetailsOutput(
         match codec.member(d, id, "requestContext") { Some(n) => jd_CAuthorizationContext(d, n), None => Map.deterministic() },
         match codec.member(d, id, "evaluations") { Some(n) => jd_CEvaluations(d, n), None => List.new() },
@@ -273,18 +273,18 @@ fn jd_GetRequestAuthorizationDetailsOutput(d: json.Doc, id: u32) -> GetRequestAu
     )
 }
 
-fn js_GetRequestAuthorizationPolicyInput(inout w: json.Writer, v: GetRequestAuthorizationPolicyInput) {
+private fn js_GetRequestAuthorizationPolicyInput(inout w: json.Writer, v: GetRequestAuthorizationPolicyInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetRequestAuthorizationPolicyOutput(d: json.Doc, id: u32) -> GetRequestAuthorizationPolicyOutput {
+private fn jd_GetRequestAuthorizationPolicyOutput(d: json.Doc, id: u32) -> GetRequestAuthorizationPolicyOutput {
     GetRequestAuthorizationPolicyOutput(
         match codec.member(d, id, "policyDocument") { Some(n) => codec.j_raw(d, n), None => String.from("") }
     )
 }
 
-fn js_PolicyOverride(inout w: json.Writer, v: PolicyOverride) {
+private fn js_PolicyOverride(inout w: json.Writer, v: PolicyOverride) {
     w.begin_object()
     w.key(sys.lit("policyUri"))
     w.string(v.policy_uri.bytes())
@@ -293,7 +293,7 @@ fn js_PolicyOverride(inout w: json.Writer, v: PolicyOverride) {
     w.end_object()
 }
 
-fn js_CPolicyOverrideList(inout w: json.Writer, v: List[PolicyOverride]) {
+private fn js_CPolicyOverrideList(inout w: json.Writer, v: List[PolicyOverride]) {
     w.begin_array()
     for x in v {
         js_PolicyOverride(inout w, x)
@@ -301,14 +301,14 @@ fn js_CPolicyOverrideList(inout w: json.Writer, v: List[PolicyOverride]) {
     w.end_array()
 }
 
-fn js_TestRequestAuthorizationPoliciesInput(inout w: json.Writer, v: TestRequestAuthorizationPoliciesInput) {
+private fn js_TestRequestAuthorizationPoliciesInput(inout w: json.Writer, v: TestRequestAuthorizationPoliciesInput) {
     w.begin_object()
     w.key(sys.lit("policyOverrides"))
     js_CPolicyOverrideList(inout w, v.policy_overrides)
     w.end_object()
 }
 
-fn jd_TestRequestAuthorizationPoliciesOutput(d: json.Doc, id: u32) -> TestRequestAuthorizationPoliciesOutput {
+private fn jd_TestRequestAuthorizationPoliciesOutput(d: json.Doc, id: u32) -> TestRequestAuthorizationPoliciesOutput {
     TestRequestAuthorizationPoliciesOutput(
         match codec.member(d, id, "requestContext") { Some(n) => jd_CAuthorizationContext(d, n), None => Map.deterministic() },
         match codec.member(d, id, "evaluations") { Some(n) => jd_CEvaluations(d, n), None => List.new() }
@@ -316,7 +316,7 @@ fn jd_TestRequestAuthorizationPoliciesOutput(d: json.Doc, id: u32) -> TestReques
 }
 
 /// Retrieves the authorization details for a specific access denied request.
-pub fn get_request_authorization_details(c: Client, input: GetRequestAuthorizationDetailsInput) -> Result[GetRequestAuthorizationDetailsOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_request_authorization_details(c: Client, input: GetRequestAuthorizationDetailsInput) -> Result[GetRequestAuthorizationDetailsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRequestAuthorizationDetails")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -337,7 +337,7 @@ pub fn get_request_authorization_details(c: Client, input: GetRequestAuthorizati
 }
 
 /// Every page of `get_request_authorization_details`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn get_request_authorization_details_pages(c: Client, input: GetRequestAuthorizationDetailsInput, max_pages: usize) -> Result[List[GetRequestAuthorizationDetailsOutput], client.Error] uses net, io, clock, threads, fs {
+fn get_request_authorization_details_pages(c: Client, input: GetRequestAuthorizationDetailsInput, max_pages: usize) -> Result[List[GetRequestAuthorizationDetailsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetRequestAuthorizationDetailsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -360,7 +360,7 @@ pub fn get_request_authorization_details_pages(c: Client, input: GetRequestAutho
 }
 
 /// Retrieves a policy that was evaluated for a specific access denied request.
-pub fn get_request_authorization_policy(c: Client, input: GetRequestAuthorizationPolicyInput) -> Result[GetRequestAuthorizationPolicyOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_request_authorization_policy(c: Client, input: GetRequestAuthorizationPolicyInput) -> Result[GetRequestAuthorizationPolicyOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRequestAuthorizationPolicy")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -379,7 +379,7 @@ pub fn get_request_authorization_policy(c: Client, input: GetRequestAuthorizatio
 }
 
 /// Re-evaluates a copy of a captured authorization request after replacing one or more policies that were evaluated for the request.
-pub fn test_request_authorization_policies(c: Client, input: TestRequestAuthorizationPoliciesInput) -> Result[TestRequestAuthorizationPoliciesOutput, client.Error] uses net, io, clock, threads, fs {
+fn test_request_authorization_policies(c: Client, input: TestRequestAuthorizationPoliciesInput) -> Result[TestRequestAuthorizationPoliciesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TestRequestAuthorizationPolicies")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -400,4 +400,4 @@ pub fn test_request_authorization_policies(c: Client, input: TestRequestAuthoriz
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://iam-toolbox-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://iam-toolbox-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://iam-toolbox.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://iam-toolbox.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://iam-toolbox-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://iam-toolbox-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://iam-toolbox.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://iam-toolbox.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

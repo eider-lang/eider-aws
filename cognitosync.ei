@@ -15,351 +15,351 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Cognito Sync client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Cognito Sync"), String.from("cognito-sync"), client.RestJson1, String.from("2014-06-30"), rules, String.from("AWSCognitoSyncService"), false)))
 }
 
 /// The input for the BulkPublish operation.
-pub type BulkPublishRequest = { identity_pool_id: String }
+type BulkPublishRequest = { identity_pool_id: String }
 
 /// The output for the BulkPublish operation.
-pub type BulkPublishResponse = { identity_pool_id: Option[String] }
+type BulkPublishResponse = { identity_pool_id: Option[String] }
 
 /// A request to delete the specific dataset.
-pub type DeleteDatasetRequest = { identity_pool_id: String, identity_id: String, dataset_name: String }
+type DeleteDatasetRequest = { identity_pool_id: String, identity_id: String, dataset_name: String }
 
 /// A collection of data for an identity pool.
-pub type Dataset = { identity_id: Option[String], dataset_name: Option[String], creation_date: Option[time.Timestamp], last_modified_date: Option[time.Timestamp], last_modified_by: Option[String], data_storage: Option[i64], num_records: Option[i64] }
+type Dataset = { identity_id: Option[String], dataset_name: Option[String], creation_date: Option[time.Timestamp], last_modified_date: Option[time.Timestamp], last_modified_by: Option[String], data_storage: Option[i64], num_records: Option[i64] }
 
 /// Response to a successful DeleteDataset request.
-pub type DeleteDatasetResponse = { dataset: Option[Dataset] }
+type DeleteDatasetResponse = { dataset: Option[Dataset] }
 
 /// A request for meta data about a dataset (creation date, number of records, size) by owner and dataset name.
-pub type DescribeDatasetRequest = { identity_pool_id: String, identity_id: String, dataset_name: String }
+type DescribeDatasetRequest = { identity_pool_id: String, identity_id: String, dataset_name: String }
 
 /// Response to a successful DescribeDataset request.
-pub type DescribeDatasetResponse = { dataset: Option[Dataset] }
+type DescribeDatasetResponse = { dataset: Option[Dataset] }
 
 /// A request for usage information about the identity pool.
-pub type DescribeIdentityPoolUsageRequest = { identity_pool_id: String }
+type DescribeIdentityPoolUsageRequest = { identity_pool_id: String }
 
 /// Usage information for the identity pool.
-pub type IdentityPoolUsage = { identity_pool_id: Option[String], sync_sessions_count: Option[i64], data_storage: Option[i64], last_modified_date: Option[time.Timestamp] }
+type IdentityPoolUsage = { identity_pool_id: Option[String], sync_sessions_count: Option[i64], data_storage: Option[i64], last_modified_date: Option[time.Timestamp] }
 
 /// Response to a successful DescribeIdentityPoolUsage request.
-pub type DescribeIdentityPoolUsageResponse = { identity_pool_usage: Option[IdentityPoolUsage] }
+type DescribeIdentityPoolUsageResponse = { identity_pool_usage: Option[IdentityPoolUsage] }
 
 /// A request for information about the usage of an identity pool.
-pub type DescribeIdentityUsageRequest = { identity_pool_id: String, identity_id: String }
+type DescribeIdentityUsageRequest = { identity_pool_id: String, identity_id: String }
 
 /// Usage information for the identity.
-pub type IdentityUsage = { identity_id: Option[String], identity_pool_id: Option[String], last_modified_date: Option[time.Timestamp], dataset_count: i32, data_storage: Option[i64] }
+type IdentityUsage = { identity_id: Option[String], identity_pool_id: Option[String], last_modified_date: Option[time.Timestamp], dataset_count: i32, data_storage: Option[i64] }
 
 /// The response to a successful DescribeIdentityUsage request.
-pub type DescribeIdentityUsageResponse = { identity_usage: Option[IdentityUsage] }
+type DescribeIdentityUsageResponse = { identity_usage: Option[IdentityUsage] }
 
 /// The input for the GetBulkPublishDetails operation.
-pub type GetBulkPublishDetailsRequest = { identity_pool_id: String }
+type GetBulkPublishDetailsRequest = { identity_pool_id: String }
 
 /// The output for the GetBulkPublishDetails operation.
-pub type GetBulkPublishDetailsResponse = { identity_pool_id: Option[String], bulk_publish_start_time: Option[time.Timestamp], bulk_publish_complete_time: Option[time.Timestamp], bulk_publish_status: Option[String], failure_message: Option[String] }
+type GetBulkPublishDetailsResponse = { identity_pool_id: Option[String], bulk_publish_start_time: Option[time.Timestamp], bulk_publish_complete_time: Option[time.Timestamp], bulk_publish_status: Option[String], failure_message: Option[String] }
 
 /// A request for a list of the configured Cognito Events
-pub type GetCognitoEventsRequest = { identity_pool_id: String }
+type GetCognitoEventsRequest = { identity_pool_id: String }
 
 /// The response from the GetCognitoEvents request
-pub type GetCognitoEventsResponse = { events: Option[Map[String, String]] }
+type GetCognitoEventsResponse = { events: Option[Map[String, String]] }
 
 /// The input for the GetIdentityPoolConfiguration operation.
-pub type GetIdentityPoolConfigurationRequest = { identity_pool_id: String }
+type GetIdentityPoolConfigurationRequest = { identity_pool_id: String }
 
 /// Configuration options to be applied to the identity pool.
-pub type PushSync = { application_arns: Option[List[String]], role_arn: Option[String] }
+type PushSync = { application_arns: Option[List[String]], role_arn: Option[String] }
 
 /// Configuration options for configure Cognito streams.
-pub type CognitoStreams = { stream_name: Option[String], role_arn: Option[String], streaming_status: Option[String] }
+type CognitoStreams = { stream_name: Option[String], role_arn: Option[String], streaming_status: Option[String] }
 
 /// The output for the GetIdentityPoolConfiguration operation.
-pub type GetIdentityPoolConfigurationResponse = { identity_pool_id: Option[String], push_sync: Option[PushSync], cognito_streams: Option[CognitoStreams] }
+type GetIdentityPoolConfigurationResponse = { identity_pool_id: Option[String], push_sync: Option[PushSync], cognito_streams: Option[CognitoStreams] }
 
 /// Request for a list of datasets for an identity.
-pub type ListDatasetsRequest = { identity_pool_id: String, identity_id: String, next_token: Option[String], max_results: Option[i32] }
+type ListDatasetsRequest = { identity_pool_id: String, identity_id: String, next_token: Option[String], max_results: Option[i32] }
 
 /// Returned for a successful ListDatasets request.
-pub type ListDatasetsResponse = { datasets: Option[List[Dataset]], count: i32, next_token: Option[String] }
+type ListDatasetsResponse = { datasets: Option[List[Dataset]], count: i32, next_token: Option[String] }
 
 /// A request for usage information on an identity pool.
-pub type ListIdentityPoolUsageRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListIdentityPoolUsageRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Returned for a successful ListIdentityPoolUsage request.
-pub type ListIdentityPoolUsageResponse = { identity_pool_usages: Option[List[IdentityPoolUsage]], max_results: i32, count: i32, next_token: Option[String] }
+type ListIdentityPoolUsageResponse = { identity_pool_usages: Option[List[IdentityPoolUsage]], max_results: i32, count: i32, next_token: Option[String] }
 
 /// A request for a list of records.
-pub type ListRecordsRequest = { identity_pool_id: String, identity_id: String, dataset_name: String, last_sync_count: Option[i64], next_token: Option[String], max_results: Option[i32], sync_session_token: Option[String] }
+type ListRecordsRequest = { identity_pool_id: String, identity_id: String, dataset_name: String, last_sync_count: Option[i64], next_token: Option[String], max_results: Option[i32], sync_session_token: Option[String] }
 
 /// The basic data structure of a dataset.
-pub type Record = { key: Option[String], value: Option[String], sync_count: Option[i64], last_modified_date: Option[time.Timestamp], last_modified_by: Option[String], device_last_modified_date: Option[time.Timestamp] }
+type Record = { key: Option[String], value: Option[String], sync_count: Option[i64], last_modified_date: Option[time.Timestamp], last_modified_by: Option[String], device_last_modified_date: Option[time.Timestamp] }
 
 /// Returned for a successful ListRecordsRequest.
-pub type ListRecordsResponse = { records: Option[List[Record]], next_token: Option[String], count: i32, dataset_sync_count: Option[i64], last_modified_by: Option[String], merged_dataset_names: Option[List[String]], dataset_exists: bool, dataset_deleted_after_requested_sync_count: bool, sync_session_token: Option[String] }
+type ListRecordsResponse = { records: Option[List[Record]], next_token: Option[String], count: i32, dataset_sync_count: Option[i64], last_modified_by: Option[String], merged_dataset_names: Option[List[String]], dataset_exists: bool, dataset_deleted_after_requested_sync_count: bool, sync_session_token: Option[String] }
 
 /// A request to RegisterDevice.
-pub type RegisterDeviceRequest = { identity_pool_id: String, identity_id: String, platform: String, token: String }
+type RegisterDeviceRequest = { identity_pool_id: String, identity_id: String, platform: String, token: String }
 
 /// Response to a RegisterDevice request.
-pub type RegisterDeviceResponse = { device_id: Option[String] }
+type RegisterDeviceResponse = { device_id: Option[String] }
 
 /// A request to configure Cognito Events""
-pub type SetCognitoEventsRequest = { identity_pool_id: String, events: Map[String, String] }
+type SetCognitoEventsRequest = { identity_pool_id: String, events: Map[String, String] }
 
 /// The input for the SetIdentityPoolConfiguration operation.
-pub type SetIdentityPoolConfigurationRequest = { identity_pool_id: String, push_sync: Option[PushSync], cognito_streams: Option[CognitoStreams] }
+type SetIdentityPoolConfigurationRequest = { identity_pool_id: String, push_sync: Option[PushSync], cognito_streams: Option[CognitoStreams] }
 
 /// The output for the SetIdentityPoolConfiguration operation
-pub type SetIdentityPoolConfigurationResponse = { identity_pool_id: Option[String], push_sync: Option[PushSync], cognito_streams: Option[CognitoStreams] }
+type SetIdentityPoolConfigurationResponse = { identity_pool_id: Option[String], push_sync: Option[PushSync], cognito_streams: Option[CognitoStreams] }
 
 /// A request to SubscribeToDatasetRequest.
-pub type SubscribeToDatasetRequest = { identity_pool_id: String, identity_id: String, dataset_name: String, device_id: String }
+type SubscribeToDatasetRequest = { identity_pool_id: String, identity_id: String, dataset_name: String, device_id: String }
 
 /// Response to a SubscribeToDataset request.
-pub type SubscribeToDatasetResponse = { unused_: bool }
+type SubscribeToDatasetResponse = { unused_: bool }
 
 /// A request to UnsubscribeFromDataset.
-pub type UnsubscribeFromDatasetRequest = { identity_pool_id: String, identity_id: String, dataset_name: String, device_id: String }
+type UnsubscribeFromDatasetRequest = { identity_pool_id: String, identity_id: String, dataset_name: String, device_id: String }
 
 /// Response to an UnsubscribeFromDataset request.
-pub type UnsubscribeFromDatasetResponse = { unused_: bool }
+type UnsubscribeFromDatasetResponse = { unused_: bool }
 
 /// An update operation for a record.
-pub type RecordPatch = { op: String, key: String, value: Option[String], sync_count: i64, device_last_modified_date: Option[time.Timestamp] }
+type RecordPatch = { op: String, key: String, value: Option[String], sync_count: i64, device_last_modified_date: Option[time.Timestamp] }
 
 /// A request to post updates to records or add and delete records for a dataset and user.
-pub type UpdateRecordsRequest = { identity_pool_id: String, identity_id: String, dataset_name: String, device_id: Option[String], record_patches: Option[List[RecordPatch]], sync_session_token: String, client_context: Option[String] }
+type UpdateRecordsRequest = { identity_pool_id: String, identity_id: String, dataset_name: String, device_id: Option[String], record_patches: Option[List[RecordPatch]], sync_session_token: String, client_context: Option[String] }
 
 /// Returned for a successful UpdateRecordsRequest.
-pub type UpdateRecordsResponse = { records: Option[List[Record]] }
+type UpdateRecordsResponse = { records: Option[List[Record]] }
 
 /// A BulkPublishRequest with its required members, the others unset.
-pub fn new_bulk_publish_request(identity_pool_id: String) -> BulkPublishRequest { BulkPublishRequest(identity_pool_id) }
+fn new_bulk_publish_request(identity_pool_id: String) -> BulkPublishRequest { BulkPublishRequest(identity_pool_id) }
 
-fn zero_BulkPublishRequest() -> BulkPublishRequest { BulkPublishRequest(String.from("")) }
+private fn zero_BulkPublishRequest() -> BulkPublishRequest { BulkPublishRequest(String.from("")) }
 
 /// A BulkPublishResponse with its required members, the others unset.
-pub fn new_bulk_publish_response() -> BulkPublishResponse { BulkPublishResponse(None) }
+fn new_bulk_publish_response() -> BulkPublishResponse { BulkPublishResponse(None) }
 
-fn zero_BulkPublishResponse() -> BulkPublishResponse { BulkPublishResponse(None) }
+private fn zero_BulkPublishResponse() -> BulkPublishResponse { BulkPublishResponse(None) }
 
 /// A DeleteDatasetRequest with its required members, the others unset.
-pub fn new_delete_dataset_request(identity_pool_id: String, identity_id: String, dataset_name: String) -> DeleteDatasetRequest { DeleteDatasetRequest(identity_pool_id, identity_id, dataset_name) }
+fn new_delete_dataset_request(identity_pool_id: String, identity_id: String, dataset_name: String) -> DeleteDatasetRequest { DeleteDatasetRequest(identity_pool_id, identity_id, dataset_name) }
 
-fn zero_DeleteDatasetRequest() -> DeleteDatasetRequest { DeleteDatasetRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_DeleteDatasetRequest() -> DeleteDatasetRequest { DeleteDatasetRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A Dataset with its required members, the others unset.
-pub fn new_dataset() -> Dataset { Dataset(None, None, None, None, None, None, None) }
+fn new_dataset() -> Dataset { Dataset(None, None, None, None, None, None, None) }
 
-fn zero_Dataset() -> Dataset { Dataset(None, None, None, None, None, None, None) }
+private fn zero_Dataset() -> Dataset { Dataset(None, None, None, None, None, None, None) }
 
 /// A DeleteDatasetResponse with its required members, the others unset.
-pub fn new_delete_dataset_response() -> DeleteDatasetResponse { DeleteDatasetResponse(None) }
+fn new_delete_dataset_response() -> DeleteDatasetResponse { DeleteDatasetResponse(None) }
 
-fn zero_DeleteDatasetResponse() -> DeleteDatasetResponse { DeleteDatasetResponse(None) }
+private fn zero_DeleteDatasetResponse() -> DeleteDatasetResponse { DeleteDatasetResponse(None) }
 
 /// A DescribeDatasetRequest with its required members, the others unset.
-pub fn new_describe_dataset_request(identity_pool_id: String, identity_id: String, dataset_name: String) -> DescribeDatasetRequest { DescribeDatasetRequest(identity_pool_id, identity_id, dataset_name) }
+fn new_describe_dataset_request(identity_pool_id: String, identity_id: String, dataset_name: String) -> DescribeDatasetRequest { DescribeDatasetRequest(identity_pool_id, identity_id, dataset_name) }
 
-fn zero_DescribeDatasetRequest() -> DescribeDatasetRequest { DescribeDatasetRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_DescribeDatasetRequest() -> DescribeDatasetRequest { DescribeDatasetRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A DescribeDatasetResponse with its required members, the others unset.
-pub fn new_describe_dataset_response() -> DescribeDatasetResponse { DescribeDatasetResponse(None) }
+fn new_describe_dataset_response() -> DescribeDatasetResponse { DescribeDatasetResponse(None) }
 
-fn zero_DescribeDatasetResponse() -> DescribeDatasetResponse { DescribeDatasetResponse(None) }
+private fn zero_DescribeDatasetResponse() -> DescribeDatasetResponse { DescribeDatasetResponse(None) }
 
 /// A DescribeIdentityPoolUsageRequest with its required members, the others unset.
-pub fn new_describe_identity_pool_usage_request(identity_pool_id: String) -> DescribeIdentityPoolUsageRequest { DescribeIdentityPoolUsageRequest(identity_pool_id) }
+fn new_describe_identity_pool_usage_request(identity_pool_id: String) -> DescribeIdentityPoolUsageRequest { DescribeIdentityPoolUsageRequest(identity_pool_id) }
 
-fn zero_DescribeIdentityPoolUsageRequest() -> DescribeIdentityPoolUsageRequest { DescribeIdentityPoolUsageRequest(String.from("")) }
+private fn zero_DescribeIdentityPoolUsageRequest() -> DescribeIdentityPoolUsageRequest { DescribeIdentityPoolUsageRequest(String.from("")) }
 
 /// A IdentityPoolUsage with its required members, the others unset.
-pub fn new_identity_pool_usage() -> IdentityPoolUsage { IdentityPoolUsage(None, None, None, None) }
+fn new_identity_pool_usage() -> IdentityPoolUsage { IdentityPoolUsage(None, None, None, None) }
 
-fn zero_IdentityPoolUsage() -> IdentityPoolUsage { IdentityPoolUsage(None, None, None, None) }
+private fn zero_IdentityPoolUsage() -> IdentityPoolUsage { IdentityPoolUsage(None, None, None, None) }
 
 /// A DescribeIdentityPoolUsageResponse with its required members, the others unset.
-pub fn new_describe_identity_pool_usage_response() -> DescribeIdentityPoolUsageResponse { DescribeIdentityPoolUsageResponse(None) }
+fn new_describe_identity_pool_usage_response() -> DescribeIdentityPoolUsageResponse { DescribeIdentityPoolUsageResponse(None) }
 
-fn zero_DescribeIdentityPoolUsageResponse() -> DescribeIdentityPoolUsageResponse { DescribeIdentityPoolUsageResponse(None) }
+private fn zero_DescribeIdentityPoolUsageResponse() -> DescribeIdentityPoolUsageResponse { DescribeIdentityPoolUsageResponse(None) }
 
 /// A DescribeIdentityUsageRequest with its required members, the others unset.
-pub fn new_describe_identity_usage_request(identity_pool_id: String, identity_id: String) -> DescribeIdentityUsageRequest { DescribeIdentityUsageRequest(identity_pool_id, identity_id) }
+fn new_describe_identity_usage_request(identity_pool_id: String, identity_id: String) -> DescribeIdentityUsageRequest { DescribeIdentityUsageRequest(identity_pool_id, identity_id) }
 
-fn zero_DescribeIdentityUsageRequest() -> DescribeIdentityUsageRequest { DescribeIdentityUsageRequest(String.from(""), String.from("")) }
+private fn zero_DescribeIdentityUsageRequest() -> DescribeIdentityUsageRequest { DescribeIdentityUsageRequest(String.from(""), String.from("")) }
 
 /// A IdentityUsage with its required members, the others unset.
-pub fn new_identity_usage() -> IdentityUsage { IdentityUsage(None, None, None, 0, None) }
+fn new_identity_usage() -> IdentityUsage { IdentityUsage(None, None, None, 0, None) }
 
-fn zero_IdentityUsage() -> IdentityUsage { IdentityUsage(None, None, None, 0, None) }
+private fn zero_IdentityUsage() -> IdentityUsage { IdentityUsage(None, None, None, 0, None) }
 
 /// A DescribeIdentityUsageResponse with its required members, the others unset.
-pub fn new_describe_identity_usage_response() -> DescribeIdentityUsageResponse { DescribeIdentityUsageResponse(None) }
+fn new_describe_identity_usage_response() -> DescribeIdentityUsageResponse { DescribeIdentityUsageResponse(None) }
 
-fn zero_DescribeIdentityUsageResponse() -> DescribeIdentityUsageResponse { DescribeIdentityUsageResponse(None) }
+private fn zero_DescribeIdentityUsageResponse() -> DescribeIdentityUsageResponse { DescribeIdentityUsageResponse(None) }
 
 /// A GetBulkPublishDetailsRequest with its required members, the others unset.
-pub fn new_get_bulk_publish_details_request(identity_pool_id: String) -> GetBulkPublishDetailsRequest { GetBulkPublishDetailsRequest(identity_pool_id) }
+fn new_get_bulk_publish_details_request(identity_pool_id: String) -> GetBulkPublishDetailsRequest { GetBulkPublishDetailsRequest(identity_pool_id) }
 
-fn zero_GetBulkPublishDetailsRequest() -> GetBulkPublishDetailsRequest { GetBulkPublishDetailsRequest(String.from("")) }
+private fn zero_GetBulkPublishDetailsRequest() -> GetBulkPublishDetailsRequest { GetBulkPublishDetailsRequest(String.from("")) }
 
 /// A GetBulkPublishDetailsResponse with its required members, the others unset.
-pub fn new_get_bulk_publish_details_response() -> GetBulkPublishDetailsResponse { GetBulkPublishDetailsResponse(None, None, None, None, None) }
+fn new_get_bulk_publish_details_response() -> GetBulkPublishDetailsResponse { GetBulkPublishDetailsResponse(None, None, None, None, None) }
 
-fn zero_GetBulkPublishDetailsResponse() -> GetBulkPublishDetailsResponse { GetBulkPublishDetailsResponse(None, None, None, None, None) }
+private fn zero_GetBulkPublishDetailsResponse() -> GetBulkPublishDetailsResponse { GetBulkPublishDetailsResponse(None, None, None, None, None) }
 
 /// A GetCognitoEventsRequest with its required members, the others unset.
-pub fn new_get_cognito_events_request(identity_pool_id: String) -> GetCognitoEventsRequest { GetCognitoEventsRequest(identity_pool_id) }
+fn new_get_cognito_events_request(identity_pool_id: String) -> GetCognitoEventsRequest { GetCognitoEventsRequest(identity_pool_id) }
 
-fn zero_GetCognitoEventsRequest() -> GetCognitoEventsRequest { GetCognitoEventsRequest(String.from("")) }
+private fn zero_GetCognitoEventsRequest() -> GetCognitoEventsRequest { GetCognitoEventsRequest(String.from("")) }
 
 /// A GetCognitoEventsResponse with its required members, the others unset.
-pub fn new_get_cognito_events_response() -> GetCognitoEventsResponse { GetCognitoEventsResponse(None) }
+fn new_get_cognito_events_response() -> GetCognitoEventsResponse { GetCognitoEventsResponse(None) }
 
-fn zero_GetCognitoEventsResponse() -> GetCognitoEventsResponse { GetCognitoEventsResponse(None) }
+private fn zero_GetCognitoEventsResponse() -> GetCognitoEventsResponse { GetCognitoEventsResponse(None) }
 
 /// A GetIdentityPoolConfigurationRequest with its required members, the others unset.
-pub fn new_get_identity_pool_configuration_request(identity_pool_id: String) -> GetIdentityPoolConfigurationRequest { GetIdentityPoolConfigurationRequest(identity_pool_id) }
+fn new_get_identity_pool_configuration_request(identity_pool_id: String) -> GetIdentityPoolConfigurationRequest { GetIdentityPoolConfigurationRequest(identity_pool_id) }
 
-fn zero_GetIdentityPoolConfigurationRequest() -> GetIdentityPoolConfigurationRequest { GetIdentityPoolConfigurationRequest(String.from("")) }
+private fn zero_GetIdentityPoolConfigurationRequest() -> GetIdentityPoolConfigurationRequest { GetIdentityPoolConfigurationRequest(String.from("")) }
 
 /// A PushSync with its required members, the others unset.
-pub fn new_push_sync() -> PushSync { PushSync(None, None) }
+fn new_push_sync() -> PushSync { PushSync(None, None) }
 
-fn zero_PushSync() -> PushSync { PushSync(None, None) }
+private fn zero_PushSync() -> PushSync { PushSync(None, None) }
 
 /// A CognitoStreams with its required members, the others unset.
-pub fn new_cognito_streams() -> CognitoStreams { CognitoStreams(None, None, None) }
+fn new_cognito_streams() -> CognitoStreams { CognitoStreams(None, None, None) }
 
-fn zero_CognitoStreams() -> CognitoStreams { CognitoStreams(None, None, None) }
+private fn zero_CognitoStreams() -> CognitoStreams { CognitoStreams(None, None, None) }
 
 /// A GetIdentityPoolConfigurationResponse with its required members, the others unset.
-pub fn new_get_identity_pool_configuration_response() -> GetIdentityPoolConfigurationResponse { GetIdentityPoolConfigurationResponse(None, None, None) }
+fn new_get_identity_pool_configuration_response() -> GetIdentityPoolConfigurationResponse { GetIdentityPoolConfigurationResponse(None, None, None) }
 
-fn zero_GetIdentityPoolConfigurationResponse() -> GetIdentityPoolConfigurationResponse { GetIdentityPoolConfigurationResponse(None, None, None) }
+private fn zero_GetIdentityPoolConfigurationResponse() -> GetIdentityPoolConfigurationResponse { GetIdentityPoolConfigurationResponse(None, None, None) }
 
 /// A ListDatasetsRequest with its required members, the others unset.
-pub fn new_list_datasets_request(identity_pool_id: String, identity_id: String) -> ListDatasetsRequest { ListDatasetsRequest(identity_pool_id, identity_id, None, None) }
+fn new_list_datasets_request(identity_pool_id: String, identity_id: String) -> ListDatasetsRequest { ListDatasetsRequest(identity_pool_id, identity_id, None, None) }
 
-fn zero_ListDatasetsRequest() -> ListDatasetsRequest { ListDatasetsRequest(String.from(""), String.from(""), None, None) }
+private fn zero_ListDatasetsRequest() -> ListDatasetsRequest { ListDatasetsRequest(String.from(""), String.from(""), None, None) }
 
 /// A ListDatasetsResponse with its required members, the others unset.
-pub fn new_list_datasets_response() -> ListDatasetsResponse { ListDatasetsResponse(None, 0, None) }
+fn new_list_datasets_response() -> ListDatasetsResponse { ListDatasetsResponse(None, 0, None) }
 
-fn zero_ListDatasetsResponse() -> ListDatasetsResponse { ListDatasetsResponse(None, 0, None) }
+private fn zero_ListDatasetsResponse() -> ListDatasetsResponse { ListDatasetsResponse(None, 0, None) }
 
 /// A ListIdentityPoolUsageRequest with its required members, the others unset.
-pub fn new_list_identity_pool_usage_request() -> ListIdentityPoolUsageRequest { ListIdentityPoolUsageRequest(None, None) }
+fn new_list_identity_pool_usage_request() -> ListIdentityPoolUsageRequest { ListIdentityPoolUsageRequest(None, None) }
 
-fn zero_ListIdentityPoolUsageRequest() -> ListIdentityPoolUsageRequest { ListIdentityPoolUsageRequest(None, None) }
+private fn zero_ListIdentityPoolUsageRequest() -> ListIdentityPoolUsageRequest { ListIdentityPoolUsageRequest(None, None) }
 
 /// A ListIdentityPoolUsageResponse with its required members, the others unset.
-pub fn new_list_identity_pool_usage_response() -> ListIdentityPoolUsageResponse { ListIdentityPoolUsageResponse(None, 0, 0, None) }
+fn new_list_identity_pool_usage_response() -> ListIdentityPoolUsageResponse { ListIdentityPoolUsageResponse(None, 0, 0, None) }
 
-fn zero_ListIdentityPoolUsageResponse() -> ListIdentityPoolUsageResponse { ListIdentityPoolUsageResponse(None, 0, 0, None) }
+private fn zero_ListIdentityPoolUsageResponse() -> ListIdentityPoolUsageResponse { ListIdentityPoolUsageResponse(None, 0, 0, None) }
 
 /// A ListRecordsRequest with its required members, the others unset.
-pub fn new_list_records_request(identity_pool_id: String, identity_id: String, dataset_name: String) -> ListRecordsRequest { ListRecordsRequest(identity_pool_id, identity_id, dataset_name, None, None, None, None) }
+fn new_list_records_request(identity_pool_id: String, identity_id: String, dataset_name: String) -> ListRecordsRequest { ListRecordsRequest(identity_pool_id, identity_id, dataset_name, None, None, None, None) }
 
-fn zero_ListRecordsRequest() -> ListRecordsRequest { ListRecordsRequest(String.from(""), String.from(""), String.from(""), None, None, None, None) }
+private fn zero_ListRecordsRequest() -> ListRecordsRequest { ListRecordsRequest(String.from(""), String.from(""), String.from(""), None, None, None, None) }
 
 /// A Record with its required members, the others unset.
-pub fn new_record() -> Record { Record(None, None, None, None, None, None) }
+fn new_record() -> Record { Record(None, None, None, None, None, None) }
 
-fn zero_Record() -> Record { Record(None, None, None, None, None, None) }
+private fn zero_Record() -> Record { Record(None, None, None, None, None, None) }
 
 /// A ListRecordsResponse with its required members, the others unset.
-pub fn new_list_records_response() -> ListRecordsResponse { ListRecordsResponse(None, None, 0, None, None, None, false, false, None) }
+fn new_list_records_response() -> ListRecordsResponse { ListRecordsResponse(None, None, 0, None, None, None, false, false, None) }
 
-fn zero_ListRecordsResponse() -> ListRecordsResponse { ListRecordsResponse(None, None, 0, None, None, None, false, false, None) }
+private fn zero_ListRecordsResponse() -> ListRecordsResponse { ListRecordsResponse(None, None, 0, None, None, None, false, false, None) }
 
 /// A RegisterDeviceRequest with its required members, the others unset.
-pub fn new_register_device_request(identity_pool_id: String, identity_id: String, platform: String, token: String) -> RegisterDeviceRequest { RegisterDeviceRequest(identity_pool_id, identity_id, platform, token) }
+fn new_register_device_request(identity_pool_id: String, identity_id: String, platform: String, token: String) -> RegisterDeviceRequest { RegisterDeviceRequest(identity_pool_id, identity_id, platform, token) }
 
-fn zero_RegisterDeviceRequest() -> RegisterDeviceRequest { RegisterDeviceRequest(String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_RegisterDeviceRequest() -> RegisterDeviceRequest { RegisterDeviceRequest(String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A RegisterDeviceResponse with its required members, the others unset.
-pub fn new_register_device_response() -> RegisterDeviceResponse { RegisterDeviceResponse(None) }
+fn new_register_device_response() -> RegisterDeviceResponse { RegisterDeviceResponse(None) }
 
-fn zero_RegisterDeviceResponse() -> RegisterDeviceResponse { RegisterDeviceResponse(None) }
+private fn zero_RegisterDeviceResponse() -> RegisterDeviceResponse { RegisterDeviceResponse(None) }
 
 /// A SetCognitoEventsRequest with its required members, the others unset.
-pub fn new_set_cognito_events_request(identity_pool_id: String) -> SetCognitoEventsRequest { SetCognitoEventsRequest(identity_pool_id, Map.deterministic()) }
+fn new_set_cognito_events_request(identity_pool_id: String) -> SetCognitoEventsRequest { SetCognitoEventsRequest(identity_pool_id, Map.deterministic()) }
 
-fn zero_SetCognitoEventsRequest() -> SetCognitoEventsRequest { SetCognitoEventsRequest(String.from(""), Map.deterministic()) }
+private fn zero_SetCognitoEventsRequest() -> SetCognitoEventsRequest { SetCognitoEventsRequest(String.from(""), Map.deterministic()) }
 
 /// A SetIdentityPoolConfigurationRequest with its required members, the others unset.
-pub fn new_set_identity_pool_configuration_request(identity_pool_id: String) -> SetIdentityPoolConfigurationRequest { SetIdentityPoolConfigurationRequest(identity_pool_id, None, None) }
+fn new_set_identity_pool_configuration_request(identity_pool_id: String) -> SetIdentityPoolConfigurationRequest { SetIdentityPoolConfigurationRequest(identity_pool_id, None, None) }
 
-fn zero_SetIdentityPoolConfigurationRequest() -> SetIdentityPoolConfigurationRequest { SetIdentityPoolConfigurationRequest(String.from(""), None, None) }
+private fn zero_SetIdentityPoolConfigurationRequest() -> SetIdentityPoolConfigurationRequest { SetIdentityPoolConfigurationRequest(String.from(""), None, None) }
 
 /// A SetIdentityPoolConfigurationResponse with its required members, the others unset.
-pub fn new_set_identity_pool_configuration_response() -> SetIdentityPoolConfigurationResponse { SetIdentityPoolConfigurationResponse(None, None, None) }
+fn new_set_identity_pool_configuration_response() -> SetIdentityPoolConfigurationResponse { SetIdentityPoolConfigurationResponse(None, None, None) }
 
-fn zero_SetIdentityPoolConfigurationResponse() -> SetIdentityPoolConfigurationResponse { SetIdentityPoolConfigurationResponse(None, None, None) }
+private fn zero_SetIdentityPoolConfigurationResponse() -> SetIdentityPoolConfigurationResponse { SetIdentityPoolConfigurationResponse(None, None, None) }
 
 /// A SubscribeToDatasetRequest with its required members, the others unset.
-pub fn new_subscribe_to_dataset_request(identity_pool_id: String, identity_id: String, dataset_name: String, device_id: String) -> SubscribeToDatasetRequest { SubscribeToDatasetRequest(identity_pool_id, identity_id, dataset_name, device_id) }
+fn new_subscribe_to_dataset_request(identity_pool_id: String, identity_id: String, dataset_name: String, device_id: String) -> SubscribeToDatasetRequest { SubscribeToDatasetRequest(identity_pool_id, identity_id, dataset_name, device_id) }
 
-fn zero_SubscribeToDatasetRequest() -> SubscribeToDatasetRequest { SubscribeToDatasetRequest(String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_SubscribeToDatasetRequest() -> SubscribeToDatasetRequest { SubscribeToDatasetRequest(String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A SubscribeToDatasetResponse with its required members, the others unset.
-pub fn new_subscribe_to_dataset_response() -> SubscribeToDatasetResponse { SubscribeToDatasetResponse(false) }
+fn new_subscribe_to_dataset_response() -> SubscribeToDatasetResponse { SubscribeToDatasetResponse(false) }
 
-fn zero_SubscribeToDatasetResponse() -> SubscribeToDatasetResponse { SubscribeToDatasetResponse(false) }
+private fn zero_SubscribeToDatasetResponse() -> SubscribeToDatasetResponse { SubscribeToDatasetResponse(false) }
 
 /// A UnsubscribeFromDatasetRequest with its required members, the others unset.
-pub fn new_unsubscribe_from_dataset_request(identity_pool_id: String, identity_id: String, dataset_name: String, device_id: String) -> UnsubscribeFromDatasetRequest { UnsubscribeFromDatasetRequest(identity_pool_id, identity_id, dataset_name, device_id) }
+fn new_unsubscribe_from_dataset_request(identity_pool_id: String, identity_id: String, dataset_name: String, device_id: String) -> UnsubscribeFromDatasetRequest { UnsubscribeFromDatasetRequest(identity_pool_id, identity_id, dataset_name, device_id) }
 
-fn zero_UnsubscribeFromDatasetRequest() -> UnsubscribeFromDatasetRequest { UnsubscribeFromDatasetRequest(String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_UnsubscribeFromDatasetRequest() -> UnsubscribeFromDatasetRequest { UnsubscribeFromDatasetRequest(String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A UnsubscribeFromDatasetResponse with its required members, the others unset.
-pub fn new_unsubscribe_from_dataset_response() -> UnsubscribeFromDatasetResponse { UnsubscribeFromDatasetResponse(false) }
+fn new_unsubscribe_from_dataset_response() -> UnsubscribeFromDatasetResponse { UnsubscribeFromDatasetResponse(false) }
 
-fn zero_UnsubscribeFromDatasetResponse() -> UnsubscribeFromDatasetResponse { UnsubscribeFromDatasetResponse(false) }
+private fn zero_UnsubscribeFromDatasetResponse() -> UnsubscribeFromDatasetResponse { UnsubscribeFromDatasetResponse(false) }
 
 /// A RecordPatch with its required members, the others unset.
-pub fn new_record_patch(op: String, key: String, sync_count: i64) -> RecordPatch { RecordPatch(op, key, None, sync_count, None) }
+fn new_record_patch(op: String, key: String, sync_count: i64) -> RecordPatch { RecordPatch(op, key, None, sync_count, None) }
 
-fn zero_RecordPatch() -> RecordPatch { RecordPatch(String.from(""), String.from(""), None, 0, None) }
+private fn zero_RecordPatch() -> RecordPatch { RecordPatch(String.from(""), String.from(""), None, 0, None) }
 
 /// A UpdateRecordsRequest with its required members, the others unset.
-pub fn new_update_records_request(identity_pool_id: String, identity_id: String, dataset_name: String, sync_session_token: String) -> UpdateRecordsRequest { UpdateRecordsRequest(identity_pool_id, identity_id, dataset_name, None, None, sync_session_token, None) }
+fn new_update_records_request(identity_pool_id: String, identity_id: String, dataset_name: String, sync_session_token: String) -> UpdateRecordsRequest { UpdateRecordsRequest(identity_pool_id, identity_id, dataset_name, None, None, sync_session_token, None) }
 
-fn zero_UpdateRecordsRequest() -> UpdateRecordsRequest { UpdateRecordsRequest(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None) }
+private fn zero_UpdateRecordsRequest() -> UpdateRecordsRequest { UpdateRecordsRequest(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None) }
 
 /// A UpdateRecordsResponse with its required members, the others unset.
-pub fn new_update_records_response() -> UpdateRecordsResponse { UpdateRecordsResponse(None) }
+fn new_update_records_response() -> UpdateRecordsResponse { UpdateRecordsResponse(None) }
 
-fn zero_UpdateRecordsResponse() -> UpdateRecordsResponse { UpdateRecordsResponse(None) }
+private fn zero_UpdateRecordsResponse() -> UpdateRecordsResponse { UpdateRecordsResponse(None) }
 
-fn js_BulkPublishRequest(inout w: json.Writer, v: BulkPublishRequest) {
+private fn js_BulkPublishRequest(inout w: json.Writer, v: BulkPublishRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_BulkPublishResponse(d: json.Doc, id: u32) -> BulkPublishResponse {
+private fn jd_BulkPublishResponse(d: json.Doc, id: u32) -> BulkPublishResponse {
     BulkPublishResponse(
         match codec.member(d, id, "IdentityPoolId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteDatasetRequest(inout w: json.Writer, v: DeleteDatasetRequest) {
+private fn js_DeleteDatasetRequest(inout w: json.Writer, v: DeleteDatasetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Dataset(d: json.Doc, id: u32) -> Dataset {
+private fn jd_Dataset(d: json.Doc, id: u32) -> Dataset {
     Dataset(
         match codec.member(d, id, "IdentityId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "DatasetName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -371,29 +371,29 @@ fn jd_Dataset(d: json.Doc, id: u32) -> Dataset {
     )
 }
 
-fn jd_DeleteDatasetResponse(d: json.Doc, id: u32) -> DeleteDatasetResponse {
+private fn jd_DeleteDatasetResponse(d: json.Doc, id: u32) -> DeleteDatasetResponse {
     DeleteDatasetResponse(
         match codec.member(d, id, "Dataset") { Some(n) => Some(jd_Dataset(d, n)), None => None }
     )
 }
 
-fn js_DescribeDatasetRequest(inout w: json.Writer, v: DescribeDatasetRequest) {
+private fn js_DescribeDatasetRequest(inout w: json.Writer, v: DescribeDatasetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeDatasetResponse(d: json.Doc, id: u32) -> DescribeDatasetResponse {
+private fn jd_DescribeDatasetResponse(d: json.Doc, id: u32) -> DescribeDatasetResponse {
     DescribeDatasetResponse(
         match codec.member(d, id, "Dataset") { Some(n) => Some(jd_Dataset(d, n)), None => None }
     )
 }
 
-fn js_DescribeIdentityPoolUsageRequest(inout w: json.Writer, v: DescribeIdentityPoolUsageRequest) {
+private fn js_DescribeIdentityPoolUsageRequest(inout w: json.Writer, v: DescribeIdentityPoolUsageRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_IdentityPoolUsage(d: json.Doc, id: u32) -> IdentityPoolUsage {
+private fn jd_IdentityPoolUsage(d: json.Doc, id: u32) -> IdentityPoolUsage {
     IdentityPoolUsage(
         match codec.member(d, id, "IdentityPoolId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "SyncSessionsCount") { Some(n) => Some(codec.j_i64(d, n)), None => None },
@@ -402,18 +402,18 @@ fn jd_IdentityPoolUsage(d: json.Doc, id: u32) -> IdentityPoolUsage {
     )
 }
 
-fn jd_DescribeIdentityPoolUsageResponse(d: json.Doc, id: u32) -> DescribeIdentityPoolUsageResponse {
+private fn jd_DescribeIdentityPoolUsageResponse(d: json.Doc, id: u32) -> DescribeIdentityPoolUsageResponse {
     DescribeIdentityPoolUsageResponse(
         match codec.member(d, id, "IdentityPoolUsage") { Some(n) => Some(jd_IdentityPoolUsage(d, n)), None => None }
     )
 }
 
-fn js_DescribeIdentityUsageRequest(inout w: json.Writer, v: DescribeIdentityUsageRequest) {
+private fn js_DescribeIdentityUsageRequest(inout w: json.Writer, v: DescribeIdentityUsageRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_IdentityUsage(d: json.Doc, id: u32) -> IdentityUsage {
+private fn jd_IdentityUsage(d: json.Doc, id: u32) -> IdentityUsage {
     IdentityUsage(
         match codec.member(d, id, "IdentityId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "IdentityPoolId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -423,18 +423,18 @@ fn jd_IdentityUsage(d: json.Doc, id: u32) -> IdentityUsage {
     )
 }
 
-fn jd_DescribeIdentityUsageResponse(d: json.Doc, id: u32) -> DescribeIdentityUsageResponse {
+private fn jd_DescribeIdentityUsageResponse(d: json.Doc, id: u32) -> DescribeIdentityUsageResponse {
     DescribeIdentityUsageResponse(
         match codec.member(d, id, "IdentityUsage") { Some(n) => Some(jd_IdentityUsage(d, n)), None => None }
     )
 }
 
-fn js_GetBulkPublishDetailsRequest(inout w: json.Writer, v: GetBulkPublishDetailsRequest) {
+private fn js_GetBulkPublishDetailsRequest(inout w: json.Writer, v: GetBulkPublishDetailsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetBulkPublishDetailsResponse(d: json.Doc, id: u32) -> GetBulkPublishDetailsResponse {
+private fn jd_GetBulkPublishDetailsResponse(d: json.Doc, id: u32) -> GetBulkPublishDetailsResponse {
     GetBulkPublishDetailsResponse(
         match codec.member(d, id, "IdentityPoolId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "BulkPublishStartTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -444,12 +444,12 @@ fn jd_GetBulkPublishDetailsResponse(d: json.Doc, id: u32) -> GetBulkPublishDetai
     )
 }
 
-fn js_GetCognitoEventsRequest(inout w: json.Writer, v: GetCognitoEventsRequest) {
+private fn js_GetCognitoEventsRequest(inout w: json.Writer, v: GetCognitoEventsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CEvents(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CEvents(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -458,7 +458,7 @@ fn js_CEvents(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CEvents(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CEvents(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -470,18 +470,18 @@ fn jd_CEvents(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_GetCognitoEventsResponse(d: json.Doc, id: u32) -> GetCognitoEventsResponse {
+private fn jd_GetCognitoEventsResponse(d: json.Doc, id: u32) -> GetCognitoEventsResponse {
     GetCognitoEventsResponse(
         match codec.member(d, id, "Events") { Some(n) => Some(jd_CEvents(d, n)), None => None }
     )
 }
 
-fn js_GetIdentityPoolConfigurationRequest(inout w: json.Writer, v: GetIdentityPoolConfigurationRequest) {
+private fn js_GetIdentityPoolConfigurationRequest(inout w: json.Writer, v: GetIdentityPoolConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CApplicationArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CApplicationArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -489,7 +489,7 @@ fn js_CApplicationArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CApplicationArnList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CApplicationArnList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -498,7 +498,7 @@ fn jd_CApplicationArnList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_PushSync(inout w: json.Writer, v: PushSync) {
+private fn js_PushSync(inout w: json.Writer, v: PushSync) {
     w.begin_object()
     match v.application_arns {
         Some(x) => {
@@ -517,14 +517,14 @@ fn js_PushSync(inout w: json.Writer, v: PushSync) {
     w.end_object()
 }
 
-fn jd_PushSync(d: json.Doc, id: u32) -> PushSync {
+private fn jd_PushSync(d: json.Doc, id: u32) -> PushSync {
     PushSync(
         match codec.member(d, id, "ApplicationArns") { Some(n) => Some(jd_CApplicationArnList(d, n)), None => None },
         match codec.member(d, id, "RoleArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CognitoStreams(inout w: json.Writer, v: CognitoStreams) {
+private fn js_CognitoStreams(inout w: json.Writer, v: CognitoStreams) {
     w.begin_object()
     match v.stream_name {
         Some(x) => {
@@ -550,7 +550,7 @@ fn js_CognitoStreams(inout w: json.Writer, v: CognitoStreams) {
     w.end_object()
 }
 
-fn jd_CognitoStreams(d: json.Doc, id: u32) -> CognitoStreams {
+private fn jd_CognitoStreams(d: json.Doc, id: u32) -> CognitoStreams {
     CognitoStreams(
         match codec.member(d, id, "StreamName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "RoleArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -558,7 +558,7 @@ fn jd_CognitoStreams(d: json.Doc, id: u32) -> CognitoStreams {
     )
 }
 
-fn jd_GetIdentityPoolConfigurationResponse(d: json.Doc, id: u32) -> GetIdentityPoolConfigurationResponse {
+private fn jd_GetIdentityPoolConfigurationResponse(d: json.Doc, id: u32) -> GetIdentityPoolConfigurationResponse {
     GetIdentityPoolConfigurationResponse(
         match codec.member(d, id, "IdentityPoolId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "PushSync") { Some(n) => Some(jd_PushSync(d, n)), None => None },
@@ -566,12 +566,12 @@ fn jd_GetIdentityPoolConfigurationResponse(d: json.Doc, id: u32) -> GetIdentityP
     )
 }
 
-fn js_ListDatasetsRequest(inout w: json.Writer, v: ListDatasetsRequest) {
+private fn js_ListDatasetsRequest(inout w: json.Writer, v: ListDatasetsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CDatasetList(d: json.Doc, id: u32) -> List[Dataset] {
+private fn jd_CDatasetList(d: json.Doc, id: u32) -> List[Dataset] {
     let mut out: List[Dataset] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -580,7 +580,7 @@ fn jd_CDatasetList(d: json.Doc, id: u32) -> List[Dataset] {
     out
 }
 
-fn jd_ListDatasetsResponse(d: json.Doc, id: u32) -> ListDatasetsResponse {
+private fn jd_ListDatasetsResponse(d: json.Doc, id: u32) -> ListDatasetsResponse {
     ListDatasetsResponse(
         match codec.member(d, id, "Datasets") { Some(n) => Some(jd_CDatasetList(d, n)), None => None },
         match codec.member(d, id, "Count") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -588,12 +588,12 @@ fn jd_ListDatasetsResponse(d: json.Doc, id: u32) -> ListDatasetsResponse {
     )
 }
 
-fn js_ListIdentityPoolUsageRequest(inout w: json.Writer, v: ListIdentityPoolUsageRequest) {
+private fn js_ListIdentityPoolUsageRequest(inout w: json.Writer, v: ListIdentityPoolUsageRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CIdentityPoolUsageList(d: json.Doc, id: u32) -> List[IdentityPoolUsage] {
+private fn jd_CIdentityPoolUsageList(d: json.Doc, id: u32) -> List[IdentityPoolUsage] {
     let mut out: List[IdentityPoolUsage] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -602,7 +602,7 @@ fn jd_CIdentityPoolUsageList(d: json.Doc, id: u32) -> List[IdentityPoolUsage] {
     out
 }
 
-fn jd_ListIdentityPoolUsageResponse(d: json.Doc, id: u32) -> ListIdentityPoolUsageResponse {
+private fn jd_ListIdentityPoolUsageResponse(d: json.Doc, id: u32) -> ListIdentityPoolUsageResponse {
     ListIdentityPoolUsageResponse(
         match codec.member(d, id, "IdentityPoolUsages") { Some(n) => Some(jd_CIdentityPoolUsageList(d, n)), None => None },
         match codec.member(d, id, "MaxResults") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -611,12 +611,12 @@ fn jd_ListIdentityPoolUsageResponse(d: json.Doc, id: u32) -> ListIdentityPoolUsa
     )
 }
 
-fn js_ListRecordsRequest(inout w: json.Writer, v: ListRecordsRequest) {
+private fn js_ListRecordsRequest(inout w: json.Writer, v: ListRecordsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Record(d: json.Doc, id: u32) -> Record {
+private fn jd_Record(d: json.Doc, id: u32) -> Record {
     Record(
         match codec.member(d, id, "Key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Value") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -627,7 +627,7 @@ fn jd_Record(d: json.Doc, id: u32) -> Record {
     )
 }
 
-fn jd_CRecordList(d: json.Doc, id: u32) -> List[Record] {
+private fn jd_CRecordList(d: json.Doc, id: u32) -> List[Record] {
     let mut out: List[Record] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -636,7 +636,7 @@ fn jd_CRecordList(d: json.Doc, id: u32) -> List[Record] {
     out
 }
 
-fn jd_CMergedDatasetNameList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CMergedDatasetNameList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -645,7 +645,7 @@ fn jd_CMergedDatasetNameList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_ListRecordsResponse(d: json.Doc, id: u32) -> ListRecordsResponse {
+private fn jd_ListRecordsResponse(d: json.Doc, id: u32) -> ListRecordsResponse {
     ListRecordsResponse(
         match codec.member(d, id, "Records") { Some(n) => Some(jd_CRecordList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -659,7 +659,7 @@ fn jd_ListRecordsResponse(d: json.Doc, id: u32) -> ListRecordsResponse {
     )
 }
 
-fn js_RegisterDeviceRequest(inout w: json.Writer, v: RegisterDeviceRequest) {
+private fn js_RegisterDeviceRequest(inout w: json.Writer, v: RegisterDeviceRequest) {
     w.begin_object()
     w.key(sys.lit("Platform"))
     w.string(v.platform.bytes())
@@ -668,20 +668,20 @@ fn js_RegisterDeviceRequest(inout w: json.Writer, v: RegisterDeviceRequest) {
     w.end_object()
 }
 
-fn jd_RegisterDeviceResponse(d: json.Doc, id: u32) -> RegisterDeviceResponse {
+private fn jd_RegisterDeviceResponse(d: json.Doc, id: u32) -> RegisterDeviceResponse {
     RegisterDeviceResponse(
         match codec.member(d, id, "DeviceId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_SetCognitoEventsRequest(inout w: json.Writer, v: SetCognitoEventsRequest) {
+private fn js_SetCognitoEventsRequest(inout w: json.Writer, v: SetCognitoEventsRequest) {
     w.begin_object()
     w.key(sys.lit("Events"))
     js_CEvents(inout w, v.events)
     w.end_object()
 }
 
-fn js_SetIdentityPoolConfigurationRequest(inout w: json.Writer, v: SetIdentityPoolConfigurationRequest) {
+private fn js_SetIdentityPoolConfigurationRequest(inout w: json.Writer, v: SetIdentityPoolConfigurationRequest) {
     w.begin_object()
     match v.push_sync {
         Some(x) => {
@@ -700,7 +700,7 @@ fn js_SetIdentityPoolConfigurationRequest(inout w: json.Writer, v: SetIdentityPo
     w.end_object()
 }
 
-fn jd_SetIdentityPoolConfigurationResponse(d: json.Doc, id: u32) -> SetIdentityPoolConfigurationResponse {
+private fn jd_SetIdentityPoolConfigurationResponse(d: json.Doc, id: u32) -> SetIdentityPoolConfigurationResponse {
     SetIdentityPoolConfigurationResponse(
         match codec.member(d, id, "IdentityPoolId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "PushSync") { Some(n) => Some(jd_PushSync(d, n)), None => None },
@@ -708,29 +708,29 @@ fn jd_SetIdentityPoolConfigurationResponse(d: json.Doc, id: u32) -> SetIdentityP
     )
 }
 
-fn js_SubscribeToDatasetRequest(inout w: json.Writer, v: SubscribeToDatasetRequest) {
+private fn js_SubscribeToDatasetRequest(inout w: json.Writer, v: SubscribeToDatasetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_SubscribeToDatasetResponse(d: json.Doc, id: u32) -> SubscribeToDatasetResponse {
+private fn jd_SubscribeToDatasetResponse(d: json.Doc, id: u32) -> SubscribeToDatasetResponse {
     SubscribeToDatasetResponse(
         false
     )
 }
 
-fn js_UnsubscribeFromDatasetRequest(inout w: json.Writer, v: UnsubscribeFromDatasetRequest) {
+private fn js_UnsubscribeFromDatasetRequest(inout w: json.Writer, v: UnsubscribeFromDatasetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UnsubscribeFromDatasetResponse(d: json.Doc, id: u32) -> UnsubscribeFromDatasetResponse {
+private fn jd_UnsubscribeFromDatasetResponse(d: json.Doc, id: u32) -> UnsubscribeFromDatasetResponse {
     UnsubscribeFromDatasetResponse(
         false
     )
 }
 
-fn js_RecordPatch(inout w: json.Writer, v: RecordPatch) {
+private fn js_RecordPatch(inout w: json.Writer, v: RecordPatch) {
     w.begin_object()
     w.key(sys.lit("Op"))
     w.string(v.op.bytes())
@@ -755,7 +755,7 @@ fn js_RecordPatch(inout w: json.Writer, v: RecordPatch) {
     w.end_object()
 }
 
-fn js_CRecordPatchList(inout w: json.Writer, v: List[RecordPatch]) {
+private fn js_CRecordPatchList(inout w: json.Writer, v: List[RecordPatch]) {
     w.begin_array()
     for x in v {
         js_RecordPatch(inout w, x)
@@ -763,7 +763,7 @@ fn js_CRecordPatchList(inout w: json.Writer, v: List[RecordPatch]) {
     w.end_array()
 }
 
-fn js_UpdateRecordsRequest(inout w: json.Writer, v: UpdateRecordsRequest) {
+private fn js_UpdateRecordsRequest(inout w: json.Writer, v: UpdateRecordsRequest) {
     w.begin_object()
     match v.device_id {
         Some(x) => {
@@ -784,14 +784,14 @@ fn js_UpdateRecordsRequest(inout w: json.Writer, v: UpdateRecordsRequest) {
     w.end_object()
 }
 
-fn jd_UpdateRecordsResponse(d: json.Doc, id: u32) -> UpdateRecordsResponse {
+private fn jd_UpdateRecordsResponse(d: json.Doc, id: u32) -> UpdateRecordsResponse {
     UpdateRecordsResponse(
         match codec.member(d, id, "Records") { Some(n) => Some(jd_CRecordList(d, n)), None => None }
     )
 }
 
 /// Initiates a bulk publish of all existing datasets for an Identity Pool to the configured stream.
-pub fn bulk_publish(c: Client, input: BulkPublishRequest) -> Result[BulkPublishResponse, client.Error] uses net, io, clock, threads, fs {
+fn bulk_publish(c: Client, input: BulkPublishRequest) -> Result[BulkPublishResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BulkPublish")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -809,7 +809,7 @@ pub fn bulk_publish(c: Client, input: BulkPublishRequest) -> Result[BulkPublishR
 }
 
 /// Deletes the specific dataset.
-pub fn delete_dataset(c: Client, input: DeleteDatasetRequest) -> Result[DeleteDatasetResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_dataset(c: Client, input: DeleteDatasetRequest) -> Result[DeleteDatasetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDataset")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -830,7 +830,7 @@ pub fn delete_dataset(c: Client, input: DeleteDatasetRequest) -> Result[DeleteDa
 }
 
 /// Gets meta data about a dataset by identity and dataset name.
-pub fn describe_dataset(c: Client, input: DescribeDatasetRequest) -> Result[DescribeDatasetResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_dataset(c: Client, input: DescribeDatasetRequest) -> Result[DescribeDatasetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeDataset")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -851,7 +851,7 @@ pub fn describe_dataset(c: Client, input: DescribeDatasetRequest) -> Result[Desc
 }
 
 /// Gets usage details (for example, data storage) about a particular identity pool.
-pub fn describe_identity_pool_usage(c: Client, input: DescribeIdentityPoolUsageRequest) -> Result[DescribeIdentityPoolUsageResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_identity_pool_usage(c: Client, input: DescribeIdentityPoolUsageRequest) -> Result[DescribeIdentityPoolUsageResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeIdentityPoolUsage")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -868,7 +868,7 @@ pub fn describe_identity_pool_usage(c: Client, input: DescribeIdentityPoolUsageR
 }
 
 /// Gets usage information for an identity, including number of datasets and data usage.
-pub fn describe_identity_usage(c: Client, input: DescribeIdentityUsageRequest) -> Result[DescribeIdentityUsageResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_identity_usage(c: Client, input: DescribeIdentityUsageRequest) -> Result[DescribeIdentityUsageResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeIdentityUsage")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -887,7 +887,7 @@ pub fn describe_identity_usage(c: Client, input: DescribeIdentityUsageRequest) -
 }
 
 /// Get the status of the last BulkPublish operation for an identity pool.This API can only be called with developer credentials.
-pub fn get_bulk_publish_details(c: Client, input: GetBulkPublishDetailsRequest) -> Result[GetBulkPublishDetailsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_bulk_publish_details(c: Client, input: GetBulkPublishDetailsRequest) -> Result[GetBulkPublishDetailsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetBulkPublishDetails")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -905,7 +905,7 @@ pub fn get_bulk_publish_details(c: Client, input: GetBulkPublishDetailsRequest) 
 }
 
 /// Gets the events and the corresponding Lambda functions associated with an identity pool.This API can only be called with developer credentials.
-pub fn get_cognito_events(c: Client, input: GetCognitoEventsRequest) -> Result[GetCognitoEventsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_cognito_events(c: Client, input: GetCognitoEventsRequest) -> Result[GetCognitoEventsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCognitoEvents")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -923,7 +923,7 @@ pub fn get_cognito_events(c: Client, input: GetCognitoEventsRequest) -> Result[G
 }
 
 /// Gets the configuration settings of an identity pool.This API can only be called with developer credentials.
-pub fn get_identity_pool_configuration(c: Client, input: GetIdentityPoolConfigurationRequest) -> Result[GetIdentityPoolConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_identity_pool_configuration(c: Client, input: GetIdentityPoolConfigurationRequest) -> Result[GetIdentityPoolConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetIdentityPoolConfiguration")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -941,7 +941,7 @@ pub fn get_identity_pool_configuration(c: Client, input: GetIdentityPoolConfigur
 }
 
 /// Lists datasets for an identity.
-pub fn list_datasets(c: Client, input: ListDatasetsRequest) -> Result[ListDatasetsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_datasets(c: Client, input: ListDatasetsRequest) -> Result[ListDatasetsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDatasets")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -969,7 +969,7 @@ pub fn list_datasets(c: Client, input: ListDatasetsRequest) -> Result[ListDatase
 }
 
 /// Gets a list of identity pools registered with Cognito.
-pub fn list_identity_pool_usage(c: Client, input: ListIdentityPoolUsageRequest) -> Result[ListIdentityPoolUsageResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_identity_pool_usage(c: Client, input: ListIdentityPoolUsageRequest) -> Result[ListIdentityPoolUsageResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListIdentityPoolUsage")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -993,7 +993,7 @@ pub fn list_identity_pool_usage(c: Client, input: ListIdentityPoolUsageRequest) 
 }
 
 /// Gets paginated records, optionally changed after a particular sync count for a dataset and identity.
-pub fn list_records(c: Client, input: ListRecordsRequest) -> Result[ListRecordsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_records(c: Client, input: ListRecordsRequest) -> Result[ListRecordsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListRecords")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1031,7 +1031,7 @@ pub fn list_records(c: Client, input: ListRecordsRequest) -> Result[ListRecordsR
 }
 
 /// Registers a device to receive push sync notifications.This API can only be called with temporary credentials provided by Cognito Identity.
-pub fn register_device(c: Client, input: RegisterDeviceRequest) -> Result[RegisterDeviceResponse, client.Error] uses net, io, clock, threads, fs {
+fn register_device(c: Client, input: RegisterDeviceRequest) -> Result[RegisterDeviceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RegisterDevice")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1055,7 +1055,7 @@ pub fn register_device(c: Client, input: RegisterDeviceRequest) -> Result[Regist
 }
 
 /// Sets the AWS Lambda function for a given event type for an identity pool.
-pub fn set_cognito_events(c: Client, input: SetCognitoEventsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn set_cognito_events(c: Client, input: SetCognitoEventsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SetCognitoEvents")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1073,7 +1073,7 @@ pub fn set_cognito_events(c: Client, input: SetCognitoEventsRequest) -> Result[(
 }
 
 /// Sets the necessary configuration for push sync.This API can only be called with developer credentials.
-pub fn set_identity_pool_configuration(c: Client, input: SetIdentityPoolConfigurationRequest) -> Result[SetIdentityPoolConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn set_identity_pool_configuration(c: Client, input: SetIdentityPoolConfigurationRequest) -> Result[SetIdentityPoolConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SetIdentityPoolConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1095,7 +1095,7 @@ pub fn set_identity_pool_configuration(c: Client, input: SetIdentityPoolConfigur
 }
 
 /// Subscribes to receive notifications when a dataset is modified by another device.This API can only be called with temporary credentials provided by Cognito Identity.
-pub fn subscribe_to_dataset(c: Client, input: SubscribeToDatasetRequest) -> Result[SubscribeToDatasetResponse, client.Error] uses net, io, clock, threads, fs {
+fn subscribe_to_dataset(c: Client, input: SubscribeToDatasetRequest) -> Result[SubscribeToDatasetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SubscribeToDataset")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1114,7 +1114,7 @@ pub fn subscribe_to_dataset(c: Client, input: SubscribeToDatasetRequest) -> Resu
 }
 
 /// Unsubscribes from receiving notifications when a dataset is modified by another device.This API can only be called with temporary credentials provided by Cognito Identity.
-pub fn unsubscribe_from_dataset(c: Client, input: UnsubscribeFromDatasetRequest) -> Result[UnsubscribeFromDatasetResponse, client.Error] uses net, io, clock, threads, fs {
+fn unsubscribe_from_dataset(c: Client, input: UnsubscribeFromDatasetRequest) -> Result[UnsubscribeFromDatasetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UnsubscribeFromDataset")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1133,7 +1133,7 @@ pub fn unsubscribe_from_dataset(c: Client, input: UnsubscribeFromDatasetRequest)
 }
 
 /// Posts updates to records and adds and deletes records for a dataset and user.
-pub fn update_records(c: Client, input: UpdateRecordsRequest) -> Result[UpdateRecordsResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_records(c: Client, input: UpdateRecordsRequest) -> Result[UpdateRecordsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateRecords")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1161,4 +1161,4 @@ pub fn update_records(c: Client, input: UpdateRecordsRequest) -> Result[UpdateRe
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cognito-sync-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cognito-sync-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cognito-sync.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cognito-sync.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cognito-sync-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cognito-sync-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cognito-sync.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cognito-sync.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

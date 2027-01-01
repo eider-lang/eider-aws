@@ -15,498 +15,498 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Braket client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Braket"), String.from("braket"), client.RestJson1, String.from("2019-09-01"), rules, String.from("Braket"), false)))
 }
 
-pub type CancelJobRequest = { job_arn: String }
+type CancelJobRequest = { job_arn: String }
 
-pub type CancelJobResponse = { job_arn: String, cancellation_status: String }
+type CancelJobResponse = { job_arn: String, cancellation_status: String }
 
-pub type CancelQuantumTaskRequest = { quantum_task_arn: String, client_token: String }
+type CancelQuantumTaskRequest = { quantum_task_arn: String, client_token: String }
 
-pub type CancelQuantumTaskResponse = { quantum_task_arn: String, cancellation_status: String }
+type CancelQuantumTaskResponse = { quantum_task_arn: String, cancellation_status: String }
 
 /// Contains information about algorithm scripts used for the Amazon Braket hybrid job.
-pub type ScriptModeConfig = { entry_point: String, s3_uri: String, compression_type: Option[String] }
+type ScriptModeConfig = { entry_point: String, s3_uri: String, compression_type: Option[String] }
 
 /// The container image used to create an Amazon Braket hybrid job.
-pub type ContainerImage = { uri: String }
+type ContainerImage = { uri: String }
 
 /// Defines the Amazon Braket hybrid job to be created.
-pub type AlgorithmSpecification = { script_mode_config: Option[ScriptModeConfig], container_image: Option[ContainerImage] }
+type AlgorithmSpecification = { script_mode_config: Option[ScriptModeConfig], container_image: Option[ContainerImage] }
 
 /// Information about the Amazon S3 storage used by the Amazon Braket hybrid job.
-pub type S3DataSource = { s3_uri: String }
+type S3DataSource = { s3_uri: String }
 
 /// Information about the source of the input data used by the Amazon Braket hybrid job.
-pub type DataSource = { s3_data_source: S3DataSource }
+type DataSource = { s3_data_source: S3DataSource }
 
 /// A list of parameters that specify the input channels, type of input data, and where it is located.
-pub type InputFileConfig = { channel_name: String, content_type: Option[String], data_source: DataSource }
+type InputFileConfig = { channel_name: String, content_type: Option[String], data_source: DataSource }
 
 /// Specifies the path to the S3 location where you want to store hybrid job artifacts and the encryption key used to store them.
-pub type JobOutputDataConfig = { kms_key_id: Option[String], s3_path: String }
+type JobOutputDataConfig = { kms_key_id: Option[String], s3_path: String }
 
 /// Contains information about the output locations for hybrid job checkpoint data.
-pub type JobCheckpointConfig = { local_path: Option[String], s3_uri: String }
+type JobCheckpointConfig = { local_path: Option[String], s3_uri: String }
 
 /// Specifies limits for how long an Amazon Braket hybrid job can run.
-pub type JobStoppingCondition = { max_runtime_in_seconds: Option[i32] }
+type JobStoppingCondition = { max_runtime_in_seconds: Option[i32] }
 
 /// Configures the resource instances to use while running the Amazon Braket hybrid job on Amazon Braket.
-pub type InstanceConfig = { instance_type: String, volume_size_in_gb: i32, instance_count: Option[i32] }
+type InstanceConfig = { instance_type: String, volume_size_in_gb: i32, instance_count: Option[i32] }
 
 /// Configures the primary device used to create and run an Amazon Braket hybrid job.
-pub type DeviceConfig = { device: String }
+type DeviceConfig = { device: String }
 
 /// The Amazon Braket resource and the association type.
-pub type Association = { arn: String, type_: String }
+type Association = { arn: String, type_: String }
 
-pub type CreateJobRequest = { client_token: String, algorithm_specification: AlgorithmSpecification, input_data_config: Option[List[InputFileConfig]], output_data_config: JobOutputDataConfig, checkpoint_config: Option[JobCheckpointConfig], job_name: String, role_arn: String, stopping_condition: Option[JobStoppingCondition], instance_config: InstanceConfig, hyper_parameters: Option[Map[String, String]], device_config: DeviceConfig, tags: Option[Map[String, String]], associations: Option[List[Association]] }
+type CreateJobRequest = { client_token: String, algorithm_specification: AlgorithmSpecification, input_data_config: Option[List[InputFileConfig]], output_data_config: JobOutputDataConfig, checkpoint_config: Option[JobCheckpointConfig], job_name: String, role_arn: String, stopping_condition: Option[JobStoppingCondition], instance_config: InstanceConfig, hyper_parameters: Option[Map[String, String]], device_config: DeviceConfig, tags: Option[Map[String, String]], associations: Option[List[Association]] }
 
-pub type CreateJobResponse = { job_arn: String }
+type CreateJobResponse = { job_arn: String }
 
 /// Enabled experimental capabilities for quantum hardware.
-pub type ExperimentalCapabilities = | ExperimentalCapabilities_enabled(v: String) | ExperimentalCapabilities_Unknown(name: String)
+type ExperimentalCapabilities = | ExperimentalCapabilities_enabled(v: String) | ExperimentalCapabilities_Unknown(name: String)
 
-pub type CreateQuantumTaskRequest = { client_token: String, device_arn: String, device_parameters: Option[String], shots: i64, output_s3_bucket: String, output_s3_key_prefix: String, action: String, tags: Option[Map[String, String]], job_token: Option[String], associations: Option[List[Association]], experimental_capabilities: Option[ExperimentalCapabilities] }
+type CreateQuantumTaskRequest = { client_token: String, device_arn: String, device_parameters: Option[String], shots: i64, output_s3_bucket: String, output_s3_key_prefix: String, action: String, tags: Option[Map[String, String]], job_token: Option[String], associations: Option[List[Association]], experimental_capabilities: Option[ExperimentalCapabilities] }
 
-pub type CreateQuantumTaskResponse = { quantum_task_arn: String }
+type CreateQuantumTaskResponse = { quantum_task_arn: String }
 
 /// Defines a time range for spending limits, specifying when the limit is active.
-pub type TimePeriod = { start_at: time.Timestamp, end_at: time.Timestamp }
+type TimePeriod = { start_at: time.Timestamp, end_at: time.Timestamp }
 
-pub type CreateSpendingLimitRequest = { client_token: String, device_arn: String, spending_limit: String, time_period: Option[TimePeriod], tags: Option[Map[String, String]] }
+type CreateSpendingLimitRequest = { client_token: String, device_arn: String, spending_limit: String, time_period: Option[TimePeriod], tags: Option[Map[String, String]] }
 
-pub type CreateSpendingLimitResponse = { spending_limit_arn: String }
+type CreateSpendingLimitResponse = { spending_limit_arn: String }
 
-pub type DeleteSpendingLimitRequest = { spending_limit_arn: String }
+type DeleteSpendingLimitRequest = { spending_limit_arn: String }
 
-pub type DeleteSpendingLimitResponse = { unused_: bool }
+type DeleteSpendingLimitResponse = { unused_: bool }
 
-pub type GetDeviceRequest = { device_arn: String }
+type GetDeviceRequest = { device_arn: String }
 
 /// Provides information about the reason for the current status of a device.
-pub type DeviceStatusReason = { reason: String, started_at: Option[time.Timestamp], estimated_end_at: Option[time.Timestamp], updated_at: time.Timestamp }
+type DeviceStatusReason = { reason: String, started_at: Option[time.Timestamp], estimated_end_at: Option[time.Timestamp], updated_at: time.Timestamp }
 
 /// Information about quantum tasks and hybrid jobs queued on a device.
-pub type DeviceQueueInfo = { queue: String, queue_size: String, queue_priority: Option[String] }
+type DeviceQueueInfo = { queue: String, queue_size: String, queue_priority: Option[String] }
 
-pub type GetDeviceResponse = { device_arn: String, device_name: String, provider_name: String, device_type: String, device_status: String, device_status_reason: Option[DeviceStatusReason], device_capabilities: String, device_queue_info: Option[List[DeviceQueueInfo]] }
+type GetDeviceResponse = { device_arn: String, device_name: String, provider_name: String, device_type: String, device_status: String, device_status_reason: Option[DeviceStatusReason], device_capabilities: String, device_queue_info: Option[List[DeviceQueueInfo]] }
 
-pub type GetJobRequest = { job_arn: String, additional_attribute_names: Option[List[String]] }
+type GetJobRequest = { job_arn: String, additional_attribute_names: Option[List[String]] }
 
 /// Details about the type and time events that occurred related to the Amazon Braket hybrid job.
-pub type JobEventDetails = { event_type: Option[String], time_of_event: Option[time.Timestamp], message: Option[String] }
+type JobEventDetails = { event_type: Option[String], time_of_event: Option[time.Timestamp], message: Option[String] }
 
 /// Information about the queue for a specified hybrid job.
-pub type HybridJobQueueInfo = { queue: String, position: String, message: Option[String] }
+type HybridJobQueueInfo = { queue: String, position: String, message: Option[String] }
 
-pub type GetJobResponse = { status: String, job_arn: String, role_arn: String, failure_reason: Option[String], job_name: String, hyper_parameters: Option[Map[String, String]], input_data_config: Option[List[InputFileConfig]], output_data_config: JobOutputDataConfig, stopping_condition: Option[JobStoppingCondition], checkpoint_config: Option[JobCheckpointConfig], algorithm_specification: AlgorithmSpecification, instance_config: InstanceConfig, created_at: time.Timestamp, started_at: Option[time.Timestamp], ended_at: Option[time.Timestamp], billable_duration: Option[i32], device_config: Option[DeviceConfig], events: Option[List[JobEventDetails]], tags: Option[Map[String, String]], queue_info: Option[HybridJobQueueInfo], associations: Option[List[Association]] }
+type GetJobResponse = { status: String, job_arn: String, role_arn: String, failure_reason: Option[String], job_name: String, hyper_parameters: Option[Map[String, String]], input_data_config: Option[List[InputFileConfig]], output_data_config: JobOutputDataConfig, stopping_condition: Option[JobStoppingCondition], checkpoint_config: Option[JobCheckpointConfig], algorithm_specification: AlgorithmSpecification, instance_config: InstanceConfig, created_at: time.Timestamp, started_at: Option[time.Timestamp], ended_at: Option[time.Timestamp], billable_duration: Option[i32], device_config: Option[DeviceConfig], events: Option[List[JobEventDetails]], tags: Option[Map[String, String]], queue_info: Option[HybridJobQueueInfo], associations: Option[List[Association]] }
 
-pub type GetQuantumTaskRequest = { quantum_task_arn: String, additional_attribute_names: Option[List[String]] }
+type GetQuantumTaskRequest = { quantum_task_arn: String, additional_attribute_names: Option[List[String]] }
 
 /// The queue information for the specified quantum task.
-pub type QuantumTaskQueueInfo = { queue: String, position: String, queue_priority: Option[String], message: Option[String] }
+type QuantumTaskQueueInfo = { queue: String, position: String, queue_priority: Option[String], message: Option[String] }
 
 /// Contains metadata about the quantum task action, including the action type and program statistics.
-pub type ActionMetadata = { action_type: String, program_count: Option[i64], executable_count: Option[i64] }
+type ActionMetadata = { action_type: String, program_count: Option[i64], executable_count: Option[i64] }
 
-pub type GetQuantumTaskResponse = { quantum_task_arn: String, status: String, failure_reason: Option[String], device_arn: String, device_parameters: String, shots: i64, output_s3_bucket: String, output_s3_directory: String, created_at: time.Timestamp, ended_at: Option[time.Timestamp], tags: Option[Map[String, String]], job_arn: Option[String], queue_info: Option[QuantumTaskQueueInfo], associations: Option[List[Association]], num_successful_shots: Option[i64], action_metadata: Option[ActionMetadata], experimental_capabilities: Option[ExperimentalCapabilities] }
+type GetQuantumTaskResponse = { quantum_task_arn: String, status: String, failure_reason: Option[String], device_arn: String, device_parameters: String, shots: i64, output_s3_bucket: String, output_s3_directory: String, created_at: time.Timestamp, ended_at: Option[time.Timestamp], tags: Option[Map[String, String]], job_arn: Option[String], queue_info: Option[QuantumTaskQueueInfo], associations: Option[List[Association]], num_successful_shots: Option[i64], action_metadata: Option[ActionMetadata], experimental_capabilities: Option[ExperimentalCapabilities] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
 /// The filter used to search for devices.
-pub type SearchDevicesFilter = { name: String, values: List[String] }
+type SearchDevicesFilter = { name: String, values: List[String] }
 
-pub type SearchDevicesRequest = { next_token: Option[String], max_results: Option[i32], filters: List[SearchDevicesFilter] }
+type SearchDevicesRequest = { next_token: Option[String], max_results: Option[i32], filters: List[SearchDevicesFilter] }
 
 /// Includes information about the device.
-pub type DeviceSummary = { device_arn: String, device_name: String, provider_name: String, device_type: String, device_status: String }
+type DeviceSummary = { device_arn: String, device_name: String, provider_name: String, device_type: String, device_status: String }
 
-pub type SearchDevicesResponse = { devices: List[DeviceSummary], next_token: Option[String] }
+type SearchDevicesResponse = { devices: List[DeviceSummary], next_token: Option[String] }
 
 /// A filter used to search for Amazon Braket hybrid jobs.
-pub type SearchJobsFilter = { name: String, values: List[String], operator: String }
+type SearchJobsFilter = { name: String, values: List[String], operator: String }
 
-pub type SearchJobsRequest = { next_token: Option[String], max_results: Option[i32], filters: List[SearchJobsFilter] }
+type SearchJobsRequest = { next_token: Option[String], max_results: Option[i32], filters: List[SearchJobsFilter] }
 
 /// Provides summary information about an Amazon Braket hybrid job.
-pub type JobSummary = { status: String, job_arn: String, job_name: String, device: String, created_at: time.Timestamp, started_at: Option[time.Timestamp], ended_at: Option[time.Timestamp], tags: Option[Map[String, String]] }
+type JobSummary = { status: String, job_arn: String, job_name: String, device: String, created_at: time.Timestamp, started_at: Option[time.Timestamp], ended_at: Option[time.Timestamp], tags: Option[Map[String, String]] }
 
-pub type SearchJobsResponse = { jobs: List[JobSummary], next_token: Option[String] }
+type SearchJobsResponse = { jobs: List[JobSummary], next_token: Option[String] }
 
 /// A filter used to search for quantum tasks.
-pub type SearchQuantumTasksFilter = { name: String, values: List[String], operator: String }
+type SearchQuantumTasksFilter = { name: String, values: List[String], operator: String }
 
-pub type SearchQuantumTasksRequest = { next_token: Option[String], max_results: Option[i32], filters: List[SearchQuantumTasksFilter] }
+type SearchQuantumTasksRequest = { next_token: Option[String], max_results: Option[i32], filters: List[SearchQuantumTasksFilter] }
 
 /// Includes information about a quantum task.
-pub type QuantumTaskSummary = { quantum_task_arn: String, status: String, device_arn: String, shots: i64, output_s3_bucket: String, output_s3_directory: String, created_at: time.Timestamp, ended_at: Option[time.Timestamp], tags: Option[Map[String, String]] }
+type QuantumTaskSummary = { quantum_task_arn: String, status: String, device_arn: String, shots: i64, output_s3_bucket: String, output_s3_directory: String, created_at: time.Timestamp, ended_at: Option[time.Timestamp], tags: Option[Map[String, String]] }
 
-pub type SearchQuantumTasksResponse = { quantum_tasks: List[QuantumTaskSummary], next_token: Option[String] }
+type SearchQuantumTasksResponse = { quantum_tasks: List[QuantumTaskSummary], next_token: Option[String] }
 
 /// Specifies filter criteria for searching spending limits.
-pub type SearchSpendingLimitsFilter = { name: String, values: List[String], operator: String }
+type SearchSpendingLimitsFilter = { name: String, values: List[String], operator: String }
 
-pub type SearchSpendingLimitsRequest = { next_token: Option[String], max_results: Option[i32], filters: Option[List[SearchSpendingLimitsFilter]] }
+type SearchSpendingLimitsRequest = { next_token: Option[String], max_results: Option[i32], filters: Option[List[SearchSpendingLimitsFilter]] }
 
 /// Contains summary information about a spending limit, including current spending status and configuration details.
-pub type SpendingLimitSummary = { spending_limit_arn: String, device_arn: String, time_period: TimePeriod, spending_limit: String, queued_spend: String, total_spend: String, created_at: time.Timestamp, updated_at: time.Timestamp, tags: Option[Map[String, String]] }
+type SpendingLimitSummary = { spending_limit_arn: String, device_arn: String, time_period: TimePeriod, spending_limit: String, queued_spend: String, total_spend: String, created_at: time.Timestamp, updated_at: time.Timestamp, tags: Option[Map[String, String]] }
 
-pub type SearchSpendingLimitsResponse = { spending_limits: List[SpendingLimitSummary], next_token: Option[String] }
+type SearchSpendingLimitsResponse = { spending_limits: List[SpendingLimitSummary], next_token: Option[String] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateSpendingLimitRequest = { spending_limit_arn: String, client_token: String, spending_limit: Option[String], time_period: Option[TimePeriod] }
+type UpdateSpendingLimitRequest = { spending_limit_arn: String, client_token: String, spending_limit: Option[String], time_period: Option[TimePeriod] }
 
-pub type UpdateSpendingLimitResponse = { unused_: bool }
+type UpdateSpendingLimitResponse = { unused_: bool }
 
 /// A CancelJobRequest with its required members, the others unset.
-pub fn new_cancel_job_request(job_arn: String) -> CancelJobRequest { CancelJobRequest(job_arn) }
+fn new_cancel_job_request(job_arn: String) -> CancelJobRequest { CancelJobRequest(job_arn) }
 
-fn zero_CancelJobRequest() -> CancelJobRequest { CancelJobRequest(String.from("")) }
+private fn zero_CancelJobRequest() -> CancelJobRequest { CancelJobRequest(String.from("")) }
 
 /// A CancelJobResponse with its required members, the others unset.
-pub fn new_cancel_job_response(job_arn: String, cancellation_status: String) -> CancelJobResponse { CancelJobResponse(job_arn, cancellation_status) }
+fn new_cancel_job_response(job_arn: String, cancellation_status: String) -> CancelJobResponse { CancelJobResponse(job_arn, cancellation_status) }
 
-fn zero_CancelJobResponse() -> CancelJobResponse { CancelJobResponse(String.from(""), String.from("")) }
+private fn zero_CancelJobResponse() -> CancelJobResponse { CancelJobResponse(String.from(""), String.from("")) }
 
 /// A CancelQuantumTaskRequest with its required members, the others unset.
-pub fn new_cancel_quantum_task_request(quantum_task_arn: String, client_token: String) -> CancelQuantumTaskRequest { CancelQuantumTaskRequest(quantum_task_arn, client_token) }
+fn new_cancel_quantum_task_request(quantum_task_arn: String, client_token: String) -> CancelQuantumTaskRequest { CancelQuantumTaskRequest(quantum_task_arn, client_token) }
 
-fn zero_CancelQuantumTaskRequest() -> CancelQuantumTaskRequest { CancelQuantumTaskRequest(String.from(""), String.from("")) }
+private fn zero_CancelQuantumTaskRequest() -> CancelQuantumTaskRequest { CancelQuantumTaskRequest(String.from(""), String.from("")) }
 
 /// A CancelQuantumTaskResponse with its required members, the others unset.
-pub fn new_cancel_quantum_task_response(quantum_task_arn: String, cancellation_status: String) -> CancelQuantumTaskResponse { CancelQuantumTaskResponse(quantum_task_arn, cancellation_status) }
+fn new_cancel_quantum_task_response(quantum_task_arn: String, cancellation_status: String) -> CancelQuantumTaskResponse { CancelQuantumTaskResponse(quantum_task_arn, cancellation_status) }
 
-fn zero_CancelQuantumTaskResponse() -> CancelQuantumTaskResponse { CancelQuantumTaskResponse(String.from(""), String.from("")) }
+private fn zero_CancelQuantumTaskResponse() -> CancelQuantumTaskResponse { CancelQuantumTaskResponse(String.from(""), String.from("")) }
 
 /// A ScriptModeConfig with its required members, the others unset.
-pub fn new_script_mode_config(entry_point: String, s3_uri: String) -> ScriptModeConfig { ScriptModeConfig(entry_point, s3_uri, None) }
+fn new_script_mode_config(entry_point: String, s3_uri: String) -> ScriptModeConfig { ScriptModeConfig(entry_point, s3_uri, None) }
 
-fn zero_ScriptModeConfig() -> ScriptModeConfig { ScriptModeConfig(String.from(""), String.from(""), None) }
+private fn zero_ScriptModeConfig() -> ScriptModeConfig { ScriptModeConfig(String.from(""), String.from(""), None) }
 
 /// A ContainerImage with its required members, the others unset.
-pub fn new_container_image(uri: String) -> ContainerImage { ContainerImage(uri) }
+fn new_container_image(uri: String) -> ContainerImage { ContainerImage(uri) }
 
-fn zero_ContainerImage() -> ContainerImage { ContainerImage(String.from("")) }
+private fn zero_ContainerImage() -> ContainerImage { ContainerImage(String.from("")) }
 
 /// A AlgorithmSpecification with its required members, the others unset.
-pub fn new_algorithm_specification() -> AlgorithmSpecification { AlgorithmSpecification(None, None) }
+fn new_algorithm_specification() -> AlgorithmSpecification { AlgorithmSpecification(None, None) }
 
-fn zero_AlgorithmSpecification() -> AlgorithmSpecification { AlgorithmSpecification(None, None) }
+private fn zero_AlgorithmSpecification() -> AlgorithmSpecification { AlgorithmSpecification(None, None) }
 
 /// A S3DataSource with its required members, the others unset.
-pub fn new_s3_data_source(s3_uri: String) -> S3DataSource { S3DataSource(s3_uri) }
+fn new_s3_data_source(s3_uri: String) -> S3DataSource { S3DataSource(s3_uri) }
 
-fn zero_S3DataSource() -> S3DataSource { S3DataSource(String.from("")) }
+private fn zero_S3DataSource() -> S3DataSource { S3DataSource(String.from("")) }
 
 /// A DataSource with its required members, the others unset.
-pub fn new_data_source(s3_data_source: S3DataSource) -> DataSource { DataSource(s3_data_source) }
+fn new_data_source(s3_data_source: S3DataSource) -> DataSource { DataSource(s3_data_source) }
 
-fn zero_DataSource() -> DataSource { DataSource(zero_S3DataSource()) }
+private fn zero_DataSource() -> DataSource { DataSource(zero_S3DataSource()) }
 
 /// A InputFileConfig with its required members, the others unset.
-pub fn new_input_file_config(channel_name: String, data_source: DataSource) -> InputFileConfig { InputFileConfig(channel_name, None, data_source) }
+fn new_input_file_config(channel_name: String, data_source: DataSource) -> InputFileConfig { InputFileConfig(channel_name, None, data_source) }
 
-fn zero_InputFileConfig() -> InputFileConfig { InputFileConfig(String.from(""), None, zero_DataSource()) }
+private fn zero_InputFileConfig() -> InputFileConfig { InputFileConfig(String.from(""), None, zero_DataSource()) }
 
 /// A JobOutputDataConfig with its required members, the others unset.
-pub fn new_job_output_data_config(s3_path: String) -> JobOutputDataConfig { JobOutputDataConfig(None, s3_path) }
+fn new_job_output_data_config(s3_path: String) -> JobOutputDataConfig { JobOutputDataConfig(None, s3_path) }
 
-fn zero_JobOutputDataConfig() -> JobOutputDataConfig { JobOutputDataConfig(None, String.from("")) }
+private fn zero_JobOutputDataConfig() -> JobOutputDataConfig { JobOutputDataConfig(None, String.from("")) }
 
 /// A JobCheckpointConfig with its required members, the others unset.
-pub fn new_job_checkpoint_config(s3_uri: String) -> JobCheckpointConfig { JobCheckpointConfig(None, s3_uri) }
+fn new_job_checkpoint_config(s3_uri: String) -> JobCheckpointConfig { JobCheckpointConfig(None, s3_uri) }
 
-fn zero_JobCheckpointConfig() -> JobCheckpointConfig { JobCheckpointConfig(None, String.from("")) }
+private fn zero_JobCheckpointConfig() -> JobCheckpointConfig { JobCheckpointConfig(None, String.from("")) }
 
 /// A JobStoppingCondition with its required members, the others unset.
-pub fn new_job_stopping_condition() -> JobStoppingCondition { JobStoppingCondition(None) }
+fn new_job_stopping_condition() -> JobStoppingCondition { JobStoppingCondition(None) }
 
-fn zero_JobStoppingCondition() -> JobStoppingCondition { JobStoppingCondition(None) }
+private fn zero_JobStoppingCondition() -> JobStoppingCondition { JobStoppingCondition(None) }
 
 /// A InstanceConfig with its required members, the others unset.
-pub fn new_instance_config(instance_type: String, volume_size_in_gb: i32) -> InstanceConfig { InstanceConfig(instance_type, volume_size_in_gb, None) }
+fn new_instance_config(instance_type: String, volume_size_in_gb: i32) -> InstanceConfig { InstanceConfig(instance_type, volume_size_in_gb, None) }
 
-fn zero_InstanceConfig() -> InstanceConfig { InstanceConfig(String.from(""), 0, None) }
+private fn zero_InstanceConfig() -> InstanceConfig { InstanceConfig(String.from(""), 0, None) }
 
 /// A DeviceConfig with its required members, the others unset.
-pub fn new_device_config(device: String) -> DeviceConfig { DeviceConfig(device) }
+fn new_device_config(device: String) -> DeviceConfig { DeviceConfig(device) }
 
-fn zero_DeviceConfig() -> DeviceConfig { DeviceConfig(String.from("")) }
+private fn zero_DeviceConfig() -> DeviceConfig { DeviceConfig(String.from("")) }
 
 /// A Association with its required members, the others unset.
-pub fn new_association(arn: String, type_: String) -> Association { Association(arn, type_) }
+fn new_association(arn: String, type_: String) -> Association { Association(arn, type_) }
 
-fn zero_Association() -> Association { Association(String.from(""), String.from("")) }
+private fn zero_Association() -> Association { Association(String.from(""), String.from("")) }
 
 /// A CreateJobRequest with its required members, the others unset.
-pub fn new_create_job_request(client_token: String, algorithm_specification: AlgorithmSpecification, output_data_config: JobOutputDataConfig, job_name: String, role_arn: String, instance_config: InstanceConfig, device_config: DeviceConfig) -> CreateJobRequest { CreateJobRequest(client_token, algorithm_specification, None, output_data_config, None, job_name, role_arn, None, instance_config, None, device_config, None, None) }
+fn new_create_job_request(client_token: String, algorithm_specification: AlgorithmSpecification, output_data_config: JobOutputDataConfig, job_name: String, role_arn: String, instance_config: InstanceConfig, device_config: DeviceConfig) -> CreateJobRequest { CreateJobRequest(client_token, algorithm_specification, None, output_data_config, None, job_name, role_arn, None, instance_config, None, device_config, None, None) }
 
-fn zero_CreateJobRequest() -> CreateJobRequest { CreateJobRequest(String.from(""), zero_AlgorithmSpecification(), None, zero_JobOutputDataConfig(), None, String.from(""), String.from(""), None, zero_InstanceConfig(), None, zero_DeviceConfig(), None, None) }
+private fn zero_CreateJobRequest() -> CreateJobRequest { CreateJobRequest(String.from(""), zero_AlgorithmSpecification(), None, zero_JobOutputDataConfig(), None, String.from(""), String.from(""), None, zero_InstanceConfig(), None, zero_DeviceConfig(), None, None) }
 
 /// A CreateJobResponse with its required members, the others unset.
-pub fn new_create_job_response(job_arn: String) -> CreateJobResponse { CreateJobResponse(job_arn) }
+fn new_create_job_response(job_arn: String) -> CreateJobResponse { CreateJobResponse(job_arn) }
 
-fn zero_CreateJobResponse() -> CreateJobResponse { CreateJobResponse(String.from("")) }
+private fn zero_CreateJobResponse() -> CreateJobResponse { CreateJobResponse(String.from("")) }
 
 /// A CreateQuantumTaskRequest with its required members, the others unset.
-pub fn new_create_quantum_task_request(client_token: String, device_arn: String, shots: i64, output_s3_bucket: String, output_s3_key_prefix: String, action: String) -> CreateQuantumTaskRequest { CreateQuantumTaskRequest(client_token, device_arn, None, shots, output_s3_bucket, output_s3_key_prefix, action, None, None, None, None) }
+fn new_create_quantum_task_request(client_token: String, device_arn: String, shots: i64, output_s3_bucket: String, output_s3_key_prefix: String, action: String) -> CreateQuantumTaskRequest { CreateQuantumTaskRequest(client_token, device_arn, None, shots, output_s3_bucket, output_s3_key_prefix, action, None, None, None, None) }
 
-fn zero_CreateQuantumTaskRequest() -> CreateQuantumTaskRequest { CreateQuantumTaskRequest(String.from(""), String.from(""), None, 0, String.from(""), String.from(""), String.from(""), None, None, None, None) }
+private fn zero_CreateQuantumTaskRequest() -> CreateQuantumTaskRequest { CreateQuantumTaskRequest(String.from(""), String.from(""), None, 0, String.from(""), String.from(""), String.from(""), None, None, None, None) }
 
 /// A CreateQuantumTaskResponse with its required members, the others unset.
-pub fn new_create_quantum_task_response(quantum_task_arn: String) -> CreateQuantumTaskResponse { CreateQuantumTaskResponse(quantum_task_arn) }
+fn new_create_quantum_task_response(quantum_task_arn: String) -> CreateQuantumTaskResponse { CreateQuantumTaskResponse(quantum_task_arn) }
 
-fn zero_CreateQuantumTaskResponse() -> CreateQuantumTaskResponse { CreateQuantumTaskResponse(String.from("")) }
+private fn zero_CreateQuantumTaskResponse() -> CreateQuantumTaskResponse { CreateQuantumTaskResponse(String.from("")) }
 
 /// A TimePeriod with its required members, the others unset.
-pub fn new_time_period(start_at: time.Timestamp, end_at: time.Timestamp) -> TimePeriod { TimePeriod(start_at, end_at) }
+fn new_time_period(start_at: time.Timestamp, end_at: time.Timestamp) -> TimePeriod { TimePeriod(start_at, end_at) }
 
-fn zero_TimePeriod() -> TimePeriod { TimePeriod(time.unix(0), time.unix(0)) }
+private fn zero_TimePeriod() -> TimePeriod { TimePeriod(time.unix(0), time.unix(0)) }
 
 /// A CreateSpendingLimitRequest with its required members, the others unset.
-pub fn new_create_spending_limit_request(client_token: String, device_arn: String, spending_limit: String) -> CreateSpendingLimitRequest { CreateSpendingLimitRequest(client_token, device_arn, spending_limit, None, None) }
+fn new_create_spending_limit_request(client_token: String, device_arn: String, spending_limit: String) -> CreateSpendingLimitRequest { CreateSpendingLimitRequest(client_token, device_arn, spending_limit, None, None) }
 
-fn zero_CreateSpendingLimitRequest() -> CreateSpendingLimitRequest { CreateSpendingLimitRequest(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_CreateSpendingLimitRequest() -> CreateSpendingLimitRequest { CreateSpendingLimitRequest(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A CreateSpendingLimitResponse with its required members, the others unset.
-pub fn new_create_spending_limit_response(spending_limit_arn: String) -> CreateSpendingLimitResponse { CreateSpendingLimitResponse(spending_limit_arn) }
+fn new_create_spending_limit_response(spending_limit_arn: String) -> CreateSpendingLimitResponse { CreateSpendingLimitResponse(spending_limit_arn) }
 
-fn zero_CreateSpendingLimitResponse() -> CreateSpendingLimitResponse { CreateSpendingLimitResponse(String.from("")) }
+private fn zero_CreateSpendingLimitResponse() -> CreateSpendingLimitResponse { CreateSpendingLimitResponse(String.from("")) }
 
 /// A DeleteSpendingLimitRequest with its required members, the others unset.
-pub fn new_delete_spending_limit_request(spending_limit_arn: String) -> DeleteSpendingLimitRequest { DeleteSpendingLimitRequest(spending_limit_arn) }
+fn new_delete_spending_limit_request(spending_limit_arn: String) -> DeleteSpendingLimitRequest { DeleteSpendingLimitRequest(spending_limit_arn) }
 
-fn zero_DeleteSpendingLimitRequest() -> DeleteSpendingLimitRequest { DeleteSpendingLimitRequest(String.from("")) }
+private fn zero_DeleteSpendingLimitRequest() -> DeleteSpendingLimitRequest { DeleteSpendingLimitRequest(String.from("")) }
 
 /// A DeleteSpendingLimitResponse with its required members, the others unset.
-pub fn new_delete_spending_limit_response() -> DeleteSpendingLimitResponse { DeleteSpendingLimitResponse(false) }
+fn new_delete_spending_limit_response() -> DeleteSpendingLimitResponse { DeleteSpendingLimitResponse(false) }
 
-fn zero_DeleteSpendingLimitResponse() -> DeleteSpendingLimitResponse { DeleteSpendingLimitResponse(false) }
+private fn zero_DeleteSpendingLimitResponse() -> DeleteSpendingLimitResponse { DeleteSpendingLimitResponse(false) }
 
 /// A GetDeviceRequest with its required members, the others unset.
-pub fn new_get_device_request(device_arn: String) -> GetDeviceRequest { GetDeviceRequest(device_arn) }
+fn new_get_device_request(device_arn: String) -> GetDeviceRequest { GetDeviceRequest(device_arn) }
 
-fn zero_GetDeviceRequest() -> GetDeviceRequest { GetDeviceRequest(String.from("")) }
+private fn zero_GetDeviceRequest() -> GetDeviceRequest { GetDeviceRequest(String.from("")) }
 
 /// A DeviceStatusReason with its required members, the others unset.
-pub fn new_device_status_reason(reason: String, updated_at: time.Timestamp) -> DeviceStatusReason { DeviceStatusReason(reason, None, None, updated_at) }
+fn new_device_status_reason(reason: String, updated_at: time.Timestamp) -> DeviceStatusReason { DeviceStatusReason(reason, None, None, updated_at) }
 
-fn zero_DeviceStatusReason() -> DeviceStatusReason { DeviceStatusReason(String.from(""), None, None, time.unix(0)) }
+private fn zero_DeviceStatusReason() -> DeviceStatusReason { DeviceStatusReason(String.from(""), None, None, time.unix(0)) }
 
 /// A DeviceQueueInfo with its required members, the others unset.
-pub fn new_device_queue_info(queue: String, queue_size: String) -> DeviceQueueInfo { DeviceQueueInfo(queue, queue_size, None) }
+fn new_device_queue_info(queue: String, queue_size: String) -> DeviceQueueInfo { DeviceQueueInfo(queue, queue_size, None) }
 
-fn zero_DeviceQueueInfo() -> DeviceQueueInfo { DeviceQueueInfo(String.from(""), String.from(""), None) }
+private fn zero_DeviceQueueInfo() -> DeviceQueueInfo { DeviceQueueInfo(String.from(""), String.from(""), None) }
 
 /// A GetDeviceResponse with its required members, the others unset.
-pub fn new_get_device_response(device_arn: String, device_name: String, provider_name: String, device_type: String, device_status: String, device_capabilities: String) -> GetDeviceResponse { GetDeviceResponse(device_arn, device_name, provider_name, device_type, device_status, None, device_capabilities, None) }
+fn new_get_device_response(device_arn: String, device_name: String, provider_name: String, device_type: String, device_status: String, device_capabilities: String) -> GetDeviceResponse { GetDeviceResponse(device_arn, device_name, provider_name, device_type, device_status, None, device_capabilities, None) }
 
-fn zero_GetDeviceResponse() -> GetDeviceResponse { GetDeviceResponse(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), None) }
+private fn zero_GetDeviceResponse() -> GetDeviceResponse { GetDeviceResponse(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), None) }
 
 /// A GetJobRequest with its required members, the others unset.
-pub fn new_get_job_request(job_arn: String) -> GetJobRequest { GetJobRequest(job_arn, None) }
+fn new_get_job_request(job_arn: String) -> GetJobRequest { GetJobRequest(job_arn, None) }
 
-fn zero_GetJobRequest() -> GetJobRequest { GetJobRequest(String.from(""), None) }
+private fn zero_GetJobRequest() -> GetJobRequest { GetJobRequest(String.from(""), None) }
 
 /// A JobEventDetails with its required members, the others unset.
-pub fn new_job_event_details() -> JobEventDetails { JobEventDetails(None, None, None) }
+fn new_job_event_details() -> JobEventDetails { JobEventDetails(None, None, None) }
 
-fn zero_JobEventDetails() -> JobEventDetails { JobEventDetails(None, None, None) }
+private fn zero_JobEventDetails() -> JobEventDetails { JobEventDetails(None, None, None) }
 
 /// A HybridJobQueueInfo with its required members, the others unset.
-pub fn new_hybrid_job_queue_info(queue: String, position: String) -> HybridJobQueueInfo { HybridJobQueueInfo(queue, position, None) }
+fn new_hybrid_job_queue_info(queue: String, position: String) -> HybridJobQueueInfo { HybridJobQueueInfo(queue, position, None) }
 
-fn zero_HybridJobQueueInfo() -> HybridJobQueueInfo { HybridJobQueueInfo(String.from(""), String.from(""), None) }
+private fn zero_HybridJobQueueInfo() -> HybridJobQueueInfo { HybridJobQueueInfo(String.from(""), String.from(""), None) }
 
 /// A GetJobResponse with its required members, the others unset.
-pub fn new_get_job_response(status: String, job_arn: String, role_arn: String, job_name: String, output_data_config: JobOutputDataConfig, algorithm_specification: AlgorithmSpecification, instance_config: InstanceConfig, created_at: time.Timestamp) -> GetJobResponse { GetJobResponse(status, job_arn, role_arn, None, job_name, None, None, output_data_config, None, None, algorithm_specification, instance_config, created_at, None, None, None, None, None, None, None, None) }
+fn new_get_job_response(status: String, job_arn: String, role_arn: String, job_name: String, output_data_config: JobOutputDataConfig, algorithm_specification: AlgorithmSpecification, instance_config: InstanceConfig, created_at: time.Timestamp) -> GetJobResponse { GetJobResponse(status, job_arn, role_arn, None, job_name, None, None, output_data_config, None, None, algorithm_specification, instance_config, created_at, None, None, None, None, None, None, None, None) }
 
-fn zero_GetJobResponse() -> GetJobResponse { GetJobResponse(String.from(""), String.from(""), String.from(""), None, String.from(""), None, None, zero_JobOutputDataConfig(), None, None, zero_AlgorithmSpecification(), zero_InstanceConfig(), time.unix(0), None, None, None, None, None, None, None, None) }
+private fn zero_GetJobResponse() -> GetJobResponse { GetJobResponse(String.from(""), String.from(""), String.from(""), None, String.from(""), None, None, zero_JobOutputDataConfig(), None, None, zero_AlgorithmSpecification(), zero_InstanceConfig(), time.unix(0), None, None, None, None, None, None, None, None) }
 
 /// A GetQuantumTaskRequest with its required members, the others unset.
-pub fn new_get_quantum_task_request(quantum_task_arn: String) -> GetQuantumTaskRequest { GetQuantumTaskRequest(quantum_task_arn, None) }
+fn new_get_quantum_task_request(quantum_task_arn: String) -> GetQuantumTaskRequest { GetQuantumTaskRequest(quantum_task_arn, None) }
 
-fn zero_GetQuantumTaskRequest() -> GetQuantumTaskRequest { GetQuantumTaskRequest(String.from(""), None) }
+private fn zero_GetQuantumTaskRequest() -> GetQuantumTaskRequest { GetQuantumTaskRequest(String.from(""), None) }
 
 /// A QuantumTaskQueueInfo with its required members, the others unset.
-pub fn new_quantum_task_queue_info(queue: String, position: String) -> QuantumTaskQueueInfo { QuantumTaskQueueInfo(queue, position, None, None) }
+fn new_quantum_task_queue_info(queue: String, position: String) -> QuantumTaskQueueInfo { QuantumTaskQueueInfo(queue, position, None, None) }
 
-fn zero_QuantumTaskQueueInfo() -> QuantumTaskQueueInfo { QuantumTaskQueueInfo(String.from(""), String.from(""), None, None) }
+private fn zero_QuantumTaskQueueInfo() -> QuantumTaskQueueInfo { QuantumTaskQueueInfo(String.from(""), String.from(""), None, None) }
 
 /// A ActionMetadata with its required members, the others unset.
-pub fn new_action_metadata(action_type: String) -> ActionMetadata { ActionMetadata(action_type, None, None) }
+fn new_action_metadata(action_type: String) -> ActionMetadata { ActionMetadata(action_type, None, None) }
 
-fn zero_ActionMetadata() -> ActionMetadata { ActionMetadata(String.from(""), None, None) }
+private fn zero_ActionMetadata() -> ActionMetadata { ActionMetadata(String.from(""), None, None) }
 
 /// A GetQuantumTaskResponse with its required members, the others unset.
-pub fn new_get_quantum_task_response(quantum_task_arn: String, status: String, device_arn: String, device_parameters: String, shots: i64, output_s3_bucket: String, output_s3_directory: String, created_at: time.Timestamp) -> GetQuantumTaskResponse { GetQuantumTaskResponse(quantum_task_arn, status, None, device_arn, device_parameters, shots, output_s3_bucket, output_s3_directory, created_at, None, None, None, None, None, None, None, None) }
+fn new_get_quantum_task_response(quantum_task_arn: String, status: String, device_arn: String, device_parameters: String, shots: i64, output_s3_bucket: String, output_s3_directory: String, created_at: time.Timestamp) -> GetQuantumTaskResponse { GetQuantumTaskResponse(quantum_task_arn, status, None, device_arn, device_parameters, shots, output_s3_bucket, output_s3_directory, created_at, None, None, None, None, None, None, None, None) }
 
-fn zero_GetQuantumTaskResponse() -> GetQuantumTaskResponse { GetQuantumTaskResponse(String.from(""), String.from(""), None, String.from(""), String.from(""), 0, String.from(""), String.from(""), time.unix(0), None, None, None, None, None, None, None, None) }
+private fn zero_GetQuantumTaskResponse() -> GetQuantumTaskResponse { GetQuantumTaskResponse(String.from(""), String.from(""), None, String.from(""), String.from(""), 0, String.from(""), String.from(""), time.unix(0), None, None, None, None, None, None, None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A SearchDevicesFilter with its required members, the others unset.
-pub fn new_search_devices_filter(name: String) -> SearchDevicesFilter { SearchDevicesFilter(name, List.new()) }
+fn new_search_devices_filter(name: String) -> SearchDevicesFilter { SearchDevicesFilter(name, List.new()) }
 
-fn zero_SearchDevicesFilter() -> SearchDevicesFilter { SearchDevicesFilter(String.from(""), List.new()) }
+private fn zero_SearchDevicesFilter() -> SearchDevicesFilter { SearchDevicesFilter(String.from(""), List.new()) }
 
 /// A SearchDevicesRequest with its required members, the others unset.
-pub fn new_search_devices_request() -> SearchDevicesRequest { SearchDevicesRequest(None, None, List.new()) }
+fn new_search_devices_request() -> SearchDevicesRequest { SearchDevicesRequest(None, None, List.new()) }
 
-fn zero_SearchDevicesRequest() -> SearchDevicesRequest { SearchDevicesRequest(None, None, List.new()) }
+private fn zero_SearchDevicesRequest() -> SearchDevicesRequest { SearchDevicesRequest(None, None, List.new()) }
 
 /// A DeviceSummary with its required members, the others unset.
-pub fn new_device_summary(device_arn: String, device_name: String, provider_name: String, device_type: String, device_status: String) -> DeviceSummary { DeviceSummary(device_arn, device_name, provider_name, device_type, device_status) }
+fn new_device_summary(device_arn: String, device_name: String, provider_name: String, device_type: String, device_status: String) -> DeviceSummary { DeviceSummary(device_arn, device_name, provider_name, device_type, device_status) }
 
-fn zero_DeviceSummary() -> DeviceSummary { DeviceSummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_DeviceSummary() -> DeviceSummary { DeviceSummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A SearchDevicesResponse with its required members, the others unset.
-pub fn new_search_devices_response() -> SearchDevicesResponse { SearchDevicesResponse(List.new(), None) }
+fn new_search_devices_response() -> SearchDevicesResponse { SearchDevicesResponse(List.new(), None) }
 
-fn zero_SearchDevicesResponse() -> SearchDevicesResponse { SearchDevicesResponse(List.new(), None) }
+private fn zero_SearchDevicesResponse() -> SearchDevicesResponse { SearchDevicesResponse(List.new(), None) }
 
 /// A SearchJobsFilter with its required members, the others unset.
-pub fn new_search_jobs_filter(name: String, operator: String) -> SearchJobsFilter { SearchJobsFilter(name, List.new(), operator) }
+fn new_search_jobs_filter(name: String, operator: String) -> SearchJobsFilter { SearchJobsFilter(name, List.new(), operator) }
 
-fn zero_SearchJobsFilter() -> SearchJobsFilter { SearchJobsFilter(String.from(""), List.new(), String.from("")) }
+private fn zero_SearchJobsFilter() -> SearchJobsFilter { SearchJobsFilter(String.from(""), List.new(), String.from("")) }
 
 /// A SearchJobsRequest with its required members, the others unset.
-pub fn new_search_jobs_request() -> SearchJobsRequest { SearchJobsRequest(None, None, List.new()) }
+fn new_search_jobs_request() -> SearchJobsRequest { SearchJobsRequest(None, None, List.new()) }
 
-fn zero_SearchJobsRequest() -> SearchJobsRequest { SearchJobsRequest(None, None, List.new()) }
+private fn zero_SearchJobsRequest() -> SearchJobsRequest { SearchJobsRequest(None, None, List.new()) }
 
 /// A JobSummary with its required members, the others unset.
-pub fn new_job_summary(status: String, job_arn: String, job_name: String, device: String, created_at: time.Timestamp) -> JobSummary { JobSummary(status, job_arn, job_name, device, created_at, None, None, None) }
+fn new_job_summary(status: String, job_arn: String, job_name: String, device: String, created_at: time.Timestamp) -> JobSummary { JobSummary(status, job_arn, job_name, device, created_at, None, None, None) }
 
-fn zero_JobSummary() -> JobSummary { JobSummary(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), None, None, None) }
+private fn zero_JobSummary() -> JobSummary { JobSummary(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), None, None, None) }
 
 /// A SearchJobsResponse with its required members, the others unset.
-pub fn new_search_jobs_response() -> SearchJobsResponse { SearchJobsResponse(List.new(), None) }
+fn new_search_jobs_response() -> SearchJobsResponse { SearchJobsResponse(List.new(), None) }
 
-fn zero_SearchJobsResponse() -> SearchJobsResponse { SearchJobsResponse(List.new(), None) }
+private fn zero_SearchJobsResponse() -> SearchJobsResponse { SearchJobsResponse(List.new(), None) }
 
 /// A SearchQuantumTasksFilter with its required members, the others unset.
-pub fn new_search_quantum_tasks_filter(name: String, operator: String) -> SearchQuantumTasksFilter { SearchQuantumTasksFilter(name, List.new(), operator) }
+fn new_search_quantum_tasks_filter(name: String, operator: String) -> SearchQuantumTasksFilter { SearchQuantumTasksFilter(name, List.new(), operator) }
 
-fn zero_SearchQuantumTasksFilter() -> SearchQuantumTasksFilter { SearchQuantumTasksFilter(String.from(""), List.new(), String.from("")) }
+private fn zero_SearchQuantumTasksFilter() -> SearchQuantumTasksFilter { SearchQuantumTasksFilter(String.from(""), List.new(), String.from("")) }
 
 /// A SearchQuantumTasksRequest with its required members, the others unset.
-pub fn new_search_quantum_tasks_request() -> SearchQuantumTasksRequest { SearchQuantumTasksRequest(None, None, List.new()) }
+fn new_search_quantum_tasks_request() -> SearchQuantumTasksRequest { SearchQuantumTasksRequest(None, None, List.new()) }
 
-fn zero_SearchQuantumTasksRequest() -> SearchQuantumTasksRequest { SearchQuantumTasksRequest(None, None, List.new()) }
+private fn zero_SearchQuantumTasksRequest() -> SearchQuantumTasksRequest { SearchQuantumTasksRequest(None, None, List.new()) }
 
 /// A QuantumTaskSummary with its required members, the others unset.
-pub fn new_quantum_task_summary(quantum_task_arn: String, status: String, device_arn: String, shots: i64, output_s3_bucket: String, output_s3_directory: String, created_at: time.Timestamp) -> QuantumTaskSummary { QuantumTaskSummary(quantum_task_arn, status, device_arn, shots, output_s3_bucket, output_s3_directory, created_at, None, None) }
+fn new_quantum_task_summary(quantum_task_arn: String, status: String, device_arn: String, shots: i64, output_s3_bucket: String, output_s3_directory: String, created_at: time.Timestamp) -> QuantumTaskSummary { QuantumTaskSummary(quantum_task_arn, status, device_arn, shots, output_s3_bucket, output_s3_directory, created_at, None, None) }
 
-fn zero_QuantumTaskSummary() -> QuantumTaskSummary { QuantumTaskSummary(String.from(""), String.from(""), String.from(""), 0, String.from(""), String.from(""), time.unix(0), None, None) }
+private fn zero_QuantumTaskSummary() -> QuantumTaskSummary { QuantumTaskSummary(String.from(""), String.from(""), String.from(""), 0, String.from(""), String.from(""), time.unix(0), None, None) }
 
 /// A SearchQuantumTasksResponse with its required members, the others unset.
-pub fn new_search_quantum_tasks_response() -> SearchQuantumTasksResponse { SearchQuantumTasksResponse(List.new(), None) }
+fn new_search_quantum_tasks_response() -> SearchQuantumTasksResponse { SearchQuantumTasksResponse(List.new(), None) }
 
-fn zero_SearchQuantumTasksResponse() -> SearchQuantumTasksResponse { SearchQuantumTasksResponse(List.new(), None) }
+private fn zero_SearchQuantumTasksResponse() -> SearchQuantumTasksResponse { SearchQuantumTasksResponse(List.new(), None) }
 
 /// A SearchSpendingLimitsFilter with its required members, the others unset.
-pub fn new_search_spending_limits_filter(name: String, operator: String) -> SearchSpendingLimitsFilter { SearchSpendingLimitsFilter(name, List.new(), operator) }
+fn new_search_spending_limits_filter(name: String, operator: String) -> SearchSpendingLimitsFilter { SearchSpendingLimitsFilter(name, List.new(), operator) }
 
-fn zero_SearchSpendingLimitsFilter() -> SearchSpendingLimitsFilter { SearchSpendingLimitsFilter(String.from(""), List.new(), String.from("")) }
+private fn zero_SearchSpendingLimitsFilter() -> SearchSpendingLimitsFilter { SearchSpendingLimitsFilter(String.from(""), List.new(), String.from("")) }
 
 /// A SearchSpendingLimitsRequest with its required members, the others unset.
-pub fn new_search_spending_limits_request() -> SearchSpendingLimitsRequest { SearchSpendingLimitsRequest(None, None, None) }
+fn new_search_spending_limits_request() -> SearchSpendingLimitsRequest { SearchSpendingLimitsRequest(None, None, None) }
 
-fn zero_SearchSpendingLimitsRequest() -> SearchSpendingLimitsRequest { SearchSpendingLimitsRequest(None, None, None) }
+private fn zero_SearchSpendingLimitsRequest() -> SearchSpendingLimitsRequest { SearchSpendingLimitsRequest(None, None, None) }
 
 /// A SpendingLimitSummary with its required members, the others unset.
-pub fn new_spending_limit_summary(spending_limit_arn: String, device_arn: String, time_period: TimePeriod, spending_limit: String, queued_spend: String, total_spend: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> SpendingLimitSummary { SpendingLimitSummary(spending_limit_arn, device_arn, time_period, spending_limit, queued_spend, total_spend, created_at, updated_at, None) }
+fn new_spending_limit_summary(spending_limit_arn: String, device_arn: String, time_period: TimePeriod, spending_limit: String, queued_spend: String, total_spend: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> SpendingLimitSummary { SpendingLimitSummary(spending_limit_arn, device_arn, time_period, spending_limit, queued_spend, total_spend, created_at, updated_at, None) }
 
-fn zero_SpendingLimitSummary() -> SpendingLimitSummary { SpendingLimitSummary(String.from(""), String.from(""), zero_TimePeriod(), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), None) }
+private fn zero_SpendingLimitSummary() -> SpendingLimitSummary { SpendingLimitSummary(String.from(""), String.from(""), zero_TimePeriod(), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), None) }
 
 /// A SearchSpendingLimitsResponse with its required members, the others unset.
-pub fn new_search_spending_limits_response() -> SearchSpendingLimitsResponse { SearchSpendingLimitsResponse(List.new(), None) }
+fn new_search_spending_limits_response() -> SearchSpendingLimitsResponse { SearchSpendingLimitsResponse(List.new(), None) }
 
-fn zero_SearchSpendingLimitsResponse() -> SearchSpendingLimitsResponse { SearchSpendingLimitsResponse(List.new(), None) }
+private fn zero_SearchSpendingLimitsResponse() -> SearchSpendingLimitsResponse { SearchSpendingLimitsResponse(List.new(), None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateSpendingLimitRequest with its required members, the others unset.
-pub fn new_update_spending_limit_request(spending_limit_arn: String, client_token: String) -> UpdateSpendingLimitRequest { UpdateSpendingLimitRequest(spending_limit_arn, client_token, None, None) }
+fn new_update_spending_limit_request(spending_limit_arn: String, client_token: String) -> UpdateSpendingLimitRequest { UpdateSpendingLimitRequest(spending_limit_arn, client_token, None, None) }
 
-fn zero_UpdateSpendingLimitRequest() -> UpdateSpendingLimitRequest { UpdateSpendingLimitRequest(String.from(""), String.from(""), None, None) }
+private fn zero_UpdateSpendingLimitRequest() -> UpdateSpendingLimitRequest { UpdateSpendingLimitRequest(String.from(""), String.from(""), None, None) }
 
 /// A UpdateSpendingLimitResponse with its required members, the others unset.
-pub fn new_update_spending_limit_response() -> UpdateSpendingLimitResponse { UpdateSpendingLimitResponse(false) }
+fn new_update_spending_limit_response() -> UpdateSpendingLimitResponse { UpdateSpendingLimitResponse(false) }
 
-fn zero_UpdateSpendingLimitResponse() -> UpdateSpendingLimitResponse { UpdateSpendingLimitResponse(false) }
+private fn zero_UpdateSpendingLimitResponse() -> UpdateSpendingLimitResponse { UpdateSpendingLimitResponse(false) }
 
-fn js_CancelJobRequest(inout w: json.Writer, v: CancelJobRequest) {
+private fn js_CancelJobRequest(inout w: json.Writer, v: CancelJobRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CancelJobResponse(d: json.Doc, id: u32) -> CancelJobResponse {
+private fn jd_CancelJobResponse(d: json.Doc, id: u32) -> CancelJobResponse {
     CancelJobResponse(
         match codec.member(d, id, "jobArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "cancellationStatus") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CancelQuantumTaskRequest(inout w: json.Writer, v: CancelQuantumTaskRequest) {
+private fn js_CancelQuantumTaskRequest(inout w: json.Writer, v: CancelQuantumTaskRequest) {
     w.begin_object()
     w.key(sys.lit("clientToken"))
     w.string(v.client_token.bytes())
     w.end_object()
 }
 
-fn jd_CancelQuantumTaskResponse(d: json.Doc, id: u32) -> CancelQuantumTaskResponse {
+private fn jd_CancelQuantumTaskResponse(d: json.Doc, id: u32) -> CancelQuantumTaskResponse {
     CancelQuantumTaskResponse(
         match codec.member(d, id, "quantumTaskArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "cancellationStatus") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_ScriptModeConfig(inout w: json.Writer, v: ScriptModeConfig) {
+private fn js_ScriptModeConfig(inout w: json.Writer, v: ScriptModeConfig) {
     w.begin_object()
     w.key(sys.lit("entryPoint"))
     w.string(v.entry_point.bytes())
@@ -522,7 +522,7 @@ fn js_ScriptModeConfig(inout w: json.Writer, v: ScriptModeConfig) {
     w.end_object()
 }
 
-fn jd_ScriptModeConfig(d: json.Doc, id: u32) -> ScriptModeConfig {
+private fn jd_ScriptModeConfig(d: json.Doc, id: u32) -> ScriptModeConfig {
     ScriptModeConfig(
         match codec.member(d, id, "entryPoint") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "s3Uri") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -530,20 +530,20 @@ fn jd_ScriptModeConfig(d: json.Doc, id: u32) -> ScriptModeConfig {
     )
 }
 
-fn js_ContainerImage(inout w: json.Writer, v: ContainerImage) {
+private fn js_ContainerImage(inout w: json.Writer, v: ContainerImage) {
     w.begin_object()
     w.key(sys.lit("uri"))
     w.string(v.uri.bytes())
     w.end_object()
 }
 
-fn jd_ContainerImage(d: json.Doc, id: u32) -> ContainerImage {
+private fn jd_ContainerImage(d: json.Doc, id: u32) -> ContainerImage {
     ContainerImage(
         match codec.member(d, id, "uri") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_AlgorithmSpecification(inout w: json.Writer, v: AlgorithmSpecification) {
+private fn js_AlgorithmSpecification(inout w: json.Writer, v: AlgorithmSpecification) {
     w.begin_object()
     match v.script_mode_config {
         Some(x) => {
@@ -562,40 +562,40 @@ fn js_AlgorithmSpecification(inout w: json.Writer, v: AlgorithmSpecification) {
     w.end_object()
 }
 
-fn jd_AlgorithmSpecification(d: json.Doc, id: u32) -> AlgorithmSpecification {
+private fn jd_AlgorithmSpecification(d: json.Doc, id: u32) -> AlgorithmSpecification {
     AlgorithmSpecification(
         match codec.member(d, id, "scriptModeConfig") { Some(n) => Some(jd_ScriptModeConfig(d, n)), None => None },
         match codec.member(d, id, "containerImage") { Some(n) => Some(jd_ContainerImage(d, n)), None => None }
     )
 }
 
-fn js_S3DataSource(inout w: json.Writer, v: S3DataSource) {
+private fn js_S3DataSource(inout w: json.Writer, v: S3DataSource) {
     w.begin_object()
     w.key(sys.lit("s3Uri"))
     w.string(v.s3_uri.bytes())
     w.end_object()
 }
 
-fn jd_S3DataSource(d: json.Doc, id: u32) -> S3DataSource {
+private fn jd_S3DataSource(d: json.Doc, id: u32) -> S3DataSource {
     S3DataSource(
         match codec.member(d, id, "s3Uri") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DataSource(inout w: json.Writer, v: DataSource) {
+private fn js_DataSource(inout w: json.Writer, v: DataSource) {
     w.begin_object()
     w.key(sys.lit("s3DataSource"))
     js_S3DataSource(inout w, v.s3_data_source)
     w.end_object()
 }
 
-fn jd_DataSource(d: json.Doc, id: u32) -> DataSource {
+private fn jd_DataSource(d: json.Doc, id: u32) -> DataSource {
     DataSource(
         match codec.member(d, id, "s3DataSource") { Some(n) => jd_S3DataSource(d, n), None => zero_S3DataSource() }
     )
 }
 
-fn js_InputFileConfig(inout w: json.Writer, v: InputFileConfig) {
+private fn js_InputFileConfig(inout w: json.Writer, v: InputFileConfig) {
     w.begin_object()
     w.key(sys.lit("channelName"))
     w.string(v.channel_name.bytes())
@@ -611,7 +611,7 @@ fn js_InputFileConfig(inout w: json.Writer, v: InputFileConfig) {
     w.end_object()
 }
 
-fn jd_InputFileConfig(d: json.Doc, id: u32) -> InputFileConfig {
+private fn jd_InputFileConfig(d: json.Doc, id: u32) -> InputFileConfig {
     InputFileConfig(
         match codec.member(d, id, "channelName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "contentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -619,7 +619,7 @@ fn jd_InputFileConfig(d: json.Doc, id: u32) -> InputFileConfig {
     )
 }
 
-fn js_CInputConfigList(inout w: json.Writer, v: List[InputFileConfig]) {
+private fn js_CInputConfigList(inout w: json.Writer, v: List[InputFileConfig]) {
     w.begin_array()
     for x in v {
         js_InputFileConfig(inout w, x)
@@ -627,7 +627,7 @@ fn js_CInputConfigList(inout w: json.Writer, v: List[InputFileConfig]) {
     w.end_array()
 }
 
-fn jd_CInputConfigList(d: json.Doc, id: u32) -> List[InputFileConfig] {
+private fn jd_CInputConfigList(d: json.Doc, id: u32) -> List[InputFileConfig] {
     let mut out: List[InputFileConfig] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -636,7 +636,7 @@ fn jd_CInputConfigList(d: json.Doc, id: u32) -> List[InputFileConfig] {
     out
 }
 
-fn js_JobOutputDataConfig(inout w: json.Writer, v: JobOutputDataConfig) {
+private fn js_JobOutputDataConfig(inout w: json.Writer, v: JobOutputDataConfig) {
     w.begin_object()
     match v.kms_key_id {
         Some(x) => {
@@ -650,14 +650,14 @@ fn js_JobOutputDataConfig(inout w: json.Writer, v: JobOutputDataConfig) {
     w.end_object()
 }
 
-fn jd_JobOutputDataConfig(d: json.Doc, id: u32) -> JobOutputDataConfig {
+private fn jd_JobOutputDataConfig(d: json.Doc, id: u32) -> JobOutputDataConfig {
     JobOutputDataConfig(
         match codec.member(d, id, "kmsKeyId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "s3Path") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_JobCheckpointConfig(inout w: json.Writer, v: JobCheckpointConfig) {
+private fn js_JobCheckpointConfig(inout w: json.Writer, v: JobCheckpointConfig) {
     w.begin_object()
     match v.local_path {
         Some(x) => {
@@ -671,14 +671,14 @@ fn js_JobCheckpointConfig(inout w: json.Writer, v: JobCheckpointConfig) {
     w.end_object()
 }
 
-fn jd_JobCheckpointConfig(d: json.Doc, id: u32) -> JobCheckpointConfig {
+private fn jd_JobCheckpointConfig(d: json.Doc, id: u32) -> JobCheckpointConfig {
     JobCheckpointConfig(
         match codec.member(d, id, "localPath") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "s3Uri") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_JobStoppingCondition(inout w: json.Writer, v: JobStoppingCondition) {
+private fn js_JobStoppingCondition(inout w: json.Writer, v: JobStoppingCondition) {
     w.begin_object()
     match v.max_runtime_in_seconds {
         Some(x) => {
@@ -690,13 +690,13 @@ fn js_JobStoppingCondition(inout w: json.Writer, v: JobStoppingCondition) {
     w.end_object()
 }
 
-fn jd_JobStoppingCondition(d: json.Doc, id: u32) -> JobStoppingCondition {
+private fn jd_JobStoppingCondition(d: json.Doc, id: u32) -> JobStoppingCondition {
     JobStoppingCondition(
         match codec.member(d, id, "maxRuntimeInSeconds") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_InstanceConfig(inout w: json.Writer, v: InstanceConfig) {
+private fn js_InstanceConfig(inout w: json.Writer, v: InstanceConfig) {
     w.begin_object()
     w.key(sys.lit("instanceType"))
     w.string(v.instance_type.bytes())
@@ -712,7 +712,7 @@ fn js_InstanceConfig(inout w: json.Writer, v: InstanceConfig) {
     w.end_object()
 }
 
-fn jd_InstanceConfig(d: json.Doc, id: u32) -> InstanceConfig {
+private fn jd_InstanceConfig(d: json.Doc, id: u32) -> InstanceConfig {
     InstanceConfig(
         match codec.member(d, id, "instanceType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "volumeSizeInGb") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -720,7 +720,7 @@ fn jd_InstanceConfig(d: json.Doc, id: u32) -> InstanceConfig {
     )
 }
 
-fn js_CHyperParameters(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CHyperParameters(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -729,7 +729,7 @@ fn js_CHyperParameters(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CHyperParameters(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CHyperParameters(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -741,20 +741,20 @@ fn jd_CHyperParameters(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_DeviceConfig(inout w: json.Writer, v: DeviceConfig) {
+private fn js_DeviceConfig(inout w: json.Writer, v: DeviceConfig) {
     w.begin_object()
     w.key(sys.lit("device"))
     w.string(v.device.bytes())
     w.end_object()
 }
 
-fn jd_DeviceConfig(d: json.Doc, id: u32) -> DeviceConfig {
+private fn jd_DeviceConfig(d: json.Doc, id: u32) -> DeviceConfig {
     DeviceConfig(
         match codec.member(d, id, "device") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -763,7 +763,7 @@ fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -775,7 +775,7 @@ fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_Association(inout w: json.Writer, v: Association) {
+private fn js_Association(inout w: json.Writer, v: Association) {
     w.begin_object()
     w.key(sys.lit("arn"))
     w.string(v.arn.bytes())
@@ -784,14 +784,14 @@ fn js_Association(inout w: json.Writer, v: Association) {
     w.end_object()
 }
 
-fn jd_Association(d: json.Doc, id: u32) -> Association {
+private fn jd_Association(d: json.Doc, id: u32) -> Association {
     Association(
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "type") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CAssociations(inout w: json.Writer, v: List[Association]) {
+private fn js_CAssociations(inout w: json.Writer, v: List[Association]) {
     w.begin_array()
     for x in v {
         js_Association(inout w, x)
@@ -799,7 +799,7 @@ fn js_CAssociations(inout w: json.Writer, v: List[Association]) {
     w.end_array()
 }
 
-fn jd_CAssociations(d: json.Doc, id: u32) -> List[Association] {
+private fn jd_CAssociations(d: json.Doc, id: u32) -> List[Association] {
     let mut out: List[Association] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -808,7 +808,7 @@ fn jd_CAssociations(d: json.Doc, id: u32) -> List[Association] {
     out
 }
 
-fn js_CreateJobRequest(inout w: json.Writer, v: CreateJobRequest) {
+private fn js_CreateJobRequest(inout w: json.Writer, v: CreateJobRequest) {
     w.begin_object()
     w.key(sys.lit("clientToken"))
     w.string(v.client_token.bytes())
@@ -869,13 +869,13 @@ fn js_CreateJobRequest(inout w: json.Writer, v: CreateJobRequest) {
     w.end_object()
 }
 
-fn jd_CreateJobResponse(d: json.Doc, id: u32) -> CreateJobResponse {
+private fn jd_CreateJobResponse(d: json.Doc, id: u32) -> CreateJobResponse {
     CreateJobResponse(
         match codec.member(d, id, "jobArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_ExperimentalCapabilities(inout w: json.Writer, v: ExperimentalCapabilities) {
+private fn js_ExperimentalCapabilities(inout w: json.Writer, v: ExperimentalCapabilities) {
     w.begin_object()
     match v {
         ExperimentalCapabilities_enabled(x) => {
@@ -887,7 +887,7 @@ fn js_ExperimentalCapabilities(inout w: json.Writer, v: ExperimentalCapabilities
     w.end_object()
 }
 
-fn jd_ExperimentalCapabilities(d: json.Doc, id: u32) -> ExperimentalCapabilities {
+private fn jd_ExperimentalCapabilities(d: json.Doc, id: u32) -> ExperimentalCapabilities {
     match codec.member(d, id, "enabled") {
         Some(n) => return ExperimentalCapabilities_enabled(codec.j_string(d, n))
         None => {}
@@ -901,7 +901,7 @@ fn jd_ExperimentalCapabilities(d: json.Doc, id: u32) -> ExperimentalCapabilities
     ExperimentalCapabilities_Unknown(String.from(""))
 }
 
-fn js_CreateQuantumTaskRequest(inout w: json.Writer, v: CreateQuantumTaskRequest) {
+private fn js_CreateQuantumTaskRequest(inout w: json.Writer, v: CreateQuantumTaskRequest) {
     w.begin_object()
     w.key(sys.lit("clientToken"))
     w.string(v.client_token.bytes())
@@ -953,13 +953,13 @@ fn js_CreateQuantumTaskRequest(inout w: json.Writer, v: CreateQuantumTaskRequest
     w.end_object()
 }
 
-fn jd_CreateQuantumTaskResponse(d: json.Doc, id: u32) -> CreateQuantumTaskResponse {
+private fn jd_CreateQuantumTaskResponse(d: json.Doc, id: u32) -> CreateQuantumTaskResponse {
     CreateQuantumTaskResponse(
         match codec.member(d, id, "quantumTaskArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_TimePeriod(inout w: json.Writer, v: TimePeriod) {
+private fn js_TimePeriod(inout w: json.Writer, v: TimePeriod) {
     w.begin_object()
     w.key(sys.lit("startAt"))
     codec.put_ts(inout w, v.start_at, codec.EPOCH_SECONDS)
@@ -968,14 +968,14 @@ fn js_TimePeriod(inout w: json.Writer, v: TimePeriod) {
     w.end_object()
 }
 
-fn jd_TimePeriod(d: json.Doc, id: u32) -> TimePeriod {
+private fn jd_TimePeriod(d: json.Doc, id: u32) -> TimePeriod {
     TimePeriod(
         match codec.member(d, id, "startAt") { Some(n) => codec.j_ts(d, n), None => time.unix(0) },
         match codec.member(d, id, "endAt") { Some(n) => codec.j_ts(d, n), None => time.unix(0) }
     )
 }
 
-fn js_CreateSpendingLimitRequest(inout w: json.Writer, v: CreateSpendingLimitRequest) {
+private fn js_CreateSpendingLimitRequest(inout w: json.Writer, v: CreateSpendingLimitRequest) {
     w.begin_object()
     w.key(sys.lit("clientToken"))
     w.string(v.client_token.bytes())
@@ -1000,29 +1000,29 @@ fn js_CreateSpendingLimitRequest(inout w: json.Writer, v: CreateSpendingLimitReq
     w.end_object()
 }
 
-fn jd_CreateSpendingLimitResponse(d: json.Doc, id: u32) -> CreateSpendingLimitResponse {
+private fn jd_CreateSpendingLimitResponse(d: json.Doc, id: u32) -> CreateSpendingLimitResponse {
     CreateSpendingLimitResponse(
         match codec.member(d, id, "spendingLimitArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DeleteSpendingLimitRequest(inout w: json.Writer, v: DeleteSpendingLimitRequest) {
+private fn js_DeleteSpendingLimitRequest(inout w: json.Writer, v: DeleteSpendingLimitRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteSpendingLimitResponse(d: json.Doc, id: u32) -> DeleteSpendingLimitResponse {
+private fn jd_DeleteSpendingLimitResponse(d: json.Doc, id: u32) -> DeleteSpendingLimitResponse {
     DeleteSpendingLimitResponse(
         false
     )
 }
 
-fn js_GetDeviceRequest(inout w: json.Writer, v: GetDeviceRequest) {
+private fn js_GetDeviceRequest(inout w: json.Writer, v: GetDeviceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeviceStatusReason(d: json.Doc, id: u32) -> DeviceStatusReason {
+private fn jd_DeviceStatusReason(d: json.Doc, id: u32) -> DeviceStatusReason {
     DeviceStatusReason(
         match codec.member(d, id, "reason") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "startedAt") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1031,7 +1031,7 @@ fn jd_DeviceStatusReason(d: json.Doc, id: u32) -> DeviceStatusReason {
     )
 }
 
-fn jd_DeviceQueueInfo(d: json.Doc, id: u32) -> DeviceQueueInfo {
+private fn jd_DeviceQueueInfo(d: json.Doc, id: u32) -> DeviceQueueInfo {
     DeviceQueueInfo(
         match codec.member(d, id, "queue") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "queueSize") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1039,7 +1039,7 @@ fn jd_DeviceQueueInfo(d: json.Doc, id: u32) -> DeviceQueueInfo {
     )
 }
 
-fn jd_CDeviceQueueInfoList(d: json.Doc, id: u32) -> List[DeviceQueueInfo] {
+private fn jd_CDeviceQueueInfoList(d: json.Doc, id: u32) -> List[DeviceQueueInfo] {
     let mut out: List[DeviceQueueInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1048,7 +1048,7 @@ fn jd_CDeviceQueueInfoList(d: json.Doc, id: u32) -> List[DeviceQueueInfo] {
     out
 }
 
-fn jd_GetDeviceResponse(d: json.Doc, id: u32) -> GetDeviceResponse {
+private fn jd_GetDeviceResponse(d: json.Doc, id: u32) -> GetDeviceResponse {
     GetDeviceResponse(
         match codec.member(d, id, "deviceArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "deviceName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1061,7 +1061,7 @@ fn jd_GetDeviceResponse(d: json.Doc, id: u32) -> GetDeviceResponse {
     )
 }
 
-fn js_CHybridJobAdditionalAttributeNamesList(inout w: json.Writer, v: List[String]) {
+private fn js_CHybridJobAdditionalAttributeNamesList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1069,12 +1069,12 @@ fn js_CHybridJobAdditionalAttributeNamesList(inout w: json.Writer, v: List[Strin
     w.end_array()
 }
 
-fn js_GetJobRequest(inout w: json.Writer, v: GetJobRequest) {
+private fn js_GetJobRequest(inout w: json.Writer, v: GetJobRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_JobEventDetails(d: json.Doc, id: u32) -> JobEventDetails {
+private fn jd_JobEventDetails(d: json.Doc, id: u32) -> JobEventDetails {
     JobEventDetails(
         match codec.member(d, id, "eventType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "timeOfEvent") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1082,7 +1082,7 @@ fn jd_JobEventDetails(d: json.Doc, id: u32) -> JobEventDetails {
     )
 }
 
-fn jd_CJobEvents(d: json.Doc, id: u32) -> List[JobEventDetails] {
+private fn jd_CJobEvents(d: json.Doc, id: u32) -> List[JobEventDetails] {
     let mut out: List[JobEventDetails] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1091,7 +1091,7 @@ fn jd_CJobEvents(d: json.Doc, id: u32) -> List[JobEventDetails] {
     out
 }
 
-fn jd_HybridJobQueueInfo(d: json.Doc, id: u32) -> HybridJobQueueInfo {
+private fn jd_HybridJobQueueInfo(d: json.Doc, id: u32) -> HybridJobQueueInfo {
     HybridJobQueueInfo(
         match codec.member(d, id, "queue") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "position") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1099,7 +1099,7 @@ fn jd_HybridJobQueueInfo(d: json.Doc, id: u32) -> HybridJobQueueInfo {
     )
 }
 
-fn jd_GetJobResponse(d: json.Doc, id: u32) -> GetJobResponse {
+private fn jd_GetJobResponse(d: json.Doc, id: u32) -> GetJobResponse {
     GetJobResponse(
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1125,7 +1125,7 @@ fn jd_GetJobResponse(d: json.Doc, id: u32) -> GetJobResponse {
     )
 }
 
-fn js_CQuantumTaskAdditionalAttributeNamesList(inout w: json.Writer, v: List[String]) {
+private fn js_CQuantumTaskAdditionalAttributeNamesList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1133,12 +1133,12 @@ fn js_CQuantumTaskAdditionalAttributeNamesList(inout w: json.Writer, v: List[Str
     w.end_array()
 }
 
-fn js_GetQuantumTaskRequest(inout w: json.Writer, v: GetQuantumTaskRequest) {
+private fn js_GetQuantumTaskRequest(inout w: json.Writer, v: GetQuantumTaskRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_QuantumTaskQueueInfo(d: json.Doc, id: u32) -> QuantumTaskQueueInfo {
+private fn jd_QuantumTaskQueueInfo(d: json.Doc, id: u32) -> QuantumTaskQueueInfo {
     QuantumTaskQueueInfo(
         match codec.member(d, id, "queue") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "position") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1147,7 +1147,7 @@ fn jd_QuantumTaskQueueInfo(d: json.Doc, id: u32) -> QuantumTaskQueueInfo {
     )
 }
 
-fn jd_ActionMetadata(d: json.Doc, id: u32) -> ActionMetadata {
+private fn jd_ActionMetadata(d: json.Doc, id: u32) -> ActionMetadata {
     ActionMetadata(
         match codec.member(d, id, "actionType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "programCount") { Some(n) => Some(codec.j_i64(d, n)), None => None },
@@ -1155,7 +1155,7 @@ fn jd_ActionMetadata(d: json.Doc, id: u32) -> ActionMetadata {
     )
 }
 
-fn jd_GetQuantumTaskResponse(d: json.Doc, id: u32) -> GetQuantumTaskResponse {
+private fn jd_GetQuantumTaskResponse(d: json.Doc, id: u32) -> GetQuantumTaskResponse {
     GetQuantumTaskResponse(
         match codec.member(d, id, "quantumTaskArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1177,18 +1177,18 @@ fn jd_GetQuantumTaskResponse(d: json.Doc, id: u32) -> GetQuantumTaskResponse {
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagsMap(d, n)), None => None }
     )
 }
 
-fn js_CString256List(inout w: json.Writer, v: List[String]) {
+private fn js_CString256List(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1196,7 +1196,7 @@ fn js_CString256List(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_SearchDevicesFilter(inout w: json.Writer, v: SearchDevicesFilter) {
+private fn js_SearchDevicesFilter(inout w: json.Writer, v: SearchDevicesFilter) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1205,7 +1205,7 @@ fn js_SearchDevicesFilter(inout w: json.Writer, v: SearchDevicesFilter) {
     w.end_object()
 }
 
-fn js_CSearchDevicesFilterList(inout w: json.Writer, v: List[SearchDevicesFilter]) {
+private fn js_CSearchDevicesFilterList(inout w: json.Writer, v: List[SearchDevicesFilter]) {
     w.begin_array()
     for x in v {
         js_SearchDevicesFilter(inout w, x)
@@ -1213,7 +1213,7 @@ fn js_CSearchDevicesFilterList(inout w: json.Writer, v: List[SearchDevicesFilter
     w.end_array()
 }
 
-fn js_SearchDevicesRequest(inout w: json.Writer, v: SearchDevicesRequest) {
+private fn js_SearchDevicesRequest(inout w: json.Writer, v: SearchDevicesRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1234,7 +1234,7 @@ fn js_SearchDevicesRequest(inout w: json.Writer, v: SearchDevicesRequest) {
     w.end_object()
 }
 
-fn jd_DeviceSummary(d: json.Doc, id: u32) -> DeviceSummary {
+private fn jd_DeviceSummary(d: json.Doc, id: u32) -> DeviceSummary {
     DeviceSummary(
         match codec.member(d, id, "deviceArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "deviceName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1244,7 +1244,7 @@ fn jd_DeviceSummary(d: json.Doc, id: u32) -> DeviceSummary {
     )
 }
 
-fn jd_CDeviceSummaryList(d: json.Doc, id: u32) -> List[DeviceSummary] {
+private fn jd_CDeviceSummaryList(d: json.Doc, id: u32) -> List[DeviceSummary] {
     let mut out: List[DeviceSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1253,14 +1253,14 @@ fn jd_CDeviceSummaryList(d: json.Doc, id: u32) -> List[DeviceSummary] {
     out
 }
 
-fn jd_SearchDevicesResponse(d: json.Doc, id: u32) -> SearchDevicesResponse {
+private fn jd_SearchDevicesResponse(d: json.Doc, id: u32) -> SearchDevicesResponse {
     SearchDevicesResponse(
         match codec.member(d, id, "devices") { Some(n) => jd_CDeviceSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_SearchJobsFilter(inout w: json.Writer, v: SearchJobsFilter) {
+private fn js_SearchJobsFilter(inout w: json.Writer, v: SearchJobsFilter) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1271,7 +1271,7 @@ fn js_SearchJobsFilter(inout w: json.Writer, v: SearchJobsFilter) {
     w.end_object()
 }
 
-fn js_CSearchJobsFilterList(inout w: json.Writer, v: List[SearchJobsFilter]) {
+private fn js_CSearchJobsFilterList(inout w: json.Writer, v: List[SearchJobsFilter]) {
     w.begin_array()
     for x in v {
         js_SearchJobsFilter(inout w, x)
@@ -1279,7 +1279,7 @@ fn js_CSearchJobsFilterList(inout w: json.Writer, v: List[SearchJobsFilter]) {
     w.end_array()
 }
 
-fn js_SearchJobsRequest(inout w: json.Writer, v: SearchJobsRequest) {
+private fn js_SearchJobsRequest(inout w: json.Writer, v: SearchJobsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1300,7 +1300,7 @@ fn js_SearchJobsRequest(inout w: json.Writer, v: SearchJobsRequest) {
     w.end_object()
 }
 
-fn jd_JobSummary(d: json.Doc, id: u32) -> JobSummary {
+private fn jd_JobSummary(d: json.Doc, id: u32) -> JobSummary {
     JobSummary(
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1313,7 +1313,7 @@ fn jd_JobSummary(d: json.Doc, id: u32) -> JobSummary {
     )
 }
 
-fn jd_CJobSummaryList(d: json.Doc, id: u32) -> List[JobSummary] {
+private fn jd_CJobSummaryList(d: json.Doc, id: u32) -> List[JobSummary] {
     let mut out: List[JobSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1322,14 +1322,14 @@ fn jd_CJobSummaryList(d: json.Doc, id: u32) -> List[JobSummary] {
     out
 }
 
-fn jd_SearchJobsResponse(d: json.Doc, id: u32) -> SearchJobsResponse {
+private fn jd_SearchJobsResponse(d: json.Doc, id: u32) -> SearchJobsResponse {
     SearchJobsResponse(
         match codec.member(d, id, "jobs") { Some(n) => jd_CJobSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_SearchQuantumTasksFilter(inout w: json.Writer, v: SearchQuantumTasksFilter) {
+private fn js_SearchQuantumTasksFilter(inout w: json.Writer, v: SearchQuantumTasksFilter) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1340,7 +1340,7 @@ fn js_SearchQuantumTasksFilter(inout w: json.Writer, v: SearchQuantumTasksFilter
     w.end_object()
 }
 
-fn js_CSearchQuantumTasksFilterList(inout w: json.Writer, v: List[SearchQuantumTasksFilter]) {
+private fn js_CSearchQuantumTasksFilterList(inout w: json.Writer, v: List[SearchQuantumTasksFilter]) {
     w.begin_array()
     for x in v {
         js_SearchQuantumTasksFilter(inout w, x)
@@ -1348,7 +1348,7 @@ fn js_CSearchQuantumTasksFilterList(inout w: json.Writer, v: List[SearchQuantumT
     w.end_array()
 }
 
-fn js_SearchQuantumTasksRequest(inout w: json.Writer, v: SearchQuantumTasksRequest) {
+private fn js_SearchQuantumTasksRequest(inout w: json.Writer, v: SearchQuantumTasksRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1369,7 +1369,7 @@ fn js_SearchQuantumTasksRequest(inout w: json.Writer, v: SearchQuantumTasksReque
     w.end_object()
 }
 
-fn jd_QuantumTaskSummary(d: json.Doc, id: u32) -> QuantumTaskSummary {
+private fn jd_QuantumTaskSummary(d: json.Doc, id: u32) -> QuantumTaskSummary {
     QuantumTaskSummary(
         match codec.member(d, id, "quantumTaskArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1383,7 +1383,7 @@ fn jd_QuantumTaskSummary(d: json.Doc, id: u32) -> QuantumTaskSummary {
     )
 }
 
-fn jd_CQuantumTaskSummaryList(d: json.Doc, id: u32) -> List[QuantumTaskSummary] {
+private fn jd_CQuantumTaskSummaryList(d: json.Doc, id: u32) -> List[QuantumTaskSummary] {
     let mut out: List[QuantumTaskSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1392,14 +1392,14 @@ fn jd_CQuantumTaskSummaryList(d: json.Doc, id: u32) -> List[QuantumTaskSummary] 
     out
 }
 
-fn jd_SearchQuantumTasksResponse(d: json.Doc, id: u32) -> SearchQuantumTasksResponse {
+private fn jd_SearchQuantumTasksResponse(d: json.Doc, id: u32) -> SearchQuantumTasksResponse {
     SearchQuantumTasksResponse(
         match codec.member(d, id, "quantumTasks") { Some(n) => jd_CQuantumTaskSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_SearchSpendingLimitsFilter(inout w: json.Writer, v: SearchSpendingLimitsFilter) {
+private fn js_SearchSpendingLimitsFilter(inout w: json.Writer, v: SearchSpendingLimitsFilter) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1410,7 +1410,7 @@ fn js_SearchSpendingLimitsFilter(inout w: json.Writer, v: SearchSpendingLimitsFi
     w.end_object()
 }
 
-fn js_CSearchSpendingLimitsFilterList(inout w: json.Writer, v: List[SearchSpendingLimitsFilter]) {
+private fn js_CSearchSpendingLimitsFilterList(inout w: json.Writer, v: List[SearchSpendingLimitsFilter]) {
     w.begin_array()
     for x in v {
         js_SearchSpendingLimitsFilter(inout w, x)
@@ -1418,7 +1418,7 @@ fn js_CSearchSpendingLimitsFilterList(inout w: json.Writer, v: List[SearchSpendi
     w.end_array()
 }
 
-fn js_SearchSpendingLimitsRequest(inout w: json.Writer, v: SearchSpendingLimitsRequest) {
+private fn js_SearchSpendingLimitsRequest(inout w: json.Writer, v: SearchSpendingLimitsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1444,7 +1444,7 @@ fn js_SearchSpendingLimitsRequest(inout w: json.Writer, v: SearchSpendingLimitsR
     w.end_object()
 }
 
-fn jd_SpendingLimitSummary(d: json.Doc, id: u32) -> SpendingLimitSummary {
+private fn jd_SpendingLimitSummary(d: json.Doc, id: u32) -> SpendingLimitSummary {
     SpendingLimitSummary(
         match codec.member(d, id, "spendingLimitArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "deviceArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1458,7 +1458,7 @@ fn jd_SpendingLimitSummary(d: json.Doc, id: u32) -> SpendingLimitSummary {
     )
 }
 
-fn jd_CSpendingLimitSummaryList(d: json.Doc, id: u32) -> List[SpendingLimitSummary] {
+private fn jd_CSpendingLimitSummaryList(d: json.Doc, id: u32) -> List[SpendingLimitSummary] {
     let mut out: List[SpendingLimitSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1467,27 +1467,27 @@ fn jd_CSpendingLimitSummaryList(d: json.Doc, id: u32) -> List[SpendingLimitSumma
     out
 }
 
-fn jd_SearchSpendingLimitsResponse(d: json.Doc, id: u32) -> SearchSpendingLimitsResponse {
+private fn jd_SearchSpendingLimitsResponse(d: json.Doc, id: u32) -> SearchSpendingLimitsResponse {
     SearchSpendingLimitsResponse(
         match codec.member(d, id, "spendingLimits") { Some(n) => jd_CSpendingLimitSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagsMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1495,18 +1495,18 @@ fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateSpendingLimitRequest(inout w: json.Writer, v: UpdateSpendingLimitRequest) {
+private fn js_UpdateSpendingLimitRequest(inout w: json.Writer, v: UpdateSpendingLimitRequest) {
     w.begin_object()
     w.key(sys.lit("clientToken"))
     w.string(v.client_token.bytes())
@@ -1527,14 +1527,14 @@ fn js_UpdateSpendingLimitRequest(inout w: json.Writer, v: UpdateSpendingLimitReq
     w.end_object()
 }
 
-fn jd_UpdateSpendingLimitResponse(d: json.Doc, id: u32) -> UpdateSpendingLimitResponse {
+private fn jd_UpdateSpendingLimitResponse(d: json.Doc, id: u32) -> UpdateSpendingLimitResponse {
     UpdateSpendingLimitResponse(
         false
     )
 }
 
 /// Cancels an Amazon Braket hybrid job.
-pub fn cancel_job(c: Client, input: CancelJobRequest) -> Result[CancelJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn cancel_job(c: Client, input: CancelJobRequest) -> Result[CancelJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CancelJob")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1552,7 +1552,7 @@ pub fn cancel_job(c: Client, input: CancelJobRequest) -> Result[CancelJobRespons
 }
 
 /// Cancels the specified task.
-pub fn cancel_quantum_task(c: Client, input: CancelQuantumTaskRequest) -> Result[CancelQuantumTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn cancel_quantum_task(c: Client, input: CancelQuantumTaskRequest) -> Result[CancelQuantumTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CancelQuantumTask")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1574,7 +1574,7 @@ pub fn cancel_quantum_task(c: Client, input: CancelQuantumTaskRequest) -> Result
 }
 
 /// Creates an Amazon Braket hybrid job.
-pub fn create_job(c: Client, input: CreateJobRequest) -> Result[CreateJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_job(c: Client, input: CreateJobRequest) -> Result[CreateJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateJob")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1594,7 +1594,7 @@ pub fn create_job(c: Client, input: CreateJobRequest) -> Result[CreateJobRespons
 }
 
 /// Creates a quantum task.
-pub fn create_quantum_task(c: Client, input: CreateQuantumTaskRequest) -> Result[CreateQuantumTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_quantum_task(c: Client, input: CreateQuantumTaskRequest) -> Result[CreateQuantumTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateQuantumTask")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1614,7 +1614,7 @@ pub fn create_quantum_task(c: Client, input: CreateQuantumTaskRequest) -> Result
 }
 
 /// Creates a spending limit for a specified quantum device.
-pub fn create_spending_limit(c: Client, input: CreateSpendingLimitRequest) -> Result[CreateSpendingLimitResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_spending_limit(c: Client, input: CreateSpendingLimitRequest) -> Result[CreateSpendingLimitResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateSpendingLimit")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1634,7 +1634,7 @@ pub fn create_spending_limit(c: Client, input: CreateSpendingLimitRequest) -> Re
 }
 
 /// Deletes an existing spending limit.
-pub fn delete_spending_limit(c: Client, input: DeleteSpendingLimitRequest) -> Result[DeleteSpendingLimitResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_spending_limit(c: Client, input: DeleteSpendingLimitRequest) -> Result[DeleteSpendingLimitResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteSpendingLimit")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1648,7 +1648,7 @@ pub fn delete_spending_limit(c: Client, input: DeleteSpendingLimitRequest) -> Re
 }
 
 /// Retrieves the devices available in Amazon Braket.
-pub fn get_device(c: Client, input: GetDeviceRequest) -> Result[GetDeviceResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_device(c: Client, input: GetDeviceRequest) -> Result[GetDeviceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDevice")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1665,7 +1665,7 @@ pub fn get_device(c: Client, input: GetDeviceRequest) -> Result[GetDeviceRespons
 }
 
 /// Retrieves the specified Amazon Braket hybrid job.
-pub fn get_job(c: Client, input: GetJobRequest) -> Result[GetJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_job(c: Client, input: GetJobRequest) -> Result[GetJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetJob")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1690,7 +1690,7 @@ pub fn get_job(c: Client, input: GetJobRequest) -> Result[GetJobResponse, client
 }
 
 /// Retrieves the specified quantum task.
-pub fn get_quantum_task(c: Client, input: GetQuantumTaskRequest) -> Result[GetQuantumTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_quantum_task(c: Client, input: GetQuantumTaskRequest) -> Result[GetQuantumTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetQuantumTask")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1715,7 +1715,7 @@ pub fn get_quantum_task(c: Client, input: GetQuantumTaskRequest) -> Result[GetQu
 }
 
 /// Shows the tags associated with this resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1732,7 +1732,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Searches for devices using the specified filters.
-pub fn search_devices(c: Client, input: SearchDevicesRequest) -> Result[SearchDevicesResponse, client.Error] uses net, io, clock, threads, fs {
+fn search_devices(c: Client, input: SearchDevicesRequest) -> Result[SearchDevicesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SearchDevices")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1752,7 +1752,7 @@ pub fn search_devices(c: Client, input: SearchDevicesRequest) -> Result[SearchDe
 }
 
 /// Every page of `search_devices`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn search_devices_pages(c: Client, input: SearchDevicesRequest, max_pages: usize) -> Result[List[SearchDevicesResponse], client.Error] uses net, io, clock, threads, fs {
+fn search_devices_pages(c: Client, input: SearchDevicesRequest, max_pages: usize) -> Result[List[SearchDevicesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[SearchDevicesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1775,7 +1775,7 @@ pub fn search_devices_pages(c: Client, input: SearchDevicesRequest, max_pages: u
 }
 
 /// Searches for Amazon Braket hybrid jobs that match the specified filter values.
-pub fn search_jobs(c: Client, input: SearchJobsRequest) -> Result[SearchJobsResponse, client.Error] uses net, io, clock, threads, fs {
+fn search_jobs(c: Client, input: SearchJobsRequest) -> Result[SearchJobsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SearchJobs")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1795,7 +1795,7 @@ pub fn search_jobs(c: Client, input: SearchJobsRequest) -> Result[SearchJobsResp
 }
 
 /// Every page of `search_jobs`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn search_jobs_pages(c: Client, input: SearchJobsRequest, max_pages: usize) -> Result[List[SearchJobsResponse], client.Error] uses net, io, clock, threads, fs {
+fn search_jobs_pages(c: Client, input: SearchJobsRequest, max_pages: usize) -> Result[List[SearchJobsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[SearchJobsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1818,7 +1818,7 @@ pub fn search_jobs_pages(c: Client, input: SearchJobsRequest, max_pages: usize) 
 }
 
 /// Searches for tasks that match the specified filter values.
-pub fn search_quantum_tasks(c: Client, input: SearchQuantumTasksRequest) -> Result[SearchQuantumTasksResponse, client.Error] uses net, io, clock, threads, fs {
+fn search_quantum_tasks(c: Client, input: SearchQuantumTasksRequest) -> Result[SearchQuantumTasksResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SearchQuantumTasks")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1838,7 +1838,7 @@ pub fn search_quantum_tasks(c: Client, input: SearchQuantumTasksRequest) -> Resu
 }
 
 /// Every page of `search_quantum_tasks`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn search_quantum_tasks_pages(c: Client, input: SearchQuantumTasksRequest, max_pages: usize) -> Result[List[SearchQuantumTasksResponse], client.Error] uses net, io, clock, threads, fs {
+fn search_quantum_tasks_pages(c: Client, input: SearchQuantumTasksRequest, max_pages: usize) -> Result[List[SearchQuantumTasksResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[SearchQuantumTasksResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1861,7 +1861,7 @@ pub fn search_quantum_tasks_pages(c: Client, input: SearchQuantumTasksRequest, m
 }
 
 /// Searches and lists spending limits based on specified filters.
-pub fn search_spending_limits(c: Client, input: SearchSpendingLimitsRequest) -> Result[SearchSpendingLimitsResponse, client.Error] uses net, io, clock, threads, fs {
+fn search_spending_limits(c: Client, input: SearchSpendingLimitsRequest) -> Result[SearchSpendingLimitsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SearchSpendingLimits")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1881,7 +1881,7 @@ pub fn search_spending_limits(c: Client, input: SearchSpendingLimitsRequest) -> 
 }
 
 /// Every page of `search_spending_limits`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn search_spending_limits_pages(c: Client, input: SearchSpendingLimitsRequest, max_pages: usize) -> Result[List[SearchSpendingLimitsResponse], client.Error] uses net, io, clock, threads, fs {
+fn search_spending_limits_pages(c: Client, input: SearchSpendingLimitsRequest, max_pages: usize) -> Result[List[SearchSpendingLimitsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[SearchSpendingLimitsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1904,7 +1904,7 @@ pub fn search_spending_limits_pages(c: Client, input: SearchSpendingLimitsReques
 }
 
 /// Add a tag to the specified resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1921,7 +1921,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Remove tags from a resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1937,7 +1937,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates an existing spending limit.
-pub fn update_spending_limit(c: Client, input: UpdateSpendingLimitRequest) -> Result[UpdateSpendingLimitResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_spending_limit(c: Client, input: UpdateSpendingLimitRequest) -> Result[UpdateSpendingLimitResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateSpendingLimit")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1954,4 +1954,4 @@ pub fn update_spending_limit(c: Client, input: UpdateSpendingLimitRequest) -> Re
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://braket-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://braket-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://braket.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://braket.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://braket-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://braket-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://braket.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://braket.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

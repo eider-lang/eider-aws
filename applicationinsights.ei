@@ -15,557 +15,557 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Application Insights client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Application Insights"), String.from("applicationinsights"), client.AwsJson1_1, String.from("2018-11-25"), rules, String.from("EC2WindowsBarleyService"), false)))
 }
 
 /// The configuration of the workload.
-pub type WorkloadConfiguration = { workload_name: Option[String], tier: Option[String], configuration: Option[String] }
+type WorkloadConfiguration = { workload_name: Option[String], tier: Option[String], configuration: Option[String] }
 
-pub type AddWorkloadRequest = { resource_group_name: String, component_name: String, workload_configuration: WorkloadConfiguration }
+type AddWorkloadRequest = { resource_group_name: String, component_name: String, workload_configuration: WorkloadConfiguration }
 
-pub type AddWorkloadResponse = { workload_id: Option[String], workload_configuration: Option[WorkloadConfiguration] }
+type AddWorkloadResponse = { workload_id: Option[String], workload_configuration: Option[WorkloadConfiguration] }
 
 /// An object that defines the tags associated with an application.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
-pub type CreateApplicationRequest = { resource_group_name: Option[String], ops_center_enabled: Option[bool], cwe_monitor_enabled: Option[bool], ops_item_sns_topic_arn: Option[String], sns_notification_arn: Option[String], tags: Option[List[Tag]], auto_config_enabled: Option[bool], auto_create: Option[bool], grouping_type: Option[String], attach_missing_permission: Option[bool] }
+type CreateApplicationRequest = { resource_group_name: Option[String], ops_center_enabled: Option[bool], cwe_monitor_enabled: Option[bool], ops_item_sns_topic_arn: Option[String], sns_notification_arn: Option[String], tags: Option[List[Tag]], auto_config_enabled: Option[bool], auto_create: Option[bool], grouping_type: Option[String], attach_missing_permission: Option[bool] }
 
 /// Describes the status of the application.
-pub type ApplicationInfo = { account_id: Option[String], resource_group_name: Option[String], life_cycle: Option[String], ops_item_sns_topic_arn: Option[String], sns_notification_arn: Option[String], ops_center_enabled: Option[bool], cwe_monitor_enabled: Option[bool], remarks: Option[String], auto_config_enabled: Option[bool], discovery_type: Option[String], attach_missing_permission: Option[bool] }
+type ApplicationInfo = { account_id: Option[String], resource_group_name: Option[String], life_cycle: Option[String], ops_item_sns_topic_arn: Option[String], sns_notification_arn: Option[String], ops_center_enabled: Option[bool], cwe_monitor_enabled: Option[bool], remarks: Option[String], auto_config_enabled: Option[bool], discovery_type: Option[String], attach_missing_permission: Option[bool] }
 
-pub type CreateApplicationResponse = { application_info: Option[ApplicationInfo] }
+type CreateApplicationResponse = { application_info: Option[ApplicationInfo] }
 
-pub type CreateComponentRequest = { resource_group_name: String, component_name: String, resource_list: List[String] }
+type CreateComponentRequest = { resource_group_name: String, component_name: String, resource_list: List[String] }
 
-pub type CreateComponentResponse = { unused_: bool }
+type CreateComponentResponse = { unused_: bool }
 
-pub type CreateLogPatternRequest = { resource_group_name: String, pattern_set_name: String, pattern_name: String, pattern: String, rank: i32 }
+type CreateLogPatternRequest = { resource_group_name: String, pattern_set_name: String, pattern_name: String, pattern: String, rank: i32 }
 
 /// An object that defines the log patterns that belongs to a LogPatternSet.
-pub type LogPattern = { pattern_set_name: Option[String], pattern_name: Option[String], pattern: Option[String], rank: i32 }
+type LogPattern = { pattern_set_name: Option[String], pattern_name: Option[String], pattern: Option[String], rank: i32 }
 
-pub type CreateLogPatternResponse = { log_pattern: Option[LogPattern], resource_group_name: Option[String] }
+type CreateLogPatternResponse = { log_pattern: Option[LogPattern], resource_group_name: Option[String] }
 
-pub type DeleteApplicationRequest = { resource_group_name: String }
+type DeleteApplicationRequest = { resource_group_name: String }
 
-pub type DeleteApplicationResponse = { unused_: bool }
+type DeleteApplicationResponse = { unused_: bool }
 
-pub type DeleteComponentRequest = { resource_group_name: String, component_name: String }
+type DeleteComponentRequest = { resource_group_name: String, component_name: String }
 
-pub type DeleteComponentResponse = { unused_: bool }
+type DeleteComponentResponse = { unused_: bool }
 
-pub type DeleteLogPatternRequest = { resource_group_name: String, pattern_set_name: String, pattern_name: String }
+type DeleteLogPatternRequest = { resource_group_name: String, pattern_set_name: String, pattern_name: String }
 
-pub type DeleteLogPatternResponse = { unused_: bool }
+type DeleteLogPatternResponse = { unused_: bool }
 
-pub type DescribeApplicationRequest = { resource_group_name: String, account_id: Option[String] }
+type DescribeApplicationRequest = { resource_group_name: String, account_id: Option[String] }
 
-pub type DescribeApplicationResponse = { application_info: Option[ApplicationInfo] }
+type DescribeApplicationResponse = { application_info: Option[ApplicationInfo] }
 
-pub type DescribeComponentRequest = { resource_group_name: String, component_name: String, account_id: Option[String] }
+type DescribeComponentRequest = { resource_group_name: String, component_name: String, account_id: Option[String] }
 
 /// Describes a standalone resource or similarly grouped resources that the application is made up of.
-pub type ApplicationComponent = { component_name: Option[String], component_remarks: Option[String], resource_type: Option[String], os_type: Option[String], tier: Option[String], monitor: Option[bool], detected_workload: Option[Map[String, Map[String, String]]] }
+type ApplicationComponent = { component_name: Option[String], component_remarks: Option[String], resource_type: Option[String], os_type: Option[String], tier: Option[String], monitor: Option[bool], detected_workload: Option[Map[String, Map[String, String]]] }
 
-pub type DescribeComponentResponse = { application_component: Option[ApplicationComponent], resource_list: Option[List[String]] }
+type DescribeComponentResponse = { application_component: Option[ApplicationComponent], resource_list: Option[List[String]] }
 
-pub type DescribeComponentConfigurationRequest = { resource_group_name: String, component_name: String, account_id: Option[String] }
+type DescribeComponentConfigurationRequest = { resource_group_name: String, component_name: String, account_id: Option[String] }
 
-pub type DescribeComponentConfigurationResponse = { monitor: Option[bool], tier: Option[String], component_configuration: Option[String] }
+type DescribeComponentConfigurationResponse = { monitor: Option[bool], tier: Option[String], component_configuration: Option[String] }
 
-pub type DescribeComponentConfigurationRecommendationRequest = { resource_group_name: String, component_name: String, tier: String, workload_name: Option[String], recommendation_type: Option[String] }
+type DescribeComponentConfigurationRecommendationRequest = { resource_group_name: String, component_name: String, tier: String, workload_name: Option[String], recommendation_type: Option[String] }
 
-pub type DescribeComponentConfigurationRecommendationResponse = { component_configuration: Option[String] }
+type DescribeComponentConfigurationRecommendationResponse = { component_configuration: Option[String] }
 
-pub type DescribeLogPatternRequest = { resource_group_name: String, pattern_set_name: String, pattern_name: String, account_id: Option[String] }
+type DescribeLogPatternRequest = { resource_group_name: String, pattern_set_name: String, pattern_name: String, account_id: Option[String] }
 
-pub type DescribeLogPatternResponse = { resource_group_name: Option[String], account_id: Option[String], log_pattern: Option[LogPattern] }
+type DescribeLogPatternResponse = { resource_group_name: Option[String], account_id: Option[String], log_pattern: Option[LogPattern] }
 
-pub type DescribeObservationRequest = { observation_id: String, account_id: Option[String] }
+type DescribeObservationRequest = { observation_id: String, account_id: Option[String] }
 
 /// Describes an anomaly or error with the application.
-pub type Observation = { id: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], source_type: Option[String], source_arn: Option[String], log_group: Option[String], line_time: Option[time.Timestamp], log_text: Option[String], log_filter: Option[String], metric_namespace: Option[String], metric_name: Option[String], unit: Option[String], value: Option[f64], cloud_watch_event_id: Option[String], cloud_watch_event_source: Option[String], cloud_watch_event_detail_type: Option[String], health_event_arn: Option[String], health_service: Option[String], health_event_type_code: Option[String], health_event_type_category: Option[String], health_event_description: Option[String], code_deploy_deployment_id: Option[String], code_deploy_deployment_group: Option[String], code_deploy_state: Option[String], code_deploy_application: Option[String], code_deploy_instance_group_id: Option[String], ec2_state: Option[String], rds_event_categories: Option[String], rds_event_message: Option[String], s3_event_name: Option[String], states_execution_arn: Option[String], states_arn: Option[String], states_status: Option[String], states_input: Option[String], ebs_event: Option[String], ebs_result: Option[String], ebs_cause: Option[String], ebs_request_id: Option[String], x_ray_fault_percent: Option[i32], x_ray_throttle_percent: Option[i32], x_ray_error_percent: Option[i32], x_ray_request_count: Option[i32], x_ray_request_average_latency: Option[i64], x_ray_node_name: Option[String], x_ray_node_type: Option[String] }
+type Observation = { id: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], source_type: Option[String], source_arn: Option[String], log_group: Option[String], line_time: Option[time.Timestamp], log_text: Option[String], log_filter: Option[String], metric_namespace: Option[String], metric_name: Option[String], unit: Option[String], value: Option[f64], cloud_watch_event_id: Option[String], cloud_watch_event_source: Option[String], cloud_watch_event_detail_type: Option[String], health_event_arn: Option[String], health_service: Option[String], health_event_type_code: Option[String], health_event_type_category: Option[String], health_event_description: Option[String], code_deploy_deployment_id: Option[String], code_deploy_deployment_group: Option[String], code_deploy_state: Option[String], code_deploy_application: Option[String], code_deploy_instance_group_id: Option[String], ec2_state: Option[String], rds_event_categories: Option[String], rds_event_message: Option[String], s3_event_name: Option[String], states_execution_arn: Option[String], states_arn: Option[String], states_status: Option[String], states_input: Option[String], ebs_event: Option[String], ebs_result: Option[String], ebs_cause: Option[String], ebs_request_id: Option[String], x_ray_fault_percent: Option[i32], x_ray_throttle_percent: Option[i32], x_ray_error_percent: Option[i32], x_ray_request_count: Option[i32], x_ray_request_average_latency: Option[i64], x_ray_node_name: Option[String], x_ray_node_type: Option[String] }
 
-pub type DescribeObservationResponse = { observation: Option[Observation] }
+type DescribeObservationResponse = { observation: Option[Observation] }
 
-pub type DescribeProblemRequest = { problem_id: String, account_id: Option[String] }
+type DescribeProblemRequest = { problem_id: String, account_id: Option[String] }
 
 /// Describes a problem that is detected by correlating observations.
-pub type Problem = { id: Option[String], title: Option[String], short_name: Option[String], insights: Option[String], status: Option[String], affected_resource: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], severity_level: Option[String], account_id: Option[String], resource_group_name: Option[String], feedback: Option[Map[String, String]], recurring_count: Option[i64], last_recurrence_time: Option[time.Timestamp], visibility: Option[String], resolution_method: Option[String] }
+type Problem = { id: Option[String], title: Option[String], short_name: Option[String], insights: Option[String], status: Option[String], affected_resource: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], severity_level: Option[String], account_id: Option[String], resource_group_name: Option[String], feedback: Option[Map[String, String]], recurring_count: Option[i64], last_recurrence_time: Option[time.Timestamp], visibility: Option[String], resolution_method: Option[String] }
 
-pub type DescribeProblemResponse = { problem: Option[Problem], sns_notification_arn: Option[String] }
+type DescribeProblemResponse = { problem: Option[Problem], sns_notification_arn: Option[String] }
 
-pub type DescribeProblemObservationsRequest = { problem_id: String, account_id: Option[String] }
+type DescribeProblemObservationsRequest = { problem_id: String, account_id: Option[String] }
 
 /// Describes observations related to the problem.
-pub type RelatedObservations = { observation_list: Option[List[Observation]] }
+type RelatedObservations = { observation_list: Option[List[Observation]] }
 
-pub type DescribeProblemObservationsResponse = { related_observations: Option[RelatedObservations] }
+type DescribeProblemObservationsResponse = { related_observations: Option[RelatedObservations] }
 
-pub type DescribeWorkloadRequest = { resource_group_name: String, component_name: String, workload_id: String, account_id: Option[String] }
+type DescribeWorkloadRequest = { resource_group_name: String, component_name: String, workload_id: String, account_id: Option[String] }
 
-pub type DescribeWorkloadResponse = { workload_id: Option[String], workload_remarks: Option[String], workload_configuration: Option[WorkloadConfiguration] }
+type DescribeWorkloadResponse = { workload_id: Option[String], workload_remarks: Option[String], workload_configuration: Option[WorkloadConfiguration] }
 
-pub type ListApplicationsRequest = { max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
+type ListApplicationsRequest = { max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
 
-pub type ListApplicationsResponse = { application_info_list: Option[List[ApplicationInfo]], next_token: Option[String] }
+type ListApplicationsResponse = { application_info_list: Option[List[ApplicationInfo]], next_token: Option[String] }
 
-pub type ListComponentsRequest = { resource_group_name: String, max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
+type ListComponentsRequest = { resource_group_name: String, max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
 
-pub type ListComponentsResponse = { application_component_list: Option[List[ApplicationComponent]], next_token: Option[String] }
+type ListComponentsResponse = { application_component_list: Option[List[ApplicationComponent]], next_token: Option[String] }
 
-pub type ListConfigurationHistoryRequest = { resource_group_name: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], event_status: Option[String], max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
+type ListConfigurationHistoryRequest = { resource_group_name: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], event_status: Option[String], max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
 
 /// The event information.
-pub type ConfigurationEvent = { resource_group_name: Option[String], account_id: Option[String], monitored_resource_arn: Option[String], event_status: Option[String], event_resource_type: Option[String], event_time: Option[time.Timestamp], event_detail: Option[String], event_resource_name: Option[String] }
+type ConfigurationEvent = { resource_group_name: Option[String], account_id: Option[String], monitored_resource_arn: Option[String], event_status: Option[String], event_resource_type: Option[String], event_time: Option[time.Timestamp], event_detail: Option[String], event_resource_name: Option[String] }
 
-pub type ListConfigurationHistoryResponse = { event_list: Option[List[ConfigurationEvent]], next_token: Option[String] }
+type ListConfigurationHistoryResponse = { event_list: Option[List[ConfigurationEvent]], next_token: Option[String] }
 
-pub type ListLogPatternSetsRequest = { resource_group_name: String, max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
+type ListLogPatternSetsRequest = { resource_group_name: String, max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
 
-pub type ListLogPatternSetsResponse = { resource_group_name: Option[String], account_id: Option[String], log_pattern_sets: Option[List[String]], next_token: Option[String] }
+type ListLogPatternSetsResponse = { resource_group_name: Option[String], account_id: Option[String], log_pattern_sets: Option[List[String]], next_token: Option[String] }
 
-pub type ListLogPatternsRequest = { resource_group_name: String, pattern_set_name: Option[String], max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
+type ListLogPatternsRequest = { resource_group_name: String, pattern_set_name: Option[String], max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
 
-pub type ListLogPatternsResponse = { resource_group_name: Option[String], account_id: Option[String], log_patterns: Option[List[LogPattern]], next_token: Option[String] }
+type ListLogPatternsResponse = { resource_group_name: Option[String], account_id: Option[String], log_patterns: Option[List[LogPattern]], next_token: Option[String] }
 
-pub type ListProblemsRequest = { account_id: Option[String], resource_group_name: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], max_results: Option[i32], next_token: Option[String], component_name: Option[String], visibility: Option[String] }
+type ListProblemsRequest = { account_id: Option[String], resource_group_name: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], max_results: Option[i32], next_token: Option[String], component_name: Option[String], visibility: Option[String] }
 
-pub type ListProblemsResponse = { problem_list: Option[List[Problem]], next_token: Option[String], resource_group_name: Option[String], account_id: Option[String] }
+type ListProblemsResponse = { problem_list: Option[List[Problem]], next_token: Option[String], resource_group_name: Option[String], account_id: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
+type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
 
-pub type ListWorkloadsRequest = { resource_group_name: String, component_name: String, max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
+type ListWorkloadsRequest = { resource_group_name: String, component_name: String, max_results: Option[i32], next_token: Option[String], account_id: Option[String] }
 
 /// Describes the workloads on a component.
-pub type Workload = { workload_id: Option[String], component_name: Option[String], workload_name: Option[String], tier: Option[String], workload_remarks: Option[String], missing_workload_config: Option[bool] }
+type Workload = { workload_id: Option[String], component_name: Option[String], workload_name: Option[String], tier: Option[String], workload_remarks: Option[String], missing_workload_config: Option[bool] }
 
-pub type ListWorkloadsResponse = { workload_list: Option[List[Workload]], next_token: Option[String] }
+type ListWorkloadsResponse = { workload_list: Option[List[Workload]], next_token: Option[String] }
 
-pub type RemoveWorkloadRequest = { resource_group_name: String, component_name: String, workload_id: String }
+type RemoveWorkloadRequest = { resource_group_name: String, component_name: String, workload_id: String }
 
-pub type RemoveWorkloadResponse = { unused_: bool }
+type RemoveWorkloadResponse = { unused_: bool }
 
-pub type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
+type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateApplicationRequest = { resource_group_name: String, ops_center_enabled: Option[bool], cwe_monitor_enabled: Option[bool], ops_item_sns_topic_arn: Option[String], sns_notification_arn: Option[String], remove_sns_topic: Option[bool], auto_config_enabled: Option[bool], attach_missing_permission: Option[bool] }
+type UpdateApplicationRequest = { resource_group_name: String, ops_center_enabled: Option[bool], cwe_monitor_enabled: Option[bool], ops_item_sns_topic_arn: Option[String], sns_notification_arn: Option[String], remove_sns_topic: Option[bool], auto_config_enabled: Option[bool], attach_missing_permission: Option[bool] }
 
-pub type UpdateApplicationResponse = { application_info: Option[ApplicationInfo] }
+type UpdateApplicationResponse = { application_info: Option[ApplicationInfo] }
 
-pub type UpdateComponentRequest = { resource_group_name: String, component_name: String, new_component_name: Option[String], resource_list: Option[List[String]] }
+type UpdateComponentRequest = { resource_group_name: String, component_name: String, new_component_name: Option[String], resource_list: Option[List[String]] }
 
-pub type UpdateComponentResponse = { unused_: bool }
+type UpdateComponentResponse = { unused_: bool }
 
-pub type UpdateComponentConfigurationRequest = { resource_group_name: String, component_name: String, monitor: Option[bool], tier: Option[String], component_configuration: Option[String], auto_config_enabled: Option[bool] }
+type UpdateComponentConfigurationRequest = { resource_group_name: String, component_name: String, monitor: Option[bool], tier: Option[String], component_configuration: Option[String], auto_config_enabled: Option[bool] }
 
-pub type UpdateComponentConfigurationResponse = { unused_: bool }
+type UpdateComponentConfigurationResponse = { unused_: bool }
 
-pub type UpdateLogPatternRequest = { resource_group_name: String, pattern_set_name: String, pattern_name: String, pattern: Option[String], rank: Option[i32] }
+type UpdateLogPatternRequest = { resource_group_name: String, pattern_set_name: String, pattern_name: String, pattern: Option[String], rank: Option[i32] }
 
-pub type UpdateLogPatternResponse = { resource_group_name: Option[String], log_pattern: Option[LogPattern] }
+type UpdateLogPatternResponse = { resource_group_name: Option[String], log_pattern: Option[LogPattern] }
 
-pub type UpdateProblemRequest = { problem_id: String, update_status: Option[String], visibility: Option[String] }
+type UpdateProblemRequest = { problem_id: String, update_status: Option[String], visibility: Option[String] }
 
-pub type UpdateProblemResponse = { unused_: bool }
+type UpdateProblemResponse = { unused_: bool }
 
-pub type UpdateWorkloadRequest = { resource_group_name: String, component_name: String, workload_id: Option[String], workload_configuration: WorkloadConfiguration }
+type UpdateWorkloadRequest = { resource_group_name: String, component_name: String, workload_id: Option[String], workload_configuration: WorkloadConfiguration }
 
-pub type UpdateWorkloadResponse = { workload_id: Option[String], workload_configuration: Option[WorkloadConfiguration] }
+type UpdateWorkloadResponse = { workload_id: Option[String], workload_configuration: Option[WorkloadConfiguration] }
 
 /// A WorkloadConfiguration with its required members, the others unset.
-pub fn new_workload_configuration() -> WorkloadConfiguration { WorkloadConfiguration(None, None, None) }
+fn new_workload_configuration() -> WorkloadConfiguration { WorkloadConfiguration(None, None, None) }
 
-fn zero_WorkloadConfiguration() -> WorkloadConfiguration { WorkloadConfiguration(None, None, None) }
+private fn zero_WorkloadConfiguration() -> WorkloadConfiguration { WorkloadConfiguration(None, None, None) }
 
 /// A AddWorkloadRequest with its required members, the others unset.
-pub fn new_add_workload_request(resource_group_name: String, component_name: String, workload_configuration: WorkloadConfiguration) -> AddWorkloadRequest { AddWorkloadRequest(resource_group_name, component_name, workload_configuration) }
+fn new_add_workload_request(resource_group_name: String, component_name: String, workload_configuration: WorkloadConfiguration) -> AddWorkloadRequest { AddWorkloadRequest(resource_group_name, component_name, workload_configuration) }
 
-fn zero_AddWorkloadRequest() -> AddWorkloadRequest { AddWorkloadRequest(String.from(""), String.from(""), zero_WorkloadConfiguration()) }
+private fn zero_AddWorkloadRequest() -> AddWorkloadRequest { AddWorkloadRequest(String.from(""), String.from(""), zero_WorkloadConfiguration()) }
 
 /// A AddWorkloadResponse with its required members, the others unset.
-pub fn new_add_workload_response() -> AddWorkloadResponse { AddWorkloadResponse(None, None) }
+fn new_add_workload_response() -> AddWorkloadResponse { AddWorkloadResponse(None, None) }
 
-fn zero_AddWorkloadResponse() -> AddWorkloadResponse { AddWorkloadResponse(None, None) }
+private fn zero_AddWorkloadResponse() -> AddWorkloadResponse { AddWorkloadResponse(None, None) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A CreateApplicationRequest with its required members, the others unset.
-pub fn new_create_application_request() -> CreateApplicationRequest { CreateApplicationRequest(None, None, None, None, None, None, None, None, None, None) }
+fn new_create_application_request() -> CreateApplicationRequest { CreateApplicationRequest(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateApplicationRequest() -> CreateApplicationRequest { CreateApplicationRequest(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateApplicationRequest() -> CreateApplicationRequest { CreateApplicationRequest(None, None, None, None, None, None, None, None, None, None) }
 
 /// A ApplicationInfo with its required members, the others unset.
-pub fn new_application_info() -> ApplicationInfo { ApplicationInfo(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_application_info() -> ApplicationInfo { ApplicationInfo(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ApplicationInfo() -> ApplicationInfo { ApplicationInfo(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ApplicationInfo() -> ApplicationInfo { ApplicationInfo(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateApplicationResponse with its required members, the others unset.
-pub fn new_create_application_response() -> CreateApplicationResponse { CreateApplicationResponse(None) }
+fn new_create_application_response() -> CreateApplicationResponse { CreateApplicationResponse(None) }
 
-fn zero_CreateApplicationResponse() -> CreateApplicationResponse { CreateApplicationResponse(None) }
+private fn zero_CreateApplicationResponse() -> CreateApplicationResponse { CreateApplicationResponse(None) }
 
 /// A CreateComponentRequest with its required members, the others unset.
-pub fn new_create_component_request(resource_group_name: String, component_name: String) -> CreateComponentRequest { CreateComponentRequest(resource_group_name, component_name, List.new()) }
+fn new_create_component_request(resource_group_name: String, component_name: String) -> CreateComponentRequest { CreateComponentRequest(resource_group_name, component_name, List.new()) }
 
-fn zero_CreateComponentRequest() -> CreateComponentRequest { CreateComponentRequest(String.from(""), String.from(""), List.new()) }
+private fn zero_CreateComponentRequest() -> CreateComponentRequest { CreateComponentRequest(String.from(""), String.from(""), List.new()) }
 
 /// A CreateComponentResponse with its required members, the others unset.
-pub fn new_create_component_response() -> CreateComponentResponse { CreateComponentResponse(false) }
+fn new_create_component_response() -> CreateComponentResponse { CreateComponentResponse(false) }
 
-fn zero_CreateComponentResponse() -> CreateComponentResponse { CreateComponentResponse(false) }
+private fn zero_CreateComponentResponse() -> CreateComponentResponse { CreateComponentResponse(false) }
 
 /// A CreateLogPatternRequest with its required members, the others unset.
-pub fn new_create_log_pattern_request(resource_group_name: String, pattern_set_name: String, pattern_name: String, pattern: String, rank: i32) -> CreateLogPatternRequest { CreateLogPatternRequest(resource_group_name, pattern_set_name, pattern_name, pattern, rank) }
+fn new_create_log_pattern_request(resource_group_name: String, pattern_set_name: String, pattern_name: String, pattern: String, rank: i32) -> CreateLogPatternRequest { CreateLogPatternRequest(resource_group_name, pattern_set_name, pattern_name, pattern, rank) }
 
-fn zero_CreateLogPatternRequest() -> CreateLogPatternRequest { CreateLogPatternRequest(String.from(""), String.from(""), String.from(""), String.from(""), 0) }
+private fn zero_CreateLogPatternRequest() -> CreateLogPatternRequest { CreateLogPatternRequest(String.from(""), String.from(""), String.from(""), String.from(""), 0) }
 
 /// A LogPattern with its required members, the others unset.
-pub fn new_log_pattern() -> LogPattern { LogPattern(None, None, None, 0) }
+fn new_log_pattern() -> LogPattern { LogPattern(None, None, None, 0) }
 
-fn zero_LogPattern() -> LogPattern { LogPattern(None, None, None, 0) }
+private fn zero_LogPattern() -> LogPattern { LogPattern(None, None, None, 0) }
 
 /// A CreateLogPatternResponse with its required members, the others unset.
-pub fn new_create_log_pattern_response() -> CreateLogPatternResponse { CreateLogPatternResponse(None, None) }
+fn new_create_log_pattern_response() -> CreateLogPatternResponse { CreateLogPatternResponse(None, None) }
 
-fn zero_CreateLogPatternResponse() -> CreateLogPatternResponse { CreateLogPatternResponse(None, None) }
+private fn zero_CreateLogPatternResponse() -> CreateLogPatternResponse { CreateLogPatternResponse(None, None) }
 
 /// A DeleteApplicationRequest with its required members, the others unset.
-pub fn new_delete_application_request(resource_group_name: String) -> DeleteApplicationRequest { DeleteApplicationRequest(resource_group_name) }
+fn new_delete_application_request(resource_group_name: String) -> DeleteApplicationRequest { DeleteApplicationRequest(resource_group_name) }
 
-fn zero_DeleteApplicationRequest() -> DeleteApplicationRequest { DeleteApplicationRequest(String.from("")) }
+private fn zero_DeleteApplicationRequest() -> DeleteApplicationRequest { DeleteApplicationRequest(String.from("")) }
 
 /// A DeleteApplicationResponse with its required members, the others unset.
-pub fn new_delete_application_response() -> DeleteApplicationResponse { DeleteApplicationResponse(false) }
+fn new_delete_application_response() -> DeleteApplicationResponse { DeleteApplicationResponse(false) }
 
-fn zero_DeleteApplicationResponse() -> DeleteApplicationResponse { DeleteApplicationResponse(false) }
+private fn zero_DeleteApplicationResponse() -> DeleteApplicationResponse { DeleteApplicationResponse(false) }
 
 /// A DeleteComponentRequest with its required members, the others unset.
-pub fn new_delete_component_request(resource_group_name: String, component_name: String) -> DeleteComponentRequest { DeleteComponentRequest(resource_group_name, component_name) }
+fn new_delete_component_request(resource_group_name: String, component_name: String) -> DeleteComponentRequest { DeleteComponentRequest(resource_group_name, component_name) }
 
-fn zero_DeleteComponentRequest() -> DeleteComponentRequest { DeleteComponentRequest(String.from(""), String.from("")) }
+private fn zero_DeleteComponentRequest() -> DeleteComponentRequest { DeleteComponentRequest(String.from(""), String.from("")) }
 
 /// A DeleteComponentResponse with its required members, the others unset.
-pub fn new_delete_component_response() -> DeleteComponentResponse { DeleteComponentResponse(false) }
+fn new_delete_component_response() -> DeleteComponentResponse { DeleteComponentResponse(false) }
 
-fn zero_DeleteComponentResponse() -> DeleteComponentResponse { DeleteComponentResponse(false) }
+private fn zero_DeleteComponentResponse() -> DeleteComponentResponse { DeleteComponentResponse(false) }
 
 /// A DeleteLogPatternRequest with its required members, the others unset.
-pub fn new_delete_log_pattern_request(resource_group_name: String, pattern_set_name: String, pattern_name: String) -> DeleteLogPatternRequest { DeleteLogPatternRequest(resource_group_name, pattern_set_name, pattern_name) }
+fn new_delete_log_pattern_request(resource_group_name: String, pattern_set_name: String, pattern_name: String) -> DeleteLogPatternRequest { DeleteLogPatternRequest(resource_group_name, pattern_set_name, pattern_name) }
 
-fn zero_DeleteLogPatternRequest() -> DeleteLogPatternRequest { DeleteLogPatternRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_DeleteLogPatternRequest() -> DeleteLogPatternRequest { DeleteLogPatternRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A DeleteLogPatternResponse with its required members, the others unset.
-pub fn new_delete_log_pattern_response() -> DeleteLogPatternResponse { DeleteLogPatternResponse(false) }
+fn new_delete_log_pattern_response() -> DeleteLogPatternResponse { DeleteLogPatternResponse(false) }
 
-fn zero_DeleteLogPatternResponse() -> DeleteLogPatternResponse { DeleteLogPatternResponse(false) }
+private fn zero_DeleteLogPatternResponse() -> DeleteLogPatternResponse { DeleteLogPatternResponse(false) }
 
 /// A DescribeApplicationRequest with its required members, the others unset.
-pub fn new_describe_application_request(resource_group_name: String) -> DescribeApplicationRequest { DescribeApplicationRequest(resource_group_name, None) }
+fn new_describe_application_request(resource_group_name: String) -> DescribeApplicationRequest { DescribeApplicationRequest(resource_group_name, None) }
 
-fn zero_DescribeApplicationRequest() -> DescribeApplicationRequest { DescribeApplicationRequest(String.from(""), None) }
+private fn zero_DescribeApplicationRequest() -> DescribeApplicationRequest { DescribeApplicationRequest(String.from(""), None) }
 
 /// A DescribeApplicationResponse with its required members, the others unset.
-pub fn new_describe_application_response() -> DescribeApplicationResponse { DescribeApplicationResponse(None) }
+fn new_describe_application_response() -> DescribeApplicationResponse { DescribeApplicationResponse(None) }
 
-fn zero_DescribeApplicationResponse() -> DescribeApplicationResponse { DescribeApplicationResponse(None) }
+private fn zero_DescribeApplicationResponse() -> DescribeApplicationResponse { DescribeApplicationResponse(None) }
 
 /// A DescribeComponentRequest with its required members, the others unset.
-pub fn new_describe_component_request(resource_group_name: String, component_name: String) -> DescribeComponentRequest { DescribeComponentRequest(resource_group_name, component_name, None) }
+fn new_describe_component_request(resource_group_name: String, component_name: String) -> DescribeComponentRequest { DescribeComponentRequest(resource_group_name, component_name, None) }
 
-fn zero_DescribeComponentRequest() -> DescribeComponentRequest { DescribeComponentRequest(String.from(""), String.from(""), None) }
+private fn zero_DescribeComponentRequest() -> DescribeComponentRequest { DescribeComponentRequest(String.from(""), String.from(""), None) }
 
 /// A ApplicationComponent with its required members, the others unset.
-pub fn new_application_component() -> ApplicationComponent { ApplicationComponent(None, None, None, None, None, None, None) }
+fn new_application_component() -> ApplicationComponent { ApplicationComponent(None, None, None, None, None, None, None) }
 
-fn zero_ApplicationComponent() -> ApplicationComponent { ApplicationComponent(None, None, None, None, None, None, None) }
+private fn zero_ApplicationComponent() -> ApplicationComponent { ApplicationComponent(None, None, None, None, None, None, None) }
 
 /// A DescribeComponentResponse with its required members, the others unset.
-pub fn new_describe_component_response() -> DescribeComponentResponse { DescribeComponentResponse(None, None) }
+fn new_describe_component_response() -> DescribeComponentResponse { DescribeComponentResponse(None, None) }
 
-fn zero_DescribeComponentResponse() -> DescribeComponentResponse { DescribeComponentResponse(None, None) }
+private fn zero_DescribeComponentResponse() -> DescribeComponentResponse { DescribeComponentResponse(None, None) }
 
 /// A DescribeComponentConfigurationRequest with its required members, the others unset.
-pub fn new_describe_component_configuration_request(resource_group_name: String, component_name: String) -> DescribeComponentConfigurationRequest { DescribeComponentConfigurationRequest(resource_group_name, component_name, None) }
+fn new_describe_component_configuration_request(resource_group_name: String, component_name: String) -> DescribeComponentConfigurationRequest { DescribeComponentConfigurationRequest(resource_group_name, component_name, None) }
 
-fn zero_DescribeComponentConfigurationRequest() -> DescribeComponentConfigurationRequest { DescribeComponentConfigurationRequest(String.from(""), String.from(""), None) }
+private fn zero_DescribeComponentConfigurationRequest() -> DescribeComponentConfigurationRequest { DescribeComponentConfigurationRequest(String.from(""), String.from(""), None) }
 
 /// A DescribeComponentConfigurationResponse with its required members, the others unset.
-pub fn new_describe_component_configuration_response() -> DescribeComponentConfigurationResponse { DescribeComponentConfigurationResponse(None, None, None) }
+fn new_describe_component_configuration_response() -> DescribeComponentConfigurationResponse { DescribeComponentConfigurationResponse(None, None, None) }
 
-fn zero_DescribeComponentConfigurationResponse() -> DescribeComponentConfigurationResponse { DescribeComponentConfigurationResponse(None, None, None) }
+private fn zero_DescribeComponentConfigurationResponse() -> DescribeComponentConfigurationResponse { DescribeComponentConfigurationResponse(None, None, None) }
 
 /// A DescribeComponentConfigurationRecommendationRequest with its required members, the others unset.
-pub fn new_describe_component_configuration_recommendation_request(resource_group_name: String, component_name: String, tier: String) -> DescribeComponentConfigurationRecommendationRequest { DescribeComponentConfigurationRecommendationRequest(resource_group_name, component_name, tier, None, None) }
+fn new_describe_component_configuration_recommendation_request(resource_group_name: String, component_name: String, tier: String) -> DescribeComponentConfigurationRecommendationRequest { DescribeComponentConfigurationRecommendationRequest(resource_group_name, component_name, tier, None, None) }
 
-fn zero_DescribeComponentConfigurationRecommendationRequest() -> DescribeComponentConfigurationRecommendationRequest { DescribeComponentConfigurationRecommendationRequest(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_DescribeComponentConfigurationRecommendationRequest() -> DescribeComponentConfigurationRecommendationRequest { DescribeComponentConfigurationRecommendationRequest(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A DescribeComponentConfigurationRecommendationResponse with its required members, the others unset.
-pub fn new_describe_component_configuration_recommendation_response() -> DescribeComponentConfigurationRecommendationResponse { DescribeComponentConfigurationRecommendationResponse(None) }
+fn new_describe_component_configuration_recommendation_response() -> DescribeComponentConfigurationRecommendationResponse { DescribeComponentConfigurationRecommendationResponse(None) }
 
-fn zero_DescribeComponentConfigurationRecommendationResponse() -> DescribeComponentConfigurationRecommendationResponse { DescribeComponentConfigurationRecommendationResponse(None) }
+private fn zero_DescribeComponentConfigurationRecommendationResponse() -> DescribeComponentConfigurationRecommendationResponse { DescribeComponentConfigurationRecommendationResponse(None) }
 
 /// A DescribeLogPatternRequest with its required members, the others unset.
-pub fn new_describe_log_pattern_request(resource_group_name: String, pattern_set_name: String, pattern_name: String) -> DescribeLogPatternRequest { DescribeLogPatternRequest(resource_group_name, pattern_set_name, pattern_name, None) }
+fn new_describe_log_pattern_request(resource_group_name: String, pattern_set_name: String, pattern_name: String) -> DescribeLogPatternRequest { DescribeLogPatternRequest(resource_group_name, pattern_set_name, pattern_name, None) }
 
-fn zero_DescribeLogPatternRequest() -> DescribeLogPatternRequest { DescribeLogPatternRequest(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_DescribeLogPatternRequest() -> DescribeLogPatternRequest { DescribeLogPatternRequest(String.from(""), String.from(""), String.from(""), None) }
 
 /// A DescribeLogPatternResponse with its required members, the others unset.
-pub fn new_describe_log_pattern_response() -> DescribeLogPatternResponse { DescribeLogPatternResponse(None, None, None) }
+fn new_describe_log_pattern_response() -> DescribeLogPatternResponse { DescribeLogPatternResponse(None, None, None) }
 
-fn zero_DescribeLogPatternResponse() -> DescribeLogPatternResponse { DescribeLogPatternResponse(None, None, None) }
+private fn zero_DescribeLogPatternResponse() -> DescribeLogPatternResponse { DescribeLogPatternResponse(None, None, None) }
 
 /// A DescribeObservationRequest with its required members, the others unset.
-pub fn new_describe_observation_request(observation_id: String) -> DescribeObservationRequest { DescribeObservationRequest(observation_id, None) }
+fn new_describe_observation_request(observation_id: String) -> DescribeObservationRequest { DescribeObservationRequest(observation_id, None) }
 
-fn zero_DescribeObservationRequest() -> DescribeObservationRequest { DescribeObservationRequest(String.from(""), None) }
+private fn zero_DescribeObservationRequest() -> DescribeObservationRequest { DescribeObservationRequest(String.from(""), None) }
 
 /// A Observation with its required members, the others unset.
-pub fn new_observation() -> Observation { Observation(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_observation() -> Observation { Observation(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Observation() -> Observation { Observation(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Observation() -> Observation { Observation(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeObservationResponse with its required members, the others unset.
-pub fn new_describe_observation_response() -> DescribeObservationResponse { DescribeObservationResponse(None) }
+fn new_describe_observation_response() -> DescribeObservationResponse { DescribeObservationResponse(None) }
 
-fn zero_DescribeObservationResponse() -> DescribeObservationResponse { DescribeObservationResponse(None) }
+private fn zero_DescribeObservationResponse() -> DescribeObservationResponse { DescribeObservationResponse(None) }
 
 /// A DescribeProblemRequest with its required members, the others unset.
-pub fn new_describe_problem_request(problem_id: String) -> DescribeProblemRequest { DescribeProblemRequest(problem_id, None) }
+fn new_describe_problem_request(problem_id: String) -> DescribeProblemRequest { DescribeProblemRequest(problem_id, None) }
 
-fn zero_DescribeProblemRequest() -> DescribeProblemRequest { DescribeProblemRequest(String.from(""), None) }
+private fn zero_DescribeProblemRequest() -> DescribeProblemRequest { DescribeProblemRequest(String.from(""), None) }
 
 /// A Problem with its required members, the others unset.
-pub fn new_problem() -> Problem { Problem(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_problem() -> Problem { Problem(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Problem() -> Problem { Problem(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Problem() -> Problem { Problem(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeProblemResponse with its required members, the others unset.
-pub fn new_describe_problem_response() -> DescribeProblemResponse { DescribeProblemResponse(None, None) }
+fn new_describe_problem_response() -> DescribeProblemResponse { DescribeProblemResponse(None, None) }
 
-fn zero_DescribeProblemResponse() -> DescribeProblemResponse { DescribeProblemResponse(None, None) }
+private fn zero_DescribeProblemResponse() -> DescribeProblemResponse { DescribeProblemResponse(None, None) }
 
 /// A DescribeProblemObservationsRequest with its required members, the others unset.
-pub fn new_describe_problem_observations_request(problem_id: String) -> DescribeProblemObservationsRequest { DescribeProblemObservationsRequest(problem_id, None) }
+fn new_describe_problem_observations_request(problem_id: String) -> DescribeProblemObservationsRequest { DescribeProblemObservationsRequest(problem_id, None) }
 
-fn zero_DescribeProblemObservationsRequest() -> DescribeProblemObservationsRequest { DescribeProblemObservationsRequest(String.from(""), None) }
+private fn zero_DescribeProblemObservationsRequest() -> DescribeProblemObservationsRequest { DescribeProblemObservationsRequest(String.from(""), None) }
 
 /// A RelatedObservations with its required members, the others unset.
-pub fn new_related_observations() -> RelatedObservations { RelatedObservations(None) }
+fn new_related_observations() -> RelatedObservations { RelatedObservations(None) }
 
-fn zero_RelatedObservations() -> RelatedObservations { RelatedObservations(None) }
+private fn zero_RelatedObservations() -> RelatedObservations { RelatedObservations(None) }
 
 /// A DescribeProblemObservationsResponse with its required members, the others unset.
-pub fn new_describe_problem_observations_response() -> DescribeProblemObservationsResponse { DescribeProblemObservationsResponse(None) }
+fn new_describe_problem_observations_response() -> DescribeProblemObservationsResponse { DescribeProblemObservationsResponse(None) }
 
-fn zero_DescribeProblemObservationsResponse() -> DescribeProblemObservationsResponse { DescribeProblemObservationsResponse(None) }
+private fn zero_DescribeProblemObservationsResponse() -> DescribeProblemObservationsResponse { DescribeProblemObservationsResponse(None) }
 
 /// A DescribeWorkloadRequest with its required members, the others unset.
-pub fn new_describe_workload_request(resource_group_name: String, component_name: String, workload_id: String) -> DescribeWorkloadRequest { DescribeWorkloadRequest(resource_group_name, component_name, workload_id, None) }
+fn new_describe_workload_request(resource_group_name: String, component_name: String, workload_id: String) -> DescribeWorkloadRequest { DescribeWorkloadRequest(resource_group_name, component_name, workload_id, None) }
 
-fn zero_DescribeWorkloadRequest() -> DescribeWorkloadRequest { DescribeWorkloadRequest(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_DescribeWorkloadRequest() -> DescribeWorkloadRequest { DescribeWorkloadRequest(String.from(""), String.from(""), String.from(""), None) }
 
 /// A DescribeWorkloadResponse with its required members, the others unset.
-pub fn new_describe_workload_response() -> DescribeWorkloadResponse { DescribeWorkloadResponse(None, None, None) }
+fn new_describe_workload_response() -> DescribeWorkloadResponse { DescribeWorkloadResponse(None, None, None) }
 
-fn zero_DescribeWorkloadResponse() -> DescribeWorkloadResponse { DescribeWorkloadResponse(None, None, None) }
+private fn zero_DescribeWorkloadResponse() -> DescribeWorkloadResponse { DescribeWorkloadResponse(None, None, None) }
 
 /// A ListApplicationsRequest with its required members, the others unset.
-pub fn new_list_applications_request() -> ListApplicationsRequest { ListApplicationsRequest(None, None, None) }
+fn new_list_applications_request() -> ListApplicationsRequest { ListApplicationsRequest(None, None, None) }
 
-fn zero_ListApplicationsRequest() -> ListApplicationsRequest { ListApplicationsRequest(None, None, None) }
+private fn zero_ListApplicationsRequest() -> ListApplicationsRequest { ListApplicationsRequest(None, None, None) }
 
 /// A ListApplicationsResponse with its required members, the others unset.
-pub fn new_list_applications_response() -> ListApplicationsResponse { ListApplicationsResponse(None, None) }
+fn new_list_applications_response() -> ListApplicationsResponse { ListApplicationsResponse(None, None) }
 
-fn zero_ListApplicationsResponse() -> ListApplicationsResponse { ListApplicationsResponse(None, None) }
+private fn zero_ListApplicationsResponse() -> ListApplicationsResponse { ListApplicationsResponse(None, None) }
 
 /// A ListComponentsRequest with its required members, the others unset.
-pub fn new_list_components_request(resource_group_name: String) -> ListComponentsRequest { ListComponentsRequest(resource_group_name, None, None, None) }
+fn new_list_components_request(resource_group_name: String) -> ListComponentsRequest { ListComponentsRequest(resource_group_name, None, None, None) }
 
-fn zero_ListComponentsRequest() -> ListComponentsRequest { ListComponentsRequest(String.from(""), None, None, None) }
+private fn zero_ListComponentsRequest() -> ListComponentsRequest { ListComponentsRequest(String.from(""), None, None, None) }
 
 /// A ListComponentsResponse with its required members, the others unset.
-pub fn new_list_components_response() -> ListComponentsResponse { ListComponentsResponse(None, None) }
+fn new_list_components_response() -> ListComponentsResponse { ListComponentsResponse(None, None) }
 
-fn zero_ListComponentsResponse() -> ListComponentsResponse { ListComponentsResponse(None, None) }
+private fn zero_ListComponentsResponse() -> ListComponentsResponse { ListComponentsResponse(None, None) }
 
 /// A ListConfigurationHistoryRequest with its required members, the others unset.
-pub fn new_list_configuration_history_request() -> ListConfigurationHistoryRequest { ListConfigurationHistoryRequest(None, None, None, None, None, None, None) }
+fn new_list_configuration_history_request() -> ListConfigurationHistoryRequest { ListConfigurationHistoryRequest(None, None, None, None, None, None, None) }
 
-fn zero_ListConfigurationHistoryRequest() -> ListConfigurationHistoryRequest { ListConfigurationHistoryRequest(None, None, None, None, None, None, None) }
+private fn zero_ListConfigurationHistoryRequest() -> ListConfigurationHistoryRequest { ListConfigurationHistoryRequest(None, None, None, None, None, None, None) }
 
 /// A ConfigurationEvent with its required members, the others unset.
-pub fn new_configuration_event() -> ConfigurationEvent { ConfigurationEvent(None, None, None, None, None, None, None, None) }
+fn new_configuration_event() -> ConfigurationEvent { ConfigurationEvent(None, None, None, None, None, None, None, None) }
 
-fn zero_ConfigurationEvent() -> ConfigurationEvent { ConfigurationEvent(None, None, None, None, None, None, None, None) }
+private fn zero_ConfigurationEvent() -> ConfigurationEvent { ConfigurationEvent(None, None, None, None, None, None, None, None) }
 
 /// A ListConfigurationHistoryResponse with its required members, the others unset.
-pub fn new_list_configuration_history_response() -> ListConfigurationHistoryResponse { ListConfigurationHistoryResponse(None, None) }
+fn new_list_configuration_history_response() -> ListConfigurationHistoryResponse { ListConfigurationHistoryResponse(None, None) }
 
-fn zero_ListConfigurationHistoryResponse() -> ListConfigurationHistoryResponse { ListConfigurationHistoryResponse(None, None) }
+private fn zero_ListConfigurationHistoryResponse() -> ListConfigurationHistoryResponse { ListConfigurationHistoryResponse(None, None) }
 
 /// A ListLogPatternSetsRequest with its required members, the others unset.
-pub fn new_list_log_pattern_sets_request(resource_group_name: String) -> ListLogPatternSetsRequest { ListLogPatternSetsRequest(resource_group_name, None, None, None) }
+fn new_list_log_pattern_sets_request(resource_group_name: String) -> ListLogPatternSetsRequest { ListLogPatternSetsRequest(resource_group_name, None, None, None) }
 
-fn zero_ListLogPatternSetsRequest() -> ListLogPatternSetsRequest { ListLogPatternSetsRequest(String.from(""), None, None, None) }
+private fn zero_ListLogPatternSetsRequest() -> ListLogPatternSetsRequest { ListLogPatternSetsRequest(String.from(""), None, None, None) }
 
 /// A ListLogPatternSetsResponse with its required members, the others unset.
-pub fn new_list_log_pattern_sets_response() -> ListLogPatternSetsResponse { ListLogPatternSetsResponse(None, None, None, None) }
+fn new_list_log_pattern_sets_response() -> ListLogPatternSetsResponse { ListLogPatternSetsResponse(None, None, None, None) }
 
-fn zero_ListLogPatternSetsResponse() -> ListLogPatternSetsResponse { ListLogPatternSetsResponse(None, None, None, None) }
+private fn zero_ListLogPatternSetsResponse() -> ListLogPatternSetsResponse { ListLogPatternSetsResponse(None, None, None, None) }
 
 /// A ListLogPatternsRequest with its required members, the others unset.
-pub fn new_list_log_patterns_request(resource_group_name: String) -> ListLogPatternsRequest { ListLogPatternsRequest(resource_group_name, None, None, None, None) }
+fn new_list_log_patterns_request(resource_group_name: String) -> ListLogPatternsRequest { ListLogPatternsRequest(resource_group_name, None, None, None, None) }
 
-fn zero_ListLogPatternsRequest() -> ListLogPatternsRequest { ListLogPatternsRequest(String.from(""), None, None, None, None) }
+private fn zero_ListLogPatternsRequest() -> ListLogPatternsRequest { ListLogPatternsRequest(String.from(""), None, None, None, None) }
 
 /// A ListLogPatternsResponse with its required members, the others unset.
-pub fn new_list_log_patterns_response() -> ListLogPatternsResponse { ListLogPatternsResponse(None, None, None, None) }
+fn new_list_log_patterns_response() -> ListLogPatternsResponse { ListLogPatternsResponse(None, None, None, None) }
 
-fn zero_ListLogPatternsResponse() -> ListLogPatternsResponse { ListLogPatternsResponse(None, None, None, None) }
+private fn zero_ListLogPatternsResponse() -> ListLogPatternsResponse { ListLogPatternsResponse(None, None, None, None) }
 
 /// A ListProblemsRequest with its required members, the others unset.
-pub fn new_list_problems_request() -> ListProblemsRequest { ListProblemsRequest(None, None, None, None, None, None, None, None) }
+fn new_list_problems_request() -> ListProblemsRequest { ListProblemsRequest(None, None, None, None, None, None, None, None) }
 
-fn zero_ListProblemsRequest() -> ListProblemsRequest { ListProblemsRequest(None, None, None, None, None, None, None, None) }
+private fn zero_ListProblemsRequest() -> ListProblemsRequest { ListProblemsRequest(None, None, None, None, None, None, None, None) }
 
 /// A ListProblemsResponse with its required members, the others unset.
-pub fn new_list_problems_response() -> ListProblemsResponse { ListProblemsResponse(None, None, None, None) }
+fn new_list_problems_response() -> ListProblemsResponse { ListProblemsResponse(None, None, None, None) }
 
-fn zero_ListProblemsResponse() -> ListProblemsResponse { ListProblemsResponse(None, None, None, None) }
+private fn zero_ListProblemsResponse() -> ListProblemsResponse { ListProblemsResponse(None, None, None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A ListWorkloadsRequest with its required members, the others unset.
-pub fn new_list_workloads_request(resource_group_name: String, component_name: String) -> ListWorkloadsRequest { ListWorkloadsRequest(resource_group_name, component_name, None, None, None) }
+fn new_list_workloads_request(resource_group_name: String, component_name: String) -> ListWorkloadsRequest { ListWorkloadsRequest(resource_group_name, component_name, None, None, None) }
 
-fn zero_ListWorkloadsRequest() -> ListWorkloadsRequest { ListWorkloadsRequest(String.from(""), String.from(""), None, None, None) }
+private fn zero_ListWorkloadsRequest() -> ListWorkloadsRequest { ListWorkloadsRequest(String.from(""), String.from(""), None, None, None) }
 
 /// A Workload with its required members, the others unset.
-pub fn new_workload() -> Workload { Workload(None, None, None, None, None, None) }
+fn new_workload() -> Workload { Workload(None, None, None, None, None, None) }
 
-fn zero_Workload() -> Workload { Workload(None, None, None, None, None, None) }
+private fn zero_Workload() -> Workload { Workload(None, None, None, None, None, None) }
 
 /// A ListWorkloadsResponse with its required members, the others unset.
-pub fn new_list_workloads_response() -> ListWorkloadsResponse { ListWorkloadsResponse(None, None) }
+fn new_list_workloads_response() -> ListWorkloadsResponse { ListWorkloadsResponse(None, None) }
 
-fn zero_ListWorkloadsResponse() -> ListWorkloadsResponse { ListWorkloadsResponse(None, None) }
+private fn zero_ListWorkloadsResponse() -> ListWorkloadsResponse { ListWorkloadsResponse(None, None) }
 
 /// A RemoveWorkloadRequest with its required members, the others unset.
-pub fn new_remove_workload_request(resource_group_name: String, component_name: String, workload_id: String) -> RemoveWorkloadRequest { RemoveWorkloadRequest(resource_group_name, component_name, workload_id) }
+fn new_remove_workload_request(resource_group_name: String, component_name: String, workload_id: String) -> RemoveWorkloadRequest { RemoveWorkloadRequest(resource_group_name, component_name, workload_id) }
 
-fn zero_RemoveWorkloadRequest() -> RemoveWorkloadRequest { RemoveWorkloadRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_RemoveWorkloadRequest() -> RemoveWorkloadRequest { RemoveWorkloadRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A RemoveWorkloadResponse with its required members, the others unset.
-pub fn new_remove_workload_response() -> RemoveWorkloadResponse { RemoveWorkloadResponse(false) }
+fn new_remove_workload_response() -> RemoveWorkloadResponse { RemoveWorkloadResponse(false) }
 
-fn zero_RemoveWorkloadResponse() -> RemoveWorkloadResponse { RemoveWorkloadResponse(false) }
+private fn zero_RemoveWorkloadResponse() -> RemoveWorkloadResponse { RemoveWorkloadResponse(false) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateApplicationRequest with its required members, the others unset.
-pub fn new_update_application_request(resource_group_name: String) -> UpdateApplicationRequest { UpdateApplicationRequest(resource_group_name, None, None, None, None, None, None, None) }
+fn new_update_application_request(resource_group_name: String) -> UpdateApplicationRequest { UpdateApplicationRequest(resource_group_name, None, None, None, None, None, None, None) }
 
-fn zero_UpdateApplicationRequest() -> UpdateApplicationRequest { UpdateApplicationRequest(String.from(""), None, None, None, None, None, None, None) }
+private fn zero_UpdateApplicationRequest() -> UpdateApplicationRequest { UpdateApplicationRequest(String.from(""), None, None, None, None, None, None, None) }
 
 /// A UpdateApplicationResponse with its required members, the others unset.
-pub fn new_update_application_response() -> UpdateApplicationResponse { UpdateApplicationResponse(None) }
+fn new_update_application_response() -> UpdateApplicationResponse { UpdateApplicationResponse(None) }
 
-fn zero_UpdateApplicationResponse() -> UpdateApplicationResponse { UpdateApplicationResponse(None) }
+private fn zero_UpdateApplicationResponse() -> UpdateApplicationResponse { UpdateApplicationResponse(None) }
 
 /// A UpdateComponentRequest with its required members, the others unset.
-pub fn new_update_component_request(resource_group_name: String, component_name: String) -> UpdateComponentRequest { UpdateComponentRequest(resource_group_name, component_name, None, None) }
+fn new_update_component_request(resource_group_name: String, component_name: String) -> UpdateComponentRequest { UpdateComponentRequest(resource_group_name, component_name, None, None) }
 
-fn zero_UpdateComponentRequest() -> UpdateComponentRequest { UpdateComponentRequest(String.from(""), String.from(""), None, None) }
+private fn zero_UpdateComponentRequest() -> UpdateComponentRequest { UpdateComponentRequest(String.from(""), String.from(""), None, None) }
 
 /// A UpdateComponentResponse with its required members, the others unset.
-pub fn new_update_component_response() -> UpdateComponentResponse { UpdateComponentResponse(false) }
+fn new_update_component_response() -> UpdateComponentResponse { UpdateComponentResponse(false) }
 
-fn zero_UpdateComponentResponse() -> UpdateComponentResponse { UpdateComponentResponse(false) }
+private fn zero_UpdateComponentResponse() -> UpdateComponentResponse { UpdateComponentResponse(false) }
 
 /// A UpdateComponentConfigurationRequest with its required members, the others unset.
-pub fn new_update_component_configuration_request(resource_group_name: String, component_name: String) -> UpdateComponentConfigurationRequest { UpdateComponentConfigurationRequest(resource_group_name, component_name, None, None, None, None) }
+fn new_update_component_configuration_request(resource_group_name: String, component_name: String) -> UpdateComponentConfigurationRequest { UpdateComponentConfigurationRequest(resource_group_name, component_name, None, None, None, None) }
 
-fn zero_UpdateComponentConfigurationRequest() -> UpdateComponentConfigurationRequest { UpdateComponentConfigurationRequest(String.from(""), String.from(""), None, None, None, None) }
+private fn zero_UpdateComponentConfigurationRequest() -> UpdateComponentConfigurationRequest { UpdateComponentConfigurationRequest(String.from(""), String.from(""), None, None, None, None) }
 
 /// A UpdateComponentConfigurationResponse with its required members, the others unset.
-pub fn new_update_component_configuration_response() -> UpdateComponentConfigurationResponse { UpdateComponentConfigurationResponse(false) }
+fn new_update_component_configuration_response() -> UpdateComponentConfigurationResponse { UpdateComponentConfigurationResponse(false) }
 
-fn zero_UpdateComponentConfigurationResponse() -> UpdateComponentConfigurationResponse { UpdateComponentConfigurationResponse(false) }
+private fn zero_UpdateComponentConfigurationResponse() -> UpdateComponentConfigurationResponse { UpdateComponentConfigurationResponse(false) }
 
 /// A UpdateLogPatternRequest with its required members, the others unset.
-pub fn new_update_log_pattern_request(resource_group_name: String, pattern_set_name: String, pattern_name: String) -> UpdateLogPatternRequest { UpdateLogPatternRequest(resource_group_name, pattern_set_name, pattern_name, None, None) }
+fn new_update_log_pattern_request(resource_group_name: String, pattern_set_name: String, pattern_name: String) -> UpdateLogPatternRequest { UpdateLogPatternRequest(resource_group_name, pattern_set_name, pattern_name, None, None) }
 
-fn zero_UpdateLogPatternRequest() -> UpdateLogPatternRequest { UpdateLogPatternRequest(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_UpdateLogPatternRequest() -> UpdateLogPatternRequest { UpdateLogPatternRequest(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A UpdateLogPatternResponse with its required members, the others unset.
-pub fn new_update_log_pattern_response() -> UpdateLogPatternResponse { UpdateLogPatternResponse(None, None) }
+fn new_update_log_pattern_response() -> UpdateLogPatternResponse { UpdateLogPatternResponse(None, None) }
 
-fn zero_UpdateLogPatternResponse() -> UpdateLogPatternResponse { UpdateLogPatternResponse(None, None) }
+private fn zero_UpdateLogPatternResponse() -> UpdateLogPatternResponse { UpdateLogPatternResponse(None, None) }
 
 /// A UpdateProblemRequest with its required members, the others unset.
-pub fn new_update_problem_request(problem_id: String) -> UpdateProblemRequest { UpdateProblemRequest(problem_id, None, None) }
+fn new_update_problem_request(problem_id: String) -> UpdateProblemRequest { UpdateProblemRequest(problem_id, None, None) }
 
-fn zero_UpdateProblemRequest() -> UpdateProblemRequest { UpdateProblemRequest(String.from(""), None, None) }
+private fn zero_UpdateProblemRequest() -> UpdateProblemRequest { UpdateProblemRequest(String.from(""), None, None) }
 
 /// A UpdateProblemResponse with its required members, the others unset.
-pub fn new_update_problem_response() -> UpdateProblemResponse { UpdateProblemResponse(false) }
+fn new_update_problem_response() -> UpdateProblemResponse { UpdateProblemResponse(false) }
 
-fn zero_UpdateProblemResponse() -> UpdateProblemResponse { UpdateProblemResponse(false) }
+private fn zero_UpdateProblemResponse() -> UpdateProblemResponse { UpdateProblemResponse(false) }
 
 /// A UpdateWorkloadRequest with its required members, the others unset.
-pub fn new_update_workload_request(resource_group_name: String, component_name: String, workload_configuration: WorkloadConfiguration) -> UpdateWorkloadRequest { UpdateWorkloadRequest(resource_group_name, component_name, None, workload_configuration) }
+fn new_update_workload_request(resource_group_name: String, component_name: String, workload_configuration: WorkloadConfiguration) -> UpdateWorkloadRequest { UpdateWorkloadRequest(resource_group_name, component_name, None, workload_configuration) }
 
-fn zero_UpdateWorkloadRequest() -> UpdateWorkloadRequest { UpdateWorkloadRequest(String.from(""), String.from(""), None, zero_WorkloadConfiguration()) }
+private fn zero_UpdateWorkloadRequest() -> UpdateWorkloadRequest { UpdateWorkloadRequest(String.from(""), String.from(""), None, zero_WorkloadConfiguration()) }
 
 /// A UpdateWorkloadResponse with its required members, the others unset.
-pub fn new_update_workload_response() -> UpdateWorkloadResponse { UpdateWorkloadResponse(None, None) }
+fn new_update_workload_response() -> UpdateWorkloadResponse { UpdateWorkloadResponse(None, None) }
 
-fn zero_UpdateWorkloadResponse() -> UpdateWorkloadResponse { UpdateWorkloadResponse(None, None) }
+private fn zero_UpdateWorkloadResponse() -> UpdateWorkloadResponse { UpdateWorkloadResponse(None, None) }
 
-fn js_WorkloadConfiguration(inout w: json.Writer, v: WorkloadConfiguration) {
+private fn js_WorkloadConfiguration(inout w: json.Writer, v: WorkloadConfiguration) {
     w.begin_object()
     match v.workload_name {
         Some(x) => {
@@ -591,7 +591,7 @@ fn js_WorkloadConfiguration(inout w: json.Writer, v: WorkloadConfiguration) {
     w.end_object()
 }
 
-fn jd_WorkloadConfiguration(d: json.Doc, id: u32) -> WorkloadConfiguration {
+private fn jd_WorkloadConfiguration(d: json.Doc, id: u32) -> WorkloadConfiguration {
     WorkloadConfiguration(
         match codec.member(d, id, "WorkloadName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Tier") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -599,7 +599,7 @@ fn jd_WorkloadConfiguration(d: json.Doc, id: u32) -> WorkloadConfiguration {
     )
 }
 
-fn js_AddWorkloadRequest(inout w: json.Writer, v: AddWorkloadRequest) {
+private fn js_AddWorkloadRequest(inout w: json.Writer, v: AddWorkloadRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -610,14 +610,14 @@ fn js_AddWorkloadRequest(inout w: json.Writer, v: AddWorkloadRequest) {
     w.end_object()
 }
 
-fn jd_AddWorkloadResponse(d: json.Doc, id: u32) -> AddWorkloadResponse {
+private fn jd_AddWorkloadResponse(d: json.Doc, id: u32) -> AddWorkloadResponse {
     AddWorkloadResponse(
         match codec.member(d, id, "WorkloadId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "WorkloadConfiguration") { Some(n) => Some(jd_WorkloadConfiguration(d, n)), None => None }
     )
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -626,14 +626,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -641,7 +641,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -650,7 +650,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CreateApplicationRequest(inout w: json.Writer, v: CreateApplicationRequest) {
+private fn js_CreateApplicationRequest(inout w: json.Writer, v: CreateApplicationRequest) {
     w.begin_object()
     match v.resource_group_name {
         Some(x) => {
@@ -725,7 +725,7 @@ fn js_CreateApplicationRequest(inout w: json.Writer, v: CreateApplicationRequest
     w.end_object()
 }
 
-fn jd_ApplicationInfo(d: json.Doc, id: u32) -> ApplicationInfo {
+private fn jd_ApplicationInfo(d: json.Doc, id: u32) -> ApplicationInfo {
     ApplicationInfo(
         match codec.member(d, id, "AccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ResourceGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -741,13 +741,13 @@ fn jd_ApplicationInfo(d: json.Doc, id: u32) -> ApplicationInfo {
     )
 }
 
-fn jd_CreateApplicationResponse(d: json.Doc, id: u32) -> CreateApplicationResponse {
+private fn jd_CreateApplicationResponse(d: json.Doc, id: u32) -> CreateApplicationResponse {
     CreateApplicationResponse(
         match codec.member(d, id, "ApplicationInfo") { Some(n) => Some(jd_ApplicationInfo(d, n)), None => None }
     )
 }
 
-fn js_CResourceList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -755,7 +755,7 @@ fn js_CResourceList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CResourceList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CResourceList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -764,7 +764,7 @@ fn jd_CResourceList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CreateComponentRequest(inout w: json.Writer, v: CreateComponentRequest) {
+private fn js_CreateComponentRequest(inout w: json.Writer, v: CreateComponentRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -775,13 +775,13 @@ fn js_CreateComponentRequest(inout w: json.Writer, v: CreateComponentRequest) {
     w.end_object()
 }
 
-fn jd_CreateComponentResponse(d: json.Doc, id: u32) -> CreateComponentResponse {
+private fn jd_CreateComponentResponse(d: json.Doc, id: u32) -> CreateComponentResponse {
     CreateComponentResponse(
         false
     )
 }
 
-fn js_CreateLogPatternRequest(inout w: json.Writer, v: CreateLogPatternRequest) {
+private fn js_CreateLogPatternRequest(inout w: json.Writer, v: CreateLogPatternRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -796,7 +796,7 @@ fn js_CreateLogPatternRequest(inout w: json.Writer, v: CreateLogPatternRequest) 
     w.end_object()
 }
 
-fn jd_LogPattern(d: json.Doc, id: u32) -> LogPattern {
+private fn jd_LogPattern(d: json.Doc, id: u32) -> LogPattern {
     LogPattern(
         match codec.member(d, id, "PatternSetName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "PatternName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -805,27 +805,27 @@ fn jd_LogPattern(d: json.Doc, id: u32) -> LogPattern {
     )
 }
 
-fn jd_CreateLogPatternResponse(d: json.Doc, id: u32) -> CreateLogPatternResponse {
+private fn jd_CreateLogPatternResponse(d: json.Doc, id: u32) -> CreateLogPatternResponse {
     CreateLogPatternResponse(
         match codec.member(d, id, "LogPattern") { Some(n) => Some(jd_LogPattern(d, n)), None => None },
         match codec.member(d, id, "ResourceGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteApplicationRequest(inout w: json.Writer, v: DeleteApplicationRequest) {
+private fn js_DeleteApplicationRequest(inout w: json.Writer, v: DeleteApplicationRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
     w.end_object()
 }
 
-fn jd_DeleteApplicationResponse(d: json.Doc, id: u32) -> DeleteApplicationResponse {
+private fn jd_DeleteApplicationResponse(d: json.Doc, id: u32) -> DeleteApplicationResponse {
     DeleteApplicationResponse(
         false
     )
 }
 
-fn js_DeleteComponentRequest(inout w: json.Writer, v: DeleteComponentRequest) {
+private fn js_DeleteComponentRequest(inout w: json.Writer, v: DeleteComponentRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -834,13 +834,13 @@ fn js_DeleteComponentRequest(inout w: json.Writer, v: DeleteComponentRequest) {
     w.end_object()
 }
 
-fn jd_DeleteComponentResponse(d: json.Doc, id: u32) -> DeleteComponentResponse {
+private fn jd_DeleteComponentResponse(d: json.Doc, id: u32) -> DeleteComponentResponse {
     DeleteComponentResponse(
         false
     )
 }
 
-fn js_DeleteLogPatternRequest(inout w: json.Writer, v: DeleteLogPatternRequest) {
+private fn js_DeleteLogPatternRequest(inout w: json.Writer, v: DeleteLogPatternRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -851,13 +851,13 @@ fn js_DeleteLogPatternRequest(inout w: json.Writer, v: DeleteLogPatternRequest) 
     w.end_object()
 }
 
-fn jd_DeleteLogPatternResponse(d: json.Doc, id: u32) -> DeleteLogPatternResponse {
+private fn jd_DeleteLogPatternResponse(d: json.Doc, id: u32) -> DeleteLogPatternResponse {
     DeleteLogPatternResponse(
         false
     )
 }
 
-fn js_DescribeApplicationRequest(inout w: json.Writer, v: DescribeApplicationRequest) {
+private fn js_DescribeApplicationRequest(inout w: json.Writer, v: DescribeApplicationRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -871,13 +871,13 @@ fn js_DescribeApplicationRequest(inout w: json.Writer, v: DescribeApplicationReq
     w.end_object()
 }
 
-fn jd_DescribeApplicationResponse(d: json.Doc, id: u32) -> DescribeApplicationResponse {
+private fn jd_DescribeApplicationResponse(d: json.Doc, id: u32) -> DescribeApplicationResponse {
     DescribeApplicationResponse(
         match codec.member(d, id, "ApplicationInfo") { Some(n) => Some(jd_ApplicationInfo(d, n)), None => None }
     )
 }
 
-fn js_DescribeComponentRequest(inout w: json.Writer, v: DescribeComponentRequest) {
+private fn js_DescribeComponentRequest(inout w: json.Writer, v: DescribeComponentRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -893,7 +893,7 @@ fn js_DescribeComponentRequest(inout w: json.Writer, v: DescribeComponentRequest
     w.end_object()
 }
 
-fn jd_CWorkloadMetaData(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CWorkloadMetaData(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -905,7 +905,7 @@ fn jd_CWorkloadMetaData(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_CDetectedWorkload(d: json.Doc, id: u32) -> Map[String, Map[String, String]] {
+private fn jd_CDetectedWorkload(d: json.Doc, id: u32) -> Map[String, Map[String, String]] {
     let mut out: Map[String, Map[String, String]] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -917,7 +917,7 @@ fn jd_CDetectedWorkload(d: json.Doc, id: u32) -> Map[String, Map[String, String]
     out
 }
 
-fn jd_ApplicationComponent(d: json.Doc, id: u32) -> ApplicationComponent {
+private fn jd_ApplicationComponent(d: json.Doc, id: u32) -> ApplicationComponent {
     ApplicationComponent(
         match codec.member(d, id, "ComponentName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ComponentRemarks") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -929,14 +929,14 @@ fn jd_ApplicationComponent(d: json.Doc, id: u32) -> ApplicationComponent {
     )
 }
 
-fn jd_DescribeComponentResponse(d: json.Doc, id: u32) -> DescribeComponentResponse {
+private fn jd_DescribeComponentResponse(d: json.Doc, id: u32) -> DescribeComponentResponse {
     DescribeComponentResponse(
         match codec.member(d, id, "ApplicationComponent") { Some(n) => Some(jd_ApplicationComponent(d, n)), None => None },
         match codec.member(d, id, "ResourceList") { Some(n) => Some(jd_CResourceList(d, n)), None => None }
     )
 }
 
-fn js_DescribeComponentConfigurationRequest(inout w: json.Writer, v: DescribeComponentConfigurationRequest) {
+private fn js_DescribeComponentConfigurationRequest(inout w: json.Writer, v: DescribeComponentConfigurationRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -952,7 +952,7 @@ fn js_DescribeComponentConfigurationRequest(inout w: json.Writer, v: DescribeCom
     w.end_object()
 }
 
-fn jd_DescribeComponentConfigurationResponse(d: json.Doc, id: u32) -> DescribeComponentConfigurationResponse {
+private fn jd_DescribeComponentConfigurationResponse(d: json.Doc, id: u32) -> DescribeComponentConfigurationResponse {
     DescribeComponentConfigurationResponse(
         match codec.member(d, id, "Monitor") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "Tier") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -960,7 +960,7 @@ fn jd_DescribeComponentConfigurationResponse(d: json.Doc, id: u32) -> DescribeCo
     )
 }
 
-fn js_DescribeComponentConfigurationRecommendationRequest(inout w: json.Writer, v: DescribeComponentConfigurationRecommendationRequest) {
+private fn js_DescribeComponentConfigurationRecommendationRequest(inout w: json.Writer, v: DescribeComponentConfigurationRecommendationRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -985,13 +985,13 @@ fn js_DescribeComponentConfigurationRecommendationRequest(inout w: json.Writer, 
     w.end_object()
 }
 
-fn jd_DescribeComponentConfigurationRecommendationResponse(d: json.Doc, id: u32) -> DescribeComponentConfigurationRecommendationResponse {
+private fn jd_DescribeComponentConfigurationRecommendationResponse(d: json.Doc, id: u32) -> DescribeComponentConfigurationRecommendationResponse {
     DescribeComponentConfigurationRecommendationResponse(
         match codec.member(d, id, "ComponentConfiguration") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeLogPatternRequest(inout w: json.Writer, v: DescribeLogPatternRequest) {
+private fn js_DescribeLogPatternRequest(inout w: json.Writer, v: DescribeLogPatternRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1009,7 +1009,7 @@ fn js_DescribeLogPatternRequest(inout w: json.Writer, v: DescribeLogPatternReque
     w.end_object()
 }
 
-fn jd_DescribeLogPatternResponse(d: json.Doc, id: u32) -> DescribeLogPatternResponse {
+private fn jd_DescribeLogPatternResponse(d: json.Doc, id: u32) -> DescribeLogPatternResponse {
     DescribeLogPatternResponse(
         match codec.member(d, id, "ResourceGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "AccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1017,7 +1017,7 @@ fn jd_DescribeLogPatternResponse(d: json.Doc, id: u32) -> DescribeLogPatternResp
     )
 }
 
-fn js_DescribeObservationRequest(inout w: json.Writer, v: DescribeObservationRequest) {
+private fn js_DescribeObservationRequest(inout w: json.Writer, v: DescribeObservationRequest) {
     w.begin_object()
     w.key(sys.lit("ObservationId"))
     w.string(v.observation_id.bytes())
@@ -1031,7 +1031,7 @@ fn js_DescribeObservationRequest(inout w: json.Writer, v: DescribeObservationReq
     w.end_object()
 }
 
-fn jd_Observation(d: json.Doc, id: u32) -> Observation {
+private fn jd_Observation(d: json.Doc, id: u32) -> Observation {
     Observation(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "StartTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1081,13 +1081,13 @@ fn jd_Observation(d: json.Doc, id: u32) -> Observation {
     )
 }
 
-fn jd_DescribeObservationResponse(d: json.Doc, id: u32) -> DescribeObservationResponse {
+private fn jd_DescribeObservationResponse(d: json.Doc, id: u32) -> DescribeObservationResponse {
     DescribeObservationResponse(
         match codec.member(d, id, "Observation") { Some(n) => Some(jd_Observation(d, n)), None => None }
     )
 }
 
-fn js_DescribeProblemRequest(inout w: json.Writer, v: DescribeProblemRequest) {
+private fn js_DescribeProblemRequest(inout w: json.Writer, v: DescribeProblemRequest) {
     w.begin_object()
     w.key(sys.lit("ProblemId"))
     w.string(v.problem_id.bytes())
@@ -1101,7 +1101,7 @@ fn js_DescribeProblemRequest(inout w: json.Writer, v: DescribeProblemRequest) {
     w.end_object()
 }
 
-fn jd_CFeedback(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CFeedback(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1113,7 +1113,7 @@ fn jd_CFeedback(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_Problem(d: json.Doc, id: u32) -> Problem {
+private fn jd_Problem(d: json.Doc, id: u32) -> Problem {
     Problem(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Title") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1134,14 +1134,14 @@ fn jd_Problem(d: json.Doc, id: u32) -> Problem {
     )
 }
 
-fn jd_DescribeProblemResponse(d: json.Doc, id: u32) -> DescribeProblemResponse {
+private fn jd_DescribeProblemResponse(d: json.Doc, id: u32) -> DescribeProblemResponse {
     DescribeProblemResponse(
         match codec.member(d, id, "Problem") { Some(n) => Some(jd_Problem(d, n)), None => None },
         match codec.member(d, id, "SNSNotificationArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeProblemObservationsRequest(inout w: json.Writer, v: DescribeProblemObservationsRequest) {
+private fn js_DescribeProblemObservationsRequest(inout w: json.Writer, v: DescribeProblemObservationsRequest) {
     w.begin_object()
     w.key(sys.lit("ProblemId"))
     w.string(v.problem_id.bytes())
@@ -1155,7 +1155,7 @@ fn js_DescribeProblemObservationsRequest(inout w: json.Writer, v: DescribeProble
     w.end_object()
 }
 
-fn jd_CObservationList(d: json.Doc, id: u32) -> List[Observation] {
+private fn jd_CObservationList(d: json.Doc, id: u32) -> List[Observation] {
     let mut out: List[Observation] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1164,19 +1164,19 @@ fn jd_CObservationList(d: json.Doc, id: u32) -> List[Observation] {
     out
 }
 
-fn jd_RelatedObservations(d: json.Doc, id: u32) -> RelatedObservations {
+private fn jd_RelatedObservations(d: json.Doc, id: u32) -> RelatedObservations {
     RelatedObservations(
         match codec.member(d, id, "ObservationList") { Some(n) => Some(jd_CObservationList(d, n)), None => None }
     )
 }
 
-fn jd_DescribeProblemObservationsResponse(d: json.Doc, id: u32) -> DescribeProblemObservationsResponse {
+private fn jd_DescribeProblemObservationsResponse(d: json.Doc, id: u32) -> DescribeProblemObservationsResponse {
     DescribeProblemObservationsResponse(
         match codec.member(d, id, "RelatedObservations") { Some(n) => Some(jd_RelatedObservations(d, n)), None => None }
     )
 }
 
-fn js_DescribeWorkloadRequest(inout w: json.Writer, v: DescribeWorkloadRequest) {
+private fn js_DescribeWorkloadRequest(inout w: json.Writer, v: DescribeWorkloadRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1194,7 +1194,7 @@ fn js_DescribeWorkloadRequest(inout w: json.Writer, v: DescribeWorkloadRequest) 
     w.end_object()
 }
 
-fn jd_DescribeWorkloadResponse(d: json.Doc, id: u32) -> DescribeWorkloadResponse {
+private fn jd_DescribeWorkloadResponse(d: json.Doc, id: u32) -> DescribeWorkloadResponse {
     DescribeWorkloadResponse(
         match codec.member(d, id, "WorkloadId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "WorkloadRemarks") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1202,7 +1202,7 @@ fn jd_DescribeWorkloadResponse(d: json.Doc, id: u32) -> DescribeWorkloadResponse
     )
 }
 
-fn js_ListApplicationsRequest(inout w: json.Writer, v: ListApplicationsRequest) {
+private fn js_ListApplicationsRequest(inout w: json.Writer, v: ListApplicationsRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -1228,7 +1228,7 @@ fn js_ListApplicationsRequest(inout w: json.Writer, v: ListApplicationsRequest) 
     w.end_object()
 }
 
-fn jd_CApplicationInfoList(d: json.Doc, id: u32) -> List[ApplicationInfo] {
+private fn jd_CApplicationInfoList(d: json.Doc, id: u32) -> List[ApplicationInfo] {
     let mut out: List[ApplicationInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1237,14 +1237,14 @@ fn jd_CApplicationInfoList(d: json.Doc, id: u32) -> List[ApplicationInfo] {
     out
 }
 
-fn jd_ListApplicationsResponse(d: json.Doc, id: u32) -> ListApplicationsResponse {
+private fn jd_ListApplicationsResponse(d: json.Doc, id: u32) -> ListApplicationsResponse {
     ListApplicationsResponse(
         match codec.member(d, id, "ApplicationInfoList") { Some(n) => Some(jd_CApplicationInfoList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListComponentsRequest(inout w: json.Writer, v: ListComponentsRequest) {
+private fn js_ListComponentsRequest(inout w: json.Writer, v: ListComponentsRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1272,7 +1272,7 @@ fn js_ListComponentsRequest(inout w: json.Writer, v: ListComponentsRequest) {
     w.end_object()
 }
 
-fn jd_CApplicationComponentList(d: json.Doc, id: u32) -> List[ApplicationComponent] {
+private fn jd_CApplicationComponentList(d: json.Doc, id: u32) -> List[ApplicationComponent] {
     let mut out: List[ApplicationComponent] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1281,14 +1281,14 @@ fn jd_CApplicationComponentList(d: json.Doc, id: u32) -> List[ApplicationCompone
     out
 }
 
-fn jd_ListComponentsResponse(d: json.Doc, id: u32) -> ListComponentsResponse {
+private fn jd_ListComponentsResponse(d: json.Doc, id: u32) -> ListComponentsResponse {
     ListComponentsResponse(
         match codec.member(d, id, "ApplicationComponentList") { Some(n) => Some(jd_CApplicationComponentList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListConfigurationHistoryRequest(inout w: json.Writer, v: ListConfigurationHistoryRequest) {
+private fn js_ListConfigurationHistoryRequest(inout w: json.Writer, v: ListConfigurationHistoryRequest) {
     w.begin_object()
     match v.resource_group_name {
         Some(x) => {
@@ -1342,7 +1342,7 @@ fn js_ListConfigurationHistoryRequest(inout w: json.Writer, v: ListConfiguration
     w.end_object()
 }
 
-fn jd_ConfigurationEvent(d: json.Doc, id: u32) -> ConfigurationEvent {
+private fn jd_ConfigurationEvent(d: json.Doc, id: u32) -> ConfigurationEvent {
     ConfigurationEvent(
         match codec.member(d, id, "ResourceGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "AccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1355,7 +1355,7 @@ fn jd_ConfigurationEvent(d: json.Doc, id: u32) -> ConfigurationEvent {
     )
 }
 
-fn jd_CConfigurationEventList(d: json.Doc, id: u32) -> List[ConfigurationEvent] {
+private fn jd_CConfigurationEventList(d: json.Doc, id: u32) -> List[ConfigurationEvent] {
     let mut out: List[ConfigurationEvent] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1364,14 +1364,14 @@ fn jd_CConfigurationEventList(d: json.Doc, id: u32) -> List[ConfigurationEvent] 
     out
 }
 
-fn jd_ListConfigurationHistoryResponse(d: json.Doc, id: u32) -> ListConfigurationHistoryResponse {
+private fn jd_ListConfigurationHistoryResponse(d: json.Doc, id: u32) -> ListConfigurationHistoryResponse {
     ListConfigurationHistoryResponse(
         match codec.member(d, id, "EventList") { Some(n) => Some(jd_CConfigurationEventList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListLogPatternSetsRequest(inout w: json.Writer, v: ListLogPatternSetsRequest) {
+private fn js_ListLogPatternSetsRequest(inout w: json.Writer, v: ListLogPatternSetsRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1399,7 +1399,7 @@ fn js_ListLogPatternSetsRequest(inout w: json.Writer, v: ListLogPatternSetsReque
     w.end_object()
 }
 
-fn jd_CLogPatternSetList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CLogPatternSetList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1408,7 +1408,7 @@ fn jd_CLogPatternSetList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_ListLogPatternSetsResponse(d: json.Doc, id: u32) -> ListLogPatternSetsResponse {
+private fn jd_ListLogPatternSetsResponse(d: json.Doc, id: u32) -> ListLogPatternSetsResponse {
     ListLogPatternSetsResponse(
         match codec.member(d, id, "ResourceGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "AccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1417,7 +1417,7 @@ fn jd_ListLogPatternSetsResponse(d: json.Doc, id: u32) -> ListLogPatternSetsResp
     )
 }
 
-fn js_ListLogPatternsRequest(inout w: json.Writer, v: ListLogPatternsRequest) {
+private fn js_ListLogPatternsRequest(inout w: json.Writer, v: ListLogPatternsRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1452,7 +1452,7 @@ fn js_ListLogPatternsRequest(inout w: json.Writer, v: ListLogPatternsRequest) {
     w.end_object()
 }
 
-fn jd_CLogPatternList(d: json.Doc, id: u32) -> List[LogPattern] {
+private fn jd_CLogPatternList(d: json.Doc, id: u32) -> List[LogPattern] {
     let mut out: List[LogPattern] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1461,7 +1461,7 @@ fn jd_CLogPatternList(d: json.Doc, id: u32) -> List[LogPattern] {
     out
 }
 
-fn jd_ListLogPatternsResponse(d: json.Doc, id: u32) -> ListLogPatternsResponse {
+private fn jd_ListLogPatternsResponse(d: json.Doc, id: u32) -> ListLogPatternsResponse {
     ListLogPatternsResponse(
         match codec.member(d, id, "ResourceGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "AccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1470,7 +1470,7 @@ fn jd_ListLogPatternsResponse(d: json.Doc, id: u32) -> ListLogPatternsResponse {
     )
 }
 
-fn js_ListProblemsRequest(inout w: json.Writer, v: ListProblemsRequest) {
+private fn js_ListProblemsRequest(inout w: json.Writer, v: ListProblemsRequest) {
     w.begin_object()
     match v.account_id {
         Some(x) => {
@@ -1531,7 +1531,7 @@ fn js_ListProblemsRequest(inout w: json.Writer, v: ListProblemsRequest) {
     w.end_object()
 }
 
-fn jd_CProblemList(d: json.Doc, id: u32) -> List[Problem] {
+private fn jd_CProblemList(d: json.Doc, id: u32) -> List[Problem] {
     let mut out: List[Problem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1540,7 +1540,7 @@ fn jd_CProblemList(d: json.Doc, id: u32) -> List[Problem] {
     out
 }
 
-fn jd_ListProblemsResponse(d: json.Doc, id: u32) -> ListProblemsResponse {
+private fn jd_ListProblemsResponse(d: json.Doc, id: u32) -> ListProblemsResponse {
     ListProblemsResponse(
         match codec.member(d, id, "ProblemList") { Some(n) => Some(jd_CProblemList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1549,20 +1549,20 @@ fn jd_ListProblemsResponse(d: json.Doc, id: u32) -> ListProblemsResponse {
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn js_ListWorkloadsRequest(inout w: json.Writer, v: ListWorkloadsRequest) {
+private fn js_ListWorkloadsRequest(inout w: json.Writer, v: ListWorkloadsRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1592,7 +1592,7 @@ fn js_ListWorkloadsRequest(inout w: json.Writer, v: ListWorkloadsRequest) {
     w.end_object()
 }
 
-fn jd_Workload(d: json.Doc, id: u32) -> Workload {
+private fn jd_Workload(d: json.Doc, id: u32) -> Workload {
     Workload(
         match codec.member(d, id, "WorkloadId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ComponentName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1603,7 +1603,7 @@ fn jd_Workload(d: json.Doc, id: u32) -> Workload {
     )
 }
 
-fn jd_CWorkloadList(d: json.Doc, id: u32) -> List[Workload] {
+private fn jd_CWorkloadList(d: json.Doc, id: u32) -> List[Workload] {
     let mut out: List[Workload] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1612,14 +1612,14 @@ fn jd_CWorkloadList(d: json.Doc, id: u32) -> List[Workload] {
     out
 }
 
-fn jd_ListWorkloadsResponse(d: json.Doc, id: u32) -> ListWorkloadsResponse {
+private fn jd_ListWorkloadsResponse(d: json.Doc, id: u32) -> ListWorkloadsResponse {
     ListWorkloadsResponse(
         match codec.member(d, id, "WorkloadList") { Some(n) => Some(jd_CWorkloadList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_RemoveWorkloadRequest(inout w: json.Writer, v: RemoveWorkloadRequest) {
+private fn js_RemoveWorkloadRequest(inout w: json.Writer, v: RemoveWorkloadRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1630,13 +1630,13 @@ fn js_RemoveWorkloadRequest(inout w: json.Writer, v: RemoveWorkloadRequest) {
     w.end_object()
 }
 
-fn jd_RemoveWorkloadResponse(d: json.Doc, id: u32) -> RemoveWorkloadResponse {
+private fn jd_RemoveWorkloadResponse(d: json.Doc, id: u32) -> RemoveWorkloadResponse {
     RemoveWorkloadResponse(
         false
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
@@ -1645,13 +1645,13 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1659,7 +1659,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
@@ -1668,13 +1668,13 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateApplicationRequest(inout w: json.Writer, v: UpdateApplicationRequest) {
+private fn js_UpdateApplicationRequest(inout w: json.Writer, v: UpdateApplicationRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1730,13 +1730,13 @@ fn js_UpdateApplicationRequest(inout w: json.Writer, v: UpdateApplicationRequest
     w.end_object()
 }
 
-fn jd_UpdateApplicationResponse(d: json.Doc, id: u32) -> UpdateApplicationResponse {
+private fn jd_UpdateApplicationResponse(d: json.Doc, id: u32) -> UpdateApplicationResponse {
     UpdateApplicationResponse(
         match codec.member(d, id, "ApplicationInfo") { Some(n) => Some(jd_ApplicationInfo(d, n)), None => None }
     )
 }
 
-fn js_UpdateComponentRequest(inout w: json.Writer, v: UpdateComponentRequest) {
+private fn js_UpdateComponentRequest(inout w: json.Writer, v: UpdateComponentRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1759,13 +1759,13 @@ fn js_UpdateComponentRequest(inout w: json.Writer, v: UpdateComponentRequest) {
     w.end_object()
 }
 
-fn jd_UpdateComponentResponse(d: json.Doc, id: u32) -> UpdateComponentResponse {
+private fn jd_UpdateComponentResponse(d: json.Doc, id: u32) -> UpdateComponentResponse {
     UpdateComponentResponse(
         false
     )
 }
 
-fn js_UpdateComponentConfigurationRequest(inout w: json.Writer, v: UpdateComponentConfigurationRequest) {
+private fn js_UpdateComponentConfigurationRequest(inout w: json.Writer, v: UpdateComponentConfigurationRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1802,13 +1802,13 @@ fn js_UpdateComponentConfigurationRequest(inout w: json.Writer, v: UpdateCompone
     w.end_object()
 }
 
-fn jd_UpdateComponentConfigurationResponse(d: json.Doc, id: u32) -> UpdateComponentConfigurationResponse {
+private fn jd_UpdateComponentConfigurationResponse(d: json.Doc, id: u32) -> UpdateComponentConfigurationResponse {
     UpdateComponentConfigurationResponse(
         false
     )
 }
 
-fn js_UpdateLogPatternRequest(inout w: json.Writer, v: UpdateLogPatternRequest) {
+private fn js_UpdateLogPatternRequest(inout w: json.Writer, v: UpdateLogPatternRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1833,14 +1833,14 @@ fn js_UpdateLogPatternRequest(inout w: json.Writer, v: UpdateLogPatternRequest) 
     w.end_object()
 }
 
-fn jd_UpdateLogPatternResponse(d: json.Doc, id: u32) -> UpdateLogPatternResponse {
+private fn jd_UpdateLogPatternResponse(d: json.Doc, id: u32) -> UpdateLogPatternResponse {
     UpdateLogPatternResponse(
         match codec.member(d, id, "ResourceGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "LogPattern") { Some(n) => Some(jd_LogPattern(d, n)), None => None }
     )
 }
 
-fn js_UpdateProblemRequest(inout w: json.Writer, v: UpdateProblemRequest) {
+private fn js_UpdateProblemRequest(inout w: json.Writer, v: UpdateProblemRequest) {
     w.begin_object()
     w.key(sys.lit("ProblemId"))
     w.string(v.problem_id.bytes())
@@ -1861,13 +1861,13 @@ fn js_UpdateProblemRequest(inout w: json.Writer, v: UpdateProblemRequest) {
     w.end_object()
 }
 
-fn jd_UpdateProblemResponse(d: json.Doc, id: u32) -> UpdateProblemResponse {
+private fn jd_UpdateProblemResponse(d: json.Doc, id: u32) -> UpdateProblemResponse {
     UpdateProblemResponse(
         false
     )
 }
 
-fn js_UpdateWorkloadRequest(inout w: json.Writer, v: UpdateWorkloadRequest) {
+private fn js_UpdateWorkloadRequest(inout w: json.Writer, v: UpdateWorkloadRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceGroupName"))
     w.string(v.resource_group_name.bytes())
@@ -1885,7 +1885,7 @@ fn js_UpdateWorkloadRequest(inout w: json.Writer, v: UpdateWorkloadRequest) {
     w.end_object()
 }
 
-fn jd_UpdateWorkloadResponse(d: json.Doc, id: u32) -> UpdateWorkloadResponse {
+private fn jd_UpdateWorkloadResponse(d: json.Doc, id: u32) -> UpdateWorkloadResponse {
     UpdateWorkloadResponse(
         match codec.member(d, id, "WorkloadId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "WorkloadConfiguration") { Some(n) => Some(jd_WorkloadConfiguration(d, n)), None => None }
@@ -1893,7 +1893,7 @@ fn jd_UpdateWorkloadResponse(d: json.Doc, id: u32) -> UpdateWorkloadResponse {
 }
 
 /// Adds a workload to a component.
-pub fn add_workload(c: Client, input: AddWorkloadRequest) -> Result[AddWorkloadResponse, client.Error] uses net, io, clock, threads, fs {
+fn add_workload(c: Client, input: AddWorkloadRequest) -> Result[AddWorkloadResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AddWorkload")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.AddWorkload"))
@@ -1909,7 +1909,7 @@ pub fn add_workload(c: Client, input: AddWorkloadRequest) -> Result[AddWorkloadR
 }
 
 /// Adds an application that is created from a resource group.
-pub fn create_application(c: Client, input: CreateApplicationRequest) -> Result[CreateApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_application(c: Client, input: CreateApplicationRequest) -> Result[CreateApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.CreateApplication"))
@@ -1925,7 +1925,7 @@ pub fn create_application(c: Client, input: CreateApplicationRequest) -> Result[
 }
 
 /// Creates a custom component by grouping similar standalone instances to monitor.
-pub fn create_component(c: Client, input: CreateComponentRequest) -> Result[CreateComponentResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_component(c: Client, input: CreateComponentRequest) -> Result[CreateComponentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateComponent")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.CreateComponent"))
@@ -1941,7 +1941,7 @@ pub fn create_component(c: Client, input: CreateComponentRequest) -> Result[Crea
 }
 
 /// Adds an log pattern to a LogPatternSet.
-pub fn create_log_pattern(c: Client, input: CreateLogPatternRequest) -> Result[CreateLogPatternResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_log_pattern(c: Client, input: CreateLogPatternRequest) -> Result[CreateLogPatternResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateLogPattern")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.CreateLogPattern"))
@@ -1957,7 +1957,7 @@ pub fn create_log_pattern(c: Client, input: CreateLogPatternRequest) -> Result[C
 }
 
 /// Removes the specified application from monitoring.
-pub fn delete_application(c: Client, input: DeleteApplicationRequest) -> Result[DeleteApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_application(c: Client, input: DeleteApplicationRequest) -> Result[DeleteApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DeleteApplication"))
@@ -1973,7 +1973,7 @@ pub fn delete_application(c: Client, input: DeleteApplicationRequest) -> Result[
 }
 
 /// Ungroups a custom component.
-pub fn delete_component(c: Client, input: DeleteComponentRequest) -> Result[DeleteComponentResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_component(c: Client, input: DeleteComponentRequest) -> Result[DeleteComponentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteComponent")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DeleteComponent"))
@@ -1989,7 +1989,7 @@ pub fn delete_component(c: Client, input: DeleteComponentRequest) -> Result[Dele
 }
 
 /// Removes the specified log pattern from a LogPatternSet.
-pub fn delete_log_pattern(c: Client, input: DeleteLogPatternRequest) -> Result[DeleteLogPatternResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_log_pattern(c: Client, input: DeleteLogPatternRequest) -> Result[DeleteLogPatternResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteLogPattern")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DeleteLogPattern"))
@@ -2005,7 +2005,7 @@ pub fn delete_log_pattern(c: Client, input: DeleteLogPatternRequest) -> Result[D
 }
 
 /// Describes the application.
-pub fn describe_application(c: Client, input: DescribeApplicationRequest) -> Result[DescribeApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_application(c: Client, input: DescribeApplicationRequest) -> Result[DescribeApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeApplication"))
@@ -2021,7 +2021,7 @@ pub fn describe_application(c: Client, input: DescribeApplicationRequest) -> Res
 }
 
 /// Describes a component and lists the resources that are grouped together in a component.
-pub fn describe_component(c: Client, input: DescribeComponentRequest) -> Result[DescribeComponentResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_component(c: Client, input: DescribeComponentRequest) -> Result[DescribeComponentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeComponent")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeComponent"))
@@ -2037,7 +2037,7 @@ pub fn describe_component(c: Client, input: DescribeComponentRequest) -> Result[
 }
 
 /// Describes the monitoring configuration of the component.
-pub fn describe_component_configuration(c: Client, input: DescribeComponentConfigurationRequest) -> Result[DescribeComponentConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_component_configuration(c: Client, input: DescribeComponentConfigurationRequest) -> Result[DescribeComponentConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeComponentConfiguration")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeComponentConfiguration"))
@@ -2053,7 +2053,7 @@ pub fn describe_component_configuration(c: Client, input: DescribeComponentConfi
 }
 
 /// Describes the recommended monitoring configuration of the component.
-pub fn describe_component_configuration_recommendation(c: Client, input: DescribeComponentConfigurationRecommendationRequest) -> Result[DescribeComponentConfigurationRecommendationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_component_configuration_recommendation(c: Client, input: DescribeComponentConfigurationRecommendationRequest) -> Result[DescribeComponentConfigurationRecommendationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeComponentConfigurationRecommendation")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeComponentConfigurationRecommendation"))
@@ -2069,7 +2069,7 @@ pub fn describe_component_configuration_recommendation(c: Client, input: Describ
 }
 
 /// Describe a specific log pattern from a LogPatternSet.
-pub fn describe_log_pattern(c: Client, input: DescribeLogPatternRequest) -> Result[DescribeLogPatternResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_log_pattern(c: Client, input: DescribeLogPatternRequest) -> Result[DescribeLogPatternResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeLogPattern")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeLogPattern"))
@@ -2085,7 +2085,7 @@ pub fn describe_log_pattern(c: Client, input: DescribeLogPatternRequest) -> Resu
 }
 
 /// Describes an anomaly or error with the application.
-pub fn describe_observation(c: Client, input: DescribeObservationRequest) -> Result[DescribeObservationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_observation(c: Client, input: DescribeObservationRequest) -> Result[DescribeObservationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeObservation")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeObservation"))
@@ -2101,7 +2101,7 @@ pub fn describe_observation(c: Client, input: DescribeObservationRequest) -> Res
 }
 
 /// Describes an application problem.
-pub fn describe_problem(c: Client, input: DescribeProblemRequest) -> Result[DescribeProblemResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_problem(c: Client, input: DescribeProblemRequest) -> Result[DescribeProblemResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeProblem")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeProblem"))
@@ -2117,7 +2117,7 @@ pub fn describe_problem(c: Client, input: DescribeProblemRequest) -> Result[Desc
 }
 
 /// Describes the anomalies or errors associated with the problem.
-pub fn describe_problem_observations(c: Client, input: DescribeProblemObservationsRequest) -> Result[DescribeProblemObservationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_problem_observations(c: Client, input: DescribeProblemObservationsRequest) -> Result[DescribeProblemObservationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeProblemObservations")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeProblemObservations"))
@@ -2133,7 +2133,7 @@ pub fn describe_problem_observations(c: Client, input: DescribeProblemObservatio
 }
 
 /// Describes a workload and its configuration.
-pub fn describe_workload(c: Client, input: DescribeWorkloadRequest) -> Result[DescribeWorkloadResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_workload(c: Client, input: DescribeWorkloadRequest) -> Result[DescribeWorkloadResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeWorkload")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.DescribeWorkload"))
@@ -2149,7 +2149,7 @@ pub fn describe_workload(c: Client, input: DescribeWorkloadRequest) -> Result[De
 }
 
 /// Lists the IDs of the applications that you are monitoring.
-pub fn list_applications(c: Client, input: ListApplicationsRequest) -> Result[ListApplicationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_applications(c: Client, input: ListApplicationsRequest) -> Result[ListApplicationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListApplications")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.ListApplications"))
@@ -2165,7 +2165,7 @@ pub fn list_applications(c: Client, input: ListApplicationsRequest) -> Result[Li
 }
 
 /// Every page of `list_applications`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_applications_pages(c: Client, input: ListApplicationsRequest, max_pages: usize) -> Result[List[ListApplicationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_applications_pages(c: Client, input: ListApplicationsRequest, max_pages: usize) -> Result[List[ListApplicationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListApplicationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2188,7 +2188,7 @@ pub fn list_applications_pages(c: Client, input: ListApplicationsRequest, max_pa
 }
 
 /// Lists the auto-grouped, standalone, and custom components of the application.
-pub fn list_components(c: Client, input: ListComponentsRequest) -> Result[ListComponentsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_components(c: Client, input: ListComponentsRequest) -> Result[ListComponentsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListComponents")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.ListComponents"))
@@ -2204,7 +2204,7 @@ pub fn list_components(c: Client, input: ListComponentsRequest) -> Result[ListCo
 }
 
 /// Every page of `list_components`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_components_pages(c: Client, input: ListComponentsRequest, max_pages: usize) -> Result[List[ListComponentsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_components_pages(c: Client, input: ListComponentsRequest, max_pages: usize) -> Result[List[ListComponentsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListComponentsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2227,7 +2227,7 @@ pub fn list_components_pages(c: Client, input: ListComponentsRequest, max_pages:
 }
 
 /// Lists the INFO, WARN, and ERROR events for periodic configuration updates performed by Application Insights.
-pub fn list_configuration_history(c: Client, input: ListConfigurationHistoryRequest) -> Result[ListConfigurationHistoryResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_configuration_history(c: Client, input: ListConfigurationHistoryRequest) -> Result[ListConfigurationHistoryResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListConfigurationHistory")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.ListConfigurationHistory"))
@@ -2243,7 +2243,7 @@ pub fn list_configuration_history(c: Client, input: ListConfigurationHistoryRequ
 }
 
 /// Every page of `list_configuration_history`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_configuration_history_pages(c: Client, input: ListConfigurationHistoryRequest, max_pages: usize) -> Result[List[ListConfigurationHistoryResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_configuration_history_pages(c: Client, input: ListConfigurationHistoryRequest, max_pages: usize) -> Result[List[ListConfigurationHistoryResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListConfigurationHistoryResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2266,7 +2266,7 @@ pub fn list_configuration_history_pages(c: Client, input: ListConfigurationHisto
 }
 
 /// Lists the log pattern sets in the specific application.
-pub fn list_log_pattern_sets(c: Client, input: ListLogPatternSetsRequest) -> Result[ListLogPatternSetsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_log_pattern_sets(c: Client, input: ListLogPatternSetsRequest) -> Result[ListLogPatternSetsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListLogPatternSets")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.ListLogPatternSets"))
@@ -2282,7 +2282,7 @@ pub fn list_log_pattern_sets(c: Client, input: ListLogPatternSetsRequest) -> Res
 }
 
 /// Every page of `list_log_pattern_sets`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_log_pattern_sets_pages(c: Client, input: ListLogPatternSetsRequest, max_pages: usize) -> Result[List[ListLogPatternSetsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_log_pattern_sets_pages(c: Client, input: ListLogPatternSetsRequest, max_pages: usize) -> Result[List[ListLogPatternSetsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListLogPatternSetsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2305,7 +2305,7 @@ pub fn list_log_pattern_sets_pages(c: Client, input: ListLogPatternSetsRequest, 
 }
 
 /// Lists the log patterns in the specific log LogPatternSet.
-pub fn list_log_patterns(c: Client, input: ListLogPatternsRequest) -> Result[ListLogPatternsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_log_patterns(c: Client, input: ListLogPatternsRequest) -> Result[ListLogPatternsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListLogPatterns")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.ListLogPatterns"))
@@ -2321,7 +2321,7 @@ pub fn list_log_patterns(c: Client, input: ListLogPatternsRequest) -> Result[Lis
 }
 
 /// Every page of `list_log_patterns`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_log_patterns_pages(c: Client, input: ListLogPatternsRequest, max_pages: usize) -> Result[List[ListLogPatternsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_log_patterns_pages(c: Client, input: ListLogPatternsRequest, max_pages: usize) -> Result[List[ListLogPatternsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListLogPatternsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2344,7 +2344,7 @@ pub fn list_log_patterns_pages(c: Client, input: ListLogPatternsRequest, max_pag
 }
 
 /// Lists the problems with your application.
-pub fn list_problems(c: Client, input: ListProblemsRequest) -> Result[ListProblemsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_problems(c: Client, input: ListProblemsRequest) -> Result[ListProblemsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListProblems")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.ListProblems"))
@@ -2360,7 +2360,7 @@ pub fn list_problems(c: Client, input: ListProblemsRequest) -> Result[ListProble
 }
 
 /// Every page of `list_problems`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_problems_pages(c: Client, input: ListProblemsRequest, max_pages: usize) -> Result[List[ListProblemsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_problems_pages(c: Client, input: ListProblemsRequest, max_pages: usize) -> Result[List[ListProblemsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListProblemsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2383,7 +2383,7 @@ pub fn list_problems_pages(c: Client, input: ListProblemsRequest, max_pages: usi
 }
 
 /// Retrieve a list of the tags (keys and values) that are associated with a specified application.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.ListTagsForResource"))
@@ -2399,7 +2399,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Lists the workloads that are configured on a given component.
-pub fn list_workloads(c: Client, input: ListWorkloadsRequest) -> Result[ListWorkloadsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_workloads(c: Client, input: ListWorkloadsRequest) -> Result[ListWorkloadsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListWorkloads")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.ListWorkloads"))
@@ -2415,7 +2415,7 @@ pub fn list_workloads(c: Client, input: ListWorkloadsRequest) -> Result[ListWork
 }
 
 /// Every page of `list_workloads`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_workloads_pages(c: Client, input: ListWorkloadsRequest, max_pages: usize) -> Result[List[ListWorkloadsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_workloads_pages(c: Client, input: ListWorkloadsRequest, max_pages: usize) -> Result[List[ListWorkloadsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListWorkloadsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2438,7 +2438,7 @@ pub fn list_workloads_pages(c: Client, input: ListWorkloadsRequest, max_pages: u
 }
 
 /// Remove workload from a component.
-pub fn remove_workload(c: Client, input: RemoveWorkloadRequest) -> Result[RemoveWorkloadResponse, client.Error] uses net, io, clock, threads, fs {
+fn remove_workload(c: Client, input: RemoveWorkloadRequest) -> Result[RemoveWorkloadResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RemoveWorkload")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.RemoveWorkload"))
@@ -2454,7 +2454,7 @@ pub fn remove_workload(c: Client, input: RemoveWorkloadRequest) -> Result[Remove
 }
 
 /// Add one or more tags (keys and values) to a specified application.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.TagResource"))
@@ -2470,7 +2470,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Remove one or more tags (keys and values) from a specified application.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.UntagResource"))
@@ -2486,7 +2486,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates the application.
-pub fn update_application(c: Client, input: UpdateApplicationRequest) -> Result[UpdateApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_application(c: Client, input: UpdateApplicationRequest) -> Result[UpdateApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.UpdateApplication"))
@@ -2502,7 +2502,7 @@ pub fn update_application(c: Client, input: UpdateApplicationRequest) -> Result[
 }
 
 /// Updates the custom component name and/or the list of resources that make up the component.
-pub fn update_component(c: Client, input: UpdateComponentRequest) -> Result[UpdateComponentResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_component(c: Client, input: UpdateComponentRequest) -> Result[UpdateComponentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateComponent")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.UpdateComponent"))
@@ -2518,7 +2518,7 @@ pub fn update_component(c: Client, input: UpdateComponentRequest) -> Result[Upda
 }
 
 /// Updates the monitoring configurations for the component.
-pub fn update_component_configuration(c: Client, input: UpdateComponentConfigurationRequest) -> Result[UpdateComponentConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_component_configuration(c: Client, input: UpdateComponentConfigurationRequest) -> Result[UpdateComponentConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateComponentConfiguration")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.UpdateComponentConfiguration"))
@@ -2534,7 +2534,7 @@ pub fn update_component_configuration(c: Client, input: UpdateComponentConfigura
 }
 
 /// Adds a log pattern to a LogPatternSet.
-pub fn update_log_pattern(c: Client, input: UpdateLogPatternRequest) -> Result[UpdateLogPatternResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_log_pattern(c: Client, input: UpdateLogPatternRequest) -> Result[UpdateLogPatternResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateLogPattern")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.UpdateLogPattern"))
@@ -2550,7 +2550,7 @@ pub fn update_log_pattern(c: Client, input: UpdateLogPatternRequest) -> Result[U
 }
 
 /// Updates the visibility of the problem or specifies the problem as RESOLVED.
-pub fn update_problem(c: Client, input: UpdateProblemRequest) -> Result[UpdateProblemResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_problem(c: Client, input: UpdateProblemRequest) -> Result[UpdateProblemResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateProblem")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.UpdateProblem"))
@@ -2566,7 +2566,7 @@ pub fn update_problem(c: Client, input: UpdateProblemRequest) -> Result[UpdatePr
 }
 
 /// Adds a workload to a component.
-pub fn update_workload(c: Client, input: UpdateWorkloadRequest) -> Result[UpdateWorkloadResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_workload(c: Client, input: UpdateWorkloadRequest) -> Result[UpdateWorkloadResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateWorkload")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("EC2WindowsBarleyService.UpdateWorkload"))
@@ -2581,4 +2581,4 @@ pub fn update_workload(c: Client, input: UpdateWorkloadRequest) -> Result[Update
     Ok(jd_UpdateWorkloadResponse(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://applicationinsights-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://applicationinsights-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://applicationinsights.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://applicationinsights.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://applicationinsights-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://applicationinsights-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://applicationinsights.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://applicationinsights.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

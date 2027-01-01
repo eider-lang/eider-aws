@@ -16,387 +16,387 @@ import aws.partitions
 import smithy.cbor
 
 /// A PartnerCentral Revenue Measurement client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("PartnerCentral Revenue Measurement"), String.from("partnercentral"), client.RpcV2Cbor, String.from("2022-07-26"), rules, String.from("PartnerCentralRevenueMeasurement"), false)))
 }
 
 /// A typed account list supplied for a product in a CreateMarketplaceRevenueShare or UpdateMarketplaceRevenueShare request.
-pub type RevenueShareProductAccountEntry = { account_type: String, account_ids: List[String] }
+type RevenueShareProductAccountEntry = { account_type: String, account_ids: List[String] }
 
 /// A product and its typed account lists as supplied in a CreateMarketplaceRevenueShare or UpdateMarketplaceRevenueShare request.
-pub type MarketplaceRevenueShareProductEntry = { product_id: String, accounts: Option[List[RevenueShareProductAccountEntry]] }
+type MarketplaceRevenueShareProductEntry = { product_id: String, accounts: Option[List[RevenueShareProductAccountEntry]] }
 
 /// A key-value pair used for organizing and managing resources through metadata tags.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
-pub type CreateMarketplaceRevenueShareInput = { catalog: String, client_token: Option[String], products: List[MarketplaceRevenueShareProductEntry], tags: Option[List[Tag]] }
+type CreateMarketplaceRevenueShareInput = { catalog: String, client_token: Option[String], products: List[MarketplaceRevenueShareProductEntry], tags: Option[List[Tag]] }
 
 /// A per-type count of accounts associated with a product.
-pub type RevenueShareProductAccountSummary = { account_type: String, count: i32 }
+type RevenueShareProductAccountSummary = { account_type: String, count: i32 }
 
 /// A product in a marketplace revenue share, as returned in Create, Update and List responses, with per-type account counts but no account IDs.
-pub type MarketplaceRevenueShareProductSummary = { product_id: String, product_code: Option[String], product_name: Option[String], accounts: Option[List[RevenueShareProductAccountSummary]] }
+type MarketplaceRevenueShareProductSummary = { product_id: String, product_code: Option[String], product_name: Option[String], accounts: Option[List[RevenueShareProductAccountSummary]] }
 
-pub type CreateMarketplaceRevenueShareOutput = { id: String, arn: String, catalog: String, products: List[MarketplaceRevenueShareProductSummary], created_date: time.Timestamp, last_modified_date: time.Timestamp, revision: String }
+type CreateMarketplaceRevenueShareOutput = { id: String, arn: String, catalog: String, products: List[MarketplaceRevenueShareProductSummary], created_date: time.Timestamp, last_modified_date: time.Timestamp, revision: String }
 
-pub type CreateMarketplaceRevenueShareAllocationInput = { catalog: String, marketplace_revenue_share_identifier: String, client_token: Option[String], marketplace_revenue_share_revision: String, effective_from: String, effective_until: String, revenue_share_percent: String }
+type CreateMarketplaceRevenueShareAllocationInput = { catalog: String, marketplace_revenue_share_identifier: String, client_token: Option[String], marketplace_revenue_share_revision: String, effective_from: String, effective_until: String, revenue_share_percent: String }
 
-pub type CreateMarketplaceRevenueShareAllocationOutput = { marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String }
+type CreateMarketplaceRevenueShareAllocationOutput = { marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String }
 
-pub type CreateRevenueAttributionInput = { catalog: String, client_token: Option[String], name: String, description: Option[String], tenancy_model: String, product_identifier: Option[String], tags: Option[List[Tag]], context: Option[Map[String, String]] }
+type CreateRevenueAttributionInput = { catalog: String, client_token: Option[String], name: String, description: Option[String], tenancy_model: String, product_identifier: Option[String], tags: Option[List[Tag]], context: Option[Map[String, String]] }
 
 /// Read-time AWS Marketplace product attributes returned in revenue attribution responses, including service-resolved fields.
-pub type MarketplaceProductSummary = { product_id: Option[String], product_code: Option[String], product_name: Option[String] }
+type MarketplaceProductSummary = { product_id: Option[String], product_code: Option[String], product_name: Option[String] }
 
-pub type CreateRevenueAttributionOutput = { id: String, arn: String, name: Option[String], description: Option[String], tenancy_model: String, marketplace_product: Option[MarketplaceProductSummary], revision: Option[String], context: Option[Map[String, String]] }
+type CreateRevenueAttributionOutput = { id: String, arn: String, name: Option[String], description: Option[String], tenancy_model: String, marketplace_product: Option[MarketplaceProductSummary], revision: Option[String], context: Option[Map[String, String]] }
 
-pub type GetMarketplaceRevenueShareInput = { catalog: String, identifier: String, revision: Option[String] }
+type GetMarketplaceRevenueShareInput = { catalog: String, identifier: String, revision: Option[String] }
 
 /// A typed account list returned by GetMarketplaceRevenueShare, with its count and full list of IDs.
-pub type RevenueShareProductAccountDetail = { account_type: String, count: i32, account_ids: List[String] }
+type RevenueShareProductAccountDetail = { account_type: String, count: i32, account_ids: List[String] }
 
 /// A product in a marketplace revenue share, as returned by GetMarketplaceRevenueShare, with the full typed account lists.
-pub type MarketplaceRevenueShareProductDetail = { product_id: String, product_code: Option[String], product_name: Option[String], accounts: Option[List[RevenueShareProductAccountDetail]] }
+type MarketplaceRevenueShareProductDetail = { product_id: String, product_code: Option[String], product_name: Option[String], accounts: Option[List[RevenueShareProductAccountDetail]] }
 
-pub type GetMarketplaceRevenueShareOutput = { id: String, arn: String, catalog: String, products: List[MarketplaceRevenueShareProductDetail], created_date: time.Timestamp, last_modified_date: time.Timestamp, revision: String, latest_revision: String, effective_from: Option[String], effective_until: Option[String], total_active_marketplace_revenue_share_allocation_count: i32, total_marketplace_revenue_share_allocation_count: i32 }
+type GetMarketplaceRevenueShareOutput = { id: String, arn: String, catalog: String, products: List[MarketplaceRevenueShareProductDetail], created_date: time.Timestamp, last_modified_date: time.Timestamp, revision: String, latest_revision: String, effective_from: Option[String], effective_until: Option[String], total_active_marketplace_revenue_share_allocation_count: i32, total_marketplace_revenue_share_allocation_count: i32 }
 
-pub type GetMarketplaceRevenueShareAllocationInput = { catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_revision: Option[String] }
+type GetMarketplaceRevenueShareAllocationInput = { catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_revision: Option[String] }
 
-pub type GetMarketplaceRevenueShareAllocationOutput = { marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String }
+type GetMarketplaceRevenueShareAllocationOutput = { marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String }
 
-pub type GetRevenueAttributionInput = { catalog: String, identifier: String, revision: Option[String] }
+type GetRevenueAttributionInput = { catalog: String, identifier: String, revision: Option[String] }
 
-pub type GetRevenueAttributionOutput = { arn: String, id: String, catalog: String, name: Option[String], description: Option[String], tenancy_model: String, marketplace_product: Option[MarketplaceProductSummary], created_date: Option[time.Timestamp], last_modified_date: Option[time.Timestamp], revision: Option[String], latest_revision: Option[String], effective_from: Option[String], effective_until: Option[String], total_active_revenue_attribution_allocation_count: Option[i32], total_revenue_attribution_allocation_count: Option[i32], context: Option[Map[String, String]] }
+type GetRevenueAttributionOutput = { arn: String, id: String, catalog: String, name: Option[String], description: Option[String], tenancy_model: String, marketplace_product: Option[MarketplaceProductSummary], created_date: Option[time.Timestamp], last_modified_date: Option[time.Timestamp], revision: Option[String], latest_revision: Option[String], effective_from: Option[String], effective_until: Option[String], total_active_revenue_attribution_allocation_count: Option[i32], total_revenue_attribution_allocation_count: Option[i32], context: Option[Map[String, String]] }
 
-pub type GetRevenueAttributionAllocationInput = { catalog: String, revenue_attribution_identifier: String, revenue_attribution_allocation_id: String, revenue_attribution_revision: Option[String] }
+type GetRevenueAttributionAllocationInput = { catalog: String, revenue_attribution_identifier: String, revenue_attribution_allocation_id: String, revenue_attribution_revision: Option[String] }
 
-pub type GetRevenueAttributionAllocationOutput = { revenue_attribution_allocation_id: String, revenue_attribution_identifier: String, entity_type: String, entity_identifier: String, entity_name: Option[String], customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, revenue_attribution_revision: String, revenue_attribution_latest_revision: String }
+type GetRevenueAttributionAllocationOutput = { revenue_attribution_allocation_id: String, revenue_attribution_identifier: String, entity_type: String, entity_identifier: String, entity_name: Option[String], customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, revenue_attribution_revision: String, revenue_attribution_latest_revision: String }
 
-pub type GetRevenueAttributionAllocationsTaskInput = { catalog: String, revenue_attribution_identifier: String }
+type GetRevenueAttributionAllocationsTaskInput = { catalog: String, revenue_attribution_identifier: String }
 
 /// Details of a validation error for a single revenue attribution allocation record.
-pub type RevenueAttributionAllocationErrorDetail = { revenue_attribution_allocation_id: Option[String], entity_type: String, entity_id: String, customer_aws_account_id: String, effective_from: String, effective_until: String, action: String, error_code: String, error_message: String }
+type RevenueAttributionAllocationErrorDetail = { revenue_attribution_allocation_id: Option[String], entity_type: String, entity_id: String, customer_aws_account_id: String, effective_from: String, effective_until: String, action: String, error_code: String, error_message: String }
 
-pub type GetRevenueAttributionAllocationsTaskOutput = { task_id: String, status: String, catalog: String, revenue_attribution_arn: String, started_at: time.Timestamp, ended_at: Option[time.Timestamp], total_revenue_attribution_allocation_records: i32, description: Option[String], revenue_attribution_latest_revision: Option[String], error_detail_list: Option[List[RevenueAttributionAllocationErrorDetail]] }
+type GetRevenueAttributionAllocationsTaskOutput = { task_id: String, status: String, catalog: String, revenue_attribution_arn: String, started_at: time.Timestamp, ended_at: Option[time.Timestamp], total_revenue_attribution_allocation_records: i32, description: Option[String], revenue_attribution_latest_revision: Option[String], error_detail_list: Option[List[RevenueAttributionAllocationErrorDetail]] }
 
-pub type ListMarketplaceRevenueShareAllocationsInput = { catalog: String, marketplace_revenue_share_identifier: String, status_filter: Option[String], after_effective_from: Option[String], before_effective_from: Option[String], after_effective_until: Option[String], before_effective_until: Option[String], sort_by: Option[String], sort_order: Option[String], max_results: Option[i32], next_token: Option[String], marketplace_revenue_share_revision: Option[String] }
+type ListMarketplaceRevenueShareAllocationsInput = { catalog: String, marketplace_revenue_share_identifier: String, status_filter: Option[String], after_effective_from: Option[String], before_effective_from: Option[String], after_effective_until: Option[String], before_effective_until: Option[String], sort_by: Option[String], sort_order: Option[String], max_results: Option[i32], next_token: Option[String], marketplace_revenue_share_revision: Option[String] }
 
 /// Summary information about a marketplace revenue share allocation.
-pub type MarketplaceRevenueShareAllocationSummary = { marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp }
+type MarketplaceRevenueShareAllocationSummary = { marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp }
 
-pub type ListMarketplaceRevenueShareAllocationsOutput = { marketplace_revenue_share_allocation_summaries: List[MarketplaceRevenueShareAllocationSummary], next_token: Option[String] }
+type ListMarketplaceRevenueShareAllocationsOutput = { marketplace_revenue_share_allocation_summaries: List[MarketplaceRevenueShareAllocationSummary], next_token: Option[String] }
 
-pub type ListMarketplaceRevenueSharesInput = { catalog: String, identifiers: Option[List[String]], product_ids: Option[List[String]], product_codes: Option[List[String]], max_results: Option[i32], next_token: Option[String], sort_by: Option[String], sort_order: Option[String], created_after: Option[time.Timestamp], created_before: Option[time.Timestamp] }
+type ListMarketplaceRevenueSharesInput = { catalog: String, identifiers: Option[List[String]], product_ids: Option[List[String]], product_codes: Option[List[String]], max_results: Option[i32], next_token: Option[String], sort_by: Option[String], sort_order: Option[String], created_after: Option[time.Timestamp], created_before: Option[time.Timestamp] }
 
 /// Summary information about a marketplace revenue share.
-pub type MarketplaceRevenueShareSummary = { id: String, arn: String, catalog: String, products: List[MarketplaceRevenueShareProductSummary], created_date: time.Timestamp, last_modified_date: time.Timestamp, latest_revision: String, effective_from: Option[String], effective_until: Option[String], total_active_marketplace_revenue_share_allocation_count: i32, total_marketplace_revenue_share_allocation_count: i32 }
+type MarketplaceRevenueShareSummary = { id: String, arn: String, catalog: String, products: List[MarketplaceRevenueShareProductSummary], created_date: time.Timestamp, last_modified_date: time.Timestamp, latest_revision: String, effective_from: Option[String], effective_until: Option[String], total_active_marketplace_revenue_share_allocation_count: i32, total_marketplace_revenue_share_allocation_count: i32 }
 
-pub type ListMarketplaceRevenueSharesOutput = { marketplace_revenue_share_summaries: List[MarketplaceRevenueShareSummary], next_token: Option[String] }
+type ListMarketplaceRevenueSharesOutput = { marketplace_revenue_share_summaries: List[MarketplaceRevenueShareSummary], next_token: Option[String] }
 
-pub type ListRevenueAttributionAllocationsInput = { catalog: String, revenue_attribution_identifier: String, entity_type_filters: Option[List[String]], entity_identifier_filters: Option[List[String]], customer_aws_account_id_filters: Option[List[String]], status_filter: Option[String], after_effective_from: Option[String], before_effective_from: Option[String], after_effective_until: Option[String], before_effective_until: Option[String], sort_by: Option[String], sort_order: Option[String], revenue_attribution_revision: Option[String], max_results: Option[i32], next_token: Option[String] }
+type ListRevenueAttributionAllocationsInput = { catalog: String, revenue_attribution_identifier: String, entity_type_filters: Option[List[String]], entity_identifier_filters: Option[List[String]], customer_aws_account_id_filters: Option[List[String]], status_filter: Option[String], after_effective_from: Option[String], before_effective_from: Option[String], after_effective_until: Option[String], before_effective_until: Option[String], sort_by: Option[String], sort_order: Option[String], revenue_attribution_revision: Option[String], max_results: Option[i32], next_token: Option[String] }
 
 /// Summary information about a revenue attribution allocation.
-pub type RevenueAttributionAllocationSummary = { revenue_attribution_allocation_id: String, revenue_attribution_identifier: String, entity_type: String, entity_identifier: String, entity_name: Option[String], customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: String }
+type RevenueAttributionAllocationSummary = { revenue_attribution_allocation_id: String, revenue_attribution_identifier: String, entity_type: String, entity_identifier: String, entity_name: Option[String], customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: String }
 
-pub type ListRevenueAttributionAllocationsOutput = { revenue_attribution_allocation_summaries: List[RevenueAttributionAllocationSummary], next_token: Option[String] }
+type ListRevenueAttributionAllocationsOutput = { revenue_attribution_allocation_summaries: List[RevenueAttributionAllocationSummary], next_token: Option[String] }
 
 /// Filters revenue attributions by a context key and, optionally, a set of values.
-pub type ContextFilter = { key: String, values: Option[List[String]] }
+type ContextFilter = { key: String, values: Option[List[String]] }
 
-pub type ListRevenueAttributionsInput = { catalog: String, identifiers: Option[List[String]], created_after: Option[time.Timestamp], created_before: Option[time.Timestamp], sort_by: Option[String], sort_order: Option[String], max_results: Option[i32], next_token: Option[String], context_filters: Option[List[ContextFilter]] }
+type ListRevenueAttributionsInput = { catalog: String, identifiers: Option[List[String]], created_after: Option[time.Timestamp], created_before: Option[time.Timestamp], sort_by: Option[String], sort_order: Option[String], max_results: Option[i32], next_token: Option[String], context_filters: Option[List[ContextFilter]] }
 
 /// Summary representation of a revenue attribution returned in list operations.
-pub type AttributionSummary = { arn: Option[String], id: Option[String], catalog: Option[String], name: Option[String], tenancy_model: String, marketplace_product: Option[MarketplaceProductSummary], created_date: Option[time.Timestamp], last_modified_date: Option[time.Timestamp], latest_revision: Option[String], effective_from: Option[String], effective_until: Option[String], total_active_revenue_attribution_allocation_count: Option[i32], total_revenue_attribution_allocation_count: Option[i32], context: Option[Map[String, String]] }
+type AttributionSummary = { arn: Option[String], id: Option[String], catalog: Option[String], name: Option[String], tenancy_model: String, marketplace_product: Option[MarketplaceProductSummary], created_date: Option[time.Timestamp], last_modified_date: Option[time.Timestamp], latest_revision: Option[String], effective_from: Option[String], effective_until: Option[String], total_active_revenue_attribution_allocation_count: Option[i32], total_revenue_attribution_allocation_count: Option[i32], context: Option[Map[String, String]] }
 
-pub type ListRevenueAttributionsOutput = { revenue_attribution_summaries: Option[List[AttributionSummary]], next_token: Option[String] }
+type ListRevenueAttributionsOutput = { revenue_attribution_summaries: Option[List[AttributionSummary]], next_token: Option[String] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Option[List[Tag]] }
+type ListTagsForResourceOutput = { tags: Option[List[Tag]] }
 
 /// A single allocation change within a batch request.
-pub type RevenueShareAllocation = { action: String, revenue_attribution_allocation_id: Option[String], entity_type: String, entity_identifier: String, customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: Option[String] }
+type RevenueShareAllocation = { action: String, revenue_attribution_allocation_id: Option[String], entity_type: String, entity_identifier: String, customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: Option[String] }
 
-pub type StartRevenueAttributionAllocationsTaskInput = { catalog: String, revenue_attribution_identifier: String, revenue_attribution_revision: String, revenue_share_allocations: List[RevenueShareAllocation], client_token: Option[String], description: Option[String] }
+type StartRevenueAttributionAllocationsTaskInput = { catalog: String, revenue_attribution_identifier: String, revenue_attribution_revision: String, revenue_share_allocations: List[RevenueShareAllocation], client_token: Option[String], description: Option[String] }
 
-pub type StartRevenueAttributionAllocationsTaskOutput = { task_id: String, status: String, catalog: String, revenue_attribution_arn: String, started_at: time.Timestamp, total_revenue_attribution_allocation_records: i32 }
+type StartRevenueAttributionAllocationsTaskOutput = { task_id: String, status: String, catalog: String, revenue_attribution_arn: String, started_at: time.Timestamp, total_revenue_attribution_allocation_records: i32 }
 
-pub type TagResourceInput = { resource_arn: String, tags: List[Tag] }
+type TagResourceInput = { resource_arn: String, tags: List[Tag] }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UpdateMarketplaceRevenueShareInput = { catalog: String, identifier: String, client_token: Option[String], revision: String, products: List[MarketplaceRevenueShareProductEntry] }
+type UpdateMarketplaceRevenueShareInput = { catalog: String, identifier: String, client_token: Option[String], revision: String, products: List[MarketplaceRevenueShareProductEntry] }
 
-pub type UpdateMarketplaceRevenueShareOutput = { id: String, arn: String, products: List[MarketplaceRevenueShareProductSummary], last_modified_date: time.Timestamp, latest_revision: String }
+type UpdateMarketplaceRevenueShareOutput = { id: String, arn: String, products: List[MarketplaceRevenueShareProductSummary], last_modified_date: time.Timestamp, latest_revision: String }
 
-pub type UpdateMarketplaceRevenueShareAllocationInput = { catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_revision: String, client_token: Option[String], revenue_share_percent: Option[String], status: Option[String] }
+type UpdateMarketplaceRevenueShareAllocationInput = { catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_revision: String, client_token: Option[String], revenue_share_percent: Option[String], status: Option[String] }
 
-pub type UpdateMarketplaceRevenueShareAllocationOutput = { marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String }
+type UpdateMarketplaceRevenueShareAllocationOutput = { marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String }
 
-pub type UpdateRevenueAttributionInput = { catalog: String, identifier: String, client_token: Option[String], description: Option[String], revision: String, context: Option[Map[String, String]] }
+type UpdateRevenueAttributionInput = { catalog: String, identifier: String, client_token: Option[String], description: Option[String], revision: String, context: Option[Map[String, String]] }
 
-pub type UpdateRevenueAttributionOutput = { id: String, arn: String, description: Option[String], last_modified_date: time.Timestamp, latest_revision: Option[String], context: Option[Map[String, String]] }
+type UpdateRevenueAttributionOutput = { id: String, arn: String, description: Option[String], last_modified_date: time.Timestamp, latest_revision: Option[String], context: Option[Map[String, String]] }
 
 /// A RevenueShareProductAccountEntry with its required members, the others unset.
-pub fn new_revenue_share_product_account_entry(account_type: String) -> RevenueShareProductAccountEntry { RevenueShareProductAccountEntry(account_type, List.new()) }
+fn new_revenue_share_product_account_entry(account_type: String) -> RevenueShareProductAccountEntry { RevenueShareProductAccountEntry(account_type, List.new()) }
 
-fn zero_RevenueShareProductAccountEntry() -> RevenueShareProductAccountEntry { RevenueShareProductAccountEntry(String.from(""), List.new()) }
+private fn zero_RevenueShareProductAccountEntry() -> RevenueShareProductAccountEntry { RevenueShareProductAccountEntry(String.from(""), List.new()) }
 
 /// A MarketplaceRevenueShareProductEntry with its required members, the others unset.
-pub fn new_marketplace_revenue_share_product_entry(product_id: String) -> MarketplaceRevenueShareProductEntry { MarketplaceRevenueShareProductEntry(product_id, None) }
+fn new_marketplace_revenue_share_product_entry(product_id: String) -> MarketplaceRevenueShareProductEntry { MarketplaceRevenueShareProductEntry(product_id, None) }
 
-fn zero_MarketplaceRevenueShareProductEntry() -> MarketplaceRevenueShareProductEntry { MarketplaceRevenueShareProductEntry(String.from(""), None) }
+private fn zero_MarketplaceRevenueShareProductEntry() -> MarketplaceRevenueShareProductEntry { MarketplaceRevenueShareProductEntry(String.from(""), None) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A CreateMarketplaceRevenueShareInput with its required members, the others unset.
-pub fn new_create_marketplace_revenue_share_input(catalog: String) -> CreateMarketplaceRevenueShareInput { CreateMarketplaceRevenueShareInput(catalog, None, List.new(), None) }
+fn new_create_marketplace_revenue_share_input(catalog: String) -> CreateMarketplaceRevenueShareInput { CreateMarketplaceRevenueShareInput(catalog, None, List.new(), None) }
 
-fn zero_CreateMarketplaceRevenueShareInput() -> CreateMarketplaceRevenueShareInput { CreateMarketplaceRevenueShareInput(String.from(""), None, List.new(), None) }
+private fn zero_CreateMarketplaceRevenueShareInput() -> CreateMarketplaceRevenueShareInput { CreateMarketplaceRevenueShareInput(String.from(""), None, List.new(), None) }
 
 /// A RevenueShareProductAccountSummary with its required members, the others unset.
-pub fn new_revenue_share_product_account_summary(account_type: String, count: i32) -> RevenueShareProductAccountSummary { RevenueShareProductAccountSummary(account_type, count) }
+fn new_revenue_share_product_account_summary(account_type: String, count: i32) -> RevenueShareProductAccountSummary { RevenueShareProductAccountSummary(account_type, count) }
 
-fn zero_RevenueShareProductAccountSummary() -> RevenueShareProductAccountSummary { RevenueShareProductAccountSummary(String.from(""), 0) }
+private fn zero_RevenueShareProductAccountSummary() -> RevenueShareProductAccountSummary { RevenueShareProductAccountSummary(String.from(""), 0) }
 
 /// A MarketplaceRevenueShareProductSummary with its required members, the others unset.
-pub fn new_marketplace_revenue_share_product_summary(product_id: String) -> MarketplaceRevenueShareProductSummary { MarketplaceRevenueShareProductSummary(product_id, None, None, None) }
+fn new_marketplace_revenue_share_product_summary(product_id: String) -> MarketplaceRevenueShareProductSummary { MarketplaceRevenueShareProductSummary(product_id, None, None, None) }
 
-fn zero_MarketplaceRevenueShareProductSummary() -> MarketplaceRevenueShareProductSummary { MarketplaceRevenueShareProductSummary(String.from(""), None, None, None) }
+private fn zero_MarketplaceRevenueShareProductSummary() -> MarketplaceRevenueShareProductSummary { MarketplaceRevenueShareProductSummary(String.from(""), None, None, None) }
 
 /// A CreateMarketplaceRevenueShareOutput with its required members, the others unset.
-pub fn new_create_marketplace_revenue_share_output(id: String, arn: String, catalog: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, revision: String) -> CreateMarketplaceRevenueShareOutput { CreateMarketplaceRevenueShareOutput(id, arn, catalog, List.new(), created_date, last_modified_date, revision) }
+fn new_create_marketplace_revenue_share_output(id: String, arn: String, catalog: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, revision: String) -> CreateMarketplaceRevenueShareOutput { CreateMarketplaceRevenueShareOutput(id, arn, catalog, List.new(), created_date, last_modified_date, revision) }
 
-fn zero_CreateMarketplaceRevenueShareOutput() -> CreateMarketplaceRevenueShareOutput { CreateMarketplaceRevenueShareOutput(String.from(""), String.from(""), String.from(""), List.new(), time.unix(0), time.unix(0), String.from("")) }
+private fn zero_CreateMarketplaceRevenueShareOutput() -> CreateMarketplaceRevenueShareOutput { CreateMarketplaceRevenueShareOutput(String.from(""), String.from(""), String.from(""), List.new(), time.unix(0), time.unix(0), String.from("")) }
 
 /// A CreateMarketplaceRevenueShareAllocationInput with its required members, the others unset.
-pub fn new_create_marketplace_revenue_share_allocation_input(catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_revision: String, effective_from: String, effective_until: String, revenue_share_percent: String) -> CreateMarketplaceRevenueShareAllocationInput { CreateMarketplaceRevenueShareAllocationInput(catalog, marketplace_revenue_share_identifier, None, marketplace_revenue_share_revision, effective_from, effective_until, revenue_share_percent) }
+fn new_create_marketplace_revenue_share_allocation_input(catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_revision: String, effective_from: String, effective_until: String, revenue_share_percent: String) -> CreateMarketplaceRevenueShareAllocationInput { CreateMarketplaceRevenueShareAllocationInput(catalog, marketplace_revenue_share_identifier, None, marketplace_revenue_share_revision, effective_from, effective_until, revenue_share_percent) }
 
-fn zero_CreateMarketplaceRevenueShareAllocationInput() -> CreateMarketplaceRevenueShareAllocationInput { CreateMarketplaceRevenueShareAllocationInput(String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_CreateMarketplaceRevenueShareAllocationInput() -> CreateMarketplaceRevenueShareAllocationInput { CreateMarketplaceRevenueShareAllocationInput(String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A CreateMarketplaceRevenueShareAllocationOutput with its required members, the others unset.
-pub fn new_create_marketplace_revenue_share_allocation_output(marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String) -> CreateMarketplaceRevenueShareAllocationOutput { CreateMarketplaceRevenueShareAllocationOutput(marketplace_revenue_share_allocation_id, marketplace_revenue_share_identifier, effective_from, effective_until, revenue_share_percent, status, created_date, last_modified_date, marketplace_revenue_share_revision, marketplace_revenue_share_latest_revision) }
+fn new_create_marketplace_revenue_share_allocation_output(marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String) -> CreateMarketplaceRevenueShareAllocationOutput { CreateMarketplaceRevenueShareAllocationOutput(marketplace_revenue_share_allocation_id, marketplace_revenue_share_identifier, effective_from, effective_until, revenue_share_percent, status, created_date, last_modified_date, marketplace_revenue_share_revision, marketplace_revenue_share_latest_revision) }
 
-fn zero_CreateMarketplaceRevenueShareAllocationOutput() -> CreateMarketplaceRevenueShareAllocationOutput { CreateMarketplaceRevenueShareAllocationOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from("")) }
+private fn zero_CreateMarketplaceRevenueShareAllocationOutput() -> CreateMarketplaceRevenueShareAllocationOutput { CreateMarketplaceRevenueShareAllocationOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from("")) }
 
 /// A CreateRevenueAttributionInput with its required members, the others unset.
-pub fn new_create_revenue_attribution_input(catalog: String, name: String, tenancy_model: String) -> CreateRevenueAttributionInput { CreateRevenueAttributionInput(catalog, None, name, None, tenancy_model, None, None, None) }
+fn new_create_revenue_attribution_input(catalog: String, name: String, tenancy_model: String) -> CreateRevenueAttributionInput { CreateRevenueAttributionInput(catalog, None, name, None, tenancy_model, None, None, None) }
 
-fn zero_CreateRevenueAttributionInput() -> CreateRevenueAttributionInput { CreateRevenueAttributionInput(String.from(""), None, String.from(""), None, String.from(""), None, None, None) }
+private fn zero_CreateRevenueAttributionInput() -> CreateRevenueAttributionInput { CreateRevenueAttributionInput(String.from(""), None, String.from(""), None, String.from(""), None, None, None) }
 
 /// A MarketplaceProductSummary with its required members, the others unset.
-pub fn new_marketplace_product_summary() -> MarketplaceProductSummary { MarketplaceProductSummary(None, None, None) }
+fn new_marketplace_product_summary() -> MarketplaceProductSummary { MarketplaceProductSummary(None, None, None) }
 
-fn zero_MarketplaceProductSummary() -> MarketplaceProductSummary { MarketplaceProductSummary(None, None, None) }
+private fn zero_MarketplaceProductSummary() -> MarketplaceProductSummary { MarketplaceProductSummary(None, None, None) }
 
 /// A CreateRevenueAttributionOutput with its required members, the others unset.
-pub fn new_create_revenue_attribution_output(id: String, arn: String, tenancy_model: String) -> CreateRevenueAttributionOutput { CreateRevenueAttributionOutput(id, arn, None, None, tenancy_model, None, None, None) }
+fn new_create_revenue_attribution_output(id: String, arn: String, tenancy_model: String) -> CreateRevenueAttributionOutput { CreateRevenueAttributionOutput(id, arn, None, None, tenancy_model, None, None, None) }
 
-fn zero_CreateRevenueAttributionOutput() -> CreateRevenueAttributionOutput { CreateRevenueAttributionOutput(String.from(""), String.from(""), None, None, String.from(""), None, None, None) }
+private fn zero_CreateRevenueAttributionOutput() -> CreateRevenueAttributionOutput { CreateRevenueAttributionOutput(String.from(""), String.from(""), None, None, String.from(""), None, None, None) }
 
 /// A GetMarketplaceRevenueShareInput with its required members, the others unset.
-pub fn new_get_marketplace_revenue_share_input(catalog: String, identifier: String) -> GetMarketplaceRevenueShareInput { GetMarketplaceRevenueShareInput(catalog, identifier, None) }
+fn new_get_marketplace_revenue_share_input(catalog: String, identifier: String) -> GetMarketplaceRevenueShareInput { GetMarketplaceRevenueShareInput(catalog, identifier, None) }
 
-fn zero_GetMarketplaceRevenueShareInput() -> GetMarketplaceRevenueShareInput { GetMarketplaceRevenueShareInput(String.from(""), String.from(""), None) }
+private fn zero_GetMarketplaceRevenueShareInput() -> GetMarketplaceRevenueShareInput { GetMarketplaceRevenueShareInput(String.from(""), String.from(""), None) }
 
 /// A RevenueShareProductAccountDetail with its required members, the others unset.
-pub fn new_revenue_share_product_account_detail(account_type: String, count: i32) -> RevenueShareProductAccountDetail { RevenueShareProductAccountDetail(account_type, count, List.new()) }
+fn new_revenue_share_product_account_detail(account_type: String, count: i32) -> RevenueShareProductAccountDetail { RevenueShareProductAccountDetail(account_type, count, List.new()) }
 
-fn zero_RevenueShareProductAccountDetail() -> RevenueShareProductAccountDetail { RevenueShareProductAccountDetail(String.from(""), 0, List.new()) }
+private fn zero_RevenueShareProductAccountDetail() -> RevenueShareProductAccountDetail { RevenueShareProductAccountDetail(String.from(""), 0, List.new()) }
 
 /// A MarketplaceRevenueShareProductDetail with its required members, the others unset.
-pub fn new_marketplace_revenue_share_product_detail(product_id: String) -> MarketplaceRevenueShareProductDetail { MarketplaceRevenueShareProductDetail(product_id, None, None, None) }
+fn new_marketplace_revenue_share_product_detail(product_id: String) -> MarketplaceRevenueShareProductDetail { MarketplaceRevenueShareProductDetail(product_id, None, None, None) }
 
-fn zero_MarketplaceRevenueShareProductDetail() -> MarketplaceRevenueShareProductDetail { MarketplaceRevenueShareProductDetail(String.from(""), None, None, None) }
+private fn zero_MarketplaceRevenueShareProductDetail() -> MarketplaceRevenueShareProductDetail { MarketplaceRevenueShareProductDetail(String.from(""), None, None, None) }
 
 /// A GetMarketplaceRevenueShareOutput with its required members, the others unset.
-pub fn new_get_marketplace_revenue_share_output(id: String, arn: String, catalog: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, revision: String, latest_revision: String, total_active_marketplace_revenue_share_allocation_count: i32, total_marketplace_revenue_share_allocation_count: i32) -> GetMarketplaceRevenueShareOutput { GetMarketplaceRevenueShareOutput(id, arn, catalog, List.new(), created_date, last_modified_date, revision, latest_revision, None, None, total_active_marketplace_revenue_share_allocation_count, total_marketplace_revenue_share_allocation_count) }
+fn new_get_marketplace_revenue_share_output(id: String, arn: String, catalog: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, revision: String, latest_revision: String, total_active_marketplace_revenue_share_allocation_count: i32, total_marketplace_revenue_share_allocation_count: i32) -> GetMarketplaceRevenueShareOutput { GetMarketplaceRevenueShareOutput(id, arn, catalog, List.new(), created_date, last_modified_date, revision, latest_revision, None, None, total_active_marketplace_revenue_share_allocation_count, total_marketplace_revenue_share_allocation_count) }
 
-fn zero_GetMarketplaceRevenueShareOutput() -> GetMarketplaceRevenueShareOutput { GetMarketplaceRevenueShareOutput(String.from(""), String.from(""), String.from(""), List.new(), time.unix(0), time.unix(0), String.from(""), String.from(""), None, None, 0, 0) }
+private fn zero_GetMarketplaceRevenueShareOutput() -> GetMarketplaceRevenueShareOutput { GetMarketplaceRevenueShareOutput(String.from(""), String.from(""), String.from(""), List.new(), time.unix(0), time.unix(0), String.from(""), String.from(""), None, None, 0, 0) }
 
 /// A GetMarketplaceRevenueShareAllocationInput with its required members, the others unset.
-pub fn new_get_marketplace_revenue_share_allocation_input(catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_allocation_id: String) -> GetMarketplaceRevenueShareAllocationInput { GetMarketplaceRevenueShareAllocationInput(catalog, marketplace_revenue_share_identifier, marketplace_revenue_share_allocation_id, None) }
+fn new_get_marketplace_revenue_share_allocation_input(catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_allocation_id: String) -> GetMarketplaceRevenueShareAllocationInput { GetMarketplaceRevenueShareAllocationInput(catalog, marketplace_revenue_share_identifier, marketplace_revenue_share_allocation_id, None) }
 
-fn zero_GetMarketplaceRevenueShareAllocationInput() -> GetMarketplaceRevenueShareAllocationInput { GetMarketplaceRevenueShareAllocationInput(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_GetMarketplaceRevenueShareAllocationInput() -> GetMarketplaceRevenueShareAllocationInput { GetMarketplaceRevenueShareAllocationInput(String.from(""), String.from(""), String.from(""), None) }
 
 /// A GetMarketplaceRevenueShareAllocationOutput with its required members, the others unset.
-pub fn new_get_marketplace_revenue_share_allocation_output(marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String) -> GetMarketplaceRevenueShareAllocationOutput { GetMarketplaceRevenueShareAllocationOutput(marketplace_revenue_share_allocation_id, marketplace_revenue_share_identifier, effective_from, effective_until, revenue_share_percent, status, created_date, last_modified_date, marketplace_revenue_share_revision, marketplace_revenue_share_latest_revision) }
+fn new_get_marketplace_revenue_share_allocation_output(marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String) -> GetMarketplaceRevenueShareAllocationOutput { GetMarketplaceRevenueShareAllocationOutput(marketplace_revenue_share_allocation_id, marketplace_revenue_share_identifier, effective_from, effective_until, revenue_share_percent, status, created_date, last_modified_date, marketplace_revenue_share_revision, marketplace_revenue_share_latest_revision) }
 
-fn zero_GetMarketplaceRevenueShareAllocationOutput() -> GetMarketplaceRevenueShareAllocationOutput { GetMarketplaceRevenueShareAllocationOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from("")) }
+private fn zero_GetMarketplaceRevenueShareAllocationOutput() -> GetMarketplaceRevenueShareAllocationOutput { GetMarketplaceRevenueShareAllocationOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from("")) }
 
 /// A GetRevenueAttributionInput with its required members, the others unset.
-pub fn new_get_revenue_attribution_input(catalog: String, identifier: String) -> GetRevenueAttributionInput { GetRevenueAttributionInput(catalog, identifier, None) }
+fn new_get_revenue_attribution_input(catalog: String, identifier: String) -> GetRevenueAttributionInput { GetRevenueAttributionInput(catalog, identifier, None) }
 
-fn zero_GetRevenueAttributionInput() -> GetRevenueAttributionInput { GetRevenueAttributionInput(String.from(""), String.from(""), None) }
+private fn zero_GetRevenueAttributionInput() -> GetRevenueAttributionInput { GetRevenueAttributionInput(String.from(""), String.from(""), None) }
 
 /// A GetRevenueAttributionOutput with its required members, the others unset.
-pub fn new_get_revenue_attribution_output(arn: String, id: String, catalog: String, tenancy_model: String) -> GetRevenueAttributionOutput { GetRevenueAttributionOutput(arn, id, catalog, None, None, tenancy_model, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_revenue_attribution_output(arn: String, id: String, catalog: String, tenancy_model: String) -> GetRevenueAttributionOutput { GetRevenueAttributionOutput(arn, id, catalog, None, None, tenancy_model, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetRevenueAttributionOutput() -> GetRevenueAttributionOutput { GetRevenueAttributionOutput(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetRevenueAttributionOutput() -> GetRevenueAttributionOutput { GetRevenueAttributionOutput(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetRevenueAttributionAllocationInput with its required members, the others unset.
-pub fn new_get_revenue_attribution_allocation_input(catalog: String, revenue_attribution_identifier: String, revenue_attribution_allocation_id: String) -> GetRevenueAttributionAllocationInput { GetRevenueAttributionAllocationInput(catalog, revenue_attribution_identifier, revenue_attribution_allocation_id, None) }
+fn new_get_revenue_attribution_allocation_input(catalog: String, revenue_attribution_identifier: String, revenue_attribution_allocation_id: String) -> GetRevenueAttributionAllocationInput { GetRevenueAttributionAllocationInput(catalog, revenue_attribution_identifier, revenue_attribution_allocation_id, None) }
 
-fn zero_GetRevenueAttributionAllocationInput() -> GetRevenueAttributionAllocationInput { GetRevenueAttributionAllocationInput(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_GetRevenueAttributionAllocationInput() -> GetRevenueAttributionAllocationInput { GetRevenueAttributionAllocationInput(String.from(""), String.from(""), String.from(""), None) }
 
 /// A GetRevenueAttributionAllocationOutput with its required members, the others unset.
-pub fn new_get_revenue_attribution_allocation_output(revenue_attribution_allocation_id: String, revenue_attribution_identifier: String, entity_type: String, entity_identifier: String, customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, revenue_attribution_revision: String, revenue_attribution_latest_revision: String) -> GetRevenueAttributionAllocationOutput { GetRevenueAttributionAllocationOutput(revenue_attribution_allocation_id, revenue_attribution_identifier, entity_type, entity_identifier, None, customer_aws_account_id, revenue_share_percent, effective_from, effective_until, status, created_date, last_modified_date, revenue_attribution_revision, revenue_attribution_latest_revision) }
+fn new_get_revenue_attribution_allocation_output(revenue_attribution_allocation_id: String, revenue_attribution_identifier: String, entity_type: String, entity_identifier: String, customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, revenue_attribution_revision: String, revenue_attribution_latest_revision: String) -> GetRevenueAttributionAllocationOutput { GetRevenueAttributionAllocationOutput(revenue_attribution_allocation_id, revenue_attribution_identifier, entity_type, entity_identifier, None, customer_aws_account_id, revenue_share_percent, effective_from, effective_until, status, created_date, last_modified_date, revenue_attribution_revision, revenue_attribution_latest_revision) }
 
-fn zero_GetRevenueAttributionAllocationOutput() -> GetRevenueAttributionAllocationOutput { GetRevenueAttributionAllocationOutput(String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from("")) }
+private fn zero_GetRevenueAttributionAllocationOutput() -> GetRevenueAttributionAllocationOutput { GetRevenueAttributionAllocationOutput(String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from("")) }
 
 /// A GetRevenueAttributionAllocationsTaskInput with its required members, the others unset.
-pub fn new_get_revenue_attribution_allocations_task_input(catalog: String, revenue_attribution_identifier: String) -> GetRevenueAttributionAllocationsTaskInput { GetRevenueAttributionAllocationsTaskInput(catalog, revenue_attribution_identifier) }
+fn new_get_revenue_attribution_allocations_task_input(catalog: String, revenue_attribution_identifier: String) -> GetRevenueAttributionAllocationsTaskInput { GetRevenueAttributionAllocationsTaskInput(catalog, revenue_attribution_identifier) }
 
-fn zero_GetRevenueAttributionAllocationsTaskInput() -> GetRevenueAttributionAllocationsTaskInput { GetRevenueAttributionAllocationsTaskInput(String.from(""), String.from("")) }
+private fn zero_GetRevenueAttributionAllocationsTaskInput() -> GetRevenueAttributionAllocationsTaskInput { GetRevenueAttributionAllocationsTaskInput(String.from(""), String.from("")) }
 
 /// A RevenueAttributionAllocationErrorDetail with its required members, the others unset.
-pub fn new_revenue_attribution_allocation_error_detail(entity_type: String, entity_id: String, customer_aws_account_id: String, effective_from: String, effective_until: String, action: String, error_code: String, error_message: String) -> RevenueAttributionAllocationErrorDetail { RevenueAttributionAllocationErrorDetail(None, entity_type, entity_id, customer_aws_account_id, effective_from, effective_until, action, error_code, error_message) }
+fn new_revenue_attribution_allocation_error_detail(entity_type: String, entity_id: String, customer_aws_account_id: String, effective_from: String, effective_until: String, action: String, error_code: String, error_message: String) -> RevenueAttributionAllocationErrorDetail { RevenueAttributionAllocationErrorDetail(None, entity_type, entity_id, customer_aws_account_id, effective_from, effective_until, action, error_code, error_message) }
 
-fn zero_RevenueAttributionAllocationErrorDetail() -> RevenueAttributionAllocationErrorDetail { RevenueAttributionAllocationErrorDetail(None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_RevenueAttributionAllocationErrorDetail() -> RevenueAttributionAllocationErrorDetail { RevenueAttributionAllocationErrorDetail(None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A GetRevenueAttributionAllocationsTaskOutput with its required members, the others unset.
-pub fn new_get_revenue_attribution_allocations_task_output(task_id: String, status: String, catalog: String, revenue_attribution_arn: String, started_at: time.Timestamp, total_revenue_attribution_allocation_records: i32) -> GetRevenueAttributionAllocationsTaskOutput { GetRevenueAttributionAllocationsTaskOutput(task_id, status, catalog, revenue_attribution_arn, started_at, None, total_revenue_attribution_allocation_records, None, None, None) }
+fn new_get_revenue_attribution_allocations_task_output(task_id: String, status: String, catalog: String, revenue_attribution_arn: String, started_at: time.Timestamp, total_revenue_attribution_allocation_records: i32) -> GetRevenueAttributionAllocationsTaskOutput { GetRevenueAttributionAllocationsTaskOutput(task_id, status, catalog, revenue_attribution_arn, started_at, None, total_revenue_attribution_allocation_records, None, None, None) }
 
-fn zero_GetRevenueAttributionAllocationsTaskOutput() -> GetRevenueAttributionAllocationsTaskOutput { GetRevenueAttributionAllocationsTaskOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), None, 0, None, None, None) }
+private fn zero_GetRevenueAttributionAllocationsTaskOutput() -> GetRevenueAttributionAllocationsTaskOutput { GetRevenueAttributionAllocationsTaskOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), None, 0, None, None, None) }
 
 /// A ListMarketplaceRevenueShareAllocationsInput with its required members, the others unset.
-pub fn new_list_marketplace_revenue_share_allocations_input(catalog: String, marketplace_revenue_share_identifier: String) -> ListMarketplaceRevenueShareAllocationsInput { ListMarketplaceRevenueShareAllocationsInput(catalog, marketplace_revenue_share_identifier, None, None, None, None, None, None, None, None, None, None) }
+fn new_list_marketplace_revenue_share_allocations_input(catalog: String, marketplace_revenue_share_identifier: String) -> ListMarketplaceRevenueShareAllocationsInput { ListMarketplaceRevenueShareAllocationsInput(catalog, marketplace_revenue_share_identifier, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListMarketplaceRevenueShareAllocationsInput() -> ListMarketplaceRevenueShareAllocationsInput { ListMarketplaceRevenueShareAllocationsInput(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ListMarketplaceRevenueShareAllocationsInput() -> ListMarketplaceRevenueShareAllocationsInput { ListMarketplaceRevenueShareAllocationsInput(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A MarketplaceRevenueShareAllocationSummary with its required members, the others unset.
-pub fn new_marketplace_revenue_share_allocation_summary(marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp) -> MarketplaceRevenueShareAllocationSummary { MarketplaceRevenueShareAllocationSummary(marketplace_revenue_share_allocation_id, marketplace_revenue_share_identifier, effective_from, effective_until, revenue_share_percent, status, created_date, last_modified_date) }
+fn new_marketplace_revenue_share_allocation_summary(marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp) -> MarketplaceRevenueShareAllocationSummary { MarketplaceRevenueShareAllocationSummary(marketplace_revenue_share_allocation_id, marketplace_revenue_share_identifier, effective_from, effective_until, revenue_share_percent, status, created_date, last_modified_date) }
 
-fn zero_MarketplaceRevenueShareAllocationSummary() -> MarketplaceRevenueShareAllocationSummary { MarketplaceRevenueShareAllocationSummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0)) }
+private fn zero_MarketplaceRevenueShareAllocationSummary() -> MarketplaceRevenueShareAllocationSummary { MarketplaceRevenueShareAllocationSummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0)) }
 
 /// A ListMarketplaceRevenueShareAllocationsOutput with its required members, the others unset.
-pub fn new_list_marketplace_revenue_share_allocations_output() -> ListMarketplaceRevenueShareAllocationsOutput { ListMarketplaceRevenueShareAllocationsOutput(List.new(), None) }
+fn new_list_marketplace_revenue_share_allocations_output() -> ListMarketplaceRevenueShareAllocationsOutput { ListMarketplaceRevenueShareAllocationsOutput(List.new(), None) }
 
-fn zero_ListMarketplaceRevenueShareAllocationsOutput() -> ListMarketplaceRevenueShareAllocationsOutput { ListMarketplaceRevenueShareAllocationsOutput(List.new(), None) }
+private fn zero_ListMarketplaceRevenueShareAllocationsOutput() -> ListMarketplaceRevenueShareAllocationsOutput { ListMarketplaceRevenueShareAllocationsOutput(List.new(), None) }
 
 /// A ListMarketplaceRevenueSharesInput with its required members, the others unset.
-pub fn new_list_marketplace_revenue_shares_input(catalog: String) -> ListMarketplaceRevenueSharesInput { ListMarketplaceRevenueSharesInput(catalog, None, None, None, None, None, None, None, None, None) }
+fn new_list_marketplace_revenue_shares_input(catalog: String) -> ListMarketplaceRevenueSharesInput { ListMarketplaceRevenueSharesInput(catalog, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListMarketplaceRevenueSharesInput() -> ListMarketplaceRevenueSharesInput { ListMarketplaceRevenueSharesInput(String.from(""), None, None, None, None, None, None, None, None, None) }
+private fn zero_ListMarketplaceRevenueSharesInput() -> ListMarketplaceRevenueSharesInput { ListMarketplaceRevenueSharesInput(String.from(""), None, None, None, None, None, None, None, None, None) }
 
 /// A MarketplaceRevenueShareSummary with its required members, the others unset.
-pub fn new_marketplace_revenue_share_summary(id: String, arn: String, catalog: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, latest_revision: String, total_active_marketplace_revenue_share_allocation_count: i32, total_marketplace_revenue_share_allocation_count: i32) -> MarketplaceRevenueShareSummary { MarketplaceRevenueShareSummary(id, arn, catalog, List.new(), created_date, last_modified_date, latest_revision, None, None, total_active_marketplace_revenue_share_allocation_count, total_marketplace_revenue_share_allocation_count) }
+fn new_marketplace_revenue_share_summary(id: String, arn: String, catalog: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, latest_revision: String, total_active_marketplace_revenue_share_allocation_count: i32, total_marketplace_revenue_share_allocation_count: i32) -> MarketplaceRevenueShareSummary { MarketplaceRevenueShareSummary(id, arn, catalog, List.new(), created_date, last_modified_date, latest_revision, None, None, total_active_marketplace_revenue_share_allocation_count, total_marketplace_revenue_share_allocation_count) }
 
-fn zero_MarketplaceRevenueShareSummary() -> MarketplaceRevenueShareSummary { MarketplaceRevenueShareSummary(String.from(""), String.from(""), String.from(""), List.new(), time.unix(0), time.unix(0), String.from(""), None, None, 0, 0) }
+private fn zero_MarketplaceRevenueShareSummary() -> MarketplaceRevenueShareSummary { MarketplaceRevenueShareSummary(String.from(""), String.from(""), String.from(""), List.new(), time.unix(0), time.unix(0), String.from(""), None, None, 0, 0) }
 
 /// A ListMarketplaceRevenueSharesOutput with its required members, the others unset.
-pub fn new_list_marketplace_revenue_shares_output() -> ListMarketplaceRevenueSharesOutput { ListMarketplaceRevenueSharesOutput(List.new(), None) }
+fn new_list_marketplace_revenue_shares_output() -> ListMarketplaceRevenueSharesOutput { ListMarketplaceRevenueSharesOutput(List.new(), None) }
 
-fn zero_ListMarketplaceRevenueSharesOutput() -> ListMarketplaceRevenueSharesOutput { ListMarketplaceRevenueSharesOutput(List.new(), None) }
+private fn zero_ListMarketplaceRevenueSharesOutput() -> ListMarketplaceRevenueSharesOutput { ListMarketplaceRevenueSharesOutput(List.new(), None) }
 
 /// A ListRevenueAttributionAllocationsInput with its required members, the others unset.
-pub fn new_list_revenue_attribution_allocations_input(catalog: String, revenue_attribution_identifier: String) -> ListRevenueAttributionAllocationsInput { ListRevenueAttributionAllocationsInput(catalog, revenue_attribution_identifier, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_list_revenue_attribution_allocations_input(catalog: String, revenue_attribution_identifier: String) -> ListRevenueAttributionAllocationsInput { ListRevenueAttributionAllocationsInput(catalog, revenue_attribution_identifier, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListRevenueAttributionAllocationsInput() -> ListRevenueAttributionAllocationsInput { ListRevenueAttributionAllocationsInput(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ListRevenueAttributionAllocationsInput() -> ListRevenueAttributionAllocationsInput { ListRevenueAttributionAllocationsInput(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A RevenueAttributionAllocationSummary with its required members, the others unset.
-pub fn new_revenue_attribution_allocation_summary(revenue_attribution_allocation_id: String, revenue_attribution_identifier: String, entity_type: String, entity_identifier: String, customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: String) -> RevenueAttributionAllocationSummary { RevenueAttributionAllocationSummary(revenue_attribution_allocation_id, revenue_attribution_identifier, entity_type, entity_identifier, None, customer_aws_account_id, revenue_share_percent, effective_from, effective_until, status) }
+fn new_revenue_attribution_allocation_summary(revenue_attribution_allocation_id: String, revenue_attribution_identifier: String, entity_type: String, entity_identifier: String, customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String, status: String) -> RevenueAttributionAllocationSummary { RevenueAttributionAllocationSummary(revenue_attribution_allocation_id, revenue_attribution_identifier, entity_type, entity_identifier, None, customer_aws_account_id, revenue_share_percent, effective_from, effective_until, status) }
 
-fn zero_RevenueAttributionAllocationSummary() -> RevenueAttributionAllocationSummary { RevenueAttributionAllocationSummary(String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_RevenueAttributionAllocationSummary() -> RevenueAttributionAllocationSummary { RevenueAttributionAllocationSummary(String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A ListRevenueAttributionAllocationsOutput with its required members, the others unset.
-pub fn new_list_revenue_attribution_allocations_output() -> ListRevenueAttributionAllocationsOutput { ListRevenueAttributionAllocationsOutput(List.new(), None) }
+fn new_list_revenue_attribution_allocations_output() -> ListRevenueAttributionAllocationsOutput { ListRevenueAttributionAllocationsOutput(List.new(), None) }
 
-fn zero_ListRevenueAttributionAllocationsOutput() -> ListRevenueAttributionAllocationsOutput { ListRevenueAttributionAllocationsOutput(List.new(), None) }
+private fn zero_ListRevenueAttributionAllocationsOutput() -> ListRevenueAttributionAllocationsOutput { ListRevenueAttributionAllocationsOutput(List.new(), None) }
 
 /// A ContextFilter with its required members, the others unset.
-pub fn new_context_filter(key: String) -> ContextFilter { ContextFilter(key, None) }
+fn new_context_filter(key: String) -> ContextFilter { ContextFilter(key, None) }
 
-fn zero_ContextFilter() -> ContextFilter { ContextFilter(String.from(""), None) }
+private fn zero_ContextFilter() -> ContextFilter { ContextFilter(String.from(""), None) }
 
 /// A ListRevenueAttributionsInput with its required members, the others unset.
-pub fn new_list_revenue_attributions_input(catalog: String) -> ListRevenueAttributionsInput { ListRevenueAttributionsInput(catalog, None, None, None, None, None, None, None, None) }
+fn new_list_revenue_attributions_input(catalog: String) -> ListRevenueAttributionsInput { ListRevenueAttributionsInput(catalog, None, None, None, None, None, None, None, None) }
 
-fn zero_ListRevenueAttributionsInput() -> ListRevenueAttributionsInput { ListRevenueAttributionsInput(String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_ListRevenueAttributionsInput() -> ListRevenueAttributionsInput { ListRevenueAttributionsInput(String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A AttributionSummary with its required members, the others unset.
-pub fn new_attribution_summary(tenancy_model: String) -> AttributionSummary { AttributionSummary(None, None, None, None, tenancy_model, None, None, None, None, None, None, None, None, None) }
+fn new_attribution_summary(tenancy_model: String) -> AttributionSummary { AttributionSummary(None, None, None, None, tenancy_model, None, None, None, None, None, None, None, None, None) }
 
-fn zero_AttributionSummary() -> AttributionSummary { AttributionSummary(None, None, None, None, String.from(""), None, None, None, None, None, None, None, None, None) }
+private fn zero_AttributionSummary() -> AttributionSummary { AttributionSummary(None, None, None, None, String.from(""), None, None, None, None, None, None, None, None, None) }
 
 /// A ListRevenueAttributionsOutput with its required members, the others unset.
-pub fn new_list_revenue_attributions_output() -> ListRevenueAttributionsOutput { ListRevenueAttributionsOutput(None, None) }
+fn new_list_revenue_attributions_output() -> ListRevenueAttributionsOutput { ListRevenueAttributionsOutput(None, None) }
 
-fn zero_ListRevenueAttributionsOutput() -> ListRevenueAttributionsOutput { ListRevenueAttributionsOutput(None, None) }
+private fn zero_ListRevenueAttributionsOutput() -> ListRevenueAttributionsOutput { ListRevenueAttributionsOutput(None, None) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
 /// A RevenueShareAllocation with its required members, the others unset.
-pub fn new_revenue_share_allocation(action: String, entity_type: String, entity_identifier: String, customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String) -> RevenueShareAllocation { RevenueShareAllocation(action, None, entity_type, entity_identifier, customer_aws_account_id, revenue_share_percent, effective_from, effective_until, None) }
+fn new_revenue_share_allocation(action: String, entity_type: String, entity_identifier: String, customer_aws_account_id: String, revenue_share_percent: String, effective_from: String, effective_until: String) -> RevenueShareAllocation { RevenueShareAllocation(action, None, entity_type, entity_identifier, customer_aws_account_id, revenue_share_percent, effective_from, effective_until, None) }
 
-fn zero_RevenueShareAllocation() -> RevenueShareAllocation { RevenueShareAllocation(String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None) }
+private fn zero_RevenueShareAllocation() -> RevenueShareAllocation { RevenueShareAllocation(String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None) }
 
 /// A StartRevenueAttributionAllocationsTaskInput with its required members, the others unset.
-pub fn new_start_revenue_attribution_allocations_task_input(catalog: String, revenue_attribution_identifier: String, revenue_attribution_revision: String) -> StartRevenueAttributionAllocationsTaskInput { StartRevenueAttributionAllocationsTaskInput(catalog, revenue_attribution_identifier, revenue_attribution_revision, List.new(), None, None) }
+fn new_start_revenue_attribution_allocations_task_input(catalog: String, revenue_attribution_identifier: String, revenue_attribution_revision: String) -> StartRevenueAttributionAllocationsTaskInput { StartRevenueAttributionAllocationsTaskInput(catalog, revenue_attribution_identifier, revenue_attribution_revision, List.new(), None, None) }
 
-fn zero_StartRevenueAttributionAllocationsTaskInput() -> StartRevenueAttributionAllocationsTaskInput { StartRevenueAttributionAllocationsTaskInput(String.from(""), String.from(""), String.from(""), List.new(), None, None) }
+private fn zero_StartRevenueAttributionAllocationsTaskInput() -> StartRevenueAttributionAllocationsTaskInput { StartRevenueAttributionAllocationsTaskInput(String.from(""), String.from(""), String.from(""), List.new(), None, None) }
 
 /// A StartRevenueAttributionAllocationsTaskOutput with its required members, the others unset.
-pub fn new_start_revenue_attribution_allocations_task_output(task_id: String, status: String, catalog: String, revenue_attribution_arn: String, started_at: time.Timestamp, total_revenue_attribution_allocation_records: i32) -> StartRevenueAttributionAllocationsTaskOutput { StartRevenueAttributionAllocationsTaskOutput(task_id, status, catalog, revenue_attribution_arn, started_at, total_revenue_attribution_allocation_records) }
+fn new_start_revenue_attribution_allocations_task_output(task_id: String, status: String, catalog: String, revenue_attribution_arn: String, started_at: time.Timestamp, total_revenue_attribution_allocation_records: i32) -> StartRevenueAttributionAllocationsTaskOutput { StartRevenueAttributionAllocationsTaskOutput(task_id, status, catalog, revenue_attribution_arn, started_at, total_revenue_attribution_allocation_records) }
 
-fn zero_StartRevenueAttributionAllocationsTaskOutput() -> StartRevenueAttributionAllocationsTaskOutput { StartRevenueAttributionAllocationsTaskOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), 0) }
+private fn zero_StartRevenueAttributionAllocationsTaskOutput() -> StartRevenueAttributionAllocationsTaskOutput { StartRevenueAttributionAllocationsTaskOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), 0) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, List.new()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, List.new()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), List.new()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), List.new()) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UpdateMarketplaceRevenueShareInput with its required members, the others unset.
-pub fn new_update_marketplace_revenue_share_input(catalog: String, identifier: String, revision: String) -> UpdateMarketplaceRevenueShareInput { UpdateMarketplaceRevenueShareInput(catalog, identifier, None, revision, List.new()) }
+fn new_update_marketplace_revenue_share_input(catalog: String, identifier: String, revision: String) -> UpdateMarketplaceRevenueShareInput { UpdateMarketplaceRevenueShareInput(catalog, identifier, None, revision, List.new()) }
 
-fn zero_UpdateMarketplaceRevenueShareInput() -> UpdateMarketplaceRevenueShareInput { UpdateMarketplaceRevenueShareInput(String.from(""), String.from(""), None, String.from(""), List.new()) }
+private fn zero_UpdateMarketplaceRevenueShareInput() -> UpdateMarketplaceRevenueShareInput { UpdateMarketplaceRevenueShareInput(String.from(""), String.from(""), None, String.from(""), List.new()) }
 
 /// A UpdateMarketplaceRevenueShareOutput with its required members, the others unset.
-pub fn new_update_marketplace_revenue_share_output(id: String, arn: String, last_modified_date: time.Timestamp, latest_revision: String) -> UpdateMarketplaceRevenueShareOutput { UpdateMarketplaceRevenueShareOutput(id, arn, List.new(), last_modified_date, latest_revision) }
+fn new_update_marketplace_revenue_share_output(id: String, arn: String, last_modified_date: time.Timestamp, latest_revision: String) -> UpdateMarketplaceRevenueShareOutput { UpdateMarketplaceRevenueShareOutput(id, arn, List.new(), last_modified_date, latest_revision) }
 
-fn zero_UpdateMarketplaceRevenueShareOutput() -> UpdateMarketplaceRevenueShareOutput { UpdateMarketplaceRevenueShareOutput(String.from(""), String.from(""), List.new(), time.unix(0), String.from("")) }
+private fn zero_UpdateMarketplaceRevenueShareOutput() -> UpdateMarketplaceRevenueShareOutput { UpdateMarketplaceRevenueShareOutput(String.from(""), String.from(""), List.new(), time.unix(0), String.from("")) }
 
 /// A UpdateMarketplaceRevenueShareAllocationInput with its required members, the others unset.
-pub fn new_update_marketplace_revenue_share_allocation_input(catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_revision: String) -> UpdateMarketplaceRevenueShareAllocationInput { UpdateMarketplaceRevenueShareAllocationInput(catalog, marketplace_revenue_share_identifier, marketplace_revenue_share_allocation_id, marketplace_revenue_share_revision, None, None, None) }
+fn new_update_marketplace_revenue_share_allocation_input(catalog: String, marketplace_revenue_share_identifier: String, marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_revision: String) -> UpdateMarketplaceRevenueShareAllocationInput { UpdateMarketplaceRevenueShareAllocationInput(catalog, marketplace_revenue_share_identifier, marketplace_revenue_share_allocation_id, marketplace_revenue_share_revision, None, None, None) }
 
-fn zero_UpdateMarketplaceRevenueShareAllocationInput() -> UpdateMarketplaceRevenueShareAllocationInput { UpdateMarketplaceRevenueShareAllocationInput(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_UpdateMarketplaceRevenueShareAllocationInput() -> UpdateMarketplaceRevenueShareAllocationInput { UpdateMarketplaceRevenueShareAllocationInput(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A UpdateMarketplaceRevenueShareAllocationOutput with its required members, the others unset.
-pub fn new_update_marketplace_revenue_share_allocation_output(marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String) -> UpdateMarketplaceRevenueShareAllocationOutput { UpdateMarketplaceRevenueShareAllocationOutput(marketplace_revenue_share_allocation_id, marketplace_revenue_share_identifier, effective_from, effective_until, revenue_share_percent, status, created_date, last_modified_date, marketplace_revenue_share_revision, marketplace_revenue_share_latest_revision) }
+fn new_update_marketplace_revenue_share_allocation_output(marketplace_revenue_share_allocation_id: String, marketplace_revenue_share_identifier: String, effective_from: String, effective_until: String, revenue_share_percent: String, status: String, created_date: time.Timestamp, last_modified_date: time.Timestamp, marketplace_revenue_share_revision: String, marketplace_revenue_share_latest_revision: String) -> UpdateMarketplaceRevenueShareAllocationOutput { UpdateMarketplaceRevenueShareAllocationOutput(marketplace_revenue_share_allocation_id, marketplace_revenue_share_identifier, effective_from, effective_until, revenue_share_percent, status, created_date, last_modified_date, marketplace_revenue_share_revision, marketplace_revenue_share_latest_revision) }
 
-fn zero_UpdateMarketplaceRevenueShareAllocationOutput() -> UpdateMarketplaceRevenueShareAllocationOutput { UpdateMarketplaceRevenueShareAllocationOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from("")) }
+private fn zero_UpdateMarketplaceRevenueShareAllocationOutput() -> UpdateMarketplaceRevenueShareAllocationOutput { UpdateMarketplaceRevenueShareAllocationOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from("")) }
 
 /// A UpdateRevenueAttributionInput with its required members, the others unset.
-pub fn new_update_revenue_attribution_input(catalog: String, identifier: String, revision: String) -> UpdateRevenueAttributionInput { UpdateRevenueAttributionInput(catalog, identifier, None, None, revision, None) }
+fn new_update_revenue_attribution_input(catalog: String, identifier: String, revision: String) -> UpdateRevenueAttributionInput { UpdateRevenueAttributionInput(catalog, identifier, None, None, revision, None) }
 
-fn zero_UpdateRevenueAttributionInput() -> UpdateRevenueAttributionInput { UpdateRevenueAttributionInput(String.from(""), String.from(""), None, None, String.from(""), None) }
+private fn zero_UpdateRevenueAttributionInput() -> UpdateRevenueAttributionInput { UpdateRevenueAttributionInput(String.from(""), String.from(""), None, None, String.from(""), None) }
 
 /// A UpdateRevenueAttributionOutput with its required members, the others unset.
-pub fn new_update_revenue_attribution_output(id: String, arn: String, last_modified_date: time.Timestamp) -> UpdateRevenueAttributionOutput { UpdateRevenueAttributionOutput(id, arn, None, last_modified_date, None, None) }
+fn new_update_revenue_attribution_output(id: String, arn: String, last_modified_date: time.Timestamp) -> UpdateRevenueAttributionOutput { UpdateRevenueAttributionOutput(id, arn, None, last_modified_date, None, None) }
 
-fn zero_UpdateRevenueAttributionOutput() -> UpdateRevenueAttributionOutput { UpdateRevenueAttributionOutput(String.from(""), String.from(""), None, time.unix(0), None, None) }
+private fn zero_UpdateRevenueAttributionOutput() -> UpdateRevenueAttributionOutput { UpdateRevenueAttributionOutput(String.from(""), String.from(""), None, time.unix(0), None, None) }
 
-fn js_CRevenueShareProductAccountIdList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CRevenueShareProductAccountIdList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -404,7 +404,7 @@ fn js_CRevenueShareProductAccountIdList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn jd_CRevenueShareProductAccountIdList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CRevenueShareProductAccountIdList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -413,7 +413,7 @@ fn jd_CRevenueShareProductAccountIdList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_RevenueShareProductAccountEntry(inout w: cbor.Writer, v: RevenueShareProductAccountEntry) {
+private fn js_RevenueShareProductAccountEntry(inout w: cbor.Writer, v: RevenueShareProductAccountEntry) {
     w.begin_object()
     w.key(sys.lit("AccountType"))
     w.string(v.account_type.bytes())
@@ -422,7 +422,7 @@ fn js_RevenueShareProductAccountEntry(inout w: cbor.Writer, v: RevenueShareProdu
     w.end_object()
 }
 
-fn js_CRevenueShareProductAccountEntryList(inout w: cbor.Writer, v: List[RevenueShareProductAccountEntry]) {
+private fn js_CRevenueShareProductAccountEntryList(inout w: cbor.Writer, v: List[RevenueShareProductAccountEntry]) {
     w.begin_array_open()
     for x in v {
         js_RevenueShareProductAccountEntry(inout w, x)
@@ -430,7 +430,7 @@ fn js_CRevenueShareProductAccountEntryList(inout w: cbor.Writer, v: List[Revenue
     w.end()
 }
 
-fn js_MarketplaceRevenueShareProductEntry(inout w: cbor.Writer, v: MarketplaceRevenueShareProductEntry) {
+private fn js_MarketplaceRevenueShareProductEntry(inout w: cbor.Writer, v: MarketplaceRevenueShareProductEntry) {
     w.begin_object()
     w.key(sys.lit("ProductId"))
     w.string(v.product_id.bytes())
@@ -444,7 +444,7 @@ fn js_MarketplaceRevenueShareProductEntry(inout w: cbor.Writer, v: MarketplaceRe
     w.end_object()
 }
 
-fn js_CMarketplaceRevenueShareProductEntryList(inout w: cbor.Writer, v: List[MarketplaceRevenueShareProductEntry]) {
+private fn js_CMarketplaceRevenueShareProductEntryList(inout w: cbor.Writer, v: List[MarketplaceRevenueShareProductEntry]) {
     w.begin_array_open()
     for x in v {
         js_MarketplaceRevenueShareProductEntry(inout w, x)
@@ -452,7 +452,7 @@ fn js_CMarketplaceRevenueShareProductEntryList(inout w: cbor.Writer, v: List[Mar
     w.end()
 }
 
-fn js_Tag(inout w: cbor.Writer, v: Tag) {
+private fn js_Tag(inout w: cbor.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -461,14 +461,14 @@ fn js_Tag(inout w: cbor.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: cbor.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: cbor.Writer, v: List[Tag]) {
     w.begin_array_open()
     for x in v {
         js_Tag(inout w, x)
@@ -476,7 +476,7 @@ fn js_CTagList(inout w: cbor.Writer, v: List[Tag]) {
     w.end()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -485,7 +485,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CreateMarketplaceRevenueShareInput(inout w: cbor.Writer, v: CreateMarketplaceRevenueShareInput) {
+private fn js_CreateMarketplaceRevenueShareInput(inout w: cbor.Writer, v: CreateMarketplaceRevenueShareInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -508,14 +508,14 @@ fn js_CreateMarketplaceRevenueShareInput(inout w: cbor.Writer, v: CreateMarketpl
     w.end_object()
 }
 
-fn jd_RevenueShareProductAccountSummary(d: json.Doc, id: u32) -> RevenueShareProductAccountSummary {
+private fn jd_RevenueShareProductAccountSummary(d: json.Doc, id: u32) -> RevenueShareProductAccountSummary {
     RevenueShareProductAccountSummary(
         match codec.member(d, id, "AccountType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Count") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn jd_CRevenueShareProductAccountSummaryList(d: json.Doc, id: u32) -> List[RevenueShareProductAccountSummary] {
+private fn jd_CRevenueShareProductAccountSummaryList(d: json.Doc, id: u32) -> List[RevenueShareProductAccountSummary] {
     let mut out: List[RevenueShareProductAccountSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -524,7 +524,7 @@ fn jd_CRevenueShareProductAccountSummaryList(d: json.Doc, id: u32) -> List[Reven
     out
 }
 
-fn jd_MarketplaceRevenueShareProductSummary(d: json.Doc, id: u32) -> MarketplaceRevenueShareProductSummary {
+private fn jd_MarketplaceRevenueShareProductSummary(d: json.Doc, id: u32) -> MarketplaceRevenueShareProductSummary {
     MarketplaceRevenueShareProductSummary(
         match codec.member(d, id, "ProductId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ProductCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -533,7 +533,7 @@ fn jd_MarketplaceRevenueShareProductSummary(d: json.Doc, id: u32) -> Marketplace
     )
 }
 
-fn jd_CMarketplaceRevenueShareProductSummaryList(d: json.Doc, id: u32) -> List[MarketplaceRevenueShareProductSummary] {
+private fn jd_CMarketplaceRevenueShareProductSummaryList(d: json.Doc, id: u32) -> List[MarketplaceRevenueShareProductSummary] {
     let mut out: List[MarketplaceRevenueShareProductSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -542,7 +542,7 @@ fn jd_CMarketplaceRevenueShareProductSummaryList(d: json.Doc, id: u32) -> List[M
     out
 }
 
-fn jd_CreateMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> CreateMarketplaceRevenueShareOutput {
+private fn jd_CreateMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> CreateMarketplaceRevenueShareOutput {
     CreateMarketplaceRevenueShareOutput(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -554,7 +554,7 @@ fn jd_CreateMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> CreateMarketp
     )
 }
 
-fn js_CreateMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: CreateMarketplaceRevenueShareAllocationInput) {
+private fn js_CreateMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: CreateMarketplaceRevenueShareAllocationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -578,7 +578,7 @@ fn js_CreateMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: Crea
     w.end_object()
 }
 
-fn jd_CreateMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> CreateMarketplaceRevenueShareAllocationOutput {
+private fn jd_CreateMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> CreateMarketplaceRevenueShareAllocationOutput {
     CreateMarketplaceRevenueShareAllocationOutput(
         match codec.member(d, id, "MarketplaceRevenueShareAllocationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MarketplaceRevenueShareIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -593,7 +593,7 @@ fn jd_CreateMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> Cre
     )
 }
 
-fn js_CRevenueAttributionContext(inout w: cbor.Writer, v: Map[String, String]) {
+private fn js_CRevenueAttributionContext(inout w: cbor.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -602,7 +602,7 @@ fn js_CRevenueAttributionContext(inout w: cbor.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CRevenueAttributionContext(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CRevenueAttributionContext(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -614,7 +614,7 @@ fn jd_CRevenueAttributionContext(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateRevenueAttributionInput(inout w: cbor.Writer, v: CreateRevenueAttributionInput) {
+private fn js_CreateRevenueAttributionInput(inout w: cbor.Writer, v: CreateRevenueAttributionInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -660,7 +660,7 @@ fn js_CreateRevenueAttributionInput(inout w: cbor.Writer, v: CreateRevenueAttrib
     w.end_object()
 }
 
-fn jd_MarketplaceProductSummary(d: json.Doc, id: u32) -> MarketplaceProductSummary {
+private fn jd_MarketplaceProductSummary(d: json.Doc, id: u32) -> MarketplaceProductSummary {
     MarketplaceProductSummary(
         match codec.member(d, id, "ProductId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ProductCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -668,7 +668,7 @@ fn jd_MarketplaceProductSummary(d: json.Doc, id: u32) -> MarketplaceProductSumma
     )
 }
 
-fn jd_CreateRevenueAttributionOutput(d: json.Doc, id: u32) -> CreateRevenueAttributionOutput {
+private fn jd_CreateRevenueAttributionOutput(d: json.Doc, id: u32) -> CreateRevenueAttributionOutput {
     CreateRevenueAttributionOutput(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -681,7 +681,7 @@ fn jd_CreateRevenueAttributionOutput(d: json.Doc, id: u32) -> CreateRevenueAttri
     )
 }
 
-fn js_GetMarketplaceRevenueShareInput(inout w: cbor.Writer, v: GetMarketplaceRevenueShareInput) {
+private fn js_GetMarketplaceRevenueShareInput(inout w: cbor.Writer, v: GetMarketplaceRevenueShareInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -697,7 +697,7 @@ fn js_GetMarketplaceRevenueShareInput(inout w: cbor.Writer, v: GetMarketplaceRev
     w.end_object()
 }
 
-fn jd_RevenueShareProductAccountDetail(d: json.Doc, id: u32) -> RevenueShareProductAccountDetail {
+private fn jd_RevenueShareProductAccountDetail(d: json.Doc, id: u32) -> RevenueShareProductAccountDetail {
     RevenueShareProductAccountDetail(
         match codec.member(d, id, "AccountType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Count") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -705,7 +705,7 @@ fn jd_RevenueShareProductAccountDetail(d: json.Doc, id: u32) -> RevenueShareProd
     )
 }
 
-fn jd_CRevenueShareProductAccountDetailList(d: json.Doc, id: u32) -> List[RevenueShareProductAccountDetail] {
+private fn jd_CRevenueShareProductAccountDetailList(d: json.Doc, id: u32) -> List[RevenueShareProductAccountDetail] {
     let mut out: List[RevenueShareProductAccountDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -714,7 +714,7 @@ fn jd_CRevenueShareProductAccountDetailList(d: json.Doc, id: u32) -> List[Revenu
     out
 }
 
-fn jd_MarketplaceRevenueShareProductDetail(d: json.Doc, id: u32) -> MarketplaceRevenueShareProductDetail {
+private fn jd_MarketplaceRevenueShareProductDetail(d: json.Doc, id: u32) -> MarketplaceRevenueShareProductDetail {
     MarketplaceRevenueShareProductDetail(
         match codec.member(d, id, "ProductId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ProductCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -723,7 +723,7 @@ fn jd_MarketplaceRevenueShareProductDetail(d: json.Doc, id: u32) -> MarketplaceR
     )
 }
 
-fn jd_CMarketplaceRevenueShareProductDetailList(d: json.Doc, id: u32) -> List[MarketplaceRevenueShareProductDetail] {
+private fn jd_CMarketplaceRevenueShareProductDetailList(d: json.Doc, id: u32) -> List[MarketplaceRevenueShareProductDetail] {
     let mut out: List[MarketplaceRevenueShareProductDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -732,7 +732,7 @@ fn jd_CMarketplaceRevenueShareProductDetailList(d: json.Doc, id: u32) -> List[Ma
     out
 }
 
-fn jd_GetMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> GetMarketplaceRevenueShareOutput {
+private fn jd_GetMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> GetMarketplaceRevenueShareOutput {
     GetMarketplaceRevenueShareOutput(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -749,7 +749,7 @@ fn jd_GetMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> GetMarketplaceRe
     )
 }
 
-fn js_GetMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: GetMarketplaceRevenueShareAllocationInput) {
+private fn js_GetMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: GetMarketplaceRevenueShareAllocationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -767,7 +767,7 @@ fn js_GetMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: GetMark
     w.end_object()
 }
 
-fn jd_GetMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> GetMarketplaceRevenueShareAllocationOutput {
+private fn jd_GetMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> GetMarketplaceRevenueShareAllocationOutput {
     GetMarketplaceRevenueShareAllocationOutput(
         match codec.member(d, id, "MarketplaceRevenueShareAllocationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MarketplaceRevenueShareIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -782,7 +782,7 @@ fn jd_GetMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> GetMar
     )
 }
 
-fn js_GetRevenueAttributionInput(inout w: cbor.Writer, v: GetRevenueAttributionInput) {
+private fn js_GetRevenueAttributionInput(inout w: cbor.Writer, v: GetRevenueAttributionInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -798,7 +798,7 @@ fn js_GetRevenueAttributionInput(inout w: cbor.Writer, v: GetRevenueAttributionI
     w.end_object()
 }
 
-fn jd_GetRevenueAttributionOutput(d: json.Doc, id: u32) -> GetRevenueAttributionOutput {
+private fn jd_GetRevenueAttributionOutput(d: json.Doc, id: u32) -> GetRevenueAttributionOutput {
     GetRevenueAttributionOutput(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -819,7 +819,7 @@ fn jd_GetRevenueAttributionOutput(d: json.Doc, id: u32) -> GetRevenueAttribution
     )
 }
 
-fn js_GetRevenueAttributionAllocationInput(inout w: cbor.Writer, v: GetRevenueAttributionAllocationInput) {
+private fn js_GetRevenueAttributionAllocationInput(inout w: cbor.Writer, v: GetRevenueAttributionAllocationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -837,7 +837,7 @@ fn js_GetRevenueAttributionAllocationInput(inout w: cbor.Writer, v: GetRevenueAt
     w.end_object()
 }
 
-fn jd_GetRevenueAttributionAllocationOutput(d: json.Doc, id: u32) -> GetRevenueAttributionAllocationOutput {
+private fn jd_GetRevenueAttributionAllocationOutput(d: json.Doc, id: u32) -> GetRevenueAttributionAllocationOutput {
     GetRevenueAttributionAllocationOutput(
         match codec.member(d, id, "RevenueAttributionAllocationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "RevenueAttributionIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -856,7 +856,7 @@ fn jd_GetRevenueAttributionAllocationOutput(d: json.Doc, id: u32) -> GetRevenueA
     )
 }
 
-fn js_GetRevenueAttributionAllocationsTaskInput(inout w: cbor.Writer, v: GetRevenueAttributionAllocationsTaskInput) {
+private fn js_GetRevenueAttributionAllocationsTaskInput(inout w: cbor.Writer, v: GetRevenueAttributionAllocationsTaskInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -865,7 +865,7 @@ fn js_GetRevenueAttributionAllocationsTaskInput(inout w: cbor.Writer, v: GetReve
     w.end_object()
 }
 
-fn jd_RevenueAttributionAllocationErrorDetail(d: json.Doc, id: u32) -> RevenueAttributionAllocationErrorDetail {
+private fn jd_RevenueAttributionAllocationErrorDetail(d: json.Doc, id: u32) -> RevenueAttributionAllocationErrorDetail {
     RevenueAttributionAllocationErrorDetail(
         match codec.member(d, id, "RevenueAttributionAllocationId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "EntityType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -879,7 +879,7 @@ fn jd_RevenueAttributionAllocationErrorDetail(d: json.Doc, id: u32) -> RevenueAt
     )
 }
 
-fn jd_CRevenueAttributionAllocationErrorDetailList(d: json.Doc, id: u32) -> List[RevenueAttributionAllocationErrorDetail] {
+private fn jd_CRevenueAttributionAllocationErrorDetailList(d: json.Doc, id: u32) -> List[RevenueAttributionAllocationErrorDetail] {
     let mut out: List[RevenueAttributionAllocationErrorDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -888,7 +888,7 @@ fn jd_CRevenueAttributionAllocationErrorDetailList(d: json.Doc, id: u32) -> List
     out
 }
 
-fn jd_GetRevenueAttributionAllocationsTaskOutput(d: json.Doc, id: u32) -> GetRevenueAttributionAllocationsTaskOutput {
+private fn jd_GetRevenueAttributionAllocationsTaskOutput(d: json.Doc, id: u32) -> GetRevenueAttributionAllocationsTaskOutput {
     GetRevenueAttributionAllocationsTaskOutput(
         match codec.member(d, id, "TaskId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Status") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -903,7 +903,7 @@ fn jd_GetRevenueAttributionAllocationsTaskOutput(d: json.Doc, id: u32) -> GetRev
     )
 }
 
-fn js_ListMarketplaceRevenueShareAllocationsInput(inout w: cbor.Writer, v: ListMarketplaceRevenueShareAllocationsInput) {
+private fn js_ListMarketplaceRevenueShareAllocationsInput(inout w: cbor.Writer, v: ListMarketplaceRevenueShareAllocationsInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -982,7 +982,7 @@ fn js_ListMarketplaceRevenueShareAllocationsInput(inout w: cbor.Writer, v: ListM
     w.end_object()
 }
 
-fn jd_MarketplaceRevenueShareAllocationSummary(d: json.Doc, id: u32) -> MarketplaceRevenueShareAllocationSummary {
+private fn jd_MarketplaceRevenueShareAllocationSummary(d: json.Doc, id: u32) -> MarketplaceRevenueShareAllocationSummary {
     MarketplaceRevenueShareAllocationSummary(
         match codec.member(d, id, "MarketplaceRevenueShareAllocationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MarketplaceRevenueShareIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -995,7 +995,7 @@ fn jd_MarketplaceRevenueShareAllocationSummary(d: json.Doc, id: u32) -> Marketpl
     )
 }
 
-fn jd_CMarketplaceRevenueShareAllocationSummaryList(d: json.Doc, id: u32) -> List[MarketplaceRevenueShareAllocationSummary] {
+private fn jd_CMarketplaceRevenueShareAllocationSummaryList(d: json.Doc, id: u32) -> List[MarketplaceRevenueShareAllocationSummary] {
     let mut out: List[MarketplaceRevenueShareAllocationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1004,14 +1004,14 @@ fn jd_CMarketplaceRevenueShareAllocationSummaryList(d: json.Doc, id: u32) -> Lis
     out
 }
 
-fn jd_ListMarketplaceRevenueShareAllocationsOutput(d: json.Doc, id: u32) -> ListMarketplaceRevenueShareAllocationsOutput {
+private fn jd_ListMarketplaceRevenueShareAllocationsOutput(d: json.Doc, id: u32) -> ListMarketplaceRevenueShareAllocationsOutput {
     ListMarketplaceRevenueShareAllocationsOutput(
         match codec.member(d, id, "MarketplaceRevenueShareAllocationSummaries") { Some(n) => jd_CMarketplaceRevenueShareAllocationSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CMarketplaceRevenueShareIdentifierList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CMarketplaceRevenueShareIdentifierList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1019,7 +1019,7 @@ fn js_CMarketplaceRevenueShareIdentifierList(inout w: cbor.Writer, v: List[Strin
     w.end()
 }
 
-fn js_CMarketplaceProductIdList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CMarketplaceProductIdList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1027,7 +1027,7 @@ fn js_CMarketplaceProductIdList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn js_CProductCodeList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CProductCodeList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1035,7 +1035,7 @@ fn js_CProductCodeList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn js_ListMarketplaceRevenueSharesInput(inout w: cbor.Writer, v: ListMarketplaceRevenueSharesInput) {
+private fn js_ListMarketplaceRevenueSharesInput(inout w: cbor.Writer, v: ListMarketplaceRevenueSharesInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1105,7 +1105,7 @@ fn js_ListMarketplaceRevenueSharesInput(inout w: cbor.Writer, v: ListMarketplace
     w.end_object()
 }
 
-fn jd_MarketplaceRevenueShareSummary(d: json.Doc, id: u32) -> MarketplaceRevenueShareSummary {
+private fn jd_MarketplaceRevenueShareSummary(d: json.Doc, id: u32) -> MarketplaceRevenueShareSummary {
     MarketplaceRevenueShareSummary(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1121,7 +1121,7 @@ fn jd_MarketplaceRevenueShareSummary(d: json.Doc, id: u32) -> MarketplaceRevenue
     )
 }
 
-fn jd_CMarketplaceRevenueShareSummaryList(d: json.Doc, id: u32) -> List[MarketplaceRevenueShareSummary] {
+private fn jd_CMarketplaceRevenueShareSummaryList(d: json.Doc, id: u32) -> List[MarketplaceRevenueShareSummary] {
     let mut out: List[MarketplaceRevenueShareSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1130,14 +1130,14 @@ fn jd_CMarketplaceRevenueShareSummaryList(d: json.Doc, id: u32) -> List[Marketpl
     out
 }
 
-fn jd_ListMarketplaceRevenueSharesOutput(d: json.Doc, id: u32) -> ListMarketplaceRevenueSharesOutput {
+private fn jd_ListMarketplaceRevenueSharesOutput(d: json.Doc, id: u32) -> ListMarketplaceRevenueSharesOutput {
     ListMarketplaceRevenueSharesOutput(
         match codec.member(d, id, "MarketplaceRevenueShareSummaries") { Some(n) => jd_CMarketplaceRevenueShareSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CEntityTypeFilterList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CEntityTypeFilterList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1145,7 +1145,7 @@ fn js_CEntityTypeFilterList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn js_CEntityIdentifierFilterList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CEntityIdentifierFilterList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1153,7 +1153,7 @@ fn js_CEntityIdentifierFilterList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn js_CCustomerAwsAccountIdFilterList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CCustomerAwsAccountIdFilterList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1161,7 +1161,7 @@ fn js_CCustomerAwsAccountIdFilterList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn js_ListRevenueAttributionAllocationsInput(inout w: cbor.Writer, v: ListRevenueAttributionAllocationsInput) {
+private fn js_ListRevenueAttributionAllocationsInput(inout w: cbor.Writer, v: ListRevenueAttributionAllocationsInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1261,7 +1261,7 @@ fn js_ListRevenueAttributionAllocationsInput(inout w: cbor.Writer, v: ListRevenu
     w.end_object()
 }
 
-fn jd_RevenueAttributionAllocationSummary(d: json.Doc, id: u32) -> RevenueAttributionAllocationSummary {
+private fn jd_RevenueAttributionAllocationSummary(d: json.Doc, id: u32) -> RevenueAttributionAllocationSummary {
     RevenueAttributionAllocationSummary(
         match codec.member(d, id, "RevenueAttributionAllocationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "RevenueAttributionIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1276,7 +1276,7 @@ fn jd_RevenueAttributionAllocationSummary(d: json.Doc, id: u32) -> RevenueAttrib
     )
 }
 
-fn jd_CRevenueAttributionAllocationSummaryList(d: json.Doc, id: u32) -> List[RevenueAttributionAllocationSummary] {
+private fn jd_CRevenueAttributionAllocationSummaryList(d: json.Doc, id: u32) -> List[RevenueAttributionAllocationSummary] {
     let mut out: List[RevenueAttributionAllocationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1285,14 +1285,14 @@ fn jd_CRevenueAttributionAllocationSummaryList(d: json.Doc, id: u32) -> List[Rev
     out
 }
 
-fn jd_ListRevenueAttributionAllocationsOutput(d: json.Doc, id: u32) -> ListRevenueAttributionAllocationsOutput {
+private fn jd_ListRevenueAttributionAllocationsOutput(d: json.Doc, id: u32) -> ListRevenueAttributionAllocationsOutput {
     ListRevenueAttributionAllocationsOutput(
         match codec.member(d, id, "RevenueAttributionAllocationSummaries") { Some(n) => jd_CRevenueAttributionAllocationSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CRevenueAttributionIdentifierList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CRevenueAttributionIdentifierList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1300,7 +1300,7 @@ fn js_CRevenueAttributionIdentifierList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn js_CContextFilterValueList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CContextFilterValueList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1308,7 +1308,7 @@ fn js_CContextFilterValueList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn js_ContextFilter(inout w: cbor.Writer, v: ContextFilter) {
+private fn js_ContextFilter(inout w: cbor.Writer, v: ContextFilter) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -1322,7 +1322,7 @@ fn js_ContextFilter(inout w: cbor.Writer, v: ContextFilter) {
     w.end_object()
 }
 
-fn js_CContextFilterList(inout w: cbor.Writer, v: List[ContextFilter]) {
+private fn js_CContextFilterList(inout w: cbor.Writer, v: List[ContextFilter]) {
     w.begin_array_open()
     for x in v {
         js_ContextFilter(inout w, x)
@@ -1330,7 +1330,7 @@ fn js_CContextFilterList(inout w: cbor.Writer, v: List[ContextFilter]) {
     w.end()
 }
 
-fn js_ListRevenueAttributionsInput(inout w: cbor.Writer, v: ListRevenueAttributionsInput) {
+private fn js_ListRevenueAttributionsInput(inout w: cbor.Writer, v: ListRevenueAttributionsInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1393,7 +1393,7 @@ fn js_ListRevenueAttributionsInput(inout w: cbor.Writer, v: ListRevenueAttributi
     w.end_object()
 }
 
-fn jd_AttributionSummary(d: json.Doc, id: u32) -> AttributionSummary {
+private fn jd_AttributionSummary(d: json.Doc, id: u32) -> AttributionSummary {
     AttributionSummary(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1412,7 +1412,7 @@ fn jd_AttributionSummary(d: json.Doc, id: u32) -> AttributionSummary {
     )
 }
 
-fn jd_CRevenueAttributionSummaries(d: json.Doc, id: u32) -> List[AttributionSummary] {
+private fn jd_CRevenueAttributionSummaries(d: json.Doc, id: u32) -> List[AttributionSummary] {
     let mut out: List[AttributionSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1421,27 +1421,27 @@ fn jd_CRevenueAttributionSummaries(d: json.Doc, id: u32) -> List[AttributionSumm
     out
 }
 
-fn jd_ListRevenueAttributionsOutput(d: json.Doc, id: u32) -> ListRevenueAttributionsOutput {
+private fn jd_ListRevenueAttributionsOutput(d: json.Doc, id: u32) -> ListRevenueAttributionsOutput {
     ListRevenueAttributionsOutput(
         match codec.member(d, id, "RevenueAttributionSummaries") { Some(n) => Some(jd_CRevenueAttributionSummaries(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: cbor.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: cbor.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn js_RevenueShareAllocation(inout w: cbor.Writer, v: RevenueShareAllocation) {
+private fn js_RevenueShareAllocation(inout w: cbor.Writer, v: RevenueShareAllocation) {
     w.begin_object()
     w.key(sys.lit("Action"))
     w.string(v.action.bytes())
@@ -1474,7 +1474,7 @@ fn js_RevenueShareAllocation(inout w: cbor.Writer, v: RevenueShareAllocation) {
     w.end_object()
 }
 
-fn js_CRevenueShareAllocationChangeList(inout w: cbor.Writer, v: List[RevenueShareAllocation]) {
+private fn js_CRevenueShareAllocationChangeList(inout w: cbor.Writer, v: List[RevenueShareAllocation]) {
     w.begin_array_open()
     for x in v {
         js_RevenueShareAllocation(inout w, x)
@@ -1482,7 +1482,7 @@ fn js_CRevenueShareAllocationChangeList(inout w: cbor.Writer, v: List[RevenueSha
     w.end()
 }
 
-fn js_StartRevenueAttributionAllocationsTaskInput(inout w: cbor.Writer, v: StartRevenueAttributionAllocationsTaskInput) {
+private fn js_StartRevenueAttributionAllocationsTaskInput(inout w: cbor.Writer, v: StartRevenueAttributionAllocationsTaskInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1509,7 +1509,7 @@ fn js_StartRevenueAttributionAllocationsTaskInput(inout w: cbor.Writer, v: Start
     w.end_object()
 }
 
-fn jd_StartRevenueAttributionAllocationsTaskOutput(d: json.Doc, id: u32) -> StartRevenueAttributionAllocationsTaskOutput {
+private fn jd_StartRevenueAttributionAllocationsTaskOutput(d: json.Doc, id: u32) -> StartRevenueAttributionAllocationsTaskOutput {
     StartRevenueAttributionAllocationsTaskOutput(
         match codec.member(d, id, "TaskId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Status") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1520,7 +1520,7 @@ fn jd_StartRevenueAttributionAllocationsTaskOutput(d: json.Doc, id: u32) -> Star
     )
 }
 
-fn js_TagResourceInput(inout w: cbor.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: cbor.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1529,7 +1529,7 @@ fn js_TagResourceInput(inout w: cbor.Writer, v: TagResourceInput) {
     w.end_object()
 }
 
-fn js_CTagKeyList(inout w: cbor.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: cbor.Writer, v: List[String]) {
     w.begin_array_open()
     for x in v {
         w.string(x.bytes())
@@ -1537,7 +1537,7 @@ fn js_CTagKeyList(inout w: cbor.Writer, v: List[String]) {
     w.end()
 }
 
-fn js_UntagResourceInput(inout w: cbor.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: cbor.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1546,7 +1546,7 @@ fn js_UntagResourceInput(inout w: cbor.Writer, v: UntagResourceInput) {
     w.end_object()
 }
 
-fn js_UpdateMarketplaceRevenueShareInput(inout w: cbor.Writer, v: UpdateMarketplaceRevenueShareInput) {
+private fn js_UpdateMarketplaceRevenueShareInput(inout w: cbor.Writer, v: UpdateMarketplaceRevenueShareInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1566,7 +1566,7 @@ fn js_UpdateMarketplaceRevenueShareInput(inout w: cbor.Writer, v: UpdateMarketpl
     w.end_object()
 }
 
-fn jd_UpdateMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> UpdateMarketplaceRevenueShareOutput {
+private fn jd_UpdateMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> UpdateMarketplaceRevenueShareOutput {
     UpdateMarketplaceRevenueShareOutput(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1576,7 +1576,7 @@ fn jd_UpdateMarketplaceRevenueShareOutput(d: json.Doc, id: u32) -> UpdateMarketp
     )
 }
 
-fn js_UpdateMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: UpdateMarketplaceRevenueShareAllocationInput) {
+private fn js_UpdateMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: UpdateMarketplaceRevenueShareAllocationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1610,7 +1610,7 @@ fn js_UpdateMarketplaceRevenueShareAllocationInput(inout w: cbor.Writer, v: Upda
     w.end_object()
 }
 
-fn jd_UpdateMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> UpdateMarketplaceRevenueShareAllocationOutput {
+private fn jd_UpdateMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> UpdateMarketplaceRevenueShareAllocationOutput {
     UpdateMarketplaceRevenueShareAllocationOutput(
         match codec.member(d, id, "MarketplaceRevenueShareAllocationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MarketplaceRevenueShareIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1625,7 +1625,7 @@ fn jd_UpdateMarketplaceRevenueShareAllocationOutput(d: json.Doc, id: u32) -> Upd
     )
 }
 
-fn js_UpdateRevenueAttributionInput(inout w: cbor.Writer, v: UpdateRevenueAttributionInput) {
+private fn js_UpdateRevenueAttributionInput(inout w: cbor.Writer, v: UpdateRevenueAttributionInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1657,7 +1657,7 @@ fn js_UpdateRevenueAttributionInput(inout w: cbor.Writer, v: UpdateRevenueAttrib
     w.end_object()
 }
 
-fn jd_UpdateRevenueAttributionOutput(d: json.Doc, id: u32) -> UpdateRevenueAttributionOutput {
+private fn jd_UpdateRevenueAttributionOutput(d: json.Doc, id: u32) -> UpdateRevenueAttributionOutput {
     UpdateRevenueAttributionOutput(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1669,7 +1669,7 @@ fn jd_UpdateRevenueAttributionOutput(d: json.Doc, id: u32) -> UpdateRevenueAttri
 }
 
 /// Creates a new marketplace revenue share resource in the specified catalog.
-pub fn create_marketplace_revenue_share(c: Client, input: CreateMarketplaceRevenueShareInput) -> Result[CreateMarketplaceRevenueShareOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_marketplace_revenue_share(c: Client, input: CreateMarketplaceRevenueShareInput) -> Result[CreateMarketplaceRevenueShareOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateMarketplaceRevenueShare")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1693,7 +1693,7 @@ pub fn create_marketplace_revenue_share(c: Client, input: CreateMarketplaceReven
 }
 
 /// Creates a new allocation under the specified marketplace revenue share.
-pub fn create_marketplace_revenue_share_allocation(c: Client, input: CreateMarketplaceRevenueShareAllocationInput) -> Result[CreateMarketplaceRevenueShareAllocationOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_marketplace_revenue_share_allocation(c: Client, input: CreateMarketplaceRevenueShareAllocationInput) -> Result[CreateMarketplaceRevenueShareAllocationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateMarketplaceRevenueShareAllocation")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1717,7 +1717,7 @@ pub fn create_marketplace_revenue_share_allocation(c: Client, input: CreateMarke
 }
 
 /// Creates a new revenue attribution record in the specified catalog.
-pub fn create_revenue_attribution(c: Client, input: CreateRevenueAttributionInput) -> Result[CreateRevenueAttributionOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_revenue_attribution(c: Client, input: CreateRevenueAttributionInput) -> Result[CreateRevenueAttributionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateRevenueAttribution")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1741,7 +1741,7 @@ pub fn create_revenue_attribution(c: Client, input: CreateRevenueAttributionInpu
 }
 
 /// Retrieves the details of a specific marketplace revenue share.
-pub fn get_marketplace_revenue_share(c: Client, input: GetMarketplaceRevenueShareInput) -> Result[GetMarketplaceRevenueShareOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_marketplace_revenue_share(c: Client, input: GetMarketplaceRevenueShareInput) -> Result[GetMarketplaceRevenueShareOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetMarketplaceRevenueShare")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/GetMarketplaceRevenueShare")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -1763,7 +1763,7 @@ pub fn get_marketplace_revenue_share(c: Client, input: GetMarketplaceRevenueShar
 }
 
 /// Retrieves the details of a specific marketplace revenue share allocation.
-pub fn get_marketplace_revenue_share_allocation(c: Client, input: GetMarketplaceRevenueShareAllocationInput) -> Result[GetMarketplaceRevenueShareAllocationOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_marketplace_revenue_share_allocation(c: Client, input: GetMarketplaceRevenueShareAllocationInput) -> Result[GetMarketplaceRevenueShareAllocationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetMarketplaceRevenueShareAllocation")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/GetMarketplaceRevenueShareAllocation")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -1785,7 +1785,7 @@ pub fn get_marketplace_revenue_share_allocation(c: Client, input: GetMarketplace
 }
 
 /// Retrieves the details of a specific revenue attribution.
-pub fn get_revenue_attribution(c: Client, input: GetRevenueAttributionInput) -> Result[GetRevenueAttributionOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_revenue_attribution(c: Client, input: GetRevenueAttributionInput) -> Result[GetRevenueAttributionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRevenueAttribution")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/GetRevenueAttribution")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -1807,7 +1807,7 @@ pub fn get_revenue_attribution(c: Client, input: GetRevenueAttributionInput) -> 
 }
 
 /// Retrieves a single allocation by its RevenueAttributionAllocationId.
-pub fn get_revenue_attribution_allocation(c: Client, input: GetRevenueAttributionAllocationInput) -> Result[GetRevenueAttributionAllocationOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_revenue_attribution_allocation(c: Client, input: GetRevenueAttributionAllocationInput) -> Result[GetRevenueAttributionAllocationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRevenueAttributionAllocation")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/GetRevenueAttributionAllocation")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -1829,7 +1829,7 @@ pub fn get_revenue_attribution_allocation(c: Client, input: GetRevenueAttributio
 }
 
 /// Retrieves the current status of a previously submitted allocations task.
-pub fn get_revenue_attribution_allocations_task(c: Client, input: GetRevenueAttributionAllocationsTaskInput) -> Result[GetRevenueAttributionAllocationsTaskOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_revenue_attribution_allocations_task(c: Client, input: GetRevenueAttributionAllocationsTaskInput) -> Result[GetRevenueAttributionAllocationsTaskOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRevenueAttributionAllocationsTask")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/GetRevenueAttributionAllocationsTask")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -1851,7 +1851,7 @@ pub fn get_revenue_attribution_allocations_task(c: Client, input: GetRevenueAttr
 }
 
 /// Returns a paginated list of allocations under a marketplace revenue share, with optional filtering by status and effective date range.
-pub fn list_marketplace_revenue_share_allocations(c: Client, input: ListMarketplaceRevenueShareAllocationsInput) -> Result[ListMarketplaceRevenueShareAllocationsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_marketplace_revenue_share_allocations(c: Client, input: ListMarketplaceRevenueShareAllocationsInput) -> Result[ListMarketplaceRevenueShareAllocationsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListMarketplaceRevenueShareAllocations")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/ListMarketplaceRevenueShareAllocations")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -1873,7 +1873,7 @@ pub fn list_marketplace_revenue_share_allocations(c: Client, input: ListMarketpl
 }
 
 /// Every page of `list_marketplace_revenue_share_allocations`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_marketplace_revenue_share_allocations_pages(c: Client, input: ListMarketplaceRevenueShareAllocationsInput, max_pages: usize) -> Result[List[ListMarketplaceRevenueShareAllocationsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_marketplace_revenue_share_allocations_pages(c: Client, input: ListMarketplaceRevenueShareAllocationsInput, max_pages: usize) -> Result[List[ListMarketplaceRevenueShareAllocationsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListMarketplaceRevenueShareAllocationsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1896,7 +1896,7 @@ pub fn list_marketplace_revenue_share_allocations_pages(c: Client, input: ListMa
 }
 
 /// Returns a paginated list of marketplace revenue shares with optional filters.
-pub fn list_marketplace_revenue_shares(c: Client, input: ListMarketplaceRevenueSharesInput) -> Result[ListMarketplaceRevenueSharesOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_marketplace_revenue_shares(c: Client, input: ListMarketplaceRevenueSharesInput) -> Result[ListMarketplaceRevenueSharesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListMarketplaceRevenueShares")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/ListMarketplaceRevenueShares")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -1918,7 +1918,7 @@ pub fn list_marketplace_revenue_shares(c: Client, input: ListMarketplaceRevenueS
 }
 
 /// Every page of `list_marketplace_revenue_shares`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_marketplace_revenue_shares_pages(c: Client, input: ListMarketplaceRevenueSharesInput, max_pages: usize) -> Result[List[ListMarketplaceRevenueSharesOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_marketplace_revenue_shares_pages(c: Client, input: ListMarketplaceRevenueSharesInput, max_pages: usize) -> Result[List[ListMarketplaceRevenueSharesOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListMarketplaceRevenueSharesOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1941,7 +1941,7 @@ pub fn list_marketplace_revenue_shares_pages(c: Client, input: ListMarketplaceRe
 }
 
 /// Returns a paginated list of committed allocations with support for filtering by entity, customer, status, or date range.
-pub fn list_revenue_attribution_allocations(c: Client, input: ListRevenueAttributionAllocationsInput) -> Result[ListRevenueAttributionAllocationsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_revenue_attribution_allocations(c: Client, input: ListRevenueAttributionAllocationsInput) -> Result[ListRevenueAttributionAllocationsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListRevenueAttributionAllocations")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/ListRevenueAttributionAllocations")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -1963,7 +1963,7 @@ pub fn list_revenue_attribution_allocations(c: Client, input: ListRevenueAttribu
 }
 
 /// Every page of `list_revenue_attribution_allocations`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_revenue_attribution_allocations_pages(c: Client, input: ListRevenueAttributionAllocationsInput, max_pages: usize) -> Result[List[ListRevenueAttributionAllocationsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_revenue_attribution_allocations_pages(c: Client, input: ListRevenueAttributionAllocationsInput, max_pages: usize) -> Result[List[ListRevenueAttributionAllocationsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListRevenueAttributionAllocationsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1986,7 +1986,7 @@ pub fn list_revenue_attribution_allocations_pages(c: Client, input: ListRevenueA
 }
 
 /// Returns a paginated list of revenue attributions with optional filters.
-pub fn list_revenue_attributions(c: Client, input: ListRevenueAttributionsInput) -> Result[ListRevenueAttributionsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_revenue_attributions(c: Client, input: ListRevenueAttributionsInput) -> Result[ListRevenueAttributionsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListRevenueAttributions")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/ListRevenueAttributions")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -2008,7 +2008,7 @@ pub fn list_revenue_attributions(c: Client, input: ListRevenueAttributionsInput)
 }
 
 /// Every page of `list_revenue_attributions`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_revenue_attributions_pages(c: Client, input: ListRevenueAttributionsInput, max_pages: usize) -> Result[List[ListRevenueAttributionsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_revenue_attributions_pages(c: Client, input: ListRevenueAttributionsInput, max_pages: usize) -> Result[List[ListRevenueAttributionsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListRevenueAttributionsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2031,7 +2031,7 @@ pub fn list_revenue_attributions_pages(c: Client, input: ListRevenueAttributions
 }
 
 /// Returns the tags associated with the specified resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/ListTagsForResource")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -2053,7 +2053,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Submits a batch of up to 250 allocation changes (CREATE and/or UPDATE) for asynchronous processing.
-pub fn start_revenue_attribution_allocations_task(c: Client, input: StartRevenueAttributionAllocationsTaskInput) -> Result[StartRevenueAttributionAllocationsTaskOutput, client.Error] uses net, io, clock, threads, fs {
+fn start_revenue_attribution_allocations_task(c: Client, input: StartRevenueAttributionAllocationsTaskInput) -> Result[StartRevenueAttributionAllocationsTaskOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartRevenueAttributionAllocationsTask")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2077,7 +2077,7 @@ pub fn start_revenue_attribution_allocations_task(c: Client, input: StartRevenue
 }
 
 /// Adds or overwrites one or more tags for the specified resource.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/TagResource")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -2092,7 +2092,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Err
 }
 
 /// Removes one or more tags from the specified resource.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.path = String.from("/service/PartnerCentralRevenueMeasurement/operation/UntagResource")
     req.header("smithy-protocol", sys.lit("rpc-v2-cbor"))
@@ -2107,7 +2107,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client
 }
 
 /// Replaces the products of a marketplace revenue share.
-pub fn update_marketplace_revenue_share(c: Client, input: UpdateMarketplaceRevenueShareInput) -> Result[UpdateMarketplaceRevenueShareOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_marketplace_revenue_share(c: Client, input: UpdateMarketplaceRevenueShareInput) -> Result[UpdateMarketplaceRevenueShareOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateMarketplaceRevenueShare")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2131,7 +2131,7 @@ pub fn update_marketplace_revenue_share(c: Client, input: UpdateMarketplaceReven
 }
 
 /// Updates an existing marketplace revenue share allocation.
-pub fn update_marketplace_revenue_share_allocation(c: Client, input: UpdateMarketplaceRevenueShareAllocationInput) -> Result[UpdateMarketplaceRevenueShareAllocationOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_marketplace_revenue_share_allocation(c: Client, input: UpdateMarketplaceRevenueShareAllocationInput) -> Result[UpdateMarketplaceRevenueShareAllocationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateMarketplaceRevenueShareAllocation")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2155,7 +2155,7 @@ pub fn update_marketplace_revenue_share_allocation(c: Client, input: UpdateMarke
 }
 
 /// Updates an existing revenue attribution record.
-pub fn update_revenue_attribution(c: Client, input: UpdateRevenueAttributionInput) -> Result[UpdateRevenueAttributionOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_revenue_attribution(c: Client, input: UpdateRevenueAttributionInput) -> Result[UpdateRevenueAttributionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateRevenueAttribution")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2178,4 +2178,4 @@ pub fn update_revenue_attribution(c: Client, input: UpdateRevenueAttributionInpu
     Ok(jd_UpdateRevenueAttributionOutput(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}}],\"endpoint\":{{\"url\":\"https://partnercentral-prm.us-gov.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\",\"signingRegion\":\"us-gov-west-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://partnercentral-prm-fips.us-gov.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\",\"signingRegion\":\"us-gov-west-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://partnercentral-prm-fips.global.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\",\"signingRegion\":\"{{PartitionResult#implicitGlobalRegion}}\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://partnercentral-prm.global.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\",\"signingRegion\":\"{{PartitionResult#implicitGlobalRegion}}\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}}],\"endpoint\":{{\"url\":\"https://partnercentral-prm.us-gov.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\",\"signingRegion\":\"us-gov-west-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://partnercentral-prm-fips.us-gov.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\",\"signingRegion\":\"us-gov-west-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://partnercentral-prm-fips.global.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\",\"signingRegion\":\"{{PartitionResult#implicitGlobalRegion}}\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://partnercentral-prm.global.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]}},{{\"name\":\"sigv4\",\"signingRegion\":\"{{PartitionResult#implicitGlobalRegion}}\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

@@ -15,328 +15,328 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Interconnect client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Interconnect"), String.from("interconnect"), client.AwsJson1_0, String.from("2022-07-26"), rules, String.from("Interconnect"), false)))
 }
 
 /// A generalization of an Amazon Web Services network location to which a Connection can be attached.
-pub type AttachPoint = | AttachPoint_directConnectGateway(v: String) | AttachPoint_arn(v: String) | AttachPoint_Unknown(name: String)
+type AttachPoint = | AttachPoint_directConnectGateway(v: String) | AttachPoint_arn(v: String) | AttachPoint_Unknown(name: String)
 
-pub type AcceptConnectionProposalRequest = { attach_point: AttachPoint, activation_key: String, description: Option[String], tags: Option[Map[String, String]], client_token: Option[String] }
+type AcceptConnectionProposalRequest = { attach_point: AttachPoint, activation_key: String, description: Option[String], tags: Option[Map[String, String]], client_token: Option[String] }
 
 /// Describes the respective Amazon Web Services Interconnect Partner organization.
-pub type Provider = | Provider_cloudServiceProvider(v: String) | Provider_lastMileProvider(v: String) | Provider_Unknown(name: String)
+type Provider = | Provider_cloudServiceProvider(v: String) | Provider_lastMileProvider(v: String) | Provider_Unknown(name: String)
 
 /// The object describing the provided connectivity from the Amazon Web Services region to the partner location.
-pub type Connection = { id: String, arn: String, description: String, bandwidth: String, attach_point: AttachPoint, environment_id: String, provider: Provider, location: String, type_: String, state: String, shared_id: String, billing_tier: Option[i32], owner_account: String, activation_key: String, tags: Option[Map[String, String]] }
+type Connection = { id: String, arn: String, description: String, bandwidth: String, attach_point: AttachPoint, environment_id: String, provider: Provider, location: String, type_: String, state: String, shared_id: String, billing_tier: Option[i32], owner_account: String, activation_key: String, tags: Option[Map[String, String]] }
 
-pub type AcceptConnectionProposalResponse = { connection: Option[Connection] }
+type AcceptConnectionProposalResponse = { connection: Option[Connection] }
 
 /// The types of identifiers that may be needed for remote account specification.
-pub type RemoteAccountIdentifier = | RemoteAccountIdentifier_identifier(v: String) | RemoteAccountIdentifier_Unknown(name: String)
+type RemoteAccountIdentifier = | RemoteAccountIdentifier_identifier(v: String) | RemoteAccountIdentifier_Unknown(name: String)
 
-pub type CreateConnectionRequest = { description: Option[String], bandwidth: String, attach_point: AttachPoint, environment_id: String, remote_account: Option[RemoteAccountIdentifier], tags: Option[Map[String, String]], client_token: Option[String] }
+type CreateConnectionRequest = { description: Option[String], bandwidth: String, attach_point: AttachPoint, environment_id: String, remote_account: Option[RemoteAccountIdentifier], tags: Option[Map[String, String]], client_token: Option[String] }
 
-pub type CreateConnectionResponse = { connection: Option[Connection] }
+type CreateConnectionResponse = { connection: Option[Connection] }
 
-pub type DeleteConnectionRequest = { identifier: String, client_token: Option[String] }
+type DeleteConnectionRequest = { identifier: String, client_token: Option[String] }
 
-pub type DeleteConnectionResponse = { connection: Connection }
+type DeleteConnectionResponse = { connection: Connection }
 
-pub type DescribeConnectionProposalRequest = { activation_key: String }
+type DescribeConnectionProposalRequest = { activation_key: String }
 
-pub type DescribeConnectionProposalResponse = { bandwidth: String, environment_id: String, provider: Provider, location: String }
+type DescribeConnectionProposalResponse = { bandwidth: String, environment_id: String, provider: Provider, location: String }
 
-pub type GetConnectionRequest = { identifier: String }
+type GetConnectionRequest = { identifier: String }
 
-pub type GetConnectionResponse = { connection: Option[Connection] }
+type GetConnectionResponse = { connection: Option[Connection] }
 
-pub type GetEnvironmentRequest = { id: String }
+type GetEnvironmentRequest = { id: String }
 
 /// Contains the details about the available and supported bandwidths.
-pub type Bandwidths = { available: Option[List[String]], supported: Option[List[String]] }
+type Bandwidths = { available: Option[List[String]], supported: Option[List[String]] }
 
 /// Defines the logical topology that an Amazon Web Services Interconnect Connection is created upon.
-pub type Environment = { provider: Provider, location: String, environment_id: String, state: String, bandwidths: Bandwidths, type_: String, activation_page_url: Option[String], remote_identifier_type: Option[String] }
+type Environment = { provider: Provider, location: String, environment_id: String, state: String, bandwidths: Bandwidths, type_: String, activation_page_url: Option[String], remote_identifier_type: Option[String] }
 
-pub type GetEnvironmentResponse = { environment: Environment }
+type GetEnvironmentResponse = { environment: Environment }
 
-pub type GetPartnerAvailabilitySearchRequest = { search_identifier: String }
+type GetPartnerAvailabilitySearchRequest = { search_identifier: String }
 
 /// A physical street address.
-pub type Address = { street: String, address_number: Option[String], locality: String, region: String, postal_code: String, country: String }
+type Address = { street: String, address_number: Option[String], locality: String, region: String, postal_code: String, country: String }
 
 /// Contains metadata about a partner availability search, including its identifier, status, searched address, and timestamps.
-pub type PartnerAvailabilitySearchMetadata = { id: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp, address: Address }
+type PartnerAvailabilitySearchMetadata = { id: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp, address: Address }
 
 /// Contains the estimated range of time for a partner to install connectivity at the searched address, expressed as a low and high value with a unit.
-pub type EstimatedInstallationTime = { min: i32, max: i32, unit: String }
+type EstimatedInstallationTime = { min: i32, max: i32, unit: String }
 
 /// The connectivity that one partner offers at the searched address.
-pub type PartnerAvailabilitySearchResult = { partner_id: String, partner_name: String, canonical_address: Address, available_bandwidths: List[String], status: String, estimated_installation_time: Option[EstimatedInstallationTime], port_types: Option[List[String]], sla: Option[f64], partner_portal: Option[String], more_information_uri: Option[String] }
+type PartnerAvailabilitySearchResult = { partner_id: String, partner_name: String, canonical_address: Address, available_bandwidths: List[String], status: String, estimated_installation_time: Option[EstimatedInstallationTime], port_types: Option[List[String]], sla: Option[f64], partner_portal: Option[String], more_information_uri: Option[String] }
 
-pub type GetPartnerAvailabilitySearchResponse = { metadata: PartnerAvailabilitySearchMetadata, results: List[PartnerAvailabilitySearchResult] }
+type GetPartnerAvailabilitySearchResponse = { metadata: PartnerAvailabilitySearchMetadata, results: List[PartnerAvailabilitySearchResult] }
 
-pub type ListAttachPointsRequest = { environment_id: String, max_results: Option[i32], next_token: Option[String] }
+type ListAttachPointsRequest = { environment_id: String, max_results: Option[i32], next_token: Option[String] }
 
 /// Describes a possible Attach Point for a Connection.
-pub type AttachPointDescriptor = { type_: String, identifier: String, name: String }
+type AttachPointDescriptor = { type_: String, identifier: String, name: String }
 
-pub type ListAttachPointsResponse = { attach_points: List[AttachPointDescriptor], next_token: Option[String] }
+type ListAttachPointsResponse = { attach_points: List[AttachPointDescriptor], next_token: Option[String] }
 
-pub type ListConnectionsRequest = { max_results: Option[i32], next_token: Option[String], state: Option[String], environment_id: Option[String], provider: Option[Provider], attach_point: Option[AttachPoint] }
+type ListConnectionsRequest = { max_results: Option[i32], next_token: Option[String], state: Option[String], environment_id: Option[String], provider: Option[Provider], attach_point: Option[AttachPoint] }
 
 /// Summarized view of a Connection object.
-pub type ConnectionSummary = { id: String, arn: String, description: String, bandwidth: String, attach_point: AttachPoint, environment_id: String, provider: Provider, location: String, type_: String, state: String, shared_id: String, billing_tier: Option[i32] }
+type ConnectionSummary = { id: String, arn: String, description: String, bandwidth: String, attach_point: AttachPoint, environment_id: String, provider: Provider, location: String, type_: String, state: String, shared_id: String, billing_tier: Option[i32] }
 
-pub type ListConnectionsResponse = { connections: Option[List[ConnectionSummary]], next_token: Option[String] }
+type ListConnectionsResponse = { connections: Option[List[ConnectionSummary]], next_token: Option[String] }
 
-pub type ListEnvironmentsRequest = { max_results: Option[i32], next_token: Option[String], provider: Option[Provider], location: Option[String] }
+type ListEnvironmentsRequest = { max_results: Option[i32], next_token: Option[String], provider: Option[Provider], location: Option[String] }
 
-pub type ListEnvironmentsResponse = { environments: List[Environment], next_token: Option[String] }
+type ListEnvironmentsResponse = { environments: List[Environment], next_token: Option[String] }
 
-pub type ListPartnerAvailabilitySearchesRequest = { max_results: Option[i32], next_token: Option[String] }
+type ListPartnerAvailabilitySearchesRequest = { max_results: Option[i32], next_token: Option[String] }
 
 /// Contains summary information about a partner availability search: its identifier, status, and timestamps.
-pub type PartnerAvailabilitySearchSummary = { id: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp }
+type PartnerAvailabilitySearchSummary = { id: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp }
 
-pub type ListPartnerAvailabilitySearchesResponse = { items: List[PartnerAvailabilitySearchSummary], next_token: Option[String] }
+type ListPartnerAvailabilitySearchesResponse = { items: List[PartnerAvailabilitySearchSummary], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { arn: String }
+type ListTagsForResourceRequest = { arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type StartPartnerAvailabilitySearchRequest = { address: Address, bandwidth: Option[String], client_token: Option[String] }
+type StartPartnerAvailabilitySearchRequest = { address: Address, bandwidth: Option[String], client_token: Option[String] }
 
-pub type StartPartnerAvailabilitySearchResponse = { id: String, canonical_address: Address }
+type StartPartnerAvailabilitySearchResponse = { id: String, canonical_address: Address }
 
-pub type TagResourceRequest = { arn: String, tags: Map[String, String] }
+type TagResourceRequest = { arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateConnectionRequest = { identifier: String, description: Option[String], bandwidth: Option[String], client_token: Option[String] }
+type UpdateConnectionRequest = { identifier: String, description: Option[String], bandwidth: Option[String], client_token: Option[String] }
 
-pub type UpdateConnectionResponse = { connection: Option[Connection] }
+type UpdateConnectionResponse = { connection: Option[Connection] }
 
 /// A AcceptConnectionProposalRequest with its required members, the others unset.
-pub fn new_accept_connection_proposal_request(attach_point: AttachPoint, activation_key: String) -> AcceptConnectionProposalRequest { AcceptConnectionProposalRequest(attach_point, activation_key, None, None, None) }
+fn new_accept_connection_proposal_request(attach_point: AttachPoint, activation_key: String) -> AcceptConnectionProposalRequest { AcceptConnectionProposalRequest(attach_point, activation_key, None, None, None) }
 
-fn zero_AcceptConnectionProposalRequest() -> AcceptConnectionProposalRequest { AcceptConnectionProposalRequest(AttachPoint_Unknown(String.from("")), String.from(""), None, None, None) }
+private fn zero_AcceptConnectionProposalRequest() -> AcceptConnectionProposalRequest { AcceptConnectionProposalRequest(AttachPoint_Unknown(String.from("")), String.from(""), None, None, None) }
 
 /// A Connection with its required members, the others unset.
-pub fn new_connection(id: String, arn: String, description: String, bandwidth: String, attach_point: AttachPoint, environment_id: String, provider: Provider, location: String, type_: String, state: String, shared_id: String, owner_account: String, activation_key: String) -> Connection { Connection(id, arn, description, bandwidth, attach_point, environment_id, provider, location, type_, state, shared_id, None, owner_account, activation_key, None) }
+fn new_connection(id: String, arn: String, description: String, bandwidth: String, attach_point: AttachPoint, environment_id: String, provider: Provider, location: String, type_: String, state: String, shared_id: String, owner_account: String, activation_key: String) -> Connection { Connection(id, arn, description, bandwidth, attach_point, environment_id, provider, location, type_, state, shared_id, None, owner_account, activation_key, None) }
 
-fn zero_Connection() -> Connection { Connection(String.from(""), String.from(""), String.from(""), String.from(""), AttachPoint_Unknown(String.from("")), String.from(""), Provider_Unknown(String.from("")), String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None) }
+private fn zero_Connection() -> Connection { Connection(String.from(""), String.from(""), String.from(""), String.from(""), AttachPoint_Unknown(String.from("")), String.from(""), Provider_Unknown(String.from("")), String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None) }
 
 /// A AcceptConnectionProposalResponse with its required members, the others unset.
-pub fn new_accept_connection_proposal_response() -> AcceptConnectionProposalResponse { AcceptConnectionProposalResponse(None) }
+fn new_accept_connection_proposal_response() -> AcceptConnectionProposalResponse { AcceptConnectionProposalResponse(None) }
 
-fn zero_AcceptConnectionProposalResponse() -> AcceptConnectionProposalResponse { AcceptConnectionProposalResponse(None) }
+private fn zero_AcceptConnectionProposalResponse() -> AcceptConnectionProposalResponse { AcceptConnectionProposalResponse(None) }
 
 /// A CreateConnectionRequest with its required members, the others unset.
-pub fn new_create_connection_request(bandwidth: String, attach_point: AttachPoint, environment_id: String) -> CreateConnectionRequest { CreateConnectionRequest(None, bandwidth, attach_point, environment_id, None, None, None) }
+fn new_create_connection_request(bandwidth: String, attach_point: AttachPoint, environment_id: String) -> CreateConnectionRequest { CreateConnectionRequest(None, bandwidth, attach_point, environment_id, None, None, None) }
 
-fn zero_CreateConnectionRequest() -> CreateConnectionRequest { CreateConnectionRequest(None, String.from(""), AttachPoint_Unknown(String.from("")), String.from(""), None, None, None) }
+private fn zero_CreateConnectionRequest() -> CreateConnectionRequest { CreateConnectionRequest(None, String.from(""), AttachPoint_Unknown(String.from("")), String.from(""), None, None, None) }
 
 /// A CreateConnectionResponse with its required members, the others unset.
-pub fn new_create_connection_response() -> CreateConnectionResponse { CreateConnectionResponse(None) }
+fn new_create_connection_response() -> CreateConnectionResponse { CreateConnectionResponse(None) }
 
-fn zero_CreateConnectionResponse() -> CreateConnectionResponse { CreateConnectionResponse(None) }
+private fn zero_CreateConnectionResponse() -> CreateConnectionResponse { CreateConnectionResponse(None) }
 
 /// A DeleteConnectionRequest with its required members, the others unset.
-pub fn new_delete_connection_request(identifier: String) -> DeleteConnectionRequest { DeleteConnectionRequest(identifier, None) }
+fn new_delete_connection_request(identifier: String) -> DeleteConnectionRequest { DeleteConnectionRequest(identifier, None) }
 
-fn zero_DeleteConnectionRequest() -> DeleteConnectionRequest { DeleteConnectionRequest(String.from(""), None) }
+private fn zero_DeleteConnectionRequest() -> DeleteConnectionRequest { DeleteConnectionRequest(String.from(""), None) }
 
 /// A DeleteConnectionResponse with its required members, the others unset.
-pub fn new_delete_connection_response(connection: Connection) -> DeleteConnectionResponse { DeleteConnectionResponse(connection) }
+fn new_delete_connection_response(connection: Connection) -> DeleteConnectionResponse { DeleteConnectionResponse(connection) }
 
-fn zero_DeleteConnectionResponse() -> DeleteConnectionResponse { DeleteConnectionResponse(zero_Connection()) }
+private fn zero_DeleteConnectionResponse() -> DeleteConnectionResponse { DeleteConnectionResponse(zero_Connection()) }
 
 /// A DescribeConnectionProposalRequest with its required members, the others unset.
-pub fn new_describe_connection_proposal_request(activation_key: String) -> DescribeConnectionProposalRequest { DescribeConnectionProposalRequest(activation_key) }
+fn new_describe_connection_proposal_request(activation_key: String) -> DescribeConnectionProposalRequest { DescribeConnectionProposalRequest(activation_key) }
 
-fn zero_DescribeConnectionProposalRequest() -> DescribeConnectionProposalRequest { DescribeConnectionProposalRequest(String.from("")) }
+private fn zero_DescribeConnectionProposalRequest() -> DescribeConnectionProposalRequest { DescribeConnectionProposalRequest(String.from("")) }
 
 /// A DescribeConnectionProposalResponse with its required members, the others unset.
-pub fn new_describe_connection_proposal_response(bandwidth: String, environment_id: String, provider: Provider, location: String) -> DescribeConnectionProposalResponse { DescribeConnectionProposalResponse(bandwidth, environment_id, provider, location) }
+fn new_describe_connection_proposal_response(bandwidth: String, environment_id: String, provider: Provider, location: String) -> DescribeConnectionProposalResponse { DescribeConnectionProposalResponse(bandwidth, environment_id, provider, location) }
 
-fn zero_DescribeConnectionProposalResponse() -> DescribeConnectionProposalResponse { DescribeConnectionProposalResponse(String.from(""), String.from(""), Provider_Unknown(String.from("")), String.from("")) }
+private fn zero_DescribeConnectionProposalResponse() -> DescribeConnectionProposalResponse { DescribeConnectionProposalResponse(String.from(""), String.from(""), Provider_Unknown(String.from("")), String.from("")) }
 
 /// A GetConnectionRequest with its required members, the others unset.
-pub fn new_get_connection_request(identifier: String) -> GetConnectionRequest { GetConnectionRequest(identifier) }
+fn new_get_connection_request(identifier: String) -> GetConnectionRequest { GetConnectionRequest(identifier) }
 
-fn zero_GetConnectionRequest() -> GetConnectionRequest { GetConnectionRequest(String.from("")) }
+private fn zero_GetConnectionRequest() -> GetConnectionRequest { GetConnectionRequest(String.from("")) }
 
 /// A GetConnectionResponse with its required members, the others unset.
-pub fn new_get_connection_response() -> GetConnectionResponse { GetConnectionResponse(None) }
+fn new_get_connection_response() -> GetConnectionResponse { GetConnectionResponse(None) }
 
-fn zero_GetConnectionResponse() -> GetConnectionResponse { GetConnectionResponse(None) }
+private fn zero_GetConnectionResponse() -> GetConnectionResponse { GetConnectionResponse(None) }
 
 /// A GetEnvironmentRequest with its required members, the others unset.
-pub fn new_get_environment_request(id: String) -> GetEnvironmentRequest { GetEnvironmentRequest(id) }
+fn new_get_environment_request(id: String) -> GetEnvironmentRequest { GetEnvironmentRequest(id) }
 
-fn zero_GetEnvironmentRequest() -> GetEnvironmentRequest { GetEnvironmentRequest(String.from("")) }
+private fn zero_GetEnvironmentRequest() -> GetEnvironmentRequest { GetEnvironmentRequest(String.from("")) }
 
 /// A Bandwidths with its required members, the others unset.
-pub fn new_bandwidths() -> Bandwidths { Bandwidths(None, None) }
+fn new_bandwidths() -> Bandwidths { Bandwidths(None, None) }
 
-fn zero_Bandwidths() -> Bandwidths { Bandwidths(None, None) }
+private fn zero_Bandwidths() -> Bandwidths { Bandwidths(None, None) }
 
 /// A Environment with its required members, the others unset.
-pub fn new_environment(provider: Provider, location: String, environment_id: String, state: String, bandwidths: Bandwidths, type_: String) -> Environment { Environment(provider, location, environment_id, state, bandwidths, type_, None, None) }
+fn new_environment(provider: Provider, location: String, environment_id: String, state: String, bandwidths: Bandwidths, type_: String) -> Environment { Environment(provider, location, environment_id, state, bandwidths, type_, None, None) }
 
-fn zero_Environment() -> Environment { Environment(Provider_Unknown(String.from("")), String.from(""), String.from(""), String.from(""), zero_Bandwidths(), String.from(""), None, None) }
+private fn zero_Environment() -> Environment { Environment(Provider_Unknown(String.from("")), String.from(""), String.from(""), String.from(""), zero_Bandwidths(), String.from(""), None, None) }
 
 /// A GetEnvironmentResponse with its required members, the others unset.
-pub fn new_get_environment_response(environment: Environment) -> GetEnvironmentResponse { GetEnvironmentResponse(environment) }
+fn new_get_environment_response(environment: Environment) -> GetEnvironmentResponse { GetEnvironmentResponse(environment) }
 
-fn zero_GetEnvironmentResponse() -> GetEnvironmentResponse { GetEnvironmentResponse(zero_Environment()) }
+private fn zero_GetEnvironmentResponse() -> GetEnvironmentResponse { GetEnvironmentResponse(zero_Environment()) }
 
 /// A GetPartnerAvailabilitySearchRequest with its required members, the others unset.
-pub fn new_get_partner_availability_search_request(search_identifier: String) -> GetPartnerAvailabilitySearchRequest { GetPartnerAvailabilitySearchRequest(search_identifier) }
+fn new_get_partner_availability_search_request(search_identifier: String) -> GetPartnerAvailabilitySearchRequest { GetPartnerAvailabilitySearchRequest(search_identifier) }
 
-fn zero_GetPartnerAvailabilitySearchRequest() -> GetPartnerAvailabilitySearchRequest { GetPartnerAvailabilitySearchRequest(String.from("")) }
+private fn zero_GetPartnerAvailabilitySearchRequest() -> GetPartnerAvailabilitySearchRequest { GetPartnerAvailabilitySearchRequest(String.from("")) }
 
 /// A Address with its required members, the others unset.
-pub fn new_address(street: String, locality: String, region: String, postal_code: String, country: String) -> Address { Address(street, None, locality, region, postal_code, country) }
+fn new_address(street: String, locality: String, region: String, postal_code: String, country: String) -> Address { Address(street, None, locality, region, postal_code, country) }
 
-fn zero_Address() -> Address { Address(String.from(""), None, String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_Address() -> Address { Address(String.from(""), None, String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A PartnerAvailabilitySearchMetadata with its required members, the others unset.
-pub fn new_partner_availability_search_metadata(id: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp, address: Address) -> PartnerAvailabilitySearchMetadata { PartnerAvailabilitySearchMetadata(id, status, created_at, updated_at, address) }
+fn new_partner_availability_search_metadata(id: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp, address: Address) -> PartnerAvailabilitySearchMetadata { PartnerAvailabilitySearchMetadata(id, status, created_at, updated_at, address) }
 
-fn zero_PartnerAvailabilitySearchMetadata() -> PartnerAvailabilitySearchMetadata { PartnerAvailabilitySearchMetadata(String.from(""), String.from(""), time.unix(0), time.unix(0), zero_Address()) }
+private fn zero_PartnerAvailabilitySearchMetadata() -> PartnerAvailabilitySearchMetadata { PartnerAvailabilitySearchMetadata(String.from(""), String.from(""), time.unix(0), time.unix(0), zero_Address()) }
 
 /// A EstimatedInstallationTime with its required members, the others unset.
-pub fn new_estimated_installation_time(min: i32, max: i32, unit: String) -> EstimatedInstallationTime { EstimatedInstallationTime(min, max, unit) }
+fn new_estimated_installation_time(min: i32, max: i32, unit: String) -> EstimatedInstallationTime { EstimatedInstallationTime(min, max, unit) }
 
-fn zero_EstimatedInstallationTime() -> EstimatedInstallationTime { EstimatedInstallationTime(0, 0, String.from("")) }
+private fn zero_EstimatedInstallationTime() -> EstimatedInstallationTime { EstimatedInstallationTime(0, 0, String.from("")) }
 
 /// A PartnerAvailabilitySearchResult with its required members, the others unset.
-pub fn new_partner_availability_search_result(partner_id: String, partner_name: String, canonical_address: Address, status: String) -> PartnerAvailabilitySearchResult { PartnerAvailabilitySearchResult(partner_id, partner_name, canonical_address, List.new(), status, None, None, None, None, None) }
+fn new_partner_availability_search_result(partner_id: String, partner_name: String, canonical_address: Address, status: String) -> PartnerAvailabilitySearchResult { PartnerAvailabilitySearchResult(partner_id, partner_name, canonical_address, List.new(), status, None, None, None, None, None) }
 
-fn zero_PartnerAvailabilitySearchResult() -> PartnerAvailabilitySearchResult { PartnerAvailabilitySearchResult(String.from(""), String.from(""), zero_Address(), List.new(), String.from(""), None, None, None, None, None) }
+private fn zero_PartnerAvailabilitySearchResult() -> PartnerAvailabilitySearchResult { PartnerAvailabilitySearchResult(String.from(""), String.from(""), zero_Address(), List.new(), String.from(""), None, None, None, None, None) }
 
 /// A GetPartnerAvailabilitySearchResponse with its required members, the others unset.
-pub fn new_get_partner_availability_search_response(metadata: PartnerAvailabilitySearchMetadata) -> GetPartnerAvailabilitySearchResponse { GetPartnerAvailabilitySearchResponse(metadata, List.new()) }
+fn new_get_partner_availability_search_response(metadata: PartnerAvailabilitySearchMetadata) -> GetPartnerAvailabilitySearchResponse { GetPartnerAvailabilitySearchResponse(metadata, List.new()) }
 
-fn zero_GetPartnerAvailabilitySearchResponse() -> GetPartnerAvailabilitySearchResponse { GetPartnerAvailabilitySearchResponse(zero_PartnerAvailabilitySearchMetadata(), List.new()) }
+private fn zero_GetPartnerAvailabilitySearchResponse() -> GetPartnerAvailabilitySearchResponse { GetPartnerAvailabilitySearchResponse(zero_PartnerAvailabilitySearchMetadata(), List.new()) }
 
 /// A ListAttachPointsRequest with its required members, the others unset.
-pub fn new_list_attach_points_request(environment_id: String) -> ListAttachPointsRequest { ListAttachPointsRequest(environment_id, None, None) }
+fn new_list_attach_points_request(environment_id: String) -> ListAttachPointsRequest { ListAttachPointsRequest(environment_id, None, None) }
 
-fn zero_ListAttachPointsRequest() -> ListAttachPointsRequest { ListAttachPointsRequest(String.from(""), None, None) }
+private fn zero_ListAttachPointsRequest() -> ListAttachPointsRequest { ListAttachPointsRequest(String.from(""), None, None) }
 
 /// A AttachPointDescriptor with its required members, the others unset.
-pub fn new_attach_point_descriptor(type_: String, identifier: String, name: String) -> AttachPointDescriptor { AttachPointDescriptor(type_, identifier, name) }
+fn new_attach_point_descriptor(type_: String, identifier: String, name: String) -> AttachPointDescriptor { AttachPointDescriptor(type_, identifier, name) }
 
-fn zero_AttachPointDescriptor() -> AttachPointDescriptor { AttachPointDescriptor(String.from(""), String.from(""), String.from("")) }
+private fn zero_AttachPointDescriptor() -> AttachPointDescriptor { AttachPointDescriptor(String.from(""), String.from(""), String.from("")) }
 
 /// A ListAttachPointsResponse with its required members, the others unset.
-pub fn new_list_attach_points_response() -> ListAttachPointsResponse { ListAttachPointsResponse(List.new(), None) }
+fn new_list_attach_points_response() -> ListAttachPointsResponse { ListAttachPointsResponse(List.new(), None) }
 
-fn zero_ListAttachPointsResponse() -> ListAttachPointsResponse { ListAttachPointsResponse(List.new(), None) }
+private fn zero_ListAttachPointsResponse() -> ListAttachPointsResponse { ListAttachPointsResponse(List.new(), None) }
 
 /// A ListConnectionsRequest with its required members, the others unset.
-pub fn new_list_connections_request() -> ListConnectionsRequest { ListConnectionsRequest(None, None, None, None, None, None) }
+fn new_list_connections_request() -> ListConnectionsRequest { ListConnectionsRequest(None, None, None, None, None, None) }
 
-fn zero_ListConnectionsRequest() -> ListConnectionsRequest { ListConnectionsRequest(None, None, None, None, None, None) }
+private fn zero_ListConnectionsRequest() -> ListConnectionsRequest { ListConnectionsRequest(None, None, None, None, None, None) }
 
 /// A ConnectionSummary with its required members, the others unset.
-pub fn new_connection_summary(id: String, arn: String, description: String, bandwidth: String, attach_point: AttachPoint, environment_id: String, provider: Provider, location: String, type_: String, state: String, shared_id: String) -> ConnectionSummary { ConnectionSummary(id, arn, description, bandwidth, attach_point, environment_id, provider, location, type_, state, shared_id, None) }
+fn new_connection_summary(id: String, arn: String, description: String, bandwidth: String, attach_point: AttachPoint, environment_id: String, provider: Provider, location: String, type_: String, state: String, shared_id: String) -> ConnectionSummary { ConnectionSummary(id, arn, description, bandwidth, attach_point, environment_id, provider, location, type_, state, shared_id, None) }
 
-fn zero_ConnectionSummary() -> ConnectionSummary { ConnectionSummary(String.from(""), String.from(""), String.from(""), String.from(""), AttachPoint_Unknown(String.from("")), String.from(""), Provider_Unknown(String.from("")), String.from(""), String.from(""), String.from(""), String.from(""), None) }
+private fn zero_ConnectionSummary() -> ConnectionSummary { ConnectionSummary(String.from(""), String.from(""), String.from(""), String.from(""), AttachPoint_Unknown(String.from("")), String.from(""), Provider_Unknown(String.from("")), String.from(""), String.from(""), String.from(""), String.from(""), None) }
 
 /// A ListConnectionsResponse with its required members, the others unset.
-pub fn new_list_connections_response() -> ListConnectionsResponse { ListConnectionsResponse(None, None) }
+fn new_list_connections_response() -> ListConnectionsResponse { ListConnectionsResponse(None, None) }
 
-fn zero_ListConnectionsResponse() -> ListConnectionsResponse { ListConnectionsResponse(None, None) }
+private fn zero_ListConnectionsResponse() -> ListConnectionsResponse { ListConnectionsResponse(None, None) }
 
 /// A ListEnvironmentsRequest with its required members, the others unset.
-pub fn new_list_environments_request() -> ListEnvironmentsRequest { ListEnvironmentsRequest(None, None, None, None) }
+fn new_list_environments_request() -> ListEnvironmentsRequest { ListEnvironmentsRequest(None, None, None, None) }
 
-fn zero_ListEnvironmentsRequest() -> ListEnvironmentsRequest { ListEnvironmentsRequest(None, None, None, None) }
+private fn zero_ListEnvironmentsRequest() -> ListEnvironmentsRequest { ListEnvironmentsRequest(None, None, None, None) }
 
 /// A ListEnvironmentsResponse with its required members, the others unset.
-pub fn new_list_environments_response() -> ListEnvironmentsResponse { ListEnvironmentsResponse(List.new(), None) }
+fn new_list_environments_response() -> ListEnvironmentsResponse { ListEnvironmentsResponse(List.new(), None) }
 
-fn zero_ListEnvironmentsResponse() -> ListEnvironmentsResponse { ListEnvironmentsResponse(List.new(), None) }
+private fn zero_ListEnvironmentsResponse() -> ListEnvironmentsResponse { ListEnvironmentsResponse(List.new(), None) }
 
 /// A ListPartnerAvailabilitySearchesRequest with its required members, the others unset.
-pub fn new_list_partner_availability_searches_request() -> ListPartnerAvailabilitySearchesRequest { ListPartnerAvailabilitySearchesRequest(None, None) }
+fn new_list_partner_availability_searches_request() -> ListPartnerAvailabilitySearchesRequest { ListPartnerAvailabilitySearchesRequest(None, None) }
 
-fn zero_ListPartnerAvailabilitySearchesRequest() -> ListPartnerAvailabilitySearchesRequest { ListPartnerAvailabilitySearchesRequest(None, None) }
+private fn zero_ListPartnerAvailabilitySearchesRequest() -> ListPartnerAvailabilitySearchesRequest { ListPartnerAvailabilitySearchesRequest(None, None) }
 
 /// A PartnerAvailabilitySearchSummary with its required members, the others unset.
-pub fn new_partner_availability_search_summary(id: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> PartnerAvailabilitySearchSummary { PartnerAvailabilitySearchSummary(id, status, created_at, updated_at) }
+fn new_partner_availability_search_summary(id: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> PartnerAvailabilitySearchSummary { PartnerAvailabilitySearchSummary(id, status, created_at, updated_at) }
 
-fn zero_PartnerAvailabilitySearchSummary() -> PartnerAvailabilitySearchSummary { PartnerAvailabilitySearchSummary(String.from(""), String.from(""), time.unix(0), time.unix(0)) }
+private fn zero_PartnerAvailabilitySearchSummary() -> PartnerAvailabilitySearchSummary { PartnerAvailabilitySearchSummary(String.from(""), String.from(""), time.unix(0), time.unix(0)) }
 
 /// A ListPartnerAvailabilitySearchesResponse with its required members, the others unset.
-pub fn new_list_partner_availability_searches_response() -> ListPartnerAvailabilitySearchesResponse { ListPartnerAvailabilitySearchesResponse(List.new(), None) }
+fn new_list_partner_availability_searches_response() -> ListPartnerAvailabilitySearchesResponse { ListPartnerAvailabilitySearchesResponse(List.new(), None) }
 
-fn zero_ListPartnerAvailabilitySearchesResponse() -> ListPartnerAvailabilitySearchesResponse { ListPartnerAvailabilitySearchesResponse(List.new(), None) }
+private fn zero_ListPartnerAvailabilitySearchesResponse() -> ListPartnerAvailabilitySearchesResponse { ListPartnerAvailabilitySearchesResponse(List.new(), None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(arn) }
+fn new_list_tags_for_resource_request(arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A StartPartnerAvailabilitySearchRequest with its required members, the others unset.
-pub fn new_start_partner_availability_search_request(address: Address) -> StartPartnerAvailabilitySearchRequest { StartPartnerAvailabilitySearchRequest(address, None, None) }
+fn new_start_partner_availability_search_request(address: Address) -> StartPartnerAvailabilitySearchRequest { StartPartnerAvailabilitySearchRequest(address, None, None) }
 
-fn zero_StartPartnerAvailabilitySearchRequest() -> StartPartnerAvailabilitySearchRequest { StartPartnerAvailabilitySearchRequest(zero_Address(), None, None) }
+private fn zero_StartPartnerAvailabilitySearchRequest() -> StartPartnerAvailabilitySearchRequest { StartPartnerAvailabilitySearchRequest(zero_Address(), None, None) }
 
 /// A StartPartnerAvailabilitySearchResponse with its required members, the others unset.
-pub fn new_start_partner_availability_search_response(id: String, canonical_address: Address) -> StartPartnerAvailabilitySearchResponse { StartPartnerAvailabilitySearchResponse(id, canonical_address) }
+fn new_start_partner_availability_search_response(id: String, canonical_address: Address) -> StartPartnerAvailabilitySearchResponse { StartPartnerAvailabilitySearchResponse(id, canonical_address) }
 
-fn zero_StartPartnerAvailabilitySearchResponse() -> StartPartnerAvailabilitySearchResponse { StartPartnerAvailabilitySearchResponse(String.from(""), zero_Address()) }
+private fn zero_StartPartnerAvailabilitySearchResponse() -> StartPartnerAvailabilitySearchResponse { StartPartnerAvailabilitySearchResponse(String.from(""), zero_Address()) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(arn: String) -> TagResourceRequest { TagResourceRequest(arn, Map.deterministic()) }
+fn new_tag_resource_request(arn: String) -> TagResourceRequest { TagResourceRequest(arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(arn: String) -> UntagResourceRequest { UntagResourceRequest(arn, List.new()) }
+fn new_untag_resource_request(arn: String) -> UntagResourceRequest { UntagResourceRequest(arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateConnectionRequest with its required members, the others unset.
-pub fn new_update_connection_request(identifier: String) -> UpdateConnectionRequest { UpdateConnectionRequest(identifier, None, None, None) }
+fn new_update_connection_request(identifier: String) -> UpdateConnectionRequest { UpdateConnectionRequest(identifier, None, None, None) }
 
-fn zero_UpdateConnectionRequest() -> UpdateConnectionRequest { UpdateConnectionRequest(String.from(""), None, None, None) }
+private fn zero_UpdateConnectionRequest() -> UpdateConnectionRequest { UpdateConnectionRequest(String.from(""), None, None, None) }
 
 /// A UpdateConnectionResponse with its required members, the others unset.
-pub fn new_update_connection_response() -> UpdateConnectionResponse { UpdateConnectionResponse(None) }
+fn new_update_connection_response() -> UpdateConnectionResponse { UpdateConnectionResponse(None) }
 
-fn zero_UpdateConnectionResponse() -> UpdateConnectionResponse { UpdateConnectionResponse(None) }
+private fn zero_UpdateConnectionResponse() -> UpdateConnectionResponse { UpdateConnectionResponse(None) }
 
-fn js_AttachPoint(inout w: json.Writer, v: AttachPoint) {
+private fn js_AttachPoint(inout w: json.Writer, v: AttachPoint) {
     w.begin_object()
     match v {
         AttachPoint_directConnectGateway(x) => {
@@ -352,7 +352,7 @@ fn js_AttachPoint(inout w: json.Writer, v: AttachPoint) {
     w.end_object()
 }
 
-fn jd_AttachPoint(d: json.Doc, id: u32) -> AttachPoint {
+private fn jd_AttachPoint(d: json.Doc, id: u32) -> AttachPoint {
     match codec.member(d, id, "directConnectGateway") {
         Some(n) => return AttachPoint_directConnectGateway(codec.j_string(d, n))
         None => {}
@@ -370,7 +370,7 @@ fn jd_AttachPoint(d: json.Doc, id: u32) -> AttachPoint {
     AttachPoint_Unknown(String.from(""))
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -379,7 +379,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -391,7 +391,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_AcceptConnectionProposalRequest(inout w: json.Writer, v: AcceptConnectionProposalRequest) {
+private fn js_AcceptConnectionProposalRequest(inout w: json.Writer, v: AcceptConnectionProposalRequest) {
     w.begin_object()
     w.key(sys.lit("attachPoint"))
     js_AttachPoint(inout w, v.attach_point)
@@ -421,7 +421,7 @@ fn js_AcceptConnectionProposalRequest(inout w: json.Writer, v: AcceptConnectionP
     w.end_object()
 }
 
-fn js_Provider(inout w: json.Writer, v: Provider) {
+private fn js_Provider(inout w: json.Writer, v: Provider) {
     w.begin_object()
     match v {
         Provider_cloudServiceProvider(x) => {
@@ -437,7 +437,7 @@ fn js_Provider(inout w: json.Writer, v: Provider) {
     w.end_object()
 }
 
-fn jd_Provider(d: json.Doc, id: u32) -> Provider {
+private fn jd_Provider(d: json.Doc, id: u32) -> Provider {
     match codec.member(d, id, "cloudServiceProvider") {
         Some(n) => return Provider_cloudServiceProvider(codec.j_string(d, n))
         None => {}
@@ -455,7 +455,7 @@ fn jd_Provider(d: json.Doc, id: u32) -> Provider {
     Provider_Unknown(String.from(""))
 }
 
-fn jd_Connection(d: json.Doc, id: u32) -> Connection {
+private fn jd_Connection(d: json.Doc, id: u32) -> Connection {
     Connection(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -475,13 +475,13 @@ fn jd_Connection(d: json.Doc, id: u32) -> Connection {
     )
 }
 
-fn jd_AcceptConnectionProposalResponse(d: json.Doc, id: u32) -> AcceptConnectionProposalResponse {
+private fn jd_AcceptConnectionProposalResponse(d: json.Doc, id: u32) -> AcceptConnectionProposalResponse {
     AcceptConnectionProposalResponse(
         match codec.member(d, id, "connection") { Some(n) => Some(jd_Connection(d, n)), None => None }
     )
 }
 
-fn js_RemoteAccountIdentifier(inout w: json.Writer, v: RemoteAccountIdentifier) {
+private fn js_RemoteAccountIdentifier(inout w: json.Writer, v: RemoteAccountIdentifier) {
     w.begin_object()
     match v {
         RemoteAccountIdentifier_identifier(x) => {
@@ -493,7 +493,7 @@ fn js_RemoteAccountIdentifier(inout w: json.Writer, v: RemoteAccountIdentifier) 
     w.end_object()
 }
 
-fn js_CreateConnectionRequest(inout w: json.Writer, v: CreateConnectionRequest) {
+private fn js_CreateConnectionRequest(inout w: json.Writer, v: CreateConnectionRequest) {
     w.begin_object()
     match v.description {
         Some(x) => {
@@ -532,13 +532,13 @@ fn js_CreateConnectionRequest(inout w: json.Writer, v: CreateConnectionRequest) 
     w.end_object()
 }
 
-fn jd_CreateConnectionResponse(d: json.Doc, id: u32) -> CreateConnectionResponse {
+private fn jd_CreateConnectionResponse(d: json.Doc, id: u32) -> CreateConnectionResponse {
     CreateConnectionResponse(
         match codec.member(d, id, "connection") { Some(n) => Some(jd_Connection(d, n)), None => None }
     )
 }
 
-fn js_DeleteConnectionRequest(inout w: json.Writer, v: DeleteConnectionRequest) {
+private fn js_DeleteConnectionRequest(inout w: json.Writer, v: DeleteConnectionRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
@@ -552,20 +552,20 @@ fn js_DeleteConnectionRequest(inout w: json.Writer, v: DeleteConnectionRequest) 
     w.end_object()
 }
 
-fn jd_DeleteConnectionResponse(d: json.Doc, id: u32) -> DeleteConnectionResponse {
+private fn jd_DeleteConnectionResponse(d: json.Doc, id: u32) -> DeleteConnectionResponse {
     DeleteConnectionResponse(
         match codec.member(d, id, "connection") { Some(n) => jd_Connection(d, n), None => zero_Connection() }
     )
 }
 
-fn js_DescribeConnectionProposalRequest(inout w: json.Writer, v: DescribeConnectionProposalRequest) {
+private fn js_DescribeConnectionProposalRequest(inout w: json.Writer, v: DescribeConnectionProposalRequest) {
     w.begin_object()
     w.key(sys.lit("activationKey"))
     w.string(v.activation_key.bytes())
     w.end_object()
 }
 
-fn jd_DescribeConnectionProposalResponse(d: json.Doc, id: u32) -> DescribeConnectionProposalResponse {
+private fn jd_DescribeConnectionProposalResponse(d: json.Doc, id: u32) -> DescribeConnectionProposalResponse {
     DescribeConnectionProposalResponse(
         match codec.member(d, id, "bandwidth") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "environmentId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -574,27 +574,27 @@ fn jd_DescribeConnectionProposalResponse(d: json.Doc, id: u32) -> DescribeConnec
     )
 }
 
-fn js_GetConnectionRequest(inout w: json.Writer, v: GetConnectionRequest) {
+private fn js_GetConnectionRequest(inout w: json.Writer, v: GetConnectionRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn jd_GetConnectionResponse(d: json.Doc, id: u32) -> GetConnectionResponse {
+private fn jd_GetConnectionResponse(d: json.Doc, id: u32) -> GetConnectionResponse {
     GetConnectionResponse(
         match codec.member(d, id, "connection") { Some(n) => Some(jd_Connection(d, n)), None => None }
     )
 }
 
-fn js_GetEnvironmentRequest(inout w: json.Writer, v: GetEnvironmentRequest) {
+private fn js_GetEnvironmentRequest(inout w: json.Writer, v: GetEnvironmentRequest) {
     w.begin_object()
     w.key(sys.lit("id"))
     w.string(v.id.bytes())
     w.end_object()
 }
 
-fn jd_CBandwidthList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CBandwidthList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -603,14 +603,14 @@ fn jd_CBandwidthList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_Bandwidths(d: json.Doc, id: u32) -> Bandwidths {
+private fn jd_Bandwidths(d: json.Doc, id: u32) -> Bandwidths {
     Bandwidths(
         match codec.member(d, id, "available") { Some(n) => Some(jd_CBandwidthList(d, n)), None => None },
         match codec.member(d, id, "supported") { Some(n) => Some(jd_CBandwidthList(d, n)), None => None }
     )
 }
 
-fn jd_Environment(d: json.Doc, id: u32) -> Environment {
+private fn jd_Environment(d: json.Doc, id: u32) -> Environment {
     Environment(
         match codec.member(d, id, "provider") { Some(n) => jd_Provider(d, n), None => Provider_Unknown(String.from("")) },
         match codec.member(d, id, "location") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -623,20 +623,20 @@ fn jd_Environment(d: json.Doc, id: u32) -> Environment {
     )
 }
 
-fn jd_GetEnvironmentResponse(d: json.Doc, id: u32) -> GetEnvironmentResponse {
+private fn jd_GetEnvironmentResponse(d: json.Doc, id: u32) -> GetEnvironmentResponse {
     GetEnvironmentResponse(
         match codec.member(d, id, "environment") { Some(n) => jd_Environment(d, n), None => zero_Environment() }
     )
 }
 
-fn js_GetPartnerAvailabilitySearchRequest(inout w: json.Writer, v: GetPartnerAvailabilitySearchRequest) {
+private fn js_GetPartnerAvailabilitySearchRequest(inout w: json.Writer, v: GetPartnerAvailabilitySearchRequest) {
     w.begin_object()
     w.key(sys.lit("searchIdentifier"))
     w.string(v.search_identifier.bytes())
     w.end_object()
 }
 
-fn js_Address(inout w: json.Writer, v: Address) {
+private fn js_Address(inout w: json.Writer, v: Address) {
     w.begin_object()
     w.key(sys.lit("street"))
     w.string(v.street.bytes())
@@ -658,7 +658,7 @@ fn js_Address(inout w: json.Writer, v: Address) {
     w.end_object()
 }
 
-fn jd_Address(d: json.Doc, id: u32) -> Address {
+private fn jd_Address(d: json.Doc, id: u32) -> Address {
     Address(
         match codec.member(d, id, "street") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "addressNumber") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -669,7 +669,7 @@ fn jd_Address(d: json.Doc, id: u32) -> Address {
     )
 }
 
-fn jd_PartnerAvailabilitySearchMetadata(d: json.Doc, id: u32) -> PartnerAvailabilitySearchMetadata {
+private fn jd_PartnerAvailabilitySearchMetadata(d: json.Doc, id: u32) -> PartnerAvailabilitySearchMetadata {
     PartnerAvailabilitySearchMetadata(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -679,7 +679,7 @@ fn jd_PartnerAvailabilitySearchMetadata(d: json.Doc, id: u32) -> PartnerAvailabi
     )
 }
 
-fn jd_EstimatedInstallationTime(d: json.Doc, id: u32) -> EstimatedInstallationTime {
+private fn jd_EstimatedInstallationTime(d: json.Doc, id: u32) -> EstimatedInstallationTime {
     EstimatedInstallationTime(
         match codec.member(d, id, "min") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "max") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -687,7 +687,7 @@ fn jd_EstimatedInstallationTime(d: json.Doc, id: u32) -> EstimatedInstallationTi
     )
 }
 
-fn jd_CPortTypeList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPortTypeList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -696,7 +696,7 @@ fn jd_CPortTypeList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_PartnerAvailabilitySearchResult(d: json.Doc, id: u32) -> PartnerAvailabilitySearchResult {
+private fn jd_PartnerAvailabilitySearchResult(d: json.Doc, id: u32) -> PartnerAvailabilitySearchResult {
     PartnerAvailabilitySearchResult(
         match codec.member(d, id, "partnerId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "partnerName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -711,7 +711,7 @@ fn jd_PartnerAvailabilitySearchResult(d: json.Doc, id: u32) -> PartnerAvailabili
     )
 }
 
-fn jd_CPartnerAvailabilitySearchResultList(d: json.Doc, id: u32) -> List[PartnerAvailabilitySearchResult] {
+private fn jd_CPartnerAvailabilitySearchResultList(d: json.Doc, id: u32) -> List[PartnerAvailabilitySearchResult] {
     let mut out: List[PartnerAvailabilitySearchResult] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -720,14 +720,14 @@ fn jd_CPartnerAvailabilitySearchResultList(d: json.Doc, id: u32) -> List[Partner
     out
 }
 
-fn jd_GetPartnerAvailabilitySearchResponse(d: json.Doc, id: u32) -> GetPartnerAvailabilitySearchResponse {
+private fn jd_GetPartnerAvailabilitySearchResponse(d: json.Doc, id: u32) -> GetPartnerAvailabilitySearchResponse {
     GetPartnerAvailabilitySearchResponse(
         match codec.member(d, id, "metadata") { Some(n) => jd_PartnerAvailabilitySearchMetadata(d, n), None => zero_PartnerAvailabilitySearchMetadata() },
         match codec.member(d, id, "results") { Some(n) => jd_CPartnerAvailabilitySearchResultList(d, n), None => List.new() }
     )
 }
 
-fn js_ListAttachPointsRequest(inout w: json.Writer, v: ListAttachPointsRequest) {
+private fn js_ListAttachPointsRequest(inout w: json.Writer, v: ListAttachPointsRequest) {
     w.begin_object()
     w.key(sys.lit("environmentId"))
     w.string(v.environment_id.bytes())
@@ -748,7 +748,7 @@ fn js_ListAttachPointsRequest(inout w: json.Writer, v: ListAttachPointsRequest) 
     w.end_object()
 }
 
-fn jd_AttachPointDescriptor(d: json.Doc, id: u32) -> AttachPointDescriptor {
+private fn jd_AttachPointDescriptor(d: json.Doc, id: u32) -> AttachPointDescriptor {
     AttachPointDescriptor(
         match codec.member(d, id, "type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "identifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -756,7 +756,7 @@ fn jd_AttachPointDescriptor(d: json.Doc, id: u32) -> AttachPointDescriptor {
     )
 }
 
-fn jd_CAttachPointDescriptorList(d: json.Doc, id: u32) -> List[AttachPointDescriptor] {
+private fn jd_CAttachPointDescriptorList(d: json.Doc, id: u32) -> List[AttachPointDescriptor] {
     let mut out: List[AttachPointDescriptor] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -765,14 +765,14 @@ fn jd_CAttachPointDescriptorList(d: json.Doc, id: u32) -> List[AttachPointDescri
     out
 }
 
-fn jd_ListAttachPointsResponse(d: json.Doc, id: u32) -> ListAttachPointsResponse {
+private fn jd_ListAttachPointsResponse(d: json.Doc, id: u32) -> ListAttachPointsResponse {
     ListAttachPointsResponse(
         match codec.member(d, id, "attachPoints") { Some(n) => jd_CAttachPointDescriptorList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListConnectionsRequest(inout w: json.Writer, v: ListConnectionsRequest) {
+private fn js_ListConnectionsRequest(inout w: json.Writer, v: ListConnectionsRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -819,7 +819,7 @@ fn js_ListConnectionsRequest(inout w: json.Writer, v: ListConnectionsRequest) {
     w.end_object()
 }
 
-fn jd_ConnectionSummary(d: json.Doc, id: u32) -> ConnectionSummary {
+private fn jd_ConnectionSummary(d: json.Doc, id: u32) -> ConnectionSummary {
     ConnectionSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -836,7 +836,7 @@ fn jd_ConnectionSummary(d: json.Doc, id: u32) -> ConnectionSummary {
     )
 }
 
-fn jd_CConnectionSummariesList(d: json.Doc, id: u32) -> List[ConnectionSummary] {
+private fn jd_CConnectionSummariesList(d: json.Doc, id: u32) -> List[ConnectionSummary] {
     let mut out: List[ConnectionSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -845,14 +845,14 @@ fn jd_CConnectionSummariesList(d: json.Doc, id: u32) -> List[ConnectionSummary] 
     out
 }
 
-fn jd_ListConnectionsResponse(d: json.Doc, id: u32) -> ListConnectionsResponse {
+private fn jd_ListConnectionsResponse(d: json.Doc, id: u32) -> ListConnectionsResponse {
     ListConnectionsResponse(
         match codec.member(d, id, "connections") { Some(n) => Some(jd_CConnectionSummariesList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListEnvironmentsRequest(inout w: json.Writer, v: ListEnvironmentsRequest) {
+private fn js_ListEnvironmentsRequest(inout w: json.Writer, v: ListEnvironmentsRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -885,7 +885,7 @@ fn js_ListEnvironmentsRequest(inout w: json.Writer, v: ListEnvironmentsRequest) 
     w.end_object()
 }
 
-fn jd_CEnvironmentList(d: json.Doc, id: u32) -> List[Environment] {
+private fn jd_CEnvironmentList(d: json.Doc, id: u32) -> List[Environment] {
     let mut out: List[Environment] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -894,14 +894,14 @@ fn jd_CEnvironmentList(d: json.Doc, id: u32) -> List[Environment] {
     out
 }
 
-fn jd_ListEnvironmentsResponse(d: json.Doc, id: u32) -> ListEnvironmentsResponse {
+private fn jd_ListEnvironmentsResponse(d: json.Doc, id: u32) -> ListEnvironmentsResponse {
     ListEnvironmentsResponse(
         match codec.member(d, id, "environments") { Some(n) => jd_CEnvironmentList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPartnerAvailabilitySearchesRequest(inout w: json.Writer, v: ListPartnerAvailabilitySearchesRequest) {
+private fn js_ListPartnerAvailabilitySearchesRequest(inout w: json.Writer, v: ListPartnerAvailabilitySearchesRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -920,7 +920,7 @@ fn js_ListPartnerAvailabilitySearchesRequest(inout w: json.Writer, v: ListPartne
     w.end_object()
 }
 
-fn jd_PartnerAvailabilitySearchSummary(d: json.Doc, id: u32) -> PartnerAvailabilitySearchSummary {
+private fn jd_PartnerAvailabilitySearchSummary(d: json.Doc, id: u32) -> PartnerAvailabilitySearchSummary {
     PartnerAvailabilitySearchSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -929,7 +929,7 @@ fn jd_PartnerAvailabilitySearchSummary(d: json.Doc, id: u32) -> PartnerAvailabil
     )
 }
 
-fn jd_CPartnerAvailabilitySearchSummaryList(d: json.Doc, id: u32) -> List[PartnerAvailabilitySearchSummary] {
+private fn jd_CPartnerAvailabilitySearchSummaryList(d: json.Doc, id: u32) -> List[PartnerAvailabilitySearchSummary] {
     let mut out: List[PartnerAvailabilitySearchSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -938,27 +938,27 @@ fn jd_CPartnerAvailabilitySearchSummaryList(d: json.Doc, id: u32) -> List[Partne
     out
 }
 
-fn jd_ListPartnerAvailabilitySearchesResponse(d: json.Doc, id: u32) -> ListPartnerAvailabilitySearchesResponse {
+private fn jd_ListPartnerAvailabilitySearchesResponse(d: json.Doc, id: u32) -> ListPartnerAvailabilitySearchesResponse {
     ListPartnerAvailabilitySearchesResponse(
         match codec.member(d, id, "items") { Some(n) => jd_CPartnerAvailabilitySearchSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.key(sys.lit("arn"))
     w.string(v.arn.bytes())
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_StartPartnerAvailabilitySearchRequest(inout w: json.Writer, v: StartPartnerAvailabilitySearchRequest) {
+private fn js_StartPartnerAvailabilitySearchRequest(inout w: json.Writer, v: StartPartnerAvailabilitySearchRequest) {
     w.begin_object()
     w.key(sys.lit("address"))
     js_Address(inout w, v.address)
@@ -979,14 +979,14 @@ fn js_StartPartnerAvailabilitySearchRequest(inout w: json.Writer, v: StartPartne
     w.end_object()
 }
 
-fn jd_StartPartnerAvailabilitySearchResponse(d: json.Doc, id: u32) -> StartPartnerAvailabilitySearchResponse {
+private fn jd_StartPartnerAvailabilitySearchResponse(d: json.Doc, id: u32) -> StartPartnerAvailabilitySearchResponse {
     StartPartnerAvailabilitySearchResponse(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "canonicalAddress") { Some(n) => jd_Address(d, n), None => zero_Address() }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("arn"))
     w.string(v.arn.bytes())
@@ -995,13 +995,13 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1009,7 +1009,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("arn"))
     w.string(v.arn.bytes())
@@ -1018,13 +1018,13 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateConnectionRequest(inout w: json.Writer, v: UpdateConnectionRequest) {
+private fn js_UpdateConnectionRequest(inout w: json.Writer, v: UpdateConnectionRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
@@ -1052,14 +1052,14 @@ fn js_UpdateConnectionRequest(inout w: json.Writer, v: UpdateConnectionRequest) 
     w.end_object()
 }
 
-fn jd_UpdateConnectionResponse(d: json.Doc, id: u32) -> UpdateConnectionResponse {
+private fn jd_UpdateConnectionResponse(d: json.Doc, id: u32) -> UpdateConnectionResponse {
     UpdateConnectionResponse(
         match codec.member(d, id, "connection") { Some(n) => Some(jd_Connection(d, n)), None => None }
     )
 }
 
 /// Accepts a connection proposal which was generated at a supported partner's portal.
-pub fn accept_connection_proposal(c: Client, input: AcceptConnectionProposalRequest) -> Result[AcceptConnectionProposalResponse, client.Error] uses net, io, clock, threads, fs {
+fn accept_connection_proposal(c: Client, input: AcceptConnectionProposalRequest) -> Result[AcceptConnectionProposalResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AcceptConnectionProposal")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1077,7 +1077,7 @@ pub fn accept_connection_proposal(c: Client, input: AcceptConnectionProposalRequ
 }
 
 /// Initiates the process to create a Connection across the specified Environment.
-pub fn create_connection(c: Client, input: CreateConnectionRequest) -> Result[CreateConnectionResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_connection(c: Client, input: CreateConnectionRequest) -> Result[CreateConnectionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateConnection")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1095,7 +1095,7 @@ pub fn create_connection(c: Client, input: CreateConnectionRequest) -> Result[Cr
 }
 
 /// Deletes an existing Connection with the supplied identifier.
-pub fn delete_connection(c: Client, input: DeleteConnectionRequest) -> Result[DeleteConnectionResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_connection(c: Client, input: DeleteConnectionRequest) -> Result[DeleteConnectionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteConnection")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1113,7 +1113,7 @@ pub fn delete_connection(c: Client, input: DeleteConnectionRequest) -> Result[De
 }
 
 /// Describes the details of a connection proposal generated at a partner's portal.
-pub fn describe_connection_proposal(c: Client, input: DescribeConnectionProposalRequest) -> Result[DescribeConnectionProposalResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_connection_proposal(c: Client, input: DescribeConnectionProposalRequest) -> Result[DescribeConnectionProposalResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeConnectionProposal")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.DescribeConnectionProposal"))
@@ -1129,7 +1129,7 @@ pub fn describe_connection_proposal(c: Client, input: DescribeConnectionProposal
 }
 
 /// Describes the current state of a Connection resource as specified by the identifier.
-pub fn get_connection(c: Client, input: GetConnectionRequest) -> Result[GetConnectionResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_connection(c: Client, input: GetConnectionRequest) -> Result[GetConnectionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetConnection")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.GetConnection"))
@@ -1145,7 +1145,7 @@ pub fn get_connection(c: Client, input: GetConnectionRequest) -> Result[GetConne
 }
 
 /// Describes a specific Environment
-pub fn get_environment(c: Client, input: GetEnvironmentRequest) -> Result[GetEnvironmentResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_environment(c: Client, input: GetEnvironmentRequest) -> Result[GetEnvironmentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetEnvironment")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.GetEnvironment"))
@@ -1161,7 +1161,7 @@ pub fn get_environment(c: Client, input: GetEnvironmentRequest) -> Result[GetEnv
 }
 
 /// Retrieves the status and results of a partner availability search started with StartPartnerAvailabilitySearch.
-pub fn get_partner_availability_search(c: Client, input: GetPartnerAvailabilitySearchRequest) -> Result[GetPartnerAvailabilitySearchResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_partner_availability_search(c: Client, input: GetPartnerAvailabilitySearchRequest) -> Result[GetPartnerAvailabilitySearchResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPartnerAvailabilitySearch")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.GetPartnerAvailabilitySearch"))
@@ -1177,7 +1177,7 @@ pub fn get_partner_availability_search(c: Client, input: GetPartnerAvailabilityS
 }
 
 /// Lists all AttachPoint options the caller has access to that are valid for the specified Environment.
-pub fn list_attach_points(c: Client, input: ListAttachPointsRequest) -> Result[ListAttachPointsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_attach_points(c: Client, input: ListAttachPointsRequest) -> Result[ListAttachPointsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListAttachPoints")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.ListAttachPoints"))
@@ -1193,7 +1193,7 @@ pub fn list_attach_points(c: Client, input: ListAttachPointsRequest) -> Result[L
 }
 
 /// Every page of `list_attach_points`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_attach_points_pages(c: Client, input: ListAttachPointsRequest, max_pages: usize) -> Result[List[ListAttachPointsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_attach_points_pages(c: Client, input: ListAttachPointsRequest, max_pages: usize) -> Result[List[ListAttachPointsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListAttachPointsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1216,7 +1216,7 @@ pub fn list_attach_points_pages(c: Client, input: ListAttachPointsRequest, max_p
 }
 
 /// Lists all connection objects to which the caller has access.
-pub fn list_connections(c: Client, input: ListConnectionsRequest) -> Result[ListConnectionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_connections(c: Client, input: ListConnectionsRequest) -> Result[ListConnectionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListConnections")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.ListConnections"))
@@ -1232,7 +1232,7 @@ pub fn list_connections(c: Client, input: ListConnectionsRequest) -> Result[List
 }
 
 /// Every page of `list_connections`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_connections_pages(c: Client, input: ListConnectionsRequest, max_pages: usize) -> Result[List[ListConnectionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_connections_pages(c: Client, input: ListConnectionsRequest, max_pages: usize) -> Result[List[ListConnectionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListConnectionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1255,7 +1255,7 @@ pub fn list_connections_pages(c: Client, input: ListConnectionsRequest, max_page
 }
 
 /// Provides the list of all Environment objects known to the service.
-pub fn list_environments(c: Client, input: ListEnvironmentsRequest) -> Result[ListEnvironmentsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_environments(c: Client, input: ListEnvironmentsRequest) -> Result[ListEnvironmentsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListEnvironments")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.ListEnvironments"))
@@ -1271,7 +1271,7 @@ pub fn list_environments(c: Client, input: ListEnvironmentsRequest) -> Result[Li
 }
 
 /// Every page of `list_environments`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_environments_pages(c: Client, input: ListEnvironmentsRequest, max_pages: usize) -> Result[List[ListEnvironmentsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_environments_pages(c: Client, input: ListEnvironmentsRequest, max_pages: usize) -> Result[List[ListEnvironmentsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListEnvironmentsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1294,7 +1294,7 @@ pub fn list_environments_pages(c: Client, input: ListEnvironmentsRequest, max_pa
 }
 
 /// Lists the partner availability searches that you started in the last 24 hours.
-pub fn list_partner_availability_searches(c: Client, input: ListPartnerAvailabilitySearchesRequest) -> Result[ListPartnerAvailabilitySearchesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_partner_availability_searches(c: Client, input: ListPartnerAvailabilitySearchesRequest) -> Result[ListPartnerAvailabilitySearchesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPartnerAvailabilitySearches")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.ListPartnerAvailabilitySearches"))
@@ -1310,7 +1310,7 @@ pub fn list_partner_availability_searches(c: Client, input: ListPartnerAvailabil
 }
 
 /// Every page of `list_partner_availability_searches`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_partner_availability_searches_pages(c: Client, input: ListPartnerAvailabilitySearchesRequest, max_pages: usize) -> Result[List[ListPartnerAvailabilitySearchesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_partner_availability_searches_pages(c: Client, input: ListPartnerAvailabilitySearchesRequest, max_pages: usize) -> Result[List[ListPartnerAvailabilitySearchesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPartnerAvailabilitySearchesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1333,7 +1333,7 @@ pub fn list_partner_availability_searches_pages(c: Client, input: ListPartnerAva
 }
 
 /// List all current tags on the specified resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.ListTagsForResource"))
@@ -1349,7 +1349,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Starts a search for Last Mile partners that can provide connectivity at the specified address.
-pub fn start_partner_availability_search(c: Client, input: StartPartnerAvailabilitySearchRequest) -> Result[StartPartnerAvailabilitySearchResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_partner_availability_search(c: Client, input: StartPartnerAvailabilitySearchRequest) -> Result[StartPartnerAvailabilitySearchResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartPartnerAvailabilitySearch")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1367,7 +1367,7 @@ pub fn start_partner_availability_search(c: Client, input: StartPartnerAvailabil
 }
 
 /// Add new tags to the specified resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.TagResource"))
@@ -1383,7 +1383,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes tags from the specified resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Interconnect.UntagResource"))
@@ -1399,7 +1399,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Modifies an existing connection.
-pub fn update_connection(c: Client, input: UpdateConnectionRequest) -> Result[UpdateConnectionResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_connection(c: Client, input: UpdateConnectionRequest) -> Result[UpdateConnectionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateConnection")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1416,7 +1416,7 @@ pub fn update_connection(c: Client, input: UpdateConnectionRequest) -> Result[Up
     Ok(jd_UpdateConnectionResponse(d, d.root))
 }
 
-fn wp0(v: GetConnectionResponse) -> Option[String] {
+private fn wp0(v: GetConnectionResponse) -> Option[String] {
     match v.connection {
         Some(x0) => {
             Some(x0.state.copy())
@@ -1425,7 +1425,7 @@ fn wp0(v: GetConnectionResponse) -> Option[String] {
     }
 }
 
-fn wp1(v: GetConnectionResponse) -> Option[String] {
+private fn wp1(v: GetConnectionResponse) -> Option[String] {
     match v.connection {
         Some(x0) => {
             Some(x0.state.copy())
@@ -1434,7 +1434,7 @@ fn wp1(v: GetConnectionResponse) -> Option[String] {
     }
 }
 
-fn wp2(v: GetConnectionResponse) -> Option[String] {
+private fn wp2(v: GetConnectionResponse) -> Option[String] {
     match v.connection {
         Some(x0) => {
             Some(x0.state.copy())
@@ -1444,7 +1444,7 @@ fn wp2(v: GetConnectionResponse) -> Option[String] {
 }
 
 /// Waits for ConnectionAvailable. Polls `get_connection` (30 to 120 s apart) for at most `max_wait_secs`.
-pub fn wait_connection_available(c: Client, input: GetConnectionRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_connection_available(c: Client, input: GetConnectionRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -1480,7 +1480,7 @@ pub fn wait_connection_available(c: Client, input: GetConnectionRequest, max_wai
     Err(client.Waiter(String.from("unreachable")))
 }
 
-fn wp3(v: GetConnectionResponse) -> Option[String] {
+private fn wp3(v: GetConnectionResponse) -> Option[String] {
     match v.connection {
         Some(x0) => {
             Some(x0.state.copy())
@@ -1490,7 +1490,7 @@ fn wp3(v: GetConnectionResponse) -> Option[String] {
 }
 
 /// Waits for ConnectionDeleted. Polls `get_connection` (30 to 120 s apart) for at most `max_wait_secs`.
-pub fn wait_connection_deleted(c: Client, input: GetConnectionRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_connection_deleted(c: Client, input: GetConnectionRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -1524,4 +1524,4 @@ pub fn wait_connection_deleted(c: Client, input: GetConnectionRequest, max_wait_
     Err(client.Waiter(String.from("unreachable")))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://interconnect-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://interconnect.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://interconnect-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://interconnect.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

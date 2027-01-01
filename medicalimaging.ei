@@ -16,459 +16,459 @@ import aws.partitions
 import aws.streaming
 
 /// A Medical Imaging client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Medical Imaging"), String.from("medical-imaging"), client.RestJson1, String.from("2023-07-19"), rules, String.from("AHIGatewayService"), false)))
 }
 
 /// Contains copiable Attributes structure and wraps information related to specific copy use cases.
-pub type MetadataCopies = { copiable_attributes: String }
+type MetadataCopies = { copiable_attributes: String }
 
 /// Copy source image set information.
-pub type CopySourceImageSetInformation = { latest_version_id: String, dicom_copies: Option[MetadataCopies] }
+type CopySourceImageSetInformation = { latest_version_id: String, dicom_copies: Option[MetadataCopies] }
 
 /// Copy the destination image set.
-pub type CopyDestinationImageSet = { image_set_id: String, latest_version_id: String }
+type CopyDestinationImageSet = { image_set_id: String, latest_version_id: String }
 
 /// Copy image set information.
-pub type CopyImageSetInformation = { source_image_set: CopySourceImageSetInformation, destination_image_set: Option[CopyDestinationImageSet] }
+type CopyImageSetInformation = { source_image_set: CopySourceImageSetInformation, destination_image_set: Option[CopyDestinationImageSet] }
 
-pub type CopyImageSetRequest = { datastore_id: String, source_image_set_id: String, copy_image_set_information: CopyImageSetInformation, force: Option[bool], promote_to_primary: Option[bool] }
+type CopyImageSetRequest = { datastore_id: String, source_image_set_id: String, copy_image_set_information: CopyImageSetInformation, force: Option[bool], promote_to_primary: Option[bool] }
 
 /// Copy source image set properties.
-pub type CopySourceImageSetProperties = { image_set_id: String, latest_version_id: String, image_set_state: Option[String], image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], image_set_arn: Option[String] }
+type CopySourceImageSetProperties = { image_set_id: String, latest_version_id: String, image_set_state: Option[String], image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], image_set_arn: Option[String] }
 
 /// Copy the image set properties of the destination image set.
-pub type CopyDestinationImageSetProperties = { image_set_id: String, latest_version_id: String, image_set_state: Option[String], image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], image_set_arn: Option[String] }
+type CopyDestinationImageSetProperties = { image_set_id: String, latest_version_id: String, image_set_state: Option[String], image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], image_set_arn: Option[String] }
 
-pub type CopyImageSetResponse = { datastore_id: String, source_image_set_properties: CopySourceImageSetProperties, destination_image_set_properties: CopyDestinationImageSetProperties }
+type CopyImageSetResponse = { datastore_id: String, source_image_set_properties: CopySourceImageSetProperties, destination_image_set_properties: CopyDestinationImageSetProperties }
 
-pub type CreateDatastoreRequest = { datastore_name: Option[String], client_token: String, tags: Option[Map[String, String]], kms_key_arn: Option[String], lambda_authorizer_arn: Option[String], lossless_storage_format: Option[String] }
+type CreateDatastoreRequest = { datastore_name: Option[String], client_token: String, tags: Option[Map[String, String]], kms_key_arn: Option[String], lambda_authorizer_arn: Option[String], lossless_storage_format: Option[String] }
 
-pub type CreateDatastoreResponse = { datastore_id: String, datastore_status: String }
+type CreateDatastoreResponse = { datastore_id: String, datastore_status: String }
 
-pub type DeleteDatastoreRequest = { datastore_id: String }
+type DeleteDatastoreRequest = { datastore_id: String }
 
-pub type DeleteDatastoreResponse = { datastore_id: String, datastore_status: String }
+type DeleteDatastoreResponse = { datastore_id: String, datastore_status: String }
 
-pub type DeleteImageSetRequest = { datastore_id: String, image_set_id: String }
+type DeleteImageSetRequest = { datastore_id: String, image_set_id: String }
 
-pub type DeleteImageSetResponse = { datastore_id: String, image_set_id: String, image_set_state: String, image_set_workflow_status: String }
+type DeleteImageSetResponse = { datastore_id: String, image_set_id: String, image_set_state: String, image_set_workflow_status: String }
 
-pub type GetDICOMImportJobRequest = { datastore_id: String, job_id: String }
+type GetDICOMImportJobRequest = { datastore_id: String, job_id: String }
 
 /// Maps DCM files to their metadata.
-pub type DicomMetadataMapping = { study_instance_uid: String, series_instance_uid: Option[String], metadata_file_path: String }
+type DicomMetadataMapping = { study_instance_uid: String, series_instance_uid: Option[String], metadata_file_path: String }
 
 /// The configuration parameters that are specific to DICOM JSON metadata import operations.
-pub type DicomJsonMetadataImportConfiguration = { dicom_metadata_mappings: List[DicomMetadataMapping] }
+type DicomJsonMetadataImportConfiguration = { dicom_metadata_mappings: List[DicomMetadataMapping] }
 
 /// The configuration options for different types of import operations.
-pub type ImportConfiguration = | ImportConfiguration_dicomJsonMetadataImportConfiguration(v: DicomJsonMetadataImportConfiguration) | ImportConfiguration_Unknown(name: String)
+type ImportConfiguration = | ImportConfiguration_dicomJsonMetadataImportConfiguration(v: DicomJsonMetadataImportConfiguration) | ImportConfiguration_Unknown(name: String)
 
 /// Properties of the import job.
-pub type DICOMImportJobProperties = { job_id: String, job_name: String, job_status: String, datastore_id: String, data_access_role_arn: String, ended_at: Option[time.Timestamp], submitted_at: Option[time.Timestamp], input_s3_uri: String, output_s3_uri: String, message: Option[String], import_configuration: Option[ImportConfiguration] }
+type DICOMImportJobProperties = { job_id: String, job_name: String, job_status: String, datastore_id: String, data_access_role_arn: String, ended_at: Option[time.Timestamp], submitted_at: Option[time.Timestamp], input_s3_uri: String, output_s3_uri: String, message: Option[String], import_configuration: Option[ImportConfiguration] }
 
-pub type GetDICOMImportJobResponse = { job_properties: DICOMImportJobProperties }
+type GetDICOMImportJobResponse = { job_properties: DICOMImportJobProperties }
 
-pub type GetDatastoreRequest = { datastore_id: String }
+type GetDatastoreRequest = { datastore_id: String }
 
 /// The properties associated with the data store.
-pub type DatastoreProperties = { datastore_id: String, datastore_name: String, datastore_status: String, kms_key_arn: Option[String], lambda_authorizer_arn: Option[String], lossless_storage_format: Option[String], datastore_arn: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp] }
+type DatastoreProperties = { datastore_id: String, datastore_name: String, datastore_status: String, kms_key_arn: Option[String], lambda_authorizer_arn: Option[String], lossless_storage_format: Option[String], datastore_arn: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp] }
 
-pub type GetDatastoreResponse = { datastore_properties: DatastoreProperties }
+type GetDatastoreResponse = { datastore_properties: DatastoreProperties }
 
 /// Information about the image frame (pixel data) identifier.
-pub type ImageFrameInformation = { image_frame_id: String }
+type ImageFrameInformation = { image_frame_id: String }
 
-pub type GetImageFrameRequest = { datastore_id: String, image_set_id: String, image_frame_information: ImageFrameInformation }
+type GetImageFrameRequest = { datastore_id: String, image_set_id: String, image_frame_information: ImageFrameInformation }
 
-pub type GetImageFrameResponse = { image_frame_blob: List[u8], content_type: Option[String] }
+type GetImageFrameResponse = { image_frame_blob: List[u8], content_type: Option[String] }
 
-pub type GetImageSetRequest = { datastore_id: String, image_set_id: String, version_id: Option[String] }
+type GetImageSetRequest = { datastore_id: String, image_set_id: String, version_id: Option[String] }
 
 /// Specifies the overrides used in image set modification calls to CopyImageSet and UpdateImageSetMetadata.
-pub type Overrides = { forced: Option[bool] }
+type Overrides = { forced: Option[bool] }
 
-pub type GetImageSetResponse = { datastore_id: String, image_set_id: String, version_id: String, image_set_state: String, image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], deleted_at: Option[time.Timestamp], message: Option[String], image_set_arn: Option[String], overrides: Option[Overrides], is_primary: Option[bool], last_accessed_at: Option[time.Timestamp], storage_tier: Option[String] }
+type GetImageSetResponse = { datastore_id: String, image_set_id: String, version_id: String, image_set_state: String, image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], deleted_at: Option[time.Timestamp], message: Option[String], image_set_arn: Option[String], overrides: Option[Overrides], is_primary: Option[bool], last_accessed_at: Option[time.Timestamp], storage_tier: Option[String] }
 
-pub type GetImageSetMetadataRequest = { datastore_id: String, image_set_id: String, version_id: Option[String] }
+type GetImageSetMetadataRequest = { datastore_id: String, image_set_id: String, version_id: Option[String] }
 
-pub type GetImageSetMetadataResponse = { image_set_metadata_blob: List[u8], content_type: Option[String], content_encoding: Option[String] }
+type GetImageSetMetadataResponse = { image_set_metadata_blob: List[u8], content_type: Option[String], content_encoding: Option[String] }
 
-pub type ListDICOMImportJobsRequest = { datastore_id: String, job_status: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListDICOMImportJobsRequest = { datastore_id: String, job_status: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Summary of import job.
-pub type DICOMImportJobSummary = { job_id: String, job_name: String, job_status: String, datastore_id: String, data_access_role_arn: Option[String], ended_at: Option[time.Timestamp], submitted_at: Option[time.Timestamp], message: Option[String] }
+type DICOMImportJobSummary = { job_id: String, job_name: String, job_status: String, datastore_id: String, data_access_role_arn: Option[String], ended_at: Option[time.Timestamp], submitted_at: Option[time.Timestamp], message: Option[String] }
 
-pub type ListDICOMImportJobsResponse = { job_summaries: List[DICOMImportJobSummary], next_token: Option[String] }
+type ListDICOMImportJobsResponse = { job_summaries: List[DICOMImportJobSummary], next_token: Option[String] }
 
-pub type ListDatastoresRequest = { datastore_status: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListDatastoresRequest = { datastore_status: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// List of summaries of data stores.
-pub type DatastoreSummary = { datastore_id: String, datastore_name: String, datastore_status: String, datastore_arn: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp] }
+type DatastoreSummary = { datastore_id: String, datastore_name: String, datastore_status: String, datastore_arn: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp] }
 
-pub type ListDatastoresResponse = { datastore_summaries: Option[List[DatastoreSummary]], next_token: Option[String] }
+type ListDatastoresResponse = { datastore_summaries: Option[List[DatastoreSummary]], next_token: Option[String] }
 
-pub type ListImageSetVersionsRequest = { datastore_id: String, image_set_id: String, next_token: Option[String], max_results: Option[i32] }
+type ListImageSetVersionsRequest = { datastore_id: String, image_set_id: String, next_token: Option[String], max_results: Option[i32] }
 
 /// The image set properties.
-pub type ImageSetProperties = { image_set_id: String, version_id: String, image_set_state: String, image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], deleted_at: Option[time.Timestamp], message: Option[String], overrides: Option[Overrides], is_primary: Option[bool] }
+type ImageSetProperties = { image_set_id: String, version_id: String, image_set_state: String, image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], deleted_at: Option[time.Timestamp], message: Option[String], overrides: Option[Overrides], is_primary: Option[bool] }
 
-pub type ListImageSetVersionsResponse = { image_set_properties_list: List[ImageSetProperties], next_token: Option[String] }
+type ListImageSetVersionsResponse = { image_set_properties_list: List[ImageSetProperties], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Map[String, String] }
+type ListTagsForResourceResponse = { tags: Map[String, String] }
 
 /// The aggregated structure to store DICOM study date and study time for search capabilities.
-pub type DICOMStudyDateAndTime = { dicom_study_date: String, dicom_study_time: Option[String] }
+type DICOMStudyDateAndTime = { dicom_study_date: String, dicom_study_time: Option[String] }
 
 /// The search input attribute value.
-pub type SearchByAttributeValue = | SearchByAttributeValue_DICOMPatientId(v: String) | SearchByAttributeValue_DICOMAccessionNumber(v: String) | SearchByAttributeValue_DICOMStudyId(v: String) | SearchByAttributeValue_DICOMStudyInstanceUID(v: String) | SearchByAttributeValue_DICOMSeriesInstanceUID(v: String) | SearchByAttributeValue_createdAt(v: time.Timestamp) | SearchByAttributeValue_updatedAt(v: time.Timestamp) | SearchByAttributeValue_DICOMStudyDateAndTime(v: DICOMStudyDateAndTime) | SearchByAttributeValue_isPrimary(v: bool) | SearchByAttributeValue_Unknown(name: String)
+type SearchByAttributeValue = | SearchByAttributeValue_DICOMPatientId(v: String) | SearchByAttributeValue_DICOMAccessionNumber(v: String) | SearchByAttributeValue_DICOMStudyId(v: String) | SearchByAttributeValue_DICOMStudyInstanceUID(v: String) | SearchByAttributeValue_DICOMSeriesInstanceUID(v: String) | SearchByAttributeValue_createdAt(v: time.Timestamp) | SearchByAttributeValue_updatedAt(v: time.Timestamp) | SearchByAttributeValue_DICOMStudyDateAndTime(v: DICOMStudyDateAndTime) | SearchByAttributeValue_isPrimary(v: bool) | SearchByAttributeValue_Unknown(name: String)
 
 /// The search filter.
-pub type SearchFilter = { values: List[SearchByAttributeValue], operator: String }
+type SearchFilter = { values: List[SearchByAttributeValue], operator: String }
 
 /// Sort search results.
-pub type Sort = { sort_order: String, sort_field: String }
+type Sort = { sort_order: String, sort_field: String }
 
 /// The search criteria.
-pub type SearchCriteria = { filters: Option[List[SearchFilter]], sort: Option[Sort] }
+type SearchCriteria = { filters: Option[List[SearchFilter]], sort: Option[Sort] }
 
-pub type SearchImageSetsRequest = { datastore_id: String, search_criteria: Option[SearchCriteria], max_results: Option[i32], next_token: Option[String] }
+type SearchImageSetsRequest = { datastore_id: String, search_criteria: Option[SearchCriteria], max_results: Option[i32], next_token: Option[String] }
 
 /// The DICOM attributes returned as a part of a response.
-pub type DICOMTags = { dicom_patient_id: Option[String], dicom_patient_name: Option[String], dicom_patient_birth_date: Option[String], dicom_patient_sex: Option[String], dicom_study_instance_uid: Option[String], dicom_study_id: Option[String], dicom_study_description: Option[String], dicom_number_of_study_related_series: i32, dicom_number_of_study_related_instances: i32, dicom_accession_number: Option[String], dicom_series_instance_uid: Option[String], dicom_series_modality: Option[String], dicom_series_body_part: Option[String], dicom_series_number: Option[i32], dicom_study_date: Option[String], dicom_study_time: Option[String] }
+type DICOMTags = { dicom_patient_id: Option[String], dicom_patient_name: Option[String], dicom_patient_birth_date: Option[String], dicom_patient_sex: Option[String], dicom_study_instance_uid: Option[String], dicom_study_id: Option[String], dicom_study_description: Option[String], dicom_number_of_study_related_series: i32, dicom_number_of_study_related_instances: i32, dicom_accession_number: Option[String], dicom_series_instance_uid: Option[String], dicom_series_modality: Option[String], dicom_series_body_part: Option[String], dicom_series_number: Option[i32], dicom_study_date: Option[String], dicom_study_time: Option[String] }
 
 /// Summary of the image set metadata.
-pub type ImageSetsMetadataSummary = { image_set_id: String, version: Option[i32], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], last_accessed_at: Option[time.Timestamp], storage_tier: Option[String], dicom_tags: Option[DICOMTags], is_primary: Option[bool] }
+type ImageSetsMetadataSummary = { image_set_id: String, version: Option[i32], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], last_accessed_at: Option[time.Timestamp], storage_tier: Option[String], dicom_tags: Option[DICOMTags], is_primary: Option[bool] }
 
-pub type SearchImageSetsResponse = { image_sets_metadata_summaries: List[ImageSetsMetadataSummary], sort: Option[Sort], next_token: Option[String] }
+type SearchImageSetsResponse = { image_sets_metadata_summaries: List[ImageSetsMetadataSummary], sort: Option[Sort], next_token: Option[String] }
 
-pub type StartDICOMImportJobRequest = { job_name: Option[String], data_access_role_arn: String, client_token: String, datastore_id: String, input_s3_uri: String, output_s3_uri: String, input_owner_account_id: Option[String], import_configuration: Option[ImportConfiguration] }
+type StartDICOMImportJobRequest = { job_name: Option[String], data_access_role_arn: String, client_token: String, datastore_id: String, input_s3_uri: String, output_s3_uri: String, input_owner_account_id: Option[String], import_configuration: Option[ImportConfiguration] }
 
-pub type StartDICOMImportJobResponse = { datastore_id: String, job_id: String, job_status: String, submitted_at: time.Timestamp }
+type StartDICOMImportJobResponse = { datastore_id: String, job_id: String, job_status: String, submitted_at: time.Timestamp }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
 /// The object containing removableAttributes and updatableAttributes.
-pub type DICOMUpdates = { removable_attributes: Option[List[u8]], updatable_attributes: Option[List[u8]] }
+type DICOMUpdates = { removable_attributes: Option[List[u8]], updatable_attributes: Option[List[u8]] }
 
 /// Contains DICOMUpdates.
-pub type MetadataUpdates = | MetadataUpdates_DICOMUpdates(v: DICOMUpdates) | MetadataUpdates_revertToVersionId(v: String) | MetadataUpdates_Unknown(name: String)
+type MetadataUpdates = | MetadataUpdates_DICOMUpdates(v: DICOMUpdates) | MetadataUpdates_revertToVersionId(v: String) | MetadataUpdates_Unknown(name: String)
 
-pub type UpdateImageSetMetadataRequest = { datastore_id: String, image_set_id: String, latest_version_id: String, force: Option[bool], include_study_image_sets: Option[bool], update_image_set_metadata_updates: MetadataUpdates }
+type UpdateImageSetMetadataRequest = { datastore_id: String, image_set_id: String, latest_version_id: String, force: Option[bool], include_study_image_sets: Option[bool], update_image_set_metadata_updates: MetadataUpdates }
 
-pub type UpdateImageSetMetadataResponse = { datastore_id: String, image_set_id: String, latest_version_id: String, image_set_state: String, image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], message: Option[String] }
+type UpdateImageSetMetadataResponse = { datastore_id: String, image_set_id: String, latest_version_id: String, image_set_state: String, image_set_workflow_status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], message: Option[String] }
 
 /// A MetadataCopies with its required members, the others unset.
-pub fn new_metadata_copies(copiable_attributes: String) -> MetadataCopies { MetadataCopies(copiable_attributes) }
+fn new_metadata_copies(copiable_attributes: String) -> MetadataCopies { MetadataCopies(copiable_attributes) }
 
-fn zero_MetadataCopies() -> MetadataCopies { MetadataCopies(String.from("")) }
+private fn zero_MetadataCopies() -> MetadataCopies { MetadataCopies(String.from("")) }
 
 /// A CopySourceImageSetInformation with its required members, the others unset.
-pub fn new_copy_source_image_set_information(latest_version_id: String) -> CopySourceImageSetInformation { CopySourceImageSetInformation(latest_version_id, None) }
+fn new_copy_source_image_set_information(latest_version_id: String) -> CopySourceImageSetInformation { CopySourceImageSetInformation(latest_version_id, None) }
 
-fn zero_CopySourceImageSetInformation() -> CopySourceImageSetInformation { CopySourceImageSetInformation(String.from(""), None) }
+private fn zero_CopySourceImageSetInformation() -> CopySourceImageSetInformation { CopySourceImageSetInformation(String.from(""), None) }
 
 /// A CopyDestinationImageSet with its required members, the others unset.
-pub fn new_copy_destination_image_set(image_set_id: String, latest_version_id: String) -> CopyDestinationImageSet { CopyDestinationImageSet(image_set_id, latest_version_id) }
+fn new_copy_destination_image_set(image_set_id: String, latest_version_id: String) -> CopyDestinationImageSet { CopyDestinationImageSet(image_set_id, latest_version_id) }
 
-fn zero_CopyDestinationImageSet() -> CopyDestinationImageSet { CopyDestinationImageSet(String.from(""), String.from("")) }
+private fn zero_CopyDestinationImageSet() -> CopyDestinationImageSet { CopyDestinationImageSet(String.from(""), String.from("")) }
 
 /// A CopyImageSetInformation with its required members, the others unset.
-pub fn new_copy_image_set_information(source_image_set: CopySourceImageSetInformation) -> CopyImageSetInformation { CopyImageSetInformation(source_image_set, None) }
+fn new_copy_image_set_information(source_image_set: CopySourceImageSetInformation) -> CopyImageSetInformation { CopyImageSetInformation(source_image_set, None) }
 
-fn zero_CopyImageSetInformation() -> CopyImageSetInformation { CopyImageSetInformation(zero_CopySourceImageSetInformation(), None) }
+private fn zero_CopyImageSetInformation() -> CopyImageSetInformation { CopyImageSetInformation(zero_CopySourceImageSetInformation(), None) }
 
 /// A CopyImageSetRequest with its required members, the others unset.
-pub fn new_copy_image_set_request(datastore_id: String, source_image_set_id: String, copy_image_set_information: CopyImageSetInformation) -> CopyImageSetRequest { CopyImageSetRequest(datastore_id, source_image_set_id, copy_image_set_information, None, None) }
+fn new_copy_image_set_request(datastore_id: String, source_image_set_id: String, copy_image_set_information: CopyImageSetInformation) -> CopyImageSetRequest { CopyImageSetRequest(datastore_id, source_image_set_id, copy_image_set_information, None, None) }
 
-fn zero_CopyImageSetRequest() -> CopyImageSetRequest { CopyImageSetRequest(String.from(""), String.from(""), zero_CopyImageSetInformation(), None, None) }
+private fn zero_CopyImageSetRequest() -> CopyImageSetRequest { CopyImageSetRequest(String.from(""), String.from(""), zero_CopyImageSetInformation(), None, None) }
 
 /// A CopySourceImageSetProperties with its required members, the others unset.
-pub fn new_copy_source_image_set_properties(image_set_id: String, latest_version_id: String) -> CopySourceImageSetProperties { CopySourceImageSetProperties(image_set_id, latest_version_id, None, None, None, None, None) }
+fn new_copy_source_image_set_properties(image_set_id: String, latest_version_id: String) -> CopySourceImageSetProperties { CopySourceImageSetProperties(image_set_id, latest_version_id, None, None, None, None, None) }
 
-fn zero_CopySourceImageSetProperties() -> CopySourceImageSetProperties { CopySourceImageSetProperties(String.from(""), String.from(""), None, None, None, None, None) }
+private fn zero_CopySourceImageSetProperties() -> CopySourceImageSetProperties { CopySourceImageSetProperties(String.from(""), String.from(""), None, None, None, None, None) }
 
 /// A CopyDestinationImageSetProperties with its required members, the others unset.
-pub fn new_copy_destination_image_set_properties(image_set_id: String, latest_version_id: String) -> CopyDestinationImageSetProperties { CopyDestinationImageSetProperties(image_set_id, latest_version_id, None, None, None, None, None) }
+fn new_copy_destination_image_set_properties(image_set_id: String, latest_version_id: String) -> CopyDestinationImageSetProperties { CopyDestinationImageSetProperties(image_set_id, latest_version_id, None, None, None, None, None) }
 
-fn zero_CopyDestinationImageSetProperties() -> CopyDestinationImageSetProperties { CopyDestinationImageSetProperties(String.from(""), String.from(""), None, None, None, None, None) }
+private fn zero_CopyDestinationImageSetProperties() -> CopyDestinationImageSetProperties { CopyDestinationImageSetProperties(String.from(""), String.from(""), None, None, None, None, None) }
 
 /// A CopyImageSetResponse with its required members, the others unset.
-pub fn new_copy_image_set_response(datastore_id: String, source_image_set_properties: CopySourceImageSetProperties, destination_image_set_properties: CopyDestinationImageSetProperties) -> CopyImageSetResponse { CopyImageSetResponse(datastore_id, source_image_set_properties, destination_image_set_properties) }
+fn new_copy_image_set_response(datastore_id: String, source_image_set_properties: CopySourceImageSetProperties, destination_image_set_properties: CopyDestinationImageSetProperties) -> CopyImageSetResponse { CopyImageSetResponse(datastore_id, source_image_set_properties, destination_image_set_properties) }
 
-fn zero_CopyImageSetResponse() -> CopyImageSetResponse { CopyImageSetResponse(String.from(""), zero_CopySourceImageSetProperties(), zero_CopyDestinationImageSetProperties()) }
+private fn zero_CopyImageSetResponse() -> CopyImageSetResponse { CopyImageSetResponse(String.from(""), zero_CopySourceImageSetProperties(), zero_CopyDestinationImageSetProperties()) }
 
 /// A CreateDatastoreRequest with its required members, the others unset.
-pub fn new_create_datastore_request(client_token: String) -> CreateDatastoreRequest { CreateDatastoreRequest(None, client_token, None, None, None, None) }
+fn new_create_datastore_request(client_token: String) -> CreateDatastoreRequest { CreateDatastoreRequest(None, client_token, None, None, None, None) }
 
-fn zero_CreateDatastoreRequest() -> CreateDatastoreRequest { CreateDatastoreRequest(None, String.from(""), None, None, None, None) }
+private fn zero_CreateDatastoreRequest() -> CreateDatastoreRequest { CreateDatastoreRequest(None, String.from(""), None, None, None, None) }
 
 /// A CreateDatastoreResponse with its required members, the others unset.
-pub fn new_create_datastore_response(datastore_id: String, datastore_status: String) -> CreateDatastoreResponse { CreateDatastoreResponse(datastore_id, datastore_status) }
+fn new_create_datastore_response(datastore_id: String, datastore_status: String) -> CreateDatastoreResponse { CreateDatastoreResponse(datastore_id, datastore_status) }
 
-fn zero_CreateDatastoreResponse() -> CreateDatastoreResponse { CreateDatastoreResponse(String.from(""), String.from("")) }
+private fn zero_CreateDatastoreResponse() -> CreateDatastoreResponse { CreateDatastoreResponse(String.from(""), String.from("")) }
 
 /// A DeleteDatastoreRequest with its required members, the others unset.
-pub fn new_delete_datastore_request(datastore_id: String) -> DeleteDatastoreRequest { DeleteDatastoreRequest(datastore_id) }
+fn new_delete_datastore_request(datastore_id: String) -> DeleteDatastoreRequest { DeleteDatastoreRequest(datastore_id) }
 
-fn zero_DeleteDatastoreRequest() -> DeleteDatastoreRequest { DeleteDatastoreRequest(String.from("")) }
+private fn zero_DeleteDatastoreRequest() -> DeleteDatastoreRequest { DeleteDatastoreRequest(String.from("")) }
 
 /// A DeleteDatastoreResponse with its required members, the others unset.
-pub fn new_delete_datastore_response(datastore_id: String, datastore_status: String) -> DeleteDatastoreResponse { DeleteDatastoreResponse(datastore_id, datastore_status) }
+fn new_delete_datastore_response(datastore_id: String, datastore_status: String) -> DeleteDatastoreResponse { DeleteDatastoreResponse(datastore_id, datastore_status) }
 
-fn zero_DeleteDatastoreResponse() -> DeleteDatastoreResponse { DeleteDatastoreResponse(String.from(""), String.from("")) }
+private fn zero_DeleteDatastoreResponse() -> DeleteDatastoreResponse { DeleteDatastoreResponse(String.from(""), String.from("")) }
 
 /// A DeleteImageSetRequest with its required members, the others unset.
-pub fn new_delete_image_set_request(datastore_id: String, image_set_id: String) -> DeleteImageSetRequest { DeleteImageSetRequest(datastore_id, image_set_id) }
+fn new_delete_image_set_request(datastore_id: String, image_set_id: String) -> DeleteImageSetRequest { DeleteImageSetRequest(datastore_id, image_set_id) }
 
-fn zero_DeleteImageSetRequest() -> DeleteImageSetRequest { DeleteImageSetRequest(String.from(""), String.from("")) }
+private fn zero_DeleteImageSetRequest() -> DeleteImageSetRequest { DeleteImageSetRequest(String.from(""), String.from("")) }
 
 /// A DeleteImageSetResponse with its required members, the others unset.
-pub fn new_delete_image_set_response(datastore_id: String, image_set_id: String, image_set_state: String, image_set_workflow_status: String) -> DeleteImageSetResponse { DeleteImageSetResponse(datastore_id, image_set_id, image_set_state, image_set_workflow_status) }
+fn new_delete_image_set_response(datastore_id: String, image_set_id: String, image_set_state: String, image_set_workflow_status: String) -> DeleteImageSetResponse { DeleteImageSetResponse(datastore_id, image_set_id, image_set_state, image_set_workflow_status) }
 
-fn zero_DeleteImageSetResponse() -> DeleteImageSetResponse { DeleteImageSetResponse(String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_DeleteImageSetResponse() -> DeleteImageSetResponse { DeleteImageSetResponse(String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A GetDICOMImportJobRequest with its required members, the others unset.
-pub fn new_get_dicom_import_job_request(datastore_id: String, job_id: String) -> GetDICOMImportJobRequest { GetDICOMImportJobRequest(datastore_id, job_id) }
+fn new_get_dicom_import_job_request(datastore_id: String, job_id: String) -> GetDICOMImportJobRequest { GetDICOMImportJobRequest(datastore_id, job_id) }
 
-fn zero_GetDICOMImportJobRequest() -> GetDICOMImportJobRequest { GetDICOMImportJobRequest(String.from(""), String.from("")) }
+private fn zero_GetDICOMImportJobRequest() -> GetDICOMImportJobRequest { GetDICOMImportJobRequest(String.from(""), String.from("")) }
 
 /// A DicomMetadataMapping with its required members, the others unset.
-pub fn new_dicom_metadata_mapping(study_instance_uid: String, metadata_file_path: String) -> DicomMetadataMapping { DicomMetadataMapping(study_instance_uid, None, metadata_file_path) }
+fn new_dicom_metadata_mapping(study_instance_uid: String, metadata_file_path: String) -> DicomMetadataMapping { DicomMetadataMapping(study_instance_uid, None, metadata_file_path) }
 
-fn zero_DicomMetadataMapping() -> DicomMetadataMapping { DicomMetadataMapping(String.from(""), None, String.from("")) }
+private fn zero_DicomMetadataMapping() -> DicomMetadataMapping { DicomMetadataMapping(String.from(""), None, String.from("")) }
 
 /// A DicomJsonMetadataImportConfiguration with its required members, the others unset.
-pub fn new_dicom_json_metadata_import_configuration() -> DicomJsonMetadataImportConfiguration { DicomJsonMetadataImportConfiguration(List.new()) }
+fn new_dicom_json_metadata_import_configuration() -> DicomJsonMetadataImportConfiguration { DicomJsonMetadataImportConfiguration(List.new()) }
 
-fn zero_DicomJsonMetadataImportConfiguration() -> DicomJsonMetadataImportConfiguration { DicomJsonMetadataImportConfiguration(List.new()) }
+private fn zero_DicomJsonMetadataImportConfiguration() -> DicomJsonMetadataImportConfiguration { DicomJsonMetadataImportConfiguration(List.new()) }
 
 /// A DICOMImportJobProperties with its required members, the others unset.
-pub fn new_dicom_import_job_properties(job_id: String, job_name: String, job_status: String, datastore_id: String, data_access_role_arn: String, input_s3_uri: String, output_s3_uri: String) -> DICOMImportJobProperties { DICOMImportJobProperties(job_id, job_name, job_status, datastore_id, data_access_role_arn, None, None, input_s3_uri, output_s3_uri, None, None) }
+fn new_dicom_import_job_properties(job_id: String, job_name: String, job_status: String, datastore_id: String, data_access_role_arn: String, input_s3_uri: String, output_s3_uri: String) -> DICOMImportJobProperties { DICOMImportJobProperties(job_id, job_name, job_status, datastore_id, data_access_role_arn, None, None, input_s3_uri, output_s3_uri, None, None) }
 
-fn zero_DICOMImportJobProperties() -> DICOMImportJobProperties { DICOMImportJobProperties(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, String.from(""), String.from(""), None, None) }
+private fn zero_DICOMImportJobProperties() -> DICOMImportJobProperties { DICOMImportJobProperties(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, String.from(""), String.from(""), None, None) }
 
 /// A GetDICOMImportJobResponse with its required members, the others unset.
-pub fn new_get_dicom_import_job_response(job_properties: DICOMImportJobProperties) -> GetDICOMImportJobResponse { GetDICOMImportJobResponse(job_properties) }
+fn new_get_dicom_import_job_response(job_properties: DICOMImportJobProperties) -> GetDICOMImportJobResponse { GetDICOMImportJobResponse(job_properties) }
 
-fn zero_GetDICOMImportJobResponse() -> GetDICOMImportJobResponse { GetDICOMImportJobResponse(zero_DICOMImportJobProperties()) }
+private fn zero_GetDICOMImportJobResponse() -> GetDICOMImportJobResponse { GetDICOMImportJobResponse(zero_DICOMImportJobProperties()) }
 
 /// A GetDatastoreRequest with its required members, the others unset.
-pub fn new_get_datastore_request(datastore_id: String) -> GetDatastoreRequest { GetDatastoreRequest(datastore_id) }
+fn new_get_datastore_request(datastore_id: String) -> GetDatastoreRequest { GetDatastoreRequest(datastore_id) }
 
-fn zero_GetDatastoreRequest() -> GetDatastoreRequest { GetDatastoreRequest(String.from("")) }
+private fn zero_GetDatastoreRequest() -> GetDatastoreRequest { GetDatastoreRequest(String.from("")) }
 
 /// A DatastoreProperties with its required members, the others unset.
-pub fn new_datastore_properties(datastore_id: String, datastore_name: String, datastore_status: String) -> DatastoreProperties { DatastoreProperties(datastore_id, datastore_name, datastore_status, None, None, None, None, None, None) }
+fn new_datastore_properties(datastore_id: String, datastore_name: String, datastore_status: String) -> DatastoreProperties { DatastoreProperties(datastore_id, datastore_name, datastore_status, None, None, None, None, None, None) }
 
-fn zero_DatastoreProperties() -> DatastoreProperties { DatastoreProperties(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None) }
+private fn zero_DatastoreProperties() -> DatastoreProperties { DatastoreProperties(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None) }
 
 /// A GetDatastoreResponse with its required members, the others unset.
-pub fn new_get_datastore_response(datastore_properties: DatastoreProperties) -> GetDatastoreResponse { GetDatastoreResponse(datastore_properties) }
+fn new_get_datastore_response(datastore_properties: DatastoreProperties) -> GetDatastoreResponse { GetDatastoreResponse(datastore_properties) }
 
-fn zero_GetDatastoreResponse() -> GetDatastoreResponse { GetDatastoreResponse(zero_DatastoreProperties()) }
+private fn zero_GetDatastoreResponse() -> GetDatastoreResponse { GetDatastoreResponse(zero_DatastoreProperties()) }
 
 /// A ImageFrameInformation with its required members, the others unset.
-pub fn new_image_frame_information(image_frame_id: String) -> ImageFrameInformation { ImageFrameInformation(image_frame_id) }
+fn new_image_frame_information(image_frame_id: String) -> ImageFrameInformation { ImageFrameInformation(image_frame_id) }
 
-fn zero_ImageFrameInformation() -> ImageFrameInformation { ImageFrameInformation(String.from("")) }
+private fn zero_ImageFrameInformation() -> ImageFrameInformation { ImageFrameInformation(String.from("")) }
 
 /// A GetImageFrameRequest with its required members, the others unset.
-pub fn new_get_image_frame_request(datastore_id: String, image_set_id: String, image_frame_information: ImageFrameInformation) -> GetImageFrameRequest { GetImageFrameRequest(datastore_id, image_set_id, image_frame_information) }
+fn new_get_image_frame_request(datastore_id: String, image_set_id: String, image_frame_information: ImageFrameInformation) -> GetImageFrameRequest { GetImageFrameRequest(datastore_id, image_set_id, image_frame_information) }
 
-fn zero_GetImageFrameRequest() -> GetImageFrameRequest { GetImageFrameRequest(String.from(""), String.from(""), zero_ImageFrameInformation()) }
+private fn zero_GetImageFrameRequest() -> GetImageFrameRequest { GetImageFrameRequest(String.from(""), String.from(""), zero_ImageFrameInformation()) }
 
 /// A GetImageFrameResponse with its required members, the others unset.
-pub fn new_get_image_frame_response(image_frame_blob: List[u8]) -> GetImageFrameResponse { GetImageFrameResponse(image_frame_blob, None) }
+fn new_get_image_frame_response(image_frame_blob: List[u8]) -> GetImageFrameResponse { GetImageFrameResponse(image_frame_blob, None) }
 
-fn zero_GetImageFrameResponse() -> GetImageFrameResponse { GetImageFrameResponse(List.new(), None) }
+private fn zero_GetImageFrameResponse() -> GetImageFrameResponse { GetImageFrameResponse(List.new(), None) }
 
 /// A GetImageSetRequest with its required members, the others unset.
-pub fn new_get_image_set_request(datastore_id: String, image_set_id: String) -> GetImageSetRequest { GetImageSetRequest(datastore_id, image_set_id, None) }
+fn new_get_image_set_request(datastore_id: String, image_set_id: String) -> GetImageSetRequest { GetImageSetRequest(datastore_id, image_set_id, None) }
 
-fn zero_GetImageSetRequest() -> GetImageSetRequest { GetImageSetRequest(String.from(""), String.from(""), None) }
+private fn zero_GetImageSetRequest() -> GetImageSetRequest { GetImageSetRequest(String.from(""), String.from(""), None) }
 
 /// A Overrides with its required members, the others unset.
-pub fn new_overrides() -> Overrides { Overrides(None) }
+fn new_overrides() -> Overrides { Overrides(None) }
 
-fn zero_Overrides() -> Overrides { Overrides(None) }
+private fn zero_Overrides() -> Overrides { Overrides(None) }
 
 /// A GetImageSetResponse with its required members, the others unset.
-pub fn new_get_image_set_response(datastore_id: String, image_set_id: String, version_id: String, image_set_state: String) -> GetImageSetResponse { GetImageSetResponse(datastore_id, image_set_id, version_id, image_set_state, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_image_set_response(datastore_id: String, image_set_id: String, version_id: String, image_set_state: String) -> GetImageSetResponse { GetImageSetResponse(datastore_id, image_set_id, version_id, image_set_state, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetImageSetResponse() -> GetImageSetResponse { GetImageSetResponse(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetImageSetResponse() -> GetImageSetResponse { GetImageSetResponse(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetImageSetMetadataRequest with its required members, the others unset.
-pub fn new_get_image_set_metadata_request(datastore_id: String, image_set_id: String) -> GetImageSetMetadataRequest { GetImageSetMetadataRequest(datastore_id, image_set_id, None) }
+fn new_get_image_set_metadata_request(datastore_id: String, image_set_id: String) -> GetImageSetMetadataRequest { GetImageSetMetadataRequest(datastore_id, image_set_id, None) }
 
-fn zero_GetImageSetMetadataRequest() -> GetImageSetMetadataRequest { GetImageSetMetadataRequest(String.from(""), String.from(""), None) }
+private fn zero_GetImageSetMetadataRequest() -> GetImageSetMetadataRequest { GetImageSetMetadataRequest(String.from(""), String.from(""), None) }
 
 /// A GetImageSetMetadataResponse with its required members, the others unset.
-pub fn new_get_image_set_metadata_response(image_set_metadata_blob: List[u8]) -> GetImageSetMetadataResponse { GetImageSetMetadataResponse(image_set_metadata_blob, None, None) }
+fn new_get_image_set_metadata_response(image_set_metadata_blob: List[u8]) -> GetImageSetMetadataResponse { GetImageSetMetadataResponse(image_set_metadata_blob, None, None) }
 
-fn zero_GetImageSetMetadataResponse() -> GetImageSetMetadataResponse { GetImageSetMetadataResponse(List.new(), None, None) }
+private fn zero_GetImageSetMetadataResponse() -> GetImageSetMetadataResponse { GetImageSetMetadataResponse(List.new(), None, None) }
 
 /// A ListDICOMImportJobsRequest with its required members, the others unset.
-pub fn new_list_dicom_import_jobs_request(datastore_id: String) -> ListDICOMImportJobsRequest { ListDICOMImportJobsRequest(datastore_id, None, None, None) }
+fn new_list_dicom_import_jobs_request(datastore_id: String) -> ListDICOMImportJobsRequest { ListDICOMImportJobsRequest(datastore_id, None, None, None) }
 
-fn zero_ListDICOMImportJobsRequest() -> ListDICOMImportJobsRequest { ListDICOMImportJobsRequest(String.from(""), None, None, None) }
+private fn zero_ListDICOMImportJobsRequest() -> ListDICOMImportJobsRequest { ListDICOMImportJobsRequest(String.from(""), None, None, None) }
 
 /// A DICOMImportJobSummary with its required members, the others unset.
-pub fn new_dicom_import_job_summary(job_id: String, job_name: String, job_status: String, datastore_id: String) -> DICOMImportJobSummary { DICOMImportJobSummary(job_id, job_name, job_status, datastore_id, None, None, None, None) }
+fn new_dicom_import_job_summary(job_id: String, job_name: String, job_status: String, datastore_id: String) -> DICOMImportJobSummary { DICOMImportJobSummary(job_id, job_name, job_status, datastore_id, None, None, None, None) }
 
-fn zero_DICOMImportJobSummary() -> DICOMImportJobSummary { DICOMImportJobSummary(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None) }
+private fn zero_DICOMImportJobSummary() -> DICOMImportJobSummary { DICOMImportJobSummary(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None) }
 
 /// A ListDICOMImportJobsResponse with its required members, the others unset.
-pub fn new_list_dicom_import_jobs_response() -> ListDICOMImportJobsResponse { ListDICOMImportJobsResponse(List.new(), None) }
+fn new_list_dicom_import_jobs_response() -> ListDICOMImportJobsResponse { ListDICOMImportJobsResponse(List.new(), None) }
 
-fn zero_ListDICOMImportJobsResponse() -> ListDICOMImportJobsResponse { ListDICOMImportJobsResponse(List.new(), None) }
+private fn zero_ListDICOMImportJobsResponse() -> ListDICOMImportJobsResponse { ListDICOMImportJobsResponse(List.new(), None) }
 
 /// A ListDatastoresRequest with its required members, the others unset.
-pub fn new_list_datastores_request() -> ListDatastoresRequest { ListDatastoresRequest(None, None, None) }
+fn new_list_datastores_request() -> ListDatastoresRequest { ListDatastoresRequest(None, None, None) }
 
-fn zero_ListDatastoresRequest() -> ListDatastoresRequest { ListDatastoresRequest(None, None, None) }
+private fn zero_ListDatastoresRequest() -> ListDatastoresRequest { ListDatastoresRequest(None, None, None) }
 
 /// A DatastoreSummary with its required members, the others unset.
-pub fn new_datastore_summary(datastore_id: String, datastore_name: String, datastore_status: String) -> DatastoreSummary { DatastoreSummary(datastore_id, datastore_name, datastore_status, None, None, None) }
+fn new_datastore_summary(datastore_id: String, datastore_name: String, datastore_status: String) -> DatastoreSummary { DatastoreSummary(datastore_id, datastore_name, datastore_status, None, None, None) }
 
-fn zero_DatastoreSummary() -> DatastoreSummary { DatastoreSummary(String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_DatastoreSummary() -> DatastoreSummary { DatastoreSummary(String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A ListDatastoresResponse with its required members, the others unset.
-pub fn new_list_datastores_response() -> ListDatastoresResponse { ListDatastoresResponse(None, None) }
+fn new_list_datastores_response() -> ListDatastoresResponse { ListDatastoresResponse(None, None) }
 
-fn zero_ListDatastoresResponse() -> ListDatastoresResponse { ListDatastoresResponse(None, None) }
+private fn zero_ListDatastoresResponse() -> ListDatastoresResponse { ListDatastoresResponse(None, None) }
 
 /// A ListImageSetVersionsRequest with its required members, the others unset.
-pub fn new_list_image_set_versions_request(datastore_id: String, image_set_id: String) -> ListImageSetVersionsRequest { ListImageSetVersionsRequest(datastore_id, image_set_id, None, None) }
+fn new_list_image_set_versions_request(datastore_id: String, image_set_id: String) -> ListImageSetVersionsRequest { ListImageSetVersionsRequest(datastore_id, image_set_id, None, None) }
 
-fn zero_ListImageSetVersionsRequest() -> ListImageSetVersionsRequest { ListImageSetVersionsRequest(String.from(""), String.from(""), None, None) }
+private fn zero_ListImageSetVersionsRequest() -> ListImageSetVersionsRequest { ListImageSetVersionsRequest(String.from(""), String.from(""), None, None) }
 
 /// A ImageSetProperties with its required members, the others unset.
-pub fn new_image_set_properties(image_set_id: String, version_id: String, image_set_state: String) -> ImageSetProperties { ImageSetProperties(image_set_id, version_id, image_set_state, None, None, None, None, None, None, None) }
+fn new_image_set_properties(image_set_id: String, version_id: String, image_set_state: String) -> ImageSetProperties { ImageSetProperties(image_set_id, version_id, image_set_state, None, None, None, None, None, None, None) }
 
-fn zero_ImageSetProperties() -> ImageSetProperties { ImageSetProperties(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None) }
+private fn zero_ImageSetProperties() -> ImageSetProperties { ImageSetProperties(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None) }
 
 /// A ListImageSetVersionsResponse with its required members, the others unset.
-pub fn new_list_image_set_versions_response() -> ListImageSetVersionsResponse { ListImageSetVersionsResponse(List.new(), None) }
+fn new_list_image_set_versions_response() -> ListImageSetVersionsResponse { ListImageSetVersionsResponse(List.new(), None) }
 
-fn zero_ListImageSetVersionsResponse() -> ListImageSetVersionsResponse { ListImageSetVersionsResponse(List.new(), None) }
+private fn zero_ListImageSetVersionsResponse() -> ListImageSetVersionsResponse { ListImageSetVersionsResponse(List.new(), None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(Map.deterministic()) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(Map.deterministic()) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(Map.deterministic()) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(Map.deterministic()) }
 
 /// A DICOMStudyDateAndTime with its required members, the others unset.
-pub fn new_dicom_study_date_and_time(dicom_study_date: String) -> DICOMStudyDateAndTime { DICOMStudyDateAndTime(dicom_study_date, None) }
+fn new_dicom_study_date_and_time(dicom_study_date: String) -> DICOMStudyDateAndTime { DICOMStudyDateAndTime(dicom_study_date, None) }
 
-fn zero_DICOMStudyDateAndTime() -> DICOMStudyDateAndTime { DICOMStudyDateAndTime(String.from(""), None) }
+private fn zero_DICOMStudyDateAndTime() -> DICOMStudyDateAndTime { DICOMStudyDateAndTime(String.from(""), None) }
 
 /// A SearchFilter with its required members, the others unset.
-pub fn new_search_filter(operator: String) -> SearchFilter { SearchFilter(List.new(), operator) }
+fn new_search_filter(operator: String) -> SearchFilter { SearchFilter(List.new(), operator) }
 
-fn zero_SearchFilter() -> SearchFilter { SearchFilter(List.new(), String.from("")) }
+private fn zero_SearchFilter() -> SearchFilter { SearchFilter(List.new(), String.from("")) }
 
 /// A Sort with its required members, the others unset.
-pub fn new_sort(sort_order: String, sort_field: String) -> Sort { Sort(sort_order, sort_field) }
+fn new_sort(sort_order: String, sort_field: String) -> Sort { Sort(sort_order, sort_field) }
 
-fn zero_Sort() -> Sort { Sort(String.from(""), String.from("")) }
+private fn zero_Sort() -> Sort { Sort(String.from(""), String.from("")) }
 
 /// A SearchCriteria with its required members, the others unset.
-pub fn new_search_criteria() -> SearchCriteria { SearchCriteria(None, None) }
+fn new_search_criteria() -> SearchCriteria { SearchCriteria(None, None) }
 
-fn zero_SearchCriteria() -> SearchCriteria { SearchCriteria(None, None) }
+private fn zero_SearchCriteria() -> SearchCriteria { SearchCriteria(None, None) }
 
 /// A SearchImageSetsRequest with its required members, the others unset.
-pub fn new_search_image_sets_request(datastore_id: String) -> SearchImageSetsRequest { SearchImageSetsRequest(datastore_id, None, None, None) }
+fn new_search_image_sets_request(datastore_id: String) -> SearchImageSetsRequest { SearchImageSetsRequest(datastore_id, None, None, None) }
 
-fn zero_SearchImageSetsRequest() -> SearchImageSetsRequest { SearchImageSetsRequest(String.from(""), None, None, None) }
+private fn zero_SearchImageSetsRequest() -> SearchImageSetsRequest { SearchImageSetsRequest(String.from(""), None, None, None) }
 
 /// A DICOMTags with its required members, the others unset.
-pub fn new_dicom_tags() -> DICOMTags { DICOMTags(None, None, None, None, None, None, None, 0, 0, None, None, None, None, None, None, None) }
+fn new_dicom_tags() -> DICOMTags { DICOMTags(None, None, None, None, None, None, None, 0, 0, None, None, None, None, None, None, None) }
 
-fn zero_DICOMTags() -> DICOMTags { DICOMTags(None, None, None, None, None, None, None, 0, 0, None, None, None, None, None, None, None) }
+private fn zero_DICOMTags() -> DICOMTags { DICOMTags(None, None, None, None, None, None, None, 0, 0, None, None, None, None, None, None, None) }
 
 /// A ImageSetsMetadataSummary with its required members, the others unset.
-pub fn new_image_sets_metadata_summary(image_set_id: String) -> ImageSetsMetadataSummary { ImageSetsMetadataSummary(image_set_id, None, None, None, None, None, None, None) }
+fn new_image_sets_metadata_summary(image_set_id: String) -> ImageSetsMetadataSummary { ImageSetsMetadataSummary(image_set_id, None, None, None, None, None, None, None) }
 
-fn zero_ImageSetsMetadataSummary() -> ImageSetsMetadataSummary { ImageSetsMetadataSummary(String.from(""), None, None, None, None, None, None, None) }
+private fn zero_ImageSetsMetadataSummary() -> ImageSetsMetadataSummary { ImageSetsMetadataSummary(String.from(""), None, None, None, None, None, None, None) }
 
 /// A SearchImageSetsResponse with its required members, the others unset.
-pub fn new_search_image_sets_response() -> SearchImageSetsResponse { SearchImageSetsResponse(List.new(), None, None) }
+fn new_search_image_sets_response() -> SearchImageSetsResponse { SearchImageSetsResponse(List.new(), None, None) }
 
-fn zero_SearchImageSetsResponse() -> SearchImageSetsResponse { SearchImageSetsResponse(List.new(), None, None) }
+private fn zero_SearchImageSetsResponse() -> SearchImageSetsResponse { SearchImageSetsResponse(List.new(), None, None) }
 
 /// A StartDICOMImportJobRequest with its required members, the others unset.
-pub fn new_start_dicom_import_job_request(data_access_role_arn: String, client_token: String, datastore_id: String, input_s3_uri: String, output_s3_uri: String) -> StartDICOMImportJobRequest { StartDICOMImportJobRequest(None, data_access_role_arn, client_token, datastore_id, input_s3_uri, output_s3_uri, None, None) }
+fn new_start_dicom_import_job_request(data_access_role_arn: String, client_token: String, datastore_id: String, input_s3_uri: String, output_s3_uri: String) -> StartDICOMImportJobRequest { StartDICOMImportJobRequest(None, data_access_role_arn, client_token, datastore_id, input_s3_uri, output_s3_uri, None, None) }
 
-fn zero_StartDICOMImportJobRequest() -> StartDICOMImportJobRequest { StartDICOMImportJobRequest(None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_StartDICOMImportJobRequest() -> StartDICOMImportJobRequest { StartDICOMImportJobRequest(None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A StartDICOMImportJobResponse with its required members, the others unset.
-pub fn new_start_dicom_import_job_response(datastore_id: String, job_id: String, job_status: String, submitted_at: time.Timestamp) -> StartDICOMImportJobResponse { StartDICOMImportJobResponse(datastore_id, job_id, job_status, submitted_at) }
+fn new_start_dicom_import_job_response(datastore_id: String, job_id: String, job_status: String, submitted_at: time.Timestamp) -> StartDICOMImportJobResponse { StartDICOMImportJobResponse(datastore_id, job_id, job_status, submitted_at) }
 
-fn zero_StartDICOMImportJobResponse() -> StartDICOMImportJobResponse { StartDICOMImportJobResponse(String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_StartDICOMImportJobResponse() -> StartDICOMImportJobResponse { StartDICOMImportJobResponse(String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A DICOMUpdates with its required members, the others unset.
-pub fn new_dicom_updates() -> DICOMUpdates { DICOMUpdates(None, None) }
+fn new_dicom_updates() -> DICOMUpdates { DICOMUpdates(None, None) }
 
-fn zero_DICOMUpdates() -> DICOMUpdates { DICOMUpdates(None, None) }
+private fn zero_DICOMUpdates() -> DICOMUpdates { DICOMUpdates(None, None) }
 
 /// A UpdateImageSetMetadataRequest with its required members, the others unset.
-pub fn new_update_image_set_metadata_request(datastore_id: String, image_set_id: String, latest_version_id: String, update_image_set_metadata_updates: MetadataUpdates) -> UpdateImageSetMetadataRequest { UpdateImageSetMetadataRequest(datastore_id, image_set_id, latest_version_id, None, None, update_image_set_metadata_updates) }
+fn new_update_image_set_metadata_request(datastore_id: String, image_set_id: String, latest_version_id: String, update_image_set_metadata_updates: MetadataUpdates) -> UpdateImageSetMetadataRequest { UpdateImageSetMetadataRequest(datastore_id, image_set_id, latest_version_id, None, None, update_image_set_metadata_updates) }
 
-fn zero_UpdateImageSetMetadataRequest() -> UpdateImageSetMetadataRequest { UpdateImageSetMetadataRequest(String.from(""), String.from(""), String.from(""), None, None, MetadataUpdates_Unknown(String.from(""))) }
+private fn zero_UpdateImageSetMetadataRequest() -> UpdateImageSetMetadataRequest { UpdateImageSetMetadataRequest(String.from(""), String.from(""), String.from(""), None, None, MetadataUpdates_Unknown(String.from(""))) }
 
 /// A UpdateImageSetMetadataResponse with its required members, the others unset.
-pub fn new_update_image_set_metadata_response(datastore_id: String, image_set_id: String, latest_version_id: String, image_set_state: String) -> UpdateImageSetMetadataResponse { UpdateImageSetMetadataResponse(datastore_id, image_set_id, latest_version_id, image_set_state, None, None, None, None) }
+fn new_update_image_set_metadata_response(datastore_id: String, image_set_id: String, latest_version_id: String, image_set_state: String) -> UpdateImageSetMetadataResponse { UpdateImageSetMetadataResponse(datastore_id, image_set_id, latest_version_id, image_set_state, None, None, None, None) }
 
-fn zero_UpdateImageSetMetadataResponse() -> UpdateImageSetMetadataResponse { UpdateImageSetMetadataResponse(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None) }
+private fn zero_UpdateImageSetMetadataResponse() -> UpdateImageSetMetadataResponse { UpdateImageSetMetadataResponse(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None) }
 
-fn js_MetadataCopies(inout w: json.Writer, v: MetadataCopies) {
+private fn js_MetadataCopies(inout w: json.Writer, v: MetadataCopies) {
     w.begin_object()
     w.key(sys.lit("copiableAttributes"))
     w.string(v.copiable_attributes.bytes())
     w.end_object()
 }
 
-fn js_CopySourceImageSetInformation(inout w: json.Writer, v: CopySourceImageSetInformation) {
+private fn js_CopySourceImageSetInformation(inout w: json.Writer, v: CopySourceImageSetInformation) {
     w.begin_object()
     w.key(sys.lit("latestVersionId"))
     w.string(v.latest_version_id.bytes())
@@ -482,7 +482,7 @@ fn js_CopySourceImageSetInformation(inout w: json.Writer, v: CopySourceImageSetI
     w.end_object()
 }
 
-fn js_CopyDestinationImageSet(inout w: json.Writer, v: CopyDestinationImageSet) {
+private fn js_CopyDestinationImageSet(inout w: json.Writer, v: CopyDestinationImageSet) {
     w.begin_object()
     w.key(sys.lit("imageSetId"))
     w.string(v.image_set_id.bytes())
@@ -491,7 +491,7 @@ fn js_CopyDestinationImageSet(inout w: json.Writer, v: CopyDestinationImageSet) 
     w.end_object()
 }
 
-fn js_CopyImageSetInformation(inout w: json.Writer, v: CopyImageSetInformation) {
+private fn js_CopyImageSetInformation(inout w: json.Writer, v: CopyImageSetInformation) {
     w.begin_object()
     w.key(sys.lit("sourceImageSet"))
     js_CopySourceImageSetInformation(inout w, v.source_image_set)
@@ -505,12 +505,12 @@ fn js_CopyImageSetInformation(inout w: json.Writer, v: CopyImageSetInformation) 
     w.end_object()
 }
 
-fn js_CopyImageSetRequest(inout w: json.Writer, v: CopyImageSetRequest) {
+private fn js_CopyImageSetRequest(inout w: json.Writer, v: CopyImageSetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CopySourceImageSetProperties(d: json.Doc, id: u32) -> CopySourceImageSetProperties {
+private fn jd_CopySourceImageSetProperties(d: json.Doc, id: u32) -> CopySourceImageSetProperties {
     CopySourceImageSetProperties(
         match codec.member(d, id, "imageSetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "latestVersionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -522,7 +522,7 @@ fn jd_CopySourceImageSetProperties(d: json.Doc, id: u32) -> CopySourceImageSetPr
     )
 }
 
-fn jd_CopyDestinationImageSetProperties(d: json.Doc, id: u32) -> CopyDestinationImageSetProperties {
+private fn jd_CopyDestinationImageSetProperties(d: json.Doc, id: u32) -> CopyDestinationImageSetProperties {
     CopyDestinationImageSetProperties(
         match codec.member(d, id, "imageSetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "latestVersionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -534,7 +534,7 @@ fn jd_CopyDestinationImageSetProperties(d: json.Doc, id: u32) -> CopyDestination
     )
 }
 
-fn jd_CopyImageSetResponse(d: json.Doc, id: u32) -> CopyImageSetResponse {
+private fn jd_CopyImageSetResponse(d: json.Doc, id: u32) -> CopyImageSetResponse {
     CopyImageSetResponse(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "sourceImageSetProperties") { Some(n) => jd_CopySourceImageSetProperties(d, n), None => zero_CopySourceImageSetProperties() },
@@ -542,7 +542,7 @@ fn jd_CopyImageSetResponse(d: json.Doc, id: u32) -> CopyImageSetResponse {
     )
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -551,7 +551,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -563,7 +563,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateDatastoreRequest(inout w: json.Writer, v: CreateDatastoreRequest) {
+private fn js_CreateDatastoreRequest(inout w: json.Writer, v: CreateDatastoreRequest) {
     w.begin_object()
     match v.datastore_name {
         Some(x) => {
@@ -605,31 +605,31 @@ fn js_CreateDatastoreRequest(inout w: json.Writer, v: CreateDatastoreRequest) {
     w.end_object()
 }
 
-fn jd_CreateDatastoreResponse(d: json.Doc, id: u32) -> CreateDatastoreResponse {
+private fn jd_CreateDatastoreResponse(d: json.Doc, id: u32) -> CreateDatastoreResponse {
     CreateDatastoreResponse(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "datastoreStatus") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DeleteDatastoreRequest(inout w: json.Writer, v: DeleteDatastoreRequest) {
+private fn js_DeleteDatastoreRequest(inout w: json.Writer, v: DeleteDatastoreRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteDatastoreResponse(d: json.Doc, id: u32) -> DeleteDatastoreResponse {
+private fn jd_DeleteDatastoreResponse(d: json.Doc, id: u32) -> DeleteDatastoreResponse {
     DeleteDatastoreResponse(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "datastoreStatus") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DeleteImageSetRequest(inout w: json.Writer, v: DeleteImageSetRequest) {
+private fn js_DeleteImageSetRequest(inout w: json.Writer, v: DeleteImageSetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteImageSetResponse(d: json.Doc, id: u32) -> DeleteImageSetResponse {
+private fn jd_DeleteImageSetResponse(d: json.Doc, id: u32) -> DeleteImageSetResponse {
     DeleteImageSetResponse(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "imageSetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -638,12 +638,12 @@ fn jd_DeleteImageSetResponse(d: json.Doc, id: u32) -> DeleteImageSetResponse {
     )
 }
 
-fn js_GetDICOMImportJobRequest(inout w: json.Writer, v: GetDICOMImportJobRequest) {
+private fn js_GetDICOMImportJobRequest(inout w: json.Writer, v: GetDICOMImportJobRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DicomMetadataMapping(inout w: json.Writer, v: DicomMetadataMapping) {
+private fn js_DicomMetadataMapping(inout w: json.Writer, v: DicomMetadataMapping) {
     w.begin_object()
     w.key(sys.lit("studyInstanceUID"))
     w.string(v.study_instance_uid.bytes())
@@ -659,7 +659,7 @@ fn js_DicomMetadataMapping(inout w: json.Writer, v: DicomMetadataMapping) {
     w.end_object()
 }
 
-fn jd_DicomMetadataMapping(d: json.Doc, id: u32) -> DicomMetadataMapping {
+private fn jd_DicomMetadataMapping(d: json.Doc, id: u32) -> DicomMetadataMapping {
     DicomMetadataMapping(
         match codec.member(d, id, "studyInstanceUID") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "seriesInstanceUID") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -667,7 +667,7 @@ fn jd_DicomMetadataMapping(d: json.Doc, id: u32) -> DicomMetadataMapping {
     )
 }
 
-fn js_CDicomMetadataMappings(inout w: json.Writer, v: List[DicomMetadataMapping]) {
+private fn js_CDicomMetadataMappings(inout w: json.Writer, v: List[DicomMetadataMapping]) {
     w.begin_array()
     for x in v {
         js_DicomMetadataMapping(inout w, x)
@@ -675,7 +675,7 @@ fn js_CDicomMetadataMappings(inout w: json.Writer, v: List[DicomMetadataMapping]
     w.end_array()
 }
 
-fn jd_CDicomMetadataMappings(d: json.Doc, id: u32) -> List[DicomMetadataMapping] {
+private fn jd_CDicomMetadataMappings(d: json.Doc, id: u32) -> List[DicomMetadataMapping] {
     let mut out: List[DicomMetadataMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -684,20 +684,20 @@ fn jd_CDicomMetadataMappings(d: json.Doc, id: u32) -> List[DicomMetadataMapping]
     out
 }
 
-fn js_DicomJsonMetadataImportConfiguration(inout w: json.Writer, v: DicomJsonMetadataImportConfiguration) {
+private fn js_DicomJsonMetadataImportConfiguration(inout w: json.Writer, v: DicomJsonMetadataImportConfiguration) {
     w.begin_object()
     w.key(sys.lit("dicomMetadataMappings"))
     js_CDicomMetadataMappings(inout w, v.dicom_metadata_mappings)
     w.end_object()
 }
 
-fn jd_DicomJsonMetadataImportConfiguration(d: json.Doc, id: u32) -> DicomJsonMetadataImportConfiguration {
+private fn jd_DicomJsonMetadataImportConfiguration(d: json.Doc, id: u32) -> DicomJsonMetadataImportConfiguration {
     DicomJsonMetadataImportConfiguration(
         match codec.member(d, id, "dicomMetadataMappings") { Some(n) => jd_CDicomMetadataMappings(d, n), None => List.new() }
     )
 }
 
-fn js_ImportConfiguration(inout w: json.Writer, v: ImportConfiguration) {
+private fn js_ImportConfiguration(inout w: json.Writer, v: ImportConfiguration) {
     w.begin_object()
     match v {
         ImportConfiguration_dicomJsonMetadataImportConfiguration(x) => {
@@ -709,7 +709,7 @@ fn js_ImportConfiguration(inout w: json.Writer, v: ImportConfiguration) {
     w.end_object()
 }
 
-fn jd_ImportConfiguration(d: json.Doc, id: u32) -> ImportConfiguration {
+private fn jd_ImportConfiguration(d: json.Doc, id: u32) -> ImportConfiguration {
     match codec.member(d, id, "dicomJsonMetadataImportConfiguration") {
         Some(n) => return ImportConfiguration_dicomJsonMetadataImportConfiguration(jd_DicomJsonMetadataImportConfiguration(d, n))
         None => {}
@@ -723,7 +723,7 @@ fn jd_ImportConfiguration(d: json.Doc, id: u32) -> ImportConfiguration {
     ImportConfiguration_Unknown(String.from(""))
 }
 
-fn jd_DICOMImportJobProperties(d: json.Doc, id: u32) -> DICOMImportJobProperties {
+private fn jd_DICOMImportJobProperties(d: json.Doc, id: u32) -> DICOMImportJobProperties {
     DICOMImportJobProperties(
         match codec.member(d, id, "jobId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -739,18 +739,18 @@ fn jd_DICOMImportJobProperties(d: json.Doc, id: u32) -> DICOMImportJobProperties
     )
 }
 
-fn jd_GetDICOMImportJobResponse(d: json.Doc, id: u32) -> GetDICOMImportJobResponse {
+private fn jd_GetDICOMImportJobResponse(d: json.Doc, id: u32) -> GetDICOMImportJobResponse {
     GetDICOMImportJobResponse(
         match codec.member(d, id, "jobProperties") { Some(n) => jd_DICOMImportJobProperties(d, n), None => zero_DICOMImportJobProperties() }
     )
 }
 
-fn js_GetDatastoreRequest(inout w: json.Writer, v: GetDatastoreRequest) {
+private fn js_GetDatastoreRequest(inout w: json.Writer, v: GetDatastoreRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DatastoreProperties(d: json.Doc, id: u32) -> DatastoreProperties {
+private fn jd_DatastoreProperties(d: json.Doc, id: u32) -> DatastoreProperties {
     DatastoreProperties(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "datastoreName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -764,43 +764,43 @@ fn jd_DatastoreProperties(d: json.Doc, id: u32) -> DatastoreProperties {
     )
 }
 
-fn jd_GetDatastoreResponse(d: json.Doc, id: u32) -> GetDatastoreResponse {
+private fn jd_GetDatastoreResponse(d: json.Doc, id: u32) -> GetDatastoreResponse {
     GetDatastoreResponse(
         match codec.member(d, id, "datastoreProperties") { Some(n) => jd_DatastoreProperties(d, n), None => zero_DatastoreProperties() }
     )
 }
 
-fn js_ImageFrameInformation(inout w: json.Writer, v: ImageFrameInformation) {
+private fn js_ImageFrameInformation(inout w: json.Writer, v: ImageFrameInformation) {
     w.begin_object()
     w.key(sys.lit("imageFrameId"))
     w.string(v.image_frame_id.bytes())
     w.end_object()
 }
 
-fn js_GetImageFrameRequest(inout w: json.Writer, v: GetImageFrameRequest) {
+private fn js_GetImageFrameRequest(inout w: json.Writer, v: GetImageFrameRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetImageFrameResponse(d: json.Doc, id: u32) -> GetImageFrameResponse {
+private fn jd_GetImageFrameResponse(d: json.Doc, id: u32) -> GetImageFrameResponse {
     GetImageFrameResponse(
         match codec.member(d, id, "imageFrameBlob") { Some(n) => codec.j_blob(d, n), None => List.new() },
         match codec.member(d, id, "contentType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetImageSetRequest(inout w: json.Writer, v: GetImageSetRequest) {
+private fn js_GetImageSetRequest(inout w: json.Writer, v: GetImageSetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Overrides(d: json.Doc, id: u32) -> Overrides {
+private fn jd_Overrides(d: json.Doc, id: u32) -> Overrides {
     Overrides(
         match codec.member(d, id, "forced") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn jd_GetImageSetResponse(d: json.Doc, id: u32) -> GetImageSetResponse {
+private fn jd_GetImageSetResponse(d: json.Doc, id: u32) -> GetImageSetResponse {
     GetImageSetResponse(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "imageSetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -819,12 +819,12 @@ fn jd_GetImageSetResponse(d: json.Doc, id: u32) -> GetImageSetResponse {
     )
 }
 
-fn js_GetImageSetMetadataRequest(inout w: json.Writer, v: GetImageSetMetadataRequest) {
+private fn js_GetImageSetMetadataRequest(inout w: json.Writer, v: GetImageSetMetadataRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetImageSetMetadataResponse(d: json.Doc, id: u32) -> GetImageSetMetadataResponse {
+private fn jd_GetImageSetMetadataResponse(d: json.Doc, id: u32) -> GetImageSetMetadataResponse {
     GetImageSetMetadataResponse(
         match codec.member(d, id, "imageSetMetadataBlob") { Some(n) => codec.j_blob(d, n), None => List.new() },
         match codec.member(d, id, "contentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -832,12 +832,12 @@ fn jd_GetImageSetMetadataResponse(d: json.Doc, id: u32) -> GetImageSetMetadataRe
     )
 }
 
-fn js_ListDICOMImportJobsRequest(inout w: json.Writer, v: ListDICOMImportJobsRequest) {
+private fn js_ListDICOMImportJobsRequest(inout w: json.Writer, v: ListDICOMImportJobsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DICOMImportJobSummary(d: json.Doc, id: u32) -> DICOMImportJobSummary {
+private fn jd_DICOMImportJobSummary(d: json.Doc, id: u32) -> DICOMImportJobSummary {
     DICOMImportJobSummary(
         match codec.member(d, id, "jobId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -850,7 +850,7 @@ fn jd_DICOMImportJobSummary(d: json.Doc, id: u32) -> DICOMImportJobSummary {
     )
 }
 
-fn jd_CDICOMImportJobSummaries(d: json.Doc, id: u32) -> List[DICOMImportJobSummary] {
+private fn jd_CDICOMImportJobSummaries(d: json.Doc, id: u32) -> List[DICOMImportJobSummary] {
     let mut out: List[DICOMImportJobSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -859,19 +859,19 @@ fn jd_CDICOMImportJobSummaries(d: json.Doc, id: u32) -> List[DICOMImportJobSumma
     out
 }
 
-fn jd_ListDICOMImportJobsResponse(d: json.Doc, id: u32) -> ListDICOMImportJobsResponse {
+private fn jd_ListDICOMImportJobsResponse(d: json.Doc, id: u32) -> ListDICOMImportJobsResponse {
     ListDICOMImportJobsResponse(
         match codec.member(d, id, "jobSummaries") { Some(n) => jd_CDICOMImportJobSummaries(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListDatastoresRequest(inout w: json.Writer, v: ListDatastoresRequest) {
+private fn js_ListDatastoresRequest(inout w: json.Writer, v: ListDatastoresRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DatastoreSummary(d: json.Doc, id: u32) -> DatastoreSummary {
+private fn jd_DatastoreSummary(d: json.Doc, id: u32) -> DatastoreSummary {
     DatastoreSummary(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "datastoreName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -882,7 +882,7 @@ fn jd_DatastoreSummary(d: json.Doc, id: u32) -> DatastoreSummary {
     )
 }
 
-fn jd_CDatastoreSummaries(d: json.Doc, id: u32) -> List[DatastoreSummary] {
+private fn jd_CDatastoreSummaries(d: json.Doc, id: u32) -> List[DatastoreSummary] {
     let mut out: List[DatastoreSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -891,19 +891,19 @@ fn jd_CDatastoreSummaries(d: json.Doc, id: u32) -> List[DatastoreSummary] {
     out
 }
 
-fn jd_ListDatastoresResponse(d: json.Doc, id: u32) -> ListDatastoresResponse {
+private fn jd_ListDatastoresResponse(d: json.Doc, id: u32) -> ListDatastoresResponse {
     ListDatastoresResponse(
         match codec.member(d, id, "datastoreSummaries") { Some(n) => Some(jd_CDatastoreSummaries(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListImageSetVersionsRequest(inout w: json.Writer, v: ListImageSetVersionsRequest) {
+private fn js_ListImageSetVersionsRequest(inout w: json.Writer, v: ListImageSetVersionsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ImageSetProperties(d: json.Doc, id: u32) -> ImageSetProperties {
+private fn jd_ImageSetProperties(d: json.Doc, id: u32) -> ImageSetProperties {
     ImageSetProperties(
         match codec.member(d, id, "imageSetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "versionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -918,7 +918,7 @@ fn jd_ImageSetProperties(d: json.Doc, id: u32) -> ImageSetProperties {
     )
 }
 
-fn jd_CImageSetPropertiesList(d: json.Doc, id: u32) -> List[ImageSetProperties] {
+private fn jd_CImageSetPropertiesList(d: json.Doc, id: u32) -> List[ImageSetProperties] {
     let mut out: List[ImageSetProperties] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -927,25 +927,25 @@ fn jd_CImageSetPropertiesList(d: json.Doc, id: u32) -> List[ImageSetProperties] 
     out
 }
 
-fn jd_ListImageSetVersionsResponse(d: json.Doc, id: u32) -> ListImageSetVersionsResponse {
+private fn jd_ListImageSetVersionsResponse(d: json.Doc, id: u32) -> ListImageSetVersionsResponse {
     ListImageSetVersionsResponse(
         match codec.member(d, id, "imageSetPropertiesList") { Some(n) => jd_CImageSetPropertiesList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => jd_CTagMap(d, n), None => Map.deterministic() }
     )
 }
 
-fn js_DICOMStudyDateAndTime(inout w: json.Writer, v: DICOMStudyDateAndTime) {
+private fn js_DICOMStudyDateAndTime(inout w: json.Writer, v: DICOMStudyDateAndTime) {
     w.begin_object()
     w.key(sys.lit("DICOMStudyDate"))
     w.string(v.dicom_study_date.bytes())
@@ -959,7 +959,7 @@ fn js_DICOMStudyDateAndTime(inout w: json.Writer, v: DICOMStudyDateAndTime) {
     w.end_object()
 }
 
-fn js_SearchByAttributeValue(inout w: json.Writer, v: SearchByAttributeValue) {
+private fn js_SearchByAttributeValue(inout w: json.Writer, v: SearchByAttributeValue) {
     w.begin_object()
     match v {
         SearchByAttributeValue_DICOMPatientId(x) => {
@@ -1003,7 +1003,7 @@ fn js_SearchByAttributeValue(inout w: json.Writer, v: SearchByAttributeValue) {
     w.end_object()
 }
 
-fn js_CSearchByAttributeValues(inout w: json.Writer, v: List[SearchByAttributeValue]) {
+private fn js_CSearchByAttributeValues(inout w: json.Writer, v: List[SearchByAttributeValue]) {
     w.begin_array()
     for x in v {
         js_SearchByAttributeValue(inout w, x)
@@ -1011,7 +1011,7 @@ fn js_CSearchByAttributeValues(inout w: json.Writer, v: List[SearchByAttributeVa
     w.end_array()
 }
 
-fn js_SearchFilter(inout w: json.Writer, v: SearchFilter) {
+private fn js_SearchFilter(inout w: json.Writer, v: SearchFilter) {
     w.begin_object()
     w.key(sys.lit("values"))
     js_CSearchByAttributeValues(inout w, v.values)
@@ -1020,7 +1020,7 @@ fn js_SearchFilter(inout w: json.Writer, v: SearchFilter) {
     w.end_object()
 }
 
-fn js_CSearchFilters(inout w: json.Writer, v: List[SearchFilter]) {
+private fn js_CSearchFilters(inout w: json.Writer, v: List[SearchFilter]) {
     w.begin_array()
     for x in v {
         js_SearchFilter(inout w, x)
@@ -1028,7 +1028,7 @@ fn js_CSearchFilters(inout w: json.Writer, v: List[SearchFilter]) {
     w.end_array()
 }
 
-fn js_Sort(inout w: json.Writer, v: Sort) {
+private fn js_Sort(inout w: json.Writer, v: Sort) {
     w.begin_object()
     w.key(sys.lit("sortOrder"))
     w.string(v.sort_order.bytes())
@@ -1037,14 +1037,14 @@ fn js_Sort(inout w: json.Writer, v: Sort) {
     w.end_object()
 }
 
-fn jd_Sort(d: json.Doc, id: u32) -> Sort {
+private fn jd_Sort(d: json.Doc, id: u32) -> Sort {
     Sort(
         match codec.member(d, id, "sortOrder") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "sortField") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_SearchCriteria(inout w: json.Writer, v: SearchCriteria) {
+private fn js_SearchCriteria(inout w: json.Writer, v: SearchCriteria) {
     w.begin_object()
     match v.filters {
         Some(x) => {
@@ -1063,12 +1063,12 @@ fn js_SearchCriteria(inout w: json.Writer, v: SearchCriteria) {
     w.end_object()
 }
 
-fn js_SearchImageSetsRequest(inout w: json.Writer, v: SearchImageSetsRequest) {
+private fn js_SearchImageSetsRequest(inout w: json.Writer, v: SearchImageSetsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DICOMTags(d: json.Doc, id: u32) -> DICOMTags {
+private fn jd_DICOMTags(d: json.Doc, id: u32) -> DICOMTags {
     DICOMTags(
         match codec.member(d, id, "DICOMPatientId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "DICOMPatientName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1089,7 +1089,7 @@ fn jd_DICOMTags(d: json.Doc, id: u32) -> DICOMTags {
     )
 }
 
-fn jd_ImageSetsMetadataSummary(d: json.Doc, id: u32) -> ImageSetsMetadataSummary {
+private fn jd_ImageSetsMetadataSummary(d: json.Doc, id: u32) -> ImageSetsMetadataSummary {
     ImageSetsMetadataSummary(
         match codec.member(d, id, "imageSetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "version") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1102,7 +1102,7 @@ fn jd_ImageSetsMetadataSummary(d: json.Doc, id: u32) -> ImageSetsMetadataSummary
     )
 }
 
-fn jd_CImageSetsMetadataSummaries(d: json.Doc, id: u32) -> List[ImageSetsMetadataSummary] {
+private fn jd_CImageSetsMetadataSummaries(d: json.Doc, id: u32) -> List[ImageSetsMetadataSummary] {
     let mut out: List[ImageSetsMetadataSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1111,7 +1111,7 @@ fn jd_CImageSetsMetadataSummaries(d: json.Doc, id: u32) -> List[ImageSetsMetadat
     out
 }
 
-fn jd_SearchImageSetsResponse(d: json.Doc, id: u32) -> SearchImageSetsResponse {
+private fn jd_SearchImageSetsResponse(d: json.Doc, id: u32) -> SearchImageSetsResponse {
     SearchImageSetsResponse(
         match codec.member(d, id, "imageSetsMetadataSummaries") { Some(n) => jd_CImageSetsMetadataSummaries(d, n), None => List.new() },
         match codec.member(d, id, "sort") { Some(n) => Some(jd_Sort(d, n)), None => None },
@@ -1119,7 +1119,7 @@ fn jd_SearchImageSetsResponse(d: json.Doc, id: u32) -> SearchImageSetsResponse {
     )
 }
 
-fn js_StartDICOMImportJobRequest(inout w: json.Writer, v: StartDICOMImportJobRequest) {
+private fn js_StartDICOMImportJobRequest(inout w: json.Writer, v: StartDICOMImportJobRequest) {
     w.begin_object()
     match v.job_name {
         Some(x) => {
@@ -1153,7 +1153,7 @@ fn js_StartDICOMImportJobRequest(inout w: json.Writer, v: StartDICOMImportJobReq
     w.end_object()
 }
 
-fn jd_StartDICOMImportJobResponse(d: json.Doc, id: u32) -> StartDICOMImportJobResponse {
+private fn jd_StartDICOMImportJobResponse(d: json.Doc, id: u32) -> StartDICOMImportJobResponse {
     StartDICOMImportJobResponse(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1162,20 +1162,20 @@ fn jd_StartDICOMImportJobResponse(d: json.Doc, id: u32) -> StartDICOMImportJobRe
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1183,18 +1183,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_DICOMUpdates(inout w: json.Writer, v: DICOMUpdates) {
+private fn js_DICOMUpdates(inout w: json.Writer, v: DICOMUpdates) {
     w.begin_object()
     match v.removable_attributes {
         Some(x) => {
@@ -1213,7 +1213,7 @@ fn js_DICOMUpdates(inout w: json.Writer, v: DICOMUpdates) {
     w.end_object()
 }
 
-fn js_MetadataUpdates(inout w: json.Writer, v: MetadataUpdates) {
+private fn js_MetadataUpdates(inout w: json.Writer, v: MetadataUpdates) {
     w.begin_object()
     match v {
         MetadataUpdates_DICOMUpdates(x) => {
@@ -1229,12 +1229,12 @@ fn js_MetadataUpdates(inout w: json.Writer, v: MetadataUpdates) {
     w.end_object()
 }
 
-fn js_UpdateImageSetMetadataRequest(inout w: json.Writer, v: UpdateImageSetMetadataRequest) {
+private fn js_UpdateImageSetMetadataRequest(inout w: json.Writer, v: UpdateImageSetMetadataRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UpdateImageSetMetadataResponse(d: json.Doc, id: u32) -> UpdateImageSetMetadataResponse {
+private fn jd_UpdateImageSetMetadataResponse(d: json.Doc, id: u32) -> UpdateImageSetMetadataResponse {
     UpdateImageSetMetadataResponse(
         match codec.member(d, id, "datastoreId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "imageSetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1248,7 +1248,7 @@ fn jd_UpdateImageSetMetadataResponse(d: json.Doc, id: u32) -> UpdateImageSetMeta
 }
 
 /// Copy an image set.
-pub fn copy_image_set(c: Client, input: CopyImageSetRequest) -> Result[CopyImageSetResponse, client.Error] uses net, io, clock, threads, fs {
+fn copy_image_set(c: Client, input: CopyImageSetRequest) -> Result[CopyImageSetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CopyImageSet")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1283,7 +1283,7 @@ pub fn copy_image_set(c: Client, input: CopyImageSetRequest) -> Result[CopyImage
 }
 
 /// Create a data store.
-pub fn create_datastore(c: Client, input: CreateDatastoreRequest) -> Result[CreateDatastoreResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_datastore(c: Client, input: CreateDatastoreRequest) -> Result[CreateDatastoreResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDatastore")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1303,7 +1303,7 @@ pub fn create_datastore(c: Client, input: CreateDatastoreRequest) -> Result[Crea
 }
 
 /// Delete a data store.
-pub fn delete_datastore(c: Client, input: DeleteDatastoreRequest) -> Result[DeleteDatastoreResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_datastore(c: Client, input: DeleteDatastoreRequest) -> Result[DeleteDatastoreResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDatastore")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1320,7 +1320,7 @@ pub fn delete_datastore(c: Client, input: DeleteDatastoreRequest) -> Result[Dele
 }
 
 /// Delete an image set.
-pub fn delete_image_set(c: Client, input: DeleteImageSetRequest) -> Result[DeleteImageSetResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_image_set(c: Client, input: DeleteImageSetRequest) -> Result[DeleteImageSetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteImageSet")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1343,7 +1343,7 @@ pub fn delete_image_set(c: Client, input: DeleteImageSetRequest) -> Result[Delet
 }
 
 /// Get the import job properties to learn more about the job or job progress.
-pub fn get_dicom_import_job(c: Client, input: GetDICOMImportJobRequest) -> Result[GetDICOMImportJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_dicom_import_job(c: Client, input: GetDICOMImportJobRequest) -> Result[GetDICOMImportJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDICOMImportJob")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1362,7 +1362,7 @@ pub fn get_dicom_import_job(c: Client, input: GetDICOMImportJobRequest) -> Resul
 }
 
 /// Get data store properties.
-pub fn get_datastore(c: Client, input: GetDatastoreRequest) -> Result[GetDatastoreResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_datastore(c: Client, input: GetDatastoreRequest) -> Result[GetDatastoreResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDatastore")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1378,7 +1378,7 @@ pub fn get_datastore(c: Client, input: GetDatastoreRequest) -> Result[GetDatasto
     Ok(out)
 }
 
-fn rq_get_image_frame(input: GetImageFrameRequest) -> client.Request uses io {
+private fn rq_get_image_frame(input: GetImageFrameRequest) -> client.Request uses io {
     let mut req = client.request("GetImageFrame")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1400,10 +1400,10 @@ fn rq_get_image_frame(input: GetImageFrameRequest) -> client.Request uses io {
 
 /// What `open_get_image_frame` returns: the output with `image_frame_blob` empty, and in its place `body` to read
 /// (`aws.streaming`), to its end or until `close`.
-pub type GetImageFrameStream = { head: GetImageFrameResponse, body: streaming.Body }
+type GetImageFrameStream = { head: GetImageFrameResponse, body: streaming.Body }
 
 /// `get_image_frame`, returning once the response's head is there, with `image_frame_blob` read as it arrives.
-pub fn open_get_image_frame(c: Client, input: GetImageFrameRequest) -> Result[GetImageFrameStream, client.Error] uses net, io, clock, threads, fs {
+fn open_get_image_frame(c: Client, input: GetImageFrameRequest) -> Result[GetImageFrameStream, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_image_frame(input)
     let stop = streaming.canceller()
     let opened = runtime.open(c.cfg, c.svc, req, stop)?
@@ -1418,7 +1418,7 @@ pub fn open_get_image_frame(c: Client, input: GetImageFrameRequest) -> Result[Ge
 }
 
 /// Get an image frame (pixel data) for an image set.
-pub fn get_image_frame(c: Client, input: GetImageFrameRequest) -> Result[GetImageFrameResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_image_frame(c: Client, input: GetImageFrameRequest) -> Result[GetImageFrameResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_image_frame(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_GetImageFrameResponse()
@@ -1431,7 +1431,7 @@ pub fn get_image_frame(c: Client, input: GetImageFrameRequest) -> Result[GetImag
 }
 
 /// Get image set properties.
-pub fn get_image_set(c: Client, input: GetImageSetRequest) -> Result[GetImageSetResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_image_set(c: Client, input: GetImageSetRequest) -> Result[GetImageSetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetImageSet")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1457,7 +1457,7 @@ pub fn get_image_set(c: Client, input: GetImageSetRequest) -> Result[GetImageSet
     Ok(out)
 }
 
-fn rq_get_image_set_metadata(input: GetImageSetMetadataRequest) -> client.Request uses io {
+private fn rq_get_image_set_metadata(input: GetImageSetMetadataRequest) -> client.Request uses io {
     let mut req = client.request("GetImageSetMetadata")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1479,10 +1479,10 @@ fn rq_get_image_set_metadata(input: GetImageSetMetadataRequest) -> client.Reques
 
 /// What `open_get_image_set_metadata` returns: the output with `image_set_metadata_blob` empty, and in its place `body` to read
 /// (`aws.streaming`), to its end or until `close`.
-pub type GetImageSetMetadataStream = { head: GetImageSetMetadataResponse, body: streaming.Body }
+type GetImageSetMetadataStream = { head: GetImageSetMetadataResponse, body: streaming.Body }
 
 /// `get_image_set_metadata`, returning once the response's head is there, with `image_set_metadata_blob` read as it arrives.
-pub fn open_get_image_set_metadata(c: Client, input: GetImageSetMetadataRequest) -> Result[GetImageSetMetadataStream, client.Error] uses net, io, clock, threads, fs {
+fn open_get_image_set_metadata(c: Client, input: GetImageSetMetadataRequest) -> Result[GetImageSetMetadataStream, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_image_set_metadata(input)
     let stop = streaming.canceller()
     let opened = runtime.open(c.cfg, c.svc, req, stop)?
@@ -1501,7 +1501,7 @@ pub fn open_get_image_set_metadata(c: Client, input: GetImageSetMetadataRequest)
 }
 
 /// Get metadata attributes for an image set.
-pub fn get_image_set_metadata(c: Client, input: GetImageSetMetadataRequest) -> Result[GetImageSetMetadataResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_image_set_metadata(c: Client, input: GetImageSetMetadataRequest) -> Result[GetImageSetMetadataResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_image_set_metadata(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_GetImageSetMetadataResponse()
@@ -1518,7 +1518,7 @@ pub fn get_image_set_metadata(c: Client, input: GetImageSetMetadataRequest) -> R
 }
 
 /// List import jobs created for a specific data store.
-pub fn list_dicom_import_jobs(c: Client, input: ListDICOMImportJobsRequest) -> Result[ListDICOMImportJobsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_dicom_import_jobs(c: Client, input: ListDICOMImportJobsRequest) -> Result[ListDICOMImportJobsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDICOMImportJobs")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1547,7 +1547,7 @@ pub fn list_dicom_import_jobs(c: Client, input: ListDICOMImportJobsRequest) -> R
 }
 
 /// Every page of `list_dicom_import_jobs`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_dicom_import_jobs_pages(c: Client, input: ListDICOMImportJobsRequest, max_pages: usize) -> Result[List[ListDICOMImportJobsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_dicom_import_jobs_pages(c: Client, input: ListDICOMImportJobsRequest, max_pages: usize) -> Result[List[ListDICOMImportJobsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDICOMImportJobsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1570,7 +1570,7 @@ pub fn list_dicom_import_jobs_pages(c: Client, input: ListDICOMImportJobsRequest
 }
 
 /// List data stores.
-pub fn list_datastores(c: Client, input: ListDatastoresRequest) -> Result[ListDatastoresResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_datastores(c: Client, input: ListDatastoresRequest) -> Result[ListDatastoresResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDatastores")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1598,7 +1598,7 @@ pub fn list_datastores(c: Client, input: ListDatastoresRequest) -> Result[ListDa
 }
 
 /// Every page of `list_datastores`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_datastores_pages(c: Client, input: ListDatastoresRequest, max_pages: usize) -> Result[List[ListDatastoresResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_datastores_pages(c: Client, input: ListDatastoresRequest, max_pages: usize) -> Result[List[ListDatastoresResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDatastoresResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1621,7 +1621,7 @@ pub fn list_datastores_pages(c: Client, input: ListDatastoresRequest, max_pages:
 }
 
 /// List image set versions.
-pub fn list_image_set_versions(c: Client, input: ListImageSetVersionsRequest) -> Result[ListImageSetVersionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_image_set_versions(c: Client, input: ListImageSetVersionsRequest) -> Result[ListImageSetVersionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListImageSetVersions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1652,7 +1652,7 @@ pub fn list_image_set_versions(c: Client, input: ListImageSetVersionsRequest) ->
 }
 
 /// Every page of `list_image_set_versions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_image_set_versions_pages(c: Client, input: ListImageSetVersionsRequest, max_pages: usize) -> Result[List[ListImageSetVersionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_image_set_versions_pages(c: Client, input: ListImageSetVersionsRequest, max_pages: usize) -> Result[List[ListImageSetVersionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListImageSetVersionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1675,7 +1675,7 @@ pub fn list_image_set_versions_pages(c: Client, input: ListImageSetVersionsReque
 }
 
 /// Lists all tags associated with a medical imaging resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1692,7 +1692,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Search image sets based on defined input attributes.
-pub fn search_image_sets(c: Client, input: SearchImageSetsRequest) -> Result[SearchImageSetsResponse, client.Error] uses net, io, clock, threads, fs {
+fn search_image_sets(c: Client, input: SearchImageSetsRequest) -> Result[SearchImageSetsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SearchImageSets")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1733,7 +1733,7 @@ pub fn search_image_sets(c: Client, input: SearchImageSetsRequest) -> Result[Sea
 }
 
 /// Every page of `search_image_sets`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn search_image_sets_pages(c: Client, input: SearchImageSetsRequest, max_pages: usize) -> Result[List[SearchImageSetsResponse], client.Error] uses net, io, clock, threads, fs {
+fn search_image_sets_pages(c: Client, input: SearchImageSetsRequest, max_pages: usize) -> Result[List[SearchImageSetsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[SearchImageSetsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1756,7 +1756,7 @@ pub fn search_image_sets_pages(c: Client, input: SearchImageSetsRequest, max_pag
 }
 
 /// Start importing bulk data into an ACTIVE data store.
-pub fn start_dicom_import_job(c: Client, input: StartDICOMImportJobRequest) -> Result[StartDICOMImportJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_dicom_import_job(c: Client, input: StartDICOMImportJobRequest) -> Result[StartDICOMImportJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartDICOMImportJob")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1777,7 +1777,7 @@ pub fn start_dicom_import_job(c: Client, input: StartDICOMImportJobRequest) -> R
 }
 
 /// Adds a user-specifed key and value tag to a medical imaging resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1794,7 +1794,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes tags from a medical imaging resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1810,7 +1810,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Update image set metadata attributes.
-pub fn update_image_set_metadata(c: Client, input: UpdateImageSetMetadataRequest) -> Result[UpdateImageSetMetadataResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_image_set_metadata(c: Client, input: UpdateImageSetMetadataRequest) -> Result[UpdateImageSetMetadataResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateImageSetMetadata")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1845,4 +1845,4 @@ pub fn update_image_set_metadata(c: Client, input: UpdateImageSetMetadataRequest
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://medical-imaging-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://medical-imaging-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://medical-imaging.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://medical-imaging.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://medical-imaging-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://medical-imaging-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://medical-imaging.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://medical-imaging.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

@@ -27,29 +27,29 @@ import aws.dynamodbstreams as ds
 
 /// Where a new reader starts: at the oldest change the stream still has, or with the changes made
 /// after `open`.
-pub type Start = | Oldest | Newest
+type Start = | Oldest | Newest
 
 /// How far a shard has been read: `after`, the last sequence number returned; before there is one,
 /// `since` for a reader that started at `Newest`. `done`: to its end.
-pub type Position = { shard_id: String, after: Option[String], since: Option[time.Timestamp], done: bool }
+type Position = { shard_id: String, after: Option[String], since: Option[time.Timestamp], done: bool }
 
 /// Some of one shard's changes, in order.
-pub type Batch = { shard_id: String, records: List[ds.Record] }
+type Batch = { shard_id: String, records: List[ds.Record] }
 
-pub type Step = | Records(batch: Batch) | Quiet | Ended
+type Step = | Records(batch: Batch) | Quiet | Ended
 
-type Shard = { id: String, parent: Option[String], after: Option[String], since: Option[time.Timestamp], done: bool, iterator: Option[String], next_ms: i64, listed: bool }
+private type Shard = { id: String, parent: Option[String], after: Option[String], since: Option[time.Timestamp], done: bool, iterator: Option[String], next_ms: i64, listed: bool }
 
-pub type Reader = { c: ds.Client, arn: String, shards: List[Shard], turn: usize, list_ms: i64, enabled: bool, pause_ms: i64 }
+type Reader = { c: ds.Client, arn: String, shards: List[Shard], turn: usize, list_ms: i64, enabled: bool, pause_ms: i64 }
 
 /// How often the shards are listed when nothing calls for it sooner.
-const LIST_MS: i64 = 60000
+private const LIST_MS: i64 = 60000
 
 /// And when a shard has ended: its children may take a moment to be listed.
-const CHILDREN_MS: i64 = 2000
+private const CHILDREN_MS: i64 = 2000
 
 /// A reader of the stream `arn` (a table's `latest_stream_arn`).
-pub fn open(c: ds.Client, arn: String, start: Start) -> Result[Reader, client.Error] uses net, io, clock, threads, fs {
+fn open(c: ds.Client, arn: String, start: Start) -> Result[Reader, client.Error] uses net, io, clock, threads, fs {
     let mut r = Reader(c, arn, List.new(), 0, 0, true, 500)
     let closed = r.list()?
     match start {
@@ -72,7 +72,7 @@ pub fn open(c: ds.Client, arn: String, start: Start) -> Result[Reader, client.Er
 
 /// A reader that goes on after `positions` (what `Reader.positions` gave). Shards that are not
 /// among them are new and read from their start.
-pub fn resume(c: ds.Client, arn: String, positions: List[Position]) -> Result[Reader, client.Error] uses net, io, clock, threads, fs {
+fn resume(c: ds.Client, arn: String, positions: List[Position]) -> Result[Reader, client.Error] uses net, io, clock, threads, fs {
     let mut r = Reader(c, arn, List.new(), 0, 0, true, 500)
     for p in positions { r.shards.push(Shard(p.shard_id.copy(), None, p.after.copy(), p.since, p.done, None, 0, false)) }
     let _closed = r.list()?
@@ -80,13 +80,13 @@ pub fn resume(c: ds.Client, arn: String, positions: List[Position]) -> Result[Re
 }
 
 /// A record's keys or images with `aws.dynamodb`'s values, for `dynamodb_item.from_item`.
-pub fn item(image: Map[String, ds.AttributeValue]) -> dynamodb_item.Item {
+fn item(image: Map[String, ds.AttributeValue]) -> dynamodb_item.Item {
     let mut out: dynamodb_item.Item = Map.deterministic()
     for (k, v) in image.entries() { out.insert(k.copy(), value(v)) }
     out
 }
 
-fn value(v: ds.AttributeValue) -> dynamodb.AttributeValue {
+private fn value(v: ds.AttributeValue) -> dynamodb.AttributeValue {
     match v {
         ds.AttributeValue_S(x) => dynamodb.AttributeValue_S(x.copy())
         ds.AttributeValue_N(x) => dynamodb.AttributeValue_N(x.copy())
@@ -262,7 +262,7 @@ impl Reader {
     }
 }
 
-fn before(t: Option[time.Timestamp], since: Option[time.Timestamp]) -> bool {
+private fn before(t: Option[time.Timestamp], since: Option[time.Timestamp]) -> bool {
     match since {
         None => false
         Some(s) => match t {
@@ -272,9 +272,9 @@ fn before(t: Option[time.Timestamp], since: Option[time.Timestamp]) -> bool {
     }
 }
 
-fn is(e: client.Error, code: str) -> bool { client.code(e).unwrap_or(String.from("")) == String.from(code) }
+private fn is(e: client.Error, code: str) -> bool { client.code(e).unwrap_or(String.from("")) == String.from(code) }
 
-fn iterator(c: ds.Client, arn: String, shard: String, how: str, after: Option[String]) -> Result[String, client.Error] uses net, io, clock, threads, fs {
+private fn iterator(c: ds.Client, arn: String, shard: String, how: str, after: Option[String]) -> Result[String, client.Error] uses net, io, clock, threads, fs {
     let mut input = ds.new_get_shard_iterator_input(arn, shard, String.from(how))
     input.sequence_number = after
     match ds.get_shard_iterator(c, input)?.shard_iterator {

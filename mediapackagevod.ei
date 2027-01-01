@@ -15,404 +15,404 @@ import aws.client as runtime
 import aws.partitions
 
 /// A MediaPackage Vod client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("MediaPackage Vod"), String.from("mediapackage-vod"), client.RestJson1, String.from("2018-11-07"), rules, String.from("MediaPackageVod"), false)))
 }
 
 /// Configure egress access logging.
-pub type EgressAccessLogs = { log_group_name: Option[String] }
+type EgressAccessLogs = { log_group_name: Option[String] }
 
 /// The option to configure log subscription.
-pub type ConfigureLogsRequest = { egress_access_logs: Option[EgressAccessLogs], id: String }
+type ConfigureLogsRequest = { egress_access_logs: Option[EgressAccessLogs], id: String }
 
 /// CDN Authorization credentials
-pub type Authorization = { cdn_identifier_secret: String, secrets_role_arn: String }
+type Authorization = { cdn_identifier_secret: String, secrets_role_arn: String }
 
-pub type ConfigureLogsResponse = { arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
+type ConfigureLogsResponse = { arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
 
 /// A new MediaPackage VOD Asset configuration.
-pub type CreateAssetRequest = { id: String, packaging_group_id: String, resource_id: Option[String], source_arn: String, source_role_arn: String, tags: Option[Map[String, String]] }
+type CreateAssetRequest = { id: String, packaging_group_id: String, resource_id: Option[String], source_arn: String, source_role_arn: String, tags: Option[Map[String, String]] }
 
 /// The endpoint URL used to access an Asset using one PackagingConfiguration.
-pub type EgressEndpoint = { packaging_configuration_id: Option[String], status: Option[String], url: Option[String] }
+type EgressEndpoint = { packaging_configuration_id: Option[String], status: Option[String], url: Option[String] }
 
-pub type CreateAssetResponse = { arn: Option[String], created_at: Option[String], egress_endpoints: Option[List[EgressEndpoint]], id: Option[String], packaging_group_id: Option[String], resource_id: Option[String], source_arn: Option[String], source_role_arn: Option[String], tags: Option[Map[String, String]] }
+type CreateAssetResponse = { arn: Option[String], created_at: Option[String], egress_endpoints: Option[List[EgressEndpoint]], id: Option[String], packaging_group_id: Option[String], resource_id: Option[String], source_arn: Option[String], source_role_arn: Option[String], tags: Option[Map[String, String]] }
 
 /// Use encryptionContractConfiguration to configure one or more content encryption keys for your endpoints that use SPEKE 2.0.
-pub type EncryptionContractConfiguration = { preset_speke20_audio: String, preset_speke20_video: String }
+type EncryptionContractConfiguration = { preset_speke20_audio: String, preset_speke20_video: String }
 
 /// A configuration for accessing an external Secure Packager and Encoder Key Exchange (SPEKE) service that will provide encryption keys.
-pub type SpekeKeyProvider = { encryption_contract_configuration: Option[EncryptionContractConfiguration], role_arn: String, system_ids: List[String], url: String }
+type SpekeKeyProvider = { encryption_contract_configuration: Option[EncryptionContractConfiguration], role_arn: String, system_ids: List[String], url: String }
 
 /// A CMAF encryption configuration.
-pub type CmafEncryption = { constant_initialization_vector: Option[String], speke_key_provider: SpekeKeyProvider }
+type CmafEncryption = { constant_initialization_vector: Option[String], speke_key_provider: SpekeKeyProvider }
 
 /// A StreamSelection configuration.
-pub type StreamSelection = { max_video_bits_per_second: Option[i32], min_video_bits_per_second: Option[i32], stream_order: Option[String] }
+type StreamSelection = { max_video_bits_per_second: Option[i32], min_video_bits_per_second: Option[i32], stream_order: Option[String] }
 
 /// An HTTP Live Streaming (HLS) manifest configuration.
-pub type HlsManifest = { ad_markers: Option[String], include_iframe_only_stream: Option[bool], manifest_name: Option[String], program_date_time_interval_seconds: Option[i32], repeat_ext_x_key: Option[bool], stream_selection: Option[StreamSelection] }
+type HlsManifest = { ad_markers: Option[String], include_iframe_only_stream: Option[bool], manifest_name: Option[String], program_date_time_interval_seconds: Option[i32], repeat_ext_x_key: Option[bool], stream_selection: Option[StreamSelection] }
 
 /// A CMAF packaging configuration.
-pub type CmafPackage = { encryption: Option[CmafEncryption], hls_manifests: List[HlsManifest], include_encoder_configuration_in_segments: Option[bool], segment_duration_seconds: Option[i32] }
+type CmafPackage = { encryption: Option[CmafEncryption], hls_manifests: List[HlsManifest], include_encoder_configuration_in_segments: Option[bool], segment_duration_seconds: Option[i32] }
 
 /// A DASH manifest configuration.
-pub type DashManifest = { manifest_layout: Option[String], manifest_name: Option[String], min_buffer_time_seconds: Option[i32], profile: Option[String], scte_markers_source: Option[String], stream_selection: Option[StreamSelection] }
+type DashManifest = { manifest_layout: Option[String], manifest_name: Option[String], min_buffer_time_seconds: Option[i32], profile: Option[String], scte_markers_source: Option[String], stream_selection: Option[StreamSelection] }
 
 /// A Dynamic Adaptive Streaming over HTTP (DASH) encryption configuration.
-pub type DashEncryption = { speke_key_provider: SpekeKeyProvider }
+type DashEncryption = { speke_key_provider: SpekeKeyProvider }
 
 /// A Dynamic Adaptive Streaming over HTTP (DASH) packaging configuration.
-pub type DashPackage = { dash_manifests: List[DashManifest], encryption: Option[DashEncryption], include_encoder_configuration_in_segments: Option[bool], include_iframe_only_stream: Option[bool], period_triggers: Option[List[String]], segment_duration_seconds: Option[i32], segment_template_format: Option[String] }
+type DashPackage = { dash_manifests: List[DashManifest], encryption: Option[DashEncryption], include_encoder_configuration_in_segments: Option[bool], include_iframe_only_stream: Option[bool], period_triggers: Option[List[String]], segment_duration_seconds: Option[i32], segment_template_format: Option[String] }
 
 /// An HTTP Live Streaming (HLS) encryption configuration.
-pub type HlsEncryption = { constant_initialization_vector: Option[String], encryption_method: Option[String], speke_key_provider: SpekeKeyProvider }
+type HlsEncryption = { constant_initialization_vector: Option[String], encryption_method: Option[String], speke_key_provider: SpekeKeyProvider }
 
 /// An HTTP Live Streaming (HLS) packaging configuration.
-pub type HlsPackage = { encryption: Option[HlsEncryption], hls_manifests: List[HlsManifest], include_dvb_subtitles: Option[bool], segment_duration_seconds: Option[i32], use_audio_rendition_group: Option[bool] }
+type HlsPackage = { encryption: Option[HlsEncryption], hls_manifests: List[HlsManifest], include_dvb_subtitles: Option[bool], segment_duration_seconds: Option[i32], use_audio_rendition_group: Option[bool] }
 
 /// A Microsoft Smooth Streaming (MSS) encryption configuration.
-pub type MssEncryption = { speke_key_provider: SpekeKeyProvider }
+type MssEncryption = { speke_key_provider: SpekeKeyProvider }
 
 /// A Microsoft Smooth Streaming (MSS) manifest configuration.
-pub type MssManifest = { manifest_name: Option[String], stream_selection: Option[StreamSelection] }
+type MssManifest = { manifest_name: Option[String], stream_selection: Option[StreamSelection] }
 
 /// A Microsoft Smooth Streaming (MSS) PackagingConfiguration.
-pub type MssPackage = { encryption: Option[MssEncryption], mss_manifests: List[MssManifest], segment_duration_seconds: Option[i32] }
+type MssPackage = { encryption: Option[MssEncryption], mss_manifests: List[MssManifest], segment_duration_seconds: Option[i32] }
 
 /// A new MediaPackage VOD PackagingConfiguration resource configuration.
-pub type CreatePackagingConfigurationRequest = { cmaf_package: Option[CmafPackage], dash_package: Option[DashPackage], hls_package: Option[HlsPackage], id: String, mss_package: Option[MssPackage], packaging_group_id: String, tags: Option[Map[String, String]] }
+type CreatePackagingConfigurationRequest = { cmaf_package: Option[CmafPackage], dash_package: Option[DashPackage], hls_package: Option[HlsPackage], id: String, mss_package: Option[MssPackage], packaging_group_id: String, tags: Option[Map[String, String]] }
 
-pub type CreatePackagingConfigurationResponse = { arn: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], hls_package: Option[HlsPackage], id: Option[String], mss_package: Option[MssPackage], packaging_group_id: Option[String], tags: Option[Map[String, String]] }
+type CreatePackagingConfigurationResponse = { arn: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], hls_package: Option[HlsPackage], id: Option[String], mss_package: Option[MssPackage], packaging_group_id: Option[String], tags: Option[Map[String, String]] }
 
 /// A new MediaPackage VOD PackagingGroup resource configuration.
-pub type CreatePackagingGroupRequest = { authorization: Option[Authorization], egress_access_logs: Option[EgressAccessLogs], id: String, tags: Option[Map[String, String]] }
+type CreatePackagingGroupRequest = { authorization: Option[Authorization], egress_access_logs: Option[EgressAccessLogs], id: String, tags: Option[Map[String, String]] }
 
-pub type CreatePackagingGroupResponse = { arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
+type CreatePackagingGroupResponse = { arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
 
-pub type DeleteAssetRequest = { id: String }
+type DeleteAssetRequest = { id: String }
 
-pub type DeleteAssetResponse = { unused_: bool }
+type DeleteAssetResponse = { unused_: bool }
 
-pub type DeletePackagingConfigurationRequest = { id: String }
+type DeletePackagingConfigurationRequest = { id: String }
 
-pub type DeletePackagingConfigurationResponse = { unused_: bool }
+type DeletePackagingConfigurationResponse = { unused_: bool }
 
-pub type DeletePackagingGroupRequest = { id: String }
+type DeletePackagingGroupRequest = { id: String }
 
-pub type DeletePackagingGroupResponse = { unused_: bool }
+type DeletePackagingGroupResponse = { unused_: bool }
 
-pub type DescribeAssetRequest = { id: String }
+type DescribeAssetRequest = { id: String }
 
-pub type DescribeAssetResponse = { arn: Option[String], created_at: Option[String], egress_endpoints: Option[List[EgressEndpoint]], id: Option[String], packaging_group_id: Option[String], resource_id: Option[String], source_arn: Option[String], source_role_arn: Option[String], tags: Option[Map[String, String]] }
+type DescribeAssetResponse = { arn: Option[String], created_at: Option[String], egress_endpoints: Option[List[EgressEndpoint]], id: Option[String], packaging_group_id: Option[String], resource_id: Option[String], source_arn: Option[String], source_role_arn: Option[String], tags: Option[Map[String, String]] }
 
-pub type DescribePackagingConfigurationRequest = { id: String }
+type DescribePackagingConfigurationRequest = { id: String }
 
-pub type DescribePackagingConfigurationResponse = { arn: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], hls_package: Option[HlsPackage], id: Option[String], mss_package: Option[MssPackage], packaging_group_id: Option[String], tags: Option[Map[String, String]] }
+type DescribePackagingConfigurationResponse = { arn: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], hls_package: Option[HlsPackage], id: Option[String], mss_package: Option[MssPackage], packaging_group_id: Option[String], tags: Option[Map[String, String]] }
 
-pub type DescribePackagingGroupRequest = { id: String }
+type DescribePackagingGroupRequest = { id: String }
 
-pub type DescribePackagingGroupResponse = { approximate_asset_count: Option[i32], arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
+type DescribePackagingGroupResponse = { approximate_asset_count: Option[i32], arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
 
-pub type ListAssetsRequest = { max_results: Option[i32], next_token: Option[String], packaging_group_id: Option[String] }
+type ListAssetsRequest = { max_results: Option[i32], next_token: Option[String], packaging_group_id: Option[String] }
 
 /// A MediaPackage VOD Asset resource.
-pub type AssetShallow = { arn: Option[String], created_at: Option[String], id: Option[String], packaging_group_id: Option[String], resource_id: Option[String], source_arn: Option[String], source_role_arn: Option[String], tags: Option[Map[String, String]] }
+type AssetShallow = { arn: Option[String], created_at: Option[String], id: Option[String], packaging_group_id: Option[String], resource_id: Option[String], source_arn: Option[String], source_role_arn: Option[String], tags: Option[Map[String, String]] }
 
-pub type ListAssetsResponse = { assets: Option[List[AssetShallow]], next_token: Option[String] }
+type ListAssetsResponse = { assets: Option[List[AssetShallow]], next_token: Option[String] }
 
-pub type ListPackagingConfigurationsRequest = { max_results: Option[i32], next_token: Option[String], packaging_group_id: Option[String] }
+type ListPackagingConfigurationsRequest = { max_results: Option[i32], next_token: Option[String], packaging_group_id: Option[String] }
 
 /// A MediaPackage VOD PackagingConfiguration resource.
-pub type PackagingConfiguration = { arn: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], hls_package: Option[HlsPackage], id: Option[String], mss_package: Option[MssPackage], packaging_group_id: Option[String], tags: Option[Map[String, String]] }
+type PackagingConfiguration = { arn: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], hls_package: Option[HlsPackage], id: Option[String], mss_package: Option[MssPackage], packaging_group_id: Option[String], tags: Option[Map[String, String]] }
 
-pub type ListPackagingConfigurationsResponse = { next_token: Option[String], packaging_configurations: Option[List[PackagingConfiguration]] }
+type ListPackagingConfigurationsResponse = { next_token: Option[String], packaging_configurations: Option[List[PackagingConfiguration]] }
 
-pub type ListPackagingGroupsRequest = { max_results: Option[i32], next_token: Option[String] }
+type ListPackagingGroupsRequest = { max_results: Option[i32], next_token: Option[String] }
 
 /// A MediaPackage VOD PackagingGroup resource.
-pub type PackagingGroup = { approximate_asset_count: Option[i32], arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
+type PackagingGroup = { approximate_asset_count: Option[i32], arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
 
-pub type ListPackagingGroupsResponse = { next_token: Option[String], packaging_groups: Option[List[PackagingGroup]] }
+type ListPackagingGroupsResponse = { next_token: Option[String], packaging_groups: Option[List[PackagingGroup]] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
 /// A MediaPackage VOD PackagingGroup resource configuration.
-pub type UpdatePackagingGroupRequest = { authorization: Option[Authorization], id: String }
+type UpdatePackagingGroupRequest = { authorization: Option[Authorization], id: String }
 
-pub type UpdatePackagingGroupResponse = { approximate_asset_count: Option[i32], arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
+type UpdatePackagingGroupResponse = { approximate_asset_count: Option[i32], arn: Option[String], authorization: Option[Authorization], created_at: Option[String], domain_name: Option[String], egress_access_logs: Option[EgressAccessLogs], id: Option[String], tags: Option[Map[String, String]] }
 
 /// A EgressAccessLogs with its required members, the others unset.
-pub fn new_egress_access_logs() -> EgressAccessLogs { EgressAccessLogs(None) }
+fn new_egress_access_logs() -> EgressAccessLogs { EgressAccessLogs(None) }
 
-fn zero_EgressAccessLogs() -> EgressAccessLogs { EgressAccessLogs(None) }
+private fn zero_EgressAccessLogs() -> EgressAccessLogs { EgressAccessLogs(None) }
 
 /// A ConfigureLogsRequest with its required members, the others unset.
-pub fn new_configure_logs_request(id: String) -> ConfigureLogsRequest { ConfigureLogsRequest(None, id) }
+fn new_configure_logs_request(id: String) -> ConfigureLogsRequest { ConfigureLogsRequest(None, id) }
 
-fn zero_ConfigureLogsRequest() -> ConfigureLogsRequest { ConfigureLogsRequest(None, String.from("")) }
+private fn zero_ConfigureLogsRequest() -> ConfigureLogsRequest { ConfigureLogsRequest(None, String.from("")) }
 
 /// A Authorization with its required members, the others unset.
-pub fn new_authorization(cdn_identifier_secret: String, secrets_role_arn: String) -> Authorization { Authorization(cdn_identifier_secret, secrets_role_arn) }
+fn new_authorization(cdn_identifier_secret: String, secrets_role_arn: String) -> Authorization { Authorization(cdn_identifier_secret, secrets_role_arn) }
 
-fn zero_Authorization() -> Authorization { Authorization(String.from(""), String.from("")) }
+private fn zero_Authorization() -> Authorization { Authorization(String.from(""), String.from("")) }
 
 /// A ConfigureLogsResponse with its required members, the others unset.
-pub fn new_configure_logs_response() -> ConfigureLogsResponse { ConfigureLogsResponse(None, None, None, None, None, None, None) }
+fn new_configure_logs_response() -> ConfigureLogsResponse { ConfigureLogsResponse(None, None, None, None, None, None, None) }
 
-fn zero_ConfigureLogsResponse() -> ConfigureLogsResponse { ConfigureLogsResponse(None, None, None, None, None, None, None) }
+private fn zero_ConfigureLogsResponse() -> ConfigureLogsResponse { ConfigureLogsResponse(None, None, None, None, None, None, None) }
 
 /// A CreateAssetRequest with its required members, the others unset.
-pub fn new_create_asset_request(id: String, packaging_group_id: String, source_arn: String, source_role_arn: String) -> CreateAssetRequest { CreateAssetRequest(id, packaging_group_id, None, source_arn, source_role_arn, None) }
+fn new_create_asset_request(id: String, packaging_group_id: String, source_arn: String, source_role_arn: String) -> CreateAssetRequest { CreateAssetRequest(id, packaging_group_id, None, source_arn, source_role_arn, None) }
 
-fn zero_CreateAssetRequest() -> CreateAssetRequest { CreateAssetRequest(String.from(""), String.from(""), None, String.from(""), String.from(""), None) }
+private fn zero_CreateAssetRequest() -> CreateAssetRequest { CreateAssetRequest(String.from(""), String.from(""), None, String.from(""), String.from(""), None) }
 
 /// A EgressEndpoint with its required members, the others unset.
-pub fn new_egress_endpoint() -> EgressEndpoint { EgressEndpoint(None, None, None) }
+fn new_egress_endpoint() -> EgressEndpoint { EgressEndpoint(None, None, None) }
 
-fn zero_EgressEndpoint() -> EgressEndpoint { EgressEndpoint(None, None, None) }
+private fn zero_EgressEndpoint() -> EgressEndpoint { EgressEndpoint(None, None, None) }
 
 /// A CreateAssetResponse with its required members, the others unset.
-pub fn new_create_asset_response() -> CreateAssetResponse { CreateAssetResponse(None, None, None, None, None, None, None, None, None) }
+fn new_create_asset_response() -> CreateAssetResponse { CreateAssetResponse(None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateAssetResponse() -> CreateAssetResponse { CreateAssetResponse(None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateAssetResponse() -> CreateAssetResponse { CreateAssetResponse(None, None, None, None, None, None, None, None, None) }
 
 /// A EncryptionContractConfiguration with its required members, the others unset.
-pub fn new_encryption_contract_configuration(preset_speke20_audio: String, preset_speke20_video: String) -> EncryptionContractConfiguration { EncryptionContractConfiguration(preset_speke20_audio, preset_speke20_video) }
+fn new_encryption_contract_configuration(preset_speke20_audio: String, preset_speke20_video: String) -> EncryptionContractConfiguration { EncryptionContractConfiguration(preset_speke20_audio, preset_speke20_video) }
 
-fn zero_EncryptionContractConfiguration() -> EncryptionContractConfiguration { EncryptionContractConfiguration(String.from(""), String.from("")) }
+private fn zero_EncryptionContractConfiguration() -> EncryptionContractConfiguration { EncryptionContractConfiguration(String.from(""), String.from("")) }
 
 /// A SpekeKeyProvider with its required members, the others unset.
-pub fn new_speke_key_provider(role_arn: String, url: String) -> SpekeKeyProvider { SpekeKeyProvider(None, role_arn, List.new(), url) }
+fn new_speke_key_provider(role_arn: String, url: String) -> SpekeKeyProvider { SpekeKeyProvider(None, role_arn, List.new(), url) }
 
-fn zero_SpekeKeyProvider() -> SpekeKeyProvider { SpekeKeyProvider(None, String.from(""), List.new(), String.from("")) }
+private fn zero_SpekeKeyProvider() -> SpekeKeyProvider { SpekeKeyProvider(None, String.from(""), List.new(), String.from("")) }
 
 /// A CmafEncryption with its required members, the others unset.
-pub fn new_cmaf_encryption(speke_key_provider: SpekeKeyProvider) -> CmafEncryption { CmafEncryption(None, speke_key_provider) }
+fn new_cmaf_encryption(speke_key_provider: SpekeKeyProvider) -> CmafEncryption { CmafEncryption(None, speke_key_provider) }
 
-fn zero_CmafEncryption() -> CmafEncryption { CmafEncryption(None, zero_SpekeKeyProvider()) }
+private fn zero_CmafEncryption() -> CmafEncryption { CmafEncryption(None, zero_SpekeKeyProvider()) }
 
 /// A StreamSelection with its required members, the others unset.
-pub fn new_stream_selection() -> StreamSelection { StreamSelection(None, None, None) }
+fn new_stream_selection() -> StreamSelection { StreamSelection(None, None, None) }
 
-fn zero_StreamSelection() -> StreamSelection { StreamSelection(None, None, None) }
+private fn zero_StreamSelection() -> StreamSelection { StreamSelection(None, None, None) }
 
 /// A HlsManifest with its required members, the others unset.
-pub fn new_hls_manifest() -> HlsManifest { HlsManifest(None, None, None, None, None, None) }
+fn new_hls_manifest() -> HlsManifest { HlsManifest(None, None, None, None, None, None) }
 
-fn zero_HlsManifest() -> HlsManifest { HlsManifest(None, None, None, None, None, None) }
+private fn zero_HlsManifest() -> HlsManifest { HlsManifest(None, None, None, None, None, None) }
 
 /// A CmafPackage with its required members, the others unset.
-pub fn new_cmaf_package() -> CmafPackage { CmafPackage(None, List.new(), None, None) }
+fn new_cmaf_package() -> CmafPackage { CmafPackage(None, List.new(), None, None) }
 
-fn zero_CmafPackage() -> CmafPackage { CmafPackage(None, List.new(), None, None) }
+private fn zero_CmafPackage() -> CmafPackage { CmafPackage(None, List.new(), None, None) }
 
 /// A DashManifest with its required members, the others unset.
-pub fn new_dash_manifest() -> DashManifest { DashManifest(None, None, None, None, None, None) }
+fn new_dash_manifest() -> DashManifest { DashManifest(None, None, None, None, None, None) }
 
-fn zero_DashManifest() -> DashManifest { DashManifest(None, None, None, None, None, None) }
+private fn zero_DashManifest() -> DashManifest { DashManifest(None, None, None, None, None, None) }
 
 /// A DashEncryption with its required members, the others unset.
-pub fn new_dash_encryption(speke_key_provider: SpekeKeyProvider) -> DashEncryption { DashEncryption(speke_key_provider) }
+fn new_dash_encryption(speke_key_provider: SpekeKeyProvider) -> DashEncryption { DashEncryption(speke_key_provider) }
 
-fn zero_DashEncryption() -> DashEncryption { DashEncryption(zero_SpekeKeyProvider()) }
+private fn zero_DashEncryption() -> DashEncryption { DashEncryption(zero_SpekeKeyProvider()) }
 
 /// A DashPackage with its required members, the others unset.
-pub fn new_dash_package() -> DashPackage { DashPackage(List.new(), None, None, None, None, None, None) }
+fn new_dash_package() -> DashPackage { DashPackage(List.new(), None, None, None, None, None, None) }
 
-fn zero_DashPackage() -> DashPackage { DashPackage(List.new(), None, None, None, None, None, None) }
+private fn zero_DashPackage() -> DashPackage { DashPackage(List.new(), None, None, None, None, None, None) }
 
 /// A HlsEncryption with its required members, the others unset.
-pub fn new_hls_encryption(speke_key_provider: SpekeKeyProvider) -> HlsEncryption { HlsEncryption(None, None, speke_key_provider) }
+fn new_hls_encryption(speke_key_provider: SpekeKeyProvider) -> HlsEncryption { HlsEncryption(None, None, speke_key_provider) }
 
-fn zero_HlsEncryption() -> HlsEncryption { HlsEncryption(None, None, zero_SpekeKeyProvider()) }
+private fn zero_HlsEncryption() -> HlsEncryption { HlsEncryption(None, None, zero_SpekeKeyProvider()) }
 
 /// A HlsPackage with its required members, the others unset.
-pub fn new_hls_package() -> HlsPackage { HlsPackage(None, List.new(), None, None, None) }
+fn new_hls_package() -> HlsPackage { HlsPackage(None, List.new(), None, None, None) }
 
-fn zero_HlsPackage() -> HlsPackage { HlsPackage(None, List.new(), None, None, None) }
+private fn zero_HlsPackage() -> HlsPackage { HlsPackage(None, List.new(), None, None, None) }
 
 /// A MssEncryption with its required members, the others unset.
-pub fn new_mss_encryption(speke_key_provider: SpekeKeyProvider) -> MssEncryption { MssEncryption(speke_key_provider) }
+fn new_mss_encryption(speke_key_provider: SpekeKeyProvider) -> MssEncryption { MssEncryption(speke_key_provider) }
 
-fn zero_MssEncryption() -> MssEncryption { MssEncryption(zero_SpekeKeyProvider()) }
+private fn zero_MssEncryption() -> MssEncryption { MssEncryption(zero_SpekeKeyProvider()) }
 
 /// A MssManifest with its required members, the others unset.
-pub fn new_mss_manifest() -> MssManifest { MssManifest(None, None) }
+fn new_mss_manifest() -> MssManifest { MssManifest(None, None) }
 
-fn zero_MssManifest() -> MssManifest { MssManifest(None, None) }
+private fn zero_MssManifest() -> MssManifest { MssManifest(None, None) }
 
 /// A MssPackage with its required members, the others unset.
-pub fn new_mss_package() -> MssPackage { MssPackage(None, List.new(), None) }
+fn new_mss_package() -> MssPackage { MssPackage(None, List.new(), None) }
 
-fn zero_MssPackage() -> MssPackage { MssPackage(None, List.new(), None) }
+private fn zero_MssPackage() -> MssPackage { MssPackage(None, List.new(), None) }
 
 /// A CreatePackagingConfigurationRequest with its required members, the others unset.
-pub fn new_create_packaging_configuration_request(id: String, packaging_group_id: String) -> CreatePackagingConfigurationRequest { CreatePackagingConfigurationRequest(None, None, None, id, None, packaging_group_id, None) }
+fn new_create_packaging_configuration_request(id: String, packaging_group_id: String) -> CreatePackagingConfigurationRequest { CreatePackagingConfigurationRequest(None, None, None, id, None, packaging_group_id, None) }
 
-fn zero_CreatePackagingConfigurationRequest() -> CreatePackagingConfigurationRequest { CreatePackagingConfigurationRequest(None, None, None, String.from(""), None, String.from(""), None) }
+private fn zero_CreatePackagingConfigurationRequest() -> CreatePackagingConfigurationRequest { CreatePackagingConfigurationRequest(None, None, None, String.from(""), None, String.from(""), None) }
 
 /// A CreatePackagingConfigurationResponse with its required members, the others unset.
-pub fn new_create_packaging_configuration_response() -> CreatePackagingConfigurationResponse { CreatePackagingConfigurationResponse(None, None, None, None, None, None, None, None, None) }
+fn new_create_packaging_configuration_response() -> CreatePackagingConfigurationResponse { CreatePackagingConfigurationResponse(None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreatePackagingConfigurationResponse() -> CreatePackagingConfigurationResponse { CreatePackagingConfigurationResponse(None, None, None, None, None, None, None, None, None) }
+private fn zero_CreatePackagingConfigurationResponse() -> CreatePackagingConfigurationResponse { CreatePackagingConfigurationResponse(None, None, None, None, None, None, None, None, None) }
 
 /// A CreatePackagingGroupRequest with its required members, the others unset.
-pub fn new_create_packaging_group_request(id: String) -> CreatePackagingGroupRequest { CreatePackagingGroupRequest(None, None, id, None) }
+fn new_create_packaging_group_request(id: String) -> CreatePackagingGroupRequest { CreatePackagingGroupRequest(None, None, id, None) }
 
-fn zero_CreatePackagingGroupRequest() -> CreatePackagingGroupRequest { CreatePackagingGroupRequest(None, None, String.from(""), None) }
+private fn zero_CreatePackagingGroupRequest() -> CreatePackagingGroupRequest { CreatePackagingGroupRequest(None, None, String.from(""), None) }
 
 /// A CreatePackagingGroupResponse with its required members, the others unset.
-pub fn new_create_packaging_group_response() -> CreatePackagingGroupResponse { CreatePackagingGroupResponse(None, None, None, None, None, None, None) }
+fn new_create_packaging_group_response() -> CreatePackagingGroupResponse { CreatePackagingGroupResponse(None, None, None, None, None, None, None) }
 
-fn zero_CreatePackagingGroupResponse() -> CreatePackagingGroupResponse { CreatePackagingGroupResponse(None, None, None, None, None, None, None) }
+private fn zero_CreatePackagingGroupResponse() -> CreatePackagingGroupResponse { CreatePackagingGroupResponse(None, None, None, None, None, None, None) }
 
 /// A DeleteAssetRequest with its required members, the others unset.
-pub fn new_delete_asset_request(id: String) -> DeleteAssetRequest { DeleteAssetRequest(id) }
+fn new_delete_asset_request(id: String) -> DeleteAssetRequest { DeleteAssetRequest(id) }
 
-fn zero_DeleteAssetRequest() -> DeleteAssetRequest { DeleteAssetRequest(String.from("")) }
+private fn zero_DeleteAssetRequest() -> DeleteAssetRequest { DeleteAssetRequest(String.from("")) }
 
 /// A DeleteAssetResponse with its required members, the others unset.
-pub fn new_delete_asset_response() -> DeleteAssetResponse { DeleteAssetResponse(false) }
+fn new_delete_asset_response() -> DeleteAssetResponse { DeleteAssetResponse(false) }
 
-fn zero_DeleteAssetResponse() -> DeleteAssetResponse { DeleteAssetResponse(false) }
+private fn zero_DeleteAssetResponse() -> DeleteAssetResponse { DeleteAssetResponse(false) }
 
 /// A DeletePackagingConfigurationRequest with its required members, the others unset.
-pub fn new_delete_packaging_configuration_request(id: String) -> DeletePackagingConfigurationRequest { DeletePackagingConfigurationRequest(id) }
+fn new_delete_packaging_configuration_request(id: String) -> DeletePackagingConfigurationRequest { DeletePackagingConfigurationRequest(id) }
 
-fn zero_DeletePackagingConfigurationRequest() -> DeletePackagingConfigurationRequest { DeletePackagingConfigurationRequest(String.from("")) }
+private fn zero_DeletePackagingConfigurationRequest() -> DeletePackagingConfigurationRequest { DeletePackagingConfigurationRequest(String.from("")) }
 
 /// A DeletePackagingConfigurationResponse with its required members, the others unset.
-pub fn new_delete_packaging_configuration_response() -> DeletePackagingConfigurationResponse { DeletePackagingConfigurationResponse(false) }
+fn new_delete_packaging_configuration_response() -> DeletePackagingConfigurationResponse { DeletePackagingConfigurationResponse(false) }
 
-fn zero_DeletePackagingConfigurationResponse() -> DeletePackagingConfigurationResponse { DeletePackagingConfigurationResponse(false) }
+private fn zero_DeletePackagingConfigurationResponse() -> DeletePackagingConfigurationResponse { DeletePackagingConfigurationResponse(false) }
 
 /// A DeletePackagingGroupRequest with its required members, the others unset.
-pub fn new_delete_packaging_group_request(id: String) -> DeletePackagingGroupRequest { DeletePackagingGroupRequest(id) }
+fn new_delete_packaging_group_request(id: String) -> DeletePackagingGroupRequest { DeletePackagingGroupRequest(id) }
 
-fn zero_DeletePackagingGroupRequest() -> DeletePackagingGroupRequest { DeletePackagingGroupRequest(String.from("")) }
+private fn zero_DeletePackagingGroupRequest() -> DeletePackagingGroupRequest { DeletePackagingGroupRequest(String.from("")) }
 
 /// A DeletePackagingGroupResponse with its required members, the others unset.
-pub fn new_delete_packaging_group_response() -> DeletePackagingGroupResponse { DeletePackagingGroupResponse(false) }
+fn new_delete_packaging_group_response() -> DeletePackagingGroupResponse { DeletePackagingGroupResponse(false) }
 
-fn zero_DeletePackagingGroupResponse() -> DeletePackagingGroupResponse { DeletePackagingGroupResponse(false) }
+private fn zero_DeletePackagingGroupResponse() -> DeletePackagingGroupResponse { DeletePackagingGroupResponse(false) }
 
 /// A DescribeAssetRequest with its required members, the others unset.
-pub fn new_describe_asset_request(id: String) -> DescribeAssetRequest { DescribeAssetRequest(id) }
+fn new_describe_asset_request(id: String) -> DescribeAssetRequest { DescribeAssetRequest(id) }
 
-fn zero_DescribeAssetRequest() -> DescribeAssetRequest { DescribeAssetRequest(String.from("")) }
+private fn zero_DescribeAssetRequest() -> DescribeAssetRequest { DescribeAssetRequest(String.from("")) }
 
 /// A DescribeAssetResponse with its required members, the others unset.
-pub fn new_describe_asset_response() -> DescribeAssetResponse { DescribeAssetResponse(None, None, None, None, None, None, None, None, None) }
+fn new_describe_asset_response() -> DescribeAssetResponse { DescribeAssetResponse(None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribeAssetResponse() -> DescribeAssetResponse { DescribeAssetResponse(None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribeAssetResponse() -> DescribeAssetResponse { DescribeAssetResponse(None, None, None, None, None, None, None, None, None) }
 
 /// A DescribePackagingConfigurationRequest with its required members, the others unset.
-pub fn new_describe_packaging_configuration_request(id: String) -> DescribePackagingConfigurationRequest { DescribePackagingConfigurationRequest(id) }
+fn new_describe_packaging_configuration_request(id: String) -> DescribePackagingConfigurationRequest { DescribePackagingConfigurationRequest(id) }
 
-fn zero_DescribePackagingConfigurationRequest() -> DescribePackagingConfigurationRequest { DescribePackagingConfigurationRequest(String.from("")) }
+private fn zero_DescribePackagingConfigurationRequest() -> DescribePackagingConfigurationRequest { DescribePackagingConfigurationRequest(String.from("")) }
 
 /// A DescribePackagingConfigurationResponse with its required members, the others unset.
-pub fn new_describe_packaging_configuration_response() -> DescribePackagingConfigurationResponse { DescribePackagingConfigurationResponse(None, None, None, None, None, None, None, None, None) }
+fn new_describe_packaging_configuration_response() -> DescribePackagingConfigurationResponse { DescribePackagingConfigurationResponse(None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribePackagingConfigurationResponse() -> DescribePackagingConfigurationResponse { DescribePackagingConfigurationResponse(None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribePackagingConfigurationResponse() -> DescribePackagingConfigurationResponse { DescribePackagingConfigurationResponse(None, None, None, None, None, None, None, None, None) }
 
 /// A DescribePackagingGroupRequest with its required members, the others unset.
-pub fn new_describe_packaging_group_request(id: String) -> DescribePackagingGroupRequest { DescribePackagingGroupRequest(id) }
+fn new_describe_packaging_group_request(id: String) -> DescribePackagingGroupRequest { DescribePackagingGroupRequest(id) }
 
-fn zero_DescribePackagingGroupRequest() -> DescribePackagingGroupRequest { DescribePackagingGroupRequest(String.from("")) }
+private fn zero_DescribePackagingGroupRequest() -> DescribePackagingGroupRequest { DescribePackagingGroupRequest(String.from("")) }
 
 /// A DescribePackagingGroupResponse with its required members, the others unset.
-pub fn new_describe_packaging_group_response() -> DescribePackagingGroupResponse { DescribePackagingGroupResponse(None, None, None, None, None, None, None, None) }
+fn new_describe_packaging_group_response() -> DescribePackagingGroupResponse { DescribePackagingGroupResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_DescribePackagingGroupResponse() -> DescribePackagingGroupResponse { DescribePackagingGroupResponse(None, None, None, None, None, None, None, None) }
+private fn zero_DescribePackagingGroupResponse() -> DescribePackagingGroupResponse { DescribePackagingGroupResponse(None, None, None, None, None, None, None, None) }
 
 /// A ListAssetsRequest with its required members, the others unset.
-pub fn new_list_assets_request() -> ListAssetsRequest { ListAssetsRequest(None, None, None) }
+fn new_list_assets_request() -> ListAssetsRequest { ListAssetsRequest(None, None, None) }
 
-fn zero_ListAssetsRequest() -> ListAssetsRequest { ListAssetsRequest(None, None, None) }
+private fn zero_ListAssetsRequest() -> ListAssetsRequest { ListAssetsRequest(None, None, None) }
 
 /// A AssetShallow with its required members, the others unset.
-pub fn new_asset_shallow() -> AssetShallow { AssetShallow(None, None, None, None, None, None, None, None) }
+fn new_asset_shallow() -> AssetShallow { AssetShallow(None, None, None, None, None, None, None, None) }
 
-fn zero_AssetShallow() -> AssetShallow { AssetShallow(None, None, None, None, None, None, None, None) }
+private fn zero_AssetShallow() -> AssetShallow { AssetShallow(None, None, None, None, None, None, None, None) }
 
 /// A ListAssetsResponse with its required members, the others unset.
-pub fn new_list_assets_response() -> ListAssetsResponse { ListAssetsResponse(None, None) }
+fn new_list_assets_response() -> ListAssetsResponse { ListAssetsResponse(None, None) }
 
-fn zero_ListAssetsResponse() -> ListAssetsResponse { ListAssetsResponse(None, None) }
+private fn zero_ListAssetsResponse() -> ListAssetsResponse { ListAssetsResponse(None, None) }
 
 /// A ListPackagingConfigurationsRequest with its required members, the others unset.
-pub fn new_list_packaging_configurations_request() -> ListPackagingConfigurationsRequest { ListPackagingConfigurationsRequest(None, None, None) }
+fn new_list_packaging_configurations_request() -> ListPackagingConfigurationsRequest { ListPackagingConfigurationsRequest(None, None, None) }
 
-fn zero_ListPackagingConfigurationsRequest() -> ListPackagingConfigurationsRequest { ListPackagingConfigurationsRequest(None, None, None) }
+private fn zero_ListPackagingConfigurationsRequest() -> ListPackagingConfigurationsRequest { ListPackagingConfigurationsRequest(None, None, None) }
 
 /// A PackagingConfiguration with its required members, the others unset.
-pub fn new_packaging_configuration() -> PackagingConfiguration { PackagingConfiguration(None, None, None, None, None, None, None, None, None) }
+fn new_packaging_configuration() -> PackagingConfiguration { PackagingConfiguration(None, None, None, None, None, None, None, None, None) }
 
-fn zero_PackagingConfiguration() -> PackagingConfiguration { PackagingConfiguration(None, None, None, None, None, None, None, None, None) }
+private fn zero_PackagingConfiguration() -> PackagingConfiguration { PackagingConfiguration(None, None, None, None, None, None, None, None, None) }
 
 /// A ListPackagingConfigurationsResponse with its required members, the others unset.
-pub fn new_list_packaging_configurations_response() -> ListPackagingConfigurationsResponse { ListPackagingConfigurationsResponse(None, None) }
+fn new_list_packaging_configurations_response() -> ListPackagingConfigurationsResponse { ListPackagingConfigurationsResponse(None, None) }
 
-fn zero_ListPackagingConfigurationsResponse() -> ListPackagingConfigurationsResponse { ListPackagingConfigurationsResponse(None, None) }
+private fn zero_ListPackagingConfigurationsResponse() -> ListPackagingConfigurationsResponse { ListPackagingConfigurationsResponse(None, None) }
 
 /// A ListPackagingGroupsRequest with its required members, the others unset.
-pub fn new_list_packaging_groups_request() -> ListPackagingGroupsRequest { ListPackagingGroupsRequest(None, None) }
+fn new_list_packaging_groups_request() -> ListPackagingGroupsRequest { ListPackagingGroupsRequest(None, None) }
 
-fn zero_ListPackagingGroupsRequest() -> ListPackagingGroupsRequest { ListPackagingGroupsRequest(None, None) }
+private fn zero_ListPackagingGroupsRequest() -> ListPackagingGroupsRequest { ListPackagingGroupsRequest(None, None) }
 
 /// A PackagingGroup with its required members, the others unset.
-pub fn new_packaging_group() -> PackagingGroup { PackagingGroup(None, None, None, None, None, None, None, None) }
+fn new_packaging_group() -> PackagingGroup { PackagingGroup(None, None, None, None, None, None, None, None) }
 
-fn zero_PackagingGroup() -> PackagingGroup { PackagingGroup(None, None, None, None, None, None, None, None) }
+private fn zero_PackagingGroup() -> PackagingGroup { PackagingGroup(None, None, None, None, None, None, None, None) }
 
 /// A ListPackagingGroupsResponse with its required members, the others unset.
-pub fn new_list_packaging_groups_response() -> ListPackagingGroupsResponse { ListPackagingGroupsResponse(None, None) }
+fn new_list_packaging_groups_response() -> ListPackagingGroupsResponse { ListPackagingGroupsResponse(None, None) }
 
-fn zero_ListPackagingGroupsResponse() -> ListPackagingGroupsResponse { ListPackagingGroupsResponse(None, None) }
+private fn zero_ListPackagingGroupsResponse() -> ListPackagingGroupsResponse { ListPackagingGroupsResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UpdatePackagingGroupRequest with its required members, the others unset.
-pub fn new_update_packaging_group_request(id: String) -> UpdatePackagingGroupRequest { UpdatePackagingGroupRequest(None, id) }
+fn new_update_packaging_group_request(id: String) -> UpdatePackagingGroupRequest { UpdatePackagingGroupRequest(None, id) }
 
-fn zero_UpdatePackagingGroupRequest() -> UpdatePackagingGroupRequest { UpdatePackagingGroupRequest(None, String.from("")) }
+private fn zero_UpdatePackagingGroupRequest() -> UpdatePackagingGroupRequest { UpdatePackagingGroupRequest(None, String.from("")) }
 
 /// A UpdatePackagingGroupResponse with its required members, the others unset.
-pub fn new_update_packaging_group_response() -> UpdatePackagingGroupResponse { UpdatePackagingGroupResponse(None, None, None, None, None, None, None, None) }
+fn new_update_packaging_group_response() -> UpdatePackagingGroupResponse { UpdatePackagingGroupResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_UpdatePackagingGroupResponse() -> UpdatePackagingGroupResponse { UpdatePackagingGroupResponse(None, None, None, None, None, None, None, None) }
+private fn zero_UpdatePackagingGroupResponse() -> UpdatePackagingGroupResponse { UpdatePackagingGroupResponse(None, None, None, None, None, None, None, None) }
 
-fn js_EgressAccessLogs(inout w: json.Writer, v: EgressAccessLogs) {
+private fn js_EgressAccessLogs(inout w: json.Writer, v: EgressAccessLogs) {
     w.begin_object()
     match v.log_group_name {
         Some(x) => {
@@ -424,13 +424,13 @@ fn js_EgressAccessLogs(inout w: json.Writer, v: EgressAccessLogs) {
     w.end_object()
 }
 
-fn jd_EgressAccessLogs(d: json.Doc, id: u32) -> EgressAccessLogs {
+private fn jd_EgressAccessLogs(d: json.Doc, id: u32) -> EgressAccessLogs {
     EgressAccessLogs(
         match codec.member(d, id, "logGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ConfigureLogsRequest(inout w: json.Writer, v: ConfigureLogsRequest) {
+private fn js_ConfigureLogsRequest(inout w: json.Writer, v: ConfigureLogsRequest) {
     w.begin_object()
     match v.egress_access_logs {
         Some(x) => {
@@ -442,7 +442,7 @@ fn js_ConfigureLogsRequest(inout w: json.Writer, v: ConfigureLogsRequest) {
     w.end_object()
 }
 
-fn js_Authorization(inout w: json.Writer, v: Authorization) {
+private fn js_Authorization(inout w: json.Writer, v: Authorization) {
     w.begin_object()
     w.key(sys.lit("cdnIdentifierSecret"))
     w.string(v.cdn_identifier_secret.bytes())
@@ -451,14 +451,14 @@ fn js_Authorization(inout w: json.Writer, v: Authorization) {
     w.end_object()
 }
 
-fn jd_Authorization(d: json.Doc, id: u32) -> Authorization {
+private fn jd_Authorization(d: json.Doc, id: u32) -> Authorization {
     Authorization(
         match codec.member(d, id, "cdnIdentifierSecret") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "secretsRoleArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -467,7 +467,7 @@ fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -479,7 +479,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_ConfigureLogsResponse(d: json.Doc, id: u32) -> ConfigureLogsResponse {
+private fn jd_ConfigureLogsResponse(d: json.Doc, id: u32) -> ConfigureLogsResponse {
     ConfigureLogsResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "authorization") { Some(n) => Some(jd_Authorization(d, n)), None => None },
@@ -491,7 +491,7 @@ fn jd_ConfigureLogsResponse(d: json.Doc, id: u32) -> ConfigureLogsResponse {
     )
 }
 
-fn js_CreateAssetRequest(inout w: json.Writer, v: CreateAssetRequest) {
+private fn js_CreateAssetRequest(inout w: json.Writer, v: CreateAssetRequest) {
     w.begin_object()
     w.key(sys.lit("id"))
     w.string(v.id.bytes())
@@ -518,7 +518,7 @@ fn js_CreateAssetRequest(inout w: json.Writer, v: CreateAssetRequest) {
     w.end_object()
 }
 
-fn jd_EgressEndpoint(d: json.Doc, id: u32) -> EgressEndpoint {
+private fn jd_EgressEndpoint(d: json.Doc, id: u32) -> EgressEndpoint {
     EgressEndpoint(
         match codec.member(d, id, "packagingConfigurationId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -526,7 +526,7 @@ fn jd_EgressEndpoint(d: json.Doc, id: u32) -> EgressEndpoint {
     )
 }
 
-fn jd_ClistOfEgressEndpoint(d: json.Doc, id: u32) -> List[EgressEndpoint] {
+private fn jd_ClistOfEgressEndpoint(d: json.Doc, id: u32) -> List[EgressEndpoint] {
     let mut out: List[EgressEndpoint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -535,7 +535,7 @@ fn jd_ClistOfEgressEndpoint(d: json.Doc, id: u32) -> List[EgressEndpoint] {
     out
 }
 
-fn jd_CreateAssetResponse(d: json.Doc, id: u32) -> CreateAssetResponse {
+private fn jd_CreateAssetResponse(d: json.Doc, id: u32) -> CreateAssetResponse {
     CreateAssetResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -549,7 +549,7 @@ fn jd_CreateAssetResponse(d: json.Doc, id: u32) -> CreateAssetResponse {
     )
 }
 
-fn js_EncryptionContractConfiguration(inout w: json.Writer, v: EncryptionContractConfiguration) {
+private fn js_EncryptionContractConfiguration(inout w: json.Writer, v: EncryptionContractConfiguration) {
     w.begin_object()
     w.key(sys.lit("presetSpeke20Audio"))
     w.string(v.preset_speke20_audio.bytes())
@@ -558,14 +558,14 @@ fn js_EncryptionContractConfiguration(inout w: json.Writer, v: EncryptionContrac
     w.end_object()
 }
 
-fn jd_EncryptionContractConfiguration(d: json.Doc, id: u32) -> EncryptionContractConfiguration {
+private fn jd_EncryptionContractConfiguration(d: json.Doc, id: u32) -> EncryptionContractConfiguration {
     EncryptionContractConfiguration(
         match codec.member(d, id, "presetSpeke20Audio") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "presetSpeke20Video") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
+private fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -573,7 +573,7 @@ fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
+private fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -582,7 +582,7 @@ fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_SpekeKeyProvider(inout w: json.Writer, v: SpekeKeyProvider) {
+private fn js_SpekeKeyProvider(inout w: json.Writer, v: SpekeKeyProvider) {
     w.begin_object()
     match v.encryption_contract_configuration {
         Some(x) => {
@@ -600,7 +600,7 @@ fn js_SpekeKeyProvider(inout w: json.Writer, v: SpekeKeyProvider) {
     w.end_object()
 }
 
-fn jd_SpekeKeyProvider(d: json.Doc, id: u32) -> SpekeKeyProvider {
+private fn jd_SpekeKeyProvider(d: json.Doc, id: u32) -> SpekeKeyProvider {
     SpekeKeyProvider(
         match codec.member(d, id, "encryptionContractConfiguration") { Some(n) => Some(jd_EncryptionContractConfiguration(d, n)), None => None },
         match codec.member(d, id, "roleArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -609,7 +609,7 @@ fn jd_SpekeKeyProvider(d: json.Doc, id: u32) -> SpekeKeyProvider {
     )
 }
 
-fn js_CmafEncryption(inout w: json.Writer, v: CmafEncryption) {
+private fn js_CmafEncryption(inout w: json.Writer, v: CmafEncryption) {
     w.begin_object()
     match v.constant_initialization_vector {
         Some(x) => {
@@ -623,14 +623,14 @@ fn js_CmafEncryption(inout w: json.Writer, v: CmafEncryption) {
     w.end_object()
 }
 
-fn jd_CmafEncryption(d: json.Doc, id: u32) -> CmafEncryption {
+private fn jd_CmafEncryption(d: json.Doc, id: u32) -> CmafEncryption {
     CmafEncryption(
         match codec.member(d, id, "constantInitializationVector") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "spekeKeyProvider") { Some(n) => jd_SpekeKeyProvider(d, n), None => zero_SpekeKeyProvider() }
     )
 }
 
-fn js_StreamSelection(inout w: json.Writer, v: StreamSelection) {
+private fn js_StreamSelection(inout w: json.Writer, v: StreamSelection) {
     w.begin_object()
     match v.max_video_bits_per_second {
         Some(x) => {
@@ -656,7 +656,7 @@ fn js_StreamSelection(inout w: json.Writer, v: StreamSelection) {
     w.end_object()
 }
 
-fn jd_StreamSelection(d: json.Doc, id: u32) -> StreamSelection {
+private fn jd_StreamSelection(d: json.Doc, id: u32) -> StreamSelection {
     StreamSelection(
         match codec.member(d, id, "maxVideoBitsPerSecond") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "minVideoBitsPerSecond") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -664,7 +664,7 @@ fn jd_StreamSelection(d: json.Doc, id: u32) -> StreamSelection {
     )
 }
 
-fn js_HlsManifest(inout w: json.Writer, v: HlsManifest) {
+private fn js_HlsManifest(inout w: json.Writer, v: HlsManifest) {
     w.begin_object()
     match v.ad_markers {
         Some(x) => {
@@ -711,7 +711,7 @@ fn js_HlsManifest(inout w: json.Writer, v: HlsManifest) {
     w.end_object()
 }
 
-fn jd_HlsManifest(d: json.Doc, id: u32) -> HlsManifest {
+private fn jd_HlsManifest(d: json.Doc, id: u32) -> HlsManifest {
     HlsManifest(
         match codec.member(d, id, "adMarkers") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "includeIframeOnlyStream") { Some(n) => Some(codec.j_bool(d, n)), None => None },
@@ -722,7 +722,7 @@ fn jd_HlsManifest(d: json.Doc, id: u32) -> HlsManifest {
     )
 }
 
-fn js_ClistOfHlsManifest(inout w: json.Writer, v: List[HlsManifest]) {
+private fn js_ClistOfHlsManifest(inout w: json.Writer, v: List[HlsManifest]) {
     w.begin_array()
     for x in v {
         js_HlsManifest(inout w, x)
@@ -730,7 +730,7 @@ fn js_ClistOfHlsManifest(inout w: json.Writer, v: List[HlsManifest]) {
     w.end_array()
 }
 
-fn jd_ClistOfHlsManifest(d: json.Doc, id: u32) -> List[HlsManifest] {
+private fn jd_ClistOfHlsManifest(d: json.Doc, id: u32) -> List[HlsManifest] {
     let mut out: List[HlsManifest] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -739,7 +739,7 @@ fn jd_ClistOfHlsManifest(d: json.Doc, id: u32) -> List[HlsManifest] {
     out
 }
 
-fn js_CmafPackage(inout w: json.Writer, v: CmafPackage) {
+private fn js_CmafPackage(inout w: json.Writer, v: CmafPackage) {
     w.begin_object()
     match v.encryption {
         Some(x) => {
@@ -767,7 +767,7 @@ fn js_CmafPackage(inout w: json.Writer, v: CmafPackage) {
     w.end_object()
 }
 
-fn jd_CmafPackage(d: json.Doc, id: u32) -> CmafPackage {
+private fn jd_CmafPackage(d: json.Doc, id: u32) -> CmafPackage {
     CmafPackage(
         match codec.member(d, id, "encryption") { Some(n) => Some(jd_CmafEncryption(d, n)), None => None },
         match codec.member(d, id, "hlsManifests") { Some(n) => jd_ClistOfHlsManifest(d, n), None => List.new() },
@@ -776,7 +776,7 @@ fn jd_CmafPackage(d: json.Doc, id: u32) -> CmafPackage {
     )
 }
 
-fn js_DashManifest(inout w: json.Writer, v: DashManifest) {
+private fn js_DashManifest(inout w: json.Writer, v: DashManifest) {
     w.begin_object()
     match v.manifest_layout {
         Some(x) => {
@@ -823,7 +823,7 @@ fn js_DashManifest(inout w: json.Writer, v: DashManifest) {
     w.end_object()
 }
 
-fn jd_DashManifest(d: json.Doc, id: u32) -> DashManifest {
+private fn jd_DashManifest(d: json.Doc, id: u32) -> DashManifest {
     DashManifest(
         match codec.member(d, id, "manifestLayout") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "manifestName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -834,7 +834,7 @@ fn jd_DashManifest(d: json.Doc, id: u32) -> DashManifest {
     )
 }
 
-fn js_ClistOfDashManifest(inout w: json.Writer, v: List[DashManifest]) {
+private fn js_ClistOfDashManifest(inout w: json.Writer, v: List[DashManifest]) {
     w.begin_array()
     for x in v {
         js_DashManifest(inout w, x)
@@ -842,7 +842,7 @@ fn js_ClistOfDashManifest(inout w: json.Writer, v: List[DashManifest]) {
     w.end_array()
 }
 
-fn jd_ClistOfDashManifest(d: json.Doc, id: u32) -> List[DashManifest] {
+private fn jd_ClistOfDashManifest(d: json.Doc, id: u32) -> List[DashManifest] {
     let mut out: List[DashManifest] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -851,20 +851,20 @@ fn jd_ClistOfDashManifest(d: json.Doc, id: u32) -> List[DashManifest] {
     out
 }
 
-fn js_DashEncryption(inout w: json.Writer, v: DashEncryption) {
+private fn js_DashEncryption(inout w: json.Writer, v: DashEncryption) {
     w.begin_object()
     w.key(sys.lit("spekeKeyProvider"))
     js_SpekeKeyProvider(inout w, v.speke_key_provider)
     w.end_object()
 }
 
-fn jd_DashEncryption(d: json.Doc, id: u32) -> DashEncryption {
+private fn jd_DashEncryption(d: json.Doc, id: u32) -> DashEncryption {
     DashEncryption(
         match codec.member(d, id, "spekeKeyProvider") { Some(n) => jd_SpekeKeyProvider(d, n), None => zero_SpekeKeyProvider() }
     )
 }
 
-fn js_ClistOfPeriodTriggersElement(inout w: json.Writer, v: List[String]) {
+private fn js_ClistOfPeriodTriggersElement(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -872,7 +872,7 @@ fn js_ClistOfPeriodTriggersElement(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_ClistOfPeriodTriggersElement(d: json.Doc, id: u32) -> List[String] {
+private fn jd_ClistOfPeriodTriggersElement(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -881,7 +881,7 @@ fn jd_ClistOfPeriodTriggersElement(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_DashPackage(inout w: json.Writer, v: DashPackage) {
+private fn js_DashPackage(inout w: json.Writer, v: DashPackage) {
     w.begin_object()
     w.key(sys.lit("dashManifests"))
     js_ClistOfDashManifest(inout w, v.dash_manifests)
@@ -930,7 +930,7 @@ fn js_DashPackage(inout w: json.Writer, v: DashPackage) {
     w.end_object()
 }
 
-fn jd_DashPackage(d: json.Doc, id: u32) -> DashPackage {
+private fn jd_DashPackage(d: json.Doc, id: u32) -> DashPackage {
     DashPackage(
         match codec.member(d, id, "dashManifests") { Some(n) => jd_ClistOfDashManifest(d, n), None => List.new() },
         match codec.member(d, id, "encryption") { Some(n) => Some(jd_DashEncryption(d, n)), None => None },
@@ -942,7 +942,7 @@ fn jd_DashPackage(d: json.Doc, id: u32) -> DashPackage {
     )
 }
 
-fn js_HlsEncryption(inout w: json.Writer, v: HlsEncryption) {
+private fn js_HlsEncryption(inout w: json.Writer, v: HlsEncryption) {
     w.begin_object()
     match v.constant_initialization_vector {
         Some(x) => {
@@ -963,7 +963,7 @@ fn js_HlsEncryption(inout w: json.Writer, v: HlsEncryption) {
     w.end_object()
 }
 
-fn jd_HlsEncryption(d: json.Doc, id: u32) -> HlsEncryption {
+private fn jd_HlsEncryption(d: json.Doc, id: u32) -> HlsEncryption {
     HlsEncryption(
         match codec.member(d, id, "constantInitializationVector") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "encryptionMethod") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -971,7 +971,7 @@ fn jd_HlsEncryption(d: json.Doc, id: u32) -> HlsEncryption {
     )
 }
 
-fn js_HlsPackage(inout w: json.Writer, v: HlsPackage) {
+private fn js_HlsPackage(inout w: json.Writer, v: HlsPackage) {
     w.begin_object()
     match v.encryption {
         Some(x) => {
@@ -1006,7 +1006,7 @@ fn js_HlsPackage(inout w: json.Writer, v: HlsPackage) {
     w.end_object()
 }
 
-fn jd_HlsPackage(d: json.Doc, id: u32) -> HlsPackage {
+private fn jd_HlsPackage(d: json.Doc, id: u32) -> HlsPackage {
     HlsPackage(
         match codec.member(d, id, "encryption") { Some(n) => Some(jd_HlsEncryption(d, n)), None => None },
         match codec.member(d, id, "hlsManifests") { Some(n) => jd_ClistOfHlsManifest(d, n), None => List.new() },
@@ -1016,20 +1016,20 @@ fn jd_HlsPackage(d: json.Doc, id: u32) -> HlsPackage {
     )
 }
 
-fn js_MssEncryption(inout w: json.Writer, v: MssEncryption) {
+private fn js_MssEncryption(inout w: json.Writer, v: MssEncryption) {
     w.begin_object()
     w.key(sys.lit("spekeKeyProvider"))
     js_SpekeKeyProvider(inout w, v.speke_key_provider)
     w.end_object()
 }
 
-fn jd_MssEncryption(d: json.Doc, id: u32) -> MssEncryption {
+private fn jd_MssEncryption(d: json.Doc, id: u32) -> MssEncryption {
     MssEncryption(
         match codec.member(d, id, "spekeKeyProvider") { Some(n) => jd_SpekeKeyProvider(d, n), None => zero_SpekeKeyProvider() }
     )
 }
 
-fn js_MssManifest(inout w: json.Writer, v: MssManifest) {
+private fn js_MssManifest(inout w: json.Writer, v: MssManifest) {
     w.begin_object()
     match v.manifest_name {
         Some(x) => {
@@ -1048,14 +1048,14 @@ fn js_MssManifest(inout w: json.Writer, v: MssManifest) {
     w.end_object()
 }
 
-fn jd_MssManifest(d: json.Doc, id: u32) -> MssManifest {
+private fn jd_MssManifest(d: json.Doc, id: u32) -> MssManifest {
     MssManifest(
         match codec.member(d, id, "manifestName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "streamSelection") { Some(n) => Some(jd_StreamSelection(d, n)), None => None }
     )
 }
 
-fn js_ClistOfMssManifest(inout w: json.Writer, v: List[MssManifest]) {
+private fn js_ClistOfMssManifest(inout w: json.Writer, v: List[MssManifest]) {
     w.begin_array()
     for x in v {
         js_MssManifest(inout w, x)
@@ -1063,7 +1063,7 @@ fn js_ClistOfMssManifest(inout w: json.Writer, v: List[MssManifest]) {
     w.end_array()
 }
 
-fn jd_ClistOfMssManifest(d: json.Doc, id: u32) -> List[MssManifest] {
+private fn jd_ClistOfMssManifest(d: json.Doc, id: u32) -> List[MssManifest] {
     let mut out: List[MssManifest] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1072,7 +1072,7 @@ fn jd_ClistOfMssManifest(d: json.Doc, id: u32) -> List[MssManifest] {
     out
 }
 
-fn js_MssPackage(inout w: json.Writer, v: MssPackage) {
+private fn js_MssPackage(inout w: json.Writer, v: MssPackage) {
     w.begin_object()
     match v.encryption {
         Some(x) => {
@@ -1093,7 +1093,7 @@ fn js_MssPackage(inout w: json.Writer, v: MssPackage) {
     w.end_object()
 }
 
-fn jd_MssPackage(d: json.Doc, id: u32) -> MssPackage {
+private fn jd_MssPackage(d: json.Doc, id: u32) -> MssPackage {
     MssPackage(
         match codec.member(d, id, "encryption") { Some(n) => Some(jd_MssEncryption(d, n)), None => None },
         match codec.member(d, id, "mssManifests") { Some(n) => jd_ClistOfMssManifest(d, n), None => List.new() },
@@ -1101,7 +1101,7 @@ fn jd_MssPackage(d: json.Doc, id: u32) -> MssPackage {
     )
 }
 
-fn js_CreatePackagingConfigurationRequest(inout w: json.Writer, v: CreatePackagingConfigurationRequest) {
+private fn js_CreatePackagingConfigurationRequest(inout w: json.Writer, v: CreatePackagingConfigurationRequest) {
     w.begin_object()
     match v.cmaf_package {
         Some(x) => {
@@ -1145,7 +1145,7 @@ fn js_CreatePackagingConfigurationRequest(inout w: json.Writer, v: CreatePackagi
     w.end_object()
 }
 
-fn jd_CreatePackagingConfigurationResponse(d: json.Doc, id: u32) -> CreatePackagingConfigurationResponse {
+private fn jd_CreatePackagingConfigurationResponse(d: json.Doc, id: u32) -> CreatePackagingConfigurationResponse {
     CreatePackagingConfigurationResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "cmafPackage") { Some(n) => Some(jd_CmafPackage(d, n)), None => None },
@@ -1159,7 +1159,7 @@ fn jd_CreatePackagingConfigurationResponse(d: json.Doc, id: u32) -> CreatePackag
     )
 }
 
-fn js_CreatePackagingGroupRequest(inout w: json.Writer, v: CreatePackagingGroupRequest) {
+private fn js_CreatePackagingGroupRequest(inout w: json.Writer, v: CreatePackagingGroupRequest) {
     w.begin_object()
     match v.authorization {
         Some(x) => {
@@ -1187,7 +1187,7 @@ fn js_CreatePackagingGroupRequest(inout w: json.Writer, v: CreatePackagingGroupR
     w.end_object()
 }
 
-fn jd_CreatePackagingGroupResponse(d: json.Doc, id: u32) -> CreatePackagingGroupResponse {
+private fn jd_CreatePackagingGroupResponse(d: json.Doc, id: u32) -> CreatePackagingGroupResponse {
     CreatePackagingGroupResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "authorization") { Some(n) => Some(jd_Authorization(d, n)), None => None },
@@ -1199,45 +1199,45 @@ fn jd_CreatePackagingGroupResponse(d: json.Doc, id: u32) -> CreatePackagingGroup
     )
 }
 
-fn js_DeleteAssetRequest(inout w: json.Writer, v: DeleteAssetRequest) {
+private fn js_DeleteAssetRequest(inout w: json.Writer, v: DeleteAssetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteAssetResponse(d: json.Doc, id: u32) -> DeleteAssetResponse {
+private fn jd_DeleteAssetResponse(d: json.Doc, id: u32) -> DeleteAssetResponse {
     DeleteAssetResponse(
         false
     )
 }
 
-fn js_DeletePackagingConfigurationRequest(inout w: json.Writer, v: DeletePackagingConfigurationRequest) {
+private fn js_DeletePackagingConfigurationRequest(inout w: json.Writer, v: DeletePackagingConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeletePackagingConfigurationResponse(d: json.Doc, id: u32) -> DeletePackagingConfigurationResponse {
+private fn jd_DeletePackagingConfigurationResponse(d: json.Doc, id: u32) -> DeletePackagingConfigurationResponse {
     DeletePackagingConfigurationResponse(
         false
     )
 }
 
-fn js_DeletePackagingGroupRequest(inout w: json.Writer, v: DeletePackagingGroupRequest) {
+private fn js_DeletePackagingGroupRequest(inout w: json.Writer, v: DeletePackagingGroupRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeletePackagingGroupResponse(d: json.Doc, id: u32) -> DeletePackagingGroupResponse {
+private fn jd_DeletePackagingGroupResponse(d: json.Doc, id: u32) -> DeletePackagingGroupResponse {
     DeletePackagingGroupResponse(
         false
     )
 }
 
-fn js_DescribeAssetRequest(inout w: json.Writer, v: DescribeAssetRequest) {
+private fn js_DescribeAssetRequest(inout w: json.Writer, v: DescribeAssetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeAssetResponse(d: json.Doc, id: u32) -> DescribeAssetResponse {
+private fn jd_DescribeAssetResponse(d: json.Doc, id: u32) -> DescribeAssetResponse {
     DescribeAssetResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1251,12 +1251,12 @@ fn jd_DescribeAssetResponse(d: json.Doc, id: u32) -> DescribeAssetResponse {
     )
 }
 
-fn js_DescribePackagingConfigurationRequest(inout w: json.Writer, v: DescribePackagingConfigurationRequest) {
+private fn js_DescribePackagingConfigurationRequest(inout w: json.Writer, v: DescribePackagingConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribePackagingConfigurationResponse(d: json.Doc, id: u32) -> DescribePackagingConfigurationResponse {
+private fn jd_DescribePackagingConfigurationResponse(d: json.Doc, id: u32) -> DescribePackagingConfigurationResponse {
     DescribePackagingConfigurationResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "cmafPackage") { Some(n) => Some(jd_CmafPackage(d, n)), None => None },
@@ -1270,12 +1270,12 @@ fn jd_DescribePackagingConfigurationResponse(d: json.Doc, id: u32) -> DescribePa
     )
 }
 
-fn js_DescribePackagingGroupRequest(inout w: json.Writer, v: DescribePackagingGroupRequest) {
+private fn js_DescribePackagingGroupRequest(inout w: json.Writer, v: DescribePackagingGroupRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribePackagingGroupResponse(d: json.Doc, id: u32) -> DescribePackagingGroupResponse {
+private fn jd_DescribePackagingGroupResponse(d: json.Doc, id: u32) -> DescribePackagingGroupResponse {
     DescribePackagingGroupResponse(
         match codec.member(d, id, "approximateAssetCount") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1288,12 +1288,12 @@ fn jd_DescribePackagingGroupResponse(d: json.Doc, id: u32) -> DescribePackagingG
     )
 }
 
-fn js_ListAssetsRequest(inout w: json.Writer, v: ListAssetsRequest) {
+private fn js_ListAssetsRequest(inout w: json.Writer, v: ListAssetsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_AssetShallow(d: json.Doc, id: u32) -> AssetShallow {
+private fn jd_AssetShallow(d: json.Doc, id: u32) -> AssetShallow {
     AssetShallow(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1306,7 +1306,7 @@ fn jd_AssetShallow(d: json.Doc, id: u32) -> AssetShallow {
     )
 }
 
-fn jd_ClistOfAssetShallow(d: json.Doc, id: u32) -> List[AssetShallow] {
+private fn jd_ClistOfAssetShallow(d: json.Doc, id: u32) -> List[AssetShallow] {
     let mut out: List[AssetShallow] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1315,19 +1315,19 @@ fn jd_ClistOfAssetShallow(d: json.Doc, id: u32) -> List[AssetShallow] {
     out
 }
 
-fn jd_ListAssetsResponse(d: json.Doc, id: u32) -> ListAssetsResponse {
+private fn jd_ListAssetsResponse(d: json.Doc, id: u32) -> ListAssetsResponse {
     ListAssetsResponse(
         match codec.member(d, id, "assets") { Some(n) => Some(jd_ClistOfAssetShallow(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPackagingConfigurationsRequest(inout w: json.Writer, v: ListPackagingConfigurationsRequest) {
+private fn js_ListPackagingConfigurationsRequest(inout w: json.Writer, v: ListPackagingConfigurationsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PackagingConfiguration(d: json.Doc, id: u32) -> PackagingConfiguration {
+private fn jd_PackagingConfiguration(d: json.Doc, id: u32) -> PackagingConfiguration {
     PackagingConfiguration(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "cmafPackage") { Some(n) => Some(jd_CmafPackage(d, n)), None => None },
@@ -1341,7 +1341,7 @@ fn jd_PackagingConfiguration(d: json.Doc, id: u32) -> PackagingConfiguration {
     )
 }
 
-fn jd_ClistOfPackagingConfiguration(d: json.Doc, id: u32) -> List[PackagingConfiguration] {
+private fn jd_ClistOfPackagingConfiguration(d: json.Doc, id: u32) -> List[PackagingConfiguration] {
     let mut out: List[PackagingConfiguration] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1350,19 +1350,19 @@ fn jd_ClistOfPackagingConfiguration(d: json.Doc, id: u32) -> List[PackagingConfi
     out
 }
 
-fn jd_ListPackagingConfigurationsResponse(d: json.Doc, id: u32) -> ListPackagingConfigurationsResponse {
+private fn jd_ListPackagingConfigurationsResponse(d: json.Doc, id: u32) -> ListPackagingConfigurationsResponse {
     ListPackagingConfigurationsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "packagingConfigurations") { Some(n) => Some(jd_ClistOfPackagingConfiguration(d, n)), None => None }
     )
 }
 
-fn js_ListPackagingGroupsRequest(inout w: json.Writer, v: ListPackagingGroupsRequest) {
+private fn js_ListPackagingGroupsRequest(inout w: json.Writer, v: ListPackagingGroupsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PackagingGroup(d: json.Doc, id: u32) -> PackagingGroup {
+private fn jd_PackagingGroup(d: json.Doc, id: u32) -> PackagingGroup {
     PackagingGroup(
         match codec.member(d, id, "approximateAssetCount") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1375,7 +1375,7 @@ fn jd_PackagingGroup(d: json.Doc, id: u32) -> PackagingGroup {
     )
 }
 
-fn jd_ClistOfPackagingGroup(d: json.Doc, id: u32) -> List[PackagingGroup] {
+private fn jd_ClistOfPackagingGroup(d: json.Doc, id: u32) -> List[PackagingGroup] {
     let mut out: List[PackagingGroup] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1384,19 +1384,19 @@ fn jd_ClistOfPackagingGroup(d: json.Doc, id: u32) -> List[PackagingGroup] {
     out
 }
 
-fn jd_ListPackagingGroupsResponse(d: json.Doc, id: u32) -> ListPackagingGroupsResponse {
+private fn jd_ListPackagingGroupsResponse(d: json.Doc, id: u32) -> ListPackagingGroupsResponse {
     ListPackagingGroupsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "packagingGroups") { Some(n) => Some(jd_ClistOfPackagingGroup(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CmapOfstring(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CmapOfstring(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1405,7 +1405,7 @@ fn js_CmapOfstring(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CmapOfstring(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CmapOfstring(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1417,25 +1417,25 @@ fn jd_CmapOfstring(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CmapOfstring(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CmapOfstring(inout w, v.tags)
     w.end_object()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_UpdatePackagingGroupRequest(inout w: json.Writer, v: UpdatePackagingGroupRequest) {
+private fn js_UpdatePackagingGroupRequest(inout w: json.Writer, v: UpdatePackagingGroupRequest) {
     w.begin_object()
     match v.authorization {
         Some(x) => {
@@ -1447,7 +1447,7 @@ fn js_UpdatePackagingGroupRequest(inout w: json.Writer, v: UpdatePackagingGroupR
     w.end_object()
 }
 
-fn jd_UpdatePackagingGroupResponse(d: json.Doc, id: u32) -> UpdatePackagingGroupResponse {
+private fn jd_UpdatePackagingGroupResponse(d: json.Doc, id: u32) -> UpdatePackagingGroupResponse {
     UpdatePackagingGroupResponse(
         match codec.member(d, id, "approximateAssetCount") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1461,7 +1461,7 @@ fn jd_UpdatePackagingGroupResponse(d: json.Doc, id: u32) -> UpdatePackagingGroup
 }
 
 /// Changes the packaging group's properities to configure log subscription
-pub fn configure_logs(c: Client, input: ConfigureLogsRequest) -> Result[ConfigureLogsResponse, client.Error] uses net, io, clock, threads, fs {
+fn configure_logs(c: Client, input: ConfigureLogsRequest) -> Result[ConfigureLogsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ConfigureLogs")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1483,7 +1483,7 @@ pub fn configure_logs(c: Client, input: ConfigureLogsRequest) -> Result[Configur
 }
 
 /// Creates a new MediaPackage VOD Asset resource.
-pub fn create_asset(c: Client, input: CreateAssetRequest) -> Result[CreateAssetResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_asset(c: Client, input: CreateAssetRequest) -> Result[CreateAssetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateAsset")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1503,7 +1503,7 @@ pub fn create_asset(c: Client, input: CreateAssetRequest) -> Result[CreateAssetR
 }
 
 /// Creates a new MediaPackage VOD PackagingConfiguration resource.
-pub fn create_packaging_configuration(c: Client, input: CreatePackagingConfigurationRequest) -> Result[CreatePackagingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_packaging_configuration(c: Client, input: CreatePackagingConfigurationRequest) -> Result[CreatePackagingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreatePackagingConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1523,7 +1523,7 @@ pub fn create_packaging_configuration(c: Client, input: CreatePackagingConfigura
 }
 
 /// Creates a new MediaPackage VOD PackagingGroup resource.
-pub fn create_packaging_group(c: Client, input: CreatePackagingGroupRequest) -> Result[CreatePackagingGroupResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_packaging_group(c: Client, input: CreatePackagingGroupRequest) -> Result[CreatePackagingGroupResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreatePackagingGroup")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1543,7 +1543,7 @@ pub fn create_packaging_group(c: Client, input: CreatePackagingGroupRequest) -> 
 }
 
 /// Deletes an existing MediaPackage VOD Asset resource.
-pub fn delete_asset(c: Client, input: DeleteAssetRequest) -> Result[DeleteAssetResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_asset(c: Client, input: DeleteAssetRequest) -> Result[DeleteAssetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteAsset")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1556,7 +1556,7 @@ pub fn delete_asset(c: Client, input: DeleteAssetRequest) -> Result[DeleteAssetR
 }
 
 /// Deletes a MediaPackage VOD PackagingConfiguration resource.
-pub fn delete_packaging_configuration(c: Client, input: DeletePackagingConfigurationRequest) -> Result[DeletePackagingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_packaging_configuration(c: Client, input: DeletePackagingConfigurationRequest) -> Result[DeletePackagingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePackagingConfiguration")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1569,7 +1569,7 @@ pub fn delete_packaging_configuration(c: Client, input: DeletePackagingConfigura
 }
 
 /// Deletes a MediaPackage VOD PackagingGroup resource.
-pub fn delete_packaging_group(c: Client, input: DeletePackagingGroupRequest) -> Result[DeletePackagingGroupResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_packaging_group(c: Client, input: DeletePackagingGroupRequest) -> Result[DeletePackagingGroupResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePackagingGroup")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1582,7 +1582,7 @@ pub fn delete_packaging_group(c: Client, input: DeletePackagingGroupRequest) -> 
 }
 
 /// Returns a description of a MediaPackage VOD Asset resource.
-pub fn describe_asset(c: Client, input: DescribeAssetRequest) -> Result[DescribeAssetResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_asset(c: Client, input: DescribeAssetRequest) -> Result[DescribeAssetResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeAsset")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1599,7 +1599,7 @@ pub fn describe_asset(c: Client, input: DescribeAssetRequest) -> Result[Describe
 }
 
 /// Returns a description of a MediaPackage VOD PackagingConfiguration resource.
-pub fn describe_packaging_configuration(c: Client, input: DescribePackagingConfigurationRequest) -> Result[DescribePackagingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_packaging_configuration(c: Client, input: DescribePackagingConfigurationRequest) -> Result[DescribePackagingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribePackagingConfiguration")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1616,7 +1616,7 @@ pub fn describe_packaging_configuration(c: Client, input: DescribePackagingConfi
 }
 
 /// Returns a description of a MediaPackage VOD PackagingGroup resource.
-pub fn describe_packaging_group(c: Client, input: DescribePackagingGroupRequest) -> Result[DescribePackagingGroupResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_packaging_group(c: Client, input: DescribePackagingGroupRequest) -> Result[DescribePackagingGroupResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribePackagingGroup")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1633,7 +1633,7 @@ pub fn describe_packaging_group(c: Client, input: DescribePackagingGroupRequest)
 }
 
 /// Returns a collection of MediaPackage VOD Asset resources.
-pub fn list_assets(c: Client, input: ListAssetsRequest) -> Result[ListAssetsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_assets(c: Client, input: ListAssetsRequest) -> Result[ListAssetsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListAssets")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1661,7 +1661,7 @@ pub fn list_assets(c: Client, input: ListAssetsRequest) -> Result[ListAssetsResp
 }
 
 /// Every page of `list_assets`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_assets_pages(c: Client, input: ListAssetsRequest, max_pages: usize) -> Result[List[ListAssetsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_assets_pages(c: Client, input: ListAssetsRequest, max_pages: usize) -> Result[List[ListAssetsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListAssetsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1684,7 +1684,7 @@ pub fn list_assets_pages(c: Client, input: ListAssetsRequest, max_pages: usize) 
 }
 
 /// Returns a collection of MediaPackage VOD PackagingConfiguration resources.
-pub fn list_packaging_configurations(c: Client, input: ListPackagingConfigurationsRequest) -> Result[ListPackagingConfigurationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_packaging_configurations(c: Client, input: ListPackagingConfigurationsRequest) -> Result[ListPackagingConfigurationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPackagingConfigurations")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1712,7 +1712,7 @@ pub fn list_packaging_configurations(c: Client, input: ListPackagingConfiguratio
 }
 
 /// Every page of `list_packaging_configurations`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_packaging_configurations_pages(c: Client, input: ListPackagingConfigurationsRequest, max_pages: usize) -> Result[List[ListPackagingConfigurationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_packaging_configurations_pages(c: Client, input: ListPackagingConfigurationsRequest, max_pages: usize) -> Result[List[ListPackagingConfigurationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPackagingConfigurationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1735,7 +1735,7 @@ pub fn list_packaging_configurations_pages(c: Client, input: ListPackagingConfig
 }
 
 /// Returns a collection of MediaPackage VOD PackagingGroup resources.
-pub fn list_packaging_groups(c: Client, input: ListPackagingGroupsRequest) -> Result[ListPackagingGroupsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_packaging_groups(c: Client, input: ListPackagingGroupsRequest) -> Result[ListPackagingGroupsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPackagingGroups")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1759,7 +1759,7 @@ pub fn list_packaging_groups(c: Client, input: ListPackagingGroupsRequest) -> Re
 }
 
 /// Every page of `list_packaging_groups`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_packaging_groups_pages(c: Client, input: ListPackagingGroupsRequest, max_pages: usize) -> Result[List[ListPackagingGroupsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_packaging_groups_pages(c: Client, input: ListPackagingGroupsRequest, max_pages: usize) -> Result[List[ListPackagingGroupsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPackagingGroupsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1782,7 +1782,7 @@ pub fn list_packaging_groups_pages(c: Client, input: ListPackagingGroupsRequest,
 }
 
 /// Returns a list of the tags assigned to the specified resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1799,7 +1799,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Adds tags to the specified resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1816,7 +1816,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.E
 }
 
 /// Removes tags from the specified resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1832,7 +1832,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), clie
 }
 
 /// Updates a specific packaging group.
-pub fn update_packaging_group(c: Client, input: UpdatePackagingGroupRequest) -> Result[UpdatePackagingGroupResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_packaging_group(c: Client, input: UpdatePackagingGroupRequest) -> Result[UpdatePackagingGroupResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdatePackagingGroup")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1852,4 +1852,4 @@ pub fn update_packaging_group(c: Client, input: UpdatePackagingGroupRequest) -> 
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-vod-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-vod-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-vod.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-vod.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-vod-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-vod-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-vod.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-vod.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

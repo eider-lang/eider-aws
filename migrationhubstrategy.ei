@@ -15,734 +15,734 @@ import aws.client as runtime
 import aws.partitions
 
 /// A MigrationHubStrategy client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("MigrationHubStrategy"), String.from("migrationhub-strategy"), client.RestJson1, String.from("2020-02-19"), rules, String.from("AWSMigrationHubStrategyRecommendation"), false)))
 }
 
-pub type GetApplicationComponentDetailsRequest = { application_component_id: String }
+type GetApplicationComponentDetailsRequest = { application_component_id: String }
 
 /// Information of the transformation tool that can be used to migrate and modernize the application.
-pub type TransformationTool = { name: Option[String], description: Option[String], tranformation_tool_installation_link: Option[String] }
+type TransformationTool = { name: Option[String], description: Option[String], tranformation_tool_installation_link: Option[String] }
 
 /// Contains a recommendation set.
-pub type RecommendationSet = { transformation_tool: Option[TransformationTool], target_destination: Option[String], strategy: Option[String] }
+type RecommendationSet = { transformation_tool: Option[TransformationTool], target_destination: Option[String], strategy: Option[String] }
 
 /// Contains the summary of anti-patterns and their severity.
-pub type AntipatternSeveritySummary = { severity: Option[String], count: Option[i32] }
+type AntipatternSeveritySummary = { severity: Option[String], count: Option[i32] }
 
 /// Configuration information used for assessing databases.
-pub type DatabaseConfigDetail = { secret_name: Option[String] }
+type DatabaseConfigDetail = { secret_name: Option[String] }
 
 /// Object containing source code information that is linked to an application component.
-pub type SourceCodeRepository = { repository: Option[String], branch: Option[String], version_control_type: Option[String], project_name: Option[String] }
+type SourceCodeRepository = { repository: Option[String], branch: Option[String], version_control_type: Option[String], project_name: Option[String] }
 
 /// Contains the S3 bucket name and the Amazon S3 key name.
-pub type S3Object = { s3_bucket: Option[String], s3key: Option[String] }
+type S3Object = { s3_bucket: Option[String], s3key: Option[String] }
 
 /// Error in the analysis of the application unit.
-pub type AppUnitError = { app_unit_error_category: Option[String] }
+type AppUnitError = { app_unit_error_category: Option[String] }
 
 /// A combination of existing analysis statuses.
-pub type AnalysisStatusUnion = | AnalysisStatusUnion_runtimeAnalysisStatus(v: String) | AnalysisStatusUnion_srcCodeOrDbAnalysisStatus(v: String) | AnalysisStatusUnion_Unknown(name: String)
+type AnalysisStatusUnion = | AnalysisStatusUnion_runtimeAnalysisStatus(v: String) | AnalysisStatusUnion_srcCodeOrDbAnalysisStatus(v: String) | AnalysisStatusUnion_Unknown(name: String)
 
 /// The combination of the existing analyzers.
-pub type AnalyzerNameUnion = | AnalyzerNameUnion_binaryAnalyzerName(v: String) | AnalyzerNameUnion_runTimeAnalyzerName(v: String) | AnalyzerNameUnion_sourceCodeAnalyzerName(v: String) | AnalyzerNameUnion_Unknown(name: String)
+type AnalyzerNameUnion = | AnalyzerNameUnion_binaryAnalyzerName(v: String) | AnalyzerNameUnion_runTimeAnalyzerName(v: String) | AnalyzerNameUnion_sourceCodeAnalyzerName(v: String) | AnalyzerNameUnion_Unknown(name: String)
 
 /// The anti-pattern report result.
-pub type AntipatternReportResult = { analyzer_name: Option[AnalyzerNameUnion], anti_pattern_report_s3_object: Option[S3Object], antipattern_report_status: Option[String], antipattern_report_status_message: Option[String] }
+type AntipatternReportResult = { analyzer_name: Option[AnalyzerNameUnion], anti_pattern_report_s3_object: Option[S3Object], antipattern_report_status: Option[String], antipattern_report_status_message: Option[String] }
 
 /// The error in server analysis.
-pub type ResultShape = { analysis_type: Option[String], analysis_status: Option[AnalysisStatusUnion], status_message: Option[String], antipattern_report_result_list: Option[List[AntipatternReportResult]] }
+type ResultShape = { analysis_type: Option[String], analysis_status: Option[AnalysisStatusUnion], status_message: Option[String], antipattern_report_result_list: Option[List[AntipatternReportResult]] }
 
 /// Contains detailed information about an application component.
-pub type ApplicationComponentDetail = { id: Option[String], name: Option[String], recommendation_set: Option[RecommendationSet], analysis_status: Option[String], status_message: Option[String], list_antipattern_severity_summary: Option[List[AntipatternSeveritySummary]], database_config_detail: Option[DatabaseConfigDetail], source_code_repositories: Option[List[SourceCodeRepository]], app_type: Option[String], resource_sub_type: Option[String], inclusion_status: Option[String], antipattern_report_s3_object: Option[S3Object], antipattern_report_status: Option[String], antipattern_report_status_message: Option[String], os_version: Option[String], os_driver: Option[String], last_analyzed_timestamp: Option[time.Timestamp], associated_server_id: Option[String], more_server_association_exists: Option[bool], runtime_status: Option[String], runtime_status_message: Option[String], app_unit_error: Option[AppUnitError], result_list: Option[List[ResultShape]] }
+type ApplicationComponentDetail = { id: Option[String], name: Option[String], recommendation_set: Option[RecommendationSet], analysis_status: Option[String], status_message: Option[String], list_antipattern_severity_summary: Option[List[AntipatternSeveritySummary]], database_config_detail: Option[DatabaseConfigDetail], source_code_repositories: Option[List[SourceCodeRepository]], app_type: Option[String], resource_sub_type: Option[String], inclusion_status: Option[String], antipattern_report_s3_object: Option[S3Object], antipattern_report_status: Option[String], antipattern_report_status_message: Option[String], os_version: Option[String], os_driver: Option[String], last_analyzed_timestamp: Option[time.Timestamp], associated_server_id: Option[String], more_server_association_exists: Option[bool], runtime_status: Option[String], runtime_status_message: Option[String], app_unit_error: Option[AppUnitError], result_list: Option[List[ResultShape]] }
 
 /// Object containing details about applications as defined in Application Discovery Service.
-pub type AssociatedApplication = { name: Option[String], id: Option[String] }
+type AssociatedApplication = { name: Option[String], id: Option[String] }
 
-pub type GetApplicationComponentDetailsResponse = { application_component_detail: Option[ApplicationComponentDetail], associated_applications: Option[List[AssociatedApplication]], more_application_resource: Option[bool], associated_server_ids: Option[List[String]] }
+type GetApplicationComponentDetailsResponse = { application_component_detail: Option[ApplicationComponentDetail], associated_applications: Option[List[AssociatedApplication]], more_application_resource: Option[bool], associated_server_ids: Option[List[String]] }
 
-pub type GetApplicationComponentStrategiesRequest = { application_component_id: String }
+type GetApplicationComponentStrategiesRequest = { application_component_id: String }
 
 /// Contains information about a strategy recommendation for an application component.
-pub type ApplicationComponentStrategy = { recommendation: Option[RecommendationSet], status: Option[String], is_preferred: Option[bool] }
+type ApplicationComponentStrategy = { recommendation: Option[RecommendationSet], status: Option[String], is_preferred: Option[bool] }
 
-pub type GetApplicationComponentStrategiesResponse = { application_component_strategies: Option[List[ApplicationComponentStrategy]] }
+type GetApplicationComponentStrategiesResponse = { application_component_strategies: Option[List[ApplicationComponentStrategy]] }
 
-pub type GetAssessmentRequest = { id: String }
+type GetAssessmentRequest = { id: String }
 
 /// Detailed information about an assessment.
-pub type DataCollectionDetails = { status: Option[String], servers: Option[i32], failed: Option[i32], success: Option[i32], in_progress: Option[i32], start_time: Option[time.Timestamp], completion_time: Option[time.Timestamp], status_message: Option[String] }
+type DataCollectionDetails = { status: Option[String], servers: Option[i32], failed: Option[i32], success: Option[i32], in_progress: Option[i32], start_time: Option[time.Timestamp], completion_time: Option[time.Timestamp], status_message: Option[String] }
 
 /// Defines the criteria of assessment.
-pub type AssessmentTarget = { condition: String, name: String, values: List[String] }
+type AssessmentTarget = { condition: String, name: String, values: List[String] }
 
-pub type GetAssessmentResponse = { id: Option[String], data_collection_details: Option[DataCollectionDetails], assessment_targets: Option[List[AssessmentTarget]] }
+type GetAssessmentResponse = { id: Option[String], data_collection_details: Option[DataCollectionDetails], assessment_targets: Option[List[AssessmentTarget]] }
 
-pub type GetImportFileTaskRequest = { id: String }
+type GetImportFileTaskRequest = { id: String }
 
-pub type GetImportFileTaskResponse = { id: Option[String], status: Option[String], start_time: Option[time.Timestamp], input_s3_bucket: Option[String], input_s3_key: Option[String], status_report_s3_bucket: Option[String], status_report_s3_key: Option[String], completion_time: Option[time.Timestamp], number_of_records_success: Option[i32], number_of_records_failed: Option[i32], import_name: Option[String] }
+type GetImportFileTaskResponse = { id: Option[String], status: Option[String], start_time: Option[time.Timestamp], input_s3_bucket: Option[String], input_s3_key: Option[String], status_report_s3_bucket: Option[String], status_report_s3_key: Option[String], completion_time: Option[time.Timestamp], number_of_records_success: Option[i32], number_of_records_failed: Option[i32], import_name: Option[String] }
 
-pub type GetLatestAssessmentIdRequest = { unused_: bool }
+type GetLatestAssessmentIdRequest = { unused_: bool }
 
-pub type GetLatestAssessmentIdResponse = { id: Option[String] }
+type GetLatestAssessmentIdResponse = { id: Option[String] }
 
-pub type GetPortfolioPreferencesRequest = { unused_: bool }
+type GetPortfolioPreferencesRequest = { unused_: bool }
 
 /// Business goals that you specify.
-pub type BusinessGoals = { speed_of_migration: Option[i32], reduce_operational_overhead_with_managed_services: Option[i32], modernize_infrastructure_with_cloud_native_technologies: Option[i32], license_cost_reduction: Option[i32] }
+type BusinessGoals = { speed_of_migration: Option[i32], reduce_operational_overhead_with_managed_services: Option[i32], modernize_infrastructure_with_cloud_native_technologies: Option[i32], license_cost_reduction: Option[i32] }
 
 /// Rank of business goals based on priority.
-pub type PrioritizeBusinessGoals = { business_goals: Option[BusinessGoals] }
+type PrioritizeBusinessGoals = { business_goals: Option[BusinessGoals] }
 
 /// Object containing the choice of application destination that you specify.
-pub type AwsManagedResources = { target_destination: List[String] }
+type AwsManagedResources = { target_destination: List[String] }
 
 /// Self-managed resources.
-pub type SelfManageResources = { target_destination: List[String] }
+type SelfManageResources = { target_destination: List[String] }
 
 /// Object containing the choice of application destination that you specify.
-pub type NoManagementPreference = { target_destination: List[String] }
+type NoManagementPreference = { target_destination: List[String] }
 
 /// Preferences for migrating an application to AWS.
-pub type ManagementPreference = | ManagementPreference_awsManagedResources(v: AwsManagedResources) | ManagementPreference_selfManageResources(v: SelfManageResources) | ManagementPreference_noPreference(v: NoManagementPreference) | ManagementPreference_Unknown(name: String)
+type ManagementPreference = | ManagementPreference_awsManagedResources(v: AwsManagedResources) | ManagementPreference_selfManageResources(v: SelfManageResources) | ManagementPreference_noPreference(v: NoManagementPreference) | ManagementPreference_Unknown(name: String)
 
 /// Application preferences that you specify.
-pub type ApplicationPreferences = { management_preference: Option[ManagementPreference] }
+type ApplicationPreferences = { management_preference: Option[ManagementPreference] }
 
 /// The object containing details about heterogeneous database preferences.
-pub type Heterogeneous = { target_database_engine: List[String] }
+type Heterogeneous = { target_database_engine: List[String] }
 
 /// The object containing details about homogeneous database preferences.
-pub type Homogeneous = { target_database_engine: Option[List[String]] }
+type Homogeneous = { target_database_engine: Option[List[String]] }
 
 /// The object containing details about database migration preferences, when you have no particular preference.
-pub type NoDatabaseMigrationPreference = { target_database_engine: List[String] }
+type NoDatabaseMigrationPreference = { target_database_engine: List[String] }
 
 /// Preferences for migrating a database to AWS.
-pub type DatabaseMigrationPreference = | DatabaseMigrationPreference_heterogeneous(v: Heterogeneous) | DatabaseMigrationPreference_homogeneous(v: Homogeneous) | DatabaseMigrationPreference_noPreference(v: NoDatabaseMigrationPreference) | DatabaseMigrationPreference_Unknown(name: String)
+type DatabaseMigrationPreference = | DatabaseMigrationPreference_heterogeneous(v: Heterogeneous) | DatabaseMigrationPreference_homogeneous(v: Homogeneous) | DatabaseMigrationPreference_noPreference(v: NoDatabaseMigrationPreference) | DatabaseMigrationPreference_Unknown(name: String)
 
 /// Preferences on managing your databases on AWS.
-pub type DatabasePreferences = { database_management_preference: Option[String], database_migration_preference: Option[DatabaseMigrationPreference] }
+type DatabasePreferences = { database_management_preference: Option[String], database_migration_preference: Option[DatabaseMigrationPreference] }
 
-pub type GetPortfolioPreferencesResponse = { prioritize_business_goals: Option[PrioritizeBusinessGoals], application_preferences: Option[ApplicationPreferences], database_preferences: Option[DatabasePreferences], application_mode: Option[String] }
+type GetPortfolioPreferencesResponse = { prioritize_business_goals: Option[PrioritizeBusinessGoals], application_preferences: Option[ApplicationPreferences], database_preferences: Option[DatabasePreferences], application_mode: Option[String] }
 
-pub type GetPortfolioSummaryRequest = { unused_: bool }
+type GetPortfolioSummaryRequest = { unused_: bool }
 
 /// Object containing the summary of the strategy recommendations.
-pub type StrategySummary = { strategy: Option[String], count: Option[i32] }
+type StrategySummary = { strategy: Option[String], count: Option[i32] }
 
 /// Contains the summary of application components.
-pub type ApplicationComponentSummary = { app_type: Option[String], count: Option[i32] }
+type ApplicationComponentSummary = { app_type: Option[String], count: Option[i32] }
 
 /// Object containing details about the servers imported by Application Discovery Service
-pub type ServerSummary = { server_os_type: Option[String], count: Option[i32] }
+type ServerSummary = { server_os_type: Option[String], count: Option[i32] }
 
 /// Summary of the analysis status of the application component.
-pub type ApplicationComponentStatusSummary = { src_code_or_db_analysis_status: Option[String], count: Option[i32] }
+type ApplicationComponentStatusSummary = { src_code_or_db_analysis_status: Option[String], count: Option[i32] }
 
 /// The status summary of the server analysis.
-pub type ServerStatusSummary = { run_time_assessment_status: Option[String], count: Option[i32] }
+type ServerStatusSummary = { run_time_assessment_status: Option[String], count: Option[i32] }
 
 /// Contains the summary of the assessment results.
-pub type AssessmentSummary = { list_server_strategy_summary: Option[List[StrategySummary]], list_application_component_strategy_summary: Option[List[StrategySummary]], list_antipattern_severity_summary: Option[List[AntipatternSeveritySummary]], list_application_component_summary: Option[List[ApplicationComponentSummary]], list_server_summary: Option[List[ServerSummary]], antipattern_report_s3_object: Option[S3Object], antipattern_report_status: Option[String], antipattern_report_status_message: Option[String], last_analyzed_timestamp: Option[time.Timestamp], list_application_component_status_summary: Option[List[ApplicationComponentStatusSummary]], list_server_status_summary: Option[List[ServerStatusSummary]] }
+type AssessmentSummary = { list_server_strategy_summary: Option[List[StrategySummary]], list_application_component_strategy_summary: Option[List[StrategySummary]], list_antipattern_severity_summary: Option[List[AntipatternSeveritySummary]], list_application_component_summary: Option[List[ApplicationComponentSummary]], list_server_summary: Option[List[ServerSummary]], antipattern_report_s3_object: Option[S3Object], antipattern_report_status: Option[String], antipattern_report_status_message: Option[String], last_analyzed_timestamp: Option[time.Timestamp], list_application_component_status_summary: Option[List[ApplicationComponentStatusSummary]], list_server_status_summary: Option[List[ServerStatusSummary]] }
 
-pub type GetPortfolioSummaryResponse = { assessment_summary: Option[AssessmentSummary] }
+type GetPortfolioSummaryResponse = { assessment_summary: Option[AssessmentSummary] }
 
-pub type GetRecommendationReportDetailsRequest = { id: String }
+type GetRecommendationReportDetailsRequest = { id: String }
 
 /// Contains detailed information about a recommendation report.
-pub type RecommendationReportDetails = { status: Option[String], status_message: Option[String], start_time: Option[time.Timestamp], completion_time: Option[time.Timestamp], s3_bucket: Option[String], s3_keys: Option[List[String]] }
+type RecommendationReportDetails = { status: Option[String], status_message: Option[String], start_time: Option[time.Timestamp], completion_time: Option[time.Timestamp], s3_bucket: Option[String], s3_keys: Option[List[String]] }
 
-pub type GetRecommendationReportDetailsResponse = { id: Option[String], recommendation_report_details: Option[RecommendationReportDetails] }
+type GetRecommendationReportDetailsResponse = { id: Option[String], recommendation_report_details: Option[RecommendationReportDetails] }
 
-pub type GetServerDetailsRequest = { server_id: String, next_token: Option[String], max_results: Option[i32] }
+type GetServerDetailsRequest = { server_id: String, next_token: Option[String], max_results: Option[i32] }
 
 /// Information about the operating system.
-pub type OSInfo = { type_: Option[String], version: Option[String] }
+type OSInfo = { type_: Option[String], version: Option[String] }
 
 /// Information about the server's network for which the assessment was run.
-pub type NetworkInfo = { interface_name: String, ip_address: String, mac_address: String, net_mask: String }
+type NetworkInfo = { interface_name: String, ip_address: String, mac_address: String, net_mask: String }
 
 /// Information about the server that hosts application components.
-pub type SystemInfo = { os_info: Option[OSInfo], file_system_type: Option[String], network_info_list: Option[List[NetworkInfo]], cpu_architecture: Option[String] }
+type SystemInfo = { os_info: Option[OSInfo], file_system_type: Option[String], network_info_list: Option[List[NetworkInfo]], cpu_architecture: Option[String] }
 
 /// The error in server analysis.
-pub type ServerError = { server_error_category: Option[String] }
+type ServerError = { server_error_category: Option[String] }
 
 /// Detailed information about a server.
-pub type ServerDetail = { id: Option[String], name: Option[String], recommendation_set: Option[RecommendationSet], data_collection_status: Option[String], status_message: Option[String], list_antipattern_severity_summary: Option[List[AntipatternSeveritySummary]], system_info: Option[SystemInfo], application_component_strategy_summary: Option[List[StrategySummary]], antipattern_report_s3_object: Option[S3Object], antipattern_report_status: Option[String], antipattern_report_status_message: Option[String], server_type: Option[String], last_analyzed_timestamp: Option[time.Timestamp], server_error: Option[ServerError] }
+type ServerDetail = { id: Option[String], name: Option[String], recommendation_set: Option[RecommendationSet], data_collection_status: Option[String], status_message: Option[String], list_antipattern_severity_summary: Option[List[AntipatternSeveritySummary]], system_info: Option[SystemInfo], application_component_strategy_summary: Option[List[StrategySummary]], antipattern_report_s3_object: Option[S3Object], antipattern_report_status: Option[String], antipattern_report_status_message: Option[String], server_type: Option[String], last_analyzed_timestamp: Option[time.Timestamp], server_error: Option[ServerError] }
 
-pub type GetServerDetailsResponse = { next_token: Option[String], server_detail: Option[ServerDetail], associated_applications: Option[List[AssociatedApplication]] }
+type GetServerDetailsResponse = { next_token: Option[String], server_detail: Option[ServerDetail], associated_applications: Option[List[AssociatedApplication]] }
 
-pub type GetServerStrategiesRequest = { server_id: String }
+type GetServerStrategiesRequest = { server_id: String }
 
 /// Contains information about a strategy recommendation for a server.
-pub type ServerStrategy = { recommendation: Option[RecommendationSet], status: Option[String], number_of_application_components: Option[i32], is_preferred: Option[bool] }
+type ServerStrategy = { recommendation: Option[RecommendationSet], status: Option[String], number_of_application_components: Option[i32], is_preferred: Option[bool] }
 
-pub type GetServerStrategiesResponse = { server_strategies: Option[List[ServerStrategy]] }
+type GetServerStrategiesResponse = { server_strategies: Option[List[ServerStrategy]] }
 
 /// Represents input for ListAnalyzableServers operation.
-pub type ListAnalyzableServersRequest = { sort: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListAnalyzableServersRequest = { sort: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Summary information about an analyzable server.
-pub type AnalyzableServerSummary = { hostname: Option[String], ip_address: Option[String], source: Option[String], vm_id: Option[String] }
+type AnalyzableServerSummary = { hostname: Option[String], ip_address: Option[String], source: Option[String], vm_id: Option[String] }
 
 /// Represents output for ListAnalyzableServers operation.
-pub type ListAnalyzableServersResponse = { analyzable_servers: Option[List[AnalyzableServerSummary]], next_token: Option[String] }
+type ListAnalyzableServersResponse = { analyzable_servers: Option[List[AnalyzableServerSummary]], next_token: Option[String] }
 
 /// The object containing information about distinct imports or groups for Strategy Recommendations.
-pub type Group = { name: Option[String], value: Option[String] }
+type Group = { name: Option[String], value: Option[String] }
 
-pub type ListApplicationComponentsRequest = { application_component_criteria: Option[String], filter_value: Option[String], sort: Option[String], group_id_filter: Option[List[Group]], next_token: Option[String], max_results: Option[i32] }
+type ListApplicationComponentsRequest = { application_component_criteria: Option[String], filter_value: Option[String], sort: Option[String], group_id_filter: Option[List[Group]], next_token: Option[String], max_results: Option[i32] }
 
-pub type ListApplicationComponentsResponse = { application_component_infos: Option[List[ApplicationComponentDetail]], next_token: Option[String] }
+type ListApplicationComponentsResponse = { application_component_infos: Option[List[ApplicationComponentDetail]], next_token: Option[String] }
 
-pub type ListCollectorsRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListCollectorsRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Details about the server in vCenter.
-pub type VcenterBasedRemoteInfo = { vcenter_configuration_time_stamp: Option[String], os_type: Option[String] }
+type VcenterBasedRemoteInfo = { vcenter_configuration_time_stamp: Option[String], os_type: Option[String] }
 
 /// IP address based configurations.
-pub type IPAddressBasedRemoteInfo = { ip_address_configuration_time_stamp: Option[String], auth_type: Option[String], os_type: Option[String] }
+type IPAddressBasedRemoteInfo = { ip_address_configuration_time_stamp: Option[String], auth_type: Option[String], os_type: Option[String] }
 
 /// Details about the version control configuration.
-pub type VersionControlInfo = { version_control_type: Option[String], version_control_configuration_time_stamp: Option[String] }
+type VersionControlInfo = { version_control_type: Option[String], version_control_configuration_time_stamp: Option[String] }
 
 /// Detailed information of the pipeline.
-pub type PipelineInfo = { pipeline_type: Option[String], pipeline_configuration_time_stamp: Option[String] }
+type PipelineInfo = { pipeline_type: Option[String], pipeline_configuration_time_stamp: Option[String] }
 
 /// Information about the server configured for source code analysis.
-pub type RemoteSourceCodeAnalysisServerInfo = { remote_source_code_analysis_server_configuration_timestamp: Option[String] }
+type RemoteSourceCodeAnalysisServerInfo = { remote_source_code_analysis_server_configuration_timestamp: Option[String] }
 
 /// Summary of the collector configuration.
-pub type ConfigurationSummary = { vcenter_based_remote_info_list: Option[List[VcenterBasedRemoteInfo]], ip_address_based_remote_info_list: Option[List[IPAddressBasedRemoteInfo]], version_control_info_list: Option[List[VersionControlInfo]], pipeline_info_list: Option[List[PipelineInfo]], remote_source_code_analysis_server_info: Option[RemoteSourceCodeAnalysisServerInfo] }
+type ConfigurationSummary = { vcenter_based_remote_info_list: Option[List[VcenterBasedRemoteInfo]], ip_address_based_remote_info_list: Option[List[IPAddressBasedRemoteInfo]], version_control_info_list: Option[List[VersionControlInfo]], pipeline_info_list: Option[List[PipelineInfo]], remote_source_code_analysis_server_info: Option[RemoteSourceCodeAnalysisServerInfo] }
 
 /// Process data collector that runs in the environment that you specify.
-pub type Collector = { collector_id: Option[String], ip_address: Option[String], host_name: Option[String], collector_health: Option[String], collector_version: Option[String], registered_time_stamp: Option[String], last_activity_time_stamp: Option[String], configuration_summary: Option[ConfigurationSummary] }
+type Collector = { collector_id: Option[String], ip_address: Option[String], host_name: Option[String], collector_health: Option[String], collector_version: Option[String], registered_time_stamp: Option[String], last_activity_time_stamp: Option[String], configuration_summary: Option[ConfigurationSummary] }
 
-pub type ListCollectorsResponse = { collectors: Option[List[Collector]], next_token: Option[String] }
+type ListCollectorsResponse = { collectors: Option[List[Collector]], next_token: Option[String] }
 
-pub type ListImportFileTaskRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListImportFileTaskRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Information about the import file tasks you request.
-pub type ImportFileTaskInformation = { id: Option[String], status: Option[String], start_time: Option[time.Timestamp], input_s3_bucket: Option[String], input_s3_key: Option[String], status_report_s3_bucket: Option[String], status_report_s3_key: Option[String], completion_time: Option[time.Timestamp], number_of_records_success: Option[i32], number_of_records_failed: Option[i32], import_name: Option[String] }
+type ImportFileTaskInformation = { id: Option[String], status: Option[String], start_time: Option[time.Timestamp], input_s3_bucket: Option[String], input_s3_key: Option[String], status_report_s3_bucket: Option[String], status_report_s3_key: Option[String], completion_time: Option[time.Timestamp], number_of_records_success: Option[i32], number_of_records_failed: Option[i32], import_name: Option[String] }
 
-pub type ListImportFileTaskResponse = { task_infos: Option[List[ImportFileTaskInformation]], next_token: Option[String] }
+type ListImportFileTaskResponse = { task_infos: Option[List[ImportFileTaskInformation]], next_token: Option[String] }
 
-pub type ListServersRequest = { server_criteria: Option[String], filter_value: Option[String], sort: Option[String], group_id_filter: Option[List[Group]], next_token: Option[String], max_results: Option[i32] }
+type ListServersRequest = { server_criteria: Option[String], filter_value: Option[String], sort: Option[String], group_id_filter: Option[List[Group]], next_token: Option[String], max_results: Option[i32] }
 
-pub type ListServersResponse = { server_infos: Option[List[ServerDetail]], next_token: Option[String] }
+type ListServersResponse = { server_infos: Option[List[ServerDetail]], next_token: Option[String] }
 
-pub type PutPortfolioPreferencesRequest = { prioritize_business_goals: Option[PrioritizeBusinessGoals], application_preferences: Option[ApplicationPreferences], database_preferences: Option[DatabasePreferences], application_mode: Option[String] }
+type PutPortfolioPreferencesRequest = { prioritize_business_goals: Option[PrioritizeBusinessGoals], application_preferences: Option[ApplicationPreferences], database_preferences: Option[DatabasePreferences], application_mode: Option[String] }
 
-pub type PutPortfolioPreferencesResponse = { unused_: bool }
+type PutPortfolioPreferencesResponse = { unused_: bool }
 
-pub type StartAssessmentRequest = { s3bucket_for_analysis_data: Option[String], s3bucket_for_report_data: Option[String], assessment_targets: Option[List[AssessmentTarget]], assessment_data_source_type: Option[String] }
+type StartAssessmentRequest = { s3bucket_for_analysis_data: Option[String], s3bucket_for_report_data: Option[String], assessment_targets: Option[List[AssessmentTarget]], assessment_data_source_type: Option[String] }
 
-pub type StartAssessmentResponse = { assessment_id: Option[String] }
+type StartAssessmentResponse = { assessment_id: Option[String] }
 
-pub type StartImportFileTaskRequest = { name: String, s3_bucket: String, s3key: String, data_source_type: Option[String], group_id: Option[List[Group]], s3bucket_for_report_data: Option[String] }
+type StartImportFileTaskRequest = { name: String, s3_bucket: String, s3key: String, data_source_type: Option[String], group_id: Option[List[Group]], s3bucket_for_report_data: Option[String] }
 
-pub type StartImportFileTaskResponse = { id: Option[String] }
+type StartImportFileTaskResponse = { id: Option[String] }
 
-pub type StartRecommendationReportGenerationRequest = { output_format: Option[String], group_id_filter: Option[List[Group]] }
+type StartRecommendationReportGenerationRequest = { output_format: Option[String], group_id_filter: Option[List[Group]] }
 
-pub type StartRecommendationReportGenerationResponse = { id: Option[String] }
+type StartRecommendationReportGenerationResponse = { id: Option[String] }
 
-pub type StopAssessmentRequest = { assessment_id: String }
+type StopAssessmentRequest = { assessment_id: String }
 
-pub type StopAssessmentResponse = { unused_: bool }
+type StopAssessmentResponse = { unused_: bool }
 
 /// Information about all the available strategy options for migrating and modernizing an application component.
-pub type StrategyOption = { strategy: Option[String], tool_name: Option[String], target_destination: Option[String], is_preferred: Option[bool] }
+type StrategyOption = { strategy: Option[String], tool_name: Option[String], target_destination: Option[String], is_preferred: Option[bool] }
 
 /// Object containing source code information that is linked to an application component.
-pub type SourceCode = { version_control: Option[String], source_version: Option[String], location: Option[String], project_name: Option[String] }
+type SourceCode = { version_control: Option[String], source_version: Option[String], location: Option[String], project_name: Option[String] }
 
-pub type UpdateApplicationComponentConfigRequest = { application_component_id: String, inclusion_status: Option[String], strategy_option: Option[StrategyOption], source_code_list: Option[List[SourceCode]], secrets_manager_key: Option[String], configure_only: Option[bool], app_type: Option[String] }
+type UpdateApplicationComponentConfigRequest = { application_component_id: String, inclusion_status: Option[String], strategy_option: Option[StrategyOption], source_code_list: Option[List[SourceCode]], secrets_manager_key: Option[String], configure_only: Option[bool], app_type: Option[String] }
 
-pub type UpdateApplicationComponentConfigResponse = { unused_: bool }
+type UpdateApplicationComponentConfigResponse = { unused_: bool }
 
-pub type UpdateServerConfigRequest = { server_id: String, strategy_option: Option[StrategyOption] }
+type UpdateServerConfigRequest = { server_id: String, strategy_option: Option[StrategyOption] }
 
-pub type UpdateServerConfigResponse = { unused_: bool }
+type UpdateServerConfigResponse = { unused_: bool }
 
 /// A GetApplicationComponentDetailsRequest with its required members, the others unset.
-pub fn new_get_application_component_details_request(application_component_id: String) -> GetApplicationComponentDetailsRequest { GetApplicationComponentDetailsRequest(application_component_id) }
+fn new_get_application_component_details_request(application_component_id: String) -> GetApplicationComponentDetailsRequest { GetApplicationComponentDetailsRequest(application_component_id) }
 
-fn zero_GetApplicationComponentDetailsRequest() -> GetApplicationComponentDetailsRequest { GetApplicationComponentDetailsRequest(String.from("")) }
+private fn zero_GetApplicationComponentDetailsRequest() -> GetApplicationComponentDetailsRequest { GetApplicationComponentDetailsRequest(String.from("")) }
 
 /// A TransformationTool with its required members, the others unset.
-pub fn new_transformation_tool() -> TransformationTool { TransformationTool(None, None, None) }
+fn new_transformation_tool() -> TransformationTool { TransformationTool(None, None, None) }
 
-fn zero_TransformationTool() -> TransformationTool { TransformationTool(None, None, None) }
+private fn zero_TransformationTool() -> TransformationTool { TransformationTool(None, None, None) }
 
 /// A RecommendationSet with its required members, the others unset.
-pub fn new_recommendation_set() -> RecommendationSet { RecommendationSet(None, None, None) }
+fn new_recommendation_set() -> RecommendationSet { RecommendationSet(None, None, None) }
 
-fn zero_RecommendationSet() -> RecommendationSet { RecommendationSet(None, None, None) }
+private fn zero_RecommendationSet() -> RecommendationSet { RecommendationSet(None, None, None) }
 
 /// A AntipatternSeveritySummary with its required members, the others unset.
-pub fn new_antipattern_severity_summary() -> AntipatternSeveritySummary { AntipatternSeveritySummary(None, None) }
+fn new_antipattern_severity_summary() -> AntipatternSeveritySummary { AntipatternSeveritySummary(None, None) }
 
-fn zero_AntipatternSeveritySummary() -> AntipatternSeveritySummary { AntipatternSeveritySummary(None, None) }
+private fn zero_AntipatternSeveritySummary() -> AntipatternSeveritySummary { AntipatternSeveritySummary(None, None) }
 
 /// A DatabaseConfigDetail with its required members, the others unset.
-pub fn new_database_config_detail() -> DatabaseConfigDetail { DatabaseConfigDetail(None) }
+fn new_database_config_detail() -> DatabaseConfigDetail { DatabaseConfigDetail(None) }
 
-fn zero_DatabaseConfigDetail() -> DatabaseConfigDetail { DatabaseConfigDetail(None) }
+private fn zero_DatabaseConfigDetail() -> DatabaseConfigDetail { DatabaseConfigDetail(None) }
 
 /// A SourceCodeRepository with its required members, the others unset.
-pub fn new_source_code_repository() -> SourceCodeRepository { SourceCodeRepository(None, None, None, None) }
+fn new_source_code_repository() -> SourceCodeRepository { SourceCodeRepository(None, None, None, None) }
 
-fn zero_SourceCodeRepository() -> SourceCodeRepository { SourceCodeRepository(None, None, None, None) }
+private fn zero_SourceCodeRepository() -> SourceCodeRepository { SourceCodeRepository(None, None, None, None) }
 
 /// A S3Object with its required members, the others unset.
-pub fn new_s3_object() -> S3Object { S3Object(None, None) }
+fn new_s3_object() -> S3Object { S3Object(None, None) }
 
-fn zero_S3Object() -> S3Object { S3Object(None, None) }
+private fn zero_S3Object() -> S3Object { S3Object(None, None) }
 
 /// A AppUnitError with its required members, the others unset.
-pub fn new_app_unit_error() -> AppUnitError { AppUnitError(None) }
+fn new_app_unit_error() -> AppUnitError { AppUnitError(None) }
 
-fn zero_AppUnitError() -> AppUnitError { AppUnitError(None) }
+private fn zero_AppUnitError() -> AppUnitError { AppUnitError(None) }
 
 /// A AntipatternReportResult with its required members, the others unset.
-pub fn new_antipattern_report_result() -> AntipatternReportResult { AntipatternReportResult(None, None, None, None) }
+fn new_antipattern_report_result() -> AntipatternReportResult { AntipatternReportResult(None, None, None, None) }
 
-fn zero_AntipatternReportResult() -> AntipatternReportResult { AntipatternReportResult(None, None, None, None) }
+private fn zero_AntipatternReportResult() -> AntipatternReportResult { AntipatternReportResult(None, None, None, None) }
 
 /// A ResultShape with its required members, the others unset.
-pub fn new_result_shape() -> ResultShape { ResultShape(None, None, None, None) }
+fn new_result_shape() -> ResultShape { ResultShape(None, None, None, None) }
 
-fn zero_ResultShape() -> ResultShape { ResultShape(None, None, None, None) }
+private fn zero_ResultShape() -> ResultShape { ResultShape(None, None, None, None) }
 
 /// A ApplicationComponentDetail with its required members, the others unset.
-pub fn new_application_component_detail() -> ApplicationComponentDetail { ApplicationComponentDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_application_component_detail() -> ApplicationComponentDetail { ApplicationComponentDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ApplicationComponentDetail() -> ApplicationComponentDetail { ApplicationComponentDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ApplicationComponentDetail() -> ApplicationComponentDetail { ApplicationComponentDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A AssociatedApplication with its required members, the others unset.
-pub fn new_associated_application() -> AssociatedApplication { AssociatedApplication(None, None) }
+fn new_associated_application() -> AssociatedApplication { AssociatedApplication(None, None) }
 
-fn zero_AssociatedApplication() -> AssociatedApplication { AssociatedApplication(None, None) }
+private fn zero_AssociatedApplication() -> AssociatedApplication { AssociatedApplication(None, None) }
 
 /// A GetApplicationComponentDetailsResponse with its required members, the others unset.
-pub fn new_get_application_component_details_response() -> GetApplicationComponentDetailsResponse { GetApplicationComponentDetailsResponse(None, None, None, None) }
+fn new_get_application_component_details_response() -> GetApplicationComponentDetailsResponse { GetApplicationComponentDetailsResponse(None, None, None, None) }
 
-fn zero_GetApplicationComponentDetailsResponse() -> GetApplicationComponentDetailsResponse { GetApplicationComponentDetailsResponse(None, None, None, None) }
+private fn zero_GetApplicationComponentDetailsResponse() -> GetApplicationComponentDetailsResponse { GetApplicationComponentDetailsResponse(None, None, None, None) }
 
 /// A GetApplicationComponentStrategiesRequest with its required members, the others unset.
-pub fn new_get_application_component_strategies_request(application_component_id: String) -> GetApplicationComponentStrategiesRequest { GetApplicationComponentStrategiesRequest(application_component_id) }
+fn new_get_application_component_strategies_request(application_component_id: String) -> GetApplicationComponentStrategiesRequest { GetApplicationComponentStrategiesRequest(application_component_id) }
 
-fn zero_GetApplicationComponentStrategiesRequest() -> GetApplicationComponentStrategiesRequest { GetApplicationComponentStrategiesRequest(String.from("")) }
+private fn zero_GetApplicationComponentStrategiesRequest() -> GetApplicationComponentStrategiesRequest { GetApplicationComponentStrategiesRequest(String.from("")) }
 
 /// A ApplicationComponentStrategy with its required members, the others unset.
-pub fn new_application_component_strategy() -> ApplicationComponentStrategy { ApplicationComponentStrategy(None, None, None) }
+fn new_application_component_strategy() -> ApplicationComponentStrategy { ApplicationComponentStrategy(None, None, None) }
 
-fn zero_ApplicationComponentStrategy() -> ApplicationComponentStrategy { ApplicationComponentStrategy(None, None, None) }
+private fn zero_ApplicationComponentStrategy() -> ApplicationComponentStrategy { ApplicationComponentStrategy(None, None, None) }
 
 /// A GetApplicationComponentStrategiesResponse with its required members, the others unset.
-pub fn new_get_application_component_strategies_response() -> GetApplicationComponentStrategiesResponse { GetApplicationComponentStrategiesResponse(None) }
+fn new_get_application_component_strategies_response() -> GetApplicationComponentStrategiesResponse { GetApplicationComponentStrategiesResponse(None) }
 
-fn zero_GetApplicationComponentStrategiesResponse() -> GetApplicationComponentStrategiesResponse { GetApplicationComponentStrategiesResponse(None) }
+private fn zero_GetApplicationComponentStrategiesResponse() -> GetApplicationComponentStrategiesResponse { GetApplicationComponentStrategiesResponse(None) }
 
 /// A GetAssessmentRequest with its required members, the others unset.
-pub fn new_get_assessment_request(id: String) -> GetAssessmentRequest { GetAssessmentRequest(id) }
+fn new_get_assessment_request(id: String) -> GetAssessmentRequest { GetAssessmentRequest(id) }
 
-fn zero_GetAssessmentRequest() -> GetAssessmentRequest { GetAssessmentRequest(String.from("")) }
+private fn zero_GetAssessmentRequest() -> GetAssessmentRequest { GetAssessmentRequest(String.from("")) }
 
 /// A DataCollectionDetails with its required members, the others unset.
-pub fn new_data_collection_details() -> DataCollectionDetails { DataCollectionDetails(None, None, None, None, None, None, None, None) }
+fn new_data_collection_details() -> DataCollectionDetails { DataCollectionDetails(None, None, None, None, None, None, None, None) }
 
-fn zero_DataCollectionDetails() -> DataCollectionDetails { DataCollectionDetails(None, None, None, None, None, None, None, None) }
+private fn zero_DataCollectionDetails() -> DataCollectionDetails { DataCollectionDetails(None, None, None, None, None, None, None, None) }
 
 /// A AssessmentTarget with its required members, the others unset.
-pub fn new_assessment_target(condition: String, name: String) -> AssessmentTarget { AssessmentTarget(condition, name, List.new()) }
+fn new_assessment_target(condition: String, name: String) -> AssessmentTarget { AssessmentTarget(condition, name, List.new()) }
 
-fn zero_AssessmentTarget() -> AssessmentTarget { AssessmentTarget(String.from(""), String.from(""), List.new()) }
+private fn zero_AssessmentTarget() -> AssessmentTarget { AssessmentTarget(String.from(""), String.from(""), List.new()) }
 
 /// A GetAssessmentResponse with its required members, the others unset.
-pub fn new_get_assessment_response() -> GetAssessmentResponse { GetAssessmentResponse(None, None, None) }
+fn new_get_assessment_response() -> GetAssessmentResponse { GetAssessmentResponse(None, None, None) }
 
-fn zero_GetAssessmentResponse() -> GetAssessmentResponse { GetAssessmentResponse(None, None, None) }
+private fn zero_GetAssessmentResponse() -> GetAssessmentResponse { GetAssessmentResponse(None, None, None) }
 
 /// A GetImportFileTaskRequest with its required members, the others unset.
-pub fn new_get_import_file_task_request(id: String) -> GetImportFileTaskRequest { GetImportFileTaskRequest(id) }
+fn new_get_import_file_task_request(id: String) -> GetImportFileTaskRequest { GetImportFileTaskRequest(id) }
 
-fn zero_GetImportFileTaskRequest() -> GetImportFileTaskRequest { GetImportFileTaskRequest(String.from("")) }
+private fn zero_GetImportFileTaskRequest() -> GetImportFileTaskRequest { GetImportFileTaskRequest(String.from("")) }
 
 /// A GetImportFileTaskResponse with its required members, the others unset.
-pub fn new_get_import_file_task_response() -> GetImportFileTaskResponse { GetImportFileTaskResponse(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_import_file_task_response() -> GetImportFileTaskResponse { GetImportFileTaskResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetImportFileTaskResponse() -> GetImportFileTaskResponse { GetImportFileTaskResponse(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetImportFileTaskResponse() -> GetImportFileTaskResponse { GetImportFileTaskResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetLatestAssessmentIdRequest with its required members, the others unset.
-pub fn new_get_latest_assessment_id_request() -> GetLatestAssessmentIdRequest { GetLatestAssessmentIdRequest(false) }
+fn new_get_latest_assessment_id_request() -> GetLatestAssessmentIdRequest { GetLatestAssessmentIdRequest(false) }
 
-fn zero_GetLatestAssessmentIdRequest() -> GetLatestAssessmentIdRequest { GetLatestAssessmentIdRequest(false) }
+private fn zero_GetLatestAssessmentIdRequest() -> GetLatestAssessmentIdRequest { GetLatestAssessmentIdRequest(false) }
 
 /// A GetLatestAssessmentIdResponse with its required members, the others unset.
-pub fn new_get_latest_assessment_id_response() -> GetLatestAssessmentIdResponse { GetLatestAssessmentIdResponse(None) }
+fn new_get_latest_assessment_id_response() -> GetLatestAssessmentIdResponse { GetLatestAssessmentIdResponse(None) }
 
-fn zero_GetLatestAssessmentIdResponse() -> GetLatestAssessmentIdResponse { GetLatestAssessmentIdResponse(None) }
+private fn zero_GetLatestAssessmentIdResponse() -> GetLatestAssessmentIdResponse { GetLatestAssessmentIdResponse(None) }
 
 /// A GetPortfolioPreferencesRequest with its required members, the others unset.
-pub fn new_get_portfolio_preferences_request() -> GetPortfolioPreferencesRequest { GetPortfolioPreferencesRequest(false) }
+fn new_get_portfolio_preferences_request() -> GetPortfolioPreferencesRequest { GetPortfolioPreferencesRequest(false) }
 
-fn zero_GetPortfolioPreferencesRequest() -> GetPortfolioPreferencesRequest { GetPortfolioPreferencesRequest(false) }
+private fn zero_GetPortfolioPreferencesRequest() -> GetPortfolioPreferencesRequest { GetPortfolioPreferencesRequest(false) }
 
 /// A BusinessGoals with its required members, the others unset.
-pub fn new_business_goals() -> BusinessGoals { BusinessGoals(None, None, None, None) }
+fn new_business_goals() -> BusinessGoals { BusinessGoals(None, None, None, None) }
 
-fn zero_BusinessGoals() -> BusinessGoals { BusinessGoals(None, None, None, None) }
+private fn zero_BusinessGoals() -> BusinessGoals { BusinessGoals(None, None, None, None) }
 
 /// A PrioritizeBusinessGoals with its required members, the others unset.
-pub fn new_prioritize_business_goals() -> PrioritizeBusinessGoals { PrioritizeBusinessGoals(None) }
+fn new_prioritize_business_goals() -> PrioritizeBusinessGoals { PrioritizeBusinessGoals(None) }
 
-fn zero_PrioritizeBusinessGoals() -> PrioritizeBusinessGoals { PrioritizeBusinessGoals(None) }
+private fn zero_PrioritizeBusinessGoals() -> PrioritizeBusinessGoals { PrioritizeBusinessGoals(None) }
 
 /// A AwsManagedResources with its required members, the others unset.
-pub fn new_aws_managed_resources() -> AwsManagedResources { AwsManagedResources(List.new()) }
+fn new_aws_managed_resources() -> AwsManagedResources { AwsManagedResources(List.new()) }
 
-fn zero_AwsManagedResources() -> AwsManagedResources { AwsManagedResources(List.new()) }
+private fn zero_AwsManagedResources() -> AwsManagedResources { AwsManagedResources(List.new()) }
 
 /// A SelfManageResources with its required members, the others unset.
-pub fn new_self_manage_resources() -> SelfManageResources { SelfManageResources(List.new()) }
+fn new_self_manage_resources() -> SelfManageResources { SelfManageResources(List.new()) }
 
-fn zero_SelfManageResources() -> SelfManageResources { SelfManageResources(List.new()) }
+private fn zero_SelfManageResources() -> SelfManageResources { SelfManageResources(List.new()) }
 
 /// A NoManagementPreference with its required members, the others unset.
-pub fn new_no_management_preference() -> NoManagementPreference { NoManagementPreference(List.new()) }
+fn new_no_management_preference() -> NoManagementPreference { NoManagementPreference(List.new()) }
 
-fn zero_NoManagementPreference() -> NoManagementPreference { NoManagementPreference(List.new()) }
+private fn zero_NoManagementPreference() -> NoManagementPreference { NoManagementPreference(List.new()) }
 
 /// A ApplicationPreferences with its required members, the others unset.
-pub fn new_application_preferences() -> ApplicationPreferences { ApplicationPreferences(None) }
+fn new_application_preferences() -> ApplicationPreferences { ApplicationPreferences(None) }
 
-fn zero_ApplicationPreferences() -> ApplicationPreferences { ApplicationPreferences(None) }
+private fn zero_ApplicationPreferences() -> ApplicationPreferences { ApplicationPreferences(None) }
 
 /// A Heterogeneous with its required members, the others unset.
-pub fn new_heterogeneous() -> Heterogeneous { Heterogeneous(List.new()) }
+fn new_heterogeneous() -> Heterogeneous { Heterogeneous(List.new()) }
 
-fn zero_Heterogeneous() -> Heterogeneous { Heterogeneous(List.new()) }
+private fn zero_Heterogeneous() -> Heterogeneous { Heterogeneous(List.new()) }
 
 /// A Homogeneous with its required members, the others unset.
-pub fn new_homogeneous() -> Homogeneous { Homogeneous(None) }
+fn new_homogeneous() -> Homogeneous { Homogeneous(None) }
 
-fn zero_Homogeneous() -> Homogeneous { Homogeneous(None) }
+private fn zero_Homogeneous() -> Homogeneous { Homogeneous(None) }
 
 /// A NoDatabaseMigrationPreference with its required members, the others unset.
-pub fn new_no_database_migration_preference() -> NoDatabaseMigrationPreference { NoDatabaseMigrationPreference(List.new()) }
+fn new_no_database_migration_preference() -> NoDatabaseMigrationPreference { NoDatabaseMigrationPreference(List.new()) }
 
-fn zero_NoDatabaseMigrationPreference() -> NoDatabaseMigrationPreference { NoDatabaseMigrationPreference(List.new()) }
+private fn zero_NoDatabaseMigrationPreference() -> NoDatabaseMigrationPreference { NoDatabaseMigrationPreference(List.new()) }
 
 /// A DatabasePreferences with its required members, the others unset.
-pub fn new_database_preferences() -> DatabasePreferences { DatabasePreferences(None, None) }
+fn new_database_preferences() -> DatabasePreferences { DatabasePreferences(None, None) }
 
-fn zero_DatabasePreferences() -> DatabasePreferences { DatabasePreferences(None, None) }
+private fn zero_DatabasePreferences() -> DatabasePreferences { DatabasePreferences(None, None) }
 
 /// A GetPortfolioPreferencesResponse with its required members, the others unset.
-pub fn new_get_portfolio_preferences_response() -> GetPortfolioPreferencesResponse { GetPortfolioPreferencesResponse(None, None, None, None) }
+fn new_get_portfolio_preferences_response() -> GetPortfolioPreferencesResponse { GetPortfolioPreferencesResponse(None, None, None, None) }
 
-fn zero_GetPortfolioPreferencesResponse() -> GetPortfolioPreferencesResponse { GetPortfolioPreferencesResponse(None, None, None, None) }
+private fn zero_GetPortfolioPreferencesResponse() -> GetPortfolioPreferencesResponse { GetPortfolioPreferencesResponse(None, None, None, None) }
 
 /// A GetPortfolioSummaryRequest with its required members, the others unset.
-pub fn new_get_portfolio_summary_request() -> GetPortfolioSummaryRequest { GetPortfolioSummaryRequest(false) }
+fn new_get_portfolio_summary_request() -> GetPortfolioSummaryRequest { GetPortfolioSummaryRequest(false) }
 
-fn zero_GetPortfolioSummaryRequest() -> GetPortfolioSummaryRequest { GetPortfolioSummaryRequest(false) }
+private fn zero_GetPortfolioSummaryRequest() -> GetPortfolioSummaryRequest { GetPortfolioSummaryRequest(false) }
 
 /// A StrategySummary with its required members, the others unset.
-pub fn new_strategy_summary() -> StrategySummary { StrategySummary(None, None) }
+fn new_strategy_summary() -> StrategySummary { StrategySummary(None, None) }
 
-fn zero_StrategySummary() -> StrategySummary { StrategySummary(None, None) }
+private fn zero_StrategySummary() -> StrategySummary { StrategySummary(None, None) }
 
 /// A ApplicationComponentSummary with its required members, the others unset.
-pub fn new_application_component_summary() -> ApplicationComponentSummary { ApplicationComponentSummary(None, None) }
+fn new_application_component_summary() -> ApplicationComponentSummary { ApplicationComponentSummary(None, None) }
 
-fn zero_ApplicationComponentSummary() -> ApplicationComponentSummary { ApplicationComponentSummary(None, None) }
+private fn zero_ApplicationComponentSummary() -> ApplicationComponentSummary { ApplicationComponentSummary(None, None) }
 
 /// A ServerSummary with its required members, the others unset.
-pub fn new_server_summary() -> ServerSummary { ServerSummary(None, None) }
+fn new_server_summary() -> ServerSummary { ServerSummary(None, None) }
 
-fn zero_ServerSummary() -> ServerSummary { ServerSummary(None, None) }
+private fn zero_ServerSummary() -> ServerSummary { ServerSummary(None, None) }
 
 /// A ApplicationComponentStatusSummary with its required members, the others unset.
-pub fn new_application_component_status_summary() -> ApplicationComponentStatusSummary { ApplicationComponentStatusSummary(None, None) }
+fn new_application_component_status_summary() -> ApplicationComponentStatusSummary { ApplicationComponentStatusSummary(None, None) }
 
-fn zero_ApplicationComponentStatusSummary() -> ApplicationComponentStatusSummary { ApplicationComponentStatusSummary(None, None) }
+private fn zero_ApplicationComponentStatusSummary() -> ApplicationComponentStatusSummary { ApplicationComponentStatusSummary(None, None) }
 
 /// A ServerStatusSummary with its required members, the others unset.
-pub fn new_server_status_summary() -> ServerStatusSummary { ServerStatusSummary(None, None) }
+fn new_server_status_summary() -> ServerStatusSummary { ServerStatusSummary(None, None) }
 
-fn zero_ServerStatusSummary() -> ServerStatusSummary { ServerStatusSummary(None, None) }
+private fn zero_ServerStatusSummary() -> ServerStatusSummary { ServerStatusSummary(None, None) }
 
 /// A AssessmentSummary with its required members, the others unset.
-pub fn new_assessment_summary() -> AssessmentSummary { AssessmentSummary(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_assessment_summary() -> AssessmentSummary { AssessmentSummary(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_AssessmentSummary() -> AssessmentSummary { AssessmentSummary(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_AssessmentSummary() -> AssessmentSummary { AssessmentSummary(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetPortfolioSummaryResponse with its required members, the others unset.
-pub fn new_get_portfolio_summary_response() -> GetPortfolioSummaryResponse { GetPortfolioSummaryResponse(None) }
+fn new_get_portfolio_summary_response() -> GetPortfolioSummaryResponse { GetPortfolioSummaryResponse(None) }
 
-fn zero_GetPortfolioSummaryResponse() -> GetPortfolioSummaryResponse { GetPortfolioSummaryResponse(None) }
+private fn zero_GetPortfolioSummaryResponse() -> GetPortfolioSummaryResponse { GetPortfolioSummaryResponse(None) }
 
 /// A GetRecommendationReportDetailsRequest with its required members, the others unset.
-pub fn new_get_recommendation_report_details_request(id: String) -> GetRecommendationReportDetailsRequest { GetRecommendationReportDetailsRequest(id) }
+fn new_get_recommendation_report_details_request(id: String) -> GetRecommendationReportDetailsRequest { GetRecommendationReportDetailsRequest(id) }
 
-fn zero_GetRecommendationReportDetailsRequest() -> GetRecommendationReportDetailsRequest { GetRecommendationReportDetailsRequest(String.from("")) }
+private fn zero_GetRecommendationReportDetailsRequest() -> GetRecommendationReportDetailsRequest { GetRecommendationReportDetailsRequest(String.from("")) }
 
 /// A RecommendationReportDetails with its required members, the others unset.
-pub fn new_recommendation_report_details() -> RecommendationReportDetails { RecommendationReportDetails(None, None, None, None, None, None) }
+fn new_recommendation_report_details() -> RecommendationReportDetails { RecommendationReportDetails(None, None, None, None, None, None) }
 
-fn zero_RecommendationReportDetails() -> RecommendationReportDetails { RecommendationReportDetails(None, None, None, None, None, None) }
+private fn zero_RecommendationReportDetails() -> RecommendationReportDetails { RecommendationReportDetails(None, None, None, None, None, None) }
 
 /// A GetRecommendationReportDetailsResponse with its required members, the others unset.
-pub fn new_get_recommendation_report_details_response() -> GetRecommendationReportDetailsResponse { GetRecommendationReportDetailsResponse(None, None) }
+fn new_get_recommendation_report_details_response() -> GetRecommendationReportDetailsResponse { GetRecommendationReportDetailsResponse(None, None) }
 
-fn zero_GetRecommendationReportDetailsResponse() -> GetRecommendationReportDetailsResponse { GetRecommendationReportDetailsResponse(None, None) }
+private fn zero_GetRecommendationReportDetailsResponse() -> GetRecommendationReportDetailsResponse { GetRecommendationReportDetailsResponse(None, None) }
 
 /// A GetServerDetailsRequest with its required members, the others unset.
-pub fn new_get_server_details_request(server_id: String) -> GetServerDetailsRequest { GetServerDetailsRequest(server_id, None, None) }
+fn new_get_server_details_request(server_id: String) -> GetServerDetailsRequest { GetServerDetailsRequest(server_id, None, None) }
 
-fn zero_GetServerDetailsRequest() -> GetServerDetailsRequest { GetServerDetailsRequest(String.from(""), None, None) }
+private fn zero_GetServerDetailsRequest() -> GetServerDetailsRequest { GetServerDetailsRequest(String.from(""), None, None) }
 
 /// A OSInfo with its required members, the others unset.
-pub fn new_os_info() -> OSInfo { OSInfo(None, None) }
+fn new_os_info() -> OSInfo { OSInfo(None, None) }
 
-fn zero_OSInfo() -> OSInfo { OSInfo(None, None) }
+private fn zero_OSInfo() -> OSInfo { OSInfo(None, None) }
 
 /// A NetworkInfo with its required members, the others unset.
-pub fn new_network_info(interface_name: String, ip_address: String, mac_address: String, net_mask: String) -> NetworkInfo { NetworkInfo(interface_name, ip_address, mac_address, net_mask) }
+fn new_network_info(interface_name: String, ip_address: String, mac_address: String, net_mask: String) -> NetworkInfo { NetworkInfo(interface_name, ip_address, mac_address, net_mask) }
 
-fn zero_NetworkInfo() -> NetworkInfo { NetworkInfo(String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_NetworkInfo() -> NetworkInfo { NetworkInfo(String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A SystemInfo with its required members, the others unset.
-pub fn new_system_info() -> SystemInfo { SystemInfo(None, None, None, None) }
+fn new_system_info() -> SystemInfo { SystemInfo(None, None, None, None) }
 
-fn zero_SystemInfo() -> SystemInfo { SystemInfo(None, None, None, None) }
+private fn zero_SystemInfo() -> SystemInfo { SystemInfo(None, None, None, None) }
 
 /// A ServerError with its required members, the others unset.
-pub fn new_server_error() -> ServerError { ServerError(None) }
+fn new_server_error() -> ServerError { ServerError(None) }
 
-fn zero_ServerError() -> ServerError { ServerError(None) }
+private fn zero_ServerError() -> ServerError { ServerError(None) }
 
 /// A ServerDetail with its required members, the others unset.
-pub fn new_server_detail() -> ServerDetail { ServerDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_server_detail() -> ServerDetail { ServerDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ServerDetail() -> ServerDetail { ServerDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ServerDetail() -> ServerDetail { ServerDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetServerDetailsResponse with its required members, the others unset.
-pub fn new_get_server_details_response() -> GetServerDetailsResponse { GetServerDetailsResponse(None, None, None) }
+fn new_get_server_details_response() -> GetServerDetailsResponse { GetServerDetailsResponse(None, None, None) }
 
-fn zero_GetServerDetailsResponse() -> GetServerDetailsResponse { GetServerDetailsResponse(None, None, None) }
+private fn zero_GetServerDetailsResponse() -> GetServerDetailsResponse { GetServerDetailsResponse(None, None, None) }
 
 /// A GetServerStrategiesRequest with its required members, the others unset.
-pub fn new_get_server_strategies_request(server_id: String) -> GetServerStrategiesRequest { GetServerStrategiesRequest(server_id) }
+fn new_get_server_strategies_request(server_id: String) -> GetServerStrategiesRequest { GetServerStrategiesRequest(server_id) }
 
-fn zero_GetServerStrategiesRequest() -> GetServerStrategiesRequest { GetServerStrategiesRequest(String.from("")) }
+private fn zero_GetServerStrategiesRequest() -> GetServerStrategiesRequest { GetServerStrategiesRequest(String.from("")) }
 
 /// A ServerStrategy with its required members, the others unset.
-pub fn new_server_strategy() -> ServerStrategy { ServerStrategy(None, None, None, None) }
+fn new_server_strategy() -> ServerStrategy { ServerStrategy(None, None, None, None) }
 
-fn zero_ServerStrategy() -> ServerStrategy { ServerStrategy(None, None, None, None) }
+private fn zero_ServerStrategy() -> ServerStrategy { ServerStrategy(None, None, None, None) }
 
 /// A GetServerStrategiesResponse with its required members, the others unset.
-pub fn new_get_server_strategies_response() -> GetServerStrategiesResponse { GetServerStrategiesResponse(None) }
+fn new_get_server_strategies_response() -> GetServerStrategiesResponse { GetServerStrategiesResponse(None) }
 
-fn zero_GetServerStrategiesResponse() -> GetServerStrategiesResponse { GetServerStrategiesResponse(None) }
+private fn zero_GetServerStrategiesResponse() -> GetServerStrategiesResponse { GetServerStrategiesResponse(None) }
 
 /// A ListAnalyzableServersRequest with its required members, the others unset.
-pub fn new_list_analyzable_servers_request() -> ListAnalyzableServersRequest { ListAnalyzableServersRequest(None, None, None) }
+fn new_list_analyzable_servers_request() -> ListAnalyzableServersRequest { ListAnalyzableServersRequest(None, None, None) }
 
-fn zero_ListAnalyzableServersRequest() -> ListAnalyzableServersRequest { ListAnalyzableServersRequest(None, None, None) }
+private fn zero_ListAnalyzableServersRequest() -> ListAnalyzableServersRequest { ListAnalyzableServersRequest(None, None, None) }
 
 /// A AnalyzableServerSummary with its required members, the others unset.
-pub fn new_analyzable_server_summary() -> AnalyzableServerSummary { AnalyzableServerSummary(None, None, None, None) }
+fn new_analyzable_server_summary() -> AnalyzableServerSummary { AnalyzableServerSummary(None, None, None, None) }
 
-fn zero_AnalyzableServerSummary() -> AnalyzableServerSummary { AnalyzableServerSummary(None, None, None, None) }
+private fn zero_AnalyzableServerSummary() -> AnalyzableServerSummary { AnalyzableServerSummary(None, None, None, None) }
 
 /// A ListAnalyzableServersResponse with its required members, the others unset.
-pub fn new_list_analyzable_servers_response() -> ListAnalyzableServersResponse { ListAnalyzableServersResponse(None, None) }
+fn new_list_analyzable_servers_response() -> ListAnalyzableServersResponse { ListAnalyzableServersResponse(None, None) }
 
-fn zero_ListAnalyzableServersResponse() -> ListAnalyzableServersResponse { ListAnalyzableServersResponse(None, None) }
+private fn zero_ListAnalyzableServersResponse() -> ListAnalyzableServersResponse { ListAnalyzableServersResponse(None, None) }
 
 /// A Group with its required members, the others unset.
-pub fn new_group() -> Group { Group(None, None) }
+fn new_group() -> Group { Group(None, None) }
 
-fn zero_Group() -> Group { Group(None, None) }
+private fn zero_Group() -> Group { Group(None, None) }
 
 /// A ListApplicationComponentsRequest with its required members, the others unset.
-pub fn new_list_application_components_request() -> ListApplicationComponentsRequest { ListApplicationComponentsRequest(None, None, None, None, None, None) }
+fn new_list_application_components_request() -> ListApplicationComponentsRequest { ListApplicationComponentsRequest(None, None, None, None, None, None) }
 
-fn zero_ListApplicationComponentsRequest() -> ListApplicationComponentsRequest { ListApplicationComponentsRequest(None, None, None, None, None, None) }
+private fn zero_ListApplicationComponentsRequest() -> ListApplicationComponentsRequest { ListApplicationComponentsRequest(None, None, None, None, None, None) }
 
 /// A ListApplicationComponentsResponse with its required members, the others unset.
-pub fn new_list_application_components_response() -> ListApplicationComponentsResponse { ListApplicationComponentsResponse(None, None) }
+fn new_list_application_components_response() -> ListApplicationComponentsResponse { ListApplicationComponentsResponse(None, None) }
 
-fn zero_ListApplicationComponentsResponse() -> ListApplicationComponentsResponse { ListApplicationComponentsResponse(None, None) }
+private fn zero_ListApplicationComponentsResponse() -> ListApplicationComponentsResponse { ListApplicationComponentsResponse(None, None) }
 
 /// A ListCollectorsRequest with its required members, the others unset.
-pub fn new_list_collectors_request() -> ListCollectorsRequest { ListCollectorsRequest(None, None) }
+fn new_list_collectors_request() -> ListCollectorsRequest { ListCollectorsRequest(None, None) }
 
-fn zero_ListCollectorsRequest() -> ListCollectorsRequest { ListCollectorsRequest(None, None) }
+private fn zero_ListCollectorsRequest() -> ListCollectorsRequest { ListCollectorsRequest(None, None) }
 
 /// A VcenterBasedRemoteInfo with its required members, the others unset.
-pub fn new_vcenter_based_remote_info() -> VcenterBasedRemoteInfo { VcenterBasedRemoteInfo(None, None) }
+fn new_vcenter_based_remote_info() -> VcenterBasedRemoteInfo { VcenterBasedRemoteInfo(None, None) }
 
-fn zero_VcenterBasedRemoteInfo() -> VcenterBasedRemoteInfo { VcenterBasedRemoteInfo(None, None) }
+private fn zero_VcenterBasedRemoteInfo() -> VcenterBasedRemoteInfo { VcenterBasedRemoteInfo(None, None) }
 
 /// A IPAddressBasedRemoteInfo with its required members, the others unset.
-pub fn new_ip_address_based_remote_info() -> IPAddressBasedRemoteInfo { IPAddressBasedRemoteInfo(None, None, None) }
+fn new_ip_address_based_remote_info() -> IPAddressBasedRemoteInfo { IPAddressBasedRemoteInfo(None, None, None) }
 
-fn zero_IPAddressBasedRemoteInfo() -> IPAddressBasedRemoteInfo { IPAddressBasedRemoteInfo(None, None, None) }
+private fn zero_IPAddressBasedRemoteInfo() -> IPAddressBasedRemoteInfo { IPAddressBasedRemoteInfo(None, None, None) }
 
 /// A VersionControlInfo with its required members, the others unset.
-pub fn new_version_control_info() -> VersionControlInfo { VersionControlInfo(None, None) }
+fn new_version_control_info() -> VersionControlInfo { VersionControlInfo(None, None) }
 
-fn zero_VersionControlInfo() -> VersionControlInfo { VersionControlInfo(None, None) }
+private fn zero_VersionControlInfo() -> VersionControlInfo { VersionControlInfo(None, None) }
 
 /// A PipelineInfo with its required members, the others unset.
-pub fn new_pipeline_info() -> PipelineInfo { PipelineInfo(None, None) }
+fn new_pipeline_info() -> PipelineInfo { PipelineInfo(None, None) }
 
-fn zero_PipelineInfo() -> PipelineInfo { PipelineInfo(None, None) }
+private fn zero_PipelineInfo() -> PipelineInfo { PipelineInfo(None, None) }
 
 /// A RemoteSourceCodeAnalysisServerInfo with its required members, the others unset.
-pub fn new_remote_source_code_analysis_server_info() -> RemoteSourceCodeAnalysisServerInfo { RemoteSourceCodeAnalysisServerInfo(None) }
+fn new_remote_source_code_analysis_server_info() -> RemoteSourceCodeAnalysisServerInfo { RemoteSourceCodeAnalysisServerInfo(None) }
 
-fn zero_RemoteSourceCodeAnalysisServerInfo() -> RemoteSourceCodeAnalysisServerInfo { RemoteSourceCodeAnalysisServerInfo(None) }
+private fn zero_RemoteSourceCodeAnalysisServerInfo() -> RemoteSourceCodeAnalysisServerInfo { RemoteSourceCodeAnalysisServerInfo(None) }
 
 /// A ConfigurationSummary with its required members, the others unset.
-pub fn new_configuration_summary() -> ConfigurationSummary { ConfigurationSummary(None, None, None, None, None) }
+fn new_configuration_summary() -> ConfigurationSummary { ConfigurationSummary(None, None, None, None, None) }
 
-fn zero_ConfigurationSummary() -> ConfigurationSummary { ConfigurationSummary(None, None, None, None, None) }
+private fn zero_ConfigurationSummary() -> ConfigurationSummary { ConfigurationSummary(None, None, None, None, None) }
 
 /// A Collector with its required members, the others unset.
-pub fn new_collector() -> Collector { Collector(None, None, None, None, None, None, None, None) }
+fn new_collector() -> Collector { Collector(None, None, None, None, None, None, None, None) }
 
-fn zero_Collector() -> Collector { Collector(None, None, None, None, None, None, None, None) }
+private fn zero_Collector() -> Collector { Collector(None, None, None, None, None, None, None, None) }
 
 /// A ListCollectorsResponse with its required members, the others unset.
-pub fn new_list_collectors_response() -> ListCollectorsResponse { ListCollectorsResponse(None, None) }
+fn new_list_collectors_response() -> ListCollectorsResponse { ListCollectorsResponse(None, None) }
 
-fn zero_ListCollectorsResponse() -> ListCollectorsResponse { ListCollectorsResponse(None, None) }
+private fn zero_ListCollectorsResponse() -> ListCollectorsResponse { ListCollectorsResponse(None, None) }
 
 /// A ListImportFileTaskRequest with its required members, the others unset.
-pub fn new_list_import_file_task_request() -> ListImportFileTaskRequest { ListImportFileTaskRequest(None, None) }
+fn new_list_import_file_task_request() -> ListImportFileTaskRequest { ListImportFileTaskRequest(None, None) }
 
-fn zero_ListImportFileTaskRequest() -> ListImportFileTaskRequest { ListImportFileTaskRequest(None, None) }
+private fn zero_ListImportFileTaskRequest() -> ListImportFileTaskRequest { ListImportFileTaskRequest(None, None) }
 
 /// A ImportFileTaskInformation with its required members, the others unset.
-pub fn new_import_file_task_information() -> ImportFileTaskInformation { ImportFileTaskInformation(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_import_file_task_information() -> ImportFileTaskInformation { ImportFileTaskInformation(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ImportFileTaskInformation() -> ImportFileTaskInformation { ImportFileTaskInformation(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ImportFileTaskInformation() -> ImportFileTaskInformation { ImportFileTaskInformation(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListImportFileTaskResponse with its required members, the others unset.
-pub fn new_list_import_file_task_response() -> ListImportFileTaskResponse { ListImportFileTaskResponse(None, None) }
+fn new_list_import_file_task_response() -> ListImportFileTaskResponse { ListImportFileTaskResponse(None, None) }
 
-fn zero_ListImportFileTaskResponse() -> ListImportFileTaskResponse { ListImportFileTaskResponse(None, None) }
+private fn zero_ListImportFileTaskResponse() -> ListImportFileTaskResponse { ListImportFileTaskResponse(None, None) }
 
 /// A ListServersRequest with its required members, the others unset.
-pub fn new_list_servers_request() -> ListServersRequest { ListServersRequest(None, None, None, None, None, None) }
+fn new_list_servers_request() -> ListServersRequest { ListServersRequest(None, None, None, None, None, None) }
 
-fn zero_ListServersRequest() -> ListServersRequest { ListServersRequest(None, None, None, None, None, None) }
+private fn zero_ListServersRequest() -> ListServersRequest { ListServersRequest(None, None, None, None, None, None) }
 
 /// A ListServersResponse with its required members, the others unset.
-pub fn new_list_servers_response() -> ListServersResponse { ListServersResponse(None, None) }
+fn new_list_servers_response() -> ListServersResponse { ListServersResponse(None, None) }
 
-fn zero_ListServersResponse() -> ListServersResponse { ListServersResponse(None, None) }
+private fn zero_ListServersResponse() -> ListServersResponse { ListServersResponse(None, None) }
 
 /// A PutPortfolioPreferencesRequest with its required members, the others unset.
-pub fn new_put_portfolio_preferences_request() -> PutPortfolioPreferencesRequest { PutPortfolioPreferencesRequest(None, None, None, None) }
+fn new_put_portfolio_preferences_request() -> PutPortfolioPreferencesRequest { PutPortfolioPreferencesRequest(None, None, None, None) }
 
-fn zero_PutPortfolioPreferencesRequest() -> PutPortfolioPreferencesRequest { PutPortfolioPreferencesRequest(None, None, None, None) }
+private fn zero_PutPortfolioPreferencesRequest() -> PutPortfolioPreferencesRequest { PutPortfolioPreferencesRequest(None, None, None, None) }
 
 /// A PutPortfolioPreferencesResponse with its required members, the others unset.
-pub fn new_put_portfolio_preferences_response() -> PutPortfolioPreferencesResponse { PutPortfolioPreferencesResponse(false) }
+fn new_put_portfolio_preferences_response() -> PutPortfolioPreferencesResponse { PutPortfolioPreferencesResponse(false) }
 
-fn zero_PutPortfolioPreferencesResponse() -> PutPortfolioPreferencesResponse { PutPortfolioPreferencesResponse(false) }
+private fn zero_PutPortfolioPreferencesResponse() -> PutPortfolioPreferencesResponse { PutPortfolioPreferencesResponse(false) }
 
 /// A StartAssessmentRequest with its required members, the others unset.
-pub fn new_start_assessment_request() -> StartAssessmentRequest { StartAssessmentRequest(None, None, None, None) }
+fn new_start_assessment_request() -> StartAssessmentRequest { StartAssessmentRequest(None, None, None, None) }
 
-fn zero_StartAssessmentRequest() -> StartAssessmentRequest { StartAssessmentRequest(None, None, None, None) }
+private fn zero_StartAssessmentRequest() -> StartAssessmentRequest { StartAssessmentRequest(None, None, None, None) }
 
 /// A StartAssessmentResponse with its required members, the others unset.
-pub fn new_start_assessment_response() -> StartAssessmentResponse { StartAssessmentResponse(None) }
+fn new_start_assessment_response() -> StartAssessmentResponse { StartAssessmentResponse(None) }
 
-fn zero_StartAssessmentResponse() -> StartAssessmentResponse { StartAssessmentResponse(None) }
+private fn zero_StartAssessmentResponse() -> StartAssessmentResponse { StartAssessmentResponse(None) }
 
 /// A StartImportFileTaskRequest with its required members, the others unset.
-pub fn new_start_import_file_task_request(name: String, s3_bucket: String, s3key: String) -> StartImportFileTaskRequest { StartImportFileTaskRequest(name, s3_bucket, s3key, None, None, None) }
+fn new_start_import_file_task_request(name: String, s3_bucket: String, s3key: String) -> StartImportFileTaskRequest { StartImportFileTaskRequest(name, s3_bucket, s3key, None, None, None) }
 
-fn zero_StartImportFileTaskRequest() -> StartImportFileTaskRequest { StartImportFileTaskRequest(String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_StartImportFileTaskRequest() -> StartImportFileTaskRequest { StartImportFileTaskRequest(String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A StartImportFileTaskResponse with its required members, the others unset.
-pub fn new_start_import_file_task_response() -> StartImportFileTaskResponse { StartImportFileTaskResponse(None) }
+fn new_start_import_file_task_response() -> StartImportFileTaskResponse { StartImportFileTaskResponse(None) }
 
-fn zero_StartImportFileTaskResponse() -> StartImportFileTaskResponse { StartImportFileTaskResponse(None) }
+private fn zero_StartImportFileTaskResponse() -> StartImportFileTaskResponse { StartImportFileTaskResponse(None) }
 
 /// A StartRecommendationReportGenerationRequest with its required members, the others unset.
-pub fn new_start_recommendation_report_generation_request() -> StartRecommendationReportGenerationRequest { StartRecommendationReportGenerationRequest(None, None) }
+fn new_start_recommendation_report_generation_request() -> StartRecommendationReportGenerationRequest { StartRecommendationReportGenerationRequest(None, None) }
 
-fn zero_StartRecommendationReportGenerationRequest() -> StartRecommendationReportGenerationRequest { StartRecommendationReportGenerationRequest(None, None) }
+private fn zero_StartRecommendationReportGenerationRequest() -> StartRecommendationReportGenerationRequest { StartRecommendationReportGenerationRequest(None, None) }
 
 /// A StartRecommendationReportGenerationResponse with its required members, the others unset.
-pub fn new_start_recommendation_report_generation_response() -> StartRecommendationReportGenerationResponse { StartRecommendationReportGenerationResponse(None) }
+fn new_start_recommendation_report_generation_response() -> StartRecommendationReportGenerationResponse { StartRecommendationReportGenerationResponse(None) }
 
-fn zero_StartRecommendationReportGenerationResponse() -> StartRecommendationReportGenerationResponse { StartRecommendationReportGenerationResponse(None) }
+private fn zero_StartRecommendationReportGenerationResponse() -> StartRecommendationReportGenerationResponse { StartRecommendationReportGenerationResponse(None) }
 
 /// A StopAssessmentRequest with its required members, the others unset.
-pub fn new_stop_assessment_request(assessment_id: String) -> StopAssessmentRequest { StopAssessmentRequest(assessment_id) }
+fn new_stop_assessment_request(assessment_id: String) -> StopAssessmentRequest { StopAssessmentRequest(assessment_id) }
 
-fn zero_StopAssessmentRequest() -> StopAssessmentRequest { StopAssessmentRequest(String.from("")) }
+private fn zero_StopAssessmentRequest() -> StopAssessmentRequest { StopAssessmentRequest(String.from("")) }
 
 /// A StopAssessmentResponse with its required members, the others unset.
-pub fn new_stop_assessment_response() -> StopAssessmentResponse { StopAssessmentResponse(false) }
+fn new_stop_assessment_response() -> StopAssessmentResponse { StopAssessmentResponse(false) }
 
-fn zero_StopAssessmentResponse() -> StopAssessmentResponse { StopAssessmentResponse(false) }
+private fn zero_StopAssessmentResponse() -> StopAssessmentResponse { StopAssessmentResponse(false) }
 
 /// A StrategyOption with its required members, the others unset.
-pub fn new_strategy_option() -> StrategyOption { StrategyOption(None, None, None, None) }
+fn new_strategy_option() -> StrategyOption { StrategyOption(None, None, None, None) }
 
-fn zero_StrategyOption() -> StrategyOption { StrategyOption(None, None, None, None) }
+private fn zero_StrategyOption() -> StrategyOption { StrategyOption(None, None, None, None) }
 
 /// A SourceCode with its required members, the others unset.
-pub fn new_source_code() -> SourceCode { SourceCode(None, None, None, None) }
+fn new_source_code() -> SourceCode { SourceCode(None, None, None, None) }
 
-fn zero_SourceCode() -> SourceCode { SourceCode(None, None, None, None) }
+private fn zero_SourceCode() -> SourceCode { SourceCode(None, None, None, None) }
 
 /// A UpdateApplicationComponentConfigRequest with its required members, the others unset.
-pub fn new_update_application_component_config_request(application_component_id: String) -> UpdateApplicationComponentConfigRequest { UpdateApplicationComponentConfigRequest(application_component_id, None, None, None, None, None, None) }
+fn new_update_application_component_config_request(application_component_id: String) -> UpdateApplicationComponentConfigRequest { UpdateApplicationComponentConfigRequest(application_component_id, None, None, None, None, None, None) }
 
-fn zero_UpdateApplicationComponentConfigRequest() -> UpdateApplicationComponentConfigRequest { UpdateApplicationComponentConfigRequest(String.from(""), None, None, None, None, None, None) }
+private fn zero_UpdateApplicationComponentConfigRequest() -> UpdateApplicationComponentConfigRequest { UpdateApplicationComponentConfigRequest(String.from(""), None, None, None, None, None, None) }
 
 /// A UpdateApplicationComponentConfigResponse with its required members, the others unset.
-pub fn new_update_application_component_config_response() -> UpdateApplicationComponentConfigResponse { UpdateApplicationComponentConfigResponse(false) }
+fn new_update_application_component_config_response() -> UpdateApplicationComponentConfigResponse { UpdateApplicationComponentConfigResponse(false) }
 
-fn zero_UpdateApplicationComponentConfigResponse() -> UpdateApplicationComponentConfigResponse { UpdateApplicationComponentConfigResponse(false) }
+private fn zero_UpdateApplicationComponentConfigResponse() -> UpdateApplicationComponentConfigResponse { UpdateApplicationComponentConfigResponse(false) }
 
 /// A UpdateServerConfigRequest with its required members, the others unset.
-pub fn new_update_server_config_request(server_id: String) -> UpdateServerConfigRequest { UpdateServerConfigRequest(server_id, None) }
+fn new_update_server_config_request(server_id: String) -> UpdateServerConfigRequest { UpdateServerConfigRequest(server_id, None) }
 
-fn zero_UpdateServerConfigRequest() -> UpdateServerConfigRequest { UpdateServerConfigRequest(String.from(""), None) }
+private fn zero_UpdateServerConfigRequest() -> UpdateServerConfigRequest { UpdateServerConfigRequest(String.from(""), None) }
 
 /// A UpdateServerConfigResponse with its required members, the others unset.
-pub fn new_update_server_config_response() -> UpdateServerConfigResponse { UpdateServerConfigResponse(false) }
+fn new_update_server_config_response() -> UpdateServerConfigResponse { UpdateServerConfigResponse(false) }
 
-fn zero_UpdateServerConfigResponse() -> UpdateServerConfigResponse { UpdateServerConfigResponse(false) }
+private fn zero_UpdateServerConfigResponse() -> UpdateServerConfigResponse { UpdateServerConfigResponse(false) }
 
-fn js_GetApplicationComponentDetailsRequest(inout w: json.Writer, v: GetApplicationComponentDetailsRequest) {
+private fn js_GetApplicationComponentDetailsRequest(inout w: json.Writer, v: GetApplicationComponentDetailsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_TransformationTool(d: json.Doc, id: u32) -> TransformationTool {
+private fn jd_TransformationTool(d: json.Doc, id: u32) -> TransformationTool {
     TransformationTool(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -750,7 +750,7 @@ fn jd_TransformationTool(d: json.Doc, id: u32) -> TransformationTool {
     )
 }
 
-fn jd_RecommendationSet(d: json.Doc, id: u32) -> RecommendationSet {
+private fn jd_RecommendationSet(d: json.Doc, id: u32) -> RecommendationSet {
     RecommendationSet(
         match codec.member(d, id, "transformationTool") { Some(n) => Some(jd_TransformationTool(d, n)), None => None },
         match codec.member(d, id, "targetDestination") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -758,14 +758,14 @@ fn jd_RecommendationSet(d: json.Doc, id: u32) -> RecommendationSet {
     )
 }
 
-fn jd_AntipatternSeveritySummary(d: json.Doc, id: u32) -> AntipatternSeveritySummary {
+private fn jd_AntipatternSeveritySummary(d: json.Doc, id: u32) -> AntipatternSeveritySummary {
     AntipatternSeveritySummary(
         match codec.member(d, id, "severity") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_CListAntipatternSeveritySummary(d: json.Doc, id: u32) -> List[AntipatternSeveritySummary] {
+private fn jd_CListAntipatternSeveritySummary(d: json.Doc, id: u32) -> List[AntipatternSeveritySummary] {
     let mut out: List[AntipatternSeveritySummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -774,13 +774,13 @@ fn jd_CListAntipatternSeveritySummary(d: json.Doc, id: u32) -> List[AntipatternS
     out
 }
 
-fn jd_DatabaseConfigDetail(d: json.Doc, id: u32) -> DatabaseConfigDetail {
+private fn jd_DatabaseConfigDetail(d: json.Doc, id: u32) -> DatabaseConfigDetail {
     DatabaseConfigDetail(
         match codec.member(d, id, "secretName") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_SourceCodeRepository(d: json.Doc, id: u32) -> SourceCodeRepository {
+private fn jd_SourceCodeRepository(d: json.Doc, id: u32) -> SourceCodeRepository {
     SourceCodeRepository(
         match codec.member(d, id, "repository") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "branch") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -789,7 +789,7 @@ fn jd_SourceCodeRepository(d: json.Doc, id: u32) -> SourceCodeRepository {
     )
 }
 
-fn jd_CSourceCodeRepositories(d: json.Doc, id: u32) -> List[SourceCodeRepository] {
+private fn jd_CSourceCodeRepositories(d: json.Doc, id: u32) -> List[SourceCodeRepository] {
     let mut out: List[SourceCodeRepository] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -798,20 +798,20 @@ fn jd_CSourceCodeRepositories(d: json.Doc, id: u32) -> List[SourceCodeRepository
     out
 }
 
-fn jd_S3Object(d: json.Doc, id: u32) -> S3Object {
+private fn jd_S3Object(d: json.Doc, id: u32) -> S3Object {
     S3Object(
         match codec.member(d, id, "s3Bucket") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "s3key") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_AppUnitError(d: json.Doc, id: u32) -> AppUnitError {
+private fn jd_AppUnitError(d: json.Doc, id: u32) -> AppUnitError {
     AppUnitError(
         match codec.member(d, id, "appUnitErrorCategory") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_AnalysisStatusUnion(d: json.Doc, id: u32) -> AnalysisStatusUnion {
+private fn jd_AnalysisStatusUnion(d: json.Doc, id: u32) -> AnalysisStatusUnion {
     match codec.member(d, id, "runtimeAnalysisStatus") {
         Some(n) => return AnalysisStatusUnion_runtimeAnalysisStatus(codec.j_string(d, n))
         None => {}
@@ -829,7 +829,7 @@ fn jd_AnalysisStatusUnion(d: json.Doc, id: u32) -> AnalysisStatusUnion {
     AnalysisStatusUnion_Unknown(String.from(""))
 }
 
-fn jd_AnalyzerNameUnion(d: json.Doc, id: u32) -> AnalyzerNameUnion {
+private fn jd_AnalyzerNameUnion(d: json.Doc, id: u32) -> AnalyzerNameUnion {
     match codec.member(d, id, "binaryAnalyzerName") {
         Some(n) => return AnalyzerNameUnion_binaryAnalyzerName(codec.j_string(d, n))
         None => {}
@@ -851,7 +851,7 @@ fn jd_AnalyzerNameUnion(d: json.Doc, id: u32) -> AnalyzerNameUnion {
     AnalyzerNameUnion_Unknown(String.from(""))
 }
 
-fn jd_AntipatternReportResult(d: json.Doc, id: u32) -> AntipatternReportResult {
+private fn jd_AntipatternReportResult(d: json.Doc, id: u32) -> AntipatternReportResult {
     AntipatternReportResult(
         match codec.member(d, id, "analyzerName") { Some(n) => Some(jd_AnalyzerNameUnion(d, n)), None => None },
         match codec.member(d, id, "antiPatternReportS3Object") { Some(n) => Some(jd_S3Object(d, n)), None => None },
@@ -860,7 +860,7 @@ fn jd_AntipatternReportResult(d: json.Doc, id: u32) -> AntipatternReportResult {
     )
 }
 
-fn jd_CAntipatternReportResultList(d: json.Doc, id: u32) -> List[AntipatternReportResult] {
+private fn jd_CAntipatternReportResultList(d: json.Doc, id: u32) -> List[AntipatternReportResult] {
     let mut out: List[AntipatternReportResult] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -869,7 +869,7 @@ fn jd_CAntipatternReportResultList(d: json.Doc, id: u32) -> List[AntipatternRepo
     out
 }
 
-fn jd_ResultShape(d: json.Doc, id: u32) -> ResultShape {
+private fn jd_ResultShape(d: json.Doc, id: u32) -> ResultShape {
     ResultShape(
         match codec.member(d, id, "analysisType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "analysisStatus") { Some(n) => Some(jd_AnalysisStatusUnion(d, n)), None => None },
@@ -878,7 +878,7 @@ fn jd_ResultShape(d: json.Doc, id: u32) -> ResultShape {
     )
 }
 
-fn jd_CResultList(d: json.Doc, id: u32) -> List[ResultShape] {
+private fn jd_CResultList(d: json.Doc, id: u32) -> List[ResultShape] {
     let mut out: List[ResultShape] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -887,7 +887,7 @@ fn jd_CResultList(d: json.Doc, id: u32) -> List[ResultShape] {
     out
 }
 
-fn jd_ApplicationComponentDetail(d: json.Doc, id: u32) -> ApplicationComponentDetail {
+private fn jd_ApplicationComponentDetail(d: json.Doc, id: u32) -> ApplicationComponentDetail {
     ApplicationComponentDetail(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -915,14 +915,14 @@ fn jd_ApplicationComponentDetail(d: json.Doc, id: u32) -> ApplicationComponentDe
     )
 }
 
-fn jd_AssociatedApplication(d: json.Doc, id: u32) -> AssociatedApplication {
+private fn jd_AssociatedApplication(d: json.Doc, id: u32) -> AssociatedApplication {
     AssociatedApplication(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CAssociatedApplications(d: json.Doc, id: u32) -> List[AssociatedApplication] {
+private fn jd_CAssociatedApplications(d: json.Doc, id: u32) -> List[AssociatedApplication] {
     let mut out: List[AssociatedApplication] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -931,7 +931,7 @@ fn jd_CAssociatedApplications(d: json.Doc, id: u32) -> List[AssociatedApplicatio
     out
 }
 
-fn jd_CAssociatedServerIDs(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CAssociatedServerIDs(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -940,7 +940,7 @@ fn jd_CAssociatedServerIDs(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_GetApplicationComponentDetailsResponse(d: json.Doc, id: u32) -> GetApplicationComponentDetailsResponse {
+private fn jd_GetApplicationComponentDetailsResponse(d: json.Doc, id: u32) -> GetApplicationComponentDetailsResponse {
     GetApplicationComponentDetailsResponse(
         match codec.member(d, id, "applicationComponentDetail") { Some(n) => Some(jd_ApplicationComponentDetail(d, n)), None => None },
         match codec.member(d, id, "associatedApplications") { Some(n) => Some(jd_CAssociatedApplications(d, n)), None => None },
@@ -949,12 +949,12 @@ fn jd_GetApplicationComponentDetailsResponse(d: json.Doc, id: u32) -> GetApplica
     )
 }
 
-fn js_GetApplicationComponentStrategiesRequest(inout w: json.Writer, v: GetApplicationComponentStrategiesRequest) {
+private fn js_GetApplicationComponentStrategiesRequest(inout w: json.Writer, v: GetApplicationComponentStrategiesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ApplicationComponentStrategy(d: json.Doc, id: u32) -> ApplicationComponentStrategy {
+private fn jd_ApplicationComponentStrategy(d: json.Doc, id: u32) -> ApplicationComponentStrategy {
     ApplicationComponentStrategy(
         match codec.member(d, id, "recommendation") { Some(n) => Some(jd_RecommendationSet(d, n)), None => None },
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -962,7 +962,7 @@ fn jd_ApplicationComponentStrategy(d: json.Doc, id: u32) -> ApplicationComponent
     )
 }
 
-fn jd_CApplicationComponentStrategies(d: json.Doc, id: u32) -> List[ApplicationComponentStrategy] {
+private fn jd_CApplicationComponentStrategies(d: json.Doc, id: u32) -> List[ApplicationComponentStrategy] {
     let mut out: List[ApplicationComponentStrategy] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -971,18 +971,18 @@ fn jd_CApplicationComponentStrategies(d: json.Doc, id: u32) -> List[ApplicationC
     out
 }
 
-fn jd_GetApplicationComponentStrategiesResponse(d: json.Doc, id: u32) -> GetApplicationComponentStrategiesResponse {
+private fn jd_GetApplicationComponentStrategiesResponse(d: json.Doc, id: u32) -> GetApplicationComponentStrategiesResponse {
     GetApplicationComponentStrategiesResponse(
         match codec.member(d, id, "applicationComponentStrategies") { Some(n) => Some(jd_CApplicationComponentStrategies(d, n)), None => None }
     )
 }
 
-fn js_GetAssessmentRequest(inout w: json.Writer, v: GetAssessmentRequest) {
+private fn js_GetAssessmentRequest(inout w: json.Writer, v: GetAssessmentRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DataCollectionDetails(d: json.Doc, id: u32) -> DataCollectionDetails {
+private fn jd_DataCollectionDetails(d: json.Doc, id: u32) -> DataCollectionDetails {
     DataCollectionDetails(
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "servers") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -995,7 +995,7 @@ fn jd_DataCollectionDetails(d: json.Doc, id: u32) -> DataCollectionDetails {
     )
 }
 
-fn js_CAssessmentTargetValues(inout w: json.Writer, v: List[String]) {
+private fn js_CAssessmentTargetValues(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1003,7 +1003,7 @@ fn js_CAssessmentTargetValues(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CAssessmentTargetValues(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CAssessmentTargetValues(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1012,7 +1012,7 @@ fn jd_CAssessmentTargetValues(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_AssessmentTarget(inout w: json.Writer, v: AssessmentTarget) {
+private fn js_AssessmentTarget(inout w: json.Writer, v: AssessmentTarget) {
     w.begin_object()
     w.key(sys.lit("condition"))
     w.string(v.condition.bytes())
@@ -1023,7 +1023,7 @@ fn js_AssessmentTarget(inout w: json.Writer, v: AssessmentTarget) {
     w.end_object()
 }
 
-fn jd_AssessmentTarget(d: json.Doc, id: u32) -> AssessmentTarget {
+private fn jd_AssessmentTarget(d: json.Doc, id: u32) -> AssessmentTarget {
     AssessmentTarget(
         match codec.member(d, id, "condition") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1031,7 +1031,7 @@ fn jd_AssessmentTarget(d: json.Doc, id: u32) -> AssessmentTarget {
     )
 }
 
-fn js_CAssessmentTargets(inout w: json.Writer, v: List[AssessmentTarget]) {
+private fn js_CAssessmentTargets(inout w: json.Writer, v: List[AssessmentTarget]) {
     w.begin_array()
     for x in v {
         js_AssessmentTarget(inout w, x)
@@ -1039,7 +1039,7 @@ fn js_CAssessmentTargets(inout w: json.Writer, v: List[AssessmentTarget]) {
     w.end_array()
 }
 
-fn jd_CAssessmentTargets(d: json.Doc, id: u32) -> List[AssessmentTarget] {
+private fn jd_CAssessmentTargets(d: json.Doc, id: u32) -> List[AssessmentTarget] {
     let mut out: List[AssessmentTarget] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1048,7 +1048,7 @@ fn jd_CAssessmentTargets(d: json.Doc, id: u32) -> List[AssessmentTarget] {
     out
 }
 
-fn jd_GetAssessmentResponse(d: json.Doc, id: u32) -> GetAssessmentResponse {
+private fn jd_GetAssessmentResponse(d: json.Doc, id: u32) -> GetAssessmentResponse {
     GetAssessmentResponse(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "dataCollectionDetails") { Some(n) => Some(jd_DataCollectionDetails(d, n)), None => None },
@@ -1056,12 +1056,12 @@ fn jd_GetAssessmentResponse(d: json.Doc, id: u32) -> GetAssessmentResponse {
     )
 }
 
-fn js_GetImportFileTaskRequest(inout w: json.Writer, v: GetImportFileTaskRequest) {
+private fn js_GetImportFileTaskRequest(inout w: json.Writer, v: GetImportFileTaskRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetImportFileTaskResponse(d: json.Doc, id: u32) -> GetImportFileTaskResponse {
+private fn jd_GetImportFileTaskResponse(d: json.Doc, id: u32) -> GetImportFileTaskResponse {
     GetImportFileTaskResponse(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1077,23 +1077,23 @@ fn jd_GetImportFileTaskResponse(d: json.Doc, id: u32) -> GetImportFileTaskRespon
     )
 }
 
-fn js_GetLatestAssessmentIdRequest(inout w: json.Writer, v: GetLatestAssessmentIdRequest) {
+private fn js_GetLatestAssessmentIdRequest(inout w: json.Writer, v: GetLatestAssessmentIdRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetLatestAssessmentIdResponse(d: json.Doc, id: u32) -> GetLatestAssessmentIdResponse {
+private fn jd_GetLatestAssessmentIdResponse(d: json.Doc, id: u32) -> GetLatestAssessmentIdResponse {
     GetLatestAssessmentIdResponse(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetPortfolioPreferencesRequest(inout w: json.Writer, v: GetPortfolioPreferencesRequest) {
+private fn js_GetPortfolioPreferencesRequest(inout w: json.Writer, v: GetPortfolioPreferencesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_BusinessGoals(inout w: json.Writer, v: BusinessGoals) {
+private fn js_BusinessGoals(inout w: json.Writer, v: BusinessGoals) {
     w.begin_object()
     match v.speed_of_migration {
         Some(x) => {
@@ -1126,7 +1126,7 @@ fn js_BusinessGoals(inout w: json.Writer, v: BusinessGoals) {
     w.end_object()
 }
 
-fn jd_BusinessGoals(d: json.Doc, id: u32) -> BusinessGoals {
+private fn jd_BusinessGoals(d: json.Doc, id: u32) -> BusinessGoals {
     BusinessGoals(
         match codec.member(d, id, "speedOfMigration") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "reduceOperationalOverheadWithManagedServices") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1135,7 +1135,7 @@ fn jd_BusinessGoals(d: json.Doc, id: u32) -> BusinessGoals {
     )
 }
 
-fn js_PrioritizeBusinessGoals(inout w: json.Writer, v: PrioritizeBusinessGoals) {
+private fn js_PrioritizeBusinessGoals(inout w: json.Writer, v: PrioritizeBusinessGoals) {
     w.begin_object()
     match v.business_goals {
         Some(x) => {
@@ -1147,13 +1147,13 @@ fn js_PrioritizeBusinessGoals(inout w: json.Writer, v: PrioritizeBusinessGoals) 
     w.end_object()
 }
 
-fn jd_PrioritizeBusinessGoals(d: json.Doc, id: u32) -> PrioritizeBusinessGoals {
+private fn jd_PrioritizeBusinessGoals(d: json.Doc, id: u32) -> PrioritizeBusinessGoals {
     PrioritizeBusinessGoals(
         match codec.member(d, id, "businessGoals") { Some(n) => Some(jd_BusinessGoals(d, n)), None => None }
     )
 }
 
-fn js_CAwsManagedTargetDestinations(inout w: json.Writer, v: List[String]) {
+private fn js_CAwsManagedTargetDestinations(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1161,7 +1161,7 @@ fn js_CAwsManagedTargetDestinations(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CAwsManagedTargetDestinations(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CAwsManagedTargetDestinations(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1170,20 +1170,20 @@ fn jd_CAwsManagedTargetDestinations(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_AwsManagedResources(inout w: json.Writer, v: AwsManagedResources) {
+private fn js_AwsManagedResources(inout w: json.Writer, v: AwsManagedResources) {
     w.begin_object()
     w.key(sys.lit("targetDestination"))
     js_CAwsManagedTargetDestinations(inout w, v.target_destination)
     w.end_object()
 }
 
-fn jd_AwsManagedResources(d: json.Doc, id: u32) -> AwsManagedResources {
+private fn jd_AwsManagedResources(d: json.Doc, id: u32) -> AwsManagedResources {
     AwsManagedResources(
         match codec.member(d, id, "targetDestination") { Some(n) => jd_CAwsManagedTargetDestinations(d, n), None => List.new() }
     )
 }
 
-fn js_CSelfManageTargetDestinations(inout w: json.Writer, v: List[String]) {
+private fn js_CSelfManageTargetDestinations(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1191,7 +1191,7 @@ fn js_CSelfManageTargetDestinations(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSelfManageTargetDestinations(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSelfManageTargetDestinations(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1200,20 +1200,20 @@ fn jd_CSelfManageTargetDestinations(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_SelfManageResources(inout w: json.Writer, v: SelfManageResources) {
+private fn js_SelfManageResources(inout w: json.Writer, v: SelfManageResources) {
     w.begin_object()
     w.key(sys.lit("targetDestination"))
     js_CSelfManageTargetDestinations(inout w, v.target_destination)
     w.end_object()
 }
 
-fn jd_SelfManageResources(d: json.Doc, id: u32) -> SelfManageResources {
+private fn jd_SelfManageResources(d: json.Doc, id: u32) -> SelfManageResources {
     SelfManageResources(
         match codec.member(d, id, "targetDestination") { Some(n) => jd_CSelfManageTargetDestinations(d, n), None => List.new() }
     )
 }
 
-fn js_CNoPreferenceTargetDestinations(inout w: json.Writer, v: List[String]) {
+private fn js_CNoPreferenceTargetDestinations(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1221,7 +1221,7 @@ fn js_CNoPreferenceTargetDestinations(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CNoPreferenceTargetDestinations(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CNoPreferenceTargetDestinations(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1230,20 +1230,20 @@ fn jd_CNoPreferenceTargetDestinations(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_NoManagementPreference(inout w: json.Writer, v: NoManagementPreference) {
+private fn js_NoManagementPreference(inout w: json.Writer, v: NoManagementPreference) {
     w.begin_object()
     w.key(sys.lit("targetDestination"))
     js_CNoPreferenceTargetDestinations(inout w, v.target_destination)
     w.end_object()
 }
 
-fn jd_NoManagementPreference(d: json.Doc, id: u32) -> NoManagementPreference {
+private fn jd_NoManagementPreference(d: json.Doc, id: u32) -> NoManagementPreference {
     NoManagementPreference(
         match codec.member(d, id, "targetDestination") { Some(n) => jd_CNoPreferenceTargetDestinations(d, n), None => List.new() }
     )
 }
 
-fn js_ManagementPreference(inout w: json.Writer, v: ManagementPreference) {
+private fn js_ManagementPreference(inout w: json.Writer, v: ManagementPreference) {
     w.begin_object()
     match v {
         ManagementPreference_awsManagedResources(x) => {
@@ -1263,7 +1263,7 @@ fn js_ManagementPreference(inout w: json.Writer, v: ManagementPreference) {
     w.end_object()
 }
 
-fn jd_ManagementPreference(d: json.Doc, id: u32) -> ManagementPreference {
+private fn jd_ManagementPreference(d: json.Doc, id: u32) -> ManagementPreference {
     match codec.member(d, id, "awsManagedResources") {
         Some(n) => return ManagementPreference_awsManagedResources(jd_AwsManagedResources(d, n))
         None => {}
@@ -1285,7 +1285,7 @@ fn jd_ManagementPreference(d: json.Doc, id: u32) -> ManagementPreference {
     ManagementPreference_Unknown(String.from(""))
 }
 
-fn js_ApplicationPreferences(inout w: json.Writer, v: ApplicationPreferences) {
+private fn js_ApplicationPreferences(inout w: json.Writer, v: ApplicationPreferences) {
     w.begin_object()
     match v.management_preference {
         Some(x) => {
@@ -1297,13 +1297,13 @@ fn js_ApplicationPreferences(inout w: json.Writer, v: ApplicationPreferences) {
     w.end_object()
 }
 
-fn jd_ApplicationPreferences(d: json.Doc, id: u32) -> ApplicationPreferences {
+private fn jd_ApplicationPreferences(d: json.Doc, id: u32) -> ApplicationPreferences {
     ApplicationPreferences(
         match codec.member(d, id, "managementPreference") { Some(n) => Some(jd_ManagementPreference(d, n)), None => None }
     )
 }
 
-fn js_CHeterogeneousTargetDatabaseEngines(inout w: json.Writer, v: List[String]) {
+private fn js_CHeterogeneousTargetDatabaseEngines(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1311,7 +1311,7 @@ fn js_CHeterogeneousTargetDatabaseEngines(inout w: json.Writer, v: List[String])
     w.end_array()
 }
 
-fn jd_CHeterogeneousTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CHeterogeneousTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1320,20 +1320,20 @@ fn jd_CHeterogeneousTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] 
     out
 }
 
-fn js_Heterogeneous(inout w: json.Writer, v: Heterogeneous) {
+private fn js_Heterogeneous(inout w: json.Writer, v: Heterogeneous) {
     w.begin_object()
     w.key(sys.lit("targetDatabaseEngine"))
     js_CHeterogeneousTargetDatabaseEngines(inout w, v.target_database_engine)
     w.end_object()
 }
 
-fn jd_Heterogeneous(d: json.Doc, id: u32) -> Heterogeneous {
+private fn jd_Heterogeneous(d: json.Doc, id: u32) -> Heterogeneous {
     Heterogeneous(
         match codec.member(d, id, "targetDatabaseEngine") { Some(n) => jd_CHeterogeneousTargetDatabaseEngines(d, n), None => List.new() }
     )
 }
 
-fn js_CHomogeneousTargetDatabaseEngines(inout w: json.Writer, v: List[String]) {
+private fn js_CHomogeneousTargetDatabaseEngines(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1341,7 +1341,7 @@ fn js_CHomogeneousTargetDatabaseEngines(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CHomogeneousTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CHomogeneousTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1350,7 +1350,7 @@ fn jd_CHomogeneousTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_Homogeneous(inout w: json.Writer, v: Homogeneous) {
+private fn js_Homogeneous(inout w: json.Writer, v: Homogeneous) {
     w.begin_object()
     match v.target_database_engine {
         Some(x) => {
@@ -1362,13 +1362,13 @@ fn js_Homogeneous(inout w: json.Writer, v: Homogeneous) {
     w.end_object()
 }
 
-fn jd_Homogeneous(d: json.Doc, id: u32) -> Homogeneous {
+private fn jd_Homogeneous(d: json.Doc, id: u32) -> Homogeneous {
     Homogeneous(
         match codec.member(d, id, "targetDatabaseEngine") { Some(n) => Some(jd_CHomogeneousTargetDatabaseEngines(d, n)), None => None }
     )
 }
 
-fn js_CTargetDatabaseEngines(inout w: json.Writer, v: List[String]) {
+private fn js_CTargetDatabaseEngines(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1376,7 +1376,7 @@ fn js_CTargetDatabaseEngines(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1385,20 +1385,20 @@ fn jd_CTargetDatabaseEngines(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_NoDatabaseMigrationPreference(inout w: json.Writer, v: NoDatabaseMigrationPreference) {
+private fn js_NoDatabaseMigrationPreference(inout w: json.Writer, v: NoDatabaseMigrationPreference) {
     w.begin_object()
     w.key(sys.lit("targetDatabaseEngine"))
     js_CTargetDatabaseEngines(inout w, v.target_database_engine)
     w.end_object()
 }
 
-fn jd_NoDatabaseMigrationPreference(d: json.Doc, id: u32) -> NoDatabaseMigrationPreference {
+private fn jd_NoDatabaseMigrationPreference(d: json.Doc, id: u32) -> NoDatabaseMigrationPreference {
     NoDatabaseMigrationPreference(
         match codec.member(d, id, "targetDatabaseEngine") { Some(n) => jd_CTargetDatabaseEngines(d, n), None => List.new() }
     )
 }
 
-fn js_DatabaseMigrationPreference(inout w: json.Writer, v: DatabaseMigrationPreference) {
+private fn js_DatabaseMigrationPreference(inout w: json.Writer, v: DatabaseMigrationPreference) {
     w.begin_object()
     match v {
         DatabaseMigrationPreference_heterogeneous(x) => {
@@ -1418,7 +1418,7 @@ fn js_DatabaseMigrationPreference(inout w: json.Writer, v: DatabaseMigrationPref
     w.end_object()
 }
 
-fn jd_DatabaseMigrationPreference(d: json.Doc, id: u32) -> DatabaseMigrationPreference {
+private fn jd_DatabaseMigrationPreference(d: json.Doc, id: u32) -> DatabaseMigrationPreference {
     match codec.member(d, id, "heterogeneous") {
         Some(n) => return DatabaseMigrationPreference_heterogeneous(jd_Heterogeneous(d, n))
         None => {}
@@ -1440,7 +1440,7 @@ fn jd_DatabaseMigrationPreference(d: json.Doc, id: u32) -> DatabaseMigrationPref
     DatabaseMigrationPreference_Unknown(String.from(""))
 }
 
-fn js_DatabasePreferences(inout w: json.Writer, v: DatabasePreferences) {
+private fn js_DatabasePreferences(inout w: json.Writer, v: DatabasePreferences) {
     w.begin_object()
     match v.database_management_preference {
         Some(x) => {
@@ -1459,14 +1459,14 @@ fn js_DatabasePreferences(inout w: json.Writer, v: DatabasePreferences) {
     w.end_object()
 }
 
-fn jd_DatabasePreferences(d: json.Doc, id: u32) -> DatabasePreferences {
+private fn jd_DatabasePreferences(d: json.Doc, id: u32) -> DatabasePreferences {
     DatabasePreferences(
         match codec.member(d, id, "databaseManagementPreference") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "databaseMigrationPreference") { Some(n) => Some(jd_DatabaseMigrationPreference(d, n)), None => None }
     )
 }
 
-fn jd_GetPortfolioPreferencesResponse(d: json.Doc, id: u32) -> GetPortfolioPreferencesResponse {
+private fn jd_GetPortfolioPreferencesResponse(d: json.Doc, id: u32) -> GetPortfolioPreferencesResponse {
     GetPortfolioPreferencesResponse(
         match codec.member(d, id, "prioritizeBusinessGoals") { Some(n) => Some(jd_PrioritizeBusinessGoals(d, n)), None => None },
         match codec.member(d, id, "applicationPreferences") { Some(n) => Some(jd_ApplicationPreferences(d, n)), None => None },
@@ -1475,19 +1475,19 @@ fn jd_GetPortfolioPreferencesResponse(d: json.Doc, id: u32) -> GetPortfolioPrefe
     )
 }
 
-fn js_GetPortfolioSummaryRequest(inout w: json.Writer, v: GetPortfolioSummaryRequest) {
+private fn js_GetPortfolioSummaryRequest(inout w: json.Writer, v: GetPortfolioSummaryRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_StrategySummary(d: json.Doc, id: u32) -> StrategySummary {
+private fn jd_StrategySummary(d: json.Doc, id: u32) -> StrategySummary {
     StrategySummary(
         match codec.member(d, id, "strategy") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_CListStrategySummary(d: json.Doc, id: u32) -> List[StrategySummary] {
+private fn jd_CListStrategySummary(d: json.Doc, id: u32) -> List[StrategySummary] {
     let mut out: List[StrategySummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1496,14 +1496,14 @@ fn jd_CListStrategySummary(d: json.Doc, id: u32) -> List[StrategySummary] {
     out
 }
 
-fn jd_ApplicationComponentSummary(d: json.Doc, id: u32) -> ApplicationComponentSummary {
+private fn jd_ApplicationComponentSummary(d: json.Doc, id: u32) -> ApplicationComponentSummary {
     ApplicationComponentSummary(
         match codec.member(d, id, "appType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_CListApplicationComponentSummary(d: json.Doc, id: u32) -> List[ApplicationComponentSummary] {
+private fn jd_CListApplicationComponentSummary(d: json.Doc, id: u32) -> List[ApplicationComponentSummary] {
     let mut out: List[ApplicationComponentSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1512,14 +1512,14 @@ fn jd_CListApplicationComponentSummary(d: json.Doc, id: u32) -> List[Application
     out
 }
 
-fn jd_ServerSummary(d: json.Doc, id: u32) -> ServerSummary {
+private fn jd_ServerSummary(d: json.Doc, id: u32) -> ServerSummary {
     ServerSummary(
         match codec.member(d, id, "ServerOsType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_CListServerSummary(d: json.Doc, id: u32) -> List[ServerSummary] {
+private fn jd_CListServerSummary(d: json.Doc, id: u32) -> List[ServerSummary] {
     let mut out: List[ServerSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1528,14 +1528,14 @@ fn jd_CListServerSummary(d: json.Doc, id: u32) -> List[ServerSummary] {
     out
 }
 
-fn jd_ApplicationComponentStatusSummary(d: json.Doc, id: u32) -> ApplicationComponentStatusSummary {
+private fn jd_ApplicationComponentStatusSummary(d: json.Doc, id: u32) -> ApplicationComponentStatusSummary {
     ApplicationComponentStatusSummary(
         match codec.member(d, id, "srcCodeOrDbAnalysisStatus") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_CListApplicationComponentStatusSummary(d: json.Doc, id: u32) -> List[ApplicationComponentStatusSummary] {
+private fn jd_CListApplicationComponentStatusSummary(d: json.Doc, id: u32) -> List[ApplicationComponentStatusSummary] {
     let mut out: List[ApplicationComponentStatusSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1544,14 +1544,14 @@ fn jd_CListApplicationComponentStatusSummary(d: json.Doc, id: u32) -> List[Appli
     out
 }
 
-fn jd_ServerStatusSummary(d: json.Doc, id: u32) -> ServerStatusSummary {
+private fn jd_ServerStatusSummary(d: json.Doc, id: u32) -> ServerStatusSummary {
     ServerStatusSummary(
         match codec.member(d, id, "runTimeAssessmentStatus") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "count") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_CListServerStatusSummary(d: json.Doc, id: u32) -> List[ServerStatusSummary] {
+private fn jd_CListServerStatusSummary(d: json.Doc, id: u32) -> List[ServerStatusSummary] {
     let mut out: List[ServerStatusSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1560,7 +1560,7 @@ fn jd_CListServerStatusSummary(d: json.Doc, id: u32) -> List[ServerStatusSummary
     out
 }
 
-fn jd_AssessmentSummary(d: json.Doc, id: u32) -> AssessmentSummary {
+private fn jd_AssessmentSummary(d: json.Doc, id: u32) -> AssessmentSummary {
     AssessmentSummary(
         match codec.member(d, id, "listServerStrategySummary") { Some(n) => Some(jd_CListStrategySummary(d, n)), None => None },
         match codec.member(d, id, "listApplicationComponentStrategySummary") { Some(n) => Some(jd_CListStrategySummary(d, n)), None => None },
@@ -1576,18 +1576,18 @@ fn jd_AssessmentSummary(d: json.Doc, id: u32) -> AssessmentSummary {
     )
 }
 
-fn jd_GetPortfolioSummaryResponse(d: json.Doc, id: u32) -> GetPortfolioSummaryResponse {
+private fn jd_GetPortfolioSummaryResponse(d: json.Doc, id: u32) -> GetPortfolioSummaryResponse {
     GetPortfolioSummaryResponse(
         match codec.member(d, id, "assessmentSummary") { Some(n) => Some(jd_AssessmentSummary(d, n)), None => None }
     )
 }
 
-fn js_GetRecommendationReportDetailsRequest(inout w: json.Writer, v: GetRecommendationReportDetailsRequest) {
+private fn js_GetRecommendationReportDetailsRequest(inout w: json.Writer, v: GetRecommendationReportDetailsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CS3Keys(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CS3Keys(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1596,7 +1596,7 @@ fn jd_CS3Keys(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_RecommendationReportDetails(d: json.Doc, id: u32) -> RecommendationReportDetails {
+private fn jd_RecommendationReportDetails(d: json.Doc, id: u32) -> RecommendationReportDetails {
     RecommendationReportDetails(
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "statusMessage") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1607,26 +1607,26 @@ fn jd_RecommendationReportDetails(d: json.Doc, id: u32) -> RecommendationReportD
     )
 }
 
-fn jd_GetRecommendationReportDetailsResponse(d: json.Doc, id: u32) -> GetRecommendationReportDetailsResponse {
+private fn jd_GetRecommendationReportDetailsResponse(d: json.Doc, id: u32) -> GetRecommendationReportDetailsResponse {
     GetRecommendationReportDetailsResponse(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "recommendationReportDetails") { Some(n) => Some(jd_RecommendationReportDetails(d, n)), None => None }
     )
 }
 
-fn js_GetServerDetailsRequest(inout w: json.Writer, v: GetServerDetailsRequest) {
+private fn js_GetServerDetailsRequest(inout w: json.Writer, v: GetServerDetailsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_OSInfo(d: json.Doc, id: u32) -> OSInfo {
+private fn jd_OSInfo(d: json.Doc, id: u32) -> OSInfo {
     OSInfo(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "version") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_NetworkInfo(d: json.Doc, id: u32) -> NetworkInfo {
+private fn jd_NetworkInfo(d: json.Doc, id: u32) -> NetworkInfo {
     NetworkInfo(
         match codec.member(d, id, "interfaceName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ipAddress") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1635,7 +1635,7 @@ fn jd_NetworkInfo(d: json.Doc, id: u32) -> NetworkInfo {
     )
 }
 
-fn jd_CNetworkInfoList(d: json.Doc, id: u32) -> List[NetworkInfo] {
+private fn jd_CNetworkInfoList(d: json.Doc, id: u32) -> List[NetworkInfo] {
     let mut out: List[NetworkInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1644,7 +1644,7 @@ fn jd_CNetworkInfoList(d: json.Doc, id: u32) -> List[NetworkInfo] {
     out
 }
 
-fn jd_SystemInfo(d: json.Doc, id: u32) -> SystemInfo {
+private fn jd_SystemInfo(d: json.Doc, id: u32) -> SystemInfo {
     SystemInfo(
         match codec.member(d, id, "osInfo") { Some(n) => Some(jd_OSInfo(d, n)), None => None },
         match codec.member(d, id, "fileSystemType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1653,13 +1653,13 @@ fn jd_SystemInfo(d: json.Doc, id: u32) -> SystemInfo {
     )
 }
 
-fn jd_ServerError(d: json.Doc, id: u32) -> ServerError {
+private fn jd_ServerError(d: json.Doc, id: u32) -> ServerError {
     ServerError(
         match codec.member(d, id, "serverErrorCategory") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ServerDetail(d: json.Doc, id: u32) -> ServerDetail {
+private fn jd_ServerDetail(d: json.Doc, id: u32) -> ServerDetail {
     ServerDetail(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1678,7 +1678,7 @@ fn jd_ServerDetail(d: json.Doc, id: u32) -> ServerDetail {
     )
 }
 
-fn jd_GetServerDetailsResponse(d: json.Doc, id: u32) -> GetServerDetailsResponse {
+private fn jd_GetServerDetailsResponse(d: json.Doc, id: u32) -> GetServerDetailsResponse {
     GetServerDetailsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "serverDetail") { Some(n) => Some(jd_ServerDetail(d, n)), None => None },
@@ -1686,12 +1686,12 @@ fn jd_GetServerDetailsResponse(d: json.Doc, id: u32) -> GetServerDetailsResponse
     )
 }
 
-fn js_GetServerStrategiesRequest(inout w: json.Writer, v: GetServerStrategiesRequest) {
+private fn js_GetServerStrategiesRequest(inout w: json.Writer, v: GetServerStrategiesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ServerStrategy(d: json.Doc, id: u32) -> ServerStrategy {
+private fn jd_ServerStrategy(d: json.Doc, id: u32) -> ServerStrategy {
     ServerStrategy(
         match codec.member(d, id, "recommendation") { Some(n) => Some(jd_RecommendationSet(d, n)), None => None },
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1700,7 +1700,7 @@ fn jd_ServerStrategy(d: json.Doc, id: u32) -> ServerStrategy {
     )
 }
 
-fn jd_CServerStrategies(d: json.Doc, id: u32) -> List[ServerStrategy] {
+private fn jd_CServerStrategies(d: json.Doc, id: u32) -> List[ServerStrategy] {
     let mut out: List[ServerStrategy] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1709,13 +1709,13 @@ fn jd_CServerStrategies(d: json.Doc, id: u32) -> List[ServerStrategy] {
     out
 }
 
-fn jd_GetServerStrategiesResponse(d: json.Doc, id: u32) -> GetServerStrategiesResponse {
+private fn jd_GetServerStrategiesResponse(d: json.Doc, id: u32) -> GetServerStrategiesResponse {
     GetServerStrategiesResponse(
         match codec.member(d, id, "serverStrategies") { Some(n) => Some(jd_CServerStrategies(d, n)), None => None }
     )
 }
 
-fn js_ListAnalyzableServersRequest(inout w: json.Writer, v: ListAnalyzableServersRequest) {
+private fn js_ListAnalyzableServersRequest(inout w: json.Writer, v: ListAnalyzableServersRequest) {
     w.begin_object()
     match v.sort {
         Some(x) => {
@@ -1741,7 +1741,7 @@ fn js_ListAnalyzableServersRequest(inout w: json.Writer, v: ListAnalyzableServer
     w.end_object()
 }
 
-fn jd_AnalyzableServerSummary(d: json.Doc, id: u32) -> AnalyzableServerSummary {
+private fn jd_AnalyzableServerSummary(d: json.Doc, id: u32) -> AnalyzableServerSummary {
     AnalyzableServerSummary(
         match codec.member(d, id, "hostname") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ipAddress") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1750,7 +1750,7 @@ fn jd_AnalyzableServerSummary(d: json.Doc, id: u32) -> AnalyzableServerSummary {
     )
 }
 
-fn jd_CAnalyzableServerSummaryList(d: json.Doc, id: u32) -> List[AnalyzableServerSummary] {
+private fn jd_CAnalyzableServerSummaryList(d: json.Doc, id: u32) -> List[AnalyzableServerSummary] {
     let mut out: List[AnalyzableServerSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1759,14 +1759,14 @@ fn jd_CAnalyzableServerSummaryList(d: json.Doc, id: u32) -> List[AnalyzableServe
     out
 }
 
-fn jd_ListAnalyzableServersResponse(d: json.Doc, id: u32) -> ListAnalyzableServersResponse {
+private fn jd_ListAnalyzableServersResponse(d: json.Doc, id: u32) -> ListAnalyzableServersResponse {
     ListAnalyzableServersResponse(
         match codec.member(d, id, "analyzableServers") { Some(n) => Some(jd_CAnalyzableServerSummaryList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_Group(inout w: json.Writer, v: Group) {
+private fn js_Group(inout w: json.Writer, v: Group) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1785,7 +1785,7 @@ fn js_Group(inout w: json.Writer, v: Group) {
     w.end_object()
 }
 
-fn js_CGroupIds(inout w: json.Writer, v: List[Group]) {
+private fn js_CGroupIds(inout w: json.Writer, v: List[Group]) {
     w.begin_array()
     for x in v {
         js_Group(inout w, x)
@@ -1793,7 +1793,7 @@ fn js_CGroupIds(inout w: json.Writer, v: List[Group]) {
     w.end_array()
 }
 
-fn js_ListApplicationComponentsRequest(inout w: json.Writer, v: ListApplicationComponentsRequest) {
+private fn js_ListApplicationComponentsRequest(inout w: json.Writer, v: ListApplicationComponentsRequest) {
     w.begin_object()
     match v.application_component_criteria {
         Some(x) => {
@@ -1840,7 +1840,7 @@ fn js_ListApplicationComponentsRequest(inout w: json.Writer, v: ListApplicationC
     w.end_object()
 }
 
-fn jd_CApplicationComponentDetails(d: json.Doc, id: u32) -> List[ApplicationComponentDetail] {
+private fn jd_CApplicationComponentDetails(d: json.Doc, id: u32) -> List[ApplicationComponentDetail] {
     let mut out: List[ApplicationComponentDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1849,26 +1849,26 @@ fn jd_CApplicationComponentDetails(d: json.Doc, id: u32) -> List[ApplicationComp
     out
 }
 
-fn jd_ListApplicationComponentsResponse(d: json.Doc, id: u32) -> ListApplicationComponentsResponse {
+private fn jd_ListApplicationComponentsResponse(d: json.Doc, id: u32) -> ListApplicationComponentsResponse {
     ListApplicationComponentsResponse(
         match codec.member(d, id, "applicationComponentInfos") { Some(n) => Some(jd_CApplicationComponentDetails(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListCollectorsRequest(inout w: json.Writer, v: ListCollectorsRequest) {
+private fn js_ListCollectorsRequest(inout w: json.Writer, v: ListCollectorsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_VcenterBasedRemoteInfo(d: json.Doc, id: u32) -> VcenterBasedRemoteInfo {
+private fn jd_VcenterBasedRemoteInfo(d: json.Doc, id: u32) -> VcenterBasedRemoteInfo {
     VcenterBasedRemoteInfo(
         match codec.member(d, id, "vcenterConfigurationTimeStamp") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "osType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CVcenterBasedRemoteInfoList(d: json.Doc, id: u32) -> List[VcenterBasedRemoteInfo] {
+private fn jd_CVcenterBasedRemoteInfoList(d: json.Doc, id: u32) -> List[VcenterBasedRemoteInfo] {
     let mut out: List[VcenterBasedRemoteInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1877,7 +1877,7 @@ fn jd_CVcenterBasedRemoteInfoList(d: json.Doc, id: u32) -> List[VcenterBasedRemo
     out
 }
 
-fn jd_IPAddressBasedRemoteInfo(d: json.Doc, id: u32) -> IPAddressBasedRemoteInfo {
+private fn jd_IPAddressBasedRemoteInfo(d: json.Doc, id: u32) -> IPAddressBasedRemoteInfo {
     IPAddressBasedRemoteInfo(
         match codec.member(d, id, "ipAddressConfigurationTimeStamp") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "authType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1885,7 +1885,7 @@ fn jd_IPAddressBasedRemoteInfo(d: json.Doc, id: u32) -> IPAddressBasedRemoteInfo
     )
 }
 
-fn jd_CIPAddressBasedRemoteInfoList(d: json.Doc, id: u32) -> List[IPAddressBasedRemoteInfo] {
+private fn jd_CIPAddressBasedRemoteInfoList(d: json.Doc, id: u32) -> List[IPAddressBasedRemoteInfo] {
     let mut out: List[IPAddressBasedRemoteInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1894,14 +1894,14 @@ fn jd_CIPAddressBasedRemoteInfoList(d: json.Doc, id: u32) -> List[IPAddressBased
     out
 }
 
-fn jd_VersionControlInfo(d: json.Doc, id: u32) -> VersionControlInfo {
+private fn jd_VersionControlInfo(d: json.Doc, id: u32) -> VersionControlInfo {
     VersionControlInfo(
         match codec.member(d, id, "versionControlType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "versionControlConfigurationTimeStamp") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CVersionControlInfoList(d: json.Doc, id: u32) -> List[VersionControlInfo] {
+private fn jd_CVersionControlInfoList(d: json.Doc, id: u32) -> List[VersionControlInfo] {
     let mut out: List[VersionControlInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1910,14 +1910,14 @@ fn jd_CVersionControlInfoList(d: json.Doc, id: u32) -> List[VersionControlInfo] 
     out
 }
 
-fn jd_PipelineInfo(d: json.Doc, id: u32) -> PipelineInfo {
+private fn jd_PipelineInfo(d: json.Doc, id: u32) -> PipelineInfo {
     PipelineInfo(
         match codec.member(d, id, "pipelineType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "pipelineConfigurationTimeStamp") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CPipelineInfoList(d: json.Doc, id: u32) -> List[PipelineInfo] {
+private fn jd_CPipelineInfoList(d: json.Doc, id: u32) -> List[PipelineInfo] {
     let mut out: List[PipelineInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1926,13 +1926,13 @@ fn jd_CPipelineInfoList(d: json.Doc, id: u32) -> List[PipelineInfo] {
     out
 }
 
-fn jd_RemoteSourceCodeAnalysisServerInfo(d: json.Doc, id: u32) -> RemoteSourceCodeAnalysisServerInfo {
+private fn jd_RemoteSourceCodeAnalysisServerInfo(d: json.Doc, id: u32) -> RemoteSourceCodeAnalysisServerInfo {
     RemoteSourceCodeAnalysisServerInfo(
         match codec.member(d, id, "remoteSourceCodeAnalysisServerConfigurationTimestamp") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ConfigurationSummary(d: json.Doc, id: u32) -> ConfigurationSummary {
+private fn jd_ConfigurationSummary(d: json.Doc, id: u32) -> ConfigurationSummary {
     ConfigurationSummary(
         match codec.member(d, id, "vcenterBasedRemoteInfoList") { Some(n) => Some(jd_CVcenterBasedRemoteInfoList(d, n)), None => None },
         match codec.member(d, id, "ipAddressBasedRemoteInfoList") { Some(n) => Some(jd_CIPAddressBasedRemoteInfoList(d, n)), None => None },
@@ -1942,7 +1942,7 @@ fn jd_ConfigurationSummary(d: json.Doc, id: u32) -> ConfigurationSummary {
     )
 }
 
-fn jd_Collector(d: json.Doc, id: u32) -> Collector {
+private fn jd_Collector(d: json.Doc, id: u32) -> Collector {
     Collector(
         match codec.member(d, id, "collectorId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ipAddress") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1955,7 +1955,7 @@ fn jd_Collector(d: json.Doc, id: u32) -> Collector {
     )
 }
 
-fn jd_CCollectors(d: json.Doc, id: u32) -> List[Collector] {
+private fn jd_CCollectors(d: json.Doc, id: u32) -> List[Collector] {
     let mut out: List[Collector] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1964,19 +1964,19 @@ fn jd_CCollectors(d: json.Doc, id: u32) -> List[Collector] {
     out
 }
 
-fn jd_ListCollectorsResponse(d: json.Doc, id: u32) -> ListCollectorsResponse {
+private fn jd_ListCollectorsResponse(d: json.Doc, id: u32) -> ListCollectorsResponse {
     ListCollectorsResponse(
         match codec.member(d, id, "Collectors") { Some(n) => Some(jd_CCollectors(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListImportFileTaskRequest(inout w: json.Writer, v: ListImportFileTaskRequest) {
+private fn js_ListImportFileTaskRequest(inout w: json.Writer, v: ListImportFileTaskRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ImportFileTaskInformation(d: json.Doc, id: u32) -> ImportFileTaskInformation {
+private fn jd_ImportFileTaskInformation(d: json.Doc, id: u32) -> ImportFileTaskInformation {
     ImportFileTaskInformation(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1992,7 +1992,7 @@ fn jd_ImportFileTaskInformation(d: json.Doc, id: u32) -> ImportFileTaskInformati
     )
 }
 
-fn jd_CListImportFileTaskInformation(d: json.Doc, id: u32) -> List[ImportFileTaskInformation] {
+private fn jd_CListImportFileTaskInformation(d: json.Doc, id: u32) -> List[ImportFileTaskInformation] {
     let mut out: List[ImportFileTaskInformation] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2001,14 +2001,14 @@ fn jd_CListImportFileTaskInformation(d: json.Doc, id: u32) -> List[ImportFileTas
     out
 }
 
-fn jd_ListImportFileTaskResponse(d: json.Doc, id: u32) -> ListImportFileTaskResponse {
+private fn jd_ListImportFileTaskResponse(d: json.Doc, id: u32) -> ListImportFileTaskResponse {
     ListImportFileTaskResponse(
         match codec.member(d, id, "taskInfos") { Some(n) => Some(jd_CListImportFileTaskInformation(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListServersRequest(inout w: json.Writer, v: ListServersRequest) {
+private fn js_ListServersRequest(inout w: json.Writer, v: ListServersRequest) {
     w.begin_object()
     match v.server_criteria {
         Some(x) => {
@@ -2055,7 +2055,7 @@ fn js_ListServersRequest(inout w: json.Writer, v: ListServersRequest) {
     w.end_object()
 }
 
-fn jd_CServerDetails(d: json.Doc, id: u32) -> List[ServerDetail] {
+private fn jd_CServerDetails(d: json.Doc, id: u32) -> List[ServerDetail] {
     let mut out: List[ServerDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2064,14 +2064,14 @@ fn jd_CServerDetails(d: json.Doc, id: u32) -> List[ServerDetail] {
     out
 }
 
-fn jd_ListServersResponse(d: json.Doc, id: u32) -> ListServersResponse {
+private fn jd_ListServersResponse(d: json.Doc, id: u32) -> ListServersResponse {
     ListServersResponse(
         match codec.member(d, id, "serverInfos") { Some(n) => Some(jd_CServerDetails(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PutPortfolioPreferencesRequest(inout w: json.Writer, v: PutPortfolioPreferencesRequest) {
+private fn js_PutPortfolioPreferencesRequest(inout w: json.Writer, v: PutPortfolioPreferencesRequest) {
     w.begin_object()
     match v.prioritize_business_goals {
         Some(x) => {
@@ -2104,13 +2104,13 @@ fn js_PutPortfolioPreferencesRequest(inout w: json.Writer, v: PutPortfolioPrefer
     w.end_object()
 }
 
-fn jd_PutPortfolioPreferencesResponse(d: json.Doc, id: u32) -> PutPortfolioPreferencesResponse {
+private fn jd_PutPortfolioPreferencesResponse(d: json.Doc, id: u32) -> PutPortfolioPreferencesResponse {
     PutPortfolioPreferencesResponse(
         false
     )
 }
 
-fn js_StartAssessmentRequest(inout w: json.Writer, v: StartAssessmentRequest) {
+private fn js_StartAssessmentRequest(inout w: json.Writer, v: StartAssessmentRequest) {
     w.begin_object()
     match v.s3bucket_for_analysis_data {
         Some(x) => {
@@ -2143,13 +2143,13 @@ fn js_StartAssessmentRequest(inout w: json.Writer, v: StartAssessmentRequest) {
     w.end_object()
 }
 
-fn jd_StartAssessmentResponse(d: json.Doc, id: u32) -> StartAssessmentResponse {
+private fn jd_StartAssessmentResponse(d: json.Doc, id: u32) -> StartAssessmentResponse {
     StartAssessmentResponse(
         match codec.member(d, id, "assessmentId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_StartImportFileTaskRequest(inout w: json.Writer, v: StartImportFileTaskRequest) {
+private fn js_StartImportFileTaskRequest(inout w: json.Writer, v: StartImportFileTaskRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -2181,13 +2181,13 @@ fn js_StartImportFileTaskRequest(inout w: json.Writer, v: StartImportFileTaskReq
     w.end_object()
 }
 
-fn jd_StartImportFileTaskResponse(d: json.Doc, id: u32) -> StartImportFileTaskResponse {
+private fn jd_StartImportFileTaskResponse(d: json.Doc, id: u32) -> StartImportFileTaskResponse {
     StartImportFileTaskResponse(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_StartRecommendationReportGenerationRequest(inout w: json.Writer, v: StartRecommendationReportGenerationRequest) {
+private fn js_StartRecommendationReportGenerationRequest(inout w: json.Writer, v: StartRecommendationReportGenerationRequest) {
     w.begin_object()
     match v.output_format {
         Some(x) => {
@@ -2206,26 +2206,26 @@ fn js_StartRecommendationReportGenerationRequest(inout w: json.Writer, v: StartR
     w.end_object()
 }
 
-fn jd_StartRecommendationReportGenerationResponse(d: json.Doc, id: u32) -> StartRecommendationReportGenerationResponse {
+private fn jd_StartRecommendationReportGenerationResponse(d: json.Doc, id: u32) -> StartRecommendationReportGenerationResponse {
     StartRecommendationReportGenerationResponse(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_StopAssessmentRequest(inout w: json.Writer, v: StopAssessmentRequest) {
+private fn js_StopAssessmentRequest(inout w: json.Writer, v: StopAssessmentRequest) {
     w.begin_object()
     w.key(sys.lit("assessmentId"))
     w.string(v.assessment_id.bytes())
     w.end_object()
 }
 
-fn jd_StopAssessmentResponse(d: json.Doc, id: u32) -> StopAssessmentResponse {
+private fn jd_StopAssessmentResponse(d: json.Doc, id: u32) -> StopAssessmentResponse {
     StopAssessmentResponse(
         false
     )
 }
 
-fn js_StrategyOption(inout w: json.Writer, v: StrategyOption) {
+private fn js_StrategyOption(inout w: json.Writer, v: StrategyOption) {
     w.begin_object()
     match v.strategy {
         Some(x) => {
@@ -2258,7 +2258,7 @@ fn js_StrategyOption(inout w: json.Writer, v: StrategyOption) {
     w.end_object()
 }
 
-fn js_SourceCode(inout w: json.Writer, v: SourceCode) {
+private fn js_SourceCode(inout w: json.Writer, v: SourceCode) {
     w.begin_object()
     match v.version_control {
         Some(x) => {
@@ -2291,7 +2291,7 @@ fn js_SourceCode(inout w: json.Writer, v: SourceCode) {
     w.end_object()
 }
 
-fn js_CSourceCodeList(inout w: json.Writer, v: List[SourceCode]) {
+private fn js_CSourceCodeList(inout w: json.Writer, v: List[SourceCode]) {
     w.begin_array()
     for x in v {
         js_SourceCode(inout w, x)
@@ -2299,7 +2299,7 @@ fn js_CSourceCodeList(inout w: json.Writer, v: List[SourceCode]) {
     w.end_array()
 }
 
-fn js_UpdateApplicationComponentConfigRequest(inout w: json.Writer, v: UpdateApplicationComponentConfigRequest) {
+private fn js_UpdateApplicationComponentConfigRequest(inout w: json.Writer, v: UpdateApplicationComponentConfigRequest) {
     w.begin_object()
     w.key(sys.lit("applicationComponentId"))
     w.string(v.application_component_id.bytes())
@@ -2348,13 +2348,13 @@ fn js_UpdateApplicationComponentConfigRequest(inout w: json.Writer, v: UpdateApp
     w.end_object()
 }
 
-fn jd_UpdateApplicationComponentConfigResponse(d: json.Doc, id: u32) -> UpdateApplicationComponentConfigResponse {
+private fn jd_UpdateApplicationComponentConfigResponse(d: json.Doc, id: u32) -> UpdateApplicationComponentConfigResponse {
     UpdateApplicationComponentConfigResponse(
         false
     )
 }
 
-fn js_UpdateServerConfigRequest(inout w: json.Writer, v: UpdateServerConfigRequest) {
+private fn js_UpdateServerConfigRequest(inout w: json.Writer, v: UpdateServerConfigRequest) {
     w.begin_object()
     w.key(sys.lit("serverId"))
     w.string(v.server_id.bytes())
@@ -2368,14 +2368,14 @@ fn js_UpdateServerConfigRequest(inout w: json.Writer, v: UpdateServerConfigReque
     w.end_object()
 }
 
-fn jd_UpdateServerConfigResponse(d: json.Doc, id: u32) -> UpdateServerConfigResponse {
+private fn jd_UpdateServerConfigResponse(d: json.Doc, id: u32) -> UpdateServerConfigResponse {
     UpdateServerConfigResponse(
         false
     )
 }
 
 /// Retrieves details about an application component.
-pub fn get_application_component_details(c: Client, input: GetApplicationComponentDetailsRequest) -> Result[GetApplicationComponentDetailsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_application_component_details(c: Client, input: GetApplicationComponentDetailsRequest) -> Result[GetApplicationComponentDetailsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetApplicationComponentDetails")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2392,7 +2392,7 @@ pub fn get_application_component_details(c: Client, input: GetApplicationCompone
 }
 
 /// Retrieves a list of all the recommended strategies and tools for an application component running on a server.
-pub fn get_application_component_strategies(c: Client, input: GetApplicationComponentStrategiesRequest) -> Result[GetApplicationComponentStrategiesResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_application_component_strategies(c: Client, input: GetApplicationComponentStrategiesRequest) -> Result[GetApplicationComponentStrategiesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetApplicationComponentStrategies")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2409,7 +2409,7 @@ pub fn get_application_component_strategies(c: Client, input: GetApplicationComp
 }
 
 /// Retrieves the status of an on-going assessment.
-pub fn get_assessment(c: Client, input: GetAssessmentRequest) -> Result[GetAssessmentResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_assessment(c: Client, input: GetAssessmentRequest) -> Result[GetAssessmentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetAssessment")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2426,7 +2426,7 @@ pub fn get_assessment(c: Client, input: GetAssessmentRequest) -> Result[GetAsses
 }
 
 /// Retrieves the details about a specific import task.
-pub fn get_import_file_task(c: Client, input: GetImportFileTaskRequest) -> Result[GetImportFileTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_import_file_task(c: Client, input: GetImportFileTaskRequest) -> Result[GetImportFileTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetImportFileTask")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2443,7 +2443,7 @@ pub fn get_import_file_task(c: Client, input: GetImportFileTaskRequest) -> Resul
 }
 
 /// Retrieve the latest ID of a specific assessment task.
-pub fn get_latest_assessment_id(c: Client, input: GetLatestAssessmentIdRequest) -> Result[GetLatestAssessmentIdResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_latest_assessment_id(c: Client, input: GetLatestAssessmentIdRequest) -> Result[GetLatestAssessmentIdResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetLatestAssessmentId")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2459,7 +2459,7 @@ pub fn get_latest_assessment_id(c: Client, input: GetLatestAssessmentIdRequest) 
 }
 
 /// Retrieves your migration and modernization preferences.
-pub fn get_portfolio_preferences(c: Client, input: GetPortfolioPreferencesRequest) -> Result[GetPortfolioPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_portfolio_preferences(c: Client, input: GetPortfolioPreferencesRequest) -> Result[GetPortfolioPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPortfolioPreferences")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2475,7 +2475,7 @@ pub fn get_portfolio_preferences(c: Client, input: GetPortfolioPreferencesReques
 }
 
 /// Retrieves overall summary including the number of servers to rehost and the overall number of anti-patterns.
-pub fn get_portfolio_summary(c: Client, input: GetPortfolioSummaryRequest) -> Result[GetPortfolioSummaryResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_portfolio_summary(c: Client, input: GetPortfolioSummaryRequest) -> Result[GetPortfolioSummaryResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPortfolioSummary")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2491,7 +2491,7 @@ pub fn get_portfolio_summary(c: Client, input: GetPortfolioSummaryRequest) -> Re
 }
 
 /// Retrieves detailed information about the specified recommendation report.
-pub fn get_recommendation_report_details(c: Client, input: GetRecommendationReportDetailsRequest) -> Result[GetRecommendationReportDetailsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_recommendation_report_details(c: Client, input: GetRecommendationReportDetailsRequest) -> Result[GetRecommendationReportDetailsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRecommendationReportDetails")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2508,7 +2508,7 @@ pub fn get_recommendation_report_details(c: Client, input: GetRecommendationRepo
 }
 
 /// Retrieves detailed information about a specified server.
-pub fn get_server_details(c: Client, input: GetServerDetailsRequest) -> Result[GetServerDetailsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_server_details(c: Client, input: GetServerDetailsRequest) -> Result[GetServerDetailsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetServerDetails")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2533,7 +2533,7 @@ pub fn get_server_details(c: Client, input: GetServerDetailsRequest) -> Result[G
 }
 
 /// Every page of `get_server_details`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn get_server_details_pages(c: Client, input: GetServerDetailsRequest, max_pages: usize) -> Result[List[GetServerDetailsResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_server_details_pages(c: Client, input: GetServerDetailsRequest, max_pages: usize) -> Result[List[GetServerDetailsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetServerDetailsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2556,7 +2556,7 @@ pub fn get_server_details_pages(c: Client, input: GetServerDetailsRequest, max_p
 }
 
 /// Retrieves recommended strategies and tools for the specified server.
-pub fn get_server_strategies(c: Client, input: GetServerStrategiesRequest) -> Result[GetServerStrategiesResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_server_strategies(c: Client, input: GetServerStrategiesRequest) -> Result[GetServerStrategiesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetServerStrategies")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2573,7 +2573,7 @@ pub fn get_server_strategies(c: Client, input: GetServerStrategiesRequest) -> Re
 }
 
 /// Retrieves a list of all the servers fetched from customer vCenter using Strategy Recommendation Collector.
-pub fn list_analyzable_servers(c: Client, input: ListAnalyzableServersRequest) -> Result[ListAnalyzableServersResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_analyzable_servers(c: Client, input: ListAnalyzableServersRequest) -> Result[ListAnalyzableServersResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListAnalyzableServers")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2593,7 +2593,7 @@ pub fn list_analyzable_servers(c: Client, input: ListAnalyzableServersRequest) -
 }
 
 /// Every page of `list_analyzable_servers`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_analyzable_servers_pages(c: Client, input: ListAnalyzableServersRequest, max_pages: usize) -> Result[List[ListAnalyzableServersResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_analyzable_servers_pages(c: Client, input: ListAnalyzableServersRequest, max_pages: usize) -> Result[List[ListAnalyzableServersResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListAnalyzableServersResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2616,7 +2616,7 @@ pub fn list_analyzable_servers_pages(c: Client, input: ListAnalyzableServersRequ
 }
 
 /// Retrieves a list of all the application components (processes).
-pub fn list_application_components(c: Client, input: ListApplicationComponentsRequest) -> Result[ListApplicationComponentsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_application_components(c: Client, input: ListApplicationComponentsRequest) -> Result[ListApplicationComponentsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListApplicationComponents")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2636,7 +2636,7 @@ pub fn list_application_components(c: Client, input: ListApplicationComponentsRe
 }
 
 /// Every page of `list_application_components`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_application_components_pages(c: Client, input: ListApplicationComponentsRequest, max_pages: usize) -> Result[List[ListApplicationComponentsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_application_components_pages(c: Client, input: ListApplicationComponentsRequest, max_pages: usize) -> Result[List[ListApplicationComponentsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListApplicationComponentsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2659,7 +2659,7 @@ pub fn list_application_components_pages(c: Client, input: ListApplicationCompon
 }
 
 /// Retrieves a list of all the installed collectors.
-pub fn list_collectors(c: Client, input: ListCollectorsRequest) -> Result[ListCollectorsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_collectors(c: Client, input: ListCollectorsRequest) -> Result[ListCollectorsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCollectors")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2683,7 +2683,7 @@ pub fn list_collectors(c: Client, input: ListCollectorsRequest) -> Result[ListCo
 }
 
 /// Every page of `list_collectors`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_collectors_pages(c: Client, input: ListCollectorsRequest, max_pages: usize) -> Result[List[ListCollectorsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_collectors_pages(c: Client, input: ListCollectorsRequest, max_pages: usize) -> Result[List[ListCollectorsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCollectorsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2706,7 +2706,7 @@ pub fn list_collectors_pages(c: Client, input: ListCollectorsRequest, max_pages:
 }
 
 /// Retrieves a list of all the imports performed.
-pub fn list_import_file_task(c: Client, input: ListImportFileTaskRequest) -> Result[ListImportFileTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_import_file_task(c: Client, input: ListImportFileTaskRequest) -> Result[ListImportFileTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListImportFileTask")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2730,7 +2730,7 @@ pub fn list_import_file_task(c: Client, input: ListImportFileTaskRequest) -> Res
 }
 
 /// Every page of `list_import_file_task`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_import_file_task_pages(c: Client, input: ListImportFileTaskRequest, max_pages: usize) -> Result[List[ListImportFileTaskResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_import_file_task_pages(c: Client, input: ListImportFileTaskRequest, max_pages: usize) -> Result[List[ListImportFileTaskResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListImportFileTaskResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2753,7 +2753,7 @@ pub fn list_import_file_task_pages(c: Client, input: ListImportFileTaskRequest, 
 }
 
 /// Returns a list of all the servers.
-pub fn list_servers(c: Client, input: ListServersRequest) -> Result[ListServersResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_servers(c: Client, input: ListServersRequest) -> Result[ListServersResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListServers")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2773,7 +2773,7 @@ pub fn list_servers(c: Client, input: ListServersRequest) -> Result[ListServersR
 }
 
 /// Every page of `list_servers`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_servers_pages(c: Client, input: ListServersRequest, max_pages: usize) -> Result[List[ListServersResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_servers_pages(c: Client, input: ListServersRequest, max_pages: usize) -> Result[List[ListServersResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListServersResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2796,7 +2796,7 @@ pub fn list_servers_pages(c: Client, input: ListServersRequest, max_pages: usize
 }
 
 /// Saves the specified migration and modernization preferences.
-pub fn put_portfolio_preferences(c: Client, input: PutPortfolioPreferencesRequest) -> Result[PutPortfolioPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_portfolio_preferences(c: Client, input: PutPortfolioPreferencesRequest) -> Result[PutPortfolioPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutPortfolioPreferences")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2812,7 +2812,7 @@ pub fn put_portfolio_preferences(c: Client, input: PutPortfolioPreferencesReques
 }
 
 /// Starts the assessment of an on-premises environment.
-pub fn start_assessment(c: Client, input: StartAssessmentRequest) -> Result[StartAssessmentResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_assessment(c: Client, input: StartAssessmentRequest) -> Result[StartAssessmentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartAssessment")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2832,7 +2832,7 @@ pub fn start_assessment(c: Client, input: StartAssessmentRequest) -> Result[Star
 }
 
 /// Starts a file import.
-pub fn start_import_file_task(c: Client, input: StartImportFileTaskRequest) -> Result[StartImportFileTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_import_file_task(c: Client, input: StartImportFileTaskRequest) -> Result[StartImportFileTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartImportFileTask")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2852,7 +2852,7 @@ pub fn start_import_file_task(c: Client, input: StartImportFileTaskRequest) -> R
 }
 
 /// Starts generating a recommendation report.
-pub fn start_recommendation_report_generation(c: Client, input: StartRecommendationReportGenerationRequest) -> Result[StartRecommendationReportGenerationResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_recommendation_report_generation(c: Client, input: StartRecommendationReportGenerationRequest) -> Result[StartRecommendationReportGenerationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartRecommendationReportGeneration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2872,7 +2872,7 @@ pub fn start_recommendation_report_generation(c: Client, input: StartRecommendat
 }
 
 /// Stops the assessment of an on-premises environment.
-pub fn stop_assessment(c: Client, input: StopAssessmentRequest) -> Result[StopAssessmentResponse, client.Error] uses net, io, clock, threads, fs {
+fn stop_assessment(c: Client, input: StopAssessmentRequest) -> Result[StopAssessmentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StopAssessment")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2888,7 +2888,7 @@ pub fn stop_assessment(c: Client, input: StopAssessmentRequest) -> Result[StopAs
 }
 
 /// Updates the configuration of an application component.
-pub fn update_application_component_config(c: Client, input: UpdateApplicationComponentConfigRequest) -> Result[UpdateApplicationComponentConfigResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_application_component_config(c: Client, input: UpdateApplicationComponentConfigRequest) -> Result[UpdateApplicationComponentConfigResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateApplicationComponentConfig")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2904,7 +2904,7 @@ pub fn update_application_component_config(c: Client, input: UpdateApplicationCo
 }
 
 /// Updates the configuration of the specified server.
-pub fn update_server_config(c: Client, input: UpdateServerConfigRequest) -> Result[UpdateServerConfigResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_server_config(c: Client, input: UpdateServerConfigRequest) -> Result[UpdateServerConfigResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateServerConfig")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2919,4 +2919,4 @@ pub fn update_server_config(c: Client, input: UpdateServerConfigRequest) -> Resu
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://migrationhub-strategy-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://migrationhub-strategy-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://migrationhub-strategy.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://migrationhub-strategy.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://migrationhub-strategy-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://migrationhub-strategy-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://migrationhub-strategy.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://migrationhub-strategy.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

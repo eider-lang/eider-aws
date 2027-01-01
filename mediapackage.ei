@@ -15,457 +15,457 @@ import aws.client as runtime
 import aws.partitions
 
 /// A MediaPackage client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("MediaPackage"), String.from("mediapackage"), client.RestJson1, String.from("2017-10-12"), rules, String.from("MediaPackage"), false)))
 }
 
 /// Configure egress access logging.
-pub type EgressAccessLogs = { log_group_name: Option[String] }
+type EgressAccessLogs = { log_group_name: Option[String] }
 
 /// Configure ingress access logging.
-pub type IngressAccessLogs = { log_group_name: Option[String] }
+type IngressAccessLogs = { log_group_name: Option[String] }
 
 /// the option to configure log subscription.
-pub type ConfigureLogsRequest = { egress_access_logs: Option[EgressAccessLogs], id: String, ingress_access_logs: Option[IngressAccessLogs] }
+type ConfigureLogsRequest = { egress_access_logs: Option[EgressAccessLogs], id: String, ingress_access_logs: Option[IngressAccessLogs] }
 
 /// An endpoint for ingesting source content for a Channel.
-pub type IngestEndpoint = { id: Option[String], password: Option[String], url: Option[String], username: Option[String] }
+type IngestEndpoint = { id: Option[String], password: Option[String], url: Option[String], username: Option[String] }
 
 /// An HTTP Live Streaming (HLS) ingest resource configuration.
-pub type HlsIngest = { ingest_endpoints: Option[List[IngestEndpoint]] }
+type HlsIngest = { ingest_endpoints: Option[List[IngestEndpoint]] }
 
-pub type ConfigureLogsResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
+type ConfigureLogsResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
 
 /// A new Channel configuration.
-pub type CreateChannelRequest = { description: Option[String], id: String, tags: Option[Map[String, String]] }
+type CreateChannelRequest = { description: Option[String], id: String, tags: Option[Map[String, String]] }
 
-pub type CreateChannelResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
+type CreateChannelResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
 
 /// Configuration parameters for where in an S3 bucket to place the harvested content
-pub type S3Destination = { bucket_name: String, manifest_key: String, role_arn: String }
+type S3Destination = { bucket_name: String, manifest_key: String, role_arn: String }
 
 /// Configuration parameters used to create a new HarvestJob.
-pub type CreateHarvestJobRequest = { end_time: String, id: String, origin_endpoint_id: String, s3_destination: S3Destination, start_time: String }
+type CreateHarvestJobRequest = { end_time: String, id: String, origin_endpoint_id: String, s3_destination: S3Destination, start_time: String }
 
-pub type CreateHarvestJobResponse = { arn: Option[String], channel_id: Option[String], created_at: Option[String], end_time: Option[String], id: Option[String], origin_endpoint_id: Option[String], s3_destination: Option[S3Destination], start_time: Option[String], status: Option[String] }
+type CreateHarvestJobResponse = { arn: Option[String], channel_id: Option[String], created_at: Option[String], end_time: Option[String], id: Option[String], origin_endpoint_id: Option[String], s3_destination: Option[S3Destination], start_time: Option[String], status: Option[String] }
 
 /// CDN Authorization credentials
-pub type Authorization = { cdn_identifier_secret: String, secrets_role_arn: String }
+type Authorization = { cdn_identifier_secret: String, secrets_role_arn: String }
 
 /// Use encryptionContractConfiguration to configure one or more content encryption keys for your endpoints that use SPEKE 2.0.
-pub type EncryptionContractConfiguration = { preset_speke20_audio: String, preset_speke20_video: String }
+type EncryptionContractConfiguration = { preset_speke20_audio: String, preset_speke20_video: String }
 
 /// A configuration for accessing an external Secure Packager and Encoder Key Exchange (SPEKE) service that will provide encryption keys.
-pub type SpekeKeyProvider = { certificate_arn: Option[String], encryption_contract_configuration: Option[EncryptionContractConfiguration], resource_id: String, role_arn: String, system_ids: List[String], url: String }
+type SpekeKeyProvider = { certificate_arn: Option[String], encryption_contract_configuration: Option[EncryptionContractConfiguration], resource_id: String, role_arn: String, system_ids: List[String], url: String }
 
 /// A Common Media Application Format (CMAF) encryption configuration.
-pub type CmafEncryption = { constant_initialization_vector: Option[String], encryption_method: Option[String], key_rotation_interval_seconds: Option[i32], speke_key_provider: SpekeKeyProvider }
+type CmafEncryption = { constant_initialization_vector: Option[String], encryption_method: Option[String], key_rotation_interval_seconds: Option[i32], speke_key_provider: SpekeKeyProvider }
 
 /// A HTTP Live Streaming (HLS) manifest configuration.
-pub type HlsManifestCreateOrUpdateParameters = { ad_markers: Option[String], ad_triggers: Option[List[String]], ads_on_delivery_restrictions: Option[String], id: String, include_iframe_only_stream: Option[bool], manifest_name: Option[String], playlist_type: Option[String], playlist_window_seconds: Option[i32], program_date_time_interval_seconds: Option[i32] }
+type HlsManifestCreateOrUpdateParameters = { ad_markers: Option[String], ad_triggers: Option[List[String]], ads_on_delivery_restrictions: Option[String], id: String, include_iframe_only_stream: Option[bool], manifest_name: Option[String], playlist_type: Option[String], playlist_window_seconds: Option[i32], program_date_time_interval_seconds: Option[i32] }
 
 /// A StreamSelection configuration.
-pub type StreamSelection = { max_video_bits_per_second: Option[i32], min_video_bits_per_second: Option[i32], stream_order: Option[String] }
+type StreamSelection = { max_video_bits_per_second: Option[i32], min_video_bits_per_second: Option[i32], stream_order: Option[String] }
 
 /// A Common Media Application Format (CMAF) packaging configuration.
-pub type CmafPackageCreateOrUpdateParameters = { encryption: Option[CmafEncryption], hls_manifests: Option[List[HlsManifestCreateOrUpdateParameters]], segment_duration_seconds: Option[i32], segment_prefix: Option[String], stream_selection: Option[StreamSelection] }
+type CmafPackageCreateOrUpdateParameters = { encryption: Option[CmafEncryption], hls_manifests: Option[List[HlsManifestCreateOrUpdateParameters]], segment_duration_seconds: Option[i32], segment_prefix: Option[String], stream_selection: Option[StreamSelection] }
 
 /// A Dynamic Adaptive Streaming over HTTP (DASH) encryption configuration.
-pub type DashEncryption = { key_rotation_interval_seconds: Option[i32], speke_key_provider: SpekeKeyProvider }
+type DashEncryption = { key_rotation_interval_seconds: Option[i32], speke_key_provider: SpekeKeyProvider }
 
 /// A Dynamic Adaptive Streaming over HTTP (DASH) packaging configuration.
-pub type DashPackage = { ad_triggers: Option[List[String]], ads_on_delivery_restrictions: Option[String], encryption: Option[DashEncryption], include_iframe_only_stream: Option[bool], manifest_layout: Option[String], manifest_window_seconds: Option[i32], min_buffer_time_seconds: Option[i32], min_update_period_seconds: Option[i32], period_triggers: Option[List[String]], profile: Option[String], segment_duration_seconds: Option[i32], segment_template_format: Option[String], stream_selection: Option[StreamSelection], suggested_presentation_delay_seconds: Option[i32], utc_timing: Option[String], utc_timing_uri: Option[String] }
+type DashPackage = { ad_triggers: Option[List[String]], ads_on_delivery_restrictions: Option[String], encryption: Option[DashEncryption], include_iframe_only_stream: Option[bool], manifest_layout: Option[String], manifest_window_seconds: Option[i32], min_buffer_time_seconds: Option[i32], min_update_period_seconds: Option[i32], period_triggers: Option[List[String]], profile: Option[String], segment_duration_seconds: Option[i32], segment_template_format: Option[String], stream_selection: Option[StreamSelection], suggested_presentation_delay_seconds: Option[i32], utc_timing: Option[String], utc_timing_uri: Option[String] }
 
 /// An HTTP Live Streaming (HLS) encryption configuration.
-pub type HlsEncryption = { constant_initialization_vector: Option[String], encryption_method: Option[String], key_rotation_interval_seconds: Option[i32], repeat_ext_x_key: Option[bool], speke_key_provider: SpekeKeyProvider }
+type HlsEncryption = { constant_initialization_vector: Option[String], encryption_method: Option[String], key_rotation_interval_seconds: Option[i32], repeat_ext_x_key: Option[bool], speke_key_provider: SpekeKeyProvider }
 
 /// An HTTP Live Streaming (HLS) packaging configuration.
-pub type HlsPackage = { ad_markers: Option[String], ad_triggers: Option[List[String]], ads_on_delivery_restrictions: Option[String], encryption: Option[HlsEncryption], include_dvb_subtitles: Option[bool], include_iframe_only_stream: Option[bool], playlist_type: Option[String], playlist_window_seconds: Option[i32], program_date_time_interval_seconds: Option[i32], segment_duration_seconds: Option[i32], stream_selection: Option[StreamSelection], use_audio_rendition_group: Option[bool] }
+type HlsPackage = { ad_markers: Option[String], ad_triggers: Option[List[String]], ads_on_delivery_restrictions: Option[String], encryption: Option[HlsEncryption], include_dvb_subtitles: Option[bool], include_iframe_only_stream: Option[bool], playlist_type: Option[String], playlist_window_seconds: Option[i32], program_date_time_interval_seconds: Option[i32], segment_duration_seconds: Option[i32], stream_selection: Option[StreamSelection], use_audio_rendition_group: Option[bool] }
 
 /// A Microsoft Smooth Streaming (MSS) encryption configuration.
-pub type MssEncryption = { speke_key_provider: SpekeKeyProvider }
+type MssEncryption = { speke_key_provider: SpekeKeyProvider }
 
 /// A Microsoft Smooth Streaming (MSS) packaging configuration.
-pub type MssPackage = { encryption: Option[MssEncryption], manifest_window_seconds: Option[i32], segment_duration_seconds: Option[i32], stream_selection: Option[StreamSelection] }
+type MssPackage = { encryption: Option[MssEncryption], manifest_window_seconds: Option[i32], segment_duration_seconds: Option[i32], stream_selection: Option[StreamSelection] }
 
 /// Configuration parameters used to create a new OriginEndpoint.
-pub type CreateOriginEndpointRequest = { authorization: Option[Authorization], channel_id: String, cmaf_package: Option[CmafPackageCreateOrUpdateParameters], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: String, manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], whitelist: Option[List[String]] }
+type CreateOriginEndpointRequest = { authorization: Option[Authorization], channel_id: String, cmaf_package: Option[CmafPackageCreateOrUpdateParameters], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: String, manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], whitelist: Option[List[String]] }
 
 /// A HTTP Live Streaming (HLS) manifest configuration.
-pub type HlsManifest = { ad_markers: Option[String], id: String, include_iframe_only_stream: Option[bool], manifest_name: Option[String], playlist_type: Option[String], playlist_window_seconds: Option[i32], program_date_time_interval_seconds: Option[i32], url: Option[String], ad_triggers: Option[List[String]], ads_on_delivery_restrictions: Option[String] }
+type HlsManifest = { ad_markers: Option[String], id: String, include_iframe_only_stream: Option[bool], manifest_name: Option[String], playlist_type: Option[String], playlist_window_seconds: Option[i32], program_date_time_interval_seconds: Option[i32], url: Option[String], ad_triggers: Option[List[String]], ads_on_delivery_restrictions: Option[String] }
 
 /// A Common Media Application Format (CMAF) packaging configuration.
-pub type CmafPackage = { encryption: Option[CmafEncryption], hls_manifests: Option[List[HlsManifest]], segment_duration_seconds: Option[i32], segment_prefix: Option[String], stream_selection: Option[StreamSelection] }
+type CmafPackage = { encryption: Option[CmafEncryption], hls_manifests: Option[List[HlsManifest]], segment_duration_seconds: Option[i32], segment_prefix: Option[String], stream_selection: Option[StreamSelection] }
 
-pub type CreateOriginEndpointResponse = { arn: Option[String], authorization: Option[Authorization], channel_id: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: Option[String], manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], url: Option[String], whitelist: Option[List[String]] }
+type CreateOriginEndpointResponse = { arn: Option[String], authorization: Option[Authorization], channel_id: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: Option[String], manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], url: Option[String], whitelist: Option[List[String]] }
 
-pub type DeleteChannelRequest = { id: String }
+type DeleteChannelRequest = { id: String }
 
-pub type DeleteChannelResponse = { unused_: bool }
+type DeleteChannelResponse = { unused_: bool }
 
-pub type DeleteOriginEndpointRequest = { id: String }
+type DeleteOriginEndpointRequest = { id: String }
 
-pub type DeleteOriginEndpointResponse = { unused_: bool }
+type DeleteOriginEndpointResponse = { unused_: bool }
 
-pub type DescribeChannelRequest = { id: String }
+type DescribeChannelRequest = { id: String }
 
-pub type DescribeChannelResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
+type DescribeChannelResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
 
-pub type DescribeHarvestJobRequest = { id: String }
+type DescribeHarvestJobRequest = { id: String }
 
-pub type DescribeHarvestJobResponse = { arn: Option[String], channel_id: Option[String], created_at: Option[String], end_time: Option[String], id: Option[String], origin_endpoint_id: Option[String], s3_destination: Option[S3Destination], start_time: Option[String], status: Option[String] }
+type DescribeHarvestJobResponse = { arn: Option[String], channel_id: Option[String], created_at: Option[String], end_time: Option[String], id: Option[String], origin_endpoint_id: Option[String], s3_destination: Option[S3Destination], start_time: Option[String], status: Option[String] }
 
-pub type DescribeOriginEndpointRequest = { id: String }
+type DescribeOriginEndpointRequest = { id: String }
 
-pub type DescribeOriginEndpointResponse = { arn: Option[String], authorization: Option[Authorization], channel_id: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: Option[String], manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], url: Option[String], whitelist: Option[List[String]] }
+type DescribeOriginEndpointResponse = { arn: Option[String], authorization: Option[Authorization], channel_id: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: Option[String], manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], url: Option[String], whitelist: Option[List[String]] }
 
-pub type ListChannelsRequest = { max_results: Option[i32], next_token: Option[String] }
+type ListChannelsRequest = { max_results: Option[i32], next_token: Option[String] }
 
 /// A Channel resource configuration.
-pub type Channel = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
+type Channel = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
 
-pub type ListChannelsResponse = { channels: Option[List[Channel]], next_token: Option[String] }
+type ListChannelsResponse = { channels: Option[List[Channel]], next_token: Option[String] }
 
-pub type ListHarvestJobsRequest = { include_channel_id: Option[String], include_status: Option[String], max_results: Option[i32], next_token: Option[String] }
+type ListHarvestJobsRequest = { include_channel_id: Option[String], include_status: Option[String], max_results: Option[i32], next_token: Option[String] }
 
 /// A HarvestJob resource configuration
-pub type HarvestJob = { arn: Option[String], channel_id: Option[String], created_at: Option[String], end_time: Option[String], id: Option[String], origin_endpoint_id: Option[String], s3_destination: Option[S3Destination], start_time: Option[String], status: Option[String] }
+type HarvestJob = { arn: Option[String], channel_id: Option[String], created_at: Option[String], end_time: Option[String], id: Option[String], origin_endpoint_id: Option[String], s3_destination: Option[S3Destination], start_time: Option[String], status: Option[String] }
 
-pub type ListHarvestJobsResponse = { harvest_jobs: Option[List[HarvestJob]], next_token: Option[String] }
+type ListHarvestJobsResponse = { harvest_jobs: Option[List[HarvestJob]], next_token: Option[String] }
 
-pub type ListOriginEndpointsRequest = { channel_id: Option[String], max_results: Option[i32], next_token: Option[String] }
+type ListOriginEndpointsRequest = { channel_id: Option[String], max_results: Option[i32], next_token: Option[String] }
 
 /// An OriginEndpoint resource configuration.
-pub type OriginEndpoint = { arn: Option[String], authorization: Option[Authorization], channel_id: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: Option[String], manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], url: Option[String], whitelist: Option[List[String]] }
+type OriginEndpoint = { arn: Option[String], authorization: Option[Authorization], channel_id: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: Option[String], manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], url: Option[String], whitelist: Option[List[String]] }
 
-pub type ListOriginEndpointsResponse = { next_token: Option[String], origin_endpoints: Option[List[OriginEndpoint]] }
+type ListOriginEndpointsResponse = { next_token: Option[String], origin_endpoints: Option[List[OriginEndpoint]] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type RotateChannelCredentialsRequest = { id: String }
+type RotateChannelCredentialsRequest = { id: String }
 
-pub type RotateChannelCredentialsResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
+type RotateChannelCredentialsResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
 
-pub type RotateIngestEndpointCredentialsRequest = { id: String, ingest_endpoint_id: String }
+type RotateIngestEndpointCredentialsRequest = { id: String, ingest_endpoint_id: String }
 
-pub type RotateIngestEndpointCredentialsResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
+type RotateIngestEndpointCredentialsResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
 /// Configuration parameters used to update the Channel.
-pub type UpdateChannelRequest = { description: Option[String], id: String }
+type UpdateChannelRequest = { description: Option[String], id: String }
 
-pub type UpdateChannelResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
+type UpdateChannelResponse = { arn: Option[String], created_at: Option[String], description: Option[String], egress_access_logs: Option[EgressAccessLogs], hls_ingest: Option[HlsIngest], id: Option[String], ingress_access_logs: Option[IngressAccessLogs], tags: Option[Map[String, String]] }
 
 /// Configuration parameters used to update an existing OriginEndpoint.
-pub type UpdateOriginEndpointRequest = { authorization: Option[Authorization], cmaf_package: Option[CmafPackageCreateOrUpdateParameters], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: String, manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], time_delay_seconds: Option[i32], whitelist: Option[List[String]] }
+type UpdateOriginEndpointRequest = { authorization: Option[Authorization], cmaf_package: Option[CmafPackageCreateOrUpdateParameters], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: String, manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], time_delay_seconds: Option[i32], whitelist: Option[List[String]] }
 
-pub type UpdateOriginEndpointResponse = { arn: Option[String], authorization: Option[Authorization], channel_id: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: Option[String], manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], url: Option[String], whitelist: Option[List[String]] }
+type UpdateOriginEndpointResponse = { arn: Option[String], authorization: Option[Authorization], channel_id: Option[String], cmaf_package: Option[CmafPackage], created_at: Option[String], dash_package: Option[DashPackage], description: Option[String], hls_package: Option[HlsPackage], id: Option[String], manifest_name: Option[String], mss_package: Option[MssPackage], origination: Option[String], startover_window_seconds: Option[i32], tags: Option[Map[String, String]], time_delay_seconds: Option[i32], url: Option[String], whitelist: Option[List[String]] }
 
 /// A EgressAccessLogs with its required members, the others unset.
-pub fn new_egress_access_logs() -> EgressAccessLogs { EgressAccessLogs(None) }
+fn new_egress_access_logs() -> EgressAccessLogs { EgressAccessLogs(None) }
 
-fn zero_EgressAccessLogs() -> EgressAccessLogs { EgressAccessLogs(None) }
+private fn zero_EgressAccessLogs() -> EgressAccessLogs { EgressAccessLogs(None) }
 
 /// A IngressAccessLogs with its required members, the others unset.
-pub fn new_ingress_access_logs() -> IngressAccessLogs { IngressAccessLogs(None) }
+fn new_ingress_access_logs() -> IngressAccessLogs { IngressAccessLogs(None) }
 
-fn zero_IngressAccessLogs() -> IngressAccessLogs { IngressAccessLogs(None) }
+private fn zero_IngressAccessLogs() -> IngressAccessLogs { IngressAccessLogs(None) }
 
 /// A ConfigureLogsRequest with its required members, the others unset.
-pub fn new_configure_logs_request(id: String) -> ConfigureLogsRequest { ConfigureLogsRequest(None, id, None) }
+fn new_configure_logs_request(id: String) -> ConfigureLogsRequest { ConfigureLogsRequest(None, id, None) }
 
-fn zero_ConfigureLogsRequest() -> ConfigureLogsRequest { ConfigureLogsRequest(None, String.from(""), None) }
+private fn zero_ConfigureLogsRequest() -> ConfigureLogsRequest { ConfigureLogsRequest(None, String.from(""), None) }
 
 /// A IngestEndpoint with its required members, the others unset.
-pub fn new_ingest_endpoint() -> IngestEndpoint { IngestEndpoint(None, None, None, None) }
+fn new_ingest_endpoint() -> IngestEndpoint { IngestEndpoint(None, None, None, None) }
 
-fn zero_IngestEndpoint() -> IngestEndpoint { IngestEndpoint(None, None, None, None) }
+private fn zero_IngestEndpoint() -> IngestEndpoint { IngestEndpoint(None, None, None, None) }
 
 /// A HlsIngest with its required members, the others unset.
-pub fn new_hls_ingest() -> HlsIngest { HlsIngest(None) }
+fn new_hls_ingest() -> HlsIngest { HlsIngest(None) }
 
-fn zero_HlsIngest() -> HlsIngest { HlsIngest(None) }
+private fn zero_HlsIngest() -> HlsIngest { HlsIngest(None) }
 
 /// A ConfigureLogsResponse with its required members, the others unset.
-pub fn new_configure_logs_response() -> ConfigureLogsResponse { ConfigureLogsResponse(None, None, None, None, None, None, None, None) }
+fn new_configure_logs_response() -> ConfigureLogsResponse { ConfigureLogsResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_ConfigureLogsResponse() -> ConfigureLogsResponse { ConfigureLogsResponse(None, None, None, None, None, None, None, None) }
+private fn zero_ConfigureLogsResponse() -> ConfigureLogsResponse { ConfigureLogsResponse(None, None, None, None, None, None, None, None) }
 
 /// A CreateChannelRequest with its required members, the others unset.
-pub fn new_create_channel_request(id: String) -> CreateChannelRequest { CreateChannelRequest(None, id, None) }
+fn new_create_channel_request(id: String) -> CreateChannelRequest { CreateChannelRequest(None, id, None) }
 
-fn zero_CreateChannelRequest() -> CreateChannelRequest { CreateChannelRequest(None, String.from(""), None) }
+private fn zero_CreateChannelRequest() -> CreateChannelRequest { CreateChannelRequest(None, String.from(""), None) }
 
 /// A CreateChannelResponse with its required members, the others unset.
-pub fn new_create_channel_response() -> CreateChannelResponse { CreateChannelResponse(None, None, None, None, None, None, None, None) }
+fn new_create_channel_response() -> CreateChannelResponse { CreateChannelResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_CreateChannelResponse() -> CreateChannelResponse { CreateChannelResponse(None, None, None, None, None, None, None, None) }
+private fn zero_CreateChannelResponse() -> CreateChannelResponse { CreateChannelResponse(None, None, None, None, None, None, None, None) }
 
 /// A S3Destination with its required members, the others unset.
-pub fn new_s3_destination(bucket_name: String, manifest_key: String, role_arn: String) -> S3Destination { S3Destination(bucket_name, manifest_key, role_arn) }
+fn new_s3_destination(bucket_name: String, manifest_key: String, role_arn: String) -> S3Destination { S3Destination(bucket_name, manifest_key, role_arn) }
 
-fn zero_S3Destination() -> S3Destination { S3Destination(String.from(""), String.from(""), String.from("")) }
+private fn zero_S3Destination() -> S3Destination { S3Destination(String.from(""), String.from(""), String.from("")) }
 
 /// A CreateHarvestJobRequest with its required members, the others unset.
-pub fn new_create_harvest_job_request(end_time: String, id: String, origin_endpoint_id: String, s3_destination: S3Destination, start_time: String) -> CreateHarvestJobRequest { CreateHarvestJobRequest(end_time, id, origin_endpoint_id, s3_destination, start_time) }
+fn new_create_harvest_job_request(end_time: String, id: String, origin_endpoint_id: String, s3_destination: S3Destination, start_time: String) -> CreateHarvestJobRequest { CreateHarvestJobRequest(end_time, id, origin_endpoint_id, s3_destination, start_time) }
 
-fn zero_CreateHarvestJobRequest() -> CreateHarvestJobRequest { CreateHarvestJobRequest(String.from(""), String.from(""), String.from(""), zero_S3Destination(), String.from("")) }
+private fn zero_CreateHarvestJobRequest() -> CreateHarvestJobRequest { CreateHarvestJobRequest(String.from(""), String.from(""), String.from(""), zero_S3Destination(), String.from("")) }
 
 /// A CreateHarvestJobResponse with its required members, the others unset.
-pub fn new_create_harvest_job_response() -> CreateHarvestJobResponse { CreateHarvestJobResponse(None, None, None, None, None, None, None, None, None) }
+fn new_create_harvest_job_response() -> CreateHarvestJobResponse { CreateHarvestJobResponse(None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateHarvestJobResponse() -> CreateHarvestJobResponse { CreateHarvestJobResponse(None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateHarvestJobResponse() -> CreateHarvestJobResponse { CreateHarvestJobResponse(None, None, None, None, None, None, None, None, None) }
 
 /// A Authorization with its required members, the others unset.
-pub fn new_authorization(cdn_identifier_secret: String, secrets_role_arn: String) -> Authorization { Authorization(cdn_identifier_secret, secrets_role_arn) }
+fn new_authorization(cdn_identifier_secret: String, secrets_role_arn: String) -> Authorization { Authorization(cdn_identifier_secret, secrets_role_arn) }
 
-fn zero_Authorization() -> Authorization { Authorization(String.from(""), String.from("")) }
+private fn zero_Authorization() -> Authorization { Authorization(String.from(""), String.from("")) }
 
 /// A EncryptionContractConfiguration with its required members, the others unset.
-pub fn new_encryption_contract_configuration(preset_speke20_audio: String, preset_speke20_video: String) -> EncryptionContractConfiguration { EncryptionContractConfiguration(preset_speke20_audio, preset_speke20_video) }
+fn new_encryption_contract_configuration(preset_speke20_audio: String, preset_speke20_video: String) -> EncryptionContractConfiguration { EncryptionContractConfiguration(preset_speke20_audio, preset_speke20_video) }
 
-fn zero_EncryptionContractConfiguration() -> EncryptionContractConfiguration { EncryptionContractConfiguration(String.from(""), String.from("")) }
+private fn zero_EncryptionContractConfiguration() -> EncryptionContractConfiguration { EncryptionContractConfiguration(String.from(""), String.from("")) }
 
 /// A SpekeKeyProvider with its required members, the others unset.
-pub fn new_speke_key_provider(resource_id: String, role_arn: String, url: String) -> SpekeKeyProvider { SpekeKeyProvider(None, None, resource_id, role_arn, List.new(), url) }
+fn new_speke_key_provider(resource_id: String, role_arn: String, url: String) -> SpekeKeyProvider { SpekeKeyProvider(None, None, resource_id, role_arn, List.new(), url) }
 
-fn zero_SpekeKeyProvider() -> SpekeKeyProvider { SpekeKeyProvider(None, None, String.from(""), String.from(""), List.new(), String.from("")) }
+private fn zero_SpekeKeyProvider() -> SpekeKeyProvider { SpekeKeyProvider(None, None, String.from(""), String.from(""), List.new(), String.from("")) }
 
 /// A CmafEncryption with its required members, the others unset.
-pub fn new_cmaf_encryption(speke_key_provider: SpekeKeyProvider) -> CmafEncryption { CmafEncryption(None, None, None, speke_key_provider) }
+fn new_cmaf_encryption(speke_key_provider: SpekeKeyProvider) -> CmafEncryption { CmafEncryption(None, None, None, speke_key_provider) }
 
-fn zero_CmafEncryption() -> CmafEncryption { CmafEncryption(None, None, None, zero_SpekeKeyProvider()) }
+private fn zero_CmafEncryption() -> CmafEncryption { CmafEncryption(None, None, None, zero_SpekeKeyProvider()) }
 
 /// A HlsManifestCreateOrUpdateParameters with its required members, the others unset.
-pub fn new_hls_manifest_create_or_update_parameters(id: String) -> HlsManifestCreateOrUpdateParameters { HlsManifestCreateOrUpdateParameters(None, None, None, id, None, None, None, None, None) }
+fn new_hls_manifest_create_or_update_parameters(id: String) -> HlsManifestCreateOrUpdateParameters { HlsManifestCreateOrUpdateParameters(None, None, None, id, None, None, None, None, None) }
 
-fn zero_HlsManifestCreateOrUpdateParameters() -> HlsManifestCreateOrUpdateParameters { HlsManifestCreateOrUpdateParameters(None, None, None, String.from(""), None, None, None, None, None) }
+private fn zero_HlsManifestCreateOrUpdateParameters() -> HlsManifestCreateOrUpdateParameters { HlsManifestCreateOrUpdateParameters(None, None, None, String.from(""), None, None, None, None, None) }
 
 /// A StreamSelection with its required members, the others unset.
-pub fn new_stream_selection() -> StreamSelection { StreamSelection(None, None, None) }
+fn new_stream_selection() -> StreamSelection { StreamSelection(None, None, None) }
 
-fn zero_StreamSelection() -> StreamSelection { StreamSelection(None, None, None) }
+private fn zero_StreamSelection() -> StreamSelection { StreamSelection(None, None, None) }
 
 /// A CmafPackageCreateOrUpdateParameters with its required members, the others unset.
-pub fn new_cmaf_package_create_or_update_parameters() -> CmafPackageCreateOrUpdateParameters { CmafPackageCreateOrUpdateParameters(None, None, None, None, None) }
+fn new_cmaf_package_create_or_update_parameters() -> CmafPackageCreateOrUpdateParameters { CmafPackageCreateOrUpdateParameters(None, None, None, None, None) }
 
-fn zero_CmafPackageCreateOrUpdateParameters() -> CmafPackageCreateOrUpdateParameters { CmafPackageCreateOrUpdateParameters(None, None, None, None, None) }
+private fn zero_CmafPackageCreateOrUpdateParameters() -> CmafPackageCreateOrUpdateParameters { CmafPackageCreateOrUpdateParameters(None, None, None, None, None) }
 
 /// A DashEncryption with its required members, the others unset.
-pub fn new_dash_encryption(speke_key_provider: SpekeKeyProvider) -> DashEncryption { DashEncryption(None, speke_key_provider) }
+fn new_dash_encryption(speke_key_provider: SpekeKeyProvider) -> DashEncryption { DashEncryption(None, speke_key_provider) }
 
-fn zero_DashEncryption() -> DashEncryption { DashEncryption(None, zero_SpekeKeyProvider()) }
+private fn zero_DashEncryption() -> DashEncryption { DashEncryption(None, zero_SpekeKeyProvider()) }
 
 /// A DashPackage with its required members, the others unset.
-pub fn new_dash_package() -> DashPackage { DashPackage(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_dash_package() -> DashPackage { DashPackage(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DashPackage() -> DashPackage { DashPackage(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DashPackage() -> DashPackage { DashPackage(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A HlsEncryption with its required members, the others unset.
-pub fn new_hls_encryption(speke_key_provider: SpekeKeyProvider) -> HlsEncryption { HlsEncryption(None, None, None, None, speke_key_provider) }
+fn new_hls_encryption(speke_key_provider: SpekeKeyProvider) -> HlsEncryption { HlsEncryption(None, None, None, None, speke_key_provider) }
 
-fn zero_HlsEncryption() -> HlsEncryption { HlsEncryption(None, None, None, None, zero_SpekeKeyProvider()) }
+private fn zero_HlsEncryption() -> HlsEncryption { HlsEncryption(None, None, None, None, zero_SpekeKeyProvider()) }
 
 /// A HlsPackage with its required members, the others unset.
-pub fn new_hls_package() -> HlsPackage { HlsPackage(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_hls_package() -> HlsPackage { HlsPackage(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_HlsPackage() -> HlsPackage { HlsPackage(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_HlsPackage() -> HlsPackage { HlsPackage(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A MssEncryption with its required members, the others unset.
-pub fn new_mss_encryption(speke_key_provider: SpekeKeyProvider) -> MssEncryption { MssEncryption(speke_key_provider) }
+fn new_mss_encryption(speke_key_provider: SpekeKeyProvider) -> MssEncryption { MssEncryption(speke_key_provider) }
 
-fn zero_MssEncryption() -> MssEncryption { MssEncryption(zero_SpekeKeyProvider()) }
+private fn zero_MssEncryption() -> MssEncryption { MssEncryption(zero_SpekeKeyProvider()) }
 
 /// A MssPackage with its required members, the others unset.
-pub fn new_mss_package() -> MssPackage { MssPackage(None, None, None, None) }
+fn new_mss_package() -> MssPackage { MssPackage(None, None, None, None) }
 
-fn zero_MssPackage() -> MssPackage { MssPackage(None, None, None, None) }
+private fn zero_MssPackage() -> MssPackage { MssPackage(None, None, None, None) }
 
 /// A CreateOriginEndpointRequest with its required members, the others unset.
-pub fn new_create_origin_endpoint_request(channel_id: String, id: String) -> CreateOriginEndpointRequest { CreateOriginEndpointRequest(None, channel_id, None, None, None, None, id, None, None, None, None, None, None, None) }
+fn new_create_origin_endpoint_request(channel_id: String, id: String) -> CreateOriginEndpointRequest { CreateOriginEndpointRequest(None, channel_id, None, None, None, None, id, None, None, None, None, None, None, None) }
 
-fn zero_CreateOriginEndpointRequest() -> CreateOriginEndpointRequest { CreateOriginEndpointRequest(None, String.from(""), None, None, None, None, String.from(""), None, None, None, None, None, None, None) }
+private fn zero_CreateOriginEndpointRequest() -> CreateOriginEndpointRequest { CreateOriginEndpointRequest(None, String.from(""), None, None, None, None, String.from(""), None, None, None, None, None, None, None) }
 
 /// A HlsManifest with its required members, the others unset.
-pub fn new_hls_manifest(id: String) -> HlsManifest { HlsManifest(None, id, None, None, None, None, None, None, None, None) }
+fn new_hls_manifest(id: String) -> HlsManifest { HlsManifest(None, id, None, None, None, None, None, None, None, None) }
 
-fn zero_HlsManifest() -> HlsManifest { HlsManifest(None, String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_HlsManifest() -> HlsManifest { HlsManifest(None, String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A CmafPackage with its required members, the others unset.
-pub fn new_cmaf_package() -> CmafPackage { CmafPackage(None, None, None, None, None) }
+fn new_cmaf_package() -> CmafPackage { CmafPackage(None, None, None, None, None) }
 
-fn zero_CmafPackage() -> CmafPackage { CmafPackage(None, None, None, None, None) }
+private fn zero_CmafPackage() -> CmafPackage { CmafPackage(None, None, None, None, None) }
 
 /// A CreateOriginEndpointResponse with its required members, the others unset.
-pub fn new_create_origin_endpoint_response() -> CreateOriginEndpointResponse { CreateOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_create_origin_endpoint_response() -> CreateOriginEndpointResponse { CreateOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateOriginEndpointResponse() -> CreateOriginEndpointResponse { CreateOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateOriginEndpointResponse() -> CreateOriginEndpointResponse { CreateOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DeleteChannelRequest with its required members, the others unset.
-pub fn new_delete_channel_request(id: String) -> DeleteChannelRequest { DeleteChannelRequest(id) }
+fn new_delete_channel_request(id: String) -> DeleteChannelRequest { DeleteChannelRequest(id) }
 
-fn zero_DeleteChannelRequest() -> DeleteChannelRequest { DeleteChannelRequest(String.from("")) }
+private fn zero_DeleteChannelRequest() -> DeleteChannelRequest { DeleteChannelRequest(String.from("")) }
 
 /// A DeleteChannelResponse with its required members, the others unset.
-pub fn new_delete_channel_response() -> DeleteChannelResponse { DeleteChannelResponse(false) }
+fn new_delete_channel_response() -> DeleteChannelResponse { DeleteChannelResponse(false) }
 
-fn zero_DeleteChannelResponse() -> DeleteChannelResponse { DeleteChannelResponse(false) }
+private fn zero_DeleteChannelResponse() -> DeleteChannelResponse { DeleteChannelResponse(false) }
 
 /// A DeleteOriginEndpointRequest with its required members, the others unset.
-pub fn new_delete_origin_endpoint_request(id: String) -> DeleteOriginEndpointRequest { DeleteOriginEndpointRequest(id) }
+fn new_delete_origin_endpoint_request(id: String) -> DeleteOriginEndpointRequest { DeleteOriginEndpointRequest(id) }
 
-fn zero_DeleteOriginEndpointRequest() -> DeleteOriginEndpointRequest { DeleteOriginEndpointRequest(String.from("")) }
+private fn zero_DeleteOriginEndpointRequest() -> DeleteOriginEndpointRequest { DeleteOriginEndpointRequest(String.from("")) }
 
 /// A DeleteOriginEndpointResponse with its required members, the others unset.
-pub fn new_delete_origin_endpoint_response() -> DeleteOriginEndpointResponse { DeleteOriginEndpointResponse(false) }
+fn new_delete_origin_endpoint_response() -> DeleteOriginEndpointResponse { DeleteOriginEndpointResponse(false) }
 
-fn zero_DeleteOriginEndpointResponse() -> DeleteOriginEndpointResponse { DeleteOriginEndpointResponse(false) }
+private fn zero_DeleteOriginEndpointResponse() -> DeleteOriginEndpointResponse { DeleteOriginEndpointResponse(false) }
 
 /// A DescribeChannelRequest with its required members, the others unset.
-pub fn new_describe_channel_request(id: String) -> DescribeChannelRequest { DescribeChannelRequest(id) }
+fn new_describe_channel_request(id: String) -> DescribeChannelRequest { DescribeChannelRequest(id) }
 
-fn zero_DescribeChannelRequest() -> DescribeChannelRequest { DescribeChannelRequest(String.from("")) }
+private fn zero_DescribeChannelRequest() -> DescribeChannelRequest { DescribeChannelRequest(String.from("")) }
 
 /// A DescribeChannelResponse with its required members, the others unset.
-pub fn new_describe_channel_response() -> DescribeChannelResponse { DescribeChannelResponse(None, None, None, None, None, None, None, None) }
+fn new_describe_channel_response() -> DescribeChannelResponse { DescribeChannelResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_DescribeChannelResponse() -> DescribeChannelResponse { DescribeChannelResponse(None, None, None, None, None, None, None, None) }
+private fn zero_DescribeChannelResponse() -> DescribeChannelResponse { DescribeChannelResponse(None, None, None, None, None, None, None, None) }
 
 /// A DescribeHarvestJobRequest with its required members, the others unset.
-pub fn new_describe_harvest_job_request(id: String) -> DescribeHarvestJobRequest { DescribeHarvestJobRequest(id) }
+fn new_describe_harvest_job_request(id: String) -> DescribeHarvestJobRequest { DescribeHarvestJobRequest(id) }
 
-fn zero_DescribeHarvestJobRequest() -> DescribeHarvestJobRequest { DescribeHarvestJobRequest(String.from("")) }
+private fn zero_DescribeHarvestJobRequest() -> DescribeHarvestJobRequest { DescribeHarvestJobRequest(String.from("")) }
 
 /// A DescribeHarvestJobResponse with its required members, the others unset.
-pub fn new_describe_harvest_job_response() -> DescribeHarvestJobResponse { DescribeHarvestJobResponse(None, None, None, None, None, None, None, None, None) }
+fn new_describe_harvest_job_response() -> DescribeHarvestJobResponse { DescribeHarvestJobResponse(None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribeHarvestJobResponse() -> DescribeHarvestJobResponse { DescribeHarvestJobResponse(None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribeHarvestJobResponse() -> DescribeHarvestJobResponse { DescribeHarvestJobResponse(None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeOriginEndpointRequest with its required members, the others unset.
-pub fn new_describe_origin_endpoint_request(id: String) -> DescribeOriginEndpointRequest { DescribeOriginEndpointRequest(id) }
+fn new_describe_origin_endpoint_request(id: String) -> DescribeOriginEndpointRequest { DescribeOriginEndpointRequest(id) }
 
-fn zero_DescribeOriginEndpointRequest() -> DescribeOriginEndpointRequest { DescribeOriginEndpointRequest(String.from("")) }
+private fn zero_DescribeOriginEndpointRequest() -> DescribeOriginEndpointRequest { DescribeOriginEndpointRequest(String.from("")) }
 
 /// A DescribeOriginEndpointResponse with its required members, the others unset.
-pub fn new_describe_origin_endpoint_response() -> DescribeOriginEndpointResponse { DescribeOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_describe_origin_endpoint_response() -> DescribeOriginEndpointResponse { DescribeOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribeOriginEndpointResponse() -> DescribeOriginEndpointResponse { DescribeOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribeOriginEndpointResponse() -> DescribeOriginEndpointResponse { DescribeOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListChannelsRequest with its required members, the others unset.
-pub fn new_list_channels_request() -> ListChannelsRequest { ListChannelsRequest(None, None) }
+fn new_list_channels_request() -> ListChannelsRequest { ListChannelsRequest(None, None) }
 
-fn zero_ListChannelsRequest() -> ListChannelsRequest { ListChannelsRequest(None, None) }
+private fn zero_ListChannelsRequest() -> ListChannelsRequest { ListChannelsRequest(None, None) }
 
 /// A Channel with its required members, the others unset.
-pub fn new_channel() -> Channel { Channel(None, None, None, None, None, None, None, None) }
+fn new_channel() -> Channel { Channel(None, None, None, None, None, None, None, None) }
 
-fn zero_Channel() -> Channel { Channel(None, None, None, None, None, None, None, None) }
+private fn zero_Channel() -> Channel { Channel(None, None, None, None, None, None, None, None) }
 
 /// A ListChannelsResponse with its required members, the others unset.
-pub fn new_list_channels_response() -> ListChannelsResponse { ListChannelsResponse(None, None) }
+fn new_list_channels_response() -> ListChannelsResponse { ListChannelsResponse(None, None) }
 
-fn zero_ListChannelsResponse() -> ListChannelsResponse { ListChannelsResponse(None, None) }
+private fn zero_ListChannelsResponse() -> ListChannelsResponse { ListChannelsResponse(None, None) }
 
 /// A ListHarvestJobsRequest with its required members, the others unset.
-pub fn new_list_harvest_jobs_request() -> ListHarvestJobsRequest { ListHarvestJobsRequest(None, None, None, None) }
+fn new_list_harvest_jobs_request() -> ListHarvestJobsRequest { ListHarvestJobsRequest(None, None, None, None) }
 
-fn zero_ListHarvestJobsRequest() -> ListHarvestJobsRequest { ListHarvestJobsRequest(None, None, None, None) }
+private fn zero_ListHarvestJobsRequest() -> ListHarvestJobsRequest { ListHarvestJobsRequest(None, None, None, None) }
 
 /// A HarvestJob with its required members, the others unset.
-pub fn new_harvest_job() -> HarvestJob { HarvestJob(None, None, None, None, None, None, None, None, None) }
+fn new_harvest_job() -> HarvestJob { HarvestJob(None, None, None, None, None, None, None, None, None) }
 
-fn zero_HarvestJob() -> HarvestJob { HarvestJob(None, None, None, None, None, None, None, None, None) }
+private fn zero_HarvestJob() -> HarvestJob { HarvestJob(None, None, None, None, None, None, None, None, None) }
 
 /// A ListHarvestJobsResponse with its required members, the others unset.
-pub fn new_list_harvest_jobs_response() -> ListHarvestJobsResponse { ListHarvestJobsResponse(None, None) }
+fn new_list_harvest_jobs_response() -> ListHarvestJobsResponse { ListHarvestJobsResponse(None, None) }
 
-fn zero_ListHarvestJobsResponse() -> ListHarvestJobsResponse { ListHarvestJobsResponse(None, None) }
+private fn zero_ListHarvestJobsResponse() -> ListHarvestJobsResponse { ListHarvestJobsResponse(None, None) }
 
 /// A ListOriginEndpointsRequest with its required members, the others unset.
-pub fn new_list_origin_endpoints_request() -> ListOriginEndpointsRequest { ListOriginEndpointsRequest(None, None, None) }
+fn new_list_origin_endpoints_request() -> ListOriginEndpointsRequest { ListOriginEndpointsRequest(None, None, None) }
 
-fn zero_ListOriginEndpointsRequest() -> ListOriginEndpointsRequest { ListOriginEndpointsRequest(None, None, None) }
+private fn zero_ListOriginEndpointsRequest() -> ListOriginEndpointsRequest { ListOriginEndpointsRequest(None, None, None) }
 
 /// A OriginEndpoint with its required members, the others unset.
-pub fn new_origin_endpoint() -> OriginEndpoint { OriginEndpoint(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_origin_endpoint() -> OriginEndpoint { OriginEndpoint(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_OriginEndpoint() -> OriginEndpoint { OriginEndpoint(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_OriginEndpoint() -> OriginEndpoint { OriginEndpoint(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListOriginEndpointsResponse with its required members, the others unset.
-pub fn new_list_origin_endpoints_response() -> ListOriginEndpointsResponse { ListOriginEndpointsResponse(None, None) }
+fn new_list_origin_endpoints_response() -> ListOriginEndpointsResponse { ListOriginEndpointsResponse(None, None) }
 
-fn zero_ListOriginEndpointsResponse() -> ListOriginEndpointsResponse { ListOriginEndpointsResponse(None, None) }
+private fn zero_ListOriginEndpointsResponse() -> ListOriginEndpointsResponse { ListOriginEndpointsResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A RotateChannelCredentialsRequest with its required members, the others unset.
-pub fn new_rotate_channel_credentials_request(id: String) -> RotateChannelCredentialsRequest { RotateChannelCredentialsRequest(id) }
+fn new_rotate_channel_credentials_request(id: String) -> RotateChannelCredentialsRequest { RotateChannelCredentialsRequest(id) }
 
-fn zero_RotateChannelCredentialsRequest() -> RotateChannelCredentialsRequest { RotateChannelCredentialsRequest(String.from("")) }
+private fn zero_RotateChannelCredentialsRequest() -> RotateChannelCredentialsRequest { RotateChannelCredentialsRequest(String.from("")) }
 
 /// A RotateChannelCredentialsResponse with its required members, the others unset.
-pub fn new_rotate_channel_credentials_response() -> RotateChannelCredentialsResponse { RotateChannelCredentialsResponse(None, None, None, None, None, None, None, None) }
+fn new_rotate_channel_credentials_response() -> RotateChannelCredentialsResponse { RotateChannelCredentialsResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_RotateChannelCredentialsResponse() -> RotateChannelCredentialsResponse { RotateChannelCredentialsResponse(None, None, None, None, None, None, None, None) }
+private fn zero_RotateChannelCredentialsResponse() -> RotateChannelCredentialsResponse { RotateChannelCredentialsResponse(None, None, None, None, None, None, None, None) }
 
 /// A RotateIngestEndpointCredentialsRequest with its required members, the others unset.
-pub fn new_rotate_ingest_endpoint_credentials_request(id: String, ingest_endpoint_id: String) -> RotateIngestEndpointCredentialsRequest { RotateIngestEndpointCredentialsRequest(id, ingest_endpoint_id) }
+fn new_rotate_ingest_endpoint_credentials_request(id: String, ingest_endpoint_id: String) -> RotateIngestEndpointCredentialsRequest { RotateIngestEndpointCredentialsRequest(id, ingest_endpoint_id) }
 
-fn zero_RotateIngestEndpointCredentialsRequest() -> RotateIngestEndpointCredentialsRequest { RotateIngestEndpointCredentialsRequest(String.from(""), String.from("")) }
+private fn zero_RotateIngestEndpointCredentialsRequest() -> RotateIngestEndpointCredentialsRequest { RotateIngestEndpointCredentialsRequest(String.from(""), String.from("")) }
 
 /// A RotateIngestEndpointCredentialsResponse with its required members, the others unset.
-pub fn new_rotate_ingest_endpoint_credentials_response() -> RotateIngestEndpointCredentialsResponse { RotateIngestEndpointCredentialsResponse(None, None, None, None, None, None, None, None) }
+fn new_rotate_ingest_endpoint_credentials_response() -> RotateIngestEndpointCredentialsResponse { RotateIngestEndpointCredentialsResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_RotateIngestEndpointCredentialsResponse() -> RotateIngestEndpointCredentialsResponse { RotateIngestEndpointCredentialsResponse(None, None, None, None, None, None, None, None) }
+private fn zero_RotateIngestEndpointCredentialsResponse() -> RotateIngestEndpointCredentialsResponse { RotateIngestEndpointCredentialsResponse(None, None, None, None, None, None, None, None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UpdateChannelRequest with its required members, the others unset.
-pub fn new_update_channel_request(id: String) -> UpdateChannelRequest { UpdateChannelRequest(None, id) }
+fn new_update_channel_request(id: String) -> UpdateChannelRequest { UpdateChannelRequest(None, id) }
 
-fn zero_UpdateChannelRequest() -> UpdateChannelRequest { UpdateChannelRequest(None, String.from("")) }
+private fn zero_UpdateChannelRequest() -> UpdateChannelRequest { UpdateChannelRequest(None, String.from("")) }
 
 /// A UpdateChannelResponse with its required members, the others unset.
-pub fn new_update_channel_response() -> UpdateChannelResponse { UpdateChannelResponse(None, None, None, None, None, None, None, None) }
+fn new_update_channel_response() -> UpdateChannelResponse { UpdateChannelResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateChannelResponse() -> UpdateChannelResponse { UpdateChannelResponse(None, None, None, None, None, None, None, None) }
+private fn zero_UpdateChannelResponse() -> UpdateChannelResponse { UpdateChannelResponse(None, None, None, None, None, None, None, None) }
 
 /// A UpdateOriginEndpointRequest with its required members, the others unset.
-pub fn new_update_origin_endpoint_request(id: String) -> UpdateOriginEndpointRequest { UpdateOriginEndpointRequest(None, None, None, None, None, id, None, None, None, None, None, None) }
+fn new_update_origin_endpoint_request(id: String) -> UpdateOriginEndpointRequest { UpdateOriginEndpointRequest(None, None, None, None, None, id, None, None, None, None, None, None) }
 
-fn zero_UpdateOriginEndpointRequest() -> UpdateOriginEndpointRequest { UpdateOriginEndpointRequest(None, None, None, None, None, String.from(""), None, None, None, None, None, None) }
+private fn zero_UpdateOriginEndpointRequest() -> UpdateOriginEndpointRequest { UpdateOriginEndpointRequest(None, None, None, None, None, String.from(""), None, None, None, None, None, None) }
 
 /// A UpdateOriginEndpointResponse with its required members, the others unset.
-pub fn new_update_origin_endpoint_response() -> UpdateOriginEndpointResponse { UpdateOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_update_origin_endpoint_response() -> UpdateOriginEndpointResponse { UpdateOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateOriginEndpointResponse() -> UpdateOriginEndpointResponse { UpdateOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateOriginEndpointResponse() -> UpdateOriginEndpointResponse { UpdateOriginEndpointResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn js_EgressAccessLogs(inout w: json.Writer, v: EgressAccessLogs) {
+private fn js_EgressAccessLogs(inout w: json.Writer, v: EgressAccessLogs) {
     w.begin_object()
     match v.log_group_name {
         Some(x) => {
@@ -477,13 +477,13 @@ fn js_EgressAccessLogs(inout w: json.Writer, v: EgressAccessLogs) {
     w.end_object()
 }
 
-fn jd_EgressAccessLogs(d: json.Doc, id: u32) -> EgressAccessLogs {
+private fn jd_EgressAccessLogs(d: json.Doc, id: u32) -> EgressAccessLogs {
     EgressAccessLogs(
         match codec.member(d, id, "logGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_IngressAccessLogs(inout w: json.Writer, v: IngressAccessLogs) {
+private fn js_IngressAccessLogs(inout w: json.Writer, v: IngressAccessLogs) {
     w.begin_object()
     match v.log_group_name {
         Some(x) => {
@@ -495,13 +495,13 @@ fn js_IngressAccessLogs(inout w: json.Writer, v: IngressAccessLogs) {
     w.end_object()
 }
 
-fn jd_IngressAccessLogs(d: json.Doc, id: u32) -> IngressAccessLogs {
+private fn jd_IngressAccessLogs(d: json.Doc, id: u32) -> IngressAccessLogs {
     IngressAccessLogs(
         match codec.member(d, id, "logGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ConfigureLogsRequest(inout w: json.Writer, v: ConfigureLogsRequest) {
+private fn js_ConfigureLogsRequest(inout w: json.Writer, v: ConfigureLogsRequest) {
     w.begin_object()
     match v.egress_access_logs {
         Some(x) => {
@@ -520,7 +520,7 @@ fn js_ConfigureLogsRequest(inout w: json.Writer, v: ConfigureLogsRequest) {
     w.end_object()
 }
 
-fn jd_IngestEndpoint(d: json.Doc, id: u32) -> IngestEndpoint {
+private fn jd_IngestEndpoint(d: json.Doc, id: u32) -> IngestEndpoint {
     IngestEndpoint(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "password") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -529,7 +529,7 @@ fn jd_IngestEndpoint(d: json.Doc, id: u32) -> IngestEndpoint {
     )
 }
 
-fn jd_ClistOfIngestEndpoint(d: json.Doc, id: u32) -> List[IngestEndpoint] {
+private fn jd_ClistOfIngestEndpoint(d: json.Doc, id: u32) -> List[IngestEndpoint] {
     let mut out: List[IngestEndpoint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -538,13 +538,13 @@ fn jd_ClistOfIngestEndpoint(d: json.Doc, id: u32) -> List[IngestEndpoint] {
     out
 }
 
-fn jd_HlsIngest(d: json.Doc, id: u32) -> HlsIngest {
+private fn jd_HlsIngest(d: json.Doc, id: u32) -> HlsIngest {
     HlsIngest(
         match codec.member(d, id, "ingestEndpoints") { Some(n) => Some(jd_ClistOfIngestEndpoint(d, n)), None => None }
     )
 }
 
-fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -553,7 +553,7 @@ fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -565,7 +565,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_ConfigureLogsResponse(d: json.Doc, id: u32) -> ConfigureLogsResponse {
+private fn jd_ConfigureLogsResponse(d: json.Doc, id: u32) -> ConfigureLogsResponse {
     ConfigureLogsResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -578,7 +578,7 @@ fn jd_ConfigureLogsResponse(d: json.Doc, id: u32) -> ConfigureLogsResponse {
     )
 }
 
-fn js_CreateChannelRequest(inout w: json.Writer, v: CreateChannelRequest) {
+private fn js_CreateChannelRequest(inout w: json.Writer, v: CreateChannelRequest) {
     w.begin_object()
     match v.description {
         Some(x) => {
@@ -599,7 +599,7 @@ fn js_CreateChannelRequest(inout w: json.Writer, v: CreateChannelRequest) {
     w.end_object()
 }
 
-fn jd_CreateChannelResponse(d: json.Doc, id: u32) -> CreateChannelResponse {
+private fn jd_CreateChannelResponse(d: json.Doc, id: u32) -> CreateChannelResponse {
     CreateChannelResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -612,7 +612,7 @@ fn jd_CreateChannelResponse(d: json.Doc, id: u32) -> CreateChannelResponse {
     )
 }
 
-fn js_S3Destination(inout w: json.Writer, v: S3Destination) {
+private fn js_S3Destination(inout w: json.Writer, v: S3Destination) {
     w.begin_object()
     w.key(sys.lit("bucketName"))
     w.string(v.bucket_name.bytes())
@@ -623,7 +623,7 @@ fn js_S3Destination(inout w: json.Writer, v: S3Destination) {
     w.end_object()
 }
 
-fn jd_S3Destination(d: json.Doc, id: u32) -> S3Destination {
+private fn jd_S3Destination(d: json.Doc, id: u32) -> S3Destination {
     S3Destination(
         match codec.member(d, id, "bucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "manifestKey") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -631,7 +631,7 @@ fn jd_S3Destination(d: json.Doc, id: u32) -> S3Destination {
     )
 }
 
-fn js_CreateHarvestJobRequest(inout w: json.Writer, v: CreateHarvestJobRequest) {
+private fn js_CreateHarvestJobRequest(inout w: json.Writer, v: CreateHarvestJobRequest) {
     w.begin_object()
     w.key(sys.lit("endTime"))
     w.string(v.end_time.bytes())
@@ -646,7 +646,7 @@ fn js_CreateHarvestJobRequest(inout w: json.Writer, v: CreateHarvestJobRequest) 
     w.end_object()
 }
 
-fn jd_CreateHarvestJobResponse(d: json.Doc, id: u32) -> CreateHarvestJobResponse {
+private fn jd_CreateHarvestJobResponse(d: json.Doc, id: u32) -> CreateHarvestJobResponse {
     CreateHarvestJobResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "channelId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -660,7 +660,7 @@ fn jd_CreateHarvestJobResponse(d: json.Doc, id: u32) -> CreateHarvestJobResponse
     )
 }
 
-fn js_Authorization(inout w: json.Writer, v: Authorization) {
+private fn js_Authorization(inout w: json.Writer, v: Authorization) {
     w.begin_object()
     w.key(sys.lit("cdnIdentifierSecret"))
     w.string(v.cdn_identifier_secret.bytes())
@@ -669,14 +669,14 @@ fn js_Authorization(inout w: json.Writer, v: Authorization) {
     w.end_object()
 }
 
-fn jd_Authorization(d: json.Doc, id: u32) -> Authorization {
+private fn jd_Authorization(d: json.Doc, id: u32) -> Authorization {
     Authorization(
         match codec.member(d, id, "cdnIdentifierSecret") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "secretsRoleArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_EncryptionContractConfiguration(inout w: json.Writer, v: EncryptionContractConfiguration) {
+private fn js_EncryptionContractConfiguration(inout w: json.Writer, v: EncryptionContractConfiguration) {
     w.begin_object()
     w.key(sys.lit("presetSpeke20Audio"))
     w.string(v.preset_speke20_audio.bytes())
@@ -685,14 +685,14 @@ fn js_EncryptionContractConfiguration(inout w: json.Writer, v: EncryptionContrac
     w.end_object()
 }
 
-fn jd_EncryptionContractConfiguration(d: json.Doc, id: u32) -> EncryptionContractConfiguration {
+private fn jd_EncryptionContractConfiguration(d: json.Doc, id: u32) -> EncryptionContractConfiguration {
     EncryptionContractConfiguration(
         match codec.member(d, id, "presetSpeke20Audio") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "presetSpeke20Video") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
+private fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -700,7 +700,7 @@ fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
+private fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -709,7 +709,7 @@ fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_SpekeKeyProvider(inout w: json.Writer, v: SpekeKeyProvider) {
+private fn js_SpekeKeyProvider(inout w: json.Writer, v: SpekeKeyProvider) {
     w.begin_object()
     match v.certificate_arn {
         Some(x) => {
@@ -736,7 +736,7 @@ fn js_SpekeKeyProvider(inout w: json.Writer, v: SpekeKeyProvider) {
     w.end_object()
 }
 
-fn jd_SpekeKeyProvider(d: json.Doc, id: u32) -> SpekeKeyProvider {
+private fn jd_SpekeKeyProvider(d: json.Doc, id: u32) -> SpekeKeyProvider {
     SpekeKeyProvider(
         match codec.member(d, id, "certificateArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "encryptionContractConfiguration") { Some(n) => Some(jd_EncryptionContractConfiguration(d, n)), None => None },
@@ -747,7 +747,7 @@ fn jd_SpekeKeyProvider(d: json.Doc, id: u32) -> SpekeKeyProvider {
     )
 }
 
-fn js_CmafEncryption(inout w: json.Writer, v: CmafEncryption) {
+private fn js_CmafEncryption(inout w: json.Writer, v: CmafEncryption) {
     w.begin_object()
     match v.constant_initialization_vector {
         Some(x) => {
@@ -775,7 +775,7 @@ fn js_CmafEncryption(inout w: json.Writer, v: CmafEncryption) {
     w.end_object()
 }
 
-fn jd_CmafEncryption(d: json.Doc, id: u32) -> CmafEncryption {
+private fn jd_CmafEncryption(d: json.Doc, id: u32) -> CmafEncryption {
     CmafEncryption(
         match codec.member(d, id, "constantInitializationVector") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "encryptionMethod") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -784,7 +784,7 @@ fn jd_CmafEncryption(d: json.Doc, id: u32) -> CmafEncryption {
     )
 }
 
-fn js_CAdTriggers(inout w: json.Writer, v: List[String]) {
+private fn js_CAdTriggers(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -792,7 +792,7 @@ fn js_CAdTriggers(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CAdTriggers(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CAdTriggers(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -801,7 +801,7 @@ fn jd_CAdTriggers(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_HlsManifestCreateOrUpdateParameters(inout w: json.Writer, v: HlsManifestCreateOrUpdateParameters) {
+private fn js_HlsManifestCreateOrUpdateParameters(inout w: json.Writer, v: HlsManifestCreateOrUpdateParameters) {
     w.begin_object()
     match v.ad_markers {
         Some(x) => {
@@ -864,7 +864,7 @@ fn js_HlsManifestCreateOrUpdateParameters(inout w: json.Writer, v: HlsManifestCr
     w.end_object()
 }
 
-fn js_ClistOfHlsManifestCreateOrUpdateParameters(inout w: json.Writer, v: List[HlsManifestCreateOrUpdateParameters]) {
+private fn js_ClistOfHlsManifestCreateOrUpdateParameters(inout w: json.Writer, v: List[HlsManifestCreateOrUpdateParameters]) {
     w.begin_array()
     for x in v {
         js_HlsManifestCreateOrUpdateParameters(inout w, x)
@@ -872,7 +872,7 @@ fn js_ClistOfHlsManifestCreateOrUpdateParameters(inout w: json.Writer, v: List[H
     w.end_array()
 }
 
-fn js_StreamSelection(inout w: json.Writer, v: StreamSelection) {
+private fn js_StreamSelection(inout w: json.Writer, v: StreamSelection) {
     w.begin_object()
     match v.max_video_bits_per_second {
         Some(x) => {
@@ -898,7 +898,7 @@ fn js_StreamSelection(inout w: json.Writer, v: StreamSelection) {
     w.end_object()
 }
 
-fn jd_StreamSelection(d: json.Doc, id: u32) -> StreamSelection {
+private fn jd_StreamSelection(d: json.Doc, id: u32) -> StreamSelection {
     StreamSelection(
         match codec.member(d, id, "maxVideoBitsPerSecond") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "minVideoBitsPerSecond") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -906,7 +906,7 @@ fn jd_StreamSelection(d: json.Doc, id: u32) -> StreamSelection {
     )
 }
 
-fn js_CmafPackageCreateOrUpdateParameters(inout w: json.Writer, v: CmafPackageCreateOrUpdateParameters) {
+private fn js_CmafPackageCreateOrUpdateParameters(inout w: json.Writer, v: CmafPackageCreateOrUpdateParameters) {
     w.begin_object()
     match v.encryption {
         Some(x) => {
@@ -946,7 +946,7 @@ fn js_CmafPackageCreateOrUpdateParameters(inout w: json.Writer, v: CmafPackageCr
     w.end_object()
 }
 
-fn js_DashEncryption(inout w: json.Writer, v: DashEncryption) {
+private fn js_DashEncryption(inout w: json.Writer, v: DashEncryption) {
     w.begin_object()
     match v.key_rotation_interval_seconds {
         Some(x) => {
@@ -960,14 +960,14 @@ fn js_DashEncryption(inout w: json.Writer, v: DashEncryption) {
     w.end_object()
 }
 
-fn jd_DashEncryption(d: json.Doc, id: u32) -> DashEncryption {
+private fn jd_DashEncryption(d: json.Doc, id: u32) -> DashEncryption {
     DashEncryption(
         match codec.member(d, id, "keyRotationIntervalSeconds") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "spekeKeyProvider") { Some(n) => jd_SpekeKeyProvider(d, n), None => zero_SpekeKeyProvider() }
     )
 }
 
-fn js_ClistOfPeriodTriggersElement(inout w: json.Writer, v: List[String]) {
+private fn js_ClistOfPeriodTriggersElement(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -975,7 +975,7 @@ fn js_ClistOfPeriodTriggersElement(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_ClistOfPeriodTriggersElement(d: json.Doc, id: u32) -> List[String] {
+private fn jd_ClistOfPeriodTriggersElement(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -984,7 +984,7 @@ fn jd_ClistOfPeriodTriggersElement(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_DashPackage(inout w: json.Writer, v: DashPackage) {
+private fn js_DashPackage(inout w: json.Writer, v: DashPackage) {
     w.begin_object()
     match v.ad_triggers {
         Some(x) => {
@@ -1101,7 +1101,7 @@ fn js_DashPackage(inout w: json.Writer, v: DashPackage) {
     w.end_object()
 }
 
-fn jd_DashPackage(d: json.Doc, id: u32) -> DashPackage {
+private fn jd_DashPackage(d: json.Doc, id: u32) -> DashPackage {
     DashPackage(
         match codec.member(d, id, "adTriggers") { Some(n) => Some(jd_CAdTriggers(d, n)), None => None },
         match codec.member(d, id, "adsOnDeliveryRestrictions") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1122,7 +1122,7 @@ fn jd_DashPackage(d: json.Doc, id: u32) -> DashPackage {
     )
 }
 
-fn js_HlsEncryption(inout w: json.Writer, v: HlsEncryption) {
+private fn js_HlsEncryption(inout w: json.Writer, v: HlsEncryption) {
     w.begin_object()
     match v.constant_initialization_vector {
         Some(x) => {
@@ -1157,7 +1157,7 @@ fn js_HlsEncryption(inout w: json.Writer, v: HlsEncryption) {
     w.end_object()
 }
 
-fn jd_HlsEncryption(d: json.Doc, id: u32) -> HlsEncryption {
+private fn jd_HlsEncryption(d: json.Doc, id: u32) -> HlsEncryption {
     HlsEncryption(
         match codec.member(d, id, "constantInitializationVector") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "encryptionMethod") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1167,7 +1167,7 @@ fn jd_HlsEncryption(d: json.Doc, id: u32) -> HlsEncryption {
     )
 }
 
-fn js_HlsPackage(inout w: json.Writer, v: HlsPackage) {
+private fn js_HlsPackage(inout w: json.Writer, v: HlsPackage) {
     w.begin_object()
     match v.ad_markers {
         Some(x) => {
@@ -1256,7 +1256,7 @@ fn js_HlsPackage(inout w: json.Writer, v: HlsPackage) {
     w.end_object()
 }
 
-fn jd_HlsPackage(d: json.Doc, id: u32) -> HlsPackage {
+private fn jd_HlsPackage(d: json.Doc, id: u32) -> HlsPackage {
     HlsPackage(
         match codec.member(d, id, "adMarkers") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "adTriggers") { Some(n) => Some(jd_CAdTriggers(d, n)), None => None },
@@ -1273,20 +1273,20 @@ fn jd_HlsPackage(d: json.Doc, id: u32) -> HlsPackage {
     )
 }
 
-fn js_MssEncryption(inout w: json.Writer, v: MssEncryption) {
+private fn js_MssEncryption(inout w: json.Writer, v: MssEncryption) {
     w.begin_object()
     w.key(sys.lit("spekeKeyProvider"))
     js_SpekeKeyProvider(inout w, v.speke_key_provider)
     w.end_object()
 }
 
-fn jd_MssEncryption(d: json.Doc, id: u32) -> MssEncryption {
+private fn jd_MssEncryption(d: json.Doc, id: u32) -> MssEncryption {
     MssEncryption(
         match codec.member(d, id, "spekeKeyProvider") { Some(n) => jd_SpekeKeyProvider(d, n), None => zero_SpekeKeyProvider() }
     )
 }
 
-fn js_MssPackage(inout w: json.Writer, v: MssPackage) {
+private fn js_MssPackage(inout w: json.Writer, v: MssPackage) {
     w.begin_object()
     match v.encryption {
         Some(x) => {
@@ -1319,7 +1319,7 @@ fn js_MssPackage(inout w: json.Writer, v: MssPackage) {
     w.end_object()
 }
 
-fn jd_MssPackage(d: json.Doc, id: u32) -> MssPackage {
+private fn jd_MssPackage(d: json.Doc, id: u32) -> MssPackage {
     MssPackage(
         match codec.member(d, id, "encryption") { Some(n) => Some(jd_MssEncryption(d, n)), None => None },
         match codec.member(d, id, "manifestWindowSeconds") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1328,7 +1328,7 @@ fn jd_MssPackage(d: json.Doc, id: u32) -> MssPackage {
     )
 }
 
-fn js_CreateOriginEndpointRequest(inout w: json.Writer, v: CreateOriginEndpointRequest) {
+private fn js_CreateOriginEndpointRequest(inout w: json.Writer, v: CreateOriginEndpointRequest) {
     w.begin_object()
     match v.authorization {
         Some(x) => {
@@ -1421,7 +1421,7 @@ fn js_CreateOriginEndpointRequest(inout w: json.Writer, v: CreateOriginEndpointR
     w.end_object()
 }
 
-fn jd_HlsManifest(d: json.Doc, id: u32) -> HlsManifest {
+private fn jd_HlsManifest(d: json.Doc, id: u32) -> HlsManifest {
     HlsManifest(
         match codec.member(d, id, "adMarkers") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1436,7 +1436,7 @@ fn jd_HlsManifest(d: json.Doc, id: u32) -> HlsManifest {
     )
 }
 
-fn jd_ClistOfHlsManifest(d: json.Doc, id: u32) -> List[HlsManifest] {
+private fn jd_ClistOfHlsManifest(d: json.Doc, id: u32) -> List[HlsManifest] {
     let mut out: List[HlsManifest] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1445,7 +1445,7 @@ fn jd_ClistOfHlsManifest(d: json.Doc, id: u32) -> List[HlsManifest] {
     out
 }
 
-fn jd_CmafPackage(d: json.Doc, id: u32) -> CmafPackage {
+private fn jd_CmafPackage(d: json.Doc, id: u32) -> CmafPackage {
     CmafPackage(
         match codec.member(d, id, "encryption") { Some(n) => Some(jd_CmafEncryption(d, n)), None => None },
         match codec.member(d, id, "hlsManifests") { Some(n) => Some(jd_ClistOfHlsManifest(d, n)), None => None },
@@ -1455,7 +1455,7 @@ fn jd_CmafPackage(d: json.Doc, id: u32) -> CmafPackage {
     )
 }
 
-fn jd_CreateOriginEndpointResponse(d: json.Doc, id: u32) -> CreateOriginEndpointResponse {
+private fn jd_CreateOriginEndpointResponse(d: json.Doc, id: u32) -> CreateOriginEndpointResponse {
     CreateOriginEndpointResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "authorization") { Some(n) => Some(jd_Authorization(d, n)), None => None },
@@ -1477,34 +1477,34 @@ fn jd_CreateOriginEndpointResponse(d: json.Doc, id: u32) -> CreateOriginEndpoint
     )
 }
 
-fn js_DeleteChannelRequest(inout w: json.Writer, v: DeleteChannelRequest) {
+private fn js_DeleteChannelRequest(inout w: json.Writer, v: DeleteChannelRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteChannelResponse(d: json.Doc, id: u32) -> DeleteChannelResponse {
+private fn jd_DeleteChannelResponse(d: json.Doc, id: u32) -> DeleteChannelResponse {
     DeleteChannelResponse(
         false
     )
 }
 
-fn js_DeleteOriginEndpointRequest(inout w: json.Writer, v: DeleteOriginEndpointRequest) {
+private fn js_DeleteOriginEndpointRequest(inout w: json.Writer, v: DeleteOriginEndpointRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteOriginEndpointResponse(d: json.Doc, id: u32) -> DeleteOriginEndpointResponse {
+private fn jd_DeleteOriginEndpointResponse(d: json.Doc, id: u32) -> DeleteOriginEndpointResponse {
     DeleteOriginEndpointResponse(
         false
     )
 }
 
-fn js_DescribeChannelRequest(inout w: json.Writer, v: DescribeChannelRequest) {
+private fn js_DescribeChannelRequest(inout w: json.Writer, v: DescribeChannelRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeChannelResponse(d: json.Doc, id: u32) -> DescribeChannelResponse {
+private fn jd_DescribeChannelResponse(d: json.Doc, id: u32) -> DescribeChannelResponse {
     DescribeChannelResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1517,12 +1517,12 @@ fn jd_DescribeChannelResponse(d: json.Doc, id: u32) -> DescribeChannelResponse {
     )
 }
 
-fn js_DescribeHarvestJobRequest(inout w: json.Writer, v: DescribeHarvestJobRequest) {
+private fn js_DescribeHarvestJobRequest(inout w: json.Writer, v: DescribeHarvestJobRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeHarvestJobResponse(d: json.Doc, id: u32) -> DescribeHarvestJobResponse {
+private fn jd_DescribeHarvestJobResponse(d: json.Doc, id: u32) -> DescribeHarvestJobResponse {
     DescribeHarvestJobResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "channelId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1536,12 +1536,12 @@ fn jd_DescribeHarvestJobResponse(d: json.Doc, id: u32) -> DescribeHarvestJobResp
     )
 }
 
-fn js_DescribeOriginEndpointRequest(inout w: json.Writer, v: DescribeOriginEndpointRequest) {
+private fn js_DescribeOriginEndpointRequest(inout w: json.Writer, v: DescribeOriginEndpointRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeOriginEndpointResponse(d: json.Doc, id: u32) -> DescribeOriginEndpointResponse {
+private fn jd_DescribeOriginEndpointResponse(d: json.Doc, id: u32) -> DescribeOriginEndpointResponse {
     DescribeOriginEndpointResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "authorization") { Some(n) => Some(jd_Authorization(d, n)), None => None },
@@ -1563,12 +1563,12 @@ fn jd_DescribeOriginEndpointResponse(d: json.Doc, id: u32) -> DescribeOriginEndp
     )
 }
 
-fn js_ListChannelsRequest(inout w: json.Writer, v: ListChannelsRequest) {
+private fn js_ListChannelsRequest(inout w: json.Writer, v: ListChannelsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Channel(d: json.Doc, id: u32) -> Channel {
+private fn jd_Channel(d: json.Doc, id: u32) -> Channel {
     Channel(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1581,7 +1581,7 @@ fn jd_Channel(d: json.Doc, id: u32) -> Channel {
     )
 }
 
-fn jd_ClistOfChannel(d: json.Doc, id: u32) -> List[Channel] {
+private fn jd_ClistOfChannel(d: json.Doc, id: u32) -> List[Channel] {
     let mut out: List[Channel] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1590,19 +1590,19 @@ fn jd_ClistOfChannel(d: json.Doc, id: u32) -> List[Channel] {
     out
 }
 
-fn jd_ListChannelsResponse(d: json.Doc, id: u32) -> ListChannelsResponse {
+private fn jd_ListChannelsResponse(d: json.Doc, id: u32) -> ListChannelsResponse {
     ListChannelsResponse(
         match codec.member(d, id, "channels") { Some(n) => Some(jd_ClistOfChannel(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListHarvestJobsRequest(inout w: json.Writer, v: ListHarvestJobsRequest) {
+private fn js_ListHarvestJobsRequest(inout w: json.Writer, v: ListHarvestJobsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_HarvestJob(d: json.Doc, id: u32) -> HarvestJob {
+private fn jd_HarvestJob(d: json.Doc, id: u32) -> HarvestJob {
     HarvestJob(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "channelId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1616,7 +1616,7 @@ fn jd_HarvestJob(d: json.Doc, id: u32) -> HarvestJob {
     )
 }
 
-fn jd_ClistOfHarvestJob(d: json.Doc, id: u32) -> List[HarvestJob] {
+private fn jd_ClistOfHarvestJob(d: json.Doc, id: u32) -> List[HarvestJob] {
     let mut out: List[HarvestJob] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1625,19 +1625,19 @@ fn jd_ClistOfHarvestJob(d: json.Doc, id: u32) -> List[HarvestJob] {
     out
 }
 
-fn jd_ListHarvestJobsResponse(d: json.Doc, id: u32) -> ListHarvestJobsResponse {
+private fn jd_ListHarvestJobsResponse(d: json.Doc, id: u32) -> ListHarvestJobsResponse {
     ListHarvestJobsResponse(
         match codec.member(d, id, "harvestJobs") { Some(n) => Some(jd_ClistOfHarvestJob(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListOriginEndpointsRequest(inout w: json.Writer, v: ListOriginEndpointsRequest) {
+private fn js_ListOriginEndpointsRequest(inout w: json.Writer, v: ListOriginEndpointsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_OriginEndpoint(d: json.Doc, id: u32) -> OriginEndpoint {
+private fn jd_OriginEndpoint(d: json.Doc, id: u32) -> OriginEndpoint {
     OriginEndpoint(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "authorization") { Some(n) => Some(jd_Authorization(d, n)), None => None },
@@ -1659,7 +1659,7 @@ fn jd_OriginEndpoint(d: json.Doc, id: u32) -> OriginEndpoint {
     )
 }
 
-fn jd_ClistOfOriginEndpoint(d: json.Doc, id: u32) -> List[OriginEndpoint] {
+private fn jd_ClistOfOriginEndpoint(d: json.Doc, id: u32) -> List[OriginEndpoint] {
     let mut out: List[OriginEndpoint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1668,19 +1668,19 @@ fn jd_ClistOfOriginEndpoint(d: json.Doc, id: u32) -> List[OriginEndpoint] {
     out
 }
 
-fn jd_ListOriginEndpointsResponse(d: json.Doc, id: u32) -> ListOriginEndpointsResponse {
+private fn jd_ListOriginEndpointsResponse(d: json.Doc, id: u32) -> ListOriginEndpointsResponse {
     ListOriginEndpointsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "originEndpoints") { Some(n) => Some(jd_ClistOfOriginEndpoint(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CmapOfstring(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CmapOfstring(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1689,7 +1689,7 @@ fn js_CmapOfstring(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CmapOfstring(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CmapOfstring(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1701,18 +1701,18 @@ fn jd_CmapOfstring(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CmapOfstring(d, n)), None => None }
     )
 }
 
-fn js_RotateChannelCredentialsRequest(inout w: json.Writer, v: RotateChannelCredentialsRequest) {
+private fn js_RotateChannelCredentialsRequest(inout w: json.Writer, v: RotateChannelCredentialsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_RotateChannelCredentialsResponse(d: json.Doc, id: u32) -> RotateChannelCredentialsResponse {
+private fn jd_RotateChannelCredentialsResponse(d: json.Doc, id: u32) -> RotateChannelCredentialsResponse {
     RotateChannelCredentialsResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1725,12 +1725,12 @@ fn jd_RotateChannelCredentialsResponse(d: json.Doc, id: u32) -> RotateChannelCre
     )
 }
 
-fn js_RotateIngestEndpointCredentialsRequest(inout w: json.Writer, v: RotateIngestEndpointCredentialsRequest) {
+private fn js_RotateIngestEndpointCredentialsRequest(inout w: json.Writer, v: RotateIngestEndpointCredentialsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_RotateIngestEndpointCredentialsResponse(d: json.Doc, id: u32) -> RotateIngestEndpointCredentialsResponse {
+private fn jd_RotateIngestEndpointCredentialsResponse(d: json.Doc, id: u32) -> RotateIngestEndpointCredentialsResponse {
     RotateIngestEndpointCredentialsResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1743,19 +1743,19 @@ fn jd_RotateIngestEndpointCredentialsResponse(d: json.Doc, id: u32) -> RotateIng
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CmapOfstring(inout w, v.tags)
     w.end_object()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_UpdateChannelRequest(inout w: json.Writer, v: UpdateChannelRequest) {
+private fn js_UpdateChannelRequest(inout w: json.Writer, v: UpdateChannelRequest) {
     w.begin_object()
     match v.description {
         Some(x) => {
@@ -1767,7 +1767,7 @@ fn js_UpdateChannelRequest(inout w: json.Writer, v: UpdateChannelRequest) {
     w.end_object()
 }
 
-fn jd_UpdateChannelResponse(d: json.Doc, id: u32) -> UpdateChannelResponse {
+private fn jd_UpdateChannelResponse(d: json.Doc, id: u32) -> UpdateChannelResponse {
     UpdateChannelResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1780,7 +1780,7 @@ fn jd_UpdateChannelResponse(d: json.Doc, id: u32) -> UpdateChannelResponse {
     )
 }
 
-fn js_UpdateOriginEndpointRequest(inout w: json.Writer, v: UpdateOriginEndpointRequest) {
+private fn js_UpdateOriginEndpointRequest(inout w: json.Writer, v: UpdateOriginEndpointRequest) {
     w.begin_object()
     match v.authorization {
         Some(x) => {
@@ -1862,7 +1862,7 @@ fn js_UpdateOriginEndpointRequest(inout w: json.Writer, v: UpdateOriginEndpointR
     w.end_object()
 }
 
-fn jd_UpdateOriginEndpointResponse(d: json.Doc, id: u32) -> UpdateOriginEndpointResponse {
+private fn jd_UpdateOriginEndpointResponse(d: json.Doc, id: u32) -> UpdateOriginEndpointResponse {
     UpdateOriginEndpointResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "authorization") { Some(n) => Some(jd_Authorization(d, n)), None => None },
@@ -1885,7 +1885,7 @@ fn jd_UpdateOriginEndpointResponse(d: json.Doc, id: u32) -> UpdateOriginEndpoint
 }
 
 /// Changes the Channel's properities to configure log subscription
-pub fn configure_logs(c: Client, input: ConfigureLogsRequest) -> Result[ConfigureLogsResponse, client.Error] uses net, io, clock, threads, fs {
+fn configure_logs(c: Client, input: ConfigureLogsRequest) -> Result[ConfigureLogsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ConfigureLogs")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1907,7 +1907,7 @@ pub fn configure_logs(c: Client, input: ConfigureLogsRequest) -> Result[Configur
 }
 
 /// Creates a new Channel.
-pub fn create_channel(c: Client, input: CreateChannelRequest) -> Result[CreateChannelResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_channel(c: Client, input: CreateChannelRequest) -> Result[CreateChannelResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateChannel")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1927,7 +1927,7 @@ pub fn create_channel(c: Client, input: CreateChannelRequest) -> Result[CreateCh
 }
 
 /// Creates a new HarvestJob record.
-pub fn create_harvest_job(c: Client, input: CreateHarvestJobRequest) -> Result[CreateHarvestJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_harvest_job(c: Client, input: CreateHarvestJobRequest) -> Result[CreateHarvestJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateHarvestJob")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1947,7 +1947,7 @@ pub fn create_harvest_job(c: Client, input: CreateHarvestJobRequest) -> Result[C
 }
 
 /// Creates a new OriginEndpoint record.
-pub fn create_origin_endpoint(c: Client, input: CreateOriginEndpointRequest) -> Result[CreateOriginEndpointResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_origin_endpoint(c: Client, input: CreateOriginEndpointRequest) -> Result[CreateOriginEndpointResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateOriginEndpoint")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1967,7 +1967,7 @@ pub fn create_origin_endpoint(c: Client, input: CreateOriginEndpointRequest) -> 
 }
 
 /// Deletes an existing Channel.
-pub fn delete_channel(c: Client, input: DeleteChannelRequest) -> Result[DeleteChannelResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_channel(c: Client, input: DeleteChannelRequest) -> Result[DeleteChannelResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteChannel")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1980,7 +1980,7 @@ pub fn delete_channel(c: Client, input: DeleteChannelRequest) -> Result[DeleteCh
 }
 
 /// Deletes an existing OriginEndpoint.
-pub fn delete_origin_endpoint(c: Client, input: DeleteOriginEndpointRequest) -> Result[DeleteOriginEndpointResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_origin_endpoint(c: Client, input: DeleteOriginEndpointRequest) -> Result[DeleteOriginEndpointResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteOriginEndpoint")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1993,7 +1993,7 @@ pub fn delete_origin_endpoint(c: Client, input: DeleteOriginEndpointRequest) -> 
 }
 
 /// Gets details about a Channel.
-pub fn describe_channel(c: Client, input: DescribeChannelRequest) -> Result[DescribeChannelResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_channel(c: Client, input: DescribeChannelRequest) -> Result[DescribeChannelResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeChannel")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2010,7 +2010,7 @@ pub fn describe_channel(c: Client, input: DescribeChannelRequest) -> Result[Desc
 }
 
 /// Gets details about an existing HarvestJob.
-pub fn describe_harvest_job(c: Client, input: DescribeHarvestJobRequest) -> Result[DescribeHarvestJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_harvest_job(c: Client, input: DescribeHarvestJobRequest) -> Result[DescribeHarvestJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeHarvestJob")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2027,7 +2027,7 @@ pub fn describe_harvest_job(c: Client, input: DescribeHarvestJobRequest) -> Resu
 }
 
 /// Gets details about an existing OriginEndpoint.
-pub fn describe_origin_endpoint(c: Client, input: DescribeOriginEndpointRequest) -> Result[DescribeOriginEndpointResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_origin_endpoint(c: Client, input: DescribeOriginEndpointRequest) -> Result[DescribeOriginEndpointResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeOriginEndpoint")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2044,7 +2044,7 @@ pub fn describe_origin_endpoint(c: Client, input: DescribeOriginEndpointRequest)
 }
 
 /// Returns a collection of Channels.
-pub fn list_channels(c: Client, input: ListChannelsRequest) -> Result[ListChannelsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_channels(c: Client, input: ListChannelsRequest) -> Result[ListChannelsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListChannels")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2068,7 +2068,7 @@ pub fn list_channels(c: Client, input: ListChannelsRequest) -> Result[ListChanne
 }
 
 /// Every page of `list_channels`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_channels_pages(c: Client, input: ListChannelsRequest, max_pages: usize) -> Result[List[ListChannelsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_channels_pages(c: Client, input: ListChannelsRequest, max_pages: usize) -> Result[List[ListChannelsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListChannelsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2091,7 +2091,7 @@ pub fn list_channels_pages(c: Client, input: ListChannelsRequest, max_pages: usi
 }
 
 /// Returns a collection of HarvestJob records.
-pub fn list_harvest_jobs(c: Client, input: ListHarvestJobsRequest) -> Result[ListHarvestJobsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_harvest_jobs(c: Client, input: ListHarvestJobsRequest) -> Result[ListHarvestJobsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListHarvestJobs")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2123,7 +2123,7 @@ pub fn list_harvest_jobs(c: Client, input: ListHarvestJobsRequest) -> Result[Lis
 }
 
 /// Every page of `list_harvest_jobs`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_harvest_jobs_pages(c: Client, input: ListHarvestJobsRequest, max_pages: usize) -> Result[List[ListHarvestJobsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_harvest_jobs_pages(c: Client, input: ListHarvestJobsRequest, max_pages: usize) -> Result[List[ListHarvestJobsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListHarvestJobsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2146,7 +2146,7 @@ pub fn list_harvest_jobs_pages(c: Client, input: ListHarvestJobsRequest, max_pag
 }
 
 /// Returns a collection of OriginEndpoint records.
-pub fn list_origin_endpoints(c: Client, input: ListOriginEndpointsRequest) -> Result[ListOriginEndpointsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_origin_endpoints(c: Client, input: ListOriginEndpointsRequest) -> Result[ListOriginEndpointsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListOriginEndpoints")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2174,7 +2174,7 @@ pub fn list_origin_endpoints(c: Client, input: ListOriginEndpointsRequest) -> Re
 }
 
 /// Every page of `list_origin_endpoints`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_origin_endpoints_pages(c: Client, input: ListOriginEndpointsRequest, max_pages: usize) -> Result[List[ListOriginEndpointsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_origin_endpoints_pages(c: Client, input: ListOriginEndpointsRequest, max_pages: usize) -> Result[List[ListOriginEndpointsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListOriginEndpointsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2196,7 +2196,7 @@ pub fn list_origin_endpoints_pages(c: Client, input: ListOriginEndpointsRequest,
     Ok(pages)
 }
 
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2213,7 +2213,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Changes the Channel's first IngestEndpoint's username and password.
-pub fn rotate_channel_credentials(c: Client, input: RotateChannelCredentialsRequest) -> Result[RotateChannelCredentialsResponse, client.Error] uses net, io, clock, threads, fs {
+fn rotate_channel_credentials(c: Client, input: RotateChannelCredentialsRequest) -> Result[RotateChannelCredentialsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RotateChannelCredentials")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2231,7 +2231,7 @@ pub fn rotate_channel_credentials(c: Client, input: RotateChannelCredentialsRequ
 }
 
 /// Rotate the IngestEndpoint's username and password, as specified by the IngestEndpoint's id.
-pub fn rotate_ingest_endpoint_credentials(c: Client, input: RotateIngestEndpointCredentialsRequest) -> Result[RotateIngestEndpointCredentialsResponse, client.Error] uses net, io, clock, threads, fs {
+fn rotate_ingest_endpoint_credentials(c: Client, input: RotateIngestEndpointCredentialsRequest) -> Result[RotateIngestEndpointCredentialsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RotateIngestEndpointCredentials")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2250,7 +2250,7 @@ pub fn rotate_ingest_endpoint_credentials(c: Client, input: RotateIngestEndpoint
     Ok(out)
 }
 
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2266,7 +2266,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.E
     Ok(())
 }
 
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2282,7 +2282,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), clie
 }
 
 /// Updates an existing Channel.
-pub fn update_channel(c: Client, input: UpdateChannelRequest) -> Result[UpdateChannelResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_channel(c: Client, input: UpdateChannelRequest) -> Result[UpdateChannelResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateChannel")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2303,7 +2303,7 @@ pub fn update_channel(c: Client, input: UpdateChannelRequest) -> Result[UpdateCh
 }
 
 /// Updates an existing OriginEndpoint.
-pub fn update_origin_endpoint(c: Client, input: UpdateOriginEndpointRequest) -> Result[UpdateOriginEndpointResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_origin_endpoint(c: Client, input: UpdateOriginEndpointRequest) -> Result[UpdateOriginEndpointResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateOriginEndpoint")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2323,4 +2323,4 @@ pub fn update_origin_endpoint(c: Client, input: UpdateOriginEndpointRequest) -> 
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mediapackage.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

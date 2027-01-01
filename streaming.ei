@@ -30,14 +30,14 @@ import aws.sigv4
 import aws.transport
 
 /// The largest message accepted: AWS's limits (16 MiB of payload, 128 KiB of headers).
-pub const MAX_MESSAGE: usize = 16908288
+const MAX_MESSAGE: usize = 16908288
 
 /// A request body read while it is sent, never held whole: `size`, which AWS needs to know, and `open`,
 /// which starts it from its beginning, once for each attempt.
-pub type Source = pool.Source
+type Source = pool.Source
 
 /// The file at `path`, of the size it has now.
-pub fn from_file(path: List[u8]) -> Result[Source, sc.Error] uses fs, io {
+fn from_file(path: List[u8]) -> Result[Source, sc.Error] uses fs, io {
     match pool.file_source(path) {
         Ok(s) => Ok(s)
         Err(m) => Err(sc.Invalid(m.message))
@@ -45,30 +45,30 @@ pub fn from_file(path: List[u8]) -> Result[Source, sc.Error] uses fs, io {
 }
 
 /// `size` bytes from the readers `open` makes, each from the beginning.
-pub fn source(size: u64, open: fn() -> Result[http.Body, ioerror.Error]) -> Source { pool.Source(Some(size), open) }
+fn source(size: u64, open: fn() -> Result[http.Body, ioerror.Error]) -> Source { pool.Source(Some(size), open) }
 
-pub fn from_bytes(b: List[u8]) -> Source { pool.bytes_source(b) }
+fn from_bytes(b: List[u8]) -> Source { pool.bytes_source(b) }
 
 /// `size` bytes from `r`, which can be read only once (a pipe, another response's body): a call
 /// that fails isn't tried again.
-pub fn once(r: http.Body, size: u64) -> Source { pool.once_source(r, Some(size)) }
+fn once(r: http.Body, size: u64) -> Source { pool.once_source(r, Some(size)) }
 
 /// Stops a stream from any task: `cancel()`, after which the reading task gets None within
 /// 100 ms and the connection (or h2 stream) is given up.
-pub type Cancel = pool.Cancel
+type Cancel = pool.Cancel
 
 // how often a two-way stream that waits looks for a stop
-const CANCEL_STEP_MS: i64 = 100
+private const CANCEL_STEP_MS: i64 = 100
 
-pub fn canceller() -> Cancel { pool.Cancel(task.root()) }
+fn canceller() -> Cancel { pool.Cancel(task.root()) }
 
 /// A response body read as it arrives, a `stream.Reader`: 1 to `max` bytes a read, empty at the
 /// end. A read waits at most the client's timeout; one that timed out (`ioerror.TimedOut`) can be
 /// repeated, any other error ends the body. Read it to its end or `close` it.
-pub type Body = { from: pool.Incoming, stop: Cancel }
+type Body = { from: pool.Incoming, stop: Cancel }
 
 /// The body of an opened response. `stop` is the one it was opened with.
-pub fn body(from: pool.Incoming, stop: Cancel) -> Body { Body(from, stop) }
+fn body(from: pool.Incoming, stop: Cancel) -> Body { Body(from, stop) }
 
 impl stream.Reader for Body {
     fn read(inout self, max: usize) -> Result[List[u8], ioerror.Error] uses io { self.from.read(max) }
@@ -88,37 +88,37 @@ impl Body {
 /// `exception` or `error` message and a body that stops inside a message are errors. After
 /// the end or an error (other than a timeout) the connection is given up and every further
 /// call returns None.
-pub type Events = { body: pool.Incoming, proto: sc.Protocol, buf: List[u8], over: bool, stop: Cancel, initial: Option[List[u8]], held: Option[eventstream.Message] }
+type Events = { body: pool.Incoming, proto: sc.Protocol, buf: List[u8], over: bool, stop: Cancel, initial: Option[List[u8]], held: Option[eventstream.Message] }
 
 /// The events of an opened response's `body`. `stop` is the one it was opened with.
-pub fn events(body: pool.Incoming, proto: sc.Protocol, stop: Cancel) -> Events { Events(body, proto, List.new(), false, stop, None, None) }
+fn events(body: pool.Incoming, proto: sc.Protocol, stop: Cancel) -> Events { Events(body, proto, List.new(), false, stop, None, None) }
 
-fn failed(why: str) -> sc.Error {
+private fn failed(why: str) -> sc.Error {
     let mut m = String.from("event stream: ")
     m.push_str(why)
     sc.Decode(m)
 }
 
 // what went wrong while an event stream was read or written
-fn broken[T: Show](kind: ioerror.Kind, why: T) -> sc.Error { sc.Transport(ioerror.new(kind, "event stream: {why}")) }
+private fn broken[T: Show](kind: ioerror.Kind, why: T) -> sc.Error { sc.Transport(ioerror.new(kind, "event stream: {why}")) }
 
-fn late() -> sc.Error { sc.Transport(ioerror.new(ioerror.TimedOut, "event stream: timed out waiting for the next event")) }
+private fn late() -> sc.Error { sc.Transport(ioerror.new(ioerror.TimedOut, "event stream: timed out waiting for the next event")) }
 
 /// Whether `e` is a `next_by` (or `next`) that ran out of time: the stream is still open and
 /// may be read again.
-pub fn timed_out(e: sc.Error) -> bool {
+fn timed_out(e: sc.Error) -> bool {
     match e {
         sc.Transport(x) => x.kind == ioerror.TimedOut
         _ => false
     }
 }
 
-fn be32(b: List[u8], at: usize) -> u64 {
+private fn be32(b: List[u8], at: usize) -> u64 {
     ((b[at] as u64) << 24) | ((b[at + 1] as u64) << 16) | ((b[at + 2] as u64) << 8) | (b[at + 3] as u64)
 }
 
 /// The length of the message `buf` starts with, once its prelude is there and checks out.
-fn length_of(buf: List[u8]) -> Result[Option[usize], sc.Error] {
+private fn length_of(buf: List[u8]) -> Result[Option[usize], sc.Error] {
     if buf.len() < 12 { return Ok(None) }
     if codec.crc32(bytes.slice(buf, 0, 8)) != be32(buf, 8) as u32 { return Err(failed("the prelude's checksum does not match")) }
     let total = be32(buf, 0) as usize
@@ -235,10 +235,10 @@ impl Events {
     }
 }
 
-fn is_initial(m: eventstream.Message) -> bool { eventstream.header_text(m, ":event-type") == String.from("initial-response") }
+private fn is_initial(m: eventstream.Message) -> bool { eventstream.header_text(m, ":event-type") == String.from("initial-response") }
 
 /// A whole message; an `error` or `exception` message is an error.
-fn message(src: List[u8], proto: sc.Protocol) -> Result[eventstream.Message, sc.Error] {
+private fn message(src: List[u8], proto: sc.Protocol) -> Result[eventstream.Message, sc.Error] {
     let msgs = match eventstream.decode(src) {
         Ok(x) => x
         Err(m) => return Err(sc.Decode(m))
@@ -258,10 +258,10 @@ fn message(src: List[u8], proto: sc.Protocol) -> Result[eventstream.Message, sc.
 
 /// The sending side of a `Duplex`. A copy sends on the same stream; messages from several tasks go
 /// out one after the other.
-pub type Sender = { stream: h2.Stream, box: sync.Lock[Outbox], wait: time.Duration }
+type Sender = { stream: h2.Stream, box: sync.Lock[Outbox], wait: time.Duration }
 
 /// What sending changes: the chain of signatures, and whether no more can be sent.
-pub type Outbox = { signer: sigv4.EventSigner, over: bool }
+type Outbox = { signer: sigv4.EventSigner, over: bool }
 
 impl Sender {
     /// Signs `m` and sends it, waiting at most the client's timeout for the service to take it. An error ends
@@ -301,11 +301,11 @@ impl Sender {
 /// tasks, and mostly are: a service may answer an event before the next one is sent, and one that isn't
 /// read may stop taking events. The service refuses a request, or ends a stream, in `next`. The
 /// connection ends with the stream, and when the last copy of the `Duplex` is dropped.
-pub type Duplex = { sender: Sender, events: Events, answer: sync.Lock[Option[Answer]], proto: sc.Protocol, own: Mutex[Owner] }
+type Duplex = { sender: Sender, events: Events, answer: sync.Lock[Option[Answer]], proto: sc.Protocol, own: Mutex[Owner] }
 
 /// Ends the stream when the last copy of a `Duplex` goes. (Never locked: a copy taken out of the Mutex would be
 /// dropped too.)
-pub type Owner = { end: fn() -> () }
+type Owner = { end: fn() -> () }
 
 impl Drop for Owner {
     fn drop(inout self) {
@@ -315,10 +315,10 @@ impl Drop for Owner {
 }
 
 /// The response's head, or the refusal, once it is there.
-type Answer = { head: sc.Response, refused: Option[sc.Error] }
+private type Answer = { head: sc.Response, refused: Option[sc.Error] }
 
 /// The stream of `t`, just opened. `wait` is the longest one read, or the sending of one event, may take.
-pub fn duplex(t: transport.TwoWay, proto: sc.Protocol, wait: time.Duration) -> Duplex uses io, clock, threads {
+fn duplex(t: transport.TwoWay, proto: sc.Protocol, wait: time.Duration) -> Duplex uses io, clock, threads {
     let st = t.stream
     let conn = t.conn
     let stop = canceller()
@@ -433,4 +433,4 @@ impl Duplex {
 }
 
 /// The most read of a refusal's error document.
-const MAX_ERROR_BODY: usize = 1048576
+private const MAX_ERROR_BODY: usize = 1048576

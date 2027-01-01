@@ -15,795 +15,795 @@ import aws.client as runtime
 import aws.partitions
 
 /// A KafkaConnect client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("KafkaConnect"), String.from("kafkaconnect"), client.RestJson1, String.from("2021-09-14"), rules, String.from("KafkaConnect"), false)))
 }
 
 /// The scale-in policy for the connector.
-pub type ScaleInPolicy = { cpu_utilization_percentage: i32 }
+type ScaleInPolicy = { cpu_utilization_percentage: i32 }
 
 /// The scale-out policy for the connector.
-pub type ScaleOutPolicy = { cpu_utilization_percentage: i32 }
+type ScaleOutPolicy = { cpu_utilization_percentage: i32 }
 
 /// Specifies how the connector scales.
-pub type AutoScaling = { max_worker_count: i32, mcu_count: i32, min_worker_count: i32, scale_in_policy: Option[ScaleInPolicy], scale_out_policy: Option[ScaleOutPolicy], max_autoscaling_task_count: i32 }
+type AutoScaling = { max_worker_count: i32, mcu_count: i32, min_worker_count: i32, scale_in_policy: Option[ScaleInPolicy], scale_out_policy: Option[ScaleOutPolicy], max_autoscaling_task_count: i32 }
 
 /// Details about a connector's provisioned capacity.
-pub type ProvisionedCapacity = { mcu_count: i32, worker_count: i32 }
+type ProvisionedCapacity = { mcu_count: i32, worker_count: i32 }
 
 /// Information about the capacity of the connector, whether it is auto scaled or provisioned.
-pub type Capacity = { auto_scaling: Option[AutoScaling], provisioned_capacity: Option[ProvisionedCapacity] }
+type Capacity = { auto_scaling: Option[AutoScaling], provisioned_capacity: Option[ProvisionedCapacity] }
 
 /// Information about the VPC in which the connector resides.
-pub type Vpc = { security_groups: Option[List[String]], subnets: List[String] }
+type Vpc = { security_groups: Option[List[String]], subnets: List[String] }
 
 /// The details of the Apache Kafka cluster to which the connector is connected.
-pub type ApacheKafkaCluster = { bootstrap_servers: String, vpc: Vpc }
+type ApacheKafkaCluster = { bootstrap_servers: String, vpc: Vpc }
 
 /// The details of the Apache Kafka cluster to which the connector is connected.
-pub type KafkaCluster = { apache_kafka_cluster: ApacheKafkaCluster }
+type KafkaCluster = { apache_kafka_cluster: ApacheKafkaCluster }
 
 /// The client authentication information used in order to authenticate with the Apache Kafka cluster.
-pub type KafkaClusterClientAuthentication = { authentication_type: String }
+type KafkaClusterClientAuthentication = { authentication_type: String }
 
 /// Details of encryption in transit to the Apache Kafka cluster.
-pub type KafkaClusterEncryptionInTransit = { encryption_type: String }
+type KafkaClusterEncryptionInTransit = { encryption_type: String }
 
 /// The settings for delivering connector logs to Amazon CloudWatch Logs.
-pub type CloudWatchLogsLogDelivery = { enabled: bool, log_group: Option[String] }
+type CloudWatchLogsLogDelivery = { enabled: bool, log_group: Option[String] }
 
 /// The settings for delivering logs to Amazon Kinesis Data Firehose.
-pub type FirehoseLogDelivery = { delivery_stream: Option[String], enabled: bool }
+type FirehoseLogDelivery = { delivery_stream: Option[String], enabled: bool }
 
 /// Details about delivering logs to Amazon S3.
-pub type S3LogDelivery = { bucket: Option[String], enabled: bool, prefix: Option[String] }
+type S3LogDelivery = { bucket: Option[String], enabled: bool, prefix: Option[String] }
 
 /// Workers can send worker logs to different destination types.
-pub type WorkerLogDelivery = { cloud_watch_logs: Option[CloudWatchLogsLogDelivery], firehose: Option[FirehoseLogDelivery], s3: Option[S3LogDelivery] }
+type WorkerLogDelivery = { cloud_watch_logs: Option[CloudWatchLogsLogDelivery], firehose: Option[FirehoseLogDelivery], s3: Option[S3LogDelivery] }
 
 /// Details about log delivery.
-pub type LogDelivery = { worker_log_delivery: WorkerLogDelivery }
+type LogDelivery = { worker_log_delivery: WorkerLogDelivery }
 
 /// A plugin is an Amazon Web Services resource that contains the code that defines a connector's logic.
-pub type CustomPlugin = { custom_plugin_arn: String, revision: i64 }
+type CustomPlugin = { custom_plugin_arn: String, revision: i64 }
 
 /// A plugin is an Amazon Web Services resource that contains the code that defines your connector logic.
-pub type Plugin = { custom_plugin: CustomPlugin }
+type Plugin = { custom_plugin: CustomPlugin }
 
 /// The configuration of the workers, which are the processes that run the connector logic.
-pub type WorkerConfiguration = { revision: i64, worker_configuration_arn: String }
+type WorkerConfiguration = { revision: i64, worker_configuration_arn: String }
 
-pub type CreateConnectorRequest = { capacity: Capacity, connector_configuration: Map[String, String], connector_description: Option[String], connector_name: String, kafka_cluster: KafkaCluster, kafka_cluster_client_authentication: KafkaClusterClientAuthentication, kafka_cluster_encryption_in_transit: KafkaClusterEncryptionInTransit, kafka_connect_version: String, log_delivery: Option[LogDelivery], network_type: Option[String], plugins: List[Plugin], service_execution_role_arn: String, worker_configuration: Option[WorkerConfiguration], tags: Option[Map[String, String]] }
+type CreateConnectorRequest = { capacity: Capacity, connector_configuration: Map[String, String], connector_description: Option[String], connector_name: String, kafka_cluster: KafkaCluster, kafka_cluster_client_authentication: KafkaClusterClientAuthentication, kafka_cluster_encryption_in_transit: KafkaClusterEncryptionInTransit, kafka_connect_version: String, log_delivery: Option[LogDelivery], network_type: Option[String], plugins: List[Plugin], service_execution_role_arn: String, worker_configuration: Option[WorkerConfiguration], tags: Option[Map[String, String]] }
 
-pub type CreateConnectorResponse = { connector_arn: Option[String], connector_name: Option[String], connector_state: Option[String] }
+type CreateConnectorResponse = { connector_arn: Option[String], connector_name: Option[String], connector_state: Option[String] }
 
 /// The location of an object in Amazon S3.
-pub type S3Location = { bucket_arn: String, file_key: String, object_version: Option[String] }
+type S3Location = { bucket_arn: String, file_key: String, object_version: Option[String] }
 
 /// Information about the location of a custom plugin.
-pub type CustomPluginLocation = { s3_location: S3Location }
+type CustomPluginLocation = { s3_location: S3Location }
 
-pub type CreateCustomPluginRequest = { content_type: String, description: Option[String], location: CustomPluginLocation, name: String, tags: Option[Map[String, String]] }
+type CreateCustomPluginRequest = { content_type: String, description: Option[String], location: CustomPluginLocation, name: String, tags: Option[Map[String, String]] }
 
-pub type CreateCustomPluginResponse = { custom_plugin_arn: Option[String], custom_plugin_state: Option[String], name: Option[String], revision: i64 }
+type CreateCustomPluginResponse = { custom_plugin_arn: Option[String], custom_plugin_state: Option[String], name: Option[String], revision: i64 }
 
-pub type CreateWorkerConfigurationRequest = { description: Option[String], name: String, properties_file_content: String, tags: Option[Map[String, String]] }
+type CreateWorkerConfigurationRequest = { description: Option[String], name: String, properties_file_content: String, tags: Option[Map[String, String]] }
 
 /// The summary of a worker configuration revision.
-pub type WorkerConfigurationRevisionSummary = { creation_time: Option[time.Timestamp], description: Option[String], revision: i64 }
+type WorkerConfigurationRevisionSummary = { creation_time: Option[time.Timestamp], description: Option[String], revision: i64 }
 
-pub type CreateWorkerConfigurationResponse = { creation_time: Option[time.Timestamp], latest_revision: Option[WorkerConfigurationRevisionSummary], name: Option[String], worker_configuration_arn: Option[String], worker_configuration_state: Option[String] }
+type CreateWorkerConfigurationResponse = { creation_time: Option[time.Timestamp], latest_revision: Option[WorkerConfigurationRevisionSummary], name: Option[String], worker_configuration_arn: Option[String], worker_configuration_state: Option[String] }
 
-pub type DeleteConnectorRequest = { connector_arn: String, current_version: Option[String] }
+type DeleteConnectorRequest = { connector_arn: String, current_version: Option[String] }
 
-pub type DeleteConnectorResponse = { connector_arn: Option[String], connector_state: Option[String] }
+type DeleteConnectorResponse = { connector_arn: Option[String], connector_state: Option[String] }
 
-pub type DeleteCustomPluginRequest = { custom_plugin_arn: String }
+type DeleteCustomPluginRequest = { custom_plugin_arn: String }
 
-pub type DeleteCustomPluginResponse = { custom_plugin_arn: Option[String], custom_plugin_state: Option[String] }
+type DeleteCustomPluginResponse = { custom_plugin_arn: Option[String], custom_plugin_state: Option[String] }
 
-pub type DeleteWorkerConfigurationRequest = { worker_configuration_arn: String }
+type DeleteWorkerConfigurationRequest = { worker_configuration_arn: String }
 
-pub type DeleteWorkerConfigurationResponse = { worker_configuration_arn: Option[String], worker_configuration_state: Option[String] }
+type DeleteWorkerConfigurationResponse = { worker_configuration_arn: Option[String], worker_configuration_state: Option[String] }
 
-pub type DescribeConnectorRequest = { connector_arn: String }
+type DescribeConnectorRequest = { connector_arn: String }
 
 /// The description of the scale-in policy for the connector.
-pub type ScaleInPolicyDescription = { cpu_utilization_percentage: i32 }
+type ScaleInPolicyDescription = { cpu_utilization_percentage: i32 }
 
 /// The description of the scale-out policy for the connector.
-pub type ScaleOutPolicyDescription = { cpu_utilization_percentage: i32 }
+type ScaleOutPolicyDescription = { cpu_utilization_percentage: i32 }
 
 /// Information about the auto scaling parameters for the connector.
-pub type AutoScalingDescription = { max_worker_count: i32, mcu_count: i32, min_worker_count: i32, scale_in_policy: Option[ScaleInPolicyDescription], scale_out_policy: Option[ScaleOutPolicyDescription], max_autoscaling_task_count: i32 }
+type AutoScalingDescription = { max_worker_count: i32, mcu_count: i32, min_worker_count: i32, scale_in_policy: Option[ScaleInPolicyDescription], scale_out_policy: Option[ScaleOutPolicyDescription], max_autoscaling_task_count: i32 }
 
 /// The description of a connector's provisioned capacity.
-pub type ProvisionedCapacityDescription = { mcu_count: i32, worker_count: i32 }
+type ProvisionedCapacityDescription = { mcu_count: i32, worker_count: i32 }
 
 /// A description of the connector's capacity.
-pub type CapacityDescription = { auto_scaling: Option[AutoScalingDescription], provisioned_capacity: Option[ProvisionedCapacityDescription] }
+type CapacityDescription = { auto_scaling: Option[AutoScalingDescription], provisioned_capacity: Option[ProvisionedCapacityDescription] }
 
 /// The description of the VPC in which the connector resides.
-pub type VpcDescription = { security_groups: Option[List[String]], subnets: Option[List[String]] }
+type VpcDescription = { security_groups: Option[List[String]], subnets: Option[List[String]] }
 
 /// The description of the Apache Kafka cluster to which the connector is connected.
-pub type ApacheKafkaClusterDescription = { bootstrap_servers: Option[String], vpc: Option[VpcDescription] }
+type ApacheKafkaClusterDescription = { bootstrap_servers: Option[String], vpc: Option[VpcDescription] }
 
 /// Details of how to connect to the Apache Kafka cluster.
-pub type KafkaClusterDescription = { apache_kafka_cluster: Option[ApacheKafkaClusterDescription] }
+type KafkaClusterDescription = { apache_kafka_cluster: Option[ApacheKafkaClusterDescription] }
 
 /// The client authentication information used in order to authenticate with the Apache Kafka cluster.
-pub type KafkaClusterClientAuthenticationDescription = { authentication_type: Option[String] }
+type KafkaClusterClientAuthenticationDescription = { authentication_type: Option[String] }
 
 /// The description of the encryption in transit to the Apache Kafka cluster.
-pub type KafkaClusterEncryptionInTransitDescription = { encryption_type: Option[String] }
+type KafkaClusterEncryptionInTransitDescription = { encryption_type: Option[String] }
 
 /// A description of the log delivery settings.
-pub type CloudWatchLogsLogDeliveryDescription = { enabled: bool, log_group: Option[String] }
+type CloudWatchLogsLogDeliveryDescription = { enabled: bool, log_group: Option[String] }
 
 /// A description of the settings for delivering logs to Amazon Kinesis Data Firehose.
-pub type FirehoseLogDeliveryDescription = { delivery_stream: Option[String], enabled: bool }
+type FirehoseLogDeliveryDescription = { delivery_stream: Option[String], enabled: bool }
 
 /// The description of the details about delivering logs to Amazon S3.
-pub type S3LogDeliveryDescription = { bucket: Option[String], enabled: bool, prefix: Option[String] }
+type S3LogDeliveryDescription = { bucket: Option[String], enabled: bool, prefix: Option[String] }
 
 /// Workers can send worker logs to different destination types.
-pub type WorkerLogDeliveryDescription = { cloud_watch_logs: Option[CloudWatchLogsLogDeliveryDescription], firehose: Option[FirehoseLogDeliveryDescription], s3: Option[S3LogDeliveryDescription] }
+type WorkerLogDeliveryDescription = { cloud_watch_logs: Option[CloudWatchLogsLogDeliveryDescription], firehose: Option[FirehoseLogDeliveryDescription], s3: Option[S3LogDeliveryDescription] }
 
 /// The description of the log delivery settings.
-pub type LogDeliveryDescription = { worker_log_delivery: Option[WorkerLogDeliveryDescription] }
+type LogDeliveryDescription = { worker_log_delivery: Option[WorkerLogDeliveryDescription] }
 
 /// Details about a custom plugin.
-pub type CustomPluginDescription = { custom_plugin_arn: Option[String], revision: i64 }
+type CustomPluginDescription = { custom_plugin_arn: Option[String], revision: i64 }
 
 /// The description of the plugin.
-pub type PluginDescription = { custom_plugin: Option[CustomPluginDescription] }
+type PluginDescription = { custom_plugin: Option[CustomPluginDescription] }
 
 /// The description of the worker configuration.
-pub type WorkerConfigurationDescription = { revision: i64, worker_configuration_arn: Option[String] }
+type WorkerConfigurationDescription = { revision: i64, worker_configuration_arn: Option[String] }
 
 /// Details about the state of a resource.
-pub type StateDescription = { code: Option[String], message: Option[String] }
+type StateDescription = { code: Option[String], message: Option[String] }
 
-pub type DescribeConnectorResponse = { capacity: Option[CapacityDescription], connector_arn: Option[String], connector_configuration: Option[Map[String, String]], connector_description: Option[String], connector_name: Option[String], connector_state: Option[String], creation_time: Option[time.Timestamp], current_version: Option[String], kafka_cluster: Option[KafkaClusterDescription], kafka_cluster_client_authentication: Option[KafkaClusterClientAuthenticationDescription], kafka_cluster_encryption_in_transit: Option[KafkaClusterEncryptionInTransitDescription], kafka_connect_version: Option[String], log_delivery: Option[LogDeliveryDescription], network_type: Option[String], plugins: Option[List[PluginDescription]], service_execution_role_arn: Option[String], worker_configuration: Option[WorkerConfigurationDescription], state_description: Option[StateDescription] }
+type DescribeConnectorResponse = { capacity: Option[CapacityDescription], connector_arn: Option[String], connector_configuration: Option[Map[String, String]], connector_description: Option[String], connector_name: Option[String], connector_state: Option[String], creation_time: Option[time.Timestamp], current_version: Option[String], kafka_cluster: Option[KafkaClusterDescription], kafka_cluster_client_authentication: Option[KafkaClusterClientAuthenticationDescription], kafka_cluster_encryption_in_transit: Option[KafkaClusterEncryptionInTransitDescription], kafka_connect_version: Option[String], log_delivery: Option[LogDeliveryDescription], network_type: Option[String], plugins: Option[List[PluginDescription]], service_execution_role_arn: Option[String], worker_configuration: Option[WorkerConfigurationDescription], state_description: Option[StateDescription] }
 
-pub type DescribeConnectorOperationRequest = { connector_operation_arn: String }
+type DescribeConnectorOperationRequest = { connector_operation_arn: String }
 
 /// Details of a step that is involved in a connector's operation.
-pub type ConnectorOperationStep = { step_type: Option[String], step_state: Option[String] }
+type ConnectorOperationStep = { step_type: Option[String], step_state: Option[String] }
 
 /// Details about worker setting of a connector
-pub type WorkerSetting = { capacity: Option[CapacityDescription], plugins: Option[List[PluginDescription]], worker_configuration: Option[WorkerConfigurationDescription], use_default_worker_configuration: bool }
+type WorkerSetting = { capacity: Option[CapacityDescription], plugins: Option[List[PluginDescription]], worker_configuration: Option[WorkerConfigurationDescription], use_default_worker_configuration: bool }
 
-pub type DescribeConnectorOperationResponse = { connector_arn: Option[String], connector_operation_arn: Option[String], connector_operation_state: Option[String], connector_operation_type: Option[String], operation_steps: Option[List[ConnectorOperationStep]], origin_worker_setting: Option[WorkerSetting], origin_connector_configuration: Option[Map[String, String]], target_worker_setting: Option[WorkerSetting], target_connector_configuration: Option[Map[String, String]], error_info: Option[StateDescription], creation_time: Option[time.Timestamp], end_time: Option[time.Timestamp] }
+type DescribeConnectorOperationResponse = { connector_arn: Option[String], connector_operation_arn: Option[String], connector_operation_state: Option[String], connector_operation_type: Option[String], operation_steps: Option[List[ConnectorOperationStep]], origin_worker_setting: Option[WorkerSetting], origin_connector_configuration: Option[Map[String, String]], target_worker_setting: Option[WorkerSetting], target_connector_configuration: Option[Map[String, String]], error_info: Option[StateDescription], creation_time: Option[time.Timestamp], end_time: Option[time.Timestamp] }
 
-pub type DescribeCustomPluginRequest = { custom_plugin_arn: String }
+type DescribeCustomPluginRequest = { custom_plugin_arn: String }
 
 /// Details about a custom plugin file.
-pub type CustomPluginFileDescription = { file_md5: Option[String], file_size: i64 }
+type CustomPluginFileDescription = { file_md5: Option[String], file_size: i64 }
 
 /// The description of the location of an object in Amazon S3.
-pub type S3LocationDescription = { bucket_arn: Option[String], file_key: Option[String], object_version: Option[String] }
+type S3LocationDescription = { bucket_arn: Option[String], file_key: Option[String], object_version: Option[String] }
 
 /// Information about the location of a custom plugin.
-pub type CustomPluginLocationDescription = { s3_location: Option[S3LocationDescription] }
+type CustomPluginLocationDescription = { s3_location: Option[S3LocationDescription] }
 
 /// Details about the revision of a custom plugin.
-pub type CustomPluginRevisionSummary = { content_type: Option[String], creation_time: Option[time.Timestamp], description: Option[String], file_description: Option[CustomPluginFileDescription], location: Option[CustomPluginLocationDescription], revision: i64 }
+type CustomPluginRevisionSummary = { content_type: Option[String], creation_time: Option[time.Timestamp], description: Option[String], file_description: Option[CustomPluginFileDescription], location: Option[CustomPluginLocationDescription], revision: i64 }
 
-pub type DescribeCustomPluginResponse = { creation_time: Option[time.Timestamp], custom_plugin_arn: Option[String], custom_plugin_state: Option[String], description: Option[String], latest_revision: Option[CustomPluginRevisionSummary], name: Option[String], state_description: Option[StateDescription] }
+type DescribeCustomPluginResponse = { creation_time: Option[time.Timestamp], custom_plugin_arn: Option[String], custom_plugin_state: Option[String], description: Option[String], latest_revision: Option[CustomPluginRevisionSummary], name: Option[String], state_description: Option[StateDescription] }
 
-pub type DescribeWorkerConfigurationRequest = { worker_configuration_arn: String }
+type DescribeWorkerConfigurationRequest = { worker_configuration_arn: String }
 
 /// The description of the worker configuration revision.
-pub type WorkerConfigurationRevisionDescription = { creation_time: Option[time.Timestamp], description: Option[String], properties_file_content: Option[String], revision: i64 }
+type WorkerConfigurationRevisionDescription = { creation_time: Option[time.Timestamp], description: Option[String], properties_file_content: Option[String], revision: i64 }
 
-pub type DescribeWorkerConfigurationResponse = { creation_time: Option[time.Timestamp], description: Option[String], latest_revision: Option[WorkerConfigurationRevisionDescription], name: Option[String], worker_configuration_arn: Option[String], worker_configuration_state: Option[String] }
+type DescribeWorkerConfigurationResponse = { creation_time: Option[time.Timestamp], description: Option[String], latest_revision: Option[WorkerConfigurationRevisionDescription], name: Option[String], worker_configuration_arn: Option[String], worker_configuration_state: Option[String] }
 
-pub type ListConnectorOperationsRequest = { connector_arn: String, max_results: Option[i32], next_token: Option[String] }
+type ListConnectorOperationsRequest = { connector_arn: String, max_results: Option[i32], next_token: Option[String] }
 
 /// Summary of a connector operation.
-pub type ConnectorOperationSummary = { connector_operation_arn: Option[String], connector_operation_type: Option[String], connector_operation_state: Option[String], creation_time: Option[time.Timestamp], end_time: Option[time.Timestamp] }
+type ConnectorOperationSummary = { connector_operation_arn: Option[String], connector_operation_type: Option[String], connector_operation_state: Option[String], creation_time: Option[time.Timestamp], end_time: Option[time.Timestamp] }
 
-pub type ListConnectorOperationsResponse = { connector_operations: Option[List[ConnectorOperationSummary]], next_token: Option[String] }
+type ListConnectorOperationsResponse = { connector_operations: Option[List[ConnectorOperationSummary]], next_token: Option[String] }
 
-pub type ListConnectorsRequest = { connector_name_prefix: Option[String], max_results: Option[i32], next_token: Option[String] }
+type ListConnectorsRequest = { connector_name_prefix: Option[String], max_results: Option[i32], next_token: Option[String] }
 
 /// Summary of a connector.
-pub type ConnectorSummary = { capacity: Option[CapacityDescription], connector_arn: Option[String], connector_description: Option[String], connector_name: Option[String], connector_state: Option[String], creation_time: Option[time.Timestamp], current_version: Option[String], kafka_cluster: Option[KafkaClusterDescription], kafka_cluster_client_authentication: Option[KafkaClusterClientAuthenticationDescription], kafka_cluster_encryption_in_transit: Option[KafkaClusterEncryptionInTransitDescription], kafka_connect_version: Option[String], log_delivery: Option[LogDeliveryDescription], network_type: Option[String], plugins: Option[List[PluginDescription]], service_execution_role_arn: Option[String], worker_configuration: Option[WorkerConfigurationDescription] }
+type ConnectorSummary = { capacity: Option[CapacityDescription], connector_arn: Option[String], connector_description: Option[String], connector_name: Option[String], connector_state: Option[String], creation_time: Option[time.Timestamp], current_version: Option[String], kafka_cluster: Option[KafkaClusterDescription], kafka_cluster_client_authentication: Option[KafkaClusterClientAuthenticationDescription], kafka_cluster_encryption_in_transit: Option[KafkaClusterEncryptionInTransitDescription], kafka_connect_version: Option[String], log_delivery: Option[LogDeliveryDescription], network_type: Option[String], plugins: Option[List[PluginDescription]], service_execution_role_arn: Option[String], worker_configuration: Option[WorkerConfigurationDescription] }
 
-pub type ListConnectorsResponse = { connectors: Option[List[ConnectorSummary]], next_token: Option[String] }
+type ListConnectorsResponse = { connectors: Option[List[ConnectorSummary]], next_token: Option[String] }
 
-pub type ListCustomPluginsRequest = { max_results: Option[i32], next_token: Option[String], name_prefix: Option[String] }
+type ListCustomPluginsRequest = { max_results: Option[i32], next_token: Option[String], name_prefix: Option[String] }
 
 /// A summary of the custom plugin.
-pub type CustomPluginSummary = { creation_time: Option[time.Timestamp], custom_plugin_arn: Option[String], custom_plugin_state: Option[String], description: Option[String], latest_revision: Option[CustomPluginRevisionSummary], name: Option[String] }
+type CustomPluginSummary = { creation_time: Option[time.Timestamp], custom_plugin_arn: Option[String], custom_plugin_state: Option[String], description: Option[String], latest_revision: Option[CustomPluginRevisionSummary], name: Option[String] }
 
-pub type ListCustomPluginsResponse = { custom_plugins: Option[List[CustomPluginSummary]], next_token: Option[String] }
+type ListCustomPluginsResponse = { custom_plugins: Option[List[CustomPluginSummary]], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type ListWorkerConfigurationsRequest = { max_results: Option[i32], next_token: Option[String], name_prefix: Option[String] }
+type ListWorkerConfigurationsRequest = { max_results: Option[i32], next_token: Option[String], name_prefix: Option[String] }
 
 /// The summary of a worker configuration.
-pub type WorkerConfigurationSummary = { creation_time: Option[time.Timestamp], description: Option[String], latest_revision: Option[WorkerConfigurationRevisionSummary], name: Option[String], worker_configuration_arn: Option[String], worker_configuration_state: Option[String] }
+type WorkerConfigurationSummary = { creation_time: Option[time.Timestamp], description: Option[String], latest_revision: Option[WorkerConfigurationRevisionSummary], name: Option[String], worker_configuration_arn: Option[String], worker_configuration_state: Option[String] }
 
-pub type ListWorkerConfigurationsResponse = { next_token: Option[String], worker_configurations: Option[List[WorkerConfigurationSummary]] }
+type ListWorkerConfigurationsResponse = { next_token: Option[String], worker_configurations: Option[List[WorkerConfigurationSummary]] }
 
-pub type PauseConnectorRequest = { connector_arn: String }
+type PauseConnectorRequest = { connector_arn: String }
 
-pub type PauseConnectorResponse = { connector_arn: Option[String], connector_operation_arn: Option[String] }
+type PauseConnectorResponse = { connector_arn: Option[String], connector_operation_arn: Option[String] }
 
-pub type RestartConnectorRequest = { connector_arn: String, only_failed_tasks: Option[bool] }
+type RestartConnectorRequest = { connector_arn: String, only_failed_tasks: Option[bool] }
 
-pub type RestartConnectorResponse = { connector_arn: Option[String], connector_operation_arn: Option[String] }
+type RestartConnectorResponse = { connector_arn: Option[String], connector_operation_arn: Option[String] }
 
-pub type ResumeConnectorRequest = { connector_arn: String }
+type ResumeConnectorRequest = { connector_arn: String }
 
-pub type ResumeConnectorResponse = { connector_arn: Option[String], connector_operation_arn: Option[String] }
+type ResumeConnectorResponse = { connector_arn: Option[String], connector_operation_arn: Option[String] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
 /// An update to the connector's scale-in policy.
-pub type ScaleInPolicyUpdate = { cpu_utilization_percentage: i32 }
+type ScaleInPolicyUpdate = { cpu_utilization_percentage: i32 }
 
 /// An update to the connector's scale-out policy.
-pub type ScaleOutPolicyUpdate = { cpu_utilization_percentage: i32 }
+type ScaleOutPolicyUpdate = { cpu_utilization_percentage: i32 }
 
 /// The updates to the auto scaling parameters for the connector.
-pub type AutoScalingUpdate = { max_worker_count: i32, mcu_count: i32, min_worker_count: i32, scale_in_policy: ScaleInPolicyUpdate, scale_out_policy: ScaleOutPolicyUpdate, max_autoscaling_task_count: i32 }
+type AutoScalingUpdate = { max_worker_count: i32, mcu_count: i32, min_worker_count: i32, scale_in_policy: ScaleInPolicyUpdate, scale_out_policy: ScaleOutPolicyUpdate, max_autoscaling_task_count: i32 }
 
 /// An update to a connector's fixed capacity.
-pub type ProvisionedCapacityUpdate = { mcu_count: i32, worker_count: i32 }
+type ProvisionedCapacityUpdate = { mcu_count: i32, worker_count: i32 }
 
 /// The target capacity for the connector.
-pub type CapacityUpdate = { auto_scaling: Option[AutoScalingUpdate], provisioned_capacity: Option[ProvisionedCapacityUpdate] }
+type CapacityUpdate = { auto_scaling: Option[AutoScalingUpdate], provisioned_capacity: Option[ProvisionedCapacityUpdate] }
 
 /// Details about a custom plugin to use when you update a connector via UpdateConnector.
-pub type CustomPluginUpdate = { custom_plugin_arn: String, revision: i64 }
+type CustomPluginUpdate = { custom_plugin_arn: String, revision: i64 }
 
 /// A custom plugin to use when you update a connector via UpdateConnector.
-pub type PluginUpdate = { custom_plugin: CustomPluginUpdate }
+type PluginUpdate = { custom_plugin: CustomPluginUpdate }
 
 /// The worker configuration to use when you update a connector via UpdateConnector.
-pub type WorkerConfigurationUpdate = { revision: i64, worker_configuration_arn: String }
+type WorkerConfigurationUpdate = { revision: i64, worker_configuration_arn: String }
 
-pub type UpdateConnectorRequest = { capacity: Option[CapacityUpdate], connector_configuration: Option[Map[String, String]], skip_health_validation: Option[bool], connector_arn: String, current_version: String, plugins: Option[List[PluginUpdate]], worker_configuration: Option[WorkerConfigurationUpdate], use_default_worker_configuration: Option[bool] }
+type UpdateConnectorRequest = { capacity: Option[CapacityUpdate], connector_configuration: Option[Map[String, String]], skip_health_validation: Option[bool], connector_arn: String, current_version: String, plugins: Option[List[PluginUpdate]], worker_configuration: Option[WorkerConfigurationUpdate], use_default_worker_configuration: Option[bool] }
 
-pub type UpdateConnectorResponse = { connector_arn: Option[String], connector_state: Option[String], connector_operation_arn: Option[String] }
+type UpdateConnectorResponse = { connector_arn: Option[String], connector_state: Option[String], connector_operation_arn: Option[String] }
 
 /// A ScaleInPolicy with its required members, the others unset.
-pub fn new_scale_in_policy() -> ScaleInPolicy { ScaleInPolicy(0) }
+fn new_scale_in_policy() -> ScaleInPolicy { ScaleInPolicy(0) }
 
-fn zero_ScaleInPolicy() -> ScaleInPolicy { ScaleInPolicy(0) }
+private fn zero_ScaleInPolicy() -> ScaleInPolicy { ScaleInPolicy(0) }
 
 /// A ScaleOutPolicy with its required members, the others unset.
-pub fn new_scale_out_policy() -> ScaleOutPolicy { ScaleOutPolicy(0) }
+fn new_scale_out_policy() -> ScaleOutPolicy { ScaleOutPolicy(0) }
 
-fn zero_ScaleOutPolicy() -> ScaleOutPolicy { ScaleOutPolicy(0) }
+private fn zero_ScaleOutPolicy() -> ScaleOutPolicy { ScaleOutPolicy(0) }
 
 /// A AutoScaling with its required members, the others unset.
-pub fn new_auto_scaling() -> AutoScaling { AutoScaling(0, 0, 0, None, None, 0) }
+fn new_auto_scaling() -> AutoScaling { AutoScaling(0, 0, 0, None, None, 0) }
 
-fn zero_AutoScaling() -> AutoScaling { AutoScaling(0, 0, 0, None, None, 0) }
+private fn zero_AutoScaling() -> AutoScaling { AutoScaling(0, 0, 0, None, None, 0) }
 
 /// A ProvisionedCapacity with its required members, the others unset.
-pub fn new_provisioned_capacity() -> ProvisionedCapacity { ProvisionedCapacity(0, 0) }
+fn new_provisioned_capacity() -> ProvisionedCapacity { ProvisionedCapacity(0, 0) }
 
-fn zero_ProvisionedCapacity() -> ProvisionedCapacity { ProvisionedCapacity(0, 0) }
+private fn zero_ProvisionedCapacity() -> ProvisionedCapacity { ProvisionedCapacity(0, 0) }
 
 /// A Capacity with its required members, the others unset.
-pub fn new_capacity() -> Capacity { Capacity(None, None) }
+fn new_capacity() -> Capacity { Capacity(None, None) }
 
-fn zero_Capacity() -> Capacity { Capacity(None, None) }
+private fn zero_Capacity() -> Capacity { Capacity(None, None) }
 
 /// A Vpc with its required members, the others unset.
-pub fn new_vpc() -> Vpc { Vpc(None, List.new()) }
+fn new_vpc() -> Vpc { Vpc(None, List.new()) }
 
-fn zero_Vpc() -> Vpc { Vpc(None, List.new()) }
+private fn zero_Vpc() -> Vpc { Vpc(None, List.new()) }
 
 /// A ApacheKafkaCluster with its required members, the others unset.
-pub fn new_apache_kafka_cluster(bootstrap_servers: String, vpc: Vpc) -> ApacheKafkaCluster { ApacheKafkaCluster(bootstrap_servers, vpc) }
+fn new_apache_kafka_cluster(bootstrap_servers: String, vpc: Vpc) -> ApacheKafkaCluster { ApacheKafkaCluster(bootstrap_servers, vpc) }
 
-fn zero_ApacheKafkaCluster() -> ApacheKafkaCluster { ApacheKafkaCluster(String.from(""), zero_Vpc()) }
+private fn zero_ApacheKafkaCluster() -> ApacheKafkaCluster { ApacheKafkaCluster(String.from(""), zero_Vpc()) }
 
 /// A KafkaCluster with its required members, the others unset.
-pub fn new_kafka_cluster(apache_kafka_cluster: ApacheKafkaCluster) -> KafkaCluster { KafkaCluster(apache_kafka_cluster) }
+fn new_kafka_cluster(apache_kafka_cluster: ApacheKafkaCluster) -> KafkaCluster { KafkaCluster(apache_kafka_cluster) }
 
-fn zero_KafkaCluster() -> KafkaCluster { KafkaCluster(zero_ApacheKafkaCluster()) }
+private fn zero_KafkaCluster() -> KafkaCluster { KafkaCluster(zero_ApacheKafkaCluster()) }
 
 /// A KafkaClusterClientAuthentication with its required members, the others unset.
-pub fn new_kafka_cluster_client_authentication(authentication_type: String) -> KafkaClusterClientAuthentication { KafkaClusterClientAuthentication(authentication_type) }
+fn new_kafka_cluster_client_authentication(authentication_type: String) -> KafkaClusterClientAuthentication { KafkaClusterClientAuthentication(authentication_type) }
 
-fn zero_KafkaClusterClientAuthentication() -> KafkaClusterClientAuthentication { KafkaClusterClientAuthentication(String.from("")) }
+private fn zero_KafkaClusterClientAuthentication() -> KafkaClusterClientAuthentication { KafkaClusterClientAuthentication(String.from("")) }
 
 /// A KafkaClusterEncryptionInTransit with its required members, the others unset.
-pub fn new_kafka_cluster_encryption_in_transit(encryption_type: String) -> KafkaClusterEncryptionInTransit { KafkaClusterEncryptionInTransit(encryption_type) }
+fn new_kafka_cluster_encryption_in_transit(encryption_type: String) -> KafkaClusterEncryptionInTransit { KafkaClusterEncryptionInTransit(encryption_type) }
 
-fn zero_KafkaClusterEncryptionInTransit() -> KafkaClusterEncryptionInTransit { KafkaClusterEncryptionInTransit(String.from("")) }
+private fn zero_KafkaClusterEncryptionInTransit() -> KafkaClusterEncryptionInTransit { KafkaClusterEncryptionInTransit(String.from("")) }
 
 /// A CloudWatchLogsLogDelivery with its required members, the others unset.
-pub fn new_cloud_watch_logs_log_delivery() -> CloudWatchLogsLogDelivery { CloudWatchLogsLogDelivery(false, None) }
+fn new_cloud_watch_logs_log_delivery() -> CloudWatchLogsLogDelivery { CloudWatchLogsLogDelivery(false, None) }
 
-fn zero_CloudWatchLogsLogDelivery() -> CloudWatchLogsLogDelivery { CloudWatchLogsLogDelivery(false, None) }
+private fn zero_CloudWatchLogsLogDelivery() -> CloudWatchLogsLogDelivery { CloudWatchLogsLogDelivery(false, None) }
 
 /// A FirehoseLogDelivery with its required members, the others unset.
-pub fn new_firehose_log_delivery() -> FirehoseLogDelivery { FirehoseLogDelivery(None, false) }
+fn new_firehose_log_delivery() -> FirehoseLogDelivery { FirehoseLogDelivery(None, false) }
 
-fn zero_FirehoseLogDelivery() -> FirehoseLogDelivery { FirehoseLogDelivery(None, false) }
+private fn zero_FirehoseLogDelivery() -> FirehoseLogDelivery { FirehoseLogDelivery(None, false) }
 
 /// A S3LogDelivery with its required members, the others unset.
-pub fn new_s3_log_delivery() -> S3LogDelivery { S3LogDelivery(None, false, None) }
+fn new_s3_log_delivery() -> S3LogDelivery { S3LogDelivery(None, false, None) }
 
-fn zero_S3LogDelivery() -> S3LogDelivery { S3LogDelivery(None, false, None) }
+private fn zero_S3LogDelivery() -> S3LogDelivery { S3LogDelivery(None, false, None) }
 
 /// A WorkerLogDelivery with its required members, the others unset.
-pub fn new_worker_log_delivery() -> WorkerLogDelivery { WorkerLogDelivery(None, None, None) }
+fn new_worker_log_delivery() -> WorkerLogDelivery { WorkerLogDelivery(None, None, None) }
 
-fn zero_WorkerLogDelivery() -> WorkerLogDelivery { WorkerLogDelivery(None, None, None) }
+private fn zero_WorkerLogDelivery() -> WorkerLogDelivery { WorkerLogDelivery(None, None, None) }
 
 /// A LogDelivery with its required members, the others unset.
-pub fn new_log_delivery(worker_log_delivery: WorkerLogDelivery) -> LogDelivery { LogDelivery(worker_log_delivery) }
+fn new_log_delivery(worker_log_delivery: WorkerLogDelivery) -> LogDelivery { LogDelivery(worker_log_delivery) }
 
-fn zero_LogDelivery() -> LogDelivery { LogDelivery(zero_WorkerLogDelivery()) }
+private fn zero_LogDelivery() -> LogDelivery { LogDelivery(zero_WorkerLogDelivery()) }
 
 /// A CustomPlugin with its required members, the others unset.
-pub fn new_custom_plugin(custom_plugin_arn: String) -> CustomPlugin { CustomPlugin(custom_plugin_arn, 0) }
+fn new_custom_plugin(custom_plugin_arn: String) -> CustomPlugin { CustomPlugin(custom_plugin_arn, 0) }
 
-fn zero_CustomPlugin() -> CustomPlugin { CustomPlugin(String.from(""), 0) }
+private fn zero_CustomPlugin() -> CustomPlugin { CustomPlugin(String.from(""), 0) }
 
 /// A Plugin with its required members, the others unset.
-pub fn new_plugin(custom_plugin: CustomPlugin) -> Plugin { Plugin(custom_plugin) }
+fn new_plugin(custom_plugin: CustomPlugin) -> Plugin { Plugin(custom_plugin) }
 
-fn zero_Plugin() -> Plugin { Plugin(zero_CustomPlugin()) }
+private fn zero_Plugin() -> Plugin { Plugin(zero_CustomPlugin()) }
 
 /// A WorkerConfiguration with its required members, the others unset.
-pub fn new_worker_configuration(worker_configuration_arn: String) -> WorkerConfiguration { WorkerConfiguration(0, worker_configuration_arn) }
+fn new_worker_configuration(worker_configuration_arn: String) -> WorkerConfiguration { WorkerConfiguration(0, worker_configuration_arn) }
 
-fn zero_WorkerConfiguration() -> WorkerConfiguration { WorkerConfiguration(0, String.from("")) }
+private fn zero_WorkerConfiguration() -> WorkerConfiguration { WorkerConfiguration(0, String.from("")) }
 
 /// A CreateConnectorRequest with its required members, the others unset.
-pub fn new_create_connector_request(capacity: Capacity, connector_name: String, kafka_cluster: KafkaCluster, kafka_cluster_client_authentication: KafkaClusterClientAuthentication, kafka_cluster_encryption_in_transit: KafkaClusterEncryptionInTransit, kafka_connect_version: String, service_execution_role_arn: String) -> CreateConnectorRequest { CreateConnectorRequest(capacity, Map.deterministic(), None, connector_name, kafka_cluster, kafka_cluster_client_authentication, kafka_cluster_encryption_in_transit, kafka_connect_version, None, None, List.new(), service_execution_role_arn, None, None) }
+fn new_create_connector_request(capacity: Capacity, connector_name: String, kafka_cluster: KafkaCluster, kafka_cluster_client_authentication: KafkaClusterClientAuthentication, kafka_cluster_encryption_in_transit: KafkaClusterEncryptionInTransit, kafka_connect_version: String, service_execution_role_arn: String) -> CreateConnectorRequest { CreateConnectorRequest(capacity, Map.deterministic(), None, connector_name, kafka_cluster, kafka_cluster_client_authentication, kafka_cluster_encryption_in_transit, kafka_connect_version, None, None, List.new(), service_execution_role_arn, None, None) }
 
-fn zero_CreateConnectorRequest() -> CreateConnectorRequest { CreateConnectorRequest(zero_Capacity(), Map.deterministic(), None, String.from(""), zero_KafkaCluster(), zero_KafkaClusterClientAuthentication(), zero_KafkaClusterEncryptionInTransit(), String.from(""), None, None, List.new(), String.from(""), None, None) }
+private fn zero_CreateConnectorRequest() -> CreateConnectorRequest { CreateConnectorRequest(zero_Capacity(), Map.deterministic(), None, String.from(""), zero_KafkaCluster(), zero_KafkaClusterClientAuthentication(), zero_KafkaClusterEncryptionInTransit(), String.from(""), None, None, List.new(), String.from(""), None, None) }
 
 /// A CreateConnectorResponse with its required members, the others unset.
-pub fn new_create_connector_response() -> CreateConnectorResponse { CreateConnectorResponse(None, None, None) }
+fn new_create_connector_response() -> CreateConnectorResponse { CreateConnectorResponse(None, None, None) }
 
-fn zero_CreateConnectorResponse() -> CreateConnectorResponse { CreateConnectorResponse(None, None, None) }
+private fn zero_CreateConnectorResponse() -> CreateConnectorResponse { CreateConnectorResponse(None, None, None) }
 
 /// A S3Location with its required members, the others unset.
-pub fn new_s3_location(bucket_arn: String, file_key: String) -> S3Location { S3Location(bucket_arn, file_key, None) }
+fn new_s3_location(bucket_arn: String, file_key: String) -> S3Location { S3Location(bucket_arn, file_key, None) }
 
-fn zero_S3Location() -> S3Location { S3Location(String.from(""), String.from(""), None) }
+private fn zero_S3Location() -> S3Location { S3Location(String.from(""), String.from(""), None) }
 
 /// A CustomPluginLocation with its required members, the others unset.
-pub fn new_custom_plugin_location(s3_location: S3Location) -> CustomPluginLocation { CustomPluginLocation(s3_location) }
+fn new_custom_plugin_location(s3_location: S3Location) -> CustomPluginLocation { CustomPluginLocation(s3_location) }
 
-fn zero_CustomPluginLocation() -> CustomPluginLocation { CustomPluginLocation(zero_S3Location()) }
+private fn zero_CustomPluginLocation() -> CustomPluginLocation { CustomPluginLocation(zero_S3Location()) }
 
 /// A CreateCustomPluginRequest with its required members, the others unset.
-pub fn new_create_custom_plugin_request(content_type: String, location: CustomPluginLocation, name: String) -> CreateCustomPluginRequest { CreateCustomPluginRequest(content_type, None, location, name, None) }
+fn new_create_custom_plugin_request(content_type: String, location: CustomPluginLocation, name: String) -> CreateCustomPluginRequest { CreateCustomPluginRequest(content_type, None, location, name, None) }
 
-fn zero_CreateCustomPluginRequest() -> CreateCustomPluginRequest { CreateCustomPluginRequest(String.from(""), None, zero_CustomPluginLocation(), String.from(""), None) }
+private fn zero_CreateCustomPluginRequest() -> CreateCustomPluginRequest { CreateCustomPluginRequest(String.from(""), None, zero_CustomPluginLocation(), String.from(""), None) }
 
 /// A CreateCustomPluginResponse with its required members, the others unset.
-pub fn new_create_custom_plugin_response() -> CreateCustomPluginResponse { CreateCustomPluginResponse(None, None, None, 0) }
+fn new_create_custom_plugin_response() -> CreateCustomPluginResponse { CreateCustomPluginResponse(None, None, None, 0) }
 
-fn zero_CreateCustomPluginResponse() -> CreateCustomPluginResponse { CreateCustomPluginResponse(None, None, None, 0) }
+private fn zero_CreateCustomPluginResponse() -> CreateCustomPluginResponse { CreateCustomPluginResponse(None, None, None, 0) }
 
 /// A CreateWorkerConfigurationRequest with its required members, the others unset.
-pub fn new_create_worker_configuration_request(name: String, properties_file_content: String) -> CreateWorkerConfigurationRequest { CreateWorkerConfigurationRequest(None, name, properties_file_content, None) }
+fn new_create_worker_configuration_request(name: String, properties_file_content: String) -> CreateWorkerConfigurationRequest { CreateWorkerConfigurationRequest(None, name, properties_file_content, None) }
 
-fn zero_CreateWorkerConfigurationRequest() -> CreateWorkerConfigurationRequest { CreateWorkerConfigurationRequest(None, String.from(""), String.from(""), None) }
+private fn zero_CreateWorkerConfigurationRequest() -> CreateWorkerConfigurationRequest { CreateWorkerConfigurationRequest(None, String.from(""), String.from(""), None) }
 
 /// A WorkerConfigurationRevisionSummary with its required members, the others unset.
-pub fn new_worker_configuration_revision_summary() -> WorkerConfigurationRevisionSummary { WorkerConfigurationRevisionSummary(None, None, 0) }
+fn new_worker_configuration_revision_summary() -> WorkerConfigurationRevisionSummary { WorkerConfigurationRevisionSummary(None, None, 0) }
 
-fn zero_WorkerConfigurationRevisionSummary() -> WorkerConfigurationRevisionSummary { WorkerConfigurationRevisionSummary(None, None, 0) }
+private fn zero_WorkerConfigurationRevisionSummary() -> WorkerConfigurationRevisionSummary { WorkerConfigurationRevisionSummary(None, None, 0) }
 
 /// A CreateWorkerConfigurationResponse with its required members, the others unset.
-pub fn new_create_worker_configuration_response() -> CreateWorkerConfigurationResponse { CreateWorkerConfigurationResponse(None, None, None, None, None) }
+fn new_create_worker_configuration_response() -> CreateWorkerConfigurationResponse { CreateWorkerConfigurationResponse(None, None, None, None, None) }
 
-fn zero_CreateWorkerConfigurationResponse() -> CreateWorkerConfigurationResponse { CreateWorkerConfigurationResponse(None, None, None, None, None) }
+private fn zero_CreateWorkerConfigurationResponse() -> CreateWorkerConfigurationResponse { CreateWorkerConfigurationResponse(None, None, None, None, None) }
 
 /// A DeleteConnectorRequest with its required members, the others unset.
-pub fn new_delete_connector_request(connector_arn: String) -> DeleteConnectorRequest { DeleteConnectorRequest(connector_arn, None) }
+fn new_delete_connector_request(connector_arn: String) -> DeleteConnectorRequest { DeleteConnectorRequest(connector_arn, None) }
 
-fn zero_DeleteConnectorRequest() -> DeleteConnectorRequest { DeleteConnectorRequest(String.from(""), None) }
+private fn zero_DeleteConnectorRequest() -> DeleteConnectorRequest { DeleteConnectorRequest(String.from(""), None) }
 
 /// A DeleteConnectorResponse with its required members, the others unset.
-pub fn new_delete_connector_response() -> DeleteConnectorResponse { DeleteConnectorResponse(None, None) }
+fn new_delete_connector_response() -> DeleteConnectorResponse { DeleteConnectorResponse(None, None) }
 
-fn zero_DeleteConnectorResponse() -> DeleteConnectorResponse { DeleteConnectorResponse(None, None) }
+private fn zero_DeleteConnectorResponse() -> DeleteConnectorResponse { DeleteConnectorResponse(None, None) }
 
 /// A DeleteCustomPluginRequest with its required members, the others unset.
-pub fn new_delete_custom_plugin_request(custom_plugin_arn: String) -> DeleteCustomPluginRequest { DeleteCustomPluginRequest(custom_plugin_arn) }
+fn new_delete_custom_plugin_request(custom_plugin_arn: String) -> DeleteCustomPluginRequest { DeleteCustomPluginRequest(custom_plugin_arn) }
 
-fn zero_DeleteCustomPluginRequest() -> DeleteCustomPluginRequest { DeleteCustomPluginRequest(String.from("")) }
+private fn zero_DeleteCustomPluginRequest() -> DeleteCustomPluginRequest { DeleteCustomPluginRequest(String.from("")) }
 
 /// A DeleteCustomPluginResponse with its required members, the others unset.
-pub fn new_delete_custom_plugin_response() -> DeleteCustomPluginResponse { DeleteCustomPluginResponse(None, None) }
+fn new_delete_custom_plugin_response() -> DeleteCustomPluginResponse { DeleteCustomPluginResponse(None, None) }
 
-fn zero_DeleteCustomPluginResponse() -> DeleteCustomPluginResponse { DeleteCustomPluginResponse(None, None) }
+private fn zero_DeleteCustomPluginResponse() -> DeleteCustomPluginResponse { DeleteCustomPluginResponse(None, None) }
 
 /// A DeleteWorkerConfigurationRequest with its required members, the others unset.
-pub fn new_delete_worker_configuration_request(worker_configuration_arn: String) -> DeleteWorkerConfigurationRequest { DeleteWorkerConfigurationRequest(worker_configuration_arn) }
+fn new_delete_worker_configuration_request(worker_configuration_arn: String) -> DeleteWorkerConfigurationRequest { DeleteWorkerConfigurationRequest(worker_configuration_arn) }
 
-fn zero_DeleteWorkerConfigurationRequest() -> DeleteWorkerConfigurationRequest { DeleteWorkerConfigurationRequest(String.from("")) }
+private fn zero_DeleteWorkerConfigurationRequest() -> DeleteWorkerConfigurationRequest { DeleteWorkerConfigurationRequest(String.from("")) }
 
 /// A DeleteWorkerConfigurationResponse with its required members, the others unset.
-pub fn new_delete_worker_configuration_response() -> DeleteWorkerConfigurationResponse { DeleteWorkerConfigurationResponse(None, None) }
+fn new_delete_worker_configuration_response() -> DeleteWorkerConfigurationResponse { DeleteWorkerConfigurationResponse(None, None) }
 
-fn zero_DeleteWorkerConfigurationResponse() -> DeleteWorkerConfigurationResponse { DeleteWorkerConfigurationResponse(None, None) }
+private fn zero_DeleteWorkerConfigurationResponse() -> DeleteWorkerConfigurationResponse { DeleteWorkerConfigurationResponse(None, None) }
 
 /// A DescribeConnectorRequest with its required members, the others unset.
-pub fn new_describe_connector_request(connector_arn: String) -> DescribeConnectorRequest { DescribeConnectorRequest(connector_arn) }
+fn new_describe_connector_request(connector_arn: String) -> DescribeConnectorRequest { DescribeConnectorRequest(connector_arn) }
 
-fn zero_DescribeConnectorRequest() -> DescribeConnectorRequest { DescribeConnectorRequest(String.from("")) }
+private fn zero_DescribeConnectorRequest() -> DescribeConnectorRequest { DescribeConnectorRequest(String.from("")) }
 
 /// A ScaleInPolicyDescription with its required members, the others unset.
-pub fn new_scale_in_policy_description() -> ScaleInPolicyDescription { ScaleInPolicyDescription(0) }
+fn new_scale_in_policy_description() -> ScaleInPolicyDescription { ScaleInPolicyDescription(0) }
 
-fn zero_ScaleInPolicyDescription() -> ScaleInPolicyDescription { ScaleInPolicyDescription(0) }
+private fn zero_ScaleInPolicyDescription() -> ScaleInPolicyDescription { ScaleInPolicyDescription(0) }
 
 /// A ScaleOutPolicyDescription with its required members, the others unset.
-pub fn new_scale_out_policy_description() -> ScaleOutPolicyDescription { ScaleOutPolicyDescription(0) }
+fn new_scale_out_policy_description() -> ScaleOutPolicyDescription { ScaleOutPolicyDescription(0) }
 
-fn zero_ScaleOutPolicyDescription() -> ScaleOutPolicyDescription { ScaleOutPolicyDescription(0) }
+private fn zero_ScaleOutPolicyDescription() -> ScaleOutPolicyDescription { ScaleOutPolicyDescription(0) }
 
 /// A AutoScalingDescription with its required members, the others unset.
-pub fn new_auto_scaling_description() -> AutoScalingDescription { AutoScalingDescription(0, 0, 0, None, None, 0) }
+fn new_auto_scaling_description() -> AutoScalingDescription { AutoScalingDescription(0, 0, 0, None, None, 0) }
 
-fn zero_AutoScalingDescription() -> AutoScalingDescription { AutoScalingDescription(0, 0, 0, None, None, 0) }
+private fn zero_AutoScalingDescription() -> AutoScalingDescription { AutoScalingDescription(0, 0, 0, None, None, 0) }
 
 /// A ProvisionedCapacityDescription with its required members, the others unset.
-pub fn new_provisioned_capacity_description() -> ProvisionedCapacityDescription { ProvisionedCapacityDescription(0, 0) }
+fn new_provisioned_capacity_description() -> ProvisionedCapacityDescription { ProvisionedCapacityDescription(0, 0) }
 
-fn zero_ProvisionedCapacityDescription() -> ProvisionedCapacityDescription { ProvisionedCapacityDescription(0, 0) }
+private fn zero_ProvisionedCapacityDescription() -> ProvisionedCapacityDescription { ProvisionedCapacityDescription(0, 0) }
 
 /// A CapacityDescription with its required members, the others unset.
-pub fn new_capacity_description() -> CapacityDescription { CapacityDescription(None, None) }
+fn new_capacity_description() -> CapacityDescription { CapacityDescription(None, None) }
 
-fn zero_CapacityDescription() -> CapacityDescription { CapacityDescription(None, None) }
+private fn zero_CapacityDescription() -> CapacityDescription { CapacityDescription(None, None) }
 
 /// A VpcDescription with its required members, the others unset.
-pub fn new_vpc_description() -> VpcDescription { VpcDescription(None, None) }
+fn new_vpc_description() -> VpcDescription { VpcDescription(None, None) }
 
-fn zero_VpcDescription() -> VpcDescription { VpcDescription(None, None) }
+private fn zero_VpcDescription() -> VpcDescription { VpcDescription(None, None) }
 
 /// A ApacheKafkaClusterDescription with its required members, the others unset.
-pub fn new_apache_kafka_cluster_description() -> ApacheKafkaClusterDescription { ApacheKafkaClusterDescription(None, None) }
+fn new_apache_kafka_cluster_description() -> ApacheKafkaClusterDescription { ApacheKafkaClusterDescription(None, None) }
 
-fn zero_ApacheKafkaClusterDescription() -> ApacheKafkaClusterDescription { ApacheKafkaClusterDescription(None, None) }
+private fn zero_ApacheKafkaClusterDescription() -> ApacheKafkaClusterDescription { ApacheKafkaClusterDescription(None, None) }
 
 /// A KafkaClusterDescription with its required members, the others unset.
-pub fn new_kafka_cluster_description() -> KafkaClusterDescription { KafkaClusterDescription(None) }
+fn new_kafka_cluster_description() -> KafkaClusterDescription { KafkaClusterDescription(None) }
 
-fn zero_KafkaClusterDescription() -> KafkaClusterDescription { KafkaClusterDescription(None) }
+private fn zero_KafkaClusterDescription() -> KafkaClusterDescription { KafkaClusterDescription(None) }
 
 /// A KafkaClusterClientAuthenticationDescription with its required members, the others unset.
-pub fn new_kafka_cluster_client_authentication_description() -> KafkaClusterClientAuthenticationDescription { KafkaClusterClientAuthenticationDescription(None) }
+fn new_kafka_cluster_client_authentication_description() -> KafkaClusterClientAuthenticationDescription { KafkaClusterClientAuthenticationDescription(None) }
 
-fn zero_KafkaClusterClientAuthenticationDescription() -> KafkaClusterClientAuthenticationDescription { KafkaClusterClientAuthenticationDescription(None) }
+private fn zero_KafkaClusterClientAuthenticationDescription() -> KafkaClusterClientAuthenticationDescription { KafkaClusterClientAuthenticationDescription(None) }
 
 /// A KafkaClusterEncryptionInTransitDescription with its required members, the others unset.
-pub fn new_kafka_cluster_encryption_in_transit_description() -> KafkaClusterEncryptionInTransitDescription { KafkaClusterEncryptionInTransitDescription(None) }
+fn new_kafka_cluster_encryption_in_transit_description() -> KafkaClusterEncryptionInTransitDescription { KafkaClusterEncryptionInTransitDescription(None) }
 
-fn zero_KafkaClusterEncryptionInTransitDescription() -> KafkaClusterEncryptionInTransitDescription { KafkaClusterEncryptionInTransitDescription(None) }
+private fn zero_KafkaClusterEncryptionInTransitDescription() -> KafkaClusterEncryptionInTransitDescription { KafkaClusterEncryptionInTransitDescription(None) }
 
 /// A CloudWatchLogsLogDeliveryDescription with its required members, the others unset.
-pub fn new_cloud_watch_logs_log_delivery_description() -> CloudWatchLogsLogDeliveryDescription { CloudWatchLogsLogDeliveryDescription(false, None) }
+fn new_cloud_watch_logs_log_delivery_description() -> CloudWatchLogsLogDeliveryDescription { CloudWatchLogsLogDeliveryDescription(false, None) }
 
-fn zero_CloudWatchLogsLogDeliveryDescription() -> CloudWatchLogsLogDeliveryDescription { CloudWatchLogsLogDeliveryDescription(false, None) }
+private fn zero_CloudWatchLogsLogDeliveryDescription() -> CloudWatchLogsLogDeliveryDescription { CloudWatchLogsLogDeliveryDescription(false, None) }
 
 /// A FirehoseLogDeliveryDescription with its required members, the others unset.
-pub fn new_firehose_log_delivery_description() -> FirehoseLogDeliveryDescription { FirehoseLogDeliveryDescription(None, false) }
+fn new_firehose_log_delivery_description() -> FirehoseLogDeliveryDescription { FirehoseLogDeliveryDescription(None, false) }
 
-fn zero_FirehoseLogDeliveryDescription() -> FirehoseLogDeliveryDescription { FirehoseLogDeliveryDescription(None, false) }
+private fn zero_FirehoseLogDeliveryDescription() -> FirehoseLogDeliveryDescription { FirehoseLogDeliveryDescription(None, false) }
 
 /// A S3LogDeliveryDescription with its required members, the others unset.
-pub fn new_s3_log_delivery_description() -> S3LogDeliveryDescription { S3LogDeliveryDescription(None, false, None) }
+fn new_s3_log_delivery_description() -> S3LogDeliveryDescription { S3LogDeliveryDescription(None, false, None) }
 
-fn zero_S3LogDeliveryDescription() -> S3LogDeliveryDescription { S3LogDeliveryDescription(None, false, None) }
+private fn zero_S3LogDeliveryDescription() -> S3LogDeliveryDescription { S3LogDeliveryDescription(None, false, None) }
 
 /// A WorkerLogDeliveryDescription with its required members, the others unset.
-pub fn new_worker_log_delivery_description() -> WorkerLogDeliveryDescription { WorkerLogDeliveryDescription(None, None, None) }
+fn new_worker_log_delivery_description() -> WorkerLogDeliveryDescription { WorkerLogDeliveryDescription(None, None, None) }
 
-fn zero_WorkerLogDeliveryDescription() -> WorkerLogDeliveryDescription { WorkerLogDeliveryDescription(None, None, None) }
+private fn zero_WorkerLogDeliveryDescription() -> WorkerLogDeliveryDescription { WorkerLogDeliveryDescription(None, None, None) }
 
 /// A LogDeliveryDescription with its required members, the others unset.
-pub fn new_log_delivery_description() -> LogDeliveryDescription { LogDeliveryDescription(None) }
+fn new_log_delivery_description() -> LogDeliveryDescription { LogDeliveryDescription(None) }
 
-fn zero_LogDeliveryDescription() -> LogDeliveryDescription { LogDeliveryDescription(None) }
+private fn zero_LogDeliveryDescription() -> LogDeliveryDescription { LogDeliveryDescription(None) }
 
 /// A CustomPluginDescription with its required members, the others unset.
-pub fn new_custom_plugin_description() -> CustomPluginDescription { CustomPluginDescription(None, 0) }
+fn new_custom_plugin_description() -> CustomPluginDescription { CustomPluginDescription(None, 0) }
 
-fn zero_CustomPluginDescription() -> CustomPluginDescription { CustomPluginDescription(None, 0) }
+private fn zero_CustomPluginDescription() -> CustomPluginDescription { CustomPluginDescription(None, 0) }
 
 /// A PluginDescription with its required members, the others unset.
-pub fn new_plugin_description() -> PluginDescription { PluginDescription(None) }
+fn new_plugin_description() -> PluginDescription { PluginDescription(None) }
 
-fn zero_PluginDescription() -> PluginDescription { PluginDescription(None) }
+private fn zero_PluginDescription() -> PluginDescription { PluginDescription(None) }
 
 /// A WorkerConfigurationDescription with its required members, the others unset.
-pub fn new_worker_configuration_description() -> WorkerConfigurationDescription { WorkerConfigurationDescription(0, None) }
+fn new_worker_configuration_description() -> WorkerConfigurationDescription { WorkerConfigurationDescription(0, None) }
 
-fn zero_WorkerConfigurationDescription() -> WorkerConfigurationDescription { WorkerConfigurationDescription(0, None) }
+private fn zero_WorkerConfigurationDescription() -> WorkerConfigurationDescription { WorkerConfigurationDescription(0, None) }
 
 /// A StateDescription with its required members, the others unset.
-pub fn new_state_description() -> StateDescription { StateDescription(None, None) }
+fn new_state_description() -> StateDescription { StateDescription(None, None) }
 
-fn zero_StateDescription() -> StateDescription { StateDescription(None, None) }
+private fn zero_StateDescription() -> StateDescription { StateDescription(None, None) }
 
 /// A DescribeConnectorResponse with its required members, the others unset.
-pub fn new_describe_connector_response() -> DescribeConnectorResponse { DescribeConnectorResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_describe_connector_response() -> DescribeConnectorResponse { DescribeConnectorResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribeConnectorResponse() -> DescribeConnectorResponse { DescribeConnectorResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribeConnectorResponse() -> DescribeConnectorResponse { DescribeConnectorResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeConnectorOperationRequest with its required members, the others unset.
-pub fn new_describe_connector_operation_request(connector_operation_arn: String) -> DescribeConnectorOperationRequest { DescribeConnectorOperationRequest(connector_operation_arn) }
+fn new_describe_connector_operation_request(connector_operation_arn: String) -> DescribeConnectorOperationRequest { DescribeConnectorOperationRequest(connector_operation_arn) }
 
-fn zero_DescribeConnectorOperationRequest() -> DescribeConnectorOperationRequest { DescribeConnectorOperationRequest(String.from("")) }
+private fn zero_DescribeConnectorOperationRequest() -> DescribeConnectorOperationRequest { DescribeConnectorOperationRequest(String.from("")) }
 
 /// A ConnectorOperationStep with its required members, the others unset.
-pub fn new_connector_operation_step() -> ConnectorOperationStep { ConnectorOperationStep(None, None) }
+fn new_connector_operation_step() -> ConnectorOperationStep { ConnectorOperationStep(None, None) }
 
-fn zero_ConnectorOperationStep() -> ConnectorOperationStep { ConnectorOperationStep(None, None) }
+private fn zero_ConnectorOperationStep() -> ConnectorOperationStep { ConnectorOperationStep(None, None) }
 
 /// A WorkerSetting with its required members, the others unset.
-pub fn new_worker_setting() -> WorkerSetting { WorkerSetting(None, None, None, false) }
+fn new_worker_setting() -> WorkerSetting { WorkerSetting(None, None, None, false) }
 
-fn zero_WorkerSetting() -> WorkerSetting { WorkerSetting(None, None, None, false) }
+private fn zero_WorkerSetting() -> WorkerSetting { WorkerSetting(None, None, None, false) }
 
 /// A DescribeConnectorOperationResponse with its required members, the others unset.
-pub fn new_describe_connector_operation_response() -> DescribeConnectorOperationResponse { DescribeConnectorOperationResponse(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_describe_connector_operation_response() -> DescribeConnectorOperationResponse { DescribeConnectorOperationResponse(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribeConnectorOperationResponse() -> DescribeConnectorOperationResponse { DescribeConnectorOperationResponse(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribeConnectorOperationResponse() -> DescribeConnectorOperationResponse { DescribeConnectorOperationResponse(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeCustomPluginRequest with its required members, the others unset.
-pub fn new_describe_custom_plugin_request(custom_plugin_arn: String) -> DescribeCustomPluginRequest { DescribeCustomPluginRequest(custom_plugin_arn) }
+fn new_describe_custom_plugin_request(custom_plugin_arn: String) -> DescribeCustomPluginRequest { DescribeCustomPluginRequest(custom_plugin_arn) }
 
-fn zero_DescribeCustomPluginRequest() -> DescribeCustomPluginRequest { DescribeCustomPluginRequest(String.from("")) }
+private fn zero_DescribeCustomPluginRequest() -> DescribeCustomPluginRequest { DescribeCustomPluginRequest(String.from("")) }
 
 /// A CustomPluginFileDescription with its required members, the others unset.
-pub fn new_custom_plugin_file_description() -> CustomPluginFileDescription { CustomPluginFileDescription(None, 0) }
+fn new_custom_plugin_file_description() -> CustomPluginFileDescription { CustomPluginFileDescription(None, 0) }
 
-fn zero_CustomPluginFileDescription() -> CustomPluginFileDescription { CustomPluginFileDescription(None, 0) }
+private fn zero_CustomPluginFileDescription() -> CustomPluginFileDescription { CustomPluginFileDescription(None, 0) }
 
 /// A S3LocationDescription with its required members, the others unset.
-pub fn new_s3_location_description() -> S3LocationDescription { S3LocationDescription(None, None, None) }
+fn new_s3_location_description() -> S3LocationDescription { S3LocationDescription(None, None, None) }
 
-fn zero_S3LocationDescription() -> S3LocationDescription { S3LocationDescription(None, None, None) }
+private fn zero_S3LocationDescription() -> S3LocationDescription { S3LocationDescription(None, None, None) }
 
 /// A CustomPluginLocationDescription with its required members, the others unset.
-pub fn new_custom_plugin_location_description() -> CustomPluginLocationDescription { CustomPluginLocationDescription(None) }
+fn new_custom_plugin_location_description() -> CustomPluginLocationDescription { CustomPluginLocationDescription(None) }
 
-fn zero_CustomPluginLocationDescription() -> CustomPluginLocationDescription { CustomPluginLocationDescription(None) }
+private fn zero_CustomPluginLocationDescription() -> CustomPluginLocationDescription { CustomPluginLocationDescription(None) }
 
 /// A CustomPluginRevisionSummary with its required members, the others unset.
-pub fn new_custom_plugin_revision_summary() -> CustomPluginRevisionSummary { CustomPluginRevisionSummary(None, None, None, None, None, 0) }
+fn new_custom_plugin_revision_summary() -> CustomPluginRevisionSummary { CustomPluginRevisionSummary(None, None, None, None, None, 0) }
 
-fn zero_CustomPluginRevisionSummary() -> CustomPluginRevisionSummary { CustomPluginRevisionSummary(None, None, None, None, None, 0) }
+private fn zero_CustomPluginRevisionSummary() -> CustomPluginRevisionSummary { CustomPluginRevisionSummary(None, None, None, None, None, 0) }
 
 /// A DescribeCustomPluginResponse with its required members, the others unset.
-pub fn new_describe_custom_plugin_response() -> DescribeCustomPluginResponse { DescribeCustomPluginResponse(None, None, None, None, None, None, None) }
+fn new_describe_custom_plugin_response() -> DescribeCustomPluginResponse { DescribeCustomPluginResponse(None, None, None, None, None, None, None) }
 
-fn zero_DescribeCustomPluginResponse() -> DescribeCustomPluginResponse { DescribeCustomPluginResponse(None, None, None, None, None, None, None) }
+private fn zero_DescribeCustomPluginResponse() -> DescribeCustomPluginResponse { DescribeCustomPluginResponse(None, None, None, None, None, None, None) }
 
 /// A DescribeWorkerConfigurationRequest with its required members, the others unset.
-pub fn new_describe_worker_configuration_request(worker_configuration_arn: String) -> DescribeWorkerConfigurationRequest { DescribeWorkerConfigurationRequest(worker_configuration_arn) }
+fn new_describe_worker_configuration_request(worker_configuration_arn: String) -> DescribeWorkerConfigurationRequest { DescribeWorkerConfigurationRequest(worker_configuration_arn) }
 
-fn zero_DescribeWorkerConfigurationRequest() -> DescribeWorkerConfigurationRequest { DescribeWorkerConfigurationRequest(String.from("")) }
+private fn zero_DescribeWorkerConfigurationRequest() -> DescribeWorkerConfigurationRequest { DescribeWorkerConfigurationRequest(String.from("")) }
 
 /// A WorkerConfigurationRevisionDescription with its required members, the others unset.
-pub fn new_worker_configuration_revision_description() -> WorkerConfigurationRevisionDescription { WorkerConfigurationRevisionDescription(None, None, None, 0) }
+fn new_worker_configuration_revision_description() -> WorkerConfigurationRevisionDescription { WorkerConfigurationRevisionDescription(None, None, None, 0) }
 
-fn zero_WorkerConfigurationRevisionDescription() -> WorkerConfigurationRevisionDescription { WorkerConfigurationRevisionDescription(None, None, None, 0) }
+private fn zero_WorkerConfigurationRevisionDescription() -> WorkerConfigurationRevisionDescription { WorkerConfigurationRevisionDescription(None, None, None, 0) }
 
 /// A DescribeWorkerConfigurationResponse with its required members, the others unset.
-pub fn new_describe_worker_configuration_response() -> DescribeWorkerConfigurationResponse { DescribeWorkerConfigurationResponse(None, None, None, None, None, None) }
+fn new_describe_worker_configuration_response() -> DescribeWorkerConfigurationResponse { DescribeWorkerConfigurationResponse(None, None, None, None, None, None) }
 
-fn zero_DescribeWorkerConfigurationResponse() -> DescribeWorkerConfigurationResponse { DescribeWorkerConfigurationResponse(None, None, None, None, None, None) }
+private fn zero_DescribeWorkerConfigurationResponse() -> DescribeWorkerConfigurationResponse { DescribeWorkerConfigurationResponse(None, None, None, None, None, None) }
 
 /// A ListConnectorOperationsRequest with its required members, the others unset.
-pub fn new_list_connector_operations_request(connector_arn: String) -> ListConnectorOperationsRequest { ListConnectorOperationsRequest(connector_arn, None, None) }
+fn new_list_connector_operations_request(connector_arn: String) -> ListConnectorOperationsRequest { ListConnectorOperationsRequest(connector_arn, None, None) }
 
-fn zero_ListConnectorOperationsRequest() -> ListConnectorOperationsRequest { ListConnectorOperationsRequest(String.from(""), None, None) }
+private fn zero_ListConnectorOperationsRequest() -> ListConnectorOperationsRequest { ListConnectorOperationsRequest(String.from(""), None, None) }
 
 /// A ConnectorOperationSummary with its required members, the others unset.
-pub fn new_connector_operation_summary() -> ConnectorOperationSummary { ConnectorOperationSummary(None, None, None, None, None) }
+fn new_connector_operation_summary() -> ConnectorOperationSummary { ConnectorOperationSummary(None, None, None, None, None) }
 
-fn zero_ConnectorOperationSummary() -> ConnectorOperationSummary { ConnectorOperationSummary(None, None, None, None, None) }
+private fn zero_ConnectorOperationSummary() -> ConnectorOperationSummary { ConnectorOperationSummary(None, None, None, None, None) }
 
 /// A ListConnectorOperationsResponse with its required members, the others unset.
-pub fn new_list_connector_operations_response() -> ListConnectorOperationsResponse { ListConnectorOperationsResponse(None, None) }
+fn new_list_connector_operations_response() -> ListConnectorOperationsResponse { ListConnectorOperationsResponse(None, None) }
 
-fn zero_ListConnectorOperationsResponse() -> ListConnectorOperationsResponse { ListConnectorOperationsResponse(None, None) }
+private fn zero_ListConnectorOperationsResponse() -> ListConnectorOperationsResponse { ListConnectorOperationsResponse(None, None) }
 
 /// A ListConnectorsRequest with its required members, the others unset.
-pub fn new_list_connectors_request() -> ListConnectorsRequest { ListConnectorsRequest(None, None, None) }
+fn new_list_connectors_request() -> ListConnectorsRequest { ListConnectorsRequest(None, None, None) }
 
-fn zero_ListConnectorsRequest() -> ListConnectorsRequest { ListConnectorsRequest(None, None, None) }
+private fn zero_ListConnectorsRequest() -> ListConnectorsRequest { ListConnectorsRequest(None, None, None) }
 
 /// A ConnectorSummary with its required members, the others unset.
-pub fn new_connector_summary() -> ConnectorSummary { ConnectorSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_connector_summary() -> ConnectorSummary { ConnectorSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ConnectorSummary() -> ConnectorSummary { ConnectorSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ConnectorSummary() -> ConnectorSummary { ConnectorSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListConnectorsResponse with its required members, the others unset.
-pub fn new_list_connectors_response() -> ListConnectorsResponse { ListConnectorsResponse(None, None) }
+fn new_list_connectors_response() -> ListConnectorsResponse { ListConnectorsResponse(None, None) }
 
-fn zero_ListConnectorsResponse() -> ListConnectorsResponse { ListConnectorsResponse(None, None) }
+private fn zero_ListConnectorsResponse() -> ListConnectorsResponse { ListConnectorsResponse(None, None) }
 
 /// A ListCustomPluginsRequest with its required members, the others unset.
-pub fn new_list_custom_plugins_request() -> ListCustomPluginsRequest { ListCustomPluginsRequest(None, None, None) }
+fn new_list_custom_plugins_request() -> ListCustomPluginsRequest { ListCustomPluginsRequest(None, None, None) }
 
-fn zero_ListCustomPluginsRequest() -> ListCustomPluginsRequest { ListCustomPluginsRequest(None, None, None) }
+private fn zero_ListCustomPluginsRequest() -> ListCustomPluginsRequest { ListCustomPluginsRequest(None, None, None) }
 
 /// A CustomPluginSummary with its required members, the others unset.
-pub fn new_custom_plugin_summary() -> CustomPluginSummary { CustomPluginSummary(None, None, None, None, None, None) }
+fn new_custom_plugin_summary() -> CustomPluginSummary { CustomPluginSummary(None, None, None, None, None, None) }
 
-fn zero_CustomPluginSummary() -> CustomPluginSummary { CustomPluginSummary(None, None, None, None, None, None) }
+private fn zero_CustomPluginSummary() -> CustomPluginSummary { CustomPluginSummary(None, None, None, None, None, None) }
 
 /// A ListCustomPluginsResponse with its required members, the others unset.
-pub fn new_list_custom_plugins_response() -> ListCustomPluginsResponse { ListCustomPluginsResponse(None, None) }
+fn new_list_custom_plugins_response() -> ListCustomPluginsResponse { ListCustomPluginsResponse(None, None) }
 
-fn zero_ListCustomPluginsResponse() -> ListCustomPluginsResponse { ListCustomPluginsResponse(None, None) }
+private fn zero_ListCustomPluginsResponse() -> ListCustomPluginsResponse { ListCustomPluginsResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A ListWorkerConfigurationsRequest with its required members, the others unset.
-pub fn new_list_worker_configurations_request() -> ListWorkerConfigurationsRequest { ListWorkerConfigurationsRequest(None, None, None) }
+fn new_list_worker_configurations_request() -> ListWorkerConfigurationsRequest { ListWorkerConfigurationsRequest(None, None, None) }
 
-fn zero_ListWorkerConfigurationsRequest() -> ListWorkerConfigurationsRequest { ListWorkerConfigurationsRequest(None, None, None) }
+private fn zero_ListWorkerConfigurationsRequest() -> ListWorkerConfigurationsRequest { ListWorkerConfigurationsRequest(None, None, None) }
 
 /// A WorkerConfigurationSummary with its required members, the others unset.
-pub fn new_worker_configuration_summary() -> WorkerConfigurationSummary { WorkerConfigurationSummary(None, None, None, None, None, None) }
+fn new_worker_configuration_summary() -> WorkerConfigurationSummary { WorkerConfigurationSummary(None, None, None, None, None, None) }
 
-fn zero_WorkerConfigurationSummary() -> WorkerConfigurationSummary { WorkerConfigurationSummary(None, None, None, None, None, None) }
+private fn zero_WorkerConfigurationSummary() -> WorkerConfigurationSummary { WorkerConfigurationSummary(None, None, None, None, None, None) }
 
 /// A ListWorkerConfigurationsResponse with its required members, the others unset.
-pub fn new_list_worker_configurations_response() -> ListWorkerConfigurationsResponse { ListWorkerConfigurationsResponse(None, None) }
+fn new_list_worker_configurations_response() -> ListWorkerConfigurationsResponse { ListWorkerConfigurationsResponse(None, None) }
 
-fn zero_ListWorkerConfigurationsResponse() -> ListWorkerConfigurationsResponse { ListWorkerConfigurationsResponse(None, None) }
+private fn zero_ListWorkerConfigurationsResponse() -> ListWorkerConfigurationsResponse { ListWorkerConfigurationsResponse(None, None) }
 
 /// A PauseConnectorRequest with its required members, the others unset.
-pub fn new_pause_connector_request(connector_arn: String) -> PauseConnectorRequest { PauseConnectorRequest(connector_arn) }
+fn new_pause_connector_request(connector_arn: String) -> PauseConnectorRequest { PauseConnectorRequest(connector_arn) }
 
-fn zero_PauseConnectorRequest() -> PauseConnectorRequest { PauseConnectorRequest(String.from("")) }
+private fn zero_PauseConnectorRequest() -> PauseConnectorRequest { PauseConnectorRequest(String.from("")) }
 
 /// A PauseConnectorResponse with its required members, the others unset.
-pub fn new_pause_connector_response() -> PauseConnectorResponse { PauseConnectorResponse(None, None) }
+fn new_pause_connector_response() -> PauseConnectorResponse { PauseConnectorResponse(None, None) }
 
-fn zero_PauseConnectorResponse() -> PauseConnectorResponse { PauseConnectorResponse(None, None) }
+private fn zero_PauseConnectorResponse() -> PauseConnectorResponse { PauseConnectorResponse(None, None) }
 
 /// A RestartConnectorRequest with its required members, the others unset.
-pub fn new_restart_connector_request(connector_arn: String) -> RestartConnectorRequest { RestartConnectorRequest(connector_arn, None) }
+fn new_restart_connector_request(connector_arn: String) -> RestartConnectorRequest { RestartConnectorRequest(connector_arn, None) }
 
-fn zero_RestartConnectorRequest() -> RestartConnectorRequest { RestartConnectorRequest(String.from(""), None) }
+private fn zero_RestartConnectorRequest() -> RestartConnectorRequest { RestartConnectorRequest(String.from(""), None) }
 
 /// A RestartConnectorResponse with its required members, the others unset.
-pub fn new_restart_connector_response() -> RestartConnectorResponse { RestartConnectorResponse(None, None) }
+fn new_restart_connector_response() -> RestartConnectorResponse { RestartConnectorResponse(None, None) }
 
-fn zero_RestartConnectorResponse() -> RestartConnectorResponse { RestartConnectorResponse(None, None) }
+private fn zero_RestartConnectorResponse() -> RestartConnectorResponse { RestartConnectorResponse(None, None) }
 
 /// A ResumeConnectorRequest with its required members, the others unset.
-pub fn new_resume_connector_request(connector_arn: String) -> ResumeConnectorRequest { ResumeConnectorRequest(connector_arn) }
+fn new_resume_connector_request(connector_arn: String) -> ResumeConnectorRequest { ResumeConnectorRequest(connector_arn) }
 
-fn zero_ResumeConnectorRequest() -> ResumeConnectorRequest { ResumeConnectorRequest(String.from("")) }
+private fn zero_ResumeConnectorRequest() -> ResumeConnectorRequest { ResumeConnectorRequest(String.from("")) }
 
 /// A ResumeConnectorResponse with its required members, the others unset.
-pub fn new_resume_connector_response() -> ResumeConnectorResponse { ResumeConnectorResponse(None, None) }
+fn new_resume_connector_response() -> ResumeConnectorResponse { ResumeConnectorResponse(None, None) }
 
-fn zero_ResumeConnectorResponse() -> ResumeConnectorResponse { ResumeConnectorResponse(None, None) }
+private fn zero_ResumeConnectorResponse() -> ResumeConnectorResponse { ResumeConnectorResponse(None, None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A ScaleInPolicyUpdate with its required members, the others unset.
-pub fn new_scale_in_policy_update() -> ScaleInPolicyUpdate { ScaleInPolicyUpdate(0) }
+fn new_scale_in_policy_update() -> ScaleInPolicyUpdate { ScaleInPolicyUpdate(0) }
 
-fn zero_ScaleInPolicyUpdate() -> ScaleInPolicyUpdate { ScaleInPolicyUpdate(0) }
+private fn zero_ScaleInPolicyUpdate() -> ScaleInPolicyUpdate { ScaleInPolicyUpdate(0) }
 
 /// A ScaleOutPolicyUpdate with its required members, the others unset.
-pub fn new_scale_out_policy_update() -> ScaleOutPolicyUpdate { ScaleOutPolicyUpdate(0) }
+fn new_scale_out_policy_update() -> ScaleOutPolicyUpdate { ScaleOutPolicyUpdate(0) }
 
-fn zero_ScaleOutPolicyUpdate() -> ScaleOutPolicyUpdate { ScaleOutPolicyUpdate(0) }
+private fn zero_ScaleOutPolicyUpdate() -> ScaleOutPolicyUpdate { ScaleOutPolicyUpdate(0) }
 
 /// A AutoScalingUpdate with its required members, the others unset.
-pub fn new_auto_scaling_update(scale_in_policy: ScaleInPolicyUpdate, scale_out_policy: ScaleOutPolicyUpdate) -> AutoScalingUpdate { AutoScalingUpdate(0, 0, 0, scale_in_policy, scale_out_policy, 0) }
+fn new_auto_scaling_update(scale_in_policy: ScaleInPolicyUpdate, scale_out_policy: ScaleOutPolicyUpdate) -> AutoScalingUpdate { AutoScalingUpdate(0, 0, 0, scale_in_policy, scale_out_policy, 0) }
 
-fn zero_AutoScalingUpdate() -> AutoScalingUpdate { AutoScalingUpdate(0, 0, 0, zero_ScaleInPolicyUpdate(), zero_ScaleOutPolicyUpdate(), 0) }
+private fn zero_AutoScalingUpdate() -> AutoScalingUpdate { AutoScalingUpdate(0, 0, 0, zero_ScaleInPolicyUpdate(), zero_ScaleOutPolicyUpdate(), 0) }
 
 /// A ProvisionedCapacityUpdate with its required members, the others unset.
-pub fn new_provisioned_capacity_update() -> ProvisionedCapacityUpdate { ProvisionedCapacityUpdate(0, 0) }
+fn new_provisioned_capacity_update() -> ProvisionedCapacityUpdate { ProvisionedCapacityUpdate(0, 0) }
 
-fn zero_ProvisionedCapacityUpdate() -> ProvisionedCapacityUpdate { ProvisionedCapacityUpdate(0, 0) }
+private fn zero_ProvisionedCapacityUpdate() -> ProvisionedCapacityUpdate { ProvisionedCapacityUpdate(0, 0) }
 
 /// A CapacityUpdate with its required members, the others unset.
-pub fn new_capacity_update() -> CapacityUpdate { CapacityUpdate(None, None) }
+fn new_capacity_update() -> CapacityUpdate { CapacityUpdate(None, None) }
 
-fn zero_CapacityUpdate() -> CapacityUpdate { CapacityUpdate(None, None) }
+private fn zero_CapacityUpdate() -> CapacityUpdate { CapacityUpdate(None, None) }
 
 /// A CustomPluginUpdate with its required members, the others unset.
-pub fn new_custom_plugin_update(custom_plugin_arn: String, revision: i64) -> CustomPluginUpdate { CustomPluginUpdate(custom_plugin_arn, revision) }
+fn new_custom_plugin_update(custom_plugin_arn: String, revision: i64) -> CustomPluginUpdate { CustomPluginUpdate(custom_plugin_arn, revision) }
 
-fn zero_CustomPluginUpdate() -> CustomPluginUpdate { CustomPluginUpdate(String.from(""), 0) }
+private fn zero_CustomPluginUpdate() -> CustomPluginUpdate { CustomPluginUpdate(String.from(""), 0) }
 
 /// A PluginUpdate with its required members, the others unset.
-pub fn new_plugin_update(custom_plugin: CustomPluginUpdate) -> PluginUpdate { PluginUpdate(custom_plugin) }
+fn new_plugin_update(custom_plugin: CustomPluginUpdate) -> PluginUpdate { PluginUpdate(custom_plugin) }
 
-fn zero_PluginUpdate() -> PluginUpdate { PluginUpdate(zero_CustomPluginUpdate()) }
+private fn zero_PluginUpdate() -> PluginUpdate { PluginUpdate(zero_CustomPluginUpdate()) }
 
 /// A WorkerConfigurationUpdate with its required members, the others unset.
-pub fn new_worker_configuration_update(revision: i64, worker_configuration_arn: String) -> WorkerConfigurationUpdate { WorkerConfigurationUpdate(revision, worker_configuration_arn) }
+fn new_worker_configuration_update(revision: i64, worker_configuration_arn: String) -> WorkerConfigurationUpdate { WorkerConfigurationUpdate(revision, worker_configuration_arn) }
 
-fn zero_WorkerConfigurationUpdate() -> WorkerConfigurationUpdate { WorkerConfigurationUpdate(0, String.from("")) }
+private fn zero_WorkerConfigurationUpdate() -> WorkerConfigurationUpdate { WorkerConfigurationUpdate(0, String.from("")) }
 
 /// A UpdateConnectorRequest with its required members, the others unset.
-pub fn new_update_connector_request(connector_arn: String, current_version: String) -> UpdateConnectorRequest { UpdateConnectorRequest(None, None, None, connector_arn, current_version, None, None, None) }
+fn new_update_connector_request(connector_arn: String, current_version: String) -> UpdateConnectorRequest { UpdateConnectorRequest(None, None, None, connector_arn, current_version, None, None, None) }
 
-fn zero_UpdateConnectorRequest() -> UpdateConnectorRequest { UpdateConnectorRequest(None, None, None, String.from(""), String.from(""), None, None, None) }
+private fn zero_UpdateConnectorRequest() -> UpdateConnectorRequest { UpdateConnectorRequest(None, None, None, String.from(""), String.from(""), None, None, None) }
 
 /// A UpdateConnectorResponse with its required members, the others unset.
-pub fn new_update_connector_response() -> UpdateConnectorResponse { UpdateConnectorResponse(None, None, None) }
+fn new_update_connector_response() -> UpdateConnectorResponse { UpdateConnectorResponse(None, None, None) }
 
-fn zero_UpdateConnectorResponse() -> UpdateConnectorResponse { UpdateConnectorResponse(None, None, None) }
+private fn zero_UpdateConnectorResponse() -> UpdateConnectorResponse { UpdateConnectorResponse(None, None, None) }
 
-fn js_ScaleInPolicy(inout w: json.Writer, v: ScaleInPolicy) {
+private fn js_ScaleInPolicy(inout w: json.Writer, v: ScaleInPolicy) {
     w.begin_object()
     w.key(sys.lit("cpuUtilizationPercentage"))
     w.int(v.cpu_utilization_percentage as i64)
     w.end_object()
 }
 
-fn js_ScaleOutPolicy(inout w: json.Writer, v: ScaleOutPolicy) {
+private fn js_ScaleOutPolicy(inout w: json.Writer, v: ScaleOutPolicy) {
     w.begin_object()
     w.key(sys.lit("cpuUtilizationPercentage"))
     w.int(v.cpu_utilization_percentage as i64)
     w.end_object()
 }
 
-fn js_AutoScaling(inout w: json.Writer, v: AutoScaling) {
+private fn js_AutoScaling(inout w: json.Writer, v: AutoScaling) {
     w.begin_object()
     w.key(sys.lit("maxWorkerCount"))
     w.int(v.max_worker_count as i64)
@@ -830,7 +830,7 @@ fn js_AutoScaling(inout w: json.Writer, v: AutoScaling) {
     w.end_object()
 }
 
-fn js_ProvisionedCapacity(inout w: json.Writer, v: ProvisionedCapacity) {
+private fn js_ProvisionedCapacity(inout w: json.Writer, v: ProvisionedCapacity) {
     w.begin_object()
     w.key(sys.lit("mcuCount"))
     w.int(v.mcu_count as i64)
@@ -839,7 +839,7 @@ fn js_ProvisionedCapacity(inout w: json.Writer, v: ProvisionedCapacity) {
     w.end_object()
 }
 
-fn js_Capacity(inout w: json.Writer, v: Capacity) {
+private fn js_Capacity(inout w: json.Writer, v: Capacity) {
     w.begin_object()
     match v.auto_scaling {
         Some(x) => {
@@ -858,7 +858,7 @@ fn js_Capacity(inout w: json.Writer, v: Capacity) {
     w.end_object()
 }
 
-fn js_CConnectorConfiguration(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CConnectorConfiguration(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -867,7 +867,7 @@ fn js_CConnectorConfiguration(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CConnectorConfiguration(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CConnectorConfiguration(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -879,7 +879,7 @@ fn jd_CConnectorConfiguration(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
+private fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -887,7 +887,7 @@ fn js_ClistOfstring(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
+private fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -896,7 +896,7 @@ fn jd_ClistOfstring(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_Vpc(inout w: json.Writer, v: Vpc) {
+private fn js_Vpc(inout w: json.Writer, v: Vpc) {
     w.begin_object()
     match v.security_groups {
         Some(x) => {
@@ -910,7 +910,7 @@ fn js_Vpc(inout w: json.Writer, v: Vpc) {
     w.end_object()
 }
 
-fn js_ApacheKafkaCluster(inout w: json.Writer, v: ApacheKafkaCluster) {
+private fn js_ApacheKafkaCluster(inout w: json.Writer, v: ApacheKafkaCluster) {
     w.begin_object()
     w.key(sys.lit("bootstrapServers"))
     w.string(v.bootstrap_servers.bytes())
@@ -919,28 +919,28 @@ fn js_ApacheKafkaCluster(inout w: json.Writer, v: ApacheKafkaCluster) {
     w.end_object()
 }
 
-fn js_KafkaCluster(inout w: json.Writer, v: KafkaCluster) {
+private fn js_KafkaCluster(inout w: json.Writer, v: KafkaCluster) {
     w.begin_object()
     w.key(sys.lit("apacheKafkaCluster"))
     js_ApacheKafkaCluster(inout w, v.apache_kafka_cluster)
     w.end_object()
 }
 
-fn js_KafkaClusterClientAuthentication(inout w: json.Writer, v: KafkaClusterClientAuthentication) {
+private fn js_KafkaClusterClientAuthentication(inout w: json.Writer, v: KafkaClusterClientAuthentication) {
     w.begin_object()
     w.key(sys.lit("authenticationType"))
     w.string(v.authentication_type.bytes())
     w.end_object()
 }
 
-fn js_KafkaClusterEncryptionInTransit(inout w: json.Writer, v: KafkaClusterEncryptionInTransit) {
+private fn js_KafkaClusterEncryptionInTransit(inout w: json.Writer, v: KafkaClusterEncryptionInTransit) {
     w.begin_object()
     w.key(sys.lit("encryptionType"))
     w.string(v.encryption_type.bytes())
     w.end_object()
 }
 
-fn js_CloudWatchLogsLogDelivery(inout w: json.Writer, v: CloudWatchLogsLogDelivery) {
+private fn js_CloudWatchLogsLogDelivery(inout w: json.Writer, v: CloudWatchLogsLogDelivery) {
     w.begin_object()
     w.key(sys.lit("enabled"))
     w.bool(v.enabled)
@@ -954,7 +954,7 @@ fn js_CloudWatchLogsLogDelivery(inout w: json.Writer, v: CloudWatchLogsLogDelive
     w.end_object()
 }
 
-fn js_FirehoseLogDelivery(inout w: json.Writer, v: FirehoseLogDelivery) {
+private fn js_FirehoseLogDelivery(inout w: json.Writer, v: FirehoseLogDelivery) {
     w.begin_object()
     match v.delivery_stream {
         Some(x) => {
@@ -968,7 +968,7 @@ fn js_FirehoseLogDelivery(inout w: json.Writer, v: FirehoseLogDelivery) {
     w.end_object()
 }
 
-fn js_S3LogDelivery(inout w: json.Writer, v: S3LogDelivery) {
+private fn js_S3LogDelivery(inout w: json.Writer, v: S3LogDelivery) {
     w.begin_object()
     match v.bucket {
         Some(x) => {
@@ -989,7 +989,7 @@ fn js_S3LogDelivery(inout w: json.Writer, v: S3LogDelivery) {
     w.end_object()
 }
 
-fn js_WorkerLogDelivery(inout w: json.Writer, v: WorkerLogDelivery) {
+private fn js_WorkerLogDelivery(inout w: json.Writer, v: WorkerLogDelivery) {
     w.begin_object()
     match v.cloud_watch_logs {
         Some(x) => {
@@ -1015,14 +1015,14 @@ fn js_WorkerLogDelivery(inout w: json.Writer, v: WorkerLogDelivery) {
     w.end_object()
 }
 
-fn js_LogDelivery(inout w: json.Writer, v: LogDelivery) {
+private fn js_LogDelivery(inout w: json.Writer, v: LogDelivery) {
     w.begin_object()
     w.key(sys.lit("workerLogDelivery"))
     js_WorkerLogDelivery(inout w, v.worker_log_delivery)
     w.end_object()
 }
 
-fn js_CustomPlugin(inout w: json.Writer, v: CustomPlugin) {
+private fn js_CustomPlugin(inout w: json.Writer, v: CustomPlugin) {
     w.begin_object()
     w.key(sys.lit("customPluginArn"))
     w.string(v.custom_plugin_arn.bytes())
@@ -1031,14 +1031,14 @@ fn js_CustomPlugin(inout w: json.Writer, v: CustomPlugin) {
     w.end_object()
 }
 
-fn js_Plugin(inout w: json.Writer, v: Plugin) {
+private fn js_Plugin(inout w: json.Writer, v: Plugin) {
     w.begin_object()
     w.key(sys.lit("customPlugin"))
     js_CustomPlugin(inout w, v.custom_plugin)
     w.end_object()
 }
 
-fn js_ClistOfPlugin(inout w: json.Writer, v: List[Plugin]) {
+private fn js_ClistOfPlugin(inout w: json.Writer, v: List[Plugin]) {
     w.begin_array()
     for x in v {
         js_Plugin(inout w, x)
@@ -1046,7 +1046,7 @@ fn js_ClistOfPlugin(inout w: json.Writer, v: List[Plugin]) {
     w.end_array()
 }
 
-fn js_WorkerConfiguration(inout w: json.Writer, v: WorkerConfiguration) {
+private fn js_WorkerConfiguration(inout w: json.Writer, v: WorkerConfiguration) {
     w.begin_object()
     w.key(sys.lit("revision"))
     w.int(v.revision)
@@ -1055,7 +1055,7 @@ fn js_WorkerConfiguration(inout w: json.Writer, v: WorkerConfiguration) {
     w.end_object()
 }
 
-fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1064,7 +1064,7 @@ fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1076,7 +1076,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateConnectorRequest(inout w: json.Writer, v: CreateConnectorRequest) {
+private fn js_CreateConnectorRequest(inout w: json.Writer, v: CreateConnectorRequest) {
     w.begin_object()
     w.key(sys.lit("capacity"))
     js_Capacity(inout w, v.capacity)
@@ -1134,7 +1134,7 @@ fn js_CreateConnectorRequest(inout w: json.Writer, v: CreateConnectorRequest) {
     w.end_object()
 }
 
-fn jd_CreateConnectorResponse(d: json.Doc, id: u32) -> CreateConnectorResponse {
+private fn jd_CreateConnectorResponse(d: json.Doc, id: u32) -> CreateConnectorResponse {
     CreateConnectorResponse(
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "connectorName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1142,7 +1142,7 @@ fn jd_CreateConnectorResponse(d: json.Doc, id: u32) -> CreateConnectorResponse {
     )
 }
 
-fn js_S3Location(inout w: json.Writer, v: S3Location) {
+private fn js_S3Location(inout w: json.Writer, v: S3Location) {
     w.begin_object()
     w.key(sys.lit("bucketArn"))
     w.string(v.bucket_arn.bytes())
@@ -1158,14 +1158,14 @@ fn js_S3Location(inout w: json.Writer, v: S3Location) {
     w.end_object()
 }
 
-fn js_CustomPluginLocation(inout w: json.Writer, v: CustomPluginLocation) {
+private fn js_CustomPluginLocation(inout w: json.Writer, v: CustomPluginLocation) {
     w.begin_object()
     w.key(sys.lit("s3Location"))
     js_S3Location(inout w, v.s3_location)
     w.end_object()
 }
 
-fn js_CreateCustomPluginRequest(inout w: json.Writer, v: CreateCustomPluginRequest) {
+private fn js_CreateCustomPluginRequest(inout w: json.Writer, v: CreateCustomPluginRequest) {
     w.begin_object()
     w.key(sys.lit("contentType"))
     w.string(v.content_type.bytes())
@@ -1190,7 +1190,7 @@ fn js_CreateCustomPluginRequest(inout w: json.Writer, v: CreateCustomPluginReque
     w.end_object()
 }
 
-fn jd_CreateCustomPluginResponse(d: json.Doc, id: u32) -> CreateCustomPluginResponse {
+private fn jd_CreateCustomPluginResponse(d: json.Doc, id: u32) -> CreateCustomPluginResponse {
     CreateCustomPluginResponse(
         match codec.member(d, id, "customPluginArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "customPluginState") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1199,7 +1199,7 @@ fn jd_CreateCustomPluginResponse(d: json.Doc, id: u32) -> CreateCustomPluginResp
     )
 }
 
-fn js_CreateWorkerConfigurationRequest(inout w: json.Writer, v: CreateWorkerConfigurationRequest) {
+private fn js_CreateWorkerConfigurationRequest(inout w: json.Writer, v: CreateWorkerConfigurationRequest) {
     w.begin_object()
     match v.description {
         Some(x) => {
@@ -1222,7 +1222,7 @@ fn js_CreateWorkerConfigurationRequest(inout w: json.Writer, v: CreateWorkerConf
     w.end_object()
 }
 
-fn jd_WorkerConfigurationRevisionSummary(d: json.Doc, id: u32) -> WorkerConfigurationRevisionSummary {
+private fn jd_WorkerConfigurationRevisionSummary(d: json.Doc, id: u32) -> WorkerConfigurationRevisionSummary {
     WorkerConfigurationRevisionSummary(
         match codec.member(d, id, "creationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1230,7 +1230,7 @@ fn jd_WorkerConfigurationRevisionSummary(d: json.Doc, id: u32) -> WorkerConfigur
     )
 }
 
-fn jd_CreateWorkerConfigurationResponse(d: json.Doc, id: u32) -> CreateWorkerConfigurationResponse {
+private fn jd_CreateWorkerConfigurationResponse(d: json.Doc, id: u32) -> CreateWorkerConfigurationResponse {
     CreateWorkerConfigurationResponse(
         match codec.member(d, id, "creationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "latestRevision") { Some(n) => Some(jd_WorkerConfigurationRevisionSummary(d, n)), None => None },
@@ -1240,60 +1240,60 @@ fn jd_CreateWorkerConfigurationResponse(d: json.Doc, id: u32) -> CreateWorkerCon
     )
 }
 
-fn js_DeleteConnectorRequest(inout w: json.Writer, v: DeleteConnectorRequest) {
+private fn js_DeleteConnectorRequest(inout w: json.Writer, v: DeleteConnectorRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteConnectorResponse(d: json.Doc, id: u32) -> DeleteConnectorResponse {
+private fn jd_DeleteConnectorResponse(d: json.Doc, id: u32) -> DeleteConnectorResponse {
     DeleteConnectorResponse(
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "connectorState") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteCustomPluginRequest(inout w: json.Writer, v: DeleteCustomPluginRequest) {
+private fn js_DeleteCustomPluginRequest(inout w: json.Writer, v: DeleteCustomPluginRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteCustomPluginResponse(d: json.Doc, id: u32) -> DeleteCustomPluginResponse {
+private fn jd_DeleteCustomPluginResponse(d: json.Doc, id: u32) -> DeleteCustomPluginResponse {
     DeleteCustomPluginResponse(
         match codec.member(d, id, "customPluginArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "customPluginState") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteWorkerConfigurationRequest(inout w: json.Writer, v: DeleteWorkerConfigurationRequest) {
+private fn js_DeleteWorkerConfigurationRequest(inout w: json.Writer, v: DeleteWorkerConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteWorkerConfigurationResponse(d: json.Doc, id: u32) -> DeleteWorkerConfigurationResponse {
+private fn jd_DeleteWorkerConfigurationResponse(d: json.Doc, id: u32) -> DeleteWorkerConfigurationResponse {
     DeleteWorkerConfigurationResponse(
         match codec.member(d, id, "workerConfigurationArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "workerConfigurationState") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeConnectorRequest(inout w: json.Writer, v: DescribeConnectorRequest) {
+private fn js_DescribeConnectorRequest(inout w: json.Writer, v: DescribeConnectorRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ScaleInPolicyDescription(d: json.Doc, id: u32) -> ScaleInPolicyDescription {
+private fn jd_ScaleInPolicyDescription(d: json.Doc, id: u32) -> ScaleInPolicyDescription {
     ScaleInPolicyDescription(
         match codec.member(d, id, "cpuUtilizationPercentage") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn jd_ScaleOutPolicyDescription(d: json.Doc, id: u32) -> ScaleOutPolicyDescription {
+private fn jd_ScaleOutPolicyDescription(d: json.Doc, id: u32) -> ScaleOutPolicyDescription {
     ScaleOutPolicyDescription(
         match codec.member(d, id, "cpuUtilizationPercentage") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn jd_AutoScalingDescription(d: json.Doc, id: u32) -> AutoScalingDescription {
+private fn jd_AutoScalingDescription(d: json.Doc, id: u32) -> AutoScalingDescription {
     AutoScalingDescription(
         match codec.member(d, id, "maxWorkerCount") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "mcuCount") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1304,67 +1304,67 @@ fn jd_AutoScalingDescription(d: json.Doc, id: u32) -> AutoScalingDescription {
     )
 }
 
-fn jd_ProvisionedCapacityDescription(d: json.Doc, id: u32) -> ProvisionedCapacityDescription {
+private fn jd_ProvisionedCapacityDescription(d: json.Doc, id: u32) -> ProvisionedCapacityDescription {
     ProvisionedCapacityDescription(
         match codec.member(d, id, "mcuCount") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "workerCount") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn jd_CapacityDescription(d: json.Doc, id: u32) -> CapacityDescription {
+private fn jd_CapacityDescription(d: json.Doc, id: u32) -> CapacityDescription {
     CapacityDescription(
         match codec.member(d, id, "autoScaling") { Some(n) => Some(jd_AutoScalingDescription(d, n)), None => None },
         match codec.member(d, id, "provisionedCapacity") { Some(n) => Some(jd_ProvisionedCapacityDescription(d, n)), None => None }
     )
 }
 
-fn jd_VpcDescription(d: json.Doc, id: u32) -> VpcDescription {
+private fn jd_VpcDescription(d: json.Doc, id: u32) -> VpcDescription {
     VpcDescription(
         match codec.member(d, id, "securityGroups") { Some(n) => Some(jd_ClistOfstring(d, n)), None => None },
         match codec.member(d, id, "subnets") { Some(n) => Some(jd_ClistOfstring(d, n)), None => None }
     )
 }
 
-fn jd_ApacheKafkaClusterDescription(d: json.Doc, id: u32) -> ApacheKafkaClusterDescription {
+private fn jd_ApacheKafkaClusterDescription(d: json.Doc, id: u32) -> ApacheKafkaClusterDescription {
     ApacheKafkaClusterDescription(
         match codec.member(d, id, "bootstrapServers") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "vpc") { Some(n) => Some(jd_VpcDescription(d, n)), None => None }
     )
 }
 
-fn jd_KafkaClusterDescription(d: json.Doc, id: u32) -> KafkaClusterDescription {
+private fn jd_KafkaClusterDescription(d: json.Doc, id: u32) -> KafkaClusterDescription {
     KafkaClusterDescription(
         match codec.member(d, id, "apacheKafkaCluster") { Some(n) => Some(jd_ApacheKafkaClusterDescription(d, n)), None => None }
     )
 }
 
-fn jd_KafkaClusterClientAuthenticationDescription(d: json.Doc, id: u32) -> KafkaClusterClientAuthenticationDescription {
+private fn jd_KafkaClusterClientAuthenticationDescription(d: json.Doc, id: u32) -> KafkaClusterClientAuthenticationDescription {
     KafkaClusterClientAuthenticationDescription(
         match codec.member(d, id, "authenticationType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_KafkaClusterEncryptionInTransitDescription(d: json.Doc, id: u32) -> KafkaClusterEncryptionInTransitDescription {
+private fn jd_KafkaClusterEncryptionInTransitDescription(d: json.Doc, id: u32) -> KafkaClusterEncryptionInTransitDescription {
     KafkaClusterEncryptionInTransitDescription(
         match codec.member(d, id, "encryptionType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CloudWatchLogsLogDeliveryDescription(d: json.Doc, id: u32) -> CloudWatchLogsLogDeliveryDescription {
+private fn jd_CloudWatchLogsLogDeliveryDescription(d: json.Doc, id: u32) -> CloudWatchLogsLogDeliveryDescription {
     CloudWatchLogsLogDeliveryDescription(
         match codec.member(d, id, "enabled") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "logGroup") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_FirehoseLogDeliveryDescription(d: json.Doc, id: u32) -> FirehoseLogDeliveryDescription {
+private fn jd_FirehoseLogDeliveryDescription(d: json.Doc, id: u32) -> FirehoseLogDeliveryDescription {
     FirehoseLogDeliveryDescription(
         match codec.member(d, id, "deliveryStream") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "enabled") { Some(n) => codec.j_bool(d, n), None => false }
     )
 }
 
-fn jd_S3LogDeliveryDescription(d: json.Doc, id: u32) -> S3LogDeliveryDescription {
+private fn jd_S3LogDeliveryDescription(d: json.Doc, id: u32) -> S3LogDeliveryDescription {
     S3LogDeliveryDescription(
         match codec.member(d, id, "bucket") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "enabled") { Some(n) => codec.j_bool(d, n), None => false },
@@ -1372,7 +1372,7 @@ fn jd_S3LogDeliveryDescription(d: json.Doc, id: u32) -> S3LogDeliveryDescription
     )
 }
 
-fn jd_WorkerLogDeliveryDescription(d: json.Doc, id: u32) -> WorkerLogDeliveryDescription {
+private fn jd_WorkerLogDeliveryDescription(d: json.Doc, id: u32) -> WorkerLogDeliveryDescription {
     WorkerLogDeliveryDescription(
         match codec.member(d, id, "cloudWatchLogs") { Some(n) => Some(jd_CloudWatchLogsLogDeliveryDescription(d, n)), None => None },
         match codec.member(d, id, "firehose") { Some(n) => Some(jd_FirehoseLogDeliveryDescription(d, n)), None => None },
@@ -1380,26 +1380,26 @@ fn jd_WorkerLogDeliveryDescription(d: json.Doc, id: u32) -> WorkerLogDeliveryDes
     )
 }
 
-fn jd_LogDeliveryDescription(d: json.Doc, id: u32) -> LogDeliveryDescription {
+private fn jd_LogDeliveryDescription(d: json.Doc, id: u32) -> LogDeliveryDescription {
     LogDeliveryDescription(
         match codec.member(d, id, "workerLogDelivery") { Some(n) => Some(jd_WorkerLogDeliveryDescription(d, n)), None => None }
     )
 }
 
-fn jd_CustomPluginDescription(d: json.Doc, id: u32) -> CustomPluginDescription {
+private fn jd_CustomPluginDescription(d: json.Doc, id: u32) -> CustomPluginDescription {
     CustomPluginDescription(
         match codec.member(d, id, "customPluginArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "revision") { Some(n) => codec.j_i64(d, n), None => 0 }
     )
 }
 
-fn jd_PluginDescription(d: json.Doc, id: u32) -> PluginDescription {
+private fn jd_PluginDescription(d: json.Doc, id: u32) -> PluginDescription {
     PluginDescription(
         match codec.member(d, id, "customPlugin") { Some(n) => Some(jd_CustomPluginDescription(d, n)), None => None }
     )
 }
 
-fn jd_ClistOfPluginDescription(d: json.Doc, id: u32) -> List[PluginDescription] {
+private fn jd_ClistOfPluginDescription(d: json.Doc, id: u32) -> List[PluginDescription] {
     let mut out: List[PluginDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1408,21 +1408,21 @@ fn jd_ClistOfPluginDescription(d: json.Doc, id: u32) -> List[PluginDescription] 
     out
 }
 
-fn jd_WorkerConfigurationDescription(d: json.Doc, id: u32) -> WorkerConfigurationDescription {
+private fn jd_WorkerConfigurationDescription(d: json.Doc, id: u32) -> WorkerConfigurationDescription {
     WorkerConfigurationDescription(
         match codec.member(d, id, "revision") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "workerConfigurationArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_StateDescription(d: json.Doc, id: u32) -> StateDescription {
+private fn jd_StateDescription(d: json.Doc, id: u32) -> StateDescription {
     StateDescription(
         match codec.member(d, id, "code") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_DescribeConnectorResponse(d: json.Doc, id: u32) -> DescribeConnectorResponse {
+private fn jd_DescribeConnectorResponse(d: json.Doc, id: u32) -> DescribeConnectorResponse {
     DescribeConnectorResponse(
         match codec.member(d, id, "capacity") { Some(n) => Some(jd_CapacityDescription(d, n)), None => None },
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1445,19 +1445,19 @@ fn jd_DescribeConnectorResponse(d: json.Doc, id: u32) -> DescribeConnectorRespon
     )
 }
 
-fn js_DescribeConnectorOperationRequest(inout w: json.Writer, v: DescribeConnectorOperationRequest) {
+private fn js_DescribeConnectorOperationRequest(inout w: json.Writer, v: DescribeConnectorOperationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ConnectorOperationStep(d: json.Doc, id: u32) -> ConnectorOperationStep {
+private fn jd_ConnectorOperationStep(d: json.Doc, id: u32) -> ConnectorOperationStep {
     ConnectorOperationStep(
         match codec.member(d, id, "stepType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "stepState") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ClistOfConnectorOperationStep(d: json.Doc, id: u32) -> List[ConnectorOperationStep] {
+private fn jd_ClistOfConnectorOperationStep(d: json.Doc, id: u32) -> List[ConnectorOperationStep] {
     let mut out: List[ConnectorOperationStep] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1466,7 +1466,7 @@ fn jd_ClistOfConnectorOperationStep(d: json.Doc, id: u32) -> List[ConnectorOpera
     out
 }
 
-fn jd_WorkerSetting(d: json.Doc, id: u32) -> WorkerSetting {
+private fn jd_WorkerSetting(d: json.Doc, id: u32) -> WorkerSetting {
     WorkerSetting(
         match codec.member(d, id, "capacity") { Some(n) => Some(jd_CapacityDescription(d, n)), None => None },
         match codec.member(d, id, "plugins") { Some(n) => Some(jd_ClistOfPluginDescription(d, n)), None => None },
@@ -1475,7 +1475,7 @@ fn jd_WorkerSetting(d: json.Doc, id: u32) -> WorkerSetting {
     )
 }
 
-fn jd_DescribeConnectorOperationResponse(d: json.Doc, id: u32) -> DescribeConnectorOperationResponse {
+private fn jd_DescribeConnectorOperationResponse(d: json.Doc, id: u32) -> DescribeConnectorOperationResponse {
     DescribeConnectorOperationResponse(
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "connectorOperationArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1492,19 +1492,19 @@ fn jd_DescribeConnectorOperationResponse(d: json.Doc, id: u32) -> DescribeConnec
     )
 }
 
-fn js_DescribeCustomPluginRequest(inout w: json.Writer, v: DescribeCustomPluginRequest) {
+private fn js_DescribeCustomPluginRequest(inout w: json.Writer, v: DescribeCustomPluginRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CustomPluginFileDescription(d: json.Doc, id: u32) -> CustomPluginFileDescription {
+private fn jd_CustomPluginFileDescription(d: json.Doc, id: u32) -> CustomPluginFileDescription {
     CustomPluginFileDescription(
         match codec.member(d, id, "fileMd5") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "fileSize") { Some(n) => codec.j_i64(d, n), None => 0 }
     )
 }
 
-fn jd_S3LocationDescription(d: json.Doc, id: u32) -> S3LocationDescription {
+private fn jd_S3LocationDescription(d: json.Doc, id: u32) -> S3LocationDescription {
     S3LocationDescription(
         match codec.member(d, id, "bucketArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "fileKey") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1512,13 +1512,13 @@ fn jd_S3LocationDescription(d: json.Doc, id: u32) -> S3LocationDescription {
     )
 }
 
-fn jd_CustomPluginLocationDescription(d: json.Doc, id: u32) -> CustomPluginLocationDescription {
+private fn jd_CustomPluginLocationDescription(d: json.Doc, id: u32) -> CustomPluginLocationDescription {
     CustomPluginLocationDescription(
         match codec.member(d, id, "s3Location") { Some(n) => Some(jd_S3LocationDescription(d, n)), None => None }
     )
 }
 
-fn jd_CustomPluginRevisionSummary(d: json.Doc, id: u32) -> CustomPluginRevisionSummary {
+private fn jd_CustomPluginRevisionSummary(d: json.Doc, id: u32) -> CustomPluginRevisionSummary {
     CustomPluginRevisionSummary(
         match codec.member(d, id, "contentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "creationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1529,7 +1529,7 @@ fn jd_CustomPluginRevisionSummary(d: json.Doc, id: u32) -> CustomPluginRevisionS
     )
 }
 
-fn jd_DescribeCustomPluginResponse(d: json.Doc, id: u32) -> DescribeCustomPluginResponse {
+private fn jd_DescribeCustomPluginResponse(d: json.Doc, id: u32) -> DescribeCustomPluginResponse {
     DescribeCustomPluginResponse(
         match codec.member(d, id, "creationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "customPluginArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1541,12 +1541,12 @@ fn jd_DescribeCustomPluginResponse(d: json.Doc, id: u32) -> DescribeCustomPlugin
     )
 }
 
-fn js_DescribeWorkerConfigurationRequest(inout w: json.Writer, v: DescribeWorkerConfigurationRequest) {
+private fn js_DescribeWorkerConfigurationRequest(inout w: json.Writer, v: DescribeWorkerConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_WorkerConfigurationRevisionDescription(d: json.Doc, id: u32) -> WorkerConfigurationRevisionDescription {
+private fn jd_WorkerConfigurationRevisionDescription(d: json.Doc, id: u32) -> WorkerConfigurationRevisionDescription {
     WorkerConfigurationRevisionDescription(
         match codec.member(d, id, "creationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1555,7 +1555,7 @@ fn jd_WorkerConfigurationRevisionDescription(d: json.Doc, id: u32) -> WorkerConf
     )
 }
 
-fn jd_DescribeWorkerConfigurationResponse(d: json.Doc, id: u32) -> DescribeWorkerConfigurationResponse {
+private fn jd_DescribeWorkerConfigurationResponse(d: json.Doc, id: u32) -> DescribeWorkerConfigurationResponse {
     DescribeWorkerConfigurationResponse(
         match codec.member(d, id, "creationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1566,12 +1566,12 @@ fn jd_DescribeWorkerConfigurationResponse(d: json.Doc, id: u32) -> DescribeWorke
     )
 }
 
-fn js_ListConnectorOperationsRequest(inout w: json.Writer, v: ListConnectorOperationsRequest) {
+private fn js_ListConnectorOperationsRequest(inout w: json.Writer, v: ListConnectorOperationsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ConnectorOperationSummary(d: json.Doc, id: u32) -> ConnectorOperationSummary {
+private fn jd_ConnectorOperationSummary(d: json.Doc, id: u32) -> ConnectorOperationSummary {
     ConnectorOperationSummary(
         match codec.member(d, id, "connectorOperationArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "connectorOperationType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1581,7 +1581,7 @@ fn jd_ConnectorOperationSummary(d: json.Doc, id: u32) -> ConnectorOperationSumma
     )
 }
 
-fn jd_ClistOfConnectorOperationSummary(d: json.Doc, id: u32) -> List[ConnectorOperationSummary] {
+private fn jd_ClistOfConnectorOperationSummary(d: json.Doc, id: u32) -> List[ConnectorOperationSummary] {
     let mut out: List[ConnectorOperationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1590,19 +1590,19 @@ fn jd_ClistOfConnectorOperationSummary(d: json.Doc, id: u32) -> List[ConnectorOp
     out
 }
 
-fn jd_ListConnectorOperationsResponse(d: json.Doc, id: u32) -> ListConnectorOperationsResponse {
+private fn jd_ListConnectorOperationsResponse(d: json.Doc, id: u32) -> ListConnectorOperationsResponse {
     ListConnectorOperationsResponse(
         match codec.member(d, id, "connectorOperations") { Some(n) => Some(jd_ClistOfConnectorOperationSummary(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListConnectorsRequest(inout w: json.Writer, v: ListConnectorsRequest) {
+private fn js_ListConnectorsRequest(inout w: json.Writer, v: ListConnectorsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ConnectorSummary(d: json.Doc, id: u32) -> ConnectorSummary {
+private fn jd_ConnectorSummary(d: json.Doc, id: u32) -> ConnectorSummary {
     ConnectorSummary(
         match codec.member(d, id, "capacity") { Some(n) => Some(jd_CapacityDescription(d, n)), None => None },
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1623,7 +1623,7 @@ fn jd_ConnectorSummary(d: json.Doc, id: u32) -> ConnectorSummary {
     )
 }
 
-fn jd_ClistOfConnectorSummary(d: json.Doc, id: u32) -> List[ConnectorSummary] {
+private fn jd_ClistOfConnectorSummary(d: json.Doc, id: u32) -> List[ConnectorSummary] {
     let mut out: List[ConnectorSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1632,19 +1632,19 @@ fn jd_ClistOfConnectorSummary(d: json.Doc, id: u32) -> List[ConnectorSummary] {
     out
 }
 
-fn jd_ListConnectorsResponse(d: json.Doc, id: u32) -> ListConnectorsResponse {
+private fn jd_ListConnectorsResponse(d: json.Doc, id: u32) -> ListConnectorsResponse {
     ListConnectorsResponse(
         match codec.member(d, id, "connectors") { Some(n) => Some(jd_ClistOfConnectorSummary(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListCustomPluginsRequest(inout w: json.Writer, v: ListCustomPluginsRequest) {
+private fn js_ListCustomPluginsRequest(inout w: json.Writer, v: ListCustomPluginsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CustomPluginSummary(d: json.Doc, id: u32) -> CustomPluginSummary {
+private fn jd_CustomPluginSummary(d: json.Doc, id: u32) -> CustomPluginSummary {
     CustomPluginSummary(
         match codec.member(d, id, "creationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "customPluginArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1655,7 +1655,7 @@ fn jd_CustomPluginSummary(d: json.Doc, id: u32) -> CustomPluginSummary {
     )
 }
 
-fn jd_ClistOfCustomPluginSummary(d: json.Doc, id: u32) -> List[CustomPluginSummary] {
+private fn jd_ClistOfCustomPluginSummary(d: json.Doc, id: u32) -> List[CustomPluginSummary] {
     let mut out: List[CustomPluginSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1664,30 +1664,30 @@ fn jd_ClistOfCustomPluginSummary(d: json.Doc, id: u32) -> List[CustomPluginSumma
     out
 }
 
-fn jd_ListCustomPluginsResponse(d: json.Doc, id: u32) -> ListCustomPluginsResponse {
+private fn jd_ListCustomPluginsResponse(d: json.Doc, id: u32) -> ListCustomPluginsResponse {
     ListCustomPluginsResponse(
         match codec.member(d, id, "customPlugins") { Some(n) => Some(jd_ClistOfCustomPluginSummary(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTags(d, n)), None => None }
     )
 }
 
-fn js_ListWorkerConfigurationsRequest(inout w: json.Writer, v: ListWorkerConfigurationsRequest) {
+private fn js_ListWorkerConfigurationsRequest(inout w: json.Writer, v: ListWorkerConfigurationsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_WorkerConfigurationSummary(d: json.Doc, id: u32) -> WorkerConfigurationSummary {
+private fn jd_WorkerConfigurationSummary(d: json.Doc, id: u32) -> WorkerConfigurationSummary {
     WorkerConfigurationSummary(
         match codec.member(d, id, "creationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1698,7 +1698,7 @@ fn jd_WorkerConfigurationSummary(d: json.Doc, id: u32) -> WorkerConfigurationSum
     )
 }
 
-fn jd_ClistOfWorkerConfigurationSummary(d: json.Doc, id: u32) -> List[WorkerConfigurationSummary] {
+private fn jd_ClistOfWorkerConfigurationSummary(d: json.Doc, id: u32) -> List[WorkerConfigurationSummary] {
     let mut out: List[WorkerConfigurationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1707,63 +1707,63 @@ fn jd_ClistOfWorkerConfigurationSummary(d: json.Doc, id: u32) -> List[WorkerConf
     out
 }
 
-fn jd_ListWorkerConfigurationsResponse(d: json.Doc, id: u32) -> ListWorkerConfigurationsResponse {
+private fn jd_ListWorkerConfigurationsResponse(d: json.Doc, id: u32) -> ListWorkerConfigurationsResponse {
     ListWorkerConfigurationsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "workerConfigurations") { Some(n) => Some(jd_ClistOfWorkerConfigurationSummary(d, n)), None => None }
     )
 }
 
-fn js_PauseConnectorRequest(inout w: json.Writer, v: PauseConnectorRequest) {
+private fn js_PauseConnectorRequest(inout w: json.Writer, v: PauseConnectorRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PauseConnectorResponse(d: json.Doc, id: u32) -> PauseConnectorResponse {
+private fn jd_PauseConnectorResponse(d: json.Doc, id: u32) -> PauseConnectorResponse {
     PauseConnectorResponse(
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "connectorOperationArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_RestartConnectorRequest(inout w: json.Writer, v: RestartConnectorRequest) {
+private fn js_RestartConnectorRequest(inout w: json.Writer, v: RestartConnectorRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_RestartConnectorResponse(d: json.Doc, id: u32) -> RestartConnectorResponse {
+private fn jd_RestartConnectorResponse(d: json.Doc, id: u32) -> RestartConnectorResponse {
     RestartConnectorResponse(
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "connectorOperationArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ResumeConnectorRequest(inout w: json.Writer, v: ResumeConnectorRequest) {
+private fn js_ResumeConnectorRequest(inout w: json.Writer, v: ResumeConnectorRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ResumeConnectorResponse(d: json.Doc, id: u32) -> ResumeConnectorResponse {
+private fn jd_ResumeConnectorResponse(d: json.Doc, id: u32) -> ResumeConnectorResponse {
     ResumeConnectorResponse(
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "connectorOperationArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTags(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1771,32 +1771,32 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_ScaleInPolicyUpdate(inout w: json.Writer, v: ScaleInPolicyUpdate) {
+private fn js_ScaleInPolicyUpdate(inout w: json.Writer, v: ScaleInPolicyUpdate) {
     w.begin_object()
     w.key(sys.lit("cpuUtilizationPercentage"))
     w.int(v.cpu_utilization_percentage as i64)
     w.end_object()
 }
 
-fn js_ScaleOutPolicyUpdate(inout w: json.Writer, v: ScaleOutPolicyUpdate) {
+private fn js_ScaleOutPolicyUpdate(inout w: json.Writer, v: ScaleOutPolicyUpdate) {
     w.begin_object()
     w.key(sys.lit("cpuUtilizationPercentage"))
     w.int(v.cpu_utilization_percentage as i64)
     w.end_object()
 }
 
-fn js_AutoScalingUpdate(inout w: json.Writer, v: AutoScalingUpdate) {
+private fn js_AutoScalingUpdate(inout w: json.Writer, v: AutoScalingUpdate) {
     w.begin_object()
     w.key(sys.lit("maxWorkerCount"))
     w.int(v.max_worker_count as i64)
@@ -1813,7 +1813,7 @@ fn js_AutoScalingUpdate(inout w: json.Writer, v: AutoScalingUpdate) {
     w.end_object()
 }
 
-fn js_ProvisionedCapacityUpdate(inout w: json.Writer, v: ProvisionedCapacityUpdate) {
+private fn js_ProvisionedCapacityUpdate(inout w: json.Writer, v: ProvisionedCapacityUpdate) {
     w.begin_object()
     w.key(sys.lit("mcuCount"))
     w.int(v.mcu_count as i64)
@@ -1822,7 +1822,7 @@ fn js_ProvisionedCapacityUpdate(inout w: json.Writer, v: ProvisionedCapacityUpda
     w.end_object()
 }
 
-fn js_CapacityUpdate(inout w: json.Writer, v: CapacityUpdate) {
+private fn js_CapacityUpdate(inout w: json.Writer, v: CapacityUpdate) {
     w.begin_object()
     match v.auto_scaling {
         Some(x) => {
@@ -1841,7 +1841,7 @@ fn js_CapacityUpdate(inout w: json.Writer, v: CapacityUpdate) {
     w.end_object()
 }
 
-fn js_CConnectorConfigurationUpdate(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CConnectorConfigurationUpdate(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1850,7 +1850,7 @@ fn js_CConnectorConfigurationUpdate(inout w: json.Writer, v: Map[String, String]
     w.end_object()
 }
 
-fn js_CustomPluginUpdate(inout w: json.Writer, v: CustomPluginUpdate) {
+private fn js_CustomPluginUpdate(inout w: json.Writer, v: CustomPluginUpdate) {
     w.begin_object()
     w.key(sys.lit("customPluginArn"))
     w.string(v.custom_plugin_arn.bytes())
@@ -1859,14 +1859,14 @@ fn js_CustomPluginUpdate(inout w: json.Writer, v: CustomPluginUpdate) {
     w.end_object()
 }
 
-fn js_PluginUpdate(inout w: json.Writer, v: PluginUpdate) {
+private fn js_PluginUpdate(inout w: json.Writer, v: PluginUpdate) {
     w.begin_object()
     w.key(sys.lit("customPlugin"))
     js_CustomPluginUpdate(inout w, v.custom_plugin)
     w.end_object()
 }
 
-fn js_ClistOfPluginUpdate(inout w: json.Writer, v: List[PluginUpdate]) {
+private fn js_ClistOfPluginUpdate(inout w: json.Writer, v: List[PluginUpdate]) {
     w.begin_array()
     for x in v {
         js_PluginUpdate(inout w, x)
@@ -1874,7 +1874,7 @@ fn js_ClistOfPluginUpdate(inout w: json.Writer, v: List[PluginUpdate]) {
     w.end_array()
 }
 
-fn js_WorkerConfigurationUpdate(inout w: json.Writer, v: WorkerConfigurationUpdate) {
+private fn js_WorkerConfigurationUpdate(inout w: json.Writer, v: WorkerConfigurationUpdate) {
     w.begin_object()
     w.key(sys.lit("revision"))
     w.int(v.revision)
@@ -1883,7 +1883,7 @@ fn js_WorkerConfigurationUpdate(inout w: json.Writer, v: WorkerConfigurationUpda
     w.end_object()
 }
 
-fn js_UpdateConnectorRequest(inout w: json.Writer, v: UpdateConnectorRequest) {
+private fn js_UpdateConnectorRequest(inout w: json.Writer, v: UpdateConnectorRequest) {
     w.begin_object()
     match v.capacity {
         Some(x) => {
@@ -1930,7 +1930,7 @@ fn js_UpdateConnectorRequest(inout w: json.Writer, v: UpdateConnectorRequest) {
     w.end_object()
 }
 
-fn jd_UpdateConnectorResponse(d: json.Doc, id: u32) -> UpdateConnectorResponse {
+private fn jd_UpdateConnectorResponse(d: json.Doc, id: u32) -> UpdateConnectorResponse {
     UpdateConnectorResponse(
         match codec.member(d, id, "connectorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "connectorState") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1939,7 +1939,7 @@ fn jd_UpdateConnectorResponse(d: json.Doc, id: u32) -> UpdateConnectorResponse {
 }
 
 /// Creates a connector using the specified properties.
-pub fn create_connector(c: Client, input: CreateConnectorRequest) -> Result[CreateConnectorResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_connector(c: Client, input: CreateConnectorRequest) -> Result[CreateConnectorResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateConnector")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1959,7 +1959,7 @@ pub fn create_connector(c: Client, input: CreateConnectorRequest) -> Result[Crea
 }
 
 /// Creates a custom plugin using the specified properties.
-pub fn create_custom_plugin(c: Client, input: CreateCustomPluginRequest) -> Result[CreateCustomPluginResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_custom_plugin(c: Client, input: CreateCustomPluginRequest) -> Result[CreateCustomPluginResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCustomPlugin")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1979,7 +1979,7 @@ pub fn create_custom_plugin(c: Client, input: CreateCustomPluginRequest) -> Resu
 }
 
 /// Creates a worker configuration using the specified properties.
-pub fn create_worker_configuration(c: Client, input: CreateWorkerConfigurationRequest) -> Result[CreateWorkerConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_worker_configuration(c: Client, input: CreateWorkerConfigurationRequest) -> Result[CreateWorkerConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateWorkerConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1999,7 +1999,7 @@ pub fn create_worker_configuration(c: Client, input: CreateWorkerConfigurationRe
 }
 
 /// Deletes the specified connector.
-pub fn delete_connector(c: Client, input: DeleteConnectorRequest) -> Result[DeleteConnectorResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_connector(c: Client, input: DeleteConnectorRequest) -> Result[DeleteConnectorResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteConnector")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2020,7 +2020,7 @@ pub fn delete_connector(c: Client, input: DeleteConnectorRequest) -> Result[Dele
 }
 
 /// Deletes a custom plugin.
-pub fn delete_custom_plugin(c: Client, input: DeleteCustomPluginRequest) -> Result[DeleteCustomPluginResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_custom_plugin(c: Client, input: DeleteCustomPluginRequest) -> Result[DeleteCustomPluginResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteCustomPlugin")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2037,7 +2037,7 @@ pub fn delete_custom_plugin(c: Client, input: DeleteCustomPluginRequest) -> Resu
 }
 
 /// Deletes the specified worker configuration.
-pub fn delete_worker_configuration(c: Client, input: DeleteWorkerConfigurationRequest) -> Result[DeleteWorkerConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_worker_configuration(c: Client, input: DeleteWorkerConfigurationRequest) -> Result[DeleteWorkerConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteWorkerConfiguration")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2054,7 +2054,7 @@ pub fn delete_worker_configuration(c: Client, input: DeleteWorkerConfigurationRe
 }
 
 /// Returns summary information about the connector.
-pub fn describe_connector(c: Client, input: DescribeConnectorRequest) -> Result[DescribeConnectorResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_connector(c: Client, input: DescribeConnectorRequest) -> Result[DescribeConnectorResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeConnector")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2071,7 +2071,7 @@ pub fn describe_connector(c: Client, input: DescribeConnectorRequest) -> Result[
 }
 
 /// Returns information about the specified connector's operations.
-pub fn describe_connector_operation(c: Client, input: DescribeConnectorOperationRequest) -> Result[DescribeConnectorOperationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_connector_operation(c: Client, input: DescribeConnectorOperationRequest) -> Result[DescribeConnectorOperationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeConnectorOperation")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2088,7 +2088,7 @@ pub fn describe_connector_operation(c: Client, input: DescribeConnectorOperation
 }
 
 /// A summary description of the custom plugin.
-pub fn describe_custom_plugin(c: Client, input: DescribeCustomPluginRequest) -> Result[DescribeCustomPluginResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_custom_plugin(c: Client, input: DescribeCustomPluginRequest) -> Result[DescribeCustomPluginResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeCustomPlugin")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2105,7 +2105,7 @@ pub fn describe_custom_plugin(c: Client, input: DescribeCustomPluginRequest) -> 
 }
 
 /// Returns information about a worker configuration.
-pub fn describe_worker_configuration(c: Client, input: DescribeWorkerConfigurationRequest) -> Result[DescribeWorkerConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_worker_configuration(c: Client, input: DescribeWorkerConfigurationRequest) -> Result[DescribeWorkerConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeWorkerConfiguration")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2122,7 +2122,7 @@ pub fn describe_worker_configuration(c: Client, input: DescribeWorkerConfigurati
 }
 
 /// Lists information about a connector's operation(s).
-pub fn list_connector_operations(c: Client, input: ListConnectorOperationsRequest) -> Result[ListConnectorOperationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_connector_operations(c: Client, input: ListConnectorOperationsRequest) -> Result[ListConnectorOperationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListConnectorOperations")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2148,7 +2148,7 @@ pub fn list_connector_operations(c: Client, input: ListConnectorOperationsReques
 }
 
 /// Every page of `list_connector_operations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_connector_operations_pages(c: Client, input: ListConnectorOperationsRequest, max_pages: usize) -> Result[List[ListConnectorOperationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_connector_operations_pages(c: Client, input: ListConnectorOperationsRequest, max_pages: usize) -> Result[List[ListConnectorOperationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListConnectorOperationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2171,7 +2171,7 @@ pub fn list_connector_operations_pages(c: Client, input: ListConnectorOperations
 }
 
 /// Returns a list of all the connectors in this account and Region.
-pub fn list_connectors(c: Client, input: ListConnectorsRequest) -> Result[ListConnectorsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_connectors(c: Client, input: ListConnectorsRequest) -> Result[ListConnectorsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListConnectors")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2199,7 +2199,7 @@ pub fn list_connectors(c: Client, input: ListConnectorsRequest) -> Result[ListCo
 }
 
 /// Every page of `list_connectors`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_connectors_pages(c: Client, input: ListConnectorsRequest, max_pages: usize) -> Result[List[ListConnectorsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_connectors_pages(c: Client, input: ListConnectorsRequest, max_pages: usize) -> Result[List[ListConnectorsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListConnectorsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2222,7 +2222,7 @@ pub fn list_connectors_pages(c: Client, input: ListConnectorsRequest, max_pages:
 }
 
 /// Returns a list of all of the custom plugins in this account and Region.
-pub fn list_custom_plugins(c: Client, input: ListCustomPluginsRequest) -> Result[ListCustomPluginsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_custom_plugins(c: Client, input: ListCustomPluginsRequest) -> Result[ListCustomPluginsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCustomPlugins")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2250,7 +2250,7 @@ pub fn list_custom_plugins(c: Client, input: ListCustomPluginsRequest) -> Result
 }
 
 /// Every page of `list_custom_plugins`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_custom_plugins_pages(c: Client, input: ListCustomPluginsRequest, max_pages: usize) -> Result[List[ListCustomPluginsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_custom_plugins_pages(c: Client, input: ListCustomPluginsRequest, max_pages: usize) -> Result[List[ListCustomPluginsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCustomPluginsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2273,7 +2273,7 @@ pub fn list_custom_plugins_pages(c: Client, input: ListCustomPluginsRequest, max
 }
 
 /// Lists all the tags attached to the specified resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2290,7 +2290,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Returns a list of all of the worker configurations in this account and Region.
-pub fn list_worker_configurations(c: Client, input: ListWorkerConfigurationsRequest) -> Result[ListWorkerConfigurationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_worker_configurations(c: Client, input: ListWorkerConfigurationsRequest) -> Result[ListWorkerConfigurationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListWorkerConfigurations")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2318,7 +2318,7 @@ pub fn list_worker_configurations(c: Client, input: ListWorkerConfigurationsRequ
 }
 
 /// Every page of `list_worker_configurations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_worker_configurations_pages(c: Client, input: ListWorkerConfigurationsRequest, max_pages: usize) -> Result[List[ListWorkerConfigurationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_worker_configurations_pages(c: Client, input: ListWorkerConfigurationsRequest, max_pages: usize) -> Result[List[ListWorkerConfigurationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListWorkerConfigurationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2341,7 +2341,7 @@ pub fn list_worker_configurations_pages(c: Client, input: ListWorkerConfiguratio
 }
 
 /// Pauses the specified connector.
-pub fn pause_connector(c: Client, input: PauseConnectorRequest) -> Result[PauseConnectorResponse, client.Error] uses net, io, clock, threads, fs {
+fn pause_connector(c: Client, input: PauseConnectorRequest) -> Result[PauseConnectorResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PauseConnector")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2359,7 +2359,7 @@ pub fn pause_connector(c: Client, input: PauseConnectorRequest) -> Result[PauseC
 }
 
 /// Restarts the specified connector.
-pub fn restart_connector(c: Client, input: RestartConnectorRequest) -> Result[RestartConnectorResponse, client.Error] uses net, io, clock, threads, fs {
+fn restart_connector(c: Client, input: RestartConnectorRequest) -> Result[RestartConnectorResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RestartConnector")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2381,7 +2381,7 @@ pub fn restart_connector(c: Client, input: RestartConnectorRequest) -> Result[Re
 }
 
 /// Resumes the specified paused connector.
-pub fn resume_connector(c: Client, input: ResumeConnectorRequest) -> Result[ResumeConnectorResponse, client.Error] uses net, io, clock, threads, fs {
+fn resume_connector(c: Client, input: ResumeConnectorRequest) -> Result[ResumeConnectorResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ResumeConnector")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2399,7 +2399,7 @@ pub fn resume_connector(c: Client, input: ResumeConnectorRequest) -> Result[Resu
 }
 
 /// Attaches tags to the specified resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2416,7 +2416,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes tags from the specified resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2432,7 +2432,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates the specified connector.
-pub fn update_connector(c: Client, input: UpdateConnectorRequest) -> Result[UpdateConnectorResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_connector(c: Client, input: UpdateConnectorRequest) -> Result[UpdateConnectorResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateConnector")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2453,4 +2453,4 @@ pub fn update_connector(c: Client, input: UpdateConnectorRequest) -> Result[Upda
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}}],\"endpoint\":{{\"url\":\"https://kafkaconnect.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://kafkaconnect.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://kafkaconnect-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://kafkaconnect-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://kafkaconnect.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://kafkaconnect.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}}],\"endpoint\":{{\"url\":\"https://kafkaconnect.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://kafkaconnect.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://kafkaconnect-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://kafkaconnect-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://kafkaconnect.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://kafkaconnect.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

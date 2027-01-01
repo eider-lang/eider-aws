@@ -15,611 +15,611 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Invoicing client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Invoicing"), String.from("invoicing"), client.AwsJson1_0, String.from("2024-12-01"), rules, String.from("Invoicing"), false)))
 }
 
-pub type BatchGetInvoiceProfileRequest = { account_ids: List[String] }
+type BatchGetInvoiceProfileRequest = { account_ids: List[String] }
 
 /// The details of the address associated with the receiver.
-pub type ReceiverAddress = { address_line1: Option[String], address_line2: Option[String], address_line3: Option[String], district_or_county: Option[String], city: Option[String], state_or_region: Option[String], country_code: Option[String], company_name: Option[String], postal_code: Option[String] }
+type ReceiverAddress = { address_line1: Option[String], address_line2: Option[String], address_line3: Option[String], district_or_county: Option[String], city: Option[String], state_or_region: Option[String], country_code: Option[String], company_name: Option[String], postal_code: Option[String] }
 
 /// Contains high-level information about the invoice receiver.
-pub type InvoiceProfile = { account_id: Option[String], receiver_name: Option[String], receiver_address: Option[ReceiverAddress], receiver_email: Option[String], issuer: Option[String], tax_registration_number: Option[String] }
+type InvoiceProfile = { account_id: Option[String], receiver_name: Option[String], receiver_address: Option[ReceiverAddress], receiver_email: Option[String], issuer: Option[String], tax_registration_number: Option[String] }
 
-pub type BatchGetInvoiceProfileResponse = { profiles: Option[List[InvoiceProfile]] }
+type BatchGetInvoiceProfileResponse = { profiles: Option[List[InvoiceProfile]] }
 
 /// This is used to categorize the invoice unit.
-pub type InvoiceUnitRule = { linked_accounts: Option[List[String]], bill_source_accounts: Option[List[String]] }
+type InvoiceUnitRule = { linked_accounts: Option[List[String]], bill_source_accounts: Option[List[String]] }
 
 /// The tag structure that contains a tag key and value.
-pub type ResourceTag = { key: String, value: String }
+type ResourceTag = { key: String, value: String }
 
-pub type CreateInvoiceUnitRequest = { name: String, invoice_receiver: String, description: Option[String], tax_inheritance_disabled: Option[bool], rule: InvoiceUnitRule, resource_tags: Option[List[ResourceTag]], client_token: Option[String] }
+type CreateInvoiceUnitRequest = { name: String, invoice_receiver: String, description: Option[String], tax_inheritance_disabled: Option[bool], rule: InvoiceUnitRule, resource_tags: Option[List[ResourceTag]], client_token: Option[String] }
 
-pub type CreateInvoiceUnitResponse = { invoice_unit_arn: Option[String] }
+type CreateInvoiceUnitResponse = { invoice_unit_arn: Option[String] }
 
 /// Specifies criteria for selecting which invoices should be processed using a particular procurement portal preference.
-pub type ProcurementPortalPreferenceSelector = { invoice_unit_arns: Option[List[String]], seller_of_records: Option[List[String]] }
+type ProcurementPortalPreferenceSelector = { invoice_unit_arns: Option[List[String]], seller_of_records: Option[List[String]] }
 
 /// Input parameters for configuring test environment preferences for a procurement portal.
-pub type TestEnvPreferenceInput = { buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], einvoice_delivery_email: Option[String] }
+type TestEnvPreferenceInput = { buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], einvoice_delivery_email: Option[String] }
 
 /// Specifies the source configuration for retrieving purchase order data.
-pub type PurchaseOrderDataSource = { einvoice_delivery_document_type: Option[String], purchase_order_data_source_type: Option[String] }
+type PurchaseOrderDataSource = { einvoice_delivery_document_type: Option[String], purchase_order_data_source_type: Option[String] }
 
 /// Specifies the preferences for e-invoice delivery, including document types, attachment types, and customization settings.
-pub type EinvoiceDeliveryPreference = { einvoice_delivery_document_types: List[String], einvoice_delivery_attachment_types: Option[List[String]], protocol: String, purchase_order_data_sources: List[PurchaseOrderDataSource], connection_testing_method: String, einvoice_delivery_activation_date: time.Timestamp }
+type EinvoiceDeliveryPreference = { einvoice_delivery_document_types: List[String], einvoice_delivery_attachment_types: Option[List[String]], protocol: String, purchase_order_data_sources: List[PurchaseOrderDataSource], connection_testing_method: String, einvoice_delivery_activation_date: time.Timestamp }
 
 /// Represents the Amazon Web Services Marketplace PunchOut configuration for a procurement portal preference.
-pub type MarketplacePunchOutPreference = { approval_request_redirect_url: Option[String] }
+type MarketplacePunchOutPreference = { approval_request_redirect_url: Option[String] }
 
 /// Represents contact information for a person or role associated with the procurement portal preference.
-pub type Contact = { name: Option[String], email: Option[String] }
+type Contact = { name: Option[String], email: Option[String] }
 
-pub type CreateProcurementPortalPreferenceRequest = { procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, einvoice_delivery_email: Option[String], supplier_domain: String, supplier_identifier: String, selector: Option[ProcurementPortalPreferenceSelector], procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], test_env_preference: Option[TestEnvPreferenceInput], einvoice_delivery_enabled: bool, einvoice_delivery_preference: Option[EinvoiceDeliveryPreference], purchase_order_retrieval_enabled: bool, marketplace_punch_out_enabled: Option[bool], marketplace_punch_out_preference: Option[MarketplacePunchOutPreference], contacts: Option[List[Contact]], resource_tags: Option[List[ResourceTag]], client_token: Option[String] }
+type CreateProcurementPortalPreferenceRequest = { procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, einvoice_delivery_email: Option[String], supplier_domain: String, supplier_identifier: String, selector: Option[ProcurementPortalPreferenceSelector], procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], test_env_preference: Option[TestEnvPreferenceInput], einvoice_delivery_enabled: bool, einvoice_delivery_preference: Option[EinvoiceDeliveryPreference], purchase_order_retrieval_enabled: bool, marketplace_punch_out_enabled: Option[bool], marketplace_punch_out_preference: Option[MarketplacePunchOutPreference], contacts: Option[List[Contact]], resource_tags: Option[List[ResourceTag]], client_token: Option[String] }
 
-pub type CreateProcurementPortalPreferenceResponse = { procurement_portal_preference_arn: String }
+type CreateProcurementPortalPreferenceResponse = { procurement_portal_preference_arn: String }
 
-pub type DeleteInvoiceUnitRequest = { invoice_unit_arn: String, client_token: Option[String] }
+type DeleteInvoiceUnitRequest = { invoice_unit_arn: String, client_token: Option[String] }
 
-pub type DeleteInvoiceUnitResponse = { invoice_unit_arn: Option[String] }
+type DeleteInvoiceUnitResponse = { invoice_unit_arn: Option[String] }
 
-pub type DeleteProcurementPortalPreferenceRequest = { procurement_portal_preference_arn: String, client_token: Option[String] }
+type DeleteProcurementPortalPreferenceRequest = { procurement_portal_preference_arn: String, client_token: Option[String] }
 
-pub type DeleteProcurementPortalPreferenceResponse = { procurement_portal_preference_arn: String }
+type DeleteProcurementPortalPreferenceResponse = { procurement_portal_preference_arn: String }
 
-pub type GetEinvoiceDocumentRequest = { einvoice_id: String, document_format: String }
+type GetEinvoiceDocumentRequest = { einvoice_id: String, document_format: String }
 
-pub type GetEinvoiceDocumentResponse = { einvoice_id: String, document_format: String, document: String }
+type GetEinvoiceDocumentResponse = { einvoice_id: String, document_format: String, document: String }
 
-pub type GetInvoicePDFRequest = { invoice_id: String }
+type GetInvoicePDFRequest = { invoice_id: String }
 
 /// Supplemental document associated with the invoice.
-pub type SupplementalDocument = { document_type: Option[String], document_id: Option[String], document_url: Option[String], document_url_expiration_date: Option[time.Timestamp] }
+type SupplementalDocument = { document_type: Option[String], document_id: Option[String], document_url: Option[String], document_url_expiration_date: Option[time.Timestamp] }
 
 /// Invoice document data.
-pub type InvoicePDF = { invoice_id: Option[String], document_url: Option[String], document_url_expiration_date: Option[time.Timestamp], supplemental_documents: Option[List[SupplementalDocument]] }
+type InvoicePDF = { invoice_id: Option[String], document_url: Option[String], document_url_expiration_date: Option[time.Timestamp], supplemental_documents: Option[List[SupplementalDocument]] }
 
-pub type GetInvoicePDFResponse = { invoice_pdf: Option[InvoicePDF] }
+type GetInvoicePDFResponse = { invoice_pdf: Option[InvoicePDF] }
 
-pub type GetInvoiceUnitRequest = { invoice_unit_arn: String, as_of: Option[time.Timestamp] }
+type GetInvoiceUnitRequest = { invoice_unit_arn: String, as_of: Option[time.Timestamp] }
 
-pub type GetInvoiceUnitResponse = { invoice_unit_arn: Option[String], invoice_receiver: Option[String], name: Option[String], description: Option[String], tax_inheritance_disabled: Option[bool], rule: Option[InvoiceUnitRule], last_modified: Option[time.Timestamp] }
+type GetInvoiceUnitResponse = { invoice_unit_arn: Option[String], invoice_receiver: Option[String], name: Option[String], description: Option[String], tax_inheritance_disabled: Option[bool], rule: Option[InvoiceUnitRule], last_modified: Option[time.Timestamp] }
 
-pub type GetProcurementPortalPreferenceRequest = { procurement_portal_preference_arn: String }
+type GetProcurementPortalPreferenceRequest = { procurement_portal_preference_arn: String }
 
 /// Contains configuration settings for testing the procurement portal integration in a non-production environment.
-pub type TestEnvPreference = { buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], purchase_order_retrieval_endpoint: Option[String], einvoice_delivery_email: Option[String] }
+type TestEnvPreference = { buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], purchase_order_retrieval_endpoint: Option[String], einvoice_delivery_email: Option[String] }
 
 /// Represents the full configuration of a procurement portal preference, including settings for e-invoice delivery and purchase order retrieval.
-pub type ProcurementPortalPreference = { aws_account_id: String, procurement_portal_preference_arn: String, procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, einvoice_delivery_email: Option[String], supplier_domain: String, supplier_identifier: String, selector: Option[ProcurementPortalPreferenceSelector], procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], purchase_order_retrieval_endpoint: Option[String], test_env_preference: Option[TestEnvPreference], einvoice_delivery_enabled: bool, einvoice_delivery_preference: Option[EinvoiceDeliveryPreference], purchase_order_retrieval_enabled: bool, marketplace_punch_out_enabled: Option[bool], marketplace_punch_out_preference: Option[MarketplacePunchOutPreference], contacts: Option[List[Contact]], einvoice_delivery_preference_status: Option[String], einvoice_delivery_preference_status_reason: Option[String], purchase_order_retrieval_preference_status: Option[String], purchase_order_retrieval_preference_status_reason: Option[String], version: i64, create_date: time.Timestamp, last_update_date: time.Timestamp }
+type ProcurementPortalPreference = { aws_account_id: String, procurement_portal_preference_arn: String, procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, einvoice_delivery_email: Option[String], supplier_domain: String, supplier_identifier: String, selector: Option[ProcurementPortalPreferenceSelector], procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], purchase_order_retrieval_endpoint: Option[String], test_env_preference: Option[TestEnvPreference], einvoice_delivery_enabled: bool, einvoice_delivery_preference: Option[EinvoiceDeliveryPreference], purchase_order_retrieval_enabled: bool, marketplace_punch_out_enabled: Option[bool], marketplace_punch_out_preference: Option[MarketplacePunchOutPreference], contacts: Option[List[Contact]], einvoice_delivery_preference_status: Option[String], einvoice_delivery_preference_status_reason: Option[String], purchase_order_retrieval_preference_status: Option[String], purchase_order_retrieval_preference_status_reason: Option[String], version: i64, create_date: time.Timestamp, last_update_date: time.Timestamp }
 
-pub type GetProcurementPortalPreferenceResponse = { procurement_portal_preference: ProcurementPortalPreference }
+type GetProcurementPortalPreferenceResponse = { procurement_portal_preference: ProcurementPortalPreference }
 
 /// Specifies the invoice summary.
-pub type InvoiceSummariesSelector = { resource_type: String, value: String }
+type InvoiceSummariesSelector = { resource_type: String, value: String }
 
 /// The time period that you want invoice-related documents for.
-pub type DateInterval = { start_date: time.Timestamp, end_date: time.Timestamp }
+type DateInterval = { start_date: time.Timestamp, end_date: time.Timestamp }
 
 /// The billing period for which you want to retrieve invoice-related documents.
-pub type BillingPeriod = { month: i32, year: i32 }
+type BillingPeriod = { month: i32, year: i32 }
 
 /// Filters for your invoice summaries.
-pub type InvoiceSummariesFilter = { time_interval: Option[DateInterval], billing_period: Option[BillingPeriod], invoicing_entity: Option[String], receiver_role: Option[String] }
+type InvoiceSummariesFilter = { time_interval: Option[DateInterval], billing_period: Option[BillingPeriod], invoicing_entity: Option[String], receiver_role: Option[String] }
 
-pub type ListInvoiceSummariesRequest = { selector: InvoiceSummariesSelector, filter: Option[InvoiceSummariesFilter], next_token: Option[String], max_results: Option[i32] }
+type ListInvoiceSummariesRequest = { selector: InvoiceSummariesSelector, filter: Option[InvoiceSummariesFilter], next_token: Option[String], max_results: Option[i32] }
 
 /// The organization name providing Amazon Web Services services.
-pub type Entity = { invoicing_entity: Option[String], billing_entity: Option[String] }
+type Entity = { invoicing_entity: Option[String], billing_entity: Option[String] }
 
 /// The discounted amount.
-pub type DiscountsBreakdownAmount = { description: Option[String], amount: Option[String], rate: Option[String] }
+type DiscountsBreakdownAmount = { description: Option[String], amount: Option[String], rate: Option[String] }
 
 /// The discounts details.
-pub type DiscountsBreakdown = { breakdown: Option[List[DiscountsBreakdownAmount]], total_amount: Option[String] }
+type DiscountsBreakdown = { breakdown: Option[List[DiscountsBreakdownAmount]], total_amount: Option[String] }
 
 /// The tax amount.
-pub type TaxesBreakdownAmount = { description: Option[String], amount: Option[String], rate: Option[String] }
+type TaxesBreakdownAmount = { description: Option[String], amount: Option[String], rate: Option[String] }
 
 /// The details of the taxes.
-pub type TaxesBreakdown = { breakdown: Option[List[TaxesBreakdownAmount]], total_amount: Option[String] }
+type TaxesBreakdown = { breakdown: Option[List[TaxesBreakdownAmount]], total_amount: Option[String] }
 
 /// The fee amount.
-pub type FeesBreakdownAmount = { description: Option[String], amount: Option[String], rate: Option[String] }
+type FeesBreakdownAmount = { description: Option[String], amount: Option[String], rate: Option[String] }
 
 /// The details of fees.
-pub type FeesBreakdown = { breakdown: Option[List[FeesBreakdownAmount]], total_amount: Option[String] }
+type FeesBreakdown = { breakdown: Option[List[FeesBreakdownAmount]], total_amount: Option[String] }
 
 /// Details about how the total amount was calculated and categorized.
-pub type AmountBreakdown = { sub_total_amount: Option[String], discounts: Option[DiscountsBreakdown], taxes: Option[TaxesBreakdown], fees: Option[FeesBreakdown] }
+type AmountBreakdown = { sub_total_amount: Option[String], discounts: Option[DiscountsBreakdown], taxes: Option[TaxesBreakdown], fees: Option[FeesBreakdown] }
 
 /// The details of currency exchange.
-pub type CurrencyExchangeDetails = { source_currency_code: Option[String], target_currency_code: Option[String], rate: Option[String] }
+type CurrencyExchangeDetails = { source_currency_code: Option[String], target_currency_code: Option[String], rate: Option[String] }
 
 /// The amount charged after taxes, in the preferred currency.
-pub type InvoiceCurrencyAmount = { total_amount: Option[String], total_amount_before_tax: Option[String], currency_code: Option[String], amount_breakdown: Option[AmountBreakdown], currency_exchange_details: Option[CurrencyExchangeDetails] }
+type InvoiceCurrencyAmount = { total_amount: Option[String], total_amount_before_tax: Option[String], currency_code: Option[String], amount_breakdown: Option[AmountBreakdown], currency_exchange_details: Option[CurrencyExchangeDetails] }
 
 /// The invoice that the API retrieved.
-pub type InvoiceSummary = { account_id: Option[String], invoice_id: Option[String], issued_date: Option[time.Timestamp], due_date: Option[time.Timestamp], bill_source_accounts: Option[List[String]], bill_source_accounts_total_count: Option[i32], receiver_role: Option[String], entity: Option[Entity], billing_period: Option[BillingPeriod], invoice_frequency: Option[String], bill_type: Option[String], invoice_type: Option[String], commercial_invoice_id: Option[String], original_invoice_id: Option[String], purchase_order_number: Option[String], einvoice_delivery_status: Option[String], tax_authority_status: Option[String], base_currency_amount: Option[InvoiceCurrencyAmount], tax_currency_amount: Option[InvoiceCurrencyAmount], payment_currency_amount: Option[InvoiceCurrencyAmount] }
+type InvoiceSummary = { account_id: Option[String], invoice_id: Option[String], issued_date: Option[time.Timestamp], due_date: Option[time.Timestamp], bill_source_accounts: Option[List[String]], bill_source_accounts_total_count: Option[i32], receiver_role: Option[String], entity: Option[Entity], billing_period: Option[BillingPeriod], invoice_frequency: Option[String], bill_type: Option[String], invoice_type: Option[String], commercial_invoice_id: Option[String], original_invoice_id: Option[String], purchase_order_number: Option[String], einvoice_delivery_status: Option[String], tax_authority_status: Option[String], base_currency_amount: Option[InvoiceCurrencyAmount], tax_currency_amount: Option[InvoiceCurrencyAmount], payment_currency_amount: Option[InvoiceCurrencyAmount] }
 
-pub type ListInvoiceSummariesResponse = { invoice_summaries: List[InvoiceSummary], next_token: Option[String] }
+type ListInvoiceSummariesResponse = { invoice_summaries: List[InvoiceSummary], next_token: Option[String] }
 
 /// An optional input to the list API.
-pub type Filters = { names: Option[List[String]], invoice_receivers: Option[List[String]], accounts: Option[List[String]], bill_source_accounts: Option[List[String]] }
+type Filters = { names: Option[List[String]], invoice_receivers: Option[List[String]], accounts: Option[List[String]], bill_source_accounts: Option[List[String]] }
 
-pub type ListInvoiceUnitsRequest = { filters: Option[Filters], next_token: Option[String], max_results: Option[i32], as_of: Option[time.Timestamp] }
+type ListInvoiceUnitsRequest = { filters: Option[Filters], next_token: Option[String], max_results: Option[i32], as_of: Option[time.Timestamp] }
 
 /// An invoice unit is a set of mutually exclusive accounts that correspond to your business entity.
-pub type InvoiceUnit = { invoice_unit_arn: Option[String], invoice_receiver: Option[String], name: Option[String], description: Option[String], tax_inheritance_disabled: Option[bool], rule: Option[InvoiceUnitRule], last_modified: Option[time.Timestamp] }
+type InvoiceUnit = { invoice_unit_arn: Option[String], invoice_receiver: Option[String], name: Option[String], description: Option[String], tax_inheritance_disabled: Option[bool], rule: Option[InvoiceUnitRule], last_modified: Option[time.Timestamp] }
 
-pub type ListInvoiceUnitsResponse = { invoice_units: Option[List[InvoiceUnit]], next_token: Option[String] }
+type ListInvoiceUnitsResponse = { invoice_units: Option[List[InvoiceUnit]], next_token: Option[String] }
 
-pub type ListProcurementPortalPreferencesRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListProcurementPortalPreferencesRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Provides a summary of a procurement portal preference, including key identifiers and status information.
-pub type ProcurementPortalPreferenceSummary = { aws_account_id: String, procurement_portal_preference_arn: String, procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, selector: Option[ProcurementPortalPreferenceSelector], einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool, marketplace_punch_out_enabled: Option[bool], einvoice_delivery_preference_status: Option[String], einvoice_delivery_preference_status_reason: Option[String], purchase_order_retrieval_preference_status: Option[String], purchase_order_retrieval_preference_status_reason: Option[String], version: i64, create_date: time.Timestamp, last_update_date: time.Timestamp }
+type ProcurementPortalPreferenceSummary = { aws_account_id: String, procurement_portal_preference_arn: String, procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, selector: Option[ProcurementPortalPreferenceSelector], einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool, marketplace_punch_out_enabled: Option[bool], einvoice_delivery_preference_status: Option[String], einvoice_delivery_preference_status_reason: Option[String], purchase_order_retrieval_preference_status: Option[String], purchase_order_retrieval_preference_status_reason: Option[String], version: i64, create_date: time.Timestamp, last_update_date: time.Timestamp }
 
-pub type ListProcurementPortalPreferencesResponse = { procurement_portal_preferences: Option[List[ProcurementPortalPreferenceSummary]], next_token: Option[String] }
+type ListProcurementPortalPreferencesResponse = { procurement_portal_preferences: Option[List[ProcurementPortalPreferenceSummary]], next_token: Option[String] }
 
-pub type ListProcurementPortalSuppliersRequest = { portal_identifier: String, next_token: Option[String], max_results: Option[i32] }
+type ListProcurementPortalSuppliersRequest = { portal_identifier: String, next_token: Option[String], max_results: Option[i32] }
 
 /// Contains metadata for a supplier configured within a procurement portal.
-pub type ProcurementPortalSupplier = { supplier_identifier: String, seller_of_record: Option[String], country_code: Option[String], environment: Option[String] }
+type ProcurementPortalSupplier = { supplier_identifier: String, seller_of_record: Option[String], country_code: Option[String], environment: Option[String] }
 
-pub type ListProcurementPortalSuppliersResponse = { procurement_portal_suppliers: List[ProcurementPortalSupplier], next_token: Option[String] }
+type ListProcurementPortalSuppliersResponse = { procurement_portal_suppliers: List[ProcurementPortalSupplier], next_token: Option[String] }
 
-pub type ListProcurementPortalsRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListProcurementPortalsRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Specifies the supported document types and attachment types for invoice delivery to a procurement portal.
-pub type InvoiceConfiguration = { document_types: Option[List[String]], attachment_types: Option[List[String]] }
+type InvoiceConfiguration = { document_types: Option[List[String]], attachment_types: Option[List[String]] }
 
 /// Contains the default feature configuration settings for a procurement portal.
-pub type FeatureConfigurations = { invoice_configuration: Option[InvoiceConfiguration] }
+type FeatureConfigurations = { invoice_configuration: Option[InvoiceConfiguration] }
 
 /// Contains metadata for a procurement portal, including the portal identifier, name, and default feature configurations.
-pub type ProcurementPortal = { portal_identifier: String, portal_name: String, portal_display_name: Option[String], default_feature_configurations: Option[FeatureConfigurations] }
+type ProcurementPortal = { portal_identifier: String, portal_name: String, portal_display_name: Option[String], default_feature_configurations: Option[FeatureConfigurations] }
 
-pub type ListProcurementPortalsResponse = { procurement_portals: List[ProcurementPortal], next_token: Option[String] }
+type ListProcurementPortalsResponse = { procurement_portals: List[ProcurementPortal], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { resource_tags: Option[List[ResourceTag]] }
+type ListTagsForResourceResponse = { resource_tags: Option[List[ResourceTag]] }
 
-pub type PutProcurementPortalPreferenceRequest = { procurement_portal_preference_arn: String, selector: Option[ProcurementPortalPreferenceSelector], procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], test_env_preference: Option[TestEnvPreferenceInput], einvoice_delivery_enabled: bool, einvoice_delivery_preference: Option[EinvoiceDeliveryPreference], purchase_order_retrieval_enabled: bool, marketplace_punch_out_enabled: Option[bool], marketplace_punch_out_preference: Option[MarketplacePunchOutPreference], contacts: Option[List[Contact]], client_token: Option[String] }
+type PutProcurementPortalPreferenceRequest = { procurement_portal_preference_arn: String, selector: Option[ProcurementPortalPreferenceSelector], procurement_portal_shared_secret: Option[String], procurement_portal_instance_endpoint: Option[String], test_env_preference: Option[TestEnvPreferenceInput], einvoice_delivery_enabled: bool, einvoice_delivery_preference: Option[EinvoiceDeliveryPreference], purchase_order_retrieval_enabled: bool, marketplace_punch_out_enabled: Option[bool], marketplace_punch_out_preference: Option[MarketplacePunchOutPreference], contacts: Option[List[Contact]], client_token: Option[String] }
 
-pub type PutProcurementPortalPreferenceResponse = { procurement_portal_preference_arn: String }
+type PutProcurementPortalPreferenceResponse = { procurement_portal_preference_arn: String }
 
-pub type SendProcurementPortalValidationRequest = { procurement_portal_preference_arn: String, client_token: Option[String] }
+type SendProcurementPortalValidationRequest = { procurement_portal_preference_arn: String, client_token: Option[String] }
 
-pub type SendProcurementPortalValidationResponse = { procurement_portal_preference_arn: String }
+type SendProcurementPortalValidationResponse = { procurement_portal_preference_arn: String }
 
-pub type TagResourceRequest = { resource_arn: String, resource_tags: List[ResourceTag] }
+type TagResourceRequest = { resource_arn: String, resource_tags: List[ResourceTag] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, resource_tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, resource_tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateInvoiceUnitRequest = { invoice_unit_arn: String, description: Option[String], tax_inheritance_disabled: Option[bool], rule: Option[InvoiceUnitRule], client_token: Option[String] }
+type UpdateInvoiceUnitRequest = { invoice_unit_arn: String, description: Option[String], tax_inheritance_disabled: Option[bool], rule: Option[InvoiceUnitRule], client_token: Option[String] }
 
-pub type UpdateInvoiceUnitResponse = { invoice_unit_arn: Option[String] }
+type UpdateInvoiceUnitResponse = { invoice_unit_arn: Option[String] }
 
-pub type UpdateProcurementPortalPreferenceStatusRequest = { procurement_portal_preference_arn: String, einvoice_delivery_preference_status: Option[String], einvoice_delivery_preference_status_reason: Option[String], purchase_order_retrieval_preference_status: Option[String], purchase_order_retrieval_preference_status_reason: Option[String], client_token: Option[String] }
+type UpdateProcurementPortalPreferenceStatusRequest = { procurement_portal_preference_arn: String, einvoice_delivery_preference_status: Option[String], einvoice_delivery_preference_status_reason: Option[String], purchase_order_retrieval_preference_status: Option[String], purchase_order_retrieval_preference_status_reason: Option[String], client_token: Option[String] }
 
-pub type UpdateProcurementPortalPreferenceStatusResponse = { procurement_portal_preference_arn: String }
+type UpdateProcurementPortalPreferenceStatusResponse = { procurement_portal_preference_arn: String }
 
-pub type VerifyProcurementPortalValidationRequest = { procurement_portal_preference_arn: String, code: String, client_token: Option[String] }
+type VerifyProcurementPortalValidationRequest = { procurement_portal_preference_arn: String, code: String, client_token: Option[String] }
 
-pub type VerifyProcurementPortalValidationResponse = { procurement_portal_preference_arn: String }
+type VerifyProcurementPortalValidationResponse = { procurement_portal_preference_arn: String }
 
 /// A BatchGetInvoiceProfileRequest with its required members, the others unset.
-pub fn new_batch_get_invoice_profile_request() -> BatchGetInvoiceProfileRequest { BatchGetInvoiceProfileRequest(List.new()) }
+fn new_batch_get_invoice_profile_request() -> BatchGetInvoiceProfileRequest { BatchGetInvoiceProfileRequest(List.new()) }
 
-fn zero_BatchGetInvoiceProfileRequest() -> BatchGetInvoiceProfileRequest { BatchGetInvoiceProfileRequest(List.new()) }
+private fn zero_BatchGetInvoiceProfileRequest() -> BatchGetInvoiceProfileRequest { BatchGetInvoiceProfileRequest(List.new()) }
 
 /// A ReceiverAddress with its required members, the others unset.
-pub fn new_receiver_address() -> ReceiverAddress { ReceiverAddress(None, None, None, None, None, None, None, None, None) }
+fn new_receiver_address() -> ReceiverAddress { ReceiverAddress(None, None, None, None, None, None, None, None, None) }
 
-fn zero_ReceiverAddress() -> ReceiverAddress { ReceiverAddress(None, None, None, None, None, None, None, None, None) }
+private fn zero_ReceiverAddress() -> ReceiverAddress { ReceiverAddress(None, None, None, None, None, None, None, None, None) }
 
 /// A InvoiceProfile with its required members, the others unset.
-pub fn new_invoice_profile() -> InvoiceProfile { InvoiceProfile(None, None, None, None, None, None) }
+fn new_invoice_profile() -> InvoiceProfile { InvoiceProfile(None, None, None, None, None, None) }
 
-fn zero_InvoiceProfile() -> InvoiceProfile { InvoiceProfile(None, None, None, None, None, None) }
+private fn zero_InvoiceProfile() -> InvoiceProfile { InvoiceProfile(None, None, None, None, None, None) }
 
 /// A BatchGetInvoiceProfileResponse with its required members, the others unset.
-pub fn new_batch_get_invoice_profile_response() -> BatchGetInvoiceProfileResponse { BatchGetInvoiceProfileResponse(None) }
+fn new_batch_get_invoice_profile_response() -> BatchGetInvoiceProfileResponse { BatchGetInvoiceProfileResponse(None) }
 
-fn zero_BatchGetInvoiceProfileResponse() -> BatchGetInvoiceProfileResponse { BatchGetInvoiceProfileResponse(None) }
+private fn zero_BatchGetInvoiceProfileResponse() -> BatchGetInvoiceProfileResponse { BatchGetInvoiceProfileResponse(None) }
 
 /// A InvoiceUnitRule with its required members, the others unset.
-pub fn new_invoice_unit_rule() -> InvoiceUnitRule { InvoiceUnitRule(None, None) }
+fn new_invoice_unit_rule() -> InvoiceUnitRule { InvoiceUnitRule(None, None) }
 
-fn zero_InvoiceUnitRule() -> InvoiceUnitRule { InvoiceUnitRule(None, None) }
+private fn zero_InvoiceUnitRule() -> InvoiceUnitRule { InvoiceUnitRule(None, None) }
 
 /// A ResourceTag with its required members, the others unset.
-pub fn new_resource_tag(key: String, value: String) -> ResourceTag { ResourceTag(key, value) }
+fn new_resource_tag(key: String, value: String) -> ResourceTag { ResourceTag(key, value) }
 
-fn zero_ResourceTag() -> ResourceTag { ResourceTag(String.from(""), String.from("")) }
+private fn zero_ResourceTag() -> ResourceTag { ResourceTag(String.from(""), String.from("")) }
 
 /// A CreateInvoiceUnitRequest with its required members, the others unset.
-pub fn new_create_invoice_unit_request(name: String, invoice_receiver: String, rule: InvoiceUnitRule) -> CreateInvoiceUnitRequest { CreateInvoiceUnitRequest(name, invoice_receiver, None, None, rule, None, None) }
+fn new_create_invoice_unit_request(name: String, invoice_receiver: String, rule: InvoiceUnitRule) -> CreateInvoiceUnitRequest { CreateInvoiceUnitRequest(name, invoice_receiver, None, None, rule, None, None) }
 
-fn zero_CreateInvoiceUnitRequest() -> CreateInvoiceUnitRequest { CreateInvoiceUnitRequest(String.from(""), String.from(""), None, None, zero_InvoiceUnitRule(), None, None) }
+private fn zero_CreateInvoiceUnitRequest() -> CreateInvoiceUnitRequest { CreateInvoiceUnitRequest(String.from(""), String.from(""), None, None, zero_InvoiceUnitRule(), None, None) }
 
 /// A CreateInvoiceUnitResponse with its required members, the others unset.
-pub fn new_create_invoice_unit_response() -> CreateInvoiceUnitResponse { CreateInvoiceUnitResponse(None) }
+fn new_create_invoice_unit_response() -> CreateInvoiceUnitResponse { CreateInvoiceUnitResponse(None) }
 
-fn zero_CreateInvoiceUnitResponse() -> CreateInvoiceUnitResponse { CreateInvoiceUnitResponse(None) }
+private fn zero_CreateInvoiceUnitResponse() -> CreateInvoiceUnitResponse { CreateInvoiceUnitResponse(None) }
 
 /// A ProcurementPortalPreferenceSelector with its required members, the others unset.
-pub fn new_procurement_portal_preference_selector() -> ProcurementPortalPreferenceSelector { ProcurementPortalPreferenceSelector(None, None) }
+fn new_procurement_portal_preference_selector() -> ProcurementPortalPreferenceSelector { ProcurementPortalPreferenceSelector(None, None) }
 
-fn zero_ProcurementPortalPreferenceSelector() -> ProcurementPortalPreferenceSelector { ProcurementPortalPreferenceSelector(None, None) }
+private fn zero_ProcurementPortalPreferenceSelector() -> ProcurementPortalPreferenceSelector { ProcurementPortalPreferenceSelector(None, None) }
 
 /// A TestEnvPreferenceInput with its required members, the others unset.
-pub fn new_test_env_preference_input(buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String) -> TestEnvPreferenceInput { TestEnvPreferenceInput(buyer_domain, buyer_identifier, supplier_domain, supplier_identifier, None, None, None) }
+fn new_test_env_preference_input(buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String) -> TestEnvPreferenceInput { TestEnvPreferenceInput(buyer_domain, buyer_identifier, supplier_domain, supplier_identifier, None, None, None) }
 
-fn zero_TestEnvPreferenceInput() -> TestEnvPreferenceInput { TestEnvPreferenceInput(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_TestEnvPreferenceInput() -> TestEnvPreferenceInput { TestEnvPreferenceInput(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A PurchaseOrderDataSource with its required members, the others unset.
-pub fn new_purchase_order_data_source() -> PurchaseOrderDataSource { PurchaseOrderDataSource(None, None) }
+fn new_purchase_order_data_source() -> PurchaseOrderDataSource { PurchaseOrderDataSource(None, None) }
 
-fn zero_PurchaseOrderDataSource() -> PurchaseOrderDataSource { PurchaseOrderDataSource(None, None) }
+private fn zero_PurchaseOrderDataSource() -> PurchaseOrderDataSource { PurchaseOrderDataSource(None, None) }
 
 /// A EinvoiceDeliveryPreference with its required members, the others unset.
-pub fn new_einvoice_delivery_preference(protocol: String, connection_testing_method: String, einvoice_delivery_activation_date: time.Timestamp) -> EinvoiceDeliveryPreference { EinvoiceDeliveryPreference(List.new(), None, protocol, List.new(), connection_testing_method, einvoice_delivery_activation_date) }
+fn new_einvoice_delivery_preference(protocol: String, connection_testing_method: String, einvoice_delivery_activation_date: time.Timestamp) -> EinvoiceDeliveryPreference { EinvoiceDeliveryPreference(List.new(), None, protocol, List.new(), connection_testing_method, einvoice_delivery_activation_date) }
 
-fn zero_EinvoiceDeliveryPreference() -> EinvoiceDeliveryPreference { EinvoiceDeliveryPreference(List.new(), None, String.from(""), List.new(), String.from(""), time.unix(0)) }
+private fn zero_EinvoiceDeliveryPreference() -> EinvoiceDeliveryPreference { EinvoiceDeliveryPreference(List.new(), None, String.from(""), List.new(), String.from(""), time.unix(0)) }
 
 /// A MarketplacePunchOutPreference with its required members, the others unset.
-pub fn new_marketplace_punch_out_preference() -> MarketplacePunchOutPreference { MarketplacePunchOutPreference(None) }
+fn new_marketplace_punch_out_preference() -> MarketplacePunchOutPreference { MarketplacePunchOutPreference(None) }
 
-fn zero_MarketplacePunchOutPreference() -> MarketplacePunchOutPreference { MarketplacePunchOutPreference(None) }
+private fn zero_MarketplacePunchOutPreference() -> MarketplacePunchOutPreference { MarketplacePunchOutPreference(None) }
 
 /// A Contact with its required members, the others unset.
-pub fn new_contact() -> Contact { Contact(None, None) }
+fn new_contact() -> Contact { Contact(None, None) }
 
-fn zero_Contact() -> Contact { Contact(None, None) }
+private fn zero_Contact() -> Contact { Contact(None, None) }
 
 /// A CreateProcurementPortalPreferenceRequest with its required members, the others unset.
-pub fn new_create_procurement_portal_preference_request(procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool) -> CreateProcurementPortalPreferenceRequest { CreateProcurementPortalPreferenceRequest(procurement_portal_name, buyer_domain, buyer_identifier, None, supplier_domain, supplier_identifier, None, None, None, None, einvoice_delivery_enabled, None, purchase_order_retrieval_enabled, None, None, None, None, None) }
+fn new_create_procurement_portal_preference_request(procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool) -> CreateProcurementPortalPreferenceRequest { CreateProcurementPortalPreferenceRequest(procurement_portal_name, buyer_domain, buyer_identifier, None, supplier_domain, supplier_identifier, None, None, None, None, einvoice_delivery_enabled, None, purchase_order_retrieval_enabled, None, None, None, None, None) }
 
-fn zero_CreateProcurementPortalPreferenceRequest() -> CreateProcurementPortalPreferenceRequest { CreateProcurementPortalPreferenceRequest(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, None, None, false, None, false, None, None, None, None, None) }
+private fn zero_CreateProcurementPortalPreferenceRequest() -> CreateProcurementPortalPreferenceRequest { CreateProcurementPortalPreferenceRequest(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, None, None, false, None, false, None, None, None, None, None) }
 
 /// A CreateProcurementPortalPreferenceResponse with its required members, the others unset.
-pub fn new_create_procurement_portal_preference_response(procurement_portal_preference_arn: String) -> CreateProcurementPortalPreferenceResponse { CreateProcurementPortalPreferenceResponse(procurement_portal_preference_arn) }
+fn new_create_procurement_portal_preference_response(procurement_portal_preference_arn: String) -> CreateProcurementPortalPreferenceResponse { CreateProcurementPortalPreferenceResponse(procurement_portal_preference_arn) }
 
-fn zero_CreateProcurementPortalPreferenceResponse() -> CreateProcurementPortalPreferenceResponse { CreateProcurementPortalPreferenceResponse(String.from("")) }
+private fn zero_CreateProcurementPortalPreferenceResponse() -> CreateProcurementPortalPreferenceResponse { CreateProcurementPortalPreferenceResponse(String.from("")) }
 
 /// A DeleteInvoiceUnitRequest with its required members, the others unset.
-pub fn new_delete_invoice_unit_request(invoice_unit_arn: String) -> DeleteInvoiceUnitRequest { DeleteInvoiceUnitRequest(invoice_unit_arn, None) }
+fn new_delete_invoice_unit_request(invoice_unit_arn: String) -> DeleteInvoiceUnitRequest { DeleteInvoiceUnitRequest(invoice_unit_arn, None) }
 
-fn zero_DeleteInvoiceUnitRequest() -> DeleteInvoiceUnitRequest { DeleteInvoiceUnitRequest(String.from(""), None) }
+private fn zero_DeleteInvoiceUnitRequest() -> DeleteInvoiceUnitRequest { DeleteInvoiceUnitRequest(String.from(""), None) }
 
 /// A DeleteInvoiceUnitResponse with its required members, the others unset.
-pub fn new_delete_invoice_unit_response() -> DeleteInvoiceUnitResponse { DeleteInvoiceUnitResponse(None) }
+fn new_delete_invoice_unit_response() -> DeleteInvoiceUnitResponse { DeleteInvoiceUnitResponse(None) }
 
-fn zero_DeleteInvoiceUnitResponse() -> DeleteInvoiceUnitResponse { DeleteInvoiceUnitResponse(None) }
+private fn zero_DeleteInvoiceUnitResponse() -> DeleteInvoiceUnitResponse { DeleteInvoiceUnitResponse(None) }
 
 /// A DeleteProcurementPortalPreferenceRequest with its required members, the others unset.
-pub fn new_delete_procurement_portal_preference_request(procurement_portal_preference_arn: String) -> DeleteProcurementPortalPreferenceRequest { DeleteProcurementPortalPreferenceRequest(procurement_portal_preference_arn, None) }
+fn new_delete_procurement_portal_preference_request(procurement_portal_preference_arn: String) -> DeleteProcurementPortalPreferenceRequest { DeleteProcurementPortalPreferenceRequest(procurement_portal_preference_arn, None) }
 
-fn zero_DeleteProcurementPortalPreferenceRequest() -> DeleteProcurementPortalPreferenceRequest { DeleteProcurementPortalPreferenceRequest(String.from(""), None) }
+private fn zero_DeleteProcurementPortalPreferenceRequest() -> DeleteProcurementPortalPreferenceRequest { DeleteProcurementPortalPreferenceRequest(String.from(""), None) }
 
 /// A DeleteProcurementPortalPreferenceResponse with its required members, the others unset.
-pub fn new_delete_procurement_portal_preference_response(procurement_portal_preference_arn: String) -> DeleteProcurementPortalPreferenceResponse { DeleteProcurementPortalPreferenceResponse(procurement_portal_preference_arn) }
+fn new_delete_procurement_portal_preference_response(procurement_portal_preference_arn: String) -> DeleteProcurementPortalPreferenceResponse { DeleteProcurementPortalPreferenceResponse(procurement_portal_preference_arn) }
 
-fn zero_DeleteProcurementPortalPreferenceResponse() -> DeleteProcurementPortalPreferenceResponse { DeleteProcurementPortalPreferenceResponse(String.from("")) }
+private fn zero_DeleteProcurementPortalPreferenceResponse() -> DeleteProcurementPortalPreferenceResponse { DeleteProcurementPortalPreferenceResponse(String.from("")) }
 
 /// A GetEinvoiceDocumentRequest with its required members, the others unset.
-pub fn new_get_einvoice_document_request(einvoice_id: String, document_format: String) -> GetEinvoiceDocumentRequest { GetEinvoiceDocumentRequest(einvoice_id, document_format) }
+fn new_get_einvoice_document_request(einvoice_id: String, document_format: String) -> GetEinvoiceDocumentRequest { GetEinvoiceDocumentRequest(einvoice_id, document_format) }
 
-fn zero_GetEinvoiceDocumentRequest() -> GetEinvoiceDocumentRequest { GetEinvoiceDocumentRequest(String.from(""), String.from("")) }
+private fn zero_GetEinvoiceDocumentRequest() -> GetEinvoiceDocumentRequest { GetEinvoiceDocumentRequest(String.from(""), String.from("")) }
 
 /// A GetEinvoiceDocumentResponse with its required members, the others unset.
-pub fn new_get_einvoice_document_response(einvoice_id: String, document_format: String, document: String) -> GetEinvoiceDocumentResponse { GetEinvoiceDocumentResponse(einvoice_id, document_format, document) }
+fn new_get_einvoice_document_response(einvoice_id: String, document_format: String, document: String) -> GetEinvoiceDocumentResponse { GetEinvoiceDocumentResponse(einvoice_id, document_format, document) }
 
-fn zero_GetEinvoiceDocumentResponse() -> GetEinvoiceDocumentResponse { GetEinvoiceDocumentResponse(String.from(""), String.from(""), String.from("")) }
+private fn zero_GetEinvoiceDocumentResponse() -> GetEinvoiceDocumentResponse { GetEinvoiceDocumentResponse(String.from(""), String.from(""), String.from("")) }
 
 /// A GetInvoicePDFRequest with its required members, the others unset.
-pub fn new_get_invoice_pdf_request(invoice_id: String) -> GetInvoicePDFRequest { GetInvoicePDFRequest(invoice_id) }
+fn new_get_invoice_pdf_request(invoice_id: String) -> GetInvoicePDFRequest { GetInvoicePDFRequest(invoice_id) }
 
-fn zero_GetInvoicePDFRequest() -> GetInvoicePDFRequest { GetInvoicePDFRequest(String.from("")) }
+private fn zero_GetInvoicePDFRequest() -> GetInvoicePDFRequest { GetInvoicePDFRequest(String.from("")) }
 
 /// A SupplementalDocument with its required members, the others unset.
-pub fn new_supplemental_document() -> SupplementalDocument { SupplementalDocument(None, None, None, None) }
+fn new_supplemental_document() -> SupplementalDocument { SupplementalDocument(None, None, None, None) }
 
-fn zero_SupplementalDocument() -> SupplementalDocument { SupplementalDocument(None, None, None, None) }
+private fn zero_SupplementalDocument() -> SupplementalDocument { SupplementalDocument(None, None, None, None) }
 
 /// A InvoicePDF with its required members, the others unset.
-pub fn new_invoice_pdf() -> InvoicePDF { InvoicePDF(None, None, None, None) }
+fn new_invoice_pdf() -> InvoicePDF { InvoicePDF(None, None, None, None) }
 
-fn zero_InvoicePDF() -> InvoicePDF { InvoicePDF(None, None, None, None) }
+private fn zero_InvoicePDF() -> InvoicePDF { InvoicePDF(None, None, None, None) }
 
 /// A GetInvoicePDFResponse with its required members, the others unset.
-pub fn new_get_invoice_pdf_response() -> GetInvoicePDFResponse { GetInvoicePDFResponse(None) }
+fn new_get_invoice_pdf_response() -> GetInvoicePDFResponse { GetInvoicePDFResponse(None) }
 
-fn zero_GetInvoicePDFResponse() -> GetInvoicePDFResponse { GetInvoicePDFResponse(None) }
+private fn zero_GetInvoicePDFResponse() -> GetInvoicePDFResponse { GetInvoicePDFResponse(None) }
 
 /// A GetInvoiceUnitRequest with its required members, the others unset.
-pub fn new_get_invoice_unit_request(invoice_unit_arn: String) -> GetInvoiceUnitRequest { GetInvoiceUnitRequest(invoice_unit_arn, None) }
+fn new_get_invoice_unit_request(invoice_unit_arn: String) -> GetInvoiceUnitRequest { GetInvoiceUnitRequest(invoice_unit_arn, None) }
 
-fn zero_GetInvoiceUnitRequest() -> GetInvoiceUnitRequest { GetInvoiceUnitRequest(String.from(""), None) }
+private fn zero_GetInvoiceUnitRequest() -> GetInvoiceUnitRequest { GetInvoiceUnitRequest(String.from(""), None) }
 
 /// A GetInvoiceUnitResponse with its required members, the others unset.
-pub fn new_get_invoice_unit_response() -> GetInvoiceUnitResponse { GetInvoiceUnitResponse(None, None, None, None, None, None, None) }
+fn new_get_invoice_unit_response() -> GetInvoiceUnitResponse { GetInvoiceUnitResponse(None, None, None, None, None, None, None) }
 
-fn zero_GetInvoiceUnitResponse() -> GetInvoiceUnitResponse { GetInvoiceUnitResponse(None, None, None, None, None, None, None) }
+private fn zero_GetInvoiceUnitResponse() -> GetInvoiceUnitResponse { GetInvoiceUnitResponse(None, None, None, None, None, None, None) }
 
 /// A GetProcurementPortalPreferenceRequest with its required members, the others unset.
-pub fn new_get_procurement_portal_preference_request(procurement_portal_preference_arn: String) -> GetProcurementPortalPreferenceRequest { GetProcurementPortalPreferenceRequest(procurement_portal_preference_arn) }
+fn new_get_procurement_portal_preference_request(procurement_portal_preference_arn: String) -> GetProcurementPortalPreferenceRequest { GetProcurementPortalPreferenceRequest(procurement_portal_preference_arn) }
 
-fn zero_GetProcurementPortalPreferenceRequest() -> GetProcurementPortalPreferenceRequest { GetProcurementPortalPreferenceRequest(String.from("")) }
+private fn zero_GetProcurementPortalPreferenceRequest() -> GetProcurementPortalPreferenceRequest { GetProcurementPortalPreferenceRequest(String.from("")) }
 
 /// A TestEnvPreference with its required members, the others unset.
-pub fn new_test_env_preference(buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String) -> TestEnvPreference { TestEnvPreference(buyer_domain, buyer_identifier, supplier_domain, supplier_identifier, None, None, None, None) }
+fn new_test_env_preference(buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String) -> TestEnvPreference { TestEnvPreference(buyer_domain, buyer_identifier, supplier_domain, supplier_identifier, None, None, None, None) }
 
-fn zero_TestEnvPreference() -> TestEnvPreference { TestEnvPreference(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None) }
+private fn zero_TestEnvPreference() -> TestEnvPreference { TestEnvPreference(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None) }
 
 /// A ProcurementPortalPreference with its required members, the others unset.
-pub fn new_procurement_portal_preference(aws_account_id: String, procurement_portal_preference_arn: String, procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool, version: i64, create_date: time.Timestamp, last_update_date: time.Timestamp) -> ProcurementPortalPreference { ProcurementPortalPreference(aws_account_id, procurement_portal_preference_arn, procurement_portal_name, buyer_domain, buyer_identifier, None, supplier_domain, supplier_identifier, None, None, None, None, None, einvoice_delivery_enabled, None, purchase_order_retrieval_enabled, None, None, None, None, None, None, None, version, create_date, last_update_date) }
+fn new_procurement_portal_preference(aws_account_id: String, procurement_portal_preference_arn: String, procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool, version: i64, create_date: time.Timestamp, last_update_date: time.Timestamp) -> ProcurementPortalPreference { ProcurementPortalPreference(aws_account_id, procurement_portal_preference_arn, procurement_portal_name, buyer_domain, buyer_identifier, None, supplier_domain, supplier_identifier, None, None, None, None, None, einvoice_delivery_enabled, None, purchase_order_retrieval_enabled, None, None, None, None, None, None, None, version, create_date, last_update_date) }
 
-fn zero_ProcurementPortalPreference() -> ProcurementPortalPreference { ProcurementPortalPreference(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, None, None, None, false, None, false, None, None, None, None, None, None, None, 0, time.unix(0), time.unix(0)) }
+private fn zero_ProcurementPortalPreference() -> ProcurementPortalPreference { ProcurementPortalPreference(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, None, None, None, false, None, false, None, None, None, None, None, None, None, 0, time.unix(0), time.unix(0)) }
 
 /// A GetProcurementPortalPreferenceResponse with its required members, the others unset.
-pub fn new_get_procurement_portal_preference_response(procurement_portal_preference: ProcurementPortalPreference) -> GetProcurementPortalPreferenceResponse { GetProcurementPortalPreferenceResponse(procurement_portal_preference) }
+fn new_get_procurement_portal_preference_response(procurement_portal_preference: ProcurementPortalPreference) -> GetProcurementPortalPreferenceResponse { GetProcurementPortalPreferenceResponse(procurement_portal_preference) }
 
-fn zero_GetProcurementPortalPreferenceResponse() -> GetProcurementPortalPreferenceResponse { GetProcurementPortalPreferenceResponse(zero_ProcurementPortalPreference()) }
+private fn zero_GetProcurementPortalPreferenceResponse() -> GetProcurementPortalPreferenceResponse { GetProcurementPortalPreferenceResponse(zero_ProcurementPortalPreference()) }
 
 /// A InvoiceSummariesSelector with its required members, the others unset.
-pub fn new_invoice_summaries_selector(resource_type: String, value: String) -> InvoiceSummariesSelector { InvoiceSummariesSelector(resource_type, value) }
+fn new_invoice_summaries_selector(resource_type: String, value: String) -> InvoiceSummariesSelector { InvoiceSummariesSelector(resource_type, value) }
 
-fn zero_InvoiceSummariesSelector() -> InvoiceSummariesSelector { InvoiceSummariesSelector(String.from(""), String.from("")) }
+private fn zero_InvoiceSummariesSelector() -> InvoiceSummariesSelector { InvoiceSummariesSelector(String.from(""), String.from("")) }
 
 /// A DateInterval with its required members, the others unset.
-pub fn new_date_interval(start_date: time.Timestamp, end_date: time.Timestamp) -> DateInterval { DateInterval(start_date, end_date) }
+fn new_date_interval(start_date: time.Timestamp, end_date: time.Timestamp) -> DateInterval { DateInterval(start_date, end_date) }
 
-fn zero_DateInterval() -> DateInterval { DateInterval(time.unix(0), time.unix(0)) }
+private fn zero_DateInterval() -> DateInterval { DateInterval(time.unix(0), time.unix(0)) }
 
 /// A BillingPeriod with its required members, the others unset.
-pub fn new_billing_period(month: i32, year: i32) -> BillingPeriod { BillingPeriod(month, year) }
+fn new_billing_period(month: i32, year: i32) -> BillingPeriod { BillingPeriod(month, year) }
 
-fn zero_BillingPeriod() -> BillingPeriod { BillingPeriod(0, 0) }
+private fn zero_BillingPeriod() -> BillingPeriod { BillingPeriod(0, 0) }
 
 /// A InvoiceSummariesFilter with its required members, the others unset.
-pub fn new_invoice_summaries_filter() -> InvoiceSummariesFilter { InvoiceSummariesFilter(None, None, None, None) }
+fn new_invoice_summaries_filter() -> InvoiceSummariesFilter { InvoiceSummariesFilter(None, None, None, None) }
 
-fn zero_InvoiceSummariesFilter() -> InvoiceSummariesFilter { InvoiceSummariesFilter(None, None, None, None) }
+private fn zero_InvoiceSummariesFilter() -> InvoiceSummariesFilter { InvoiceSummariesFilter(None, None, None, None) }
 
 /// A ListInvoiceSummariesRequest with its required members, the others unset.
-pub fn new_list_invoice_summaries_request(selector: InvoiceSummariesSelector) -> ListInvoiceSummariesRequest { ListInvoiceSummariesRequest(selector, None, None, None) }
+fn new_list_invoice_summaries_request(selector: InvoiceSummariesSelector) -> ListInvoiceSummariesRequest { ListInvoiceSummariesRequest(selector, None, None, None) }
 
-fn zero_ListInvoiceSummariesRequest() -> ListInvoiceSummariesRequest { ListInvoiceSummariesRequest(zero_InvoiceSummariesSelector(), None, None, None) }
+private fn zero_ListInvoiceSummariesRequest() -> ListInvoiceSummariesRequest { ListInvoiceSummariesRequest(zero_InvoiceSummariesSelector(), None, None, None) }
 
 /// A Entity with its required members, the others unset.
-pub fn new_entity() -> Entity { Entity(None, None) }
+fn new_entity() -> Entity { Entity(None, None) }
 
-fn zero_Entity() -> Entity { Entity(None, None) }
+private fn zero_Entity() -> Entity { Entity(None, None) }
 
 /// A DiscountsBreakdownAmount with its required members, the others unset.
-pub fn new_discounts_breakdown_amount() -> DiscountsBreakdownAmount { DiscountsBreakdownAmount(None, None, None) }
+fn new_discounts_breakdown_amount() -> DiscountsBreakdownAmount { DiscountsBreakdownAmount(None, None, None) }
 
-fn zero_DiscountsBreakdownAmount() -> DiscountsBreakdownAmount { DiscountsBreakdownAmount(None, None, None) }
+private fn zero_DiscountsBreakdownAmount() -> DiscountsBreakdownAmount { DiscountsBreakdownAmount(None, None, None) }
 
 /// A DiscountsBreakdown with its required members, the others unset.
-pub fn new_discounts_breakdown() -> DiscountsBreakdown { DiscountsBreakdown(None, None) }
+fn new_discounts_breakdown() -> DiscountsBreakdown { DiscountsBreakdown(None, None) }
 
-fn zero_DiscountsBreakdown() -> DiscountsBreakdown { DiscountsBreakdown(None, None) }
+private fn zero_DiscountsBreakdown() -> DiscountsBreakdown { DiscountsBreakdown(None, None) }
 
 /// A TaxesBreakdownAmount with its required members, the others unset.
-pub fn new_taxes_breakdown_amount() -> TaxesBreakdownAmount { TaxesBreakdownAmount(None, None, None) }
+fn new_taxes_breakdown_amount() -> TaxesBreakdownAmount { TaxesBreakdownAmount(None, None, None) }
 
-fn zero_TaxesBreakdownAmount() -> TaxesBreakdownAmount { TaxesBreakdownAmount(None, None, None) }
+private fn zero_TaxesBreakdownAmount() -> TaxesBreakdownAmount { TaxesBreakdownAmount(None, None, None) }
 
 /// A TaxesBreakdown with its required members, the others unset.
-pub fn new_taxes_breakdown() -> TaxesBreakdown { TaxesBreakdown(None, None) }
+fn new_taxes_breakdown() -> TaxesBreakdown { TaxesBreakdown(None, None) }
 
-fn zero_TaxesBreakdown() -> TaxesBreakdown { TaxesBreakdown(None, None) }
+private fn zero_TaxesBreakdown() -> TaxesBreakdown { TaxesBreakdown(None, None) }
 
 /// A FeesBreakdownAmount with its required members, the others unset.
-pub fn new_fees_breakdown_amount() -> FeesBreakdownAmount { FeesBreakdownAmount(None, None, None) }
+fn new_fees_breakdown_amount() -> FeesBreakdownAmount { FeesBreakdownAmount(None, None, None) }
 
-fn zero_FeesBreakdownAmount() -> FeesBreakdownAmount { FeesBreakdownAmount(None, None, None) }
+private fn zero_FeesBreakdownAmount() -> FeesBreakdownAmount { FeesBreakdownAmount(None, None, None) }
 
 /// A FeesBreakdown with its required members, the others unset.
-pub fn new_fees_breakdown() -> FeesBreakdown { FeesBreakdown(None, None) }
+fn new_fees_breakdown() -> FeesBreakdown { FeesBreakdown(None, None) }
 
-fn zero_FeesBreakdown() -> FeesBreakdown { FeesBreakdown(None, None) }
+private fn zero_FeesBreakdown() -> FeesBreakdown { FeesBreakdown(None, None) }
 
 /// A AmountBreakdown with its required members, the others unset.
-pub fn new_amount_breakdown() -> AmountBreakdown { AmountBreakdown(None, None, None, None) }
+fn new_amount_breakdown() -> AmountBreakdown { AmountBreakdown(None, None, None, None) }
 
-fn zero_AmountBreakdown() -> AmountBreakdown { AmountBreakdown(None, None, None, None) }
+private fn zero_AmountBreakdown() -> AmountBreakdown { AmountBreakdown(None, None, None, None) }
 
 /// A CurrencyExchangeDetails with its required members, the others unset.
-pub fn new_currency_exchange_details() -> CurrencyExchangeDetails { CurrencyExchangeDetails(None, None, None) }
+fn new_currency_exchange_details() -> CurrencyExchangeDetails { CurrencyExchangeDetails(None, None, None) }
 
-fn zero_CurrencyExchangeDetails() -> CurrencyExchangeDetails { CurrencyExchangeDetails(None, None, None) }
+private fn zero_CurrencyExchangeDetails() -> CurrencyExchangeDetails { CurrencyExchangeDetails(None, None, None) }
 
 /// A InvoiceCurrencyAmount with its required members, the others unset.
-pub fn new_invoice_currency_amount() -> InvoiceCurrencyAmount { InvoiceCurrencyAmount(None, None, None, None, None) }
+fn new_invoice_currency_amount() -> InvoiceCurrencyAmount { InvoiceCurrencyAmount(None, None, None, None, None) }
 
-fn zero_InvoiceCurrencyAmount() -> InvoiceCurrencyAmount { InvoiceCurrencyAmount(None, None, None, None, None) }
+private fn zero_InvoiceCurrencyAmount() -> InvoiceCurrencyAmount { InvoiceCurrencyAmount(None, None, None, None, None) }
 
 /// A InvoiceSummary with its required members, the others unset.
-pub fn new_invoice_summary() -> InvoiceSummary { InvoiceSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_invoice_summary() -> InvoiceSummary { InvoiceSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_InvoiceSummary() -> InvoiceSummary { InvoiceSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_InvoiceSummary() -> InvoiceSummary { InvoiceSummary(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListInvoiceSummariesResponse with its required members, the others unset.
-pub fn new_list_invoice_summaries_response() -> ListInvoiceSummariesResponse { ListInvoiceSummariesResponse(List.new(), None) }
+fn new_list_invoice_summaries_response() -> ListInvoiceSummariesResponse { ListInvoiceSummariesResponse(List.new(), None) }
 
-fn zero_ListInvoiceSummariesResponse() -> ListInvoiceSummariesResponse { ListInvoiceSummariesResponse(List.new(), None) }
+private fn zero_ListInvoiceSummariesResponse() -> ListInvoiceSummariesResponse { ListInvoiceSummariesResponse(List.new(), None) }
 
 /// A Filters with its required members, the others unset.
-pub fn new_filters() -> Filters { Filters(None, None, None, None) }
+fn new_filters() -> Filters { Filters(None, None, None, None) }
 
-fn zero_Filters() -> Filters { Filters(None, None, None, None) }
+private fn zero_Filters() -> Filters { Filters(None, None, None, None) }
 
 /// A ListInvoiceUnitsRequest with its required members, the others unset.
-pub fn new_list_invoice_units_request() -> ListInvoiceUnitsRequest { ListInvoiceUnitsRequest(None, None, None, None) }
+fn new_list_invoice_units_request() -> ListInvoiceUnitsRequest { ListInvoiceUnitsRequest(None, None, None, None) }
 
-fn zero_ListInvoiceUnitsRequest() -> ListInvoiceUnitsRequest { ListInvoiceUnitsRequest(None, None, None, None) }
+private fn zero_ListInvoiceUnitsRequest() -> ListInvoiceUnitsRequest { ListInvoiceUnitsRequest(None, None, None, None) }
 
 /// A InvoiceUnit with its required members, the others unset.
-pub fn new_invoice_unit() -> InvoiceUnit { InvoiceUnit(None, None, None, None, None, None, None) }
+fn new_invoice_unit() -> InvoiceUnit { InvoiceUnit(None, None, None, None, None, None, None) }
 
-fn zero_InvoiceUnit() -> InvoiceUnit { InvoiceUnit(None, None, None, None, None, None, None) }
+private fn zero_InvoiceUnit() -> InvoiceUnit { InvoiceUnit(None, None, None, None, None, None, None) }
 
 /// A ListInvoiceUnitsResponse with its required members, the others unset.
-pub fn new_list_invoice_units_response() -> ListInvoiceUnitsResponse { ListInvoiceUnitsResponse(None, None) }
+fn new_list_invoice_units_response() -> ListInvoiceUnitsResponse { ListInvoiceUnitsResponse(None, None) }
 
-fn zero_ListInvoiceUnitsResponse() -> ListInvoiceUnitsResponse { ListInvoiceUnitsResponse(None, None) }
+private fn zero_ListInvoiceUnitsResponse() -> ListInvoiceUnitsResponse { ListInvoiceUnitsResponse(None, None) }
 
 /// A ListProcurementPortalPreferencesRequest with its required members, the others unset.
-pub fn new_list_procurement_portal_preferences_request() -> ListProcurementPortalPreferencesRequest { ListProcurementPortalPreferencesRequest(None, None) }
+fn new_list_procurement_portal_preferences_request() -> ListProcurementPortalPreferencesRequest { ListProcurementPortalPreferencesRequest(None, None) }
 
-fn zero_ListProcurementPortalPreferencesRequest() -> ListProcurementPortalPreferencesRequest { ListProcurementPortalPreferencesRequest(None, None) }
+private fn zero_ListProcurementPortalPreferencesRequest() -> ListProcurementPortalPreferencesRequest { ListProcurementPortalPreferencesRequest(None, None) }
 
 /// A ProcurementPortalPreferenceSummary with its required members, the others unset.
-pub fn new_procurement_portal_preference_summary(aws_account_id: String, procurement_portal_preference_arn: String, procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool, version: i64, create_date: time.Timestamp, last_update_date: time.Timestamp) -> ProcurementPortalPreferenceSummary { ProcurementPortalPreferenceSummary(aws_account_id, procurement_portal_preference_arn, procurement_portal_name, buyer_domain, buyer_identifier, supplier_domain, supplier_identifier, None, einvoice_delivery_enabled, purchase_order_retrieval_enabled, None, None, None, None, None, version, create_date, last_update_date) }
+fn new_procurement_portal_preference_summary(aws_account_id: String, procurement_portal_preference_arn: String, procurement_portal_name: String, buyer_domain: String, buyer_identifier: String, supplier_domain: String, supplier_identifier: String, einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool, version: i64, create_date: time.Timestamp, last_update_date: time.Timestamp) -> ProcurementPortalPreferenceSummary { ProcurementPortalPreferenceSummary(aws_account_id, procurement_portal_preference_arn, procurement_portal_name, buyer_domain, buyer_identifier, supplier_domain, supplier_identifier, None, einvoice_delivery_enabled, purchase_order_retrieval_enabled, None, None, None, None, None, version, create_date, last_update_date) }
 
-fn zero_ProcurementPortalPreferenceSummary() -> ProcurementPortalPreferenceSummary { ProcurementPortalPreferenceSummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, false, false, None, None, None, None, None, 0, time.unix(0), time.unix(0)) }
+private fn zero_ProcurementPortalPreferenceSummary() -> ProcurementPortalPreferenceSummary { ProcurementPortalPreferenceSummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, false, false, None, None, None, None, None, 0, time.unix(0), time.unix(0)) }
 
 /// A ListProcurementPortalPreferencesResponse with its required members, the others unset.
-pub fn new_list_procurement_portal_preferences_response() -> ListProcurementPortalPreferencesResponse { ListProcurementPortalPreferencesResponse(None, None) }
+fn new_list_procurement_portal_preferences_response() -> ListProcurementPortalPreferencesResponse { ListProcurementPortalPreferencesResponse(None, None) }
 
-fn zero_ListProcurementPortalPreferencesResponse() -> ListProcurementPortalPreferencesResponse { ListProcurementPortalPreferencesResponse(None, None) }
+private fn zero_ListProcurementPortalPreferencesResponse() -> ListProcurementPortalPreferencesResponse { ListProcurementPortalPreferencesResponse(None, None) }
 
 /// A ListProcurementPortalSuppliersRequest with its required members, the others unset.
-pub fn new_list_procurement_portal_suppliers_request(portal_identifier: String) -> ListProcurementPortalSuppliersRequest { ListProcurementPortalSuppliersRequest(portal_identifier, None, None) }
+fn new_list_procurement_portal_suppliers_request(portal_identifier: String) -> ListProcurementPortalSuppliersRequest { ListProcurementPortalSuppliersRequest(portal_identifier, None, None) }
 
-fn zero_ListProcurementPortalSuppliersRequest() -> ListProcurementPortalSuppliersRequest { ListProcurementPortalSuppliersRequest(String.from(""), None, None) }
+private fn zero_ListProcurementPortalSuppliersRequest() -> ListProcurementPortalSuppliersRequest { ListProcurementPortalSuppliersRequest(String.from(""), None, None) }
 
 /// A ProcurementPortalSupplier with its required members, the others unset.
-pub fn new_procurement_portal_supplier(supplier_identifier: String) -> ProcurementPortalSupplier { ProcurementPortalSupplier(supplier_identifier, None, None, None) }
+fn new_procurement_portal_supplier(supplier_identifier: String) -> ProcurementPortalSupplier { ProcurementPortalSupplier(supplier_identifier, None, None, None) }
 
-fn zero_ProcurementPortalSupplier() -> ProcurementPortalSupplier { ProcurementPortalSupplier(String.from(""), None, None, None) }
+private fn zero_ProcurementPortalSupplier() -> ProcurementPortalSupplier { ProcurementPortalSupplier(String.from(""), None, None, None) }
 
 /// A ListProcurementPortalSuppliersResponse with its required members, the others unset.
-pub fn new_list_procurement_portal_suppliers_response() -> ListProcurementPortalSuppliersResponse { ListProcurementPortalSuppliersResponse(List.new(), None) }
+fn new_list_procurement_portal_suppliers_response() -> ListProcurementPortalSuppliersResponse { ListProcurementPortalSuppliersResponse(List.new(), None) }
 
-fn zero_ListProcurementPortalSuppliersResponse() -> ListProcurementPortalSuppliersResponse { ListProcurementPortalSuppliersResponse(List.new(), None) }
+private fn zero_ListProcurementPortalSuppliersResponse() -> ListProcurementPortalSuppliersResponse { ListProcurementPortalSuppliersResponse(List.new(), None) }
 
 /// A ListProcurementPortalsRequest with its required members, the others unset.
-pub fn new_list_procurement_portals_request() -> ListProcurementPortalsRequest { ListProcurementPortalsRequest(None, None) }
+fn new_list_procurement_portals_request() -> ListProcurementPortalsRequest { ListProcurementPortalsRequest(None, None) }
 
-fn zero_ListProcurementPortalsRequest() -> ListProcurementPortalsRequest { ListProcurementPortalsRequest(None, None) }
+private fn zero_ListProcurementPortalsRequest() -> ListProcurementPortalsRequest { ListProcurementPortalsRequest(None, None) }
 
 /// A InvoiceConfiguration with its required members, the others unset.
-pub fn new_invoice_configuration() -> InvoiceConfiguration { InvoiceConfiguration(None, None) }
+fn new_invoice_configuration() -> InvoiceConfiguration { InvoiceConfiguration(None, None) }
 
-fn zero_InvoiceConfiguration() -> InvoiceConfiguration { InvoiceConfiguration(None, None) }
+private fn zero_InvoiceConfiguration() -> InvoiceConfiguration { InvoiceConfiguration(None, None) }
 
 /// A FeatureConfigurations with its required members, the others unset.
-pub fn new_feature_configurations() -> FeatureConfigurations { FeatureConfigurations(None) }
+fn new_feature_configurations() -> FeatureConfigurations { FeatureConfigurations(None) }
 
-fn zero_FeatureConfigurations() -> FeatureConfigurations { FeatureConfigurations(None) }
+private fn zero_FeatureConfigurations() -> FeatureConfigurations { FeatureConfigurations(None) }
 
 /// A ProcurementPortal with its required members, the others unset.
-pub fn new_procurement_portal(portal_identifier: String, portal_name: String) -> ProcurementPortal { ProcurementPortal(portal_identifier, portal_name, None, None) }
+fn new_procurement_portal(portal_identifier: String, portal_name: String) -> ProcurementPortal { ProcurementPortal(portal_identifier, portal_name, None, None) }
 
-fn zero_ProcurementPortal() -> ProcurementPortal { ProcurementPortal(String.from(""), String.from(""), None, None) }
+private fn zero_ProcurementPortal() -> ProcurementPortal { ProcurementPortal(String.from(""), String.from(""), None, None) }
 
 /// A ListProcurementPortalsResponse with its required members, the others unset.
-pub fn new_list_procurement_portals_response() -> ListProcurementPortalsResponse { ListProcurementPortalsResponse(List.new(), None) }
+fn new_list_procurement_portals_response() -> ListProcurementPortalsResponse { ListProcurementPortalsResponse(List.new(), None) }
 
-fn zero_ListProcurementPortalsResponse() -> ListProcurementPortalsResponse { ListProcurementPortalsResponse(List.new(), None) }
+private fn zero_ListProcurementPortalsResponse() -> ListProcurementPortalsResponse { ListProcurementPortalsResponse(List.new(), None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A PutProcurementPortalPreferenceRequest with its required members, the others unset.
-pub fn new_put_procurement_portal_preference_request(procurement_portal_preference_arn: String, einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool) -> PutProcurementPortalPreferenceRequest { PutProcurementPortalPreferenceRequest(procurement_portal_preference_arn, None, None, None, None, einvoice_delivery_enabled, None, purchase_order_retrieval_enabled, None, None, None, None) }
+fn new_put_procurement_portal_preference_request(procurement_portal_preference_arn: String, einvoice_delivery_enabled: bool, purchase_order_retrieval_enabled: bool) -> PutProcurementPortalPreferenceRequest { PutProcurementPortalPreferenceRequest(procurement_portal_preference_arn, None, None, None, None, einvoice_delivery_enabled, None, purchase_order_retrieval_enabled, None, None, None, None) }
 
-fn zero_PutProcurementPortalPreferenceRequest() -> PutProcurementPortalPreferenceRequest { PutProcurementPortalPreferenceRequest(String.from(""), None, None, None, None, false, None, false, None, None, None, None) }
+private fn zero_PutProcurementPortalPreferenceRequest() -> PutProcurementPortalPreferenceRequest { PutProcurementPortalPreferenceRequest(String.from(""), None, None, None, None, false, None, false, None, None, None, None) }
 
 /// A PutProcurementPortalPreferenceResponse with its required members, the others unset.
-pub fn new_put_procurement_portal_preference_response(procurement_portal_preference_arn: String) -> PutProcurementPortalPreferenceResponse { PutProcurementPortalPreferenceResponse(procurement_portal_preference_arn) }
+fn new_put_procurement_portal_preference_response(procurement_portal_preference_arn: String) -> PutProcurementPortalPreferenceResponse { PutProcurementPortalPreferenceResponse(procurement_portal_preference_arn) }
 
-fn zero_PutProcurementPortalPreferenceResponse() -> PutProcurementPortalPreferenceResponse { PutProcurementPortalPreferenceResponse(String.from("")) }
+private fn zero_PutProcurementPortalPreferenceResponse() -> PutProcurementPortalPreferenceResponse { PutProcurementPortalPreferenceResponse(String.from("")) }
 
 /// A SendProcurementPortalValidationRequest with its required members, the others unset.
-pub fn new_send_procurement_portal_validation_request(procurement_portal_preference_arn: String) -> SendProcurementPortalValidationRequest { SendProcurementPortalValidationRequest(procurement_portal_preference_arn, None) }
+fn new_send_procurement_portal_validation_request(procurement_portal_preference_arn: String) -> SendProcurementPortalValidationRequest { SendProcurementPortalValidationRequest(procurement_portal_preference_arn, None) }
 
-fn zero_SendProcurementPortalValidationRequest() -> SendProcurementPortalValidationRequest { SendProcurementPortalValidationRequest(String.from(""), None) }
+private fn zero_SendProcurementPortalValidationRequest() -> SendProcurementPortalValidationRequest { SendProcurementPortalValidationRequest(String.from(""), None) }
 
 /// A SendProcurementPortalValidationResponse with its required members, the others unset.
-pub fn new_send_procurement_portal_validation_response(procurement_portal_preference_arn: String) -> SendProcurementPortalValidationResponse { SendProcurementPortalValidationResponse(procurement_portal_preference_arn) }
+fn new_send_procurement_portal_validation_response(procurement_portal_preference_arn: String) -> SendProcurementPortalValidationResponse { SendProcurementPortalValidationResponse(procurement_portal_preference_arn) }
 
-fn zero_SendProcurementPortalValidationResponse() -> SendProcurementPortalValidationResponse { SendProcurementPortalValidationResponse(String.from("")) }
+private fn zero_SendProcurementPortalValidationResponse() -> SendProcurementPortalValidationResponse { SendProcurementPortalValidationResponse(String.from("")) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateInvoiceUnitRequest with its required members, the others unset.
-pub fn new_update_invoice_unit_request(invoice_unit_arn: String) -> UpdateInvoiceUnitRequest { UpdateInvoiceUnitRequest(invoice_unit_arn, None, None, None, None) }
+fn new_update_invoice_unit_request(invoice_unit_arn: String) -> UpdateInvoiceUnitRequest { UpdateInvoiceUnitRequest(invoice_unit_arn, None, None, None, None) }
 
-fn zero_UpdateInvoiceUnitRequest() -> UpdateInvoiceUnitRequest { UpdateInvoiceUnitRequest(String.from(""), None, None, None, None) }
+private fn zero_UpdateInvoiceUnitRequest() -> UpdateInvoiceUnitRequest { UpdateInvoiceUnitRequest(String.from(""), None, None, None, None) }
 
 /// A UpdateInvoiceUnitResponse with its required members, the others unset.
-pub fn new_update_invoice_unit_response() -> UpdateInvoiceUnitResponse { UpdateInvoiceUnitResponse(None) }
+fn new_update_invoice_unit_response() -> UpdateInvoiceUnitResponse { UpdateInvoiceUnitResponse(None) }
 
-fn zero_UpdateInvoiceUnitResponse() -> UpdateInvoiceUnitResponse { UpdateInvoiceUnitResponse(None) }
+private fn zero_UpdateInvoiceUnitResponse() -> UpdateInvoiceUnitResponse { UpdateInvoiceUnitResponse(None) }
 
 /// A UpdateProcurementPortalPreferenceStatusRequest with its required members, the others unset.
-pub fn new_update_procurement_portal_preference_status_request(procurement_portal_preference_arn: String) -> UpdateProcurementPortalPreferenceStatusRequest { UpdateProcurementPortalPreferenceStatusRequest(procurement_portal_preference_arn, None, None, None, None, None) }
+fn new_update_procurement_portal_preference_status_request(procurement_portal_preference_arn: String) -> UpdateProcurementPortalPreferenceStatusRequest { UpdateProcurementPortalPreferenceStatusRequest(procurement_portal_preference_arn, None, None, None, None, None) }
 
-fn zero_UpdateProcurementPortalPreferenceStatusRequest() -> UpdateProcurementPortalPreferenceStatusRequest { UpdateProcurementPortalPreferenceStatusRequest(String.from(""), None, None, None, None, None) }
+private fn zero_UpdateProcurementPortalPreferenceStatusRequest() -> UpdateProcurementPortalPreferenceStatusRequest { UpdateProcurementPortalPreferenceStatusRequest(String.from(""), None, None, None, None, None) }
 
 /// A UpdateProcurementPortalPreferenceStatusResponse with its required members, the others unset.
-pub fn new_update_procurement_portal_preference_status_response(procurement_portal_preference_arn: String) -> UpdateProcurementPortalPreferenceStatusResponse { UpdateProcurementPortalPreferenceStatusResponse(procurement_portal_preference_arn) }
+fn new_update_procurement_portal_preference_status_response(procurement_portal_preference_arn: String) -> UpdateProcurementPortalPreferenceStatusResponse { UpdateProcurementPortalPreferenceStatusResponse(procurement_portal_preference_arn) }
 
-fn zero_UpdateProcurementPortalPreferenceStatusResponse() -> UpdateProcurementPortalPreferenceStatusResponse { UpdateProcurementPortalPreferenceStatusResponse(String.from("")) }
+private fn zero_UpdateProcurementPortalPreferenceStatusResponse() -> UpdateProcurementPortalPreferenceStatusResponse { UpdateProcurementPortalPreferenceStatusResponse(String.from("")) }
 
 /// A VerifyProcurementPortalValidationRequest with its required members, the others unset.
-pub fn new_verify_procurement_portal_validation_request(procurement_portal_preference_arn: String, code: String) -> VerifyProcurementPortalValidationRequest { VerifyProcurementPortalValidationRequest(procurement_portal_preference_arn, code, None) }
+fn new_verify_procurement_portal_validation_request(procurement_portal_preference_arn: String, code: String) -> VerifyProcurementPortalValidationRequest { VerifyProcurementPortalValidationRequest(procurement_portal_preference_arn, code, None) }
 
-fn zero_VerifyProcurementPortalValidationRequest() -> VerifyProcurementPortalValidationRequest { VerifyProcurementPortalValidationRequest(String.from(""), String.from(""), None) }
+private fn zero_VerifyProcurementPortalValidationRequest() -> VerifyProcurementPortalValidationRequest { VerifyProcurementPortalValidationRequest(String.from(""), String.from(""), None) }
 
 /// A VerifyProcurementPortalValidationResponse with its required members, the others unset.
-pub fn new_verify_procurement_portal_validation_response(procurement_portal_preference_arn: String) -> VerifyProcurementPortalValidationResponse { VerifyProcurementPortalValidationResponse(procurement_portal_preference_arn) }
+fn new_verify_procurement_portal_validation_response(procurement_portal_preference_arn: String) -> VerifyProcurementPortalValidationResponse { VerifyProcurementPortalValidationResponse(procurement_portal_preference_arn) }
 
-fn zero_VerifyProcurementPortalValidationResponse() -> VerifyProcurementPortalValidationResponse { VerifyProcurementPortalValidationResponse(String.from("")) }
+private fn zero_VerifyProcurementPortalValidationResponse() -> VerifyProcurementPortalValidationResponse { VerifyProcurementPortalValidationResponse(String.from("")) }
 
-fn js_CAccountIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CAccountIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -627,14 +627,14 @@ fn js_CAccountIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_BatchGetInvoiceProfileRequest(inout w: json.Writer, v: BatchGetInvoiceProfileRequest) {
+private fn js_BatchGetInvoiceProfileRequest(inout w: json.Writer, v: BatchGetInvoiceProfileRequest) {
     w.begin_object()
     w.key(sys.lit("AccountIds"))
     js_CAccountIdList(inout w, v.account_ids)
     w.end_object()
 }
 
-fn jd_ReceiverAddress(d: json.Doc, id: u32) -> ReceiverAddress {
+private fn jd_ReceiverAddress(d: json.Doc, id: u32) -> ReceiverAddress {
     ReceiverAddress(
         match codec.member(d, id, "AddressLine1") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "AddressLine2") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -648,7 +648,7 @@ fn jd_ReceiverAddress(d: json.Doc, id: u32) -> ReceiverAddress {
     )
 }
 
-fn jd_InvoiceProfile(d: json.Doc, id: u32) -> InvoiceProfile {
+private fn jd_InvoiceProfile(d: json.Doc, id: u32) -> InvoiceProfile {
     InvoiceProfile(
         match codec.member(d, id, "AccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ReceiverName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -659,7 +659,7 @@ fn jd_InvoiceProfile(d: json.Doc, id: u32) -> InvoiceProfile {
     )
 }
 
-fn jd_CProfileList(d: json.Doc, id: u32) -> List[InvoiceProfile] {
+private fn jd_CProfileList(d: json.Doc, id: u32) -> List[InvoiceProfile] {
     let mut out: List[InvoiceProfile] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -668,13 +668,13 @@ fn jd_CProfileList(d: json.Doc, id: u32) -> List[InvoiceProfile] {
     out
 }
 
-fn jd_BatchGetInvoiceProfileResponse(d: json.Doc, id: u32) -> BatchGetInvoiceProfileResponse {
+private fn jd_BatchGetInvoiceProfileResponse(d: json.Doc, id: u32) -> BatchGetInvoiceProfileResponse {
     BatchGetInvoiceProfileResponse(
         match codec.member(d, id, "Profiles") { Some(n) => Some(jd_CProfileList(d, n)), None => None }
     )
 }
 
-fn js_CRuleAccountIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CRuleAccountIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -682,7 +682,7 @@ fn js_CRuleAccountIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CRuleAccountIdList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CRuleAccountIdList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -691,7 +691,7 @@ fn jd_CRuleAccountIdList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_InvoiceUnitRule(inout w: json.Writer, v: InvoiceUnitRule) {
+private fn js_InvoiceUnitRule(inout w: json.Writer, v: InvoiceUnitRule) {
     w.begin_object()
     match v.linked_accounts {
         Some(x) => {
@@ -710,14 +710,14 @@ fn js_InvoiceUnitRule(inout w: json.Writer, v: InvoiceUnitRule) {
     w.end_object()
 }
 
-fn jd_InvoiceUnitRule(d: json.Doc, id: u32) -> InvoiceUnitRule {
+private fn jd_InvoiceUnitRule(d: json.Doc, id: u32) -> InvoiceUnitRule {
     InvoiceUnitRule(
         match codec.member(d, id, "LinkedAccounts") { Some(n) => Some(jd_CRuleAccountIdList(d, n)), None => None },
         match codec.member(d, id, "BillSourceAccounts") { Some(n) => Some(jd_CRuleAccountIdList(d, n)), None => None }
     )
 }
 
-fn js_ResourceTag(inout w: json.Writer, v: ResourceTag) {
+private fn js_ResourceTag(inout w: json.Writer, v: ResourceTag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -726,14 +726,14 @@ fn js_ResourceTag(inout w: json.Writer, v: ResourceTag) {
     w.end_object()
 }
 
-fn jd_ResourceTag(d: json.Doc, id: u32) -> ResourceTag {
+private fn jd_ResourceTag(d: json.Doc, id: u32) -> ResourceTag {
     ResourceTag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CResourceTagList(inout w: json.Writer, v: List[ResourceTag]) {
+private fn js_CResourceTagList(inout w: json.Writer, v: List[ResourceTag]) {
     w.begin_array()
     for x in v {
         js_ResourceTag(inout w, x)
@@ -741,7 +741,7 @@ fn js_CResourceTagList(inout w: json.Writer, v: List[ResourceTag]) {
     w.end_array()
 }
 
-fn jd_CResourceTagList(d: json.Doc, id: u32) -> List[ResourceTag] {
+private fn jd_CResourceTagList(d: json.Doc, id: u32) -> List[ResourceTag] {
     let mut out: List[ResourceTag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -750,7 +750,7 @@ fn jd_CResourceTagList(d: json.Doc, id: u32) -> List[ResourceTag] {
     out
 }
 
-fn js_CreateInvoiceUnitRequest(inout w: json.Writer, v: CreateInvoiceUnitRequest) {
+private fn js_CreateInvoiceUnitRequest(inout w: json.Writer, v: CreateInvoiceUnitRequest) {
     w.begin_object()
     w.key(sys.lit("Name"))
     w.string(v.name.bytes())
@@ -789,13 +789,13 @@ fn js_CreateInvoiceUnitRequest(inout w: json.Writer, v: CreateInvoiceUnitRequest
     w.end_object()
 }
 
-fn jd_CreateInvoiceUnitResponse(d: json.Doc, id: u32) -> CreateInvoiceUnitResponse {
+private fn jd_CreateInvoiceUnitResponse(d: json.Doc, id: u32) -> CreateInvoiceUnitResponse {
     CreateInvoiceUnitResponse(
         match codec.member(d, id, "InvoiceUnitArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CInvoiceUnitArns(inout w: json.Writer, v: List[String]) {
+private fn js_CInvoiceUnitArns(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -803,7 +803,7 @@ fn js_CInvoiceUnitArns(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CInvoiceUnitArns(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CInvoiceUnitArns(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -812,7 +812,7 @@ fn jd_CInvoiceUnitArns(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CSellerOfRecords(inout w: json.Writer, v: List[String]) {
+private fn js_CSellerOfRecords(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -820,7 +820,7 @@ fn js_CSellerOfRecords(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSellerOfRecords(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSellerOfRecords(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -829,7 +829,7 @@ fn jd_CSellerOfRecords(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_ProcurementPortalPreferenceSelector(inout w: json.Writer, v: ProcurementPortalPreferenceSelector) {
+private fn js_ProcurementPortalPreferenceSelector(inout w: json.Writer, v: ProcurementPortalPreferenceSelector) {
     w.begin_object()
     match v.invoice_unit_arns {
         Some(x) => {
@@ -848,14 +848,14 @@ fn js_ProcurementPortalPreferenceSelector(inout w: json.Writer, v: ProcurementPo
     w.end_object()
 }
 
-fn jd_ProcurementPortalPreferenceSelector(d: json.Doc, id: u32) -> ProcurementPortalPreferenceSelector {
+private fn jd_ProcurementPortalPreferenceSelector(d: json.Doc, id: u32) -> ProcurementPortalPreferenceSelector {
     ProcurementPortalPreferenceSelector(
         match codec.member(d, id, "InvoiceUnitArns") { Some(n) => Some(jd_CInvoiceUnitArns(d, n)), None => None },
         match codec.member(d, id, "SellerOfRecords") { Some(n) => Some(jd_CSellerOfRecords(d, n)), None => None }
     )
 }
 
-fn js_TestEnvPreferenceInput(inout w: json.Writer, v: TestEnvPreferenceInput) {
+private fn js_TestEnvPreferenceInput(inout w: json.Writer, v: TestEnvPreferenceInput) {
     w.begin_object()
     w.key(sys.lit("BuyerDomain"))
     w.string(v.buyer_domain.bytes())
@@ -889,7 +889,7 @@ fn js_TestEnvPreferenceInput(inout w: json.Writer, v: TestEnvPreferenceInput) {
     w.end_object()
 }
 
-fn js_CEinvoiceDeliveryDocumentTypes(inout w: json.Writer, v: List[String]) {
+private fn js_CEinvoiceDeliveryDocumentTypes(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -897,7 +897,7 @@ fn js_CEinvoiceDeliveryDocumentTypes(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CEinvoiceDeliveryDocumentTypes(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CEinvoiceDeliveryDocumentTypes(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -906,7 +906,7 @@ fn jd_CEinvoiceDeliveryDocumentTypes(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CEinvoiceDeliveryAttachmentTypes(inout w: json.Writer, v: List[String]) {
+private fn js_CEinvoiceDeliveryAttachmentTypes(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -914,7 +914,7 @@ fn js_CEinvoiceDeliveryAttachmentTypes(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CEinvoiceDeliveryAttachmentTypes(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CEinvoiceDeliveryAttachmentTypes(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -923,7 +923,7 @@ fn jd_CEinvoiceDeliveryAttachmentTypes(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_PurchaseOrderDataSource(inout w: json.Writer, v: PurchaseOrderDataSource) {
+private fn js_PurchaseOrderDataSource(inout w: json.Writer, v: PurchaseOrderDataSource) {
     w.begin_object()
     match v.einvoice_delivery_document_type {
         Some(x) => {
@@ -942,14 +942,14 @@ fn js_PurchaseOrderDataSource(inout w: json.Writer, v: PurchaseOrderDataSource) 
     w.end_object()
 }
 
-fn jd_PurchaseOrderDataSource(d: json.Doc, id: u32) -> PurchaseOrderDataSource {
+private fn jd_PurchaseOrderDataSource(d: json.Doc, id: u32) -> PurchaseOrderDataSource {
     PurchaseOrderDataSource(
         match codec.member(d, id, "EinvoiceDeliveryDocumentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "PurchaseOrderDataSourceType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CPurchaseOrderDataSources(inout w: json.Writer, v: List[PurchaseOrderDataSource]) {
+private fn js_CPurchaseOrderDataSources(inout w: json.Writer, v: List[PurchaseOrderDataSource]) {
     w.begin_array()
     for x in v {
         js_PurchaseOrderDataSource(inout w, x)
@@ -957,7 +957,7 @@ fn js_CPurchaseOrderDataSources(inout w: json.Writer, v: List[PurchaseOrderDataS
     w.end_array()
 }
 
-fn jd_CPurchaseOrderDataSources(d: json.Doc, id: u32) -> List[PurchaseOrderDataSource] {
+private fn jd_CPurchaseOrderDataSources(d: json.Doc, id: u32) -> List[PurchaseOrderDataSource] {
     let mut out: List[PurchaseOrderDataSource] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -966,7 +966,7 @@ fn jd_CPurchaseOrderDataSources(d: json.Doc, id: u32) -> List[PurchaseOrderDataS
     out
 }
 
-fn js_EinvoiceDeliveryPreference(inout w: json.Writer, v: EinvoiceDeliveryPreference) {
+private fn js_EinvoiceDeliveryPreference(inout w: json.Writer, v: EinvoiceDeliveryPreference) {
     w.begin_object()
     w.key(sys.lit("EinvoiceDeliveryDocumentTypes"))
     js_CEinvoiceDeliveryDocumentTypes(inout w, v.einvoice_delivery_document_types)
@@ -988,7 +988,7 @@ fn js_EinvoiceDeliveryPreference(inout w: json.Writer, v: EinvoiceDeliveryPrefer
     w.end_object()
 }
 
-fn jd_EinvoiceDeliveryPreference(d: json.Doc, id: u32) -> EinvoiceDeliveryPreference {
+private fn jd_EinvoiceDeliveryPreference(d: json.Doc, id: u32) -> EinvoiceDeliveryPreference {
     EinvoiceDeliveryPreference(
         match codec.member(d, id, "EinvoiceDeliveryDocumentTypes") { Some(n) => jd_CEinvoiceDeliveryDocumentTypes(d, n), None => List.new() },
         match codec.member(d, id, "EinvoiceDeliveryAttachmentTypes") { Some(n) => Some(jd_CEinvoiceDeliveryAttachmentTypes(d, n)), None => None },
@@ -999,7 +999,7 @@ fn jd_EinvoiceDeliveryPreference(d: json.Doc, id: u32) -> EinvoiceDeliveryPrefer
     )
 }
 
-fn js_MarketplacePunchOutPreference(inout w: json.Writer, v: MarketplacePunchOutPreference) {
+private fn js_MarketplacePunchOutPreference(inout w: json.Writer, v: MarketplacePunchOutPreference) {
     w.begin_object()
     match v.approval_request_redirect_url {
         Some(x) => {
@@ -1011,13 +1011,13 @@ fn js_MarketplacePunchOutPreference(inout w: json.Writer, v: MarketplacePunchOut
     w.end_object()
 }
 
-fn jd_MarketplacePunchOutPreference(d: json.Doc, id: u32) -> MarketplacePunchOutPreference {
+private fn jd_MarketplacePunchOutPreference(d: json.Doc, id: u32) -> MarketplacePunchOutPreference {
     MarketplacePunchOutPreference(
         match codec.member(d, id, "ApprovalRequestRedirectUrl") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_Contact(inout w: json.Writer, v: Contact) {
+private fn js_Contact(inout w: json.Writer, v: Contact) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1036,14 +1036,14 @@ fn js_Contact(inout w: json.Writer, v: Contact) {
     w.end_object()
 }
 
-fn jd_Contact(d: json.Doc, id: u32) -> Contact {
+private fn jd_Contact(d: json.Doc, id: u32) -> Contact {
     Contact(
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Email") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CContacts(inout w: json.Writer, v: List[Contact]) {
+private fn js_CContacts(inout w: json.Writer, v: List[Contact]) {
     w.begin_array()
     for x in v {
         js_Contact(inout w, x)
@@ -1051,7 +1051,7 @@ fn js_CContacts(inout w: json.Writer, v: List[Contact]) {
     w.end_array()
 }
 
-fn jd_CContacts(d: json.Doc, id: u32) -> List[Contact] {
+private fn jd_CContacts(d: json.Doc, id: u32) -> List[Contact] {
     let mut out: List[Contact] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1060,7 +1060,7 @@ fn jd_CContacts(d: json.Doc, id: u32) -> List[Contact] {
     out
 }
 
-fn js_CreateProcurementPortalPreferenceRequest(inout w: json.Writer, v: CreateProcurementPortalPreferenceRequest) {
+private fn js_CreateProcurementPortalPreferenceRequest(inout w: json.Writer, v: CreateProcurementPortalPreferenceRequest) {
     w.begin_object()
     w.key(sys.lit("ProcurementPortalName"))
     w.string(v.procurement_portal_name.bytes())
@@ -1156,13 +1156,13 @@ fn js_CreateProcurementPortalPreferenceRequest(inout w: json.Writer, v: CreatePr
     w.end_object()
 }
 
-fn jd_CreateProcurementPortalPreferenceResponse(d: json.Doc, id: u32) -> CreateProcurementPortalPreferenceResponse {
+private fn jd_CreateProcurementPortalPreferenceResponse(d: json.Doc, id: u32) -> CreateProcurementPortalPreferenceResponse {
     CreateProcurementPortalPreferenceResponse(
         match codec.member(d, id, "ProcurementPortalPreferenceArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DeleteInvoiceUnitRequest(inout w: json.Writer, v: DeleteInvoiceUnitRequest) {
+private fn js_DeleteInvoiceUnitRequest(inout w: json.Writer, v: DeleteInvoiceUnitRequest) {
     w.begin_object()
     w.key(sys.lit("InvoiceUnitArn"))
     w.string(v.invoice_unit_arn.bytes())
@@ -1176,13 +1176,13 @@ fn js_DeleteInvoiceUnitRequest(inout w: json.Writer, v: DeleteInvoiceUnitRequest
     w.end_object()
 }
 
-fn jd_DeleteInvoiceUnitResponse(d: json.Doc, id: u32) -> DeleteInvoiceUnitResponse {
+private fn jd_DeleteInvoiceUnitResponse(d: json.Doc, id: u32) -> DeleteInvoiceUnitResponse {
     DeleteInvoiceUnitResponse(
         match codec.member(d, id, "InvoiceUnitArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteProcurementPortalPreferenceRequest(inout w: json.Writer, v: DeleteProcurementPortalPreferenceRequest) {
+private fn js_DeleteProcurementPortalPreferenceRequest(inout w: json.Writer, v: DeleteProcurementPortalPreferenceRequest) {
     w.begin_object()
     w.key(sys.lit("ProcurementPortalPreferenceArn"))
     w.string(v.procurement_portal_preference_arn.bytes())
@@ -1196,13 +1196,13 @@ fn js_DeleteProcurementPortalPreferenceRequest(inout w: json.Writer, v: DeletePr
     w.end_object()
 }
 
-fn jd_DeleteProcurementPortalPreferenceResponse(d: json.Doc, id: u32) -> DeleteProcurementPortalPreferenceResponse {
+private fn jd_DeleteProcurementPortalPreferenceResponse(d: json.Doc, id: u32) -> DeleteProcurementPortalPreferenceResponse {
     DeleteProcurementPortalPreferenceResponse(
         match codec.member(d, id, "ProcurementPortalPreferenceArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_GetEinvoiceDocumentRequest(inout w: json.Writer, v: GetEinvoiceDocumentRequest) {
+private fn js_GetEinvoiceDocumentRequest(inout w: json.Writer, v: GetEinvoiceDocumentRequest) {
     w.begin_object()
     w.key(sys.lit("EinvoiceId"))
     w.string(v.einvoice_id.bytes())
@@ -1211,7 +1211,7 @@ fn js_GetEinvoiceDocumentRequest(inout w: json.Writer, v: GetEinvoiceDocumentReq
     w.end_object()
 }
 
-fn jd_GetEinvoiceDocumentResponse(d: json.Doc, id: u32) -> GetEinvoiceDocumentResponse {
+private fn jd_GetEinvoiceDocumentResponse(d: json.Doc, id: u32) -> GetEinvoiceDocumentResponse {
     GetEinvoiceDocumentResponse(
         match codec.member(d, id, "EinvoiceId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "DocumentFormat") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1219,14 +1219,14 @@ fn jd_GetEinvoiceDocumentResponse(d: json.Doc, id: u32) -> GetEinvoiceDocumentRe
     )
 }
 
-fn js_GetInvoicePDFRequest(inout w: json.Writer, v: GetInvoicePDFRequest) {
+private fn js_GetInvoicePDFRequest(inout w: json.Writer, v: GetInvoicePDFRequest) {
     w.begin_object()
     w.key(sys.lit("InvoiceId"))
     w.string(v.invoice_id.bytes())
     w.end_object()
 }
 
-fn jd_SupplementalDocument(d: json.Doc, id: u32) -> SupplementalDocument {
+private fn jd_SupplementalDocument(d: json.Doc, id: u32) -> SupplementalDocument {
     SupplementalDocument(
         match codec.member(d, id, "DocumentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "DocumentId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1235,7 +1235,7 @@ fn jd_SupplementalDocument(d: json.Doc, id: u32) -> SupplementalDocument {
     )
 }
 
-fn jd_CSupplementalDocuments(d: json.Doc, id: u32) -> List[SupplementalDocument] {
+private fn jd_CSupplementalDocuments(d: json.Doc, id: u32) -> List[SupplementalDocument] {
     let mut out: List[SupplementalDocument] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1244,7 +1244,7 @@ fn jd_CSupplementalDocuments(d: json.Doc, id: u32) -> List[SupplementalDocument]
     out
 }
 
-fn jd_InvoicePDF(d: json.Doc, id: u32) -> InvoicePDF {
+private fn jd_InvoicePDF(d: json.Doc, id: u32) -> InvoicePDF {
     InvoicePDF(
         match codec.member(d, id, "InvoiceId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "DocumentUrl") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1253,13 +1253,13 @@ fn jd_InvoicePDF(d: json.Doc, id: u32) -> InvoicePDF {
     )
 }
 
-fn jd_GetInvoicePDFResponse(d: json.Doc, id: u32) -> GetInvoicePDFResponse {
+private fn jd_GetInvoicePDFResponse(d: json.Doc, id: u32) -> GetInvoicePDFResponse {
     GetInvoicePDFResponse(
         match codec.member(d, id, "InvoicePDF") { Some(n) => Some(jd_InvoicePDF(d, n)), None => None }
     )
 }
 
-fn js_GetInvoiceUnitRequest(inout w: json.Writer, v: GetInvoiceUnitRequest) {
+private fn js_GetInvoiceUnitRequest(inout w: json.Writer, v: GetInvoiceUnitRequest) {
     w.begin_object()
     w.key(sys.lit("InvoiceUnitArn"))
     w.string(v.invoice_unit_arn.bytes())
@@ -1273,7 +1273,7 @@ fn js_GetInvoiceUnitRequest(inout w: json.Writer, v: GetInvoiceUnitRequest) {
     w.end_object()
 }
 
-fn jd_GetInvoiceUnitResponse(d: json.Doc, id: u32) -> GetInvoiceUnitResponse {
+private fn jd_GetInvoiceUnitResponse(d: json.Doc, id: u32) -> GetInvoiceUnitResponse {
     GetInvoiceUnitResponse(
         match codec.member(d, id, "InvoiceUnitArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "InvoiceReceiver") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1285,14 +1285,14 @@ fn jd_GetInvoiceUnitResponse(d: json.Doc, id: u32) -> GetInvoiceUnitResponse {
     )
 }
 
-fn js_GetProcurementPortalPreferenceRequest(inout w: json.Writer, v: GetProcurementPortalPreferenceRequest) {
+private fn js_GetProcurementPortalPreferenceRequest(inout w: json.Writer, v: GetProcurementPortalPreferenceRequest) {
     w.begin_object()
     w.key(sys.lit("ProcurementPortalPreferenceArn"))
     w.string(v.procurement_portal_preference_arn.bytes())
     w.end_object()
 }
 
-fn jd_TestEnvPreference(d: json.Doc, id: u32) -> TestEnvPreference {
+private fn jd_TestEnvPreference(d: json.Doc, id: u32) -> TestEnvPreference {
     TestEnvPreference(
         match codec.member(d, id, "BuyerDomain") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "BuyerIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1305,7 +1305,7 @@ fn jd_TestEnvPreference(d: json.Doc, id: u32) -> TestEnvPreference {
     )
 }
 
-fn jd_ProcurementPortalPreference(d: json.Doc, id: u32) -> ProcurementPortalPreference {
+private fn jd_ProcurementPortalPreference(d: json.Doc, id: u32) -> ProcurementPortalPreference {
     ProcurementPortalPreference(
         match codec.member(d, id, "AwsAccountId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ProcurementPortalPreferenceArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1336,13 +1336,13 @@ fn jd_ProcurementPortalPreference(d: json.Doc, id: u32) -> ProcurementPortalPref
     )
 }
 
-fn jd_GetProcurementPortalPreferenceResponse(d: json.Doc, id: u32) -> GetProcurementPortalPreferenceResponse {
+private fn jd_GetProcurementPortalPreferenceResponse(d: json.Doc, id: u32) -> GetProcurementPortalPreferenceResponse {
     GetProcurementPortalPreferenceResponse(
         match codec.member(d, id, "ProcurementPortalPreference") { Some(n) => jd_ProcurementPortalPreference(d, n), None => zero_ProcurementPortalPreference() }
     )
 }
 
-fn js_InvoiceSummariesSelector(inout w: json.Writer, v: InvoiceSummariesSelector) {
+private fn js_InvoiceSummariesSelector(inout w: json.Writer, v: InvoiceSummariesSelector) {
     w.begin_object()
     w.key(sys.lit("ResourceType"))
     w.string(v.resource_type.bytes())
@@ -1351,7 +1351,7 @@ fn js_InvoiceSummariesSelector(inout w: json.Writer, v: InvoiceSummariesSelector
     w.end_object()
 }
 
-fn js_DateInterval(inout w: json.Writer, v: DateInterval) {
+private fn js_DateInterval(inout w: json.Writer, v: DateInterval) {
     w.begin_object()
     w.key(sys.lit("StartDate"))
     codec.put_ts(inout w, v.start_date, codec.EPOCH_SECONDS)
@@ -1360,7 +1360,7 @@ fn js_DateInterval(inout w: json.Writer, v: DateInterval) {
     w.end_object()
 }
 
-fn js_BillingPeriod(inout w: json.Writer, v: BillingPeriod) {
+private fn js_BillingPeriod(inout w: json.Writer, v: BillingPeriod) {
     w.begin_object()
     w.key(sys.lit("Month"))
     w.int(v.month as i64)
@@ -1369,14 +1369,14 @@ fn js_BillingPeriod(inout w: json.Writer, v: BillingPeriod) {
     w.end_object()
 }
 
-fn jd_BillingPeriod(d: json.Doc, id: u32) -> BillingPeriod {
+private fn jd_BillingPeriod(d: json.Doc, id: u32) -> BillingPeriod {
     BillingPeriod(
         match codec.member(d, id, "Month") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "Year") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn js_InvoiceSummariesFilter(inout w: json.Writer, v: InvoiceSummariesFilter) {
+private fn js_InvoiceSummariesFilter(inout w: json.Writer, v: InvoiceSummariesFilter) {
     w.begin_object()
     match v.time_interval {
         Some(x) => {
@@ -1409,7 +1409,7 @@ fn js_InvoiceSummariesFilter(inout w: json.Writer, v: InvoiceSummariesFilter) {
     w.end_object()
 }
 
-fn js_ListInvoiceSummariesRequest(inout w: json.Writer, v: ListInvoiceSummariesRequest) {
+private fn js_ListInvoiceSummariesRequest(inout w: json.Writer, v: ListInvoiceSummariesRequest) {
     w.begin_object()
     w.key(sys.lit("Selector"))
     js_InvoiceSummariesSelector(inout w, v.selector)
@@ -1437,7 +1437,7 @@ fn js_ListInvoiceSummariesRequest(inout w: json.Writer, v: ListInvoiceSummariesR
     w.end_object()
 }
 
-fn jd_CBillSourceAccountList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CBillSourceAccountList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1446,14 +1446,14 @@ fn jd_CBillSourceAccountList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_Entity(d: json.Doc, id: u32) -> Entity {
+private fn jd_Entity(d: json.Doc, id: u32) -> Entity {
     Entity(
         match codec.member(d, id, "InvoicingEntity") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "BillingEntity") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_DiscountsBreakdownAmount(d: json.Doc, id: u32) -> DiscountsBreakdownAmount {
+private fn jd_DiscountsBreakdownAmount(d: json.Doc, id: u32) -> DiscountsBreakdownAmount {
     DiscountsBreakdownAmount(
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Amount") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1461,7 +1461,7 @@ fn jd_DiscountsBreakdownAmount(d: json.Doc, id: u32) -> DiscountsBreakdownAmount
     )
 }
 
-fn jd_CDiscountsBreakdownAmountList(d: json.Doc, id: u32) -> List[DiscountsBreakdownAmount] {
+private fn jd_CDiscountsBreakdownAmountList(d: json.Doc, id: u32) -> List[DiscountsBreakdownAmount] {
     let mut out: List[DiscountsBreakdownAmount] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1470,14 +1470,14 @@ fn jd_CDiscountsBreakdownAmountList(d: json.Doc, id: u32) -> List[DiscountsBreak
     out
 }
 
-fn jd_DiscountsBreakdown(d: json.Doc, id: u32) -> DiscountsBreakdown {
+private fn jd_DiscountsBreakdown(d: json.Doc, id: u32) -> DiscountsBreakdown {
     DiscountsBreakdown(
         match codec.member(d, id, "Breakdown") { Some(n) => Some(jd_CDiscountsBreakdownAmountList(d, n)), None => None },
         match codec.member(d, id, "TotalAmount") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_TaxesBreakdownAmount(d: json.Doc, id: u32) -> TaxesBreakdownAmount {
+private fn jd_TaxesBreakdownAmount(d: json.Doc, id: u32) -> TaxesBreakdownAmount {
     TaxesBreakdownAmount(
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Amount") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1485,7 +1485,7 @@ fn jd_TaxesBreakdownAmount(d: json.Doc, id: u32) -> TaxesBreakdownAmount {
     )
 }
 
-fn jd_CTaxesBreakdownAmountList(d: json.Doc, id: u32) -> List[TaxesBreakdownAmount] {
+private fn jd_CTaxesBreakdownAmountList(d: json.Doc, id: u32) -> List[TaxesBreakdownAmount] {
     let mut out: List[TaxesBreakdownAmount] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1494,14 +1494,14 @@ fn jd_CTaxesBreakdownAmountList(d: json.Doc, id: u32) -> List[TaxesBreakdownAmou
     out
 }
 
-fn jd_TaxesBreakdown(d: json.Doc, id: u32) -> TaxesBreakdown {
+private fn jd_TaxesBreakdown(d: json.Doc, id: u32) -> TaxesBreakdown {
     TaxesBreakdown(
         match codec.member(d, id, "Breakdown") { Some(n) => Some(jd_CTaxesBreakdownAmountList(d, n)), None => None },
         match codec.member(d, id, "TotalAmount") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_FeesBreakdownAmount(d: json.Doc, id: u32) -> FeesBreakdownAmount {
+private fn jd_FeesBreakdownAmount(d: json.Doc, id: u32) -> FeesBreakdownAmount {
     FeesBreakdownAmount(
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Amount") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1509,7 +1509,7 @@ fn jd_FeesBreakdownAmount(d: json.Doc, id: u32) -> FeesBreakdownAmount {
     )
 }
 
-fn jd_CFeesBreakdownAmountList(d: json.Doc, id: u32) -> List[FeesBreakdownAmount] {
+private fn jd_CFeesBreakdownAmountList(d: json.Doc, id: u32) -> List[FeesBreakdownAmount] {
     let mut out: List[FeesBreakdownAmount] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1518,14 +1518,14 @@ fn jd_CFeesBreakdownAmountList(d: json.Doc, id: u32) -> List[FeesBreakdownAmount
     out
 }
 
-fn jd_FeesBreakdown(d: json.Doc, id: u32) -> FeesBreakdown {
+private fn jd_FeesBreakdown(d: json.Doc, id: u32) -> FeesBreakdown {
     FeesBreakdown(
         match codec.member(d, id, "Breakdown") { Some(n) => Some(jd_CFeesBreakdownAmountList(d, n)), None => None },
         match codec.member(d, id, "TotalAmount") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_AmountBreakdown(d: json.Doc, id: u32) -> AmountBreakdown {
+private fn jd_AmountBreakdown(d: json.Doc, id: u32) -> AmountBreakdown {
     AmountBreakdown(
         match codec.member(d, id, "SubTotalAmount") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Discounts") { Some(n) => Some(jd_DiscountsBreakdown(d, n)), None => None },
@@ -1534,7 +1534,7 @@ fn jd_AmountBreakdown(d: json.Doc, id: u32) -> AmountBreakdown {
     )
 }
 
-fn jd_CurrencyExchangeDetails(d: json.Doc, id: u32) -> CurrencyExchangeDetails {
+private fn jd_CurrencyExchangeDetails(d: json.Doc, id: u32) -> CurrencyExchangeDetails {
     CurrencyExchangeDetails(
         match codec.member(d, id, "SourceCurrencyCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TargetCurrencyCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1542,7 +1542,7 @@ fn jd_CurrencyExchangeDetails(d: json.Doc, id: u32) -> CurrencyExchangeDetails {
     )
 }
 
-fn jd_InvoiceCurrencyAmount(d: json.Doc, id: u32) -> InvoiceCurrencyAmount {
+private fn jd_InvoiceCurrencyAmount(d: json.Doc, id: u32) -> InvoiceCurrencyAmount {
     InvoiceCurrencyAmount(
         match codec.member(d, id, "TotalAmount") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TotalAmountBeforeTax") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1552,7 +1552,7 @@ fn jd_InvoiceCurrencyAmount(d: json.Doc, id: u32) -> InvoiceCurrencyAmount {
     )
 }
 
-fn jd_InvoiceSummary(d: json.Doc, id: u32) -> InvoiceSummary {
+private fn jd_InvoiceSummary(d: json.Doc, id: u32) -> InvoiceSummary {
     InvoiceSummary(
         match codec.member(d, id, "AccountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "InvoiceId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1577,7 +1577,7 @@ fn jd_InvoiceSummary(d: json.Doc, id: u32) -> InvoiceSummary {
     )
 }
 
-fn jd_CInvoiceSummaries(d: json.Doc, id: u32) -> List[InvoiceSummary] {
+private fn jd_CInvoiceSummaries(d: json.Doc, id: u32) -> List[InvoiceSummary] {
     let mut out: List[InvoiceSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1586,14 +1586,14 @@ fn jd_CInvoiceSummaries(d: json.Doc, id: u32) -> List[InvoiceSummary] {
     out
 }
 
-fn jd_ListInvoiceSummariesResponse(d: json.Doc, id: u32) -> ListInvoiceSummariesResponse {
+private fn jd_ListInvoiceSummariesResponse(d: json.Doc, id: u32) -> ListInvoiceSummariesResponse {
     ListInvoiceSummariesResponse(
         match codec.member(d, id, "InvoiceSummaries") { Some(n) => jd_CInvoiceSummaries(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CInvoiceUnitNames(inout w: json.Writer, v: List[String]) {
+private fn js_CInvoiceUnitNames(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1601,7 +1601,7 @@ fn js_CInvoiceUnitNames(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_Filters(inout w: json.Writer, v: Filters) {
+private fn js_Filters(inout w: json.Writer, v: Filters) {
     w.begin_object()
     match v.names {
         Some(x) => {
@@ -1634,7 +1634,7 @@ fn js_Filters(inout w: json.Writer, v: Filters) {
     w.end_object()
 }
 
-fn js_ListInvoiceUnitsRequest(inout w: json.Writer, v: ListInvoiceUnitsRequest) {
+private fn js_ListInvoiceUnitsRequest(inout w: json.Writer, v: ListInvoiceUnitsRequest) {
     w.begin_object()
     match v.filters {
         Some(x) => {
@@ -1667,7 +1667,7 @@ fn js_ListInvoiceUnitsRequest(inout w: json.Writer, v: ListInvoiceUnitsRequest) 
     w.end_object()
 }
 
-fn jd_InvoiceUnit(d: json.Doc, id: u32) -> InvoiceUnit {
+private fn jd_InvoiceUnit(d: json.Doc, id: u32) -> InvoiceUnit {
     InvoiceUnit(
         match codec.member(d, id, "InvoiceUnitArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "InvoiceReceiver") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1679,7 +1679,7 @@ fn jd_InvoiceUnit(d: json.Doc, id: u32) -> InvoiceUnit {
     )
 }
 
-fn jd_CInvoiceUnits(d: json.Doc, id: u32) -> List[InvoiceUnit] {
+private fn jd_CInvoiceUnits(d: json.Doc, id: u32) -> List[InvoiceUnit] {
     let mut out: List[InvoiceUnit] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1688,14 +1688,14 @@ fn jd_CInvoiceUnits(d: json.Doc, id: u32) -> List[InvoiceUnit] {
     out
 }
 
-fn jd_ListInvoiceUnitsResponse(d: json.Doc, id: u32) -> ListInvoiceUnitsResponse {
+private fn jd_ListInvoiceUnitsResponse(d: json.Doc, id: u32) -> ListInvoiceUnitsResponse {
     ListInvoiceUnitsResponse(
         match codec.member(d, id, "InvoiceUnits") { Some(n) => Some(jd_CInvoiceUnits(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListProcurementPortalPreferencesRequest(inout w: json.Writer, v: ListProcurementPortalPreferencesRequest) {
+private fn js_ListProcurementPortalPreferencesRequest(inout w: json.Writer, v: ListProcurementPortalPreferencesRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1714,7 +1714,7 @@ fn js_ListProcurementPortalPreferencesRequest(inout w: json.Writer, v: ListProcu
     w.end_object()
 }
 
-fn jd_ProcurementPortalPreferenceSummary(d: json.Doc, id: u32) -> ProcurementPortalPreferenceSummary {
+private fn jd_ProcurementPortalPreferenceSummary(d: json.Doc, id: u32) -> ProcurementPortalPreferenceSummary {
     ProcurementPortalPreferenceSummary(
         match codec.member(d, id, "AwsAccountId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ProcurementPortalPreferenceArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1737,7 +1737,7 @@ fn jd_ProcurementPortalPreferenceSummary(d: json.Doc, id: u32) -> ProcurementPor
     )
 }
 
-fn jd_CProcurementPortalPreferenceSummaries(d: json.Doc, id: u32) -> List[ProcurementPortalPreferenceSummary] {
+private fn jd_CProcurementPortalPreferenceSummaries(d: json.Doc, id: u32) -> List[ProcurementPortalPreferenceSummary] {
     let mut out: List[ProcurementPortalPreferenceSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1746,14 +1746,14 @@ fn jd_CProcurementPortalPreferenceSummaries(d: json.Doc, id: u32) -> List[Procur
     out
 }
 
-fn jd_ListProcurementPortalPreferencesResponse(d: json.Doc, id: u32) -> ListProcurementPortalPreferencesResponse {
+private fn jd_ListProcurementPortalPreferencesResponse(d: json.Doc, id: u32) -> ListProcurementPortalPreferencesResponse {
     ListProcurementPortalPreferencesResponse(
         match codec.member(d, id, "ProcurementPortalPreferences") { Some(n) => Some(jd_CProcurementPortalPreferenceSummaries(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListProcurementPortalSuppliersRequest(inout w: json.Writer, v: ListProcurementPortalSuppliersRequest) {
+private fn js_ListProcurementPortalSuppliersRequest(inout w: json.Writer, v: ListProcurementPortalSuppliersRequest) {
     w.begin_object()
     w.key(sys.lit("PortalIdentifier"))
     w.string(v.portal_identifier.bytes())
@@ -1774,7 +1774,7 @@ fn js_ListProcurementPortalSuppliersRequest(inout w: json.Writer, v: ListProcure
     w.end_object()
 }
 
-fn jd_ProcurementPortalSupplier(d: json.Doc, id: u32) -> ProcurementPortalSupplier {
+private fn jd_ProcurementPortalSupplier(d: json.Doc, id: u32) -> ProcurementPortalSupplier {
     ProcurementPortalSupplier(
         match codec.member(d, id, "SupplierIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "SellerOfRecord") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1783,7 +1783,7 @@ fn jd_ProcurementPortalSupplier(d: json.Doc, id: u32) -> ProcurementPortalSuppli
     )
 }
 
-fn jd_CProcurementPortalSuppliers(d: json.Doc, id: u32) -> List[ProcurementPortalSupplier] {
+private fn jd_CProcurementPortalSuppliers(d: json.Doc, id: u32) -> List[ProcurementPortalSupplier] {
     let mut out: List[ProcurementPortalSupplier] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1792,14 +1792,14 @@ fn jd_CProcurementPortalSuppliers(d: json.Doc, id: u32) -> List[ProcurementPorta
     out
 }
 
-fn jd_ListProcurementPortalSuppliersResponse(d: json.Doc, id: u32) -> ListProcurementPortalSuppliersResponse {
+private fn jd_ListProcurementPortalSuppliersResponse(d: json.Doc, id: u32) -> ListProcurementPortalSuppliersResponse {
     ListProcurementPortalSuppliersResponse(
         match codec.member(d, id, "ProcurementPortalSuppliers") { Some(n) => jd_CProcurementPortalSuppliers(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListProcurementPortalsRequest(inout w: json.Writer, v: ListProcurementPortalsRequest) {
+private fn js_ListProcurementPortalsRequest(inout w: json.Writer, v: ListProcurementPortalsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1818,20 +1818,20 @@ fn js_ListProcurementPortalsRequest(inout w: json.Writer, v: ListProcurementPort
     w.end_object()
 }
 
-fn jd_InvoiceConfiguration(d: json.Doc, id: u32) -> InvoiceConfiguration {
+private fn jd_InvoiceConfiguration(d: json.Doc, id: u32) -> InvoiceConfiguration {
     InvoiceConfiguration(
         match codec.member(d, id, "DocumentTypes") { Some(n) => Some(jd_CEinvoiceDeliveryDocumentTypes(d, n)), None => None },
         match codec.member(d, id, "AttachmentTypes") { Some(n) => Some(jd_CEinvoiceDeliveryAttachmentTypes(d, n)), None => None }
     )
 }
 
-fn jd_FeatureConfigurations(d: json.Doc, id: u32) -> FeatureConfigurations {
+private fn jd_FeatureConfigurations(d: json.Doc, id: u32) -> FeatureConfigurations {
     FeatureConfigurations(
         match codec.member(d, id, "InvoiceConfiguration") { Some(n) => Some(jd_InvoiceConfiguration(d, n)), None => None }
     )
 }
 
-fn jd_ProcurementPortal(d: json.Doc, id: u32) -> ProcurementPortal {
+private fn jd_ProcurementPortal(d: json.Doc, id: u32) -> ProcurementPortal {
     ProcurementPortal(
         match codec.member(d, id, "PortalIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "PortalName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1840,7 +1840,7 @@ fn jd_ProcurementPortal(d: json.Doc, id: u32) -> ProcurementPortal {
     )
 }
 
-fn jd_CProcurementPortals(d: json.Doc, id: u32) -> List[ProcurementPortal] {
+private fn jd_CProcurementPortals(d: json.Doc, id: u32) -> List[ProcurementPortal] {
     let mut out: List[ProcurementPortal] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1849,27 +1849,27 @@ fn jd_CProcurementPortals(d: json.Doc, id: u32) -> List[ProcurementPortal] {
     out
 }
 
-fn jd_ListProcurementPortalsResponse(d: json.Doc, id: u32) -> ListProcurementPortalsResponse {
+private fn jd_ListProcurementPortalsResponse(d: json.Doc, id: u32) -> ListProcurementPortalsResponse {
     ListProcurementPortalsResponse(
         match codec.member(d, id, "ProcurementPortals") { Some(n) => jd_CProcurementPortals(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "ResourceTags") { Some(n) => Some(jd_CResourceTagList(d, n)), None => None }
     )
 }
 
-fn js_PutProcurementPortalPreferenceRequest(inout w: json.Writer, v: PutProcurementPortalPreferenceRequest) {
+private fn js_PutProcurementPortalPreferenceRequest(inout w: json.Writer, v: PutProcurementPortalPreferenceRequest) {
     w.begin_object()
     w.key(sys.lit("ProcurementPortalPreferenceArn"))
     w.string(v.procurement_portal_preference_arn.bytes())
@@ -1943,13 +1943,13 @@ fn js_PutProcurementPortalPreferenceRequest(inout w: json.Writer, v: PutProcurem
     w.end_object()
 }
 
-fn jd_PutProcurementPortalPreferenceResponse(d: json.Doc, id: u32) -> PutProcurementPortalPreferenceResponse {
+private fn jd_PutProcurementPortalPreferenceResponse(d: json.Doc, id: u32) -> PutProcurementPortalPreferenceResponse {
     PutProcurementPortalPreferenceResponse(
         match codec.member(d, id, "ProcurementPortalPreferenceArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_SendProcurementPortalValidationRequest(inout w: json.Writer, v: SendProcurementPortalValidationRequest) {
+private fn js_SendProcurementPortalValidationRequest(inout w: json.Writer, v: SendProcurementPortalValidationRequest) {
     w.begin_object()
     w.key(sys.lit("ProcurementPortalPreferenceArn"))
     w.string(v.procurement_portal_preference_arn.bytes())
@@ -1963,13 +1963,13 @@ fn js_SendProcurementPortalValidationRequest(inout w: json.Writer, v: SendProcur
     w.end_object()
 }
 
-fn jd_SendProcurementPortalValidationResponse(d: json.Doc, id: u32) -> SendProcurementPortalValidationResponse {
+private fn jd_SendProcurementPortalValidationResponse(d: json.Doc, id: u32) -> SendProcurementPortalValidationResponse {
     SendProcurementPortalValidationResponse(
         match codec.member(d, id, "ProcurementPortalPreferenceArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1978,13 +1978,13 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CResourceTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1992,7 +1992,7 @@ fn js_CResourceTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
@@ -2001,13 +2001,13 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateInvoiceUnitRequest(inout w: json.Writer, v: UpdateInvoiceUnitRequest) {
+private fn js_UpdateInvoiceUnitRequest(inout w: json.Writer, v: UpdateInvoiceUnitRequest) {
     w.begin_object()
     w.key(sys.lit("InvoiceUnitArn"))
     w.string(v.invoice_unit_arn.bytes())
@@ -2042,13 +2042,13 @@ fn js_UpdateInvoiceUnitRequest(inout w: json.Writer, v: UpdateInvoiceUnitRequest
     w.end_object()
 }
 
-fn jd_UpdateInvoiceUnitResponse(d: json.Doc, id: u32) -> UpdateInvoiceUnitResponse {
+private fn jd_UpdateInvoiceUnitResponse(d: json.Doc, id: u32) -> UpdateInvoiceUnitResponse {
     UpdateInvoiceUnitResponse(
         match codec.member(d, id, "InvoiceUnitArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_UpdateProcurementPortalPreferenceStatusRequest(inout w: json.Writer, v: UpdateProcurementPortalPreferenceStatusRequest) {
+private fn js_UpdateProcurementPortalPreferenceStatusRequest(inout w: json.Writer, v: UpdateProcurementPortalPreferenceStatusRequest) {
     w.begin_object()
     w.key(sys.lit("ProcurementPortalPreferenceArn"))
     w.string(v.procurement_portal_preference_arn.bytes())
@@ -2090,13 +2090,13 @@ fn js_UpdateProcurementPortalPreferenceStatusRequest(inout w: json.Writer, v: Up
     w.end_object()
 }
 
-fn jd_UpdateProcurementPortalPreferenceStatusResponse(d: json.Doc, id: u32) -> UpdateProcurementPortalPreferenceStatusResponse {
+private fn jd_UpdateProcurementPortalPreferenceStatusResponse(d: json.Doc, id: u32) -> UpdateProcurementPortalPreferenceStatusResponse {
     UpdateProcurementPortalPreferenceStatusResponse(
         match codec.member(d, id, "ProcurementPortalPreferenceArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_VerifyProcurementPortalValidationRequest(inout w: json.Writer, v: VerifyProcurementPortalValidationRequest) {
+private fn js_VerifyProcurementPortalValidationRequest(inout w: json.Writer, v: VerifyProcurementPortalValidationRequest) {
     w.begin_object()
     w.key(sys.lit("ProcurementPortalPreferenceArn"))
     w.string(v.procurement_portal_preference_arn.bytes())
@@ -2112,14 +2112,14 @@ fn js_VerifyProcurementPortalValidationRequest(inout w: json.Writer, v: VerifyPr
     w.end_object()
 }
 
-fn jd_VerifyProcurementPortalValidationResponse(d: json.Doc, id: u32) -> VerifyProcurementPortalValidationResponse {
+private fn jd_VerifyProcurementPortalValidationResponse(d: json.Doc, id: u32) -> VerifyProcurementPortalValidationResponse {
     VerifyProcurementPortalValidationResponse(
         match codec.member(d, id, "ProcurementPortalPreferenceArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
 /// This gets the invoice profile associated with a set of accounts.
-pub fn batch_get_invoice_profile(c: Client, input: BatchGetInvoiceProfileRequest) -> Result[BatchGetInvoiceProfileResponse, client.Error] uses net, io, clock, threads, fs {
+fn batch_get_invoice_profile(c: Client, input: BatchGetInvoiceProfileRequest) -> Result[BatchGetInvoiceProfileResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BatchGetInvoiceProfile")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.BatchGetInvoiceProfile"))
@@ -2135,7 +2135,7 @@ pub fn batch_get_invoice_profile(c: Client, input: BatchGetInvoiceProfileRequest
 }
 
 /// This creates a new invoice unit with the provided definition.
-pub fn create_invoice_unit(c: Client, input: CreateInvoiceUnitRequest) -> Result[CreateInvoiceUnitResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_invoice_unit(c: Client, input: CreateInvoiceUnitRequest) -> Result[CreateInvoiceUnitResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateInvoiceUnit")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2153,7 +2153,7 @@ pub fn create_invoice_unit(c: Client, input: CreateInvoiceUnitRequest) -> Result
 }
 
 /// This feature API is subject to changing at any time.
-pub fn create_procurement_portal_preference(c: Client, input: CreateProcurementPortalPreferenceRequest) -> Result[CreateProcurementPortalPreferenceResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_procurement_portal_preference(c: Client, input: CreateProcurementPortalPreferenceRequest) -> Result[CreateProcurementPortalPreferenceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateProcurementPortalPreference")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2171,7 +2171,7 @@ pub fn create_procurement_portal_preference(c: Client, input: CreateProcurementP
 }
 
 /// This deletes an invoice unit with the provided invoice unit ARN.
-pub fn delete_invoice_unit(c: Client, input: DeleteInvoiceUnitRequest) -> Result[DeleteInvoiceUnitResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_invoice_unit(c: Client, input: DeleteInvoiceUnitRequest) -> Result[DeleteInvoiceUnitResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteInvoiceUnit")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2189,7 +2189,7 @@ pub fn delete_invoice_unit(c: Client, input: DeleteInvoiceUnitRequest) -> Result
 }
 
 /// This feature API is subject to changing at any time.
-pub fn delete_procurement_portal_preference(c: Client, input: DeleteProcurementPortalPreferenceRequest) -> Result[DeleteProcurementPortalPreferenceResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_procurement_portal_preference(c: Client, input: DeleteProcurementPortalPreferenceRequest) -> Result[DeleteProcurementPortalPreferenceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteProcurementPortalPreference")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2207,7 +2207,7 @@ pub fn delete_procurement_portal_preference(c: Client, input: DeleteProcurementP
 }
 
 /// This feature API is subject to changing at any time.
-pub fn get_einvoice_document(c: Client, input: GetEinvoiceDocumentRequest) -> Result[GetEinvoiceDocumentResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_einvoice_document(c: Client, input: GetEinvoiceDocumentRequest) -> Result[GetEinvoiceDocumentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetEinvoiceDocument")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.GetEinvoiceDocument"))
@@ -2223,7 +2223,7 @@ pub fn get_einvoice_document(c: Client, input: GetEinvoiceDocumentRequest) -> Re
 }
 
 /// Returns a URL to download the invoice document and supplemental documents associated with an invoice.
-pub fn get_invoice_pdf(c: Client, input: GetInvoicePDFRequest) -> Result[GetInvoicePDFResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_invoice_pdf(c: Client, input: GetInvoicePDFRequest) -> Result[GetInvoicePDFResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetInvoicePDF")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.GetInvoicePDF"))
@@ -2239,7 +2239,7 @@ pub fn get_invoice_pdf(c: Client, input: GetInvoicePDFRequest) -> Result[GetInvo
 }
 
 /// This retrieves the invoice unit definition.
-pub fn get_invoice_unit(c: Client, input: GetInvoiceUnitRequest) -> Result[GetInvoiceUnitResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_invoice_unit(c: Client, input: GetInvoiceUnitRequest) -> Result[GetInvoiceUnitResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetInvoiceUnit")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.GetInvoiceUnit"))
@@ -2255,7 +2255,7 @@ pub fn get_invoice_unit(c: Client, input: GetInvoiceUnitRequest) -> Result[GetIn
 }
 
 /// This feature API is subject to changing at any time.
-pub fn get_procurement_portal_preference(c: Client, input: GetProcurementPortalPreferenceRequest) -> Result[GetProcurementPortalPreferenceResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_procurement_portal_preference(c: Client, input: GetProcurementPortalPreferenceRequest) -> Result[GetProcurementPortalPreferenceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetProcurementPortalPreference")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.GetProcurementPortalPreference"))
@@ -2271,7 +2271,7 @@ pub fn get_procurement_portal_preference(c: Client, input: GetProcurementPortalP
 }
 
 /// Retrieves your invoice details programmatically, without line item details.
-pub fn list_invoice_summaries(c: Client, input: ListInvoiceSummariesRequest) -> Result[ListInvoiceSummariesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_invoice_summaries(c: Client, input: ListInvoiceSummariesRequest) -> Result[ListInvoiceSummariesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListInvoiceSummaries")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.ListInvoiceSummaries"))
@@ -2287,7 +2287,7 @@ pub fn list_invoice_summaries(c: Client, input: ListInvoiceSummariesRequest) -> 
 }
 
 /// Every page of `list_invoice_summaries`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_invoice_summaries_pages(c: Client, input: ListInvoiceSummariesRequest, max_pages: usize) -> Result[List[ListInvoiceSummariesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_invoice_summaries_pages(c: Client, input: ListInvoiceSummariesRequest, max_pages: usize) -> Result[List[ListInvoiceSummariesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListInvoiceSummariesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2310,7 +2310,7 @@ pub fn list_invoice_summaries_pages(c: Client, input: ListInvoiceSummariesReques
 }
 
 /// This fetches a list of all invoice unit definitions for a given account, as of the provided AsOf date.
-pub fn list_invoice_units(c: Client, input: ListInvoiceUnitsRequest) -> Result[ListInvoiceUnitsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_invoice_units(c: Client, input: ListInvoiceUnitsRequest) -> Result[ListInvoiceUnitsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListInvoiceUnits")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.ListInvoiceUnits"))
@@ -2326,7 +2326,7 @@ pub fn list_invoice_units(c: Client, input: ListInvoiceUnitsRequest) -> Result[L
 }
 
 /// Every page of `list_invoice_units`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_invoice_units_pages(c: Client, input: ListInvoiceUnitsRequest, max_pages: usize) -> Result[List[ListInvoiceUnitsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_invoice_units_pages(c: Client, input: ListInvoiceUnitsRequest, max_pages: usize) -> Result[List[ListInvoiceUnitsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListInvoiceUnitsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2349,7 +2349,7 @@ pub fn list_invoice_units_pages(c: Client, input: ListInvoiceUnitsRequest, max_p
 }
 
 /// This feature API is subject to changing at any time.
-pub fn list_procurement_portal_preferences(c: Client, input: ListProcurementPortalPreferencesRequest) -> Result[ListProcurementPortalPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_procurement_portal_preferences(c: Client, input: ListProcurementPortalPreferencesRequest) -> Result[ListProcurementPortalPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListProcurementPortalPreferences")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.ListProcurementPortalPreferences"))
@@ -2365,7 +2365,7 @@ pub fn list_procurement_portal_preferences(c: Client, input: ListProcurementPort
 }
 
 /// Every page of `list_procurement_portal_preferences`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_procurement_portal_preferences_pages(c: Client, input: ListProcurementPortalPreferencesRequest, max_pages: usize) -> Result[List[ListProcurementPortalPreferencesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_procurement_portal_preferences_pages(c: Client, input: ListProcurementPortalPreferencesRequest, max_pages: usize) -> Result[List[ListProcurementPortalPreferencesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListProcurementPortalPreferencesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2388,7 +2388,7 @@ pub fn list_procurement_portal_preferences_pages(c: Client, input: ListProcureme
 }
 
 /// Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata.
-pub fn list_procurement_portal_suppliers(c: Client, input: ListProcurementPortalSuppliersRequest) -> Result[ListProcurementPortalSuppliersResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_procurement_portal_suppliers(c: Client, input: ListProcurementPortalSuppliersRequest) -> Result[ListProcurementPortalSuppliersResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListProcurementPortalSuppliers")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.ListProcurementPortalSuppliers"))
@@ -2404,7 +2404,7 @@ pub fn list_procurement_portal_suppliers(c: Client, input: ListProcurementPortal
 }
 
 /// Every page of `list_procurement_portal_suppliers`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_procurement_portal_suppliers_pages(c: Client, input: ListProcurementPortalSuppliersRequest, max_pages: usize) -> Result[List[ListProcurementPortalSuppliersResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_procurement_portal_suppliers_pages(c: Client, input: ListProcurementPortalSuppliersRequest, max_pages: usize) -> Result[List[ListProcurementPortalSuppliersResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListProcurementPortalSuppliersResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2427,7 +2427,7 @@ pub fn list_procurement_portal_suppliers_pages(c: Client, input: ListProcurement
 }
 
 /// Returns the Amazon Web Services-supported procurement portals for e-invoice delivery and purchase order retrieval.
-pub fn list_procurement_portals(c: Client, input: ListProcurementPortalsRequest) -> Result[ListProcurementPortalsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_procurement_portals(c: Client, input: ListProcurementPortalsRequest) -> Result[ListProcurementPortalsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListProcurementPortals")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.ListProcurementPortals"))
@@ -2443,7 +2443,7 @@ pub fn list_procurement_portals(c: Client, input: ListProcurementPortalsRequest)
 }
 
 /// Every page of `list_procurement_portals`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_procurement_portals_pages(c: Client, input: ListProcurementPortalsRequest, max_pages: usize) -> Result[List[ListProcurementPortalsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_procurement_portals_pages(c: Client, input: ListProcurementPortalsRequest, max_pages: usize) -> Result[List[ListProcurementPortalsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListProcurementPortalsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2466,7 +2466,7 @@ pub fn list_procurement_portals_pages(c: Client, input: ListProcurementPortalsRe
 }
 
 /// Lists the tags for a resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.ListTagsForResource"))
@@ -2482,7 +2482,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// This feature API is subject to changing at any time.
-pub fn put_procurement_portal_preference(c: Client, input: PutProcurementPortalPreferenceRequest) -> Result[PutProcurementPortalPreferenceResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_procurement_portal_preference(c: Client, input: PutProcurementPortalPreferenceRequest) -> Result[PutProcurementPortalPreferenceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutProcurementPortalPreference")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2500,7 +2500,7 @@ pub fn put_procurement_portal_preference(c: Client, input: PutProcurementPortalP
 }
 
 /// This feature API is subject to changing at any time.
-pub fn send_procurement_portal_validation(c: Client, input: SendProcurementPortalValidationRequest) -> Result[SendProcurementPortalValidationResponse, client.Error] uses net, io, clock, threads, fs {
+fn send_procurement_portal_validation(c: Client, input: SendProcurementPortalValidationRequest) -> Result[SendProcurementPortalValidationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SendProcurementPortalValidation")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2518,7 +2518,7 @@ pub fn send_procurement_portal_validation(c: Client, input: SendProcurementPorta
 }
 
 /// Adds a tag to a resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.TagResource"))
@@ -2534,7 +2534,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes a tag from a resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Invoicing.UntagResource"))
@@ -2550,7 +2550,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// You can update the invoice unit configuration at any time, and Amazon Web Services will use the latest configuration at the end of the month.
-pub fn update_invoice_unit(c: Client, input: UpdateInvoiceUnitRequest) -> Result[UpdateInvoiceUnitResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_invoice_unit(c: Client, input: UpdateInvoiceUnitRequest) -> Result[UpdateInvoiceUnitResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateInvoiceUnit")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2568,7 +2568,7 @@ pub fn update_invoice_unit(c: Client, input: UpdateInvoiceUnitRequest) -> Result
 }
 
 /// This feature API is subject to changing at any time.
-pub fn update_procurement_portal_preference_status(c: Client, input: UpdateProcurementPortalPreferenceStatusRequest) -> Result[UpdateProcurementPortalPreferenceStatusResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_procurement_portal_preference_status(c: Client, input: UpdateProcurementPortalPreferenceStatusRequest) -> Result[UpdateProcurementPortalPreferenceStatusResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateProcurementPortalPreferenceStatus")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2586,7 +2586,7 @@ pub fn update_procurement_portal_preference_status(c: Client, input: UpdateProcu
 }
 
 /// This feature API is subject to changing at any time.
-pub fn verify_procurement_portal_validation(c: Client, input: VerifyProcurementPortalValidationRequest) -> Result[VerifyProcurementPortalValidationResponse, client.Error] uses net, io, clock, threads, fs {
+fn verify_procurement_portal_validation(c: Client, input: VerifyProcurementPortalValidationRequest) -> Result[VerifyProcurementPortalValidationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("VerifyProcurementPortalValidation")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2603,4 +2603,4 @@ pub fn verify_procurement_portal_validation(c: Client, input: VerifyProcurementP
     Ok(jd_VerifyProcurementPortalValidationResponse(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://invoicing-fips.{{PartitionResult#implicitGlobalRegion}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingRegion\":\"{{PartitionResult#implicitGlobalRegion}}\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://invoicing.{{PartitionResult#implicitGlobalRegion}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingRegion\":\"{{PartitionResult#implicitGlobalRegion}}\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://invoicing-fips.{{PartitionResult#implicitGlobalRegion}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingRegion\":\"{{PartitionResult#implicitGlobalRegion}}\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://invoicing.{{PartitionResult#implicitGlobalRegion}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingRegion\":\"{{PartitionResult#implicitGlobalRegion}}\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

@@ -15,578 +15,578 @@ import aws.client as runtime
 import aws.partitions
 
 /// A ACM PCA client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("ACM PCA"), String.from("acm-pca"), client.AwsJson1_1, String.from("2017-08-22"), rules, String.from("ACMPrivateCA"), false)))
 }
 
 /// Tags are labels that you can use to identify and organize your private CAs.
-pub type Tag = { key: String, value: Option[String] }
+type Tag = { key: String, value: Option[String] }
 
 /// Describes a replica to create in a BatchCreateCertificateAuthorityReplica request.
-pub type BatchCreateCertificateAuthorityReplicaRequestEntry = { replica_region: String, tags: Option[List[Tag]], idempotency_token: String }
+type BatchCreateCertificateAuthorityReplicaRequestEntry = { replica_region: String, tags: Option[List[Tag]], idempotency_token: String }
 
-pub type BatchCreateCertificateAuthorityReplicaRequest = { certificate_authority_arn: String, replicas: List[BatchCreateCertificateAuthorityReplicaRequestEntry] }
+type BatchCreateCertificateAuthorityReplicaRequest = { certificate_authority_arn: String, replicas: List[BatchCreateCertificateAuthorityReplicaRequestEntry] }
 
 /// Contains information about a replica of a multi-Region private certificate authority (CA).
-pub type Replica = { arn: Option[String], region: Option[String], status: Option[String], failure_reason: Option[String] }
+type Replica = { arn: Option[String], region: Option[String], status: Option[String], failure_reason: Option[String] }
 
 /// Describes a replica Region where a BatchCreateCertificateAuthorityReplica request failed.
-pub type FailedReplica = { region: String, failure_reason: String, message: String }
+type FailedReplica = { region: String, failure_reason: String, message: String }
 
-pub type BatchCreateCertificateAuthorityReplicaResponse = { successful: Option[List[Replica]], failed: Option[List[FailedReplica]] }
+type BatchCreateCertificateAuthorityReplicaResponse = { successful: Option[List[Replica]], failed: Option[List[FailedReplica]] }
 
 /// Defines the X.500 relative distinguished name (RDN).
-pub type CustomAttribute = { object_identifier: String, value: String }
+type CustomAttribute = { object_identifier: String, value: String }
 
 /// Contains information about the certificate subject.
-pub type ASN1Subject = { country: Option[String], organization: Option[String], organizational_unit: Option[String], distinguished_name_qualifier: Option[String], state: Option[String], common_name: Option[String], serial_number: Option[String], locality: Option[String], title: Option[String], surname: Option[String], given_name: Option[String], initials: Option[String], pseudonym: Option[String], generation_qualifier: Option[String], custom_attributes: Option[List[CustomAttribute]] }
+type ASN1Subject = { country: Option[String], organization: Option[String], organizational_unit: Option[String], distinguished_name_qualifier: Option[String], state: Option[String], common_name: Option[String], serial_number: Option[String], locality: Option[String], title: Option[String], surname: Option[String], given_name: Option[String], initials: Option[String], pseudonym: Option[String], generation_qualifier: Option[String], custom_attributes: Option[List[CustomAttribute]] }
 
 /// Defines one or more purposes for which the key contained in the certificate can be used.
-pub type KeyUsage = { digital_signature: bool, non_repudiation: bool, key_encipherment: bool, data_encipherment: bool, key_agreement: bool, key_cert_sign: bool, crl_sign: bool, encipher_only: bool, decipher_only: bool }
+type KeyUsage = { digital_signature: bool, non_repudiation: bool, key_encipherment: bool, data_encipherment: bool, key_agreement: bool, key_cert_sign: bool, crl_sign: bool, encipher_only: bool, decipher_only: bool }
 
 /// Describes the type and format of extension access.
-pub type AccessMethod = { custom_object_identifier: Option[String], access_method_type: Option[String] }
+type AccessMethod = { custom_object_identifier: Option[String], access_method_type: Option[String] }
 
 /// Defines a custom ASN.1 X.400 GeneralName using an object identifier (OID) and value.
-pub type OtherName = { type_id: String, value: String }
+type OtherName = { type_id: String, value: String }
 
 /// Describes an Electronic Data Interchange (EDI) entity as described in as defined in Subject Alternative Name in RFC 5280.
-pub type EdiPartyName = { party_name: String, name_assigner: Option[String] }
+type EdiPartyName = { party_name: String, name_assigner: Option[String] }
 
 /// Describes an ASN.1 X.400 GeneralName as defined in RFC 5280.
-pub type GeneralName = { other_name: Option[OtherName], rfc822_name: Option[String], dns_name: Option[String], directory_name: Option[ASN1Subject], edi_party_name: Option[EdiPartyName], uniform_resource_identifier: Option[String], ip_address: Option[String], registered_id: Option[String] }
+type GeneralName = { other_name: Option[OtherName], rfc822_name: Option[String], dns_name: Option[String], directory_name: Option[ASN1Subject], edi_party_name: Option[EdiPartyName], uniform_resource_identifier: Option[String], ip_address: Option[String], registered_id: Option[String] }
 
 /// Provides access information used by the authorityInfoAccess and subjectInfoAccess extensions described in RFC 5280.
-pub type AccessDescription = { access_method: AccessMethod, access_location: GeneralName }
+type AccessDescription = { access_method: AccessMethod, access_location: GeneralName }
 
 /// Describes the certificate extensions to be added to the certificate signing request (CSR).
-pub type CsrExtensions = { key_usage: Option[KeyUsage], subject_information_access: Option[List[AccessDescription]] }
+type CsrExtensions = { key_usage: Option[KeyUsage], subject_information_access: Option[List[AccessDescription]] }
 
 /// Contains configuration information for your private certificate authority (CA).
-pub type CertificateAuthorityConfiguration = { key_algorithm: String, signing_algorithm: String, subject: ASN1Subject, csr_extensions: Option[CsrExtensions] }
+type CertificateAuthorityConfiguration = { key_algorithm: String, signing_algorithm: String, subject: ASN1Subject, csr_extensions: Option[CsrExtensions] }
 
 /// Contains configuration information for the default behavior of the CRL Distribution Point (CDP) extension in certificates issued by your CA.
-pub type CrlDistributionPointExtensionConfiguration = { omit_extension: bool }
+type CrlDistributionPointExtensionConfiguration = { omit_extension: bool }
 
 /// Contains configuration information for a certificate revocation list (CRL).
-pub type CrlConfiguration = { enabled: bool, expiration_in_days: Option[i32], custom_cname: Option[String], s3_bucket_name: Option[String], s3_object_acl: Option[String], crl_distribution_point_extension_configuration: Option[CrlDistributionPointExtensionConfiguration], crl_type: Option[String], custom_path: Option[String] }
+type CrlConfiguration = { enabled: bool, expiration_in_days: Option[i32], custom_cname: Option[String], s3_bucket_name: Option[String], s3_object_acl: Option[String], crl_distribution_point_extension_configuration: Option[CrlDistributionPointExtensionConfiguration], crl_type: Option[String], custom_path: Option[String] }
 
 /// Contains information to enable and configure Online Certificate Status Protocol (OCSP) for validating certificate revocation status.
-pub type OcspConfiguration = { enabled: bool, ocsp_custom_cname: Option[String] }
+type OcspConfiguration = { enabled: bool, ocsp_custom_cname: Option[String] }
 
 /// Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions.
-pub type RevocationConfiguration = { crl_configuration: Option[CrlConfiguration], ocsp_configuration: Option[OcspConfiguration] }
+type RevocationConfiguration = { crl_configuration: Option[CrlConfiguration], ocsp_configuration: Option[OcspConfiguration] }
 
 /// Contains service-affiliation details, such as the affiliated Amazon Web Services service code, for a service-affiliated private certificate authority (CA).
-pub type ServiceAffiliation = { service_affiliation_code: String }
+type ServiceAffiliation = { service_affiliation_code: String }
 
-pub type CreateCertificateAuthorityRequest = { certificate_authority_configuration: CertificateAuthorityConfiguration, revocation_configuration: Option[RevocationConfiguration], certificate_authority_type: String, idempotency_token: Option[String], key_storage_security_standard: Option[String], tags: Option[List[Tag]], usage_mode: Option[String], service_affiliation: Option[ServiceAffiliation] }
+type CreateCertificateAuthorityRequest = { certificate_authority_configuration: CertificateAuthorityConfiguration, revocation_configuration: Option[RevocationConfiguration], certificate_authority_type: String, idempotency_token: Option[String], key_storage_security_standard: Option[String], tags: Option[List[Tag]], usage_mode: Option[String], service_affiliation: Option[ServiceAffiliation] }
 
-pub type CreateCertificateAuthorityResponse = { certificate_authority_arn: Option[String] }
+type CreateCertificateAuthorityResponse = { certificate_authority_arn: Option[String] }
 
-pub type CreateCertificateAuthorityAssociationRequest = { certificate_authority_arn: String, associated_resource_arn: String }
+type CreateCertificateAuthorityAssociationRequest = { certificate_authority_arn: String, associated_resource_arn: String }
 
-pub type CreateCertificateAuthorityAuditReportRequest = { certificate_authority_arn: String, s3_bucket_name: String, audit_report_response_format: String }
+type CreateCertificateAuthorityAuditReportRequest = { certificate_authority_arn: String, s3_bucket_name: String, audit_report_response_format: String }
 
-pub type CreateCertificateAuthorityAuditReportResponse = { audit_report_id: Option[String], s3_key: Option[String] }
+type CreateCertificateAuthorityAuditReportResponse = { audit_report_id: Option[String], s3_key: Option[String] }
 
-pub type CreateCertificateAuthorityReplicaRequest = { certificate_authority_arn: String, replica_region: String, tags: Option[List[Tag]], idempotency_token: Option[String] }
+type CreateCertificateAuthorityReplicaRequest = { certificate_authority_arn: String, replica_region: String, tags: Option[List[Tag]], idempotency_token: Option[String] }
 
-pub type CreateCertificateAuthorityReplicaResponse = { replica: Option[Replica] }
+type CreateCertificateAuthorityReplicaResponse = { replica: Option[Replica] }
 
-pub type CreatePermissionRequest = { certificate_authority_arn: String, principal: String, source_account: Option[String], actions: List[String] }
+type CreatePermissionRequest = { certificate_authority_arn: String, principal: String, source_account: Option[String], actions: List[String] }
 
-pub type DeleteCertificateAuthorityRequest = { certificate_authority_arn: String, permanent_deletion_time_in_days: Option[i32] }
+type DeleteCertificateAuthorityRequest = { certificate_authority_arn: String, permanent_deletion_time_in_days: Option[i32] }
 
-pub type DeleteCertificateAuthorityAssociationRequest = { certificate_authority_arn: String, associated_resource_arn: String }
+type DeleteCertificateAuthorityAssociationRequest = { certificate_authority_arn: String, associated_resource_arn: String }
 
-pub type DeletePermissionRequest = { certificate_authority_arn: String, principal: String, source_account: Option[String] }
+type DeletePermissionRequest = { certificate_authority_arn: String, principal: String, source_account: Option[String] }
 
-pub type DeletePolicyRequest = { resource_arn: String }
+type DeletePolicyRequest = { resource_arn: String }
 
-pub type DescribeCertificateAuthorityRequest = { certificate_authority_arn: String }
+type DescribeCertificateAuthorityRequest = { certificate_authority_arn: String }
 
 /// Contains information about the role of a private CA in a multi-Region CA.
-pub type MultiRegionConfiguration = { multi_region_type: Option[String] }
+type MultiRegionConfiguration = { multi_region_type: Option[String] }
 
 /// Contains information about your private certificate authority (CA).
-pub type CertificateAuthority = { arn: Option[String], owner_account: Option[String], created_at: Option[time.Timestamp], last_state_change_at: Option[time.Timestamp], type_: Option[String], serial: Option[String], status: Option[String], not_before: Option[time.Timestamp], not_after: Option[time.Timestamp], failure_reason: Option[String], certificate_authority_configuration: Option[CertificateAuthorityConfiguration], revocation_configuration: Option[RevocationConfiguration], restorable_until: Option[time.Timestamp], key_storage_security_standard: Option[String], usage_mode: Option[String], service_affiliation: Option[ServiceAffiliation], multi_region_configuration: Option[MultiRegionConfiguration] }
+type CertificateAuthority = { arn: Option[String], owner_account: Option[String], created_at: Option[time.Timestamp], last_state_change_at: Option[time.Timestamp], type_: Option[String], serial: Option[String], status: Option[String], not_before: Option[time.Timestamp], not_after: Option[time.Timestamp], failure_reason: Option[String], certificate_authority_configuration: Option[CertificateAuthorityConfiguration], revocation_configuration: Option[RevocationConfiguration], restorable_until: Option[time.Timestamp], key_storage_security_standard: Option[String], usage_mode: Option[String], service_affiliation: Option[ServiceAffiliation], multi_region_configuration: Option[MultiRegionConfiguration] }
 
-pub type DescribeCertificateAuthorityResponse = { certificate_authority: Option[CertificateAuthority] }
+type DescribeCertificateAuthorityResponse = { certificate_authority: Option[CertificateAuthority] }
 
-pub type DescribeCertificateAuthorityAuditReportRequest = { certificate_authority_arn: String, audit_report_id: String }
+type DescribeCertificateAuthorityAuditReportRequest = { certificate_authority_arn: String, audit_report_id: String }
 
-pub type DescribeCertificateAuthorityAuditReportResponse = { audit_report_status: Option[String], s3_bucket_name: Option[String], s3_key: Option[String], created_at: Option[time.Timestamp] }
+type DescribeCertificateAuthorityAuditReportResponse = { audit_report_status: Option[String], s3_bucket_name: Option[String], s3_key: Option[String], created_at: Option[time.Timestamp] }
 
-pub type GetCertificateRequest = { certificate_authority_arn: String, certificate_arn: String }
+type GetCertificateRequest = { certificate_authority_arn: String, certificate_arn: String }
 
-pub type GetCertificateResponse = { certificate: Option[String], certificate_chain: Option[String] }
+type GetCertificateResponse = { certificate: Option[String], certificate_chain: Option[String] }
 
-pub type GetCertificateAuthorityCertificateRequest = { certificate_authority_arn: String }
+type GetCertificateAuthorityCertificateRequest = { certificate_authority_arn: String }
 
-pub type GetCertificateAuthorityCertificateResponse = { certificate: Option[String], certificate_chain: Option[String] }
+type GetCertificateAuthorityCertificateResponse = { certificate: Option[String], certificate_chain: Option[String] }
 
-pub type GetCertificateAuthorityCsrRequest = { certificate_authority_arn: String }
+type GetCertificateAuthorityCsrRequest = { certificate_authority_arn: String }
 
-pub type GetCertificateAuthorityCsrResponse = { csr: Option[String] }
+type GetCertificateAuthorityCsrResponse = { csr: Option[String] }
 
-pub type GetPolicyRequest = { resource_arn: String }
+type GetPolicyRequest = { resource_arn: String }
 
-pub type GetPolicyResponse = { policy: Option[String] }
+type GetPolicyResponse = { policy: Option[String] }
 
-pub type ImportCertificateAuthorityCertificateRequest = { certificate_authority_arn: String, certificate: List[u8], certificate_chain: Option[List[u8]] }
+type ImportCertificateAuthorityCertificateRequest = { certificate_authority_arn: String, certificate: List[u8], certificate_chain: Option[List[u8]] }
 
 /// Defines a PolicyInformation qualifier.
-pub type Qualifier = { cps_uri: String }
+type Qualifier = { cps_uri: String }
 
 /// Modifies the CertPolicyId of a PolicyInformation object with a qualifier.
-pub type PolicyQualifierInfo = { policy_qualifier_id: String, qualifier: Qualifier }
+type PolicyQualifierInfo = { policy_qualifier_id: String, qualifier: Qualifier }
 
 /// Defines the X.509 CertificatePolicies extension.
-pub type PolicyInformation = { cert_policy_id: String, policy_qualifiers: Option[List[PolicyQualifierInfo]] }
+type PolicyInformation = { cert_policy_id: String, policy_qualifiers: Option[List[PolicyQualifierInfo]] }
 
 /// Specifies additional purposes for which the certified public key may be used other than basic purposes indicated in the KeyUsage extension.
-pub type ExtendedKeyUsage = { extended_key_usage_type: Option[String], extended_key_usage_object_identifier: Option[String] }
+type ExtendedKeyUsage = { extended_key_usage_type: Option[String], extended_key_usage_object_identifier: Option[String] }
 
 /// Specifies the X.509 extension information for a certificate.
-pub type CustomExtension = { object_identifier: String, value: String, critical: Option[bool] }
+type CustomExtension = { object_identifier: String, value: String, critical: Option[bool] }
 
 /// Contains X.509 extension information for a certificate.
-pub type Extensions = { certificate_policies: Option[List[PolicyInformation]], extended_key_usage: Option[List[ExtendedKeyUsage]], key_usage: Option[KeyUsage], subject_alternative_names: Option[List[GeneralName]], custom_extensions: Option[List[CustomExtension]] }
+type Extensions = { certificate_policies: Option[List[PolicyInformation]], extended_key_usage: Option[List[ExtendedKeyUsage]], key_usage: Option[KeyUsage], subject_alternative_names: Option[List[GeneralName]], custom_extensions: Option[List[CustomExtension]] }
 
 /// Contains X.509 certificate information to be placed in an issued certificate.
-pub type ApiPassthrough = { extensions: Option[Extensions], subject: Option[ASN1Subject] }
+type ApiPassthrough = { extensions: Option[Extensions], subject: Option[ASN1Subject] }
 
 /// Validity specifies the period of time during which a certificate is valid.
-pub type Validity = { value: i64, type_: String }
+type Validity = { value: i64, type_: String }
 
-pub type IssueCertificateRequest = { api_passthrough: Option[ApiPassthrough], certificate_authority_arn: String, csr: List[u8], signing_algorithm: String, template_arn: Option[String], validity: Validity, validity_not_before: Option[Validity], idempotency_token: Option[String], return_values: Option[String] }
+type IssueCertificateRequest = { api_passthrough: Option[ApiPassthrough], certificate_authority_arn: String, csr: List[u8], signing_algorithm: String, template_arn: Option[String], validity: Validity, validity_not_before: Option[Validity], idempotency_token: Option[String], return_values: Option[String] }
 
-pub type IssueCertificateResponse = { certificate_arn: Option[String], certificate: Option[String], certificate_chain: Option[String] }
+type IssueCertificateResponse = { certificate_arn: Option[String], certificate: Option[String], certificate_chain: Option[String] }
 
-pub type ListCertificateAuthoritiesRequest = { max_results: Option[i32], next_token: Option[String], resource_owner: Option[String] }
+type ListCertificateAuthoritiesRequest = { max_results: Option[i32], next_token: Option[String], resource_owner: Option[String] }
 
-pub type ListCertificateAuthoritiesResponse = { next_token: Option[String], certificate_authorities: Option[List[CertificateAuthority]] }
+type ListCertificateAuthoritiesResponse = { next_token: Option[String], certificate_authorities: Option[List[CertificateAuthority]] }
 
-pub type ListCertificateAuthorityAssociationsRequest = { max_results: Option[i32], next_token: Option[String], certificate_authority_arn: String }
+type ListCertificateAuthorityAssociationsRequest = { max_results: Option[i32], next_token: Option[String], certificate_authority_arn: String }
 
 /// Represents an association between a service-affiliated private certificate authority (CA) and an Amazon Web Services resource.
-pub type Association = { certificate_authority_arn: Option[String], associated_resource_arn: Option[String], created_at: Option[time.Timestamp] }
+type Association = { certificate_authority_arn: Option[String], associated_resource_arn: Option[String], created_at: Option[time.Timestamp] }
 
-pub type ListCertificateAuthorityAssociationsResponse = { next_token: Option[String], associations: Option[List[Association]], service_affiliation: Option[ServiceAffiliation] }
+type ListCertificateAuthorityAssociationsResponse = { next_token: Option[String], associations: Option[List[Association]], service_affiliation: Option[ServiceAffiliation] }
 
-pub type ListCertificateAuthorityReplicasRequest = { max_results: Option[i32], next_token: Option[String], certificate_authority_arn: String }
+type ListCertificateAuthorityReplicasRequest = { max_results: Option[i32], next_token: Option[String], certificate_authority_arn: String }
 
-pub type ListCertificateAuthorityReplicasResponse = { next_token: Option[String], replicas: Option[List[Replica]] }
+type ListCertificateAuthorityReplicasResponse = { next_token: Option[String], replicas: Option[List[Replica]] }
 
-pub type ListPermissionsRequest = { max_results: Option[i32], next_token: Option[String], certificate_authority_arn: String }
+type ListPermissionsRequest = { max_results: Option[i32], next_token: Option[String], certificate_authority_arn: String }
 
 /// Permissions designate which private CA actions can be performed by an Amazon Web Services service or entity.
-pub type Permission = { certificate_authority_arn: Option[String], created_at: Option[time.Timestamp], principal: Option[String], source_account: Option[String], actions: Option[List[String]], policy: Option[String] }
+type Permission = { certificate_authority_arn: Option[String], created_at: Option[time.Timestamp], principal: Option[String], source_account: Option[String], actions: Option[List[String]], policy: Option[String] }
 
-pub type ListPermissionsResponse = { next_token: Option[String], permissions: Option[List[Permission]] }
+type ListPermissionsResponse = { next_token: Option[String], permissions: Option[List[Permission]] }
 
-pub type ListTagsRequest = { max_results: Option[i32], next_token: Option[String], certificate_authority_arn: String }
+type ListTagsRequest = { max_results: Option[i32], next_token: Option[String], certificate_authority_arn: String }
 
-pub type ListTagsResponse = { next_token: Option[String], tags: Option[List[Tag]] }
+type ListTagsResponse = { next_token: Option[String], tags: Option[List[Tag]] }
 
-pub type PutPolicyRequest = { resource_arn: String, policy: String }
+type PutPolicyRequest = { resource_arn: String, policy: String }
 
-pub type RestoreCertificateAuthorityRequest = { certificate_authority_arn: String }
+type RestoreCertificateAuthorityRequest = { certificate_authority_arn: String }
 
-pub type RevokeCertificateRequest = { certificate_authority_arn: String, certificate_serial: String, revocation_reason: String }
+type RevokeCertificateRequest = { certificate_authority_arn: String, certificate_serial: String, revocation_reason: String }
 
-pub type TagCertificateAuthorityRequest = { certificate_authority_arn: String, tags: List[Tag] }
+type TagCertificateAuthorityRequest = { certificate_authority_arn: String, tags: List[Tag] }
 
-pub type UntagCertificateAuthorityRequest = { certificate_authority_arn: String, tags: List[Tag] }
+type UntagCertificateAuthorityRequest = { certificate_authority_arn: String, tags: List[Tag] }
 
-pub type UpdateCertificateAuthorityRequest = { certificate_authority_arn: String, revocation_configuration: Option[RevocationConfiguration], status: Option[String] }
+type UpdateCertificateAuthorityRequest = { certificate_authority_arn: String, revocation_configuration: Option[RevocationConfiguration], status: Option[String] }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String) -> Tag { Tag(key, None) }
+fn new_tag(key: String) -> Tag { Tag(key, None) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), None) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), None) }
 
 /// A BatchCreateCertificateAuthorityReplicaRequestEntry with its required members, the others unset.
-pub fn new_batch_create_certificate_authority_replica_request_entry(replica_region: String, idempotency_token: String) -> BatchCreateCertificateAuthorityReplicaRequestEntry { BatchCreateCertificateAuthorityReplicaRequestEntry(replica_region, None, idempotency_token) }
+fn new_batch_create_certificate_authority_replica_request_entry(replica_region: String, idempotency_token: String) -> BatchCreateCertificateAuthorityReplicaRequestEntry { BatchCreateCertificateAuthorityReplicaRequestEntry(replica_region, None, idempotency_token) }
 
-fn zero_BatchCreateCertificateAuthorityReplicaRequestEntry() -> BatchCreateCertificateAuthorityReplicaRequestEntry { BatchCreateCertificateAuthorityReplicaRequestEntry(String.from(""), None, String.from("")) }
+private fn zero_BatchCreateCertificateAuthorityReplicaRequestEntry() -> BatchCreateCertificateAuthorityReplicaRequestEntry { BatchCreateCertificateAuthorityReplicaRequestEntry(String.from(""), None, String.from("")) }
 
 /// A BatchCreateCertificateAuthorityReplicaRequest with its required members, the others unset.
-pub fn new_batch_create_certificate_authority_replica_request(certificate_authority_arn: String) -> BatchCreateCertificateAuthorityReplicaRequest { BatchCreateCertificateAuthorityReplicaRequest(certificate_authority_arn, List.new()) }
+fn new_batch_create_certificate_authority_replica_request(certificate_authority_arn: String) -> BatchCreateCertificateAuthorityReplicaRequest { BatchCreateCertificateAuthorityReplicaRequest(certificate_authority_arn, List.new()) }
 
-fn zero_BatchCreateCertificateAuthorityReplicaRequest() -> BatchCreateCertificateAuthorityReplicaRequest { BatchCreateCertificateAuthorityReplicaRequest(String.from(""), List.new()) }
+private fn zero_BatchCreateCertificateAuthorityReplicaRequest() -> BatchCreateCertificateAuthorityReplicaRequest { BatchCreateCertificateAuthorityReplicaRequest(String.from(""), List.new()) }
 
 /// A Replica with its required members, the others unset.
-pub fn new_replica() -> Replica { Replica(None, None, None, None) }
+fn new_replica() -> Replica { Replica(None, None, None, None) }
 
-fn zero_Replica() -> Replica { Replica(None, None, None, None) }
+private fn zero_Replica() -> Replica { Replica(None, None, None, None) }
 
 /// A FailedReplica with its required members, the others unset.
-pub fn new_failed_replica(region: String, failure_reason: String, message: String) -> FailedReplica { FailedReplica(region, failure_reason, message) }
+fn new_failed_replica(region: String, failure_reason: String, message: String) -> FailedReplica { FailedReplica(region, failure_reason, message) }
 
-fn zero_FailedReplica() -> FailedReplica { FailedReplica(String.from(""), String.from(""), String.from("")) }
+private fn zero_FailedReplica() -> FailedReplica { FailedReplica(String.from(""), String.from(""), String.from("")) }
 
 /// A BatchCreateCertificateAuthorityReplicaResponse with its required members, the others unset.
-pub fn new_batch_create_certificate_authority_replica_response() -> BatchCreateCertificateAuthorityReplicaResponse { BatchCreateCertificateAuthorityReplicaResponse(None, None) }
+fn new_batch_create_certificate_authority_replica_response() -> BatchCreateCertificateAuthorityReplicaResponse { BatchCreateCertificateAuthorityReplicaResponse(None, None) }
 
-fn zero_BatchCreateCertificateAuthorityReplicaResponse() -> BatchCreateCertificateAuthorityReplicaResponse { BatchCreateCertificateAuthorityReplicaResponse(None, None) }
+private fn zero_BatchCreateCertificateAuthorityReplicaResponse() -> BatchCreateCertificateAuthorityReplicaResponse { BatchCreateCertificateAuthorityReplicaResponse(None, None) }
 
 /// A CustomAttribute with its required members, the others unset.
-pub fn new_custom_attribute(object_identifier: String, value: String) -> CustomAttribute { CustomAttribute(object_identifier, value) }
+fn new_custom_attribute(object_identifier: String, value: String) -> CustomAttribute { CustomAttribute(object_identifier, value) }
 
-fn zero_CustomAttribute() -> CustomAttribute { CustomAttribute(String.from(""), String.from("")) }
+private fn zero_CustomAttribute() -> CustomAttribute { CustomAttribute(String.from(""), String.from("")) }
 
 /// A ASN1Subject with its required members, the others unset.
-pub fn new_asn1_subject() -> ASN1Subject { ASN1Subject(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_asn1_subject() -> ASN1Subject { ASN1Subject(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ASN1Subject() -> ASN1Subject { ASN1Subject(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ASN1Subject() -> ASN1Subject { ASN1Subject(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A KeyUsage with its required members, the others unset.
-pub fn new_key_usage() -> KeyUsage { KeyUsage(false, false, false, false, false, false, false, false, false) }
+fn new_key_usage() -> KeyUsage { KeyUsage(false, false, false, false, false, false, false, false, false) }
 
-fn zero_KeyUsage() -> KeyUsage { KeyUsage(false, false, false, false, false, false, false, false, false) }
+private fn zero_KeyUsage() -> KeyUsage { KeyUsage(false, false, false, false, false, false, false, false, false) }
 
 /// A AccessMethod with its required members, the others unset.
-pub fn new_access_method() -> AccessMethod { AccessMethod(None, None) }
+fn new_access_method() -> AccessMethod { AccessMethod(None, None) }
 
-fn zero_AccessMethod() -> AccessMethod { AccessMethod(None, None) }
+private fn zero_AccessMethod() -> AccessMethod { AccessMethod(None, None) }
 
 /// A OtherName with its required members, the others unset.
-pub fn new_other_name(type_id: String, value: String) -> OtherName { OtherName(type_id, value) }
+fn new_other_name(type_id: String, value: String) -> OtherName { OtherName(type_id, value) }
 
-fn zero_OtherName() -> OtherName { OtherName(String.from(""), String.from("")) }
+private fn zero_OtherName() -> OtherName { OtherName(String.from(""), String.from("")) }
 
 /// A EdiPartyName with its required members, the others unset.
-pub fn new_edi_party_name(party_name: String) -> EdiPartyName { EdiPartyName(party_name, None) }
+fn new_edi_party_name(party_name: String) -> EdiPartyName { EdiPartyName(party_name, None) }
 
-fn zero_EdiPartyName() -> EdiPartyName { EdiPartyName(String.from(""), None) }
+private fn zero_EdiPartyName() -> EdiPartyName { EdiPartyName(String.from(""), None) }
 
 /// A GeneralName with its required members, the others unset.
-pub fn new_general_name() -> GeneralName { GeneralName(None, None, None, None, None, None, None, None) }
+fn new_general_name() -> GeneralName { GeneralName(None, None, None, None, None, None, None, None) }
 
-fn zero_GeneralName() -> GeneralName { GeneralName(None, None, None, None, None, None, None, None) }
+private fn zero_GeneralName() -> GeneralName { GeneralName(None, None, None, None, None, None, None, None) }
 
 /// A AccessDescription with its required members, the others unset.
-pub fn new_access_description(access_method: AccessMethod, access_location: GeneralName) -> AccessDescription { AccessDescription(access_method, access_location) }
+fn new_access_description(access_method: AccessMethod, access_location: GeneralName) -> AccessDescription { AccessDescription(access_method, access_location) }
 
-fn zero_AccessDescription() -> AccessDescription { AccessDescription(zero_AccessMethod(), zero_GeneralName()) }
+private fn zero_AccessDescription() -> AccessDescription { AccessDescription(zero_AccessMethod(), zero_GeneralName()) }
 
 /// A CsrExtensions with its required members, the others unset.
-pub fn new_csr_extensions() -> CsrExtensions { CsrExtensions(None, None) }
+fn new_csr_extensions() -> CsrExtensions { CsrExtensions(None, None) }
 
-fn zero_CsrExtensions() -> CsrExtensions { CsrExtensions(None, None) }
+private fn zero_CsrExtensions() -> CsrExtensions { CsrExtensions(None, None) }
 
 /// A CertificateAuthorityConfiguration with its required members, the others unset.
-pub fn new_certificate_authority_configuration(key_algorithm: String, signing_algorithm: String, subject: ASN1Subject) -> CertificateAuthorityConfiguration { CertificateAuthorityConfiguration(key_algorithm, signing_algorithm, subject, None) }
+fn new_certificate_authority_configuration(key_algorithm: String, signing_algorithm: String, subject: ASN1Subject) -> CertificateAuthorityConfiguration { CertificateAuthorityConfiguration(key_algorithm, signing_algorithm, subject, None) }
 
-fn zero_CertificateAuthorityConfiguration() -> CertificateAuthorityConfiguration { CertificateAuthorityConfiguration(String.from(""), String.from(""), zero_ASN1Subject(), None) }
+private fn zero_CertificateAuthorityConfiguration() -> CertificateAuthorityConfiguration { CertificateAuthorityConfiguration(String.from(""), String.from(""), zero_ASN1Subject(), None) }
 
 /// A CrlDistributionPointExtensionConfiguration with its required members, the others unset.
-pub fn new_crl_distribution_point_extension_configuration(omit_extension: bool) -> CrlDistributionPointExtensionConfiguration { CrlDistributionPointExtensionConfiguration(omit_extension) }
+fn new_crl_distribution_point_extension_configuration(omit_extension: bool) -> CrlDistributionPointExtensionConfiguration { CrlDistributionPointExtensionConfiguration(omit_extension) }
 
-fn zero_CrlDistributionPointExtensionConfiguration() -> CrlDistributionPointExtensionConfiguration { CrlDistributionPointExtensionConfiguration(false) }
+private fn zero_CrlDistributionPointExtensionConfiguration() -> CrlDistributionPointExtensionConfiguration { CrlDistributionPointExtensionConfiguration(false) }
 
 /// A CrlConfiguration with its required members, the others unset.
-pub fn new_crl_configuration(enabled: bool) -> CrlConfiguration { CrlConfiguration(enabled, None, None, None, None, None, None, None) }
+fn new_crl_configuration(enabled: bool) -> CrlConfiguration { CrlConfiguration(enabled, None, None, None, None, None, None, None) }
 
-fn zero_CrlConfiguration() -> CrlConfiguration { CrlConfiguration(false, None, None, None, None, None, None, None) }
+private fn zero_CrlConfiguration() -> CrlConfiguration { CrlConfiguration(false, None, None, None, None, None, None, None) }
 
 /// A OcspConfiguration with its required members, the others unset.
-pub fn new_ocsp_configuration(enabled: bool) -> OcspConfiguration { OcspConfiguration(enabled, None) }
+fn new_ocsp_configuration(enabled: bool) -> OcspConfiguration { OcspConfiguration(enabled, None) }
 
-fn zero_OcspConfiguration() -> OcspConfiguration { OcspConfiguration(false, None) }
+private fn zero_OcspConfiguration() -> OcspConfiguration { OcspConfiguration(false, None) }
 
 /// A RevocationConfiguration with its required members, the others unset.
-pub fn new_revocation_configuration() -> RevocationConfiguration { RevocationConfiguration(None, None) }
+fn new_revocation_configuration() -> RevocationConfiguration { RevocationConfiguration(None, None) }
 
-fn zero_RevocationConfiguration() -> RevocationConfiguration { RevocationConfiguration(None, None) }
+private fn zero_RevocationConfiguration() -> RevocationConfiguration { RevocationConfiguration(None, None) }
 
 /// A ServiceAffiliation with its required members, the others unset.
-pub fn new_service_affiliation(service_affiliation_code: String) -> ServiceAffiliation { ServiceAffiliation(service_affiliation_code) }
+fn new_service_affiliation(service_affiliation_code: String) -> ServiceAffiliation { ServiceAffiliation(service_affiliation_code) }
 
-fn zero_ServiceAffiliation() -> ServiceAffiliation { ServiceAffiliation(String.from("")) }
+private fn zero_ServiceAffiliation() -> ServiceAffiliation { ServiceAffiliation(String.from("")) }
 
 /// A CreateCertificateAuthorityRequest with its required members, the others unset.
-pub fn new_create_certificate_authority_request(certificate_authority_configuration: CertificateAuthorityConfiguration, certificate_authority_type: String) -> CreateCertificateAuthorityRequest { CreateCertificateAuthorityRequest(certificate_authority_configuration, None, certificate_authority_type, None, None, None, None, None) }
+fn new_create_certificate_authority_request(certificate_authority_configuration: CertificateAuthorityConfiguration, certificate_authority_type: String) -> CreateCertificateAuthorityRequest { CreateCertificateAuthorityRequest(certificate_authority_configuration, None, certificate_authority_type, None, None, None, None, None) }
 
-fn zero_CreateCertificateAuthorityRequest() -> CreateCertificateAuthorityRequest { CreateCertificateAuthorityRequest(zero_CertificateAuthorityConfiguration(), None, String.from(""), None, None, None, None, None) }
+private fn zero_CreateCertificateAuthorityRequest() -> CreateCertificateAuthorityRequest { CreateCertificateAuthorityRequest(zero_CertificateAuthorityConfiguration(), None, String.from(""), None, None, None, None, None) }
 
 /// A CreateCertificateAuthorityResponse with its required members, the others unset.
-pub fn new_create_certificate_authority_response() -> CreateCertificateAuthorityResponse { CreateCertificateAuthorityResponse(None) }
+fn new_create_certificate_authority_response() -> CreateCertificateAuthorityResponse { CreateCertificateAuthorityResponse(None) }
 
-fn zero_CreateCertificateAuthorityResponse() -> CreateCertificateAuthorityResponse { CreateCertificateAuthorityResponse(None) }
+private fn zero_CreateCertificateAuthorityResponse() -> CreateCertificateAuthorityResponse { CreateCertificateAuthorityResponse(None) }
 
 /// A CreateCertificateAuthorityAssociationRequest with its required members, the others unset.
-pub fn new_create_certificate_authority_association_request(certificate_authority_arn: String, associated_resource_arn: String) -> CreateCertificateAuthorityAssociationRequest { CreateCertificateAuthorityAssociationRequest(certificate_authority_arn, associated_resource_arn) }
+fn new_create_certificate_authority_association_request(certificate_authority_arn: String, associated_resource_arn: String) -> CreateCertificateAuthorityAssociationRequest { CreateCertificateAuthorityAssociationRequest(certificate_authority_arn, associated_resource_arn) }
 
-fn zero_CreateCertificateAuthorityAssociationRequest() -> CreateCertificateAuthorityAssociationRequest { CreateCertificateAuthorityAssociationRequest(String.from(""), String.from("")) }
+private fn zero_CreateCertificateAuthorityAssociationRequest() -> CreateCertificateAuthorityAssociationRequest { CreateCertificateAuthorityAssociationRequest(String.from(""), String.from("")) }
 
 /// A CreateCertificateAuthorityAuditReportRequest with its required members, the others unset.
-pub fn new_create_certificate_authority_audit_report_request(certificate_authority_arn: String, s3_bucket_name: String, audit_report_response_format: String) -> CreateCertificateAuthorityAuditReportRequest { CreateCertificateAuthorityAuditReportRequest(certificate_authority_arn, s3_bucket_name, audit_report_response_format) }
+fn new_create_certificate_authority_audit_report_request(certificate_authority_arn: String, s3_bucket_name: String, audit_report_response_format: String) -> CreateCertificateAuthorityAuditReportRequest { CreateCertificateAuthorityAuditReportRequest(certificate_authority_arn, s3_bucket_name, audit_report_response_format) }
 
-fn zero_CreateCertificateAuthorityAuditReportRequest() -> CreateCertificateAuthorityAuditReportRequest { CreateCertificateAuthorityAuditReportRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_CreateCertificateAuthorityAuditReportRequest() -> CreateCertificateAuthorityAuditReportRequest { CreateCertificateAuthorityAuditReportRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A CreateCertificateAuthorityAuditReportResponse with its required members, the others unset.
-pub fn new_create_certificate_authority_audit_report_response() -> CreateCertificateAuthorityAuditReportResponse { CreateCertificateAuthorityAuditReportResponse(None, None) }
+fn new_create_certificate_authority_audit_report_response() -> CreateCertificateAuthorityAuditReportResponse { CreateCertificateAuthorityAuditReportResponse(None, None) }
 
-fn zero_CreateCertificateAuthorityAuditReportResponse() -> CreateCertificateAuthorityAuditReportResponse { CreateCertificateAuthorityAuditReportResponse(None, None) }
+private fn zero_CreateCertificateAuthorityAuditReportResponse() -> CreateCertificateAuthorityAuditReportResponse { CreateCertificateAuthorityAuditReportResponse(None, None) }
 
 /// A CreateCertificateAuthorityReplicaRequest with its required members, the others unset.
-pub fn new_create_certificate_authority_replica_request(certificate_authority_arn: String, replica_region: String) -> CreateCertificateAuthorityReplicaRequest { CreateCertificateAuthorityReplicaRequest(certificate_authority_arn, replica_region, None, None) }
+fn new_create_certificate_authority_replica_request(certificate_authority_arn: String, replica_region: String) -> CreateCertificateAuthorityReplicaRequest { CreateCertificateAuthorityReplicaRequest(certificate_authority_arn, replica_region, None, None) }
 
-fn zero_CreateCertificateAuthorityReplicaRequest() -> CreateCertificateAuthorityReplicaRequest { CreateCertificateAuthorityReplicaRequest(String.from(""), String.from(""), None, None) }
+private fn zero_CreateCertificateAuthorityReplicaRequest() -> CreateCertificateAuthorityReplicaRequest { CreateCertificateAuthorityReplicaRequest(String.from(""), String.from(""), None, None) }
 
 /// A CreateCertificateAuthorityReplicaResponse with its required members, the others unset.
-pub fn new_create_certificate_authority_replica_response() -> CreateCertificateAuthorityReplicaResponse { CreateCertificateAuthorityReplicaResponse(None) }
+fn new_create_certificate_authority_replica_response() -> CreateCertificateAuthorityReplicaResponse { CreateCertificateAuthorityReplicaResponse(None) }
 
-fn zero_CreateCertificateAuthorityReplicaResponse() -> CreateCertificateAuthorityReplicaResponse { CreateCertificateAuthorityReplicaResponse(None) }
+private fn zero_CreateCertificateAuthorityReplicaResponse() -> CreateCertificateAuthorityReplicaResponse { CreateCertificateAuthorityReplicaResponse(None) }
 
 /// A CreatePermissionRequest with its required members, the others unset.
-pub fn new_create_permission_request(certificate_authority_arn: String, principal: String) -> CreatePermissionRequest { CreatePermissionRequest(certificate_authority_arn, principal, None, List.new()) }
+fn new_create_permission_request(certificate_authority_arn: String, principal: String) -> CreatePermissionRequest { CreatePermissionRequest(certificate_authority_arn, principal, None, List.new()) }
 
-fn zero_CreatePermissionRequest() -> CreatePermissionRequest { CreatePermissionRequest(String.from(""), String.from(""), None, List.new()) }
+private fn zero_CreatePermissionRequest() -> CreatePermissionRequest { CreatePermissionRequest(String.from(""), String.from(""), None, List.new()) }
 
 /// A DeleteCertificateAuthorityRequest with its required members, the others unset.
-pub fn new_delete_certificate_authority_request(certificate_authority_arn: String) -> DeleteCertificateAuthorityRequest { DeleteCertificateAuthorityRequest(certificate_authority_arn, None) }
+fn new_delete_certificate_authority_request(certificate_authority_arn: String) -> DeleteCertificateAuthorityRequest { DeleteCertificateAuthorityRequest(certificate_authority_arn, None) }
 
-fn zero_DeleteCertificateAuthorityRequest() -> DeleteCertificateAuthorityRequest { DeleteCertificateAuthorityRequest(String.from(""), None) }
+private fn zero_DeleteCertificateAuthorityRequest() -> DeleteCertificateAuthorityRequest { DeleteCertificateAuthorityRequest(String.from(""), None) }
 
 /// A DeleteCertificateAuthorityAssociationRequest with its required members, the others unset.
-pub fn new_delete_certificate_authority_association_request(certificate_authority_arn: String, associated_resource_arn: String) -> DeleteCertificateAuthorityAssociationRequest { DeleteCertificateAuthorityAssociationRequest(certificate_authority_arn, associated_resource_arn) }
+fn new_delete_certificate_authority_association_request(certificate_authority_arn: String, associated_resource_arn: String) -> DeleteCertificateAuthorityAssociationRequest { DeleteCertificateAuthorityAssociationRequest(certificate_authority_arn, associated_resource_arn) }
 
-fn zero_DeleteCertificateAuthorityAssociationRequest() -> DeleteCertificateAuthorityAssociationRequest { DeleteCertificateAuthorityAssociationRequest(String.from(""), String.from("")) }
+private fn zero_DeleteCertificateAuthorityAssociationRequest() -> DeleteCertificateAuthorityAssociationRequest { DeleteCertificateAuthorityAssociationRequest(String.from(""), String.from("")) }
 
 /// A DeletePermissionRequest with its required members, the others unset.
-pub fn new_delete_permission_request(certificate_authority_arn: String, principal: String) -> DeletePermissionRequest { DeletePermissionRequest(certificate_authority_arn, principal, None) }
+fn new_delete_permission_request(certificate_authority_arn: String, principal: String) -> DeletePermissionRequest { DeletePermissionRequest(certificate_authority_arn, principal, None) }
 
-fn zero_DeletePermissionRequest() -> DeletePermissionRequest { DeletePermissionRequest(String.from(""), String.from(""), None) }
+private fn zero_DeletePermissionRequest() -> DeletePermissionRequest { DeletePermissionRequest(String.from(""), String.from(""), None) }
 
 /// A DeletePolicyRequest with its required members, the others unset.
-pub fn new_delete_policy_request(resource_arn: String) -> DeletePolicyRequest { DeletePolicyRequest(resource_arn) }
+fn new_delete_policy_request(resource_arn: String) -> DeletePolicyRequest { DeletePolicyRequest(resource_arn) }
 
-fn zero_DeletePolicyRequest() -> DeletePolicyRequest { DeletePolicyRequest(String.from("")) }
+private fn zero_DeletePolicyRequest() -> DeletePolicyRequest { DeletePolicyRequest(String.from("")) }
 
 /// A DescribeCertificateAuthorityRequest with its required members, the others unset.
-pub fn new_describe_certificate_authority_request(certificate_authority_arn: String) -> DescribeCertificateAuthorityRequest { DescribeCertificateAuthorityRequest(certificate_authority_arn) }
+fn new_describe_certificate_authority_request(certificate_authority_arn: String) -> DescribeCertificateAuthorityRequest { DescribeCertificateAuthorityRequest(certificate_authority_arn) }
 
-fn zero_DescribeCertificateAuthorityRequest() -> DescribeCertificateAuthorityRequest { DescribeCertificateAuthorityRequest(String.from("")) }
+private fn zero_DescribeCertificateAuthorityRequest() -> DescribeCertificateAuthorityRequest { DescribeCertificateAuthorityRequest(String.from("")) }
 
 /// A MultiRegionConfiguration with its required members, the others unset.
-pub fn new_multi_region_configuration() -> MultiRegionConfiguration { MultiRegionConfiguration(None) }
+fn new_multi_region_configuration() -> MultiRegionConfiguration { MultiRegionConfiguration(None) }
 
-fn zero_MultiRegionConfiguration() -> MultiRegionConfiguration { MultiRegionConfiguration(None) }
+private fn zero_MultiRegionConfiguration() -> MultiRegionConfiguration { MultiRegionConfiguration(None) }
 
 /// A CertificateAuthority with its required members, the others unset.
-pub fn new_certificate_authority() -> CertificateAuthority { CertificateAuthority(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_certificate_authority() -> CertificateAuthority { CertificateAuthority(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CertificateAuthority() -> CertificateAuthority { CertificateAuthority(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CertificateAuthority() -> CertificateAuthority { CertificateAuthority(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeCertificateAuthorityResponse with its required members, the others unset.
-pub fn new_describe_certificate_authority_response() -> DescribeCertificateAuthorityResponse { DescribeCertificateAuthorityResponse(None) }
+fn new_describe_certificate_authority_response() -> DescribeCertificateAuthorityResponse { DescribeCertificateAuthorityResponse(None) }
 
-fn zero_DescribeCertificateAuthorityResponse() -> DescribeCertificateAuthorityResponse { DescribeCertificateAuthorityResponse(None) }
+private fn zero_DescribeCertificateAuthorityResponse() -> DescribeCertificateAuthorityResponse { DescribeCertificateAuthorityResponse(None) }
 
 /// A DescribeCertificateAuthorityAuditReportRequest with its required members, the others unset.
-pub fn new_describe_certificate_authority_audit_report_request(certificate_authority_arn: String, audit_report_id: String) -> DescribeCertificateAuthorityAuditReportRequest { DescribeCertificateAuthorityAuditReportRequest(certificate_authority_arn, audit_report_id) }
+fn new_describe_certificate_authority_audit_report_request(certificate_authority_arn: String, audit_report_id: String) -> DescribeCertificateAuthorityAuditReportRequest { DescribeCertificateAuthorityAuditReportRequest(certificate_authority_arn, audit_report_id) }
 
-fn zero_DescribeCertificateAuthorityAuditReportRequest() -> DescribeCertificateAuthorityAuditReportRequest { DescribeCertificateAuthorityAuditReportRequest(String.from(""), String.from("")) }
+private fn zero_DescribeCertificateAuthorityAuditReportRequest() -> DescribeCertificateAuthorityAuditReportRequest { DescribeCertificateAuthorityAuditReportRequest(String.from(""), String.from("")) }
 
 /// A DescribeCertificateAuthorityAuditReportResponse with its required members, the others unset.
-pub fn new_describe_certificate_authority_audit_report_response() -> DescribeCertificateAuthorityAuditReportResponse { DescribeCertificateAuthorityAuditReportResponse(None, None, None, None) }
+fn new_describe_certificate_authority_audit_report_response() -> DescribeCertificateAuthorityAuditReportResponse { DescribeCertificateAuthorityAuditReportResponse(None, None, None, None) }
 
-fn zero_DescribeCertificateAuthorityAuditReportResponse() -> DescribeCertificateAuthorityAuditReportResponse { DescribeCertificateAuthorityAuditReportResponse(None, None, None, None) }
+private fn zero_DescribeCertificateAuthorityAuditReportResponse() -> DescribeCertificateAuthorityAuditReportResponse { DescribeCertificateAuthorityAuditReportResponse(None, None, None, None) }
 
 /// A GetCertificateRequest with its required members, the others unset.
-pub fn new_get_certificate_request(certificate_authority_arn: String, certificate_arn: String) -> GetCertificateRequest { GetCertificateRequest(certificate_authority_arn, certificate_arn) }
+fn new_get_certificate_request(certificate_authority_arn: String, certificate_arn: String) -> GetCertificateRequest { GetCertificateRequest(certificate_authority_arn, certificate_arn) }
 
-fn zero_GetCertificateRequest() -> GetCertificateRequest { GetCertificateRequest(String.from(""), String.from("")) }
+private fn zero_GetCertificateRequest() -> GetCertificateRequest { GetCertificateRequest(String.from(""), String.from("")) }
 
 /// A GetCertificateResponse with its required members, the others unset.
-pub fn new_get_certificate_response() -> GetCertificateResponse { GetCertificateResponse(None, None) }
+fn new_get_certificate_response() -> GetCertificateResponse { GetCertificateResponse(None, None) }
 
-fn zero_GetCertificateResponse() -> GetCertificateResponse { GetCertificateResponse(None, None) }
+private fn zero_GetCertificateResponse() -> GetCertificateResponse { GetCertificateResponse(None, None) }
 
 /// A GetCertificateAuthorityCertificateRequest with its required members, the others unset.
-pub fn new_get_certificate_authority_certificate_request(certificate_authority_arn: String) -> GetCertificateAuthorityCertificateRequest { GetCertificateAuthorityCertificateRequest(certificate_authority_arn) }
+fn new_get_certificate_authority_certificate_request(certificate_authority_arn: String) -> GetCertificateAuthorityCertificateRequest { GetCertificateAuthorityCertificateRequest(certificate_authority_arn) }
 
-fn zero_GetCertificateAuthorityCertificateRequest() -> GetCertificateAuthorityCertificateRequest { GetCertificateAuthorityCertificateRequest(String.from("")) }
+private fn zero_GetCertificateAuthorityCertificateRequest() -> GetCertificateAuthorityCertificateRequest { GetCertificateAuthorityCertificateRequest(String.from("")) }
 
 /// A GetCertificateAuthorityCertificateResponse with its required members, the others unset.
-pub fn new_get_certificate_authority_certificate_response() -> GetCertificateAuthorityCertificateResponse { GetCertificateAuthorityCertificateResponse(None, None) }
+fn new_get_certificate_authority_certificate_response() -> GetCertificateAuthorityCertificateResponse { GetCertificateAuthorityCertificateResponse(None, None) }
 
-fn zero_GetCertificateAuthorityCertificateResponse() -> GetCertificateAuthorityCertificateResponse { GetCertificateAuthorityCertificateResponse(None, None) }
+private fn zero_GetCertificateAuthorityCertificateResponse() -> GetCertificateAuthorityCertificateResponse { GetCertificateAuthorityCertificateResponse(None, None) }
 
 /// A GetCertificateAuthorityCsrRequest with its required members, the others unset.
-pub fn new_get_certificate_authority_csr_request(certificate_authority_arn: String) -> GetCertificateAuthorityCsrRequest { GetCertificateAuthorityCsrRequest(certificate_authority_arn) }
+fn new_get_certificate_authority_csr_request(certificate_authority_arn: String) -> GetCertificateAuthorityCsrRequest { GetCertificateAuthorityCsrRequest(certificate_authority_arn) }
 
-fn zero_GetCertificateAuthorityCsrRequest() -> GetCertificateAuthorityCsrRequest { GetCertificateAuthorityCsrRequest(String.from("")) }
+private fn zero_GetCertificateAuthorityCsrRequest() -> GetCertificateAuthorityCsrRequest { GetCertificateAuthorityCsrRequest(String.from("")) }
 
 /// A GetCertificateAuthorityCsrResponse with its required members, the others unset.
-pub fn new_get_certificate_authority_csr_response() -> GetCertificateAuthorityCsrResponse { GetCertificateAuthorityCsrResponse(None) }
+fn new_get_certificate_authority_csr_response() -> GetCertificateAuthorityCsrResponse { GetCertificateAuthorityCsrResponse(None) }
 
-fn zero_GetCertificateAuthorityCsrResponse() -> GetCertificateAuthorityCsrResponse { GetCertificateAuthorityCsrResponse(None) }
+private fn zero_GetCertificateAuthorityCsrResponse() -> GetCertificateAuthorityCsrResponse { GetCertificateAuthorityCsrResponse(None) }
 
 /// A GetPolicyRequest with its required members, the others unset.
-pub fn new_get_policy_request(resource_arn: String) -> GetPolicyRequest { GetPolicyRequest(resource_arn) }
+fn new_get_policy_request(resource_arn: String) -> GetPolicyRequest { GetPolicyRequest(resource_arn) }
 
-fn zero_GetPolicyRequest() -> GetPolicyRequest { GetPolicyRequest(String.from("")) }
+private fn zero_GetPolicyRequest() -> GetPolicyRequest { GetPolicyRequest(String.from("")) }
 
 /// A GetPolicyResponse with its required members, the others unset.
-pub fn new_get_policy_response() -> GetPolicyResponse { GetPolicyResponse(None) }
+fn new_get_policy_response() -> GetPolicyResponse { GetPolicyResponse(None) }
 
-fn zero_GetPolicyResponse() -> GetPolicyResponse { GetPolicyResponse(None) }
+private fn zero_GetPolicyResponse() -> GetPolicyResponse { GetPolicyResponse(None) }
 
 /// A ImportCertificateAuthorityCertificateRequest with its required members, the others unset.
-pub fn new_import_certificate_authority_certificate_request(certificate_authority_arn: String, certificate: List[u8]) -> ImportCertificateAuthorityCertificateRequest { ImportCertificateAuthorityCertificateRequest(certificate_authority_arn, certificate, None) }
+fn new_import_certificate_authority_certificate_request(certificate_authority_arn: String, certificate: List[u8]) -> ImportCertificateAuthorityCertificateRequest { ImportCertificateAuthorityCertificateRequest(certificate_authority_arn, certificate, None) }
 
-fn zero_ImportCertificateAuthorityCertificateRequest() -> ImportCertificateAuthorityCertificateRequest { ImportCertificateAuthorityCertificateRequest(String.from(""), List.new(), None) }
+private fn zero_ImportCertificateAuthorityCertificateRequest() -> ImportCertificateAuthorityCertificateRequest { ImportCertificateAuthorityCertificateRequest(String.from(""), List.new(), None) }
 
 /// A Qualifier with its required members, the others unset.
-pub fn new_qualifier(cps_uri: String) -> Qualifier { Qualifier(cps_uri) }
+fn new_qualifier(cps_uri: String) -> Qualifier { Qualifier(cps_uri) }
 
-fn zero_Qualifier() -> Qualifier { Qualifier(String.from("")) }
+private fn zero_Qualifier() -> Qualifier { Qualifier(String.from("")) }
 
 /// A PolicyQualifierInfo with its required members, the others unset.
-pub fn new_policy_qualifier_info(policy_qualifier_id: String, qualifier: Qualifier) -> PolicyQualifierInfo { PolicyQualifierInfo(policy_qualifier_id, qualifier) }
+fn new_policy_qualifier_info(policy_qualifier_id: String, qualifier: Qualifier) -> PolicyQualifierInfo { PolicyQualifierInfo(policy_qualifier_id, qualifier) }
 
-fn zero_PolicyQualifierInfo() -> PolicyQualifierInfo { PolicyQualifierInfo(String.from(""), zero_Qualifier()) }
+private fn zero_PolicyQualifierInfo() -> PolicyQualifierInfo { PolicyQualifierInfo(String.from(""), zero_Qualifier()) }
 
 /// A PolicyInformation with its required members, the others unset.
-pub fn new_policy_information(cert_policy_id: String) -> PolicyInformation { PolicyInformation(cert_policy_id, None) }
+fn new_policy_information(cert_policy_id: String) -> PolicyInformation { PolicyInformation(cert_policy_id, None) }
 
-fn zero_PolicyInformation() -> PolicyInformation { PolicyInformation(String.from(""), None) }
+private fn zero_PolicyInformation() -> PolicyInformation { PolicyInformation(String.from(""), None) }
 
 /// A ExtendedKeyUsage with its required members, the others unset.
-pub fn new_extended_key_usage() -> ExtendedKeyUsage { ExtendedKeyUsage(None, None) }
+fn new_extended_key_usage() -> ExtendedKeyUsage { ExtendedKeyUsage(None, None) }
 
-fn zero_ExtendedKeyUsage() -> ExtendedKeyUsage { ExtendedKeyUsage(None, None) }
+private fn zero_ExtendedKeyUsage() -> ExtendedKeyUsage { ExtendedKeyUsage(None, None) }
 
 /// A CustomExtension with its required members, the others unset.
-pub fn new_custom_extension(object_identifier: String, value: String) -> CustomExtension { CustomExtension(object_identifier, value, None) }
+fn new_custom_extension(object_identifier: String, value: String) -> CustomExtension { CustomExtension(object_identifier, value, None) }
 
-fn zero_CustomExtension() -> CustomExtension { CustomExtension(String.from(""), String.from(""), None) }
+private fn zero_CustomExtension() -> CustomExtension { CustomExtension(String.from(""), String.from(""), None) }
 
 /// A Extensions with its required members, the others unset.
-pub fn new_extensions() -> Extensions { Extensions(None, None, None, None, None) }
+fn new_extensions() -> Extensions { Extensions(None, None, None, None, None) }
 
-fn zero_Extensions() -> Extensions { Extensions(None, None, None, None, None) }
+private fn zero_Extensions() -> Extensions { Extensions(None, None, None, None, None) }
 
 /// A ApiPassthrough with its required members, the others unset.
-pub fn new_api_passthrough() -> ApiPassthrough { ApiPassthrough(None, None) }
+fn new_api_passthrough() -> ApiPassthrough { ApiPassthrough(None, None) }
 
-fn zero_ApiPassthrough() -> ApiPassthrough { ApiPassthrough(None, None) }
+private fn zero_ApiPassthrough() -> ApiPassthrough { ApiPassthrough(None, None) }
 
 /// A Validity with its required members, the others unset.
-pub fn new_validity(value: i64, type_: String) -> Validity { Validity(value, type_) }
+fn new_validity(value: i64, type_: String) -> Validity { Validity(value, type_) }
 
-fn zero_Validity() -> Validity { Validity(0, String.from("")) }
+private fn zero_Validity() -> Validity { Validity(0, String.from("")) }
 
 /// A IssueCertificateRequest with its required members, the others unset.
-pub fn new_issue_certificate_request(certificate_authority_arn: String, csr: List[u8], signing_algorithm: String, validity: Validity) -> IssueCertificateRequest { IssueCertificateRequest(None, certificate_authority_arn, csr, signing_algorithm, None, validity, None, None, None) }
+fn new_issue_certificate_request(certificate_authority_arn: String, csr: List[u8], signing_algorithm: String, validity: Validity) -> IssueCertificateRequest { IssueCertificateRequest(None, certificate_authority_arn, csr, signing_algorithm, None, validity, None, None, None) }
 
-fn zero_IssueCertificateRequest() -> IssueCertificateRequest { IssueCertificateRequest(None, String.from(""), List.new(), String.from(""), None, zero_Validity(), None, None, None) }
+private fn zero_IssueCertificateRequest() -> IssueCertificateRequest { IssueCertificateRequest(None, String.from(""), List.new(), String.from(""), None, zero_Validity(), None, None, None) }
 
 /// A IssueCertificateResponse with its required members, the others unset.
-pub fn new_issue_certificate_response() -> IssueCertificateResponse { IssueCertificateResponse(None, None, None) }
+fn new_issue_certificate_response() -> IssueCertificateResponse { IssueCertificateResponse(None, None, None) }
 
-fn zero_IssueCertificateResponse() -> IssueCertificateResponse { IssueCertificateResponse(None, None, None) }
+private fn zero_IssueCertificateResponse() -> IssueCertificateResponse { IssueCertificateResponse(None, None, None) }
 
 /// A ListCertificateAuthoritiesRequest with its required members, the others unset.
-pub fn new_list_certificate_authorities_request() -> ListCertificateAuthoritiesRequest { ListCertificateAuthoritiesRequest(None, None, None) }
+fn new_list_certificate_authorities_request() -> ListCertificateAuthoritiesRequest { ListCertificateAuthoritiesRequest(None, None, None) }
 
-fn zero_ListCertificateAuthoritiesRequest() -> ListCertificateAuthoritiesRequest { ListCertificateAuthoritiesRequest(None, None, None) }
+private fn zero_ListCertificateAuthoritiesRequest() -> ListCertificateAuthoritiesRequest { ListCertificateAuthoritiesRequest(None, None, None) }
 
 /// A ListCertificateAuthoritiesResponse with its required members, the others unset.
-pub fn new_list_certificate_authorities_response() -> ListCertificateAuthoritiesResponse { ListCertificateAuthoritiesResponse(None, None) }
+fn new_list_certificate_authorities_response() -> ListCertificateAuthoritiesResponse { ListCertificateAuthoritiesResponse(None, None) }
 
-fn zero_ListCertificateAuthoritiesResponse() -> ListCertificateAuthoritiesResponse { ListCertificateAuthoritiesResponse(None, None) }
+private fn zero_ListCertificateAuthoritiesResponse() -> ListCertificateAuthoritiesResponse { ListCertificateAuthoritiesResponse(None, None) }
 
 /// A ListCertificateAuthorityAssociationsRequest with its required members, the others unset.
-pub fn new_list_certificate_authority_associations_request(certificate_authority_arn: String) -> ListCertificateAuthorityAssociationsRequest { ListCertificateAuthorityAssociationsRequest(None, None, certificate_authority_arn) }
+fn new_list_certificate_authority_associations_request(certificate_authority_arn: String) -> ListCertificateAuthorityAssociationsRequest { ListCertificateAuthorityAssociationsRequest(None, None, certificate_authority_arn) }
 
-fn zero_ListCertificateAuthorityAssociationsRequest() -> ListCertificateAuthorityAssociationsRequest { ListCertificateAuthorityAssociationsRequest(None, None, String.from("")) }
+private fn zero_ListCertificateAuthorityAssociationsRequest() -> ListCertificateAuthorityAssociationsRequest { ListCertificateAuthorityAssociationsRequest(None, None, String.from("")) }
 
 /// A Association with its required members, the others unset.
-pub fn new_association() -> Association { Association(None, None, None) }
+fn new_association() -> Association { Association(None, None, None) }
 
-fn zero_Association() -> Association { Association(None, None, None) }
+private fn zero_Association() -> Association { Association(None, None, None) }
 
 /// A ListCertificateAuthorityAssociationsResponse with its required members, the others unset.
-pub fn new_list_certificate_authority_associations_response() -> ListCertificateAuthorityAssociationsResponse { ListCertificateAuthorityAssociationsResponse(None, None, None) }
+fn new_list_certificate_authority_associations_response() -> ListCertificateAuthorityAssociationsResponse { ListCertificateAuthorityAssociationsResponse(None, None, None) }
 
-fn zero_ListCertificateAuthorityAssociationsResponse() -> ListCertificateAuthorityAssociationsResponse { ListCertificateAuthorityAssociationsResponse(None, None, None) }
+private fn zero_ListCertificateAuthorityAssociationsResponse() -> ListCertificateAuthorityAssociationsResponse { ListCertificateAuthorityAssociationsResponse(None, None, None) }
 
 /// A ListCertificateAuthorityReplicasRequest with its required members, the others unset.
-pub fn new_list_certificate_authority_replicas_request(certificate_authority_arn: String) -> ListCertificateAuthorityReplicasRequest { ListCertificateAuthorityReplicasRequest(None, None, certificate_authority_arn) }
+fn new_list_certificate_authority_replicas_request(certificate_authority_arn: String) -> ListCertificateAuthorityReplicasRequest { ListCertificateAuthorityReplicasRequest(None, None, certificate_authority_arn) }
 
-fn zero_ListCertificateAuthorityReplicasRequest() -> ListCertificateAuthorityReplicasRequest { ListCertificateAuthorityReplicasRequest(None, None, String.from("")) }
+private fn zero_ListCertificateAuthorityReplicasRequest() -> ListCertificateAuthorityReplicasRequest { ListCertificateAuthorityReplicasRequest(None, None, String.from("")) }
 
 /// A ListCertificateAuthorityReplicasResponse with its required members, the others unset.
-pub fn new_list_certificate_authority_replicas_response() -> ListCertificateAuthorityReplicasResponse { ListCertificateAuthorityReplicasResponse(None, None) }
+fn new_list_certificate_authority_replicas_response() -> ListCertificateAuthorityReplicasResponse { ListCertificateAuthorityReplicasResponse(None, None) }
 
-fn zero_ListCertificateAuthorityReplicasResponse() -> ListCertificateAuthorityReplicasResponse { ListCertificateAuthorityReplicasResponse(None, None) }
+private fn zero_ListCertificateAuthorityReplicasResponse() -> ListCertificateAuthorityReplicasResponse { ListCertificateAuthorityReplicasResponse(None, None) }
 
 /// A ListPermissionsRequest with its required members, the others unset.
-pub fn new_list_permissions_request(certificate_authority_arn: String) -> ListPermissionsRequest { ListPermissionsRequest(None, None, certificate_authority_arn) }
+fn new_list_permissions_request(certificate_authority_arn: String) -> ListPermissionsRequest { ListPermissionsRequest(None, None, certificate_authority_arn) }
 
-fn zero_ListPermissionsRequest() -> ListPermissionsRequest { ListPermissionsRequest(None, None, String.from("")) }
+private fn zero_ListPermissionsRequest() -> ListPermissionsRequest { ListPermissionsRequest(None, None, String.from("")) }
 
 /// A Permission with its required members, the others unset.
-pub fn new_permission() -> Permission { Permission(None, None, None, None, None, None) }
+fn new_permission() -> Permission { Permission(None, None, None, None, None, None) }
 
-fn zero_Permission() -> Permission { Permission(None, None, None, None, None, None) }
+private fn zero_Permission() -> Permission { Permission(None, None, None, None, None, None) }
 
 /// A ListPermissionsResponse with its required members, the others unset.
-pub fn new_list_permissions_response() -> ListPermissionsResponse { ListPermissionsResponse(None, None) }
+fn new_list_permissions_response() -> ListPermissionsResponse { ListPermissionsResponse(None, None) }
 
-fn zero_ListPermissionsResponse() -> ListPermissionsResponse { ListPermissionsResponse(None, None) }
+private fn zero_ListPermissionsResponse() -> ListPermissionsResponse { ListPermissionsResponse(None, None) }
 
 /// A ListTagsRequest with its required members, the others unset.
-pub fn new_list_tags_request(certificate_authority_arn: String) -> ListTagsRequest { ListTagsRequest(None, None, certificate_authority_arn) }
+fn new_list_tags_request(certificate_authority_arn: String) -> ListTagsRequest { ListTagsRequest(None, None, certificate_authority_arn) }
 
-fn zero_ListTagsRequest() -> ListTagsRequest { ListTagsRequest(None, None, String.from("")) }
+private fn zero_ListTagsRequest() -> ListTagsRequest { ListTagsRequest(None, None, String.from("")) }
 
 /// A ListTagsResponse with its required members, the others unset.
-pub fn new_list_tags_response() -> ListTagsResponse { ListTagsResponse(None, None) }
+fn new_list_tags_response() -> ListTagsResponse { ListTagsResponse(None, None) }
 
-fn zero_ListTagsResponse() -> ListTagsResponse { ListTagsResponse(None, None) }
+private fn zero_ListTagsResponse() -> ListTagsResponse { ListTagsResponse(None, None) }
 
 /// A PutPolicyRequest with its required members, the others unset.
-pub fn new_put_policy_request(resource_arn: String, policy: String) -> PutPolicyRequest { PutPolicyRequest(resource_arn, policy) }
+fn new_put_policy_request(resource_arn: String, policy: String) -> PutPolicyRequest { PutPolicyRequest(resource_arn, policy) }
 
-fn zero_PutPolicyRequest() -> PutPolicyRequest { PutPolicyRequest(String.from(""), String.from("")) }
+private fn zero_PutPolicyRequest() -> PutPolicyRequest { PutPolicyRequest(String.from(""), String.from("")) }
 
 /// A RestoreCertificateAuthorityRequest with its required members, the others unset.
-pub fn new_restore_certificate_authority_request(certificate_authority_arn: String) -> RestoreCertificateAuthorityRequest { RestoreCertificateAuthorityRequest(certificate_authority_arn) }
+fn new_restore_certificate_authority_request(certificate_authority_arn: String) -> RestoreCertificateAuthorityRequest { RestoreCertificateAuthorityRequest(certificate_authority_arn) }
 
-fn zero_RestoreCertificateAuthorityRequest() -> RestoreCertificateAuthorityRequest { RestoreCertificateAuthorityRequest(String.from("")) }
+private fn zero_RestoreCertificateAuthorityRequest() -> RestoreCertificateAuthorityRequest { RestoreCertificateAuthorityRequest(String.from("")) }
 
 /// A RevokeCertificateRequest with its required members, the others unset.
-pub fn new_revoke_certificate_request(certificate_authority_arn: String, certificate_serial: String, revocation_reason: String) -> RevokeCertificateRequest { RevokeCertificateRequest(certificate_authority_arn, certificate_serial, revocation_reason) }
+fn new_revoke_certificate_request(certificate_authority_arn: String, certificate_serial: String, revocation_reason: String) -> RevokeCertificateRequest { RevokeCertificateRequest(certificate_authority_arn, certificate_serial, revocation_reason) }
 
-fn zero_RevokeCertificateRequest() -> RevokeCertificateRequest { RevokeCertificateRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_RevokeCertificateRequest() -> RevokeCertificateRequest { RevokeCertificateRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A TagCertificateAuthorityRequest with its required members, the others unset.
-pub fn new_tag_certificate_authority_request(certificate_authority_arn: String) -> TagCertificateAuthorityRequest { TagCertificateAuthorityRequest(certificate_authority_arn, List.new()) }
+fn new_tag_certificate_authority_request(certificate_authority_arn: String) -> TagCertificateAuthorityRequest { TagCertificateAuthorityRequest(certificate_authority_arn, List.new()) }
 
-fn zero_TagCertificateAuthorityRequest() -> TagCertificateAuthorityRequest { TagCertificateAuthorityRequest(String.from(""), List.new()) }
+private fn zero_TagCertificateAuthorityRequest() -> TagCertificateAuthorityRequest { TagCertificateAuthorityRequest(String.from(""), List.new()) }
 
 /// A UntagCertificateAuthorityRequest with its required members, the others unset.
-pub fn new_untag_certificate_authority_request(certificate_authority_arn: String) -> UntagCertificateAuthorityRequest { UntagCertificateAuthorityRequest(certificate_authority_arn, List.new()) }
+fn new_untag_certificate_authority_request(certificate_authority_arn: String) -> UntagCertificateAuthorityRequest { UntagCertificateAuthorityRequest(certificate_authority_arn, List.new()) }
 
-fn zero_UntagCertificateAuthorityRequest() -> UntagCertificateAuthorityRequest { UntagCertificateAuthorityRequest(String.from(""), List.new()) }
+private fn zero_UntagCertificateAuthorityRequest() -> UntagCertificateAuthorityRequest { UntagCertificateAuthorityRequest(String.from(""), List.new()) }
 
 /// A UpdateCertificateAuthorityRequest with its required members, the others unset.
-pub fn new_update_certificate_authority_request(certificate_authority_arn: String) -> UpdateCertificateAuthorityRequest { UpdateCertificateAuthorityRequest(certificate_authority_arn, None, None) }
+fn new_update_certificate_authority_request(certificate_authority_arn: String) -> UpdateCertificateAuthorityRequest { UpdateCertificateAuthorityRequest(certificate_authority_arn, None, None) }
 
-fn zero_UpdateCertificateAuthorityRequest() -> UpdateCertificateAuthorityRequest { UpdateCertificateAuthorityRequest(String.from(""), None, None) }
+private fn zero_UpdateCertificateAuthorityRequest() -> UpdateCertificateAuthorityRequest { UpdateCertificateAuthorityRequest(String.from(""), None, None) }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -600,14 +600,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -615,7 +615,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -624,7 +624,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_BatchCreateCertificateAuthorityReplicaRequestEntry(inout w: json.Writer, v: BatchCreateCertificateAuthorityReplicaRequestEntry) {
+private fn js_BatchCreateCertificateAuthorityReplicaRequestEntry(inout w: json.Writer, v: BatchCreateCertificateAuthorityReplicaRequestEntry) {
     w.begin_object()
     w.key(sys.lit("ReplicaRegion"))
     w.string(v.replica_region.bytes())
@@ -640,7 +640,7 @@ fn js_BatchCreateCertificateAuthorityReplicaRequestEntry(inout w: json.Writer, v
     w.end_object()
 }
 
-fn js_CBatchCreateCertificateAuthorityReplicaRequestEntryList(inout w: json.Writer, v: List[BatchCreateCertificateAuthorityReplicaRequestEntry]) {
+private fn js_CBatchCreateCertificateAuthorityReplicaRequestEntryList(inout w: json.Writer, v: List[BatchCreateCertificateAuthorityReplicaRequestEntry]) {
     w.begin_array()
     for x in v {
         js_BatchCreateCertificateAuthorityReplicaRequestEntry(inout w, x)
@@ -648,7 +648,7 @@ fn js_CBatchCreateCertificateAuthorityReplicaRequestEntryList(inout w: json.Writ
     w.end_array()
 }
 
-fn js_BatchCreateCertificateAuthorityReplicaRequest(inout w: json.Writer, v: BatchCreateCertificateAuthorityReplicaRequest) {
+private fn js_BatchCreateCertificateAuthorityReplicaRequest(inout w: json.Writer, v: BatchCreateCertificateAuthorityReplicaRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -657,7 +657,7 @@ fn js_BatchCreateCertificateAuthorityReplicaRequest(inout w: json.Writer, v: Bat
     w.end_object()
 }
 
-fn jd_Replica(d: json.Doc, id: u32) -> Replica {
+private fn jd_Replica(d: json.Doc, id: u32) -> Replica {
     Replica(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Region") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -666,7 +666,7 @@ fn jd_Replica(d: json.Doc, id: u32) -> Replica {
     )
 }
 
-fn jd_CReplicas(d: json.Doc, id: u32) -> List[Replica] {
+private fn jd_CReplicas(d: json.Doc, id: u32) -> List[Replica] {
     let mut out: List[Replica] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -675,7 +675,7 @@ fn jd_CReplicas(d: json.Doc, id: u32) -> List[Replica] {
     out
 }
 
-fn jd_FailedReplica(d: json.Doc, id: u32) -> FailedReplica {
+private fn jd_FailedReplica(d: json.Doc, id: u32) -> FailedReplica {
     FailedReplica(
         match codec.member(d, id, "Region") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "FailureReason") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -683,7 +683,7 @@ fn jd_FailedReplica(d: json.Doc, id: u32) -> FailedReplica {
     )
 }
 
-fn jd_CFailedReplicas(d: json.Doc, id: u32) -> List[FailedReplica] {
+private fn jd_CFailedReplicas(d: json.Doc, id: u32) -> List[FailedReplica] {
     let mut out: List[FailedReplica] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -692,14 +692,14 @@ fn jd_CFailedReplicas(d: json.Doc, id: u32) -> List[FailedReplica] {
     out
 }
 
-fn jd_BatchCreateCertificateAuthorityReplicaResponse(d: json.Doc, id: u32) -> BatchCreateCertificateAuthorityReplicaResponse {
+private fn jd_BatchCreateCertificateAuthorityReplicaResponse(d: json.Doc, id: u32) -> BatchCreateCertificateAuthorityReplicaResponse {
     BatchCreateCertificateAuthorityReplicaResponse(
         match codec.member(d, id, "Successful") { Some(n) => Some(jd_CReplicas(d, n)), None => None },
         match codec.member(d, id, "Failed") { Some(n) => Some(jd_CFailedReplicas(d, n)), None => None }
     )
 }
 
-fn js_CustomAttribute(inout w: json.Writer, v: CustomAttribute) {
+private fn js_CustomAttribute(inout w: json.Writer, v: CustomAttribute) {
     w.begin_object()
     w.key(sys.lit("ObjectIdentifier"))
     w.string(v.object_identifier.bytes())
@@ -708,14 +708,14 @@ fn js_CustomAttribute(inout w: json.Writer, v: CustomAttribute) {
     w.end_object()
 }
 
-fn jd_CustomAttribute(d: json.Doc, id: u32) -> CustomAttribute {
+private fn jd_CustomAttribute(d: json.Doc, id: u32) -> CustomAttribute {
     CustomAttribute(
         match codec.member(d, id, "ObjectIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CCustomAttributeList(inout w: json.Writer, v: List[CustomAttribute]) {
+private fn js_CCustomAttributeList(inout w: json.Writer, v: List[CustomAttribute]) {
     w.begin_array()
     for x in v {
         js_CustomAttribute(inout w, x)
@@ -723,7 +723,7 @@ fn js_CCustomAttributeList(inout w: json.Writer, v: List[CustomAttribute]) {
     w.end_array()
 }
 
-fn jd_CCustomAttributeList(d: json.Doc, id: u32) -> List[CustomAttribute] {
+private fn jd_CCustomAttributeList(d: json.Doc, id: u32) -> List[CustomAttribute] {
     let mut out: List[CustomAttribute] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -732,7 +732,7 @@ fn jd_CCustomAttributeList(d: json.Doc, id: u32) -> List[CustomAttribute] {
     out
 }
 
-fn js_ASN1Subject(inout w: json.Writer, v: ASN1Subject) {
+private fn js_ASN1Subject(inout w: json.Writer, v: ASN1Subject) {
     w.begin_object()
     match v.country {
         Some(x) => {
@@ -842,7 +842,7 @@ fn js_ASN1Subject(inout w: json.Writer, v: ASN1Subject) {
     w.end_object()
 }
 
-fn jd_ASN1Subject(d: json.Doc, id: u32) -> ASN1Subject {
+private fn jd_ASN1Subject(d: json.Doc, id: u32) -> ASN1Subject {
     ASN1Subject(
         match codec.member(d, id, "Country") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Organization") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -862,7 +862,7 @@ fn jd_ASN1Subject(d: json.Doc, id: u32) -> ASN1Subject {
     )
 }
 
-fn js_KeyUsage(inout w: json.Writer, v: KeyUsage) {
+private fn js_KeyUsage(inout w: json.Writer, v: KeyUsage) {
     w.begin_object()
     w.key(sys.lit("DigitalSignature"))
     w.bool(v.digital_signature)
@@ -885,7 +885,7 @@ fn js_KeyUsage(inout w: json.Writer, v: KeyUsage) {
     w.end_object()
 }
 
-fn jd_KeyUsage(d: json.Doc, id: u32) -> KeyUsage {
+private fn jd_KeyUsage(d: json.Doc, id: u32) -> KeyUsage {
     KeyUsage(
         match codec.member(d, id, "DigitalSignature") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "NonRepudiation") { Some(n) => codec.j_bool(d, n), None => false },
@@ -899,7 +899,7 @@ fn jd_KeyUsage(d: json.Doc, id: u32) -> KeyUsage {
     )
 }
 
-fn js_AccessMethod(inout w: json.Writer, v: AccessMethod) {
+private fn js_AccessMethod(inout w: json.Writer, v: AccessMethod) {
     w.begin_object()
     match v.custom_object_identifier {
         Some(x) => {
@@ -918,14 +918,14 @@ fn js_AccessMethod(inout w: json.Writer, v: AccessMethod) {
     w.end_object()
 }
 
-fn jd_AccessMethod(d: json.Doc, id: u32) -> AccessMethod {
+private fn jd_AccessMethod(d: json.Doc, id: u32) -> AccessMethod {
     AccessMethod(
         match codec.member(d, id, "CustomObjectIdentifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "AccessMethodType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_OtherName(inout w: json.Writer, v: OtherName) {
+private fn js_OtherName(inout w: json.Writer, v: OtherName) {
     w.begin_object()
     w.key(sys.lit("TypeId"))
     w.string(v.type_id.bytes())
@@ -934,14 +934,14 @@ fn js_OtherName(inout w: json.Writer, v: OtherName) {
     w.end_object()
 }
 
-fn jd_OtherName(d: json.Doc, id: u32) -> OtherName {
+private fn jd_OtherName(d: json.Doc, id: u32) -> OtherName {
     OtherName(
         match codec.member(d, id, "TypeId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_EdiPartyName(inout w: json.Writer, v: EdiPartyName) {
+private fn js_EdiPartyName(inout w: json.Writer, v: EdiPartyName) {
     w.begin_object()
     w.key(sys.lit("PartyName"))
     w.string(v.party_name.bytes())
@@ -955,14 +955,14 @@ fn js_EdiPartyName(inout w: json.Writer, v: EdiPartyName) {
     w.end_object()
 }
 
-fn jd_EdiPartyName(d: json.Doc, id: u32) -> EdiPartyName {
+private fn jd_EdiPartyName(d: json.Doc, id: u32) -> EdiPartyName {
     EdiPartyName(
         match codec.member(d, id, "PartyName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "NameAssigner") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GeneralName(inout w: json.Writer, v: GeneralName) {
+private fn js_GeneralName(inout w: json.Writer, v: GeneralName) {
     w.begin_object()
     match v.other_name {
         Some(x) => {
@@ -1023,7 +1023,7 @@ fn js_GeneralName(inout w: json.Writer, v: GeneralName) {
     w.end_object()
 }
 
-fn jd_GeneralName(d: json.Doc, id: u32) -> GeneralName {
+private fn jd_GeneralName(d: json.Doc, id: u32) -> GeneralName {
     GeneralName(
         match codec.member(d, id, "OtherName") { Some(n) => Some(jd_OtherName(d, n)), None => None },
         match codec.member(d, id, "Rfc822Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1036,7 +1036,7 @@ fn jd_GeneralName(d: json.Doc, id: u32) -> GeneralName {
     )
 }
 
-fn js_AccessDescription(inout w: json.Writer, v: AccessDescription) {
+private fn js_AccessDescription(inout w: json.Writer, v: AccessDescription) {
     w.begin_object()
     w.key(sys.lit("AccessMethod"))
     js_AccessMethod(inout w, v.access_method)
@@ -1045,14 +1045,14 @@ fn js_AccessDescription(inout w: json.Writer, v: AccessDescription) {
     w.end_object()
 }
 
-fn jd_AccessDescription(d: json.Doc, id: u32) -> AccessDescription {
+private fn jd_AccessDescription(d: json.Doc, id: u32) -> AccessDescription {
     AccessDescription(
         match codec.member(d, id, "AccessMethod") { Some(n) => jd_AccessMethod(d, n), None => zero_AccessMethod() },
         match codec.member(d, id, "AccessLocation") { Some(n) => jd_GeneralName(d, n), None => zero_GeneralName() }
     )
 }
 
-fn js_CAccessDescriptionList(inout w: json.Writer, v: List[AccessDescription]) {
+private fn js_CAccessDescriptionList(inout w: json.Writer, v: List[AccessDescription]) {
     w.begin_array()
     for x in v {
         js_AccessDescription(inout w, x)
@@ -1060,7 +1060,7 @@ fn js_CAccessDescriptionList(inout w: json.Writer, v: List[AccessDescription]) {
     w.end_array()
 }
 
-fn jd_CAccessDescriptionList(d: json.Doc, id: u32) -> List[AccessDescription] {
+private fn jd_CAccessDescriptionList(d: json.Doc, id: u32) -> List[AccessDescription] {
     let mut out: List[AccessDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1069,7 +1069,7 @@ fn jd_CAccessDescriptionList(d: json.Doc, id: u32) -> List[AccessDescription] {
     out
 }
 
-fn js_CsrExtensions(inout w: json.Writer, v: CsrExtensions) {
+private fn js_CsrExtensions(inout w: json.Writer, v: CsrExtensions) {
     w.begin_object()
     match v.key_usage {
         Some(x) => {
@@ -1088,14 +1088,14 @@ fn js_CsrExtensions(inout w: json.Writer, v: CsrExtensions) {
     w.end_object()
 }
 
-fn jd_CsrExtensions(d: json.Doc, id: u32) -> CsrExtensions {
+private fn jd_CsrExtensions(d: json.Doc, id: u32) -> CsrExtensions {
     CsrExtensions(
         match codec.member(d, id, "KeyUsage") { Some(n) => Some(jd_KeyUsage(d, n)), None => None },
         match codec.member(d, id, "SubjectInformationAccess") { Some(n) => Some(jd_CAccessDescriptionList(d, n)), None => None }
     )
 }
 
-fn js_CertificateAuthorityConfiguration(inout w: json.Writer, v: CertificateAuthorityConfiguration) {
+private fn js_CertificateAuthorityConfiguration(inout w: json.Writer, v: CertificateAuthorityConfiguration) {
     w.begin_object()
     w.key(sys.lit("KeyAlgorithm"))
     w.string(v.key_algorithm.bytes())
@@ -1113,7 +1113,7 @@ fn js_CertificateAuthorityConfiguration(inout w: json.Writer, v: CertificateAuth
     w.end_object()
 }
 
-fn jd_CertificateAuthorityConfiguration(d: json.Doc, id: u32) -> CertificateAuthorityConfiguration {
+private fn jd_CertificateAuthorityConfiguration(d: json.Doc, id: u32) -> CertificateAuthorityConfiguration {
     CertificateAuthorityConfiguration(
         match codec.member(d, id, "KeyAlgorithm") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "SigningAlgorithm") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1122,20 +1122,20 @@ fn jd_CertificateAuthorityConfiguration(d: json.Doc, id: u32) -> CertificateAuth
     )
 }
 
-fn js_CrlDistributionPointExtensionConfiguration(inout w: json.Writer, v: CrlDistributionPointExtensionConfiguration) {
+private fn js_CrlDistributionPointExtensionConfiguration(inout w: json.Writer, v: CrlDistributionPointExtensionConfiguration) {
     w.begin_object()
     w.key(sys.lit("OmitExtension"))
     w.bool(v.omit_extension)
     w.end_object()
 }
 
-fn jd_CrlDistributionPointExtensionConfiguration(d: json.Doc, id: u32) -> CrlDistributionPointExtensionConfiguration {
+private fn jd_CrlDistributionPointExtensionConfiguration(d: json.Doc, id: u32) -> CrlDistributionPointExtensionConfiguration {
     CrlDistributionPointExtensionConfiguration(
         match codec.member(d, id, "OmitExtension") { Some(n) => codec.j_bool(d, n), None => false }
     )
 }
 
-fn js_CrlConfiguration(inout w: json.Writer, v: CrlConfiguration) {
+private fn js_CrlConfiguration(inout w: json.Writer, v: CrlConfiguration) {
     w.begin_object()
     w.key(sys.lit("Enabled"))
     w.bool(v.enabled)
@@ -1191,7 +1191,7 @@ fn js_CrlConfiguration(inout w: json.Writer, v: CrlConfiguration) {
     w.end_object()
 }
 
-fn jd_CrlConfiguration(d: json.Doc, id: u32) -> CrlConfiguration {
+private fn jd_CrlConfiguration(d: json.Doc, id: u32) -> CrlConfiguration {
     CrlConfiguration(
         match codec.member(d, id, "Enabled") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "ExpirationInDays") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1204,7 +1204,7 @@ fn jd_CrlConfiguration(d: json.Doc, id: u32) -> CrlConfiguration {
     )
 }
 
-fn js_OcspConfiguration(inout w: json.Writer, v: OcspConfiguration) {
+private fn js_OcspConfiguration(inout w: json.Writer, v: OcspConfiguration) {
     w.begin_object()
     w.key(sys.lit("Enabled"))
     w.bool(v.enabled)
@@ -1218,14 +1218,14 @@ fn js_OcspConfiguration(inout w: json.Writer, v: OcspConfiguration) {
     w.end_object()
 }
 
-fn jd_OcspConfiguration(d: json.Doc, id: u32) -> OcspConfiguration {
+private fn jd_OcspConfiguration(d: json.Doc, id: u32) -> OcspConfiguration {
     OcspConfiguration(
         match codec.member(d, id, "Enabled") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "OcspCustomCname") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_RevocationConfiguration(inout w: json.Writer, v: RevocationConfiguration) {
+private fn js_RevocationConfiguration(inout w: json.Writer, v: RevocationConfiguration) {
     w.begin_object()
     match v.crl_configuration {
         Some(x) => {
@@ -1244,27 +1244,27 @@ fn js_RevocationConfiguration(inout w: json.Writer, v: RevocationConfiguration) 
     w.end_object()
 }
 
-fn jd_RevocationConfiguration(d: json.Doc, id: u32) -> RevocationConfiguration {
+private fn jd_RevocationConfiguration(d: json.Doc, id: u32) -> RevocationConfiguration {
     RevocationConfiguration(
         match codec.member(d, id, "CrlConfiguration") { Some(n) => Some(jd_CrlConfiguration(d, n)), None => None },
         match codec.member(d, id, "OcspConfiguration") { Some(n) => Some(jd_OcspConfiguration(d, n)), None => None }
     )
 }
 
-fn js_ServiceAffiliation(inout w: json.Writer, v: ServiceAffiliation) {
+private fn js_ServiceAffiliation(inout w: json.Writer, v: ServiceAffiliation) {
     w.begin_object()
     w.key(sys.lit("ServiceAffiliationCode"))
     w.string(v.service_affiliation_code.bytes())
     w.end_object()
 }
 
-fn jd_ServiceAffiliation(d: json.Doc, id: u32) -> ServiceAffiliation {
+private fn jd_ServiceAffiliation(d: json.Doc, id: u32) -> ServiceAffiliation {
     ServiceAffiliation(
         match codec.member(d, id, "ServiceAffiliationCode") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CreateCertificateAuthorityRequest(inout w: json.Writer, v: CreateCertificateAuthorityRequest) {
+private fn js_CreateCertificateAuthorityRequest(inout w: json.Writer, v: CreateCertificateAuthorityRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityConfiguration"))
     js_CertificateAuthorityConfiguration(inout w, v.certificate_authority_configuration)
@@ -1315,13 +1315,13 @@ fn js_CreateCertificateAuthorityRequest(inout w: json.Writer, v: CreateCertifica
     w.end_object()
 }
 
-fn jd_CreateCertificateAuthorityResponse(d: json.Doc, id: u32) -> CreateCertificateAuthorityResponse {
+private fn jd_CreateCertificateAuthorityResponse(d: json.Doc, id: u32) -> CreateCertificateAuthorityResponse {
     CreateCertificateAuthorityResponse(
         match codec.member(d, id, "CertificateAuthorityArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CreateCertificateAuthorityAssociationRequest(inout w: json.Writer, v: CreateCertificateAuthorityAssociationRequest) {
+private fn js_CreateCertificateAuthorityAssociationRequest(inout w: json.Writer, v: CreateCertificateAuthorityAssociationRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1330,7 +1330,7 @@ fn js_CreateCertificateAuthorityAssociationRequest(inout w: json.Writer, v: Crea
     w.end_object()
 }
 
-fn js_CreateCertificateAuthorityAuditReportRequest(inout w: json.Writer, v: CreateCertificateAuthorityAuditReportRequest) {
+private fn js_CreateCertificateAuthorityAuditReportRequest(inout w: json.Writer, v: CreateCertificateAuthorityAuditReportRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1341,14 +1341,14 @@ fn js_CreateCertificateAuthorityAuditReportRequest(inout w: json.Writer, v: Crea
     w.end_object()
 }
 
-fn jd_CreateCertificateAuthorityAuditReportResponse(d: json.Doc, id: u32) -> CreateCertificateAuthorityAuditReportResponse {
+private fn jd_CreateCertificateAuthorityAuditReportResponse(d: json.Doc, id: u32) -> CreateCertificateAuthorityAuditReportResponse {
     CreateCertificateAuthorityAuditReportResponse(
         match codec.member(d, id, "AuditReportId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "S3Key") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CreateCertificateAuthorityReplicaRequest(inout w: json.Writer, v: CreateCertificateAuthorityReplicaRequest) {
+private fn js_CreateCertificateAuthorityReplicaRequest(inout w: json.Writer, v: CreateCertificateAuthorityReplicaRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1371,13 +1371,13 @@ fn js_CreateCertificateAuthorityReplicaRequest(inout w: json.Writer, v: CreateCe
     w.end_object()
 }
 
-fn jd_CreateCertificateAuthorityReplicaResponse(d: json.Doc, id: u32) -> CreateCertificateAuthorityReplicaResponse {
+private fn jd_CreateCertificateAuthorityReplicaResponse(d: json.Doc, id: u32) -> CreateCertificateAuthorityReplicaResponse {
     CreateCertificateAuthorityReplicaResponse(
         match codec.member(d, id, "Replica") { Some(n) => Some(jd_Replica(d, n)), None => None }
     )
 }
 
-fn js_CActionList(inout w: json.Writer, v: List[String]) {
+private fn js_CActionList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1385,7 +1385,7 @@ fn js_CActionList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CActionList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CActionList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1394,7 +1394,7 @@ fn jd_CActionList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CreatePermissionRequest(inout w: json.Writer, v: CreatePermissionRequest) {
+private fn js_CreatePermissionRequest(inout w: json.Writer, v: CreatePermissionRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1412,7 +1412,7 @@ fn js_CreatePermissionRequest(inout w: json.Writer, v: CreatePermissionRequest) 
     w.end_object()
 }
 
-fn js_DeleteCertificateAuthorityRequest(inout w: json.Writer, v: DeleteCertificateAuthorityRequest) {
+private fn js_DeleteCertificateAuthorityRequest(inout w: json.Writer, v: DeleteCertificateAuthorityRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1426,7 +1426,7 @@ fn js_DeleteCertificateAuthorityRequest(inout w: json.Writer, v: DeleteCertifica
     w.end_object()
 }
 
-fn js_DeleteCertificateAuthorityAssociationRequest(inout w: json.Writer, v: DeleteCertificateAuthorityAssociationRequest) {
+private fn js_DeleteCertificateAuthorityAssociationRequest(inout w: json.Writer, v: DeleteCertificateAuthorityAssociationRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1435,7 +1435,7 @@ fn js_DeleteCertificateAuthorityAssociationRequest(inout w: json.Writer, v: Dele
     w.end_object()
 }
 
-fn js_DeletePermissionRequest(inout w: json.Writer, v: DeletePermissionRequest) {
+private fn js_DeletePermissionRequest(inout w: json.Writer, v: DeletePermissionRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1451,27 +1451,27 @@ fn js_DeletePermissionRequest(inout w: json.Writer, v: DeletePermissionRequest) 
     w.end_object()
 }
 
-fn js_DeletePolicyRequest(inout w: json.Writer, v: DeletePolicyRequest) {
+private fn js_DeletePolicyRequest(inout w: json.Writer, v: DeletePolicyRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn js_DescribeCertificateAuthorityRequest(inout w: json.Writer, v: DescribeCertificateAuthorityRequest) {
+private fn js_DescribeCertificateAuthorityRequest(inout w: json.Writer, v: DescribeCertificateAuthorityRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
     w.end_object()
 }
 
-fn jd_MultiRegionConfiguration(d: json.Doc, id: u32) -> MultiRegionConfiguration {
+private fn jd_MultiRegionConfiguration(d: json.Doc, id: u32) -> MultiRegionConfiguration {
     MultiRegionConfiguration(
         match codec.member(d, id, "MultiRegionType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CertificateAuthority(d: json.Doc, id: u32) -> CertificateAuthority {
+private fn jd_CertificateAuthority(d: json.Doc, id: u32) -> CertificateAuthority {
     CertificateAuthority(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "OwnerAccount") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1493,13 +1493,13 @@ fn jd_CertificateAuthority(d: json.Doc, id: u32) -> CertificateAuthority {
     )
 }
 
-fn jd_DescribeCertificateAuthorityResponse(d: json.Doc, id: u32) -> DescribeCertificateAuthorityResponse {
+private fn jd_DescribeCertificateAuthorityResponse(d: json.Doc, id: u32) -> DescribeCertificateAuthorityResponse {
     DescribeCertificateAuthorityResponse(
         match codec.member(d, id, "CertificateAuthority") { Some(n) => Some(jd_CertificateAuthority(d, n)), None => None }
     )
 }
 
-fn js_DescribeCertificateAuthorityAuditReportRequest(inout w: json.Writer, v: DescribeCertificateAuthorityAuditReportRequest) {
+private fn js_DescribeCertificateAuthorityAuditReportRequest(inout w: json.Writer, v: DescribeCertificateAuthorityAuditReportRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1508,7 +1508,7 @@ fn js_DescribeCertificateAuthorityAuditReportRequest(inout w: json.Writer, v: De
     w.end_object()
 }
 
-fn jd_DescribeCertificateAuthorityAuditReportResponse(d: json.Doc, id: u32) -> DescribeCertificateAuthorityAuditReportResponse {
+private fn jd_DescribeCertificateAuthorityAuditReportResponse(d: json.Doc, id: u32) -> DescribeCertificateAuthorityAuditReportResponse {
     DescribeCertificateAuthorityAuditReportResponse(
         match codec.member(d, id, "AuditReportStatus") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "S3BucketName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1517,7 +1517,7 @@ fn jd_DescribeCertificateAuthorityAuditReportResponse(d: json.Doc, id: u32) -> D
     )
 }
 
-fn js_GetCertificateRequest(inout w: json.Writer, v: GetCertificateRequest) {
+private fn js_GetCertificateRequest(inout w: json.Writer, v: GetCertificateRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1526,54 +1526,54 @@ fn js_GetCertificateRequest(inout w: json.Writer, v: GetCertificateRequest) {
     w.end_object()
 }
 
-fn jd_GetCertificateResponse(d: json.Doc, id: u32) -> GetCertificateResponse {
+private fn jd_GetCertificateResponse(d: json.Doc, id: u32) -> GetCertificateResponse {
     GetCertificateResponse(
         match codec.member(d, id, "Certificate") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CertificateChain") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetCertificateAuthorityCertificateRequest(inout w: json.Writer, v: GetCertificateAuthorityCertificateRequest) {
+private fn js_GetCertificateAuthorityCertificateRequest(inout w: json.Writer, v: GetCertificateAuthorityCertificateRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
     w.end_object()
 }
 
-fn jd_GetCertificateAuthorityCertificateResponse(d: json.Doc, id: u32) -> GetCertificateAuthorityCertificateResponse {
+private fn jd_GetCertificateAuthorityCertificateResponse(d: json.Doc, id: u32) -> GetCertificateAuthorityCertificateResponse {
     GetCertificateAuthorityCertificateResponse(
         match codec.member(d, id, "Certificate") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CertificateChain") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetCertificateAuthorityCsrRequest(inout w: json.Writer, v: GetCertificateAuthorityCsrRequest) {
+private fn js_GetCertificateAuthorityCsrRequest(inout w: json.Writer, v: GetCertificateAuthorityCsrRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
     w.end_object()
 }
 
-fn jd_GetCertificateAuthorityCsrResponse(d: json.Doc, id: u32) -> GetCertificateAuthorityCsrResponse {
+private fn jd_GetCertificateAuthorityCsrResponse(d: json.Doc, id: u32) -> GetCertificateAuthorityCsrResponse {
     GetCertificateAuthorityCsrResponse(
         match codec.member(d, id, "Csr") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetPolicyRequest(inout w: json.Writer, v: GetPolicyRequest) {
+private fn js_GetPolicyRequest(inout w: json.Writer, v: GetPolicyRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn jd_GetPolicyResponse(d: json.Doc, id: u32) -> GetPolicyResponse {
+private fn jd_GetPolicyResponse(d: json.Doc, id: u32) -> GetPolicyResponse {
     GetPolicyResponse(
         match codec.member(d, id, "Policy") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ImportCertificateAuthorityCertificateRequest(inout w: json.Writer, v: ImportCertificateAuthorityCertificateRequest) {
+private fn js_ImportCertificateAuthorityCertificateRequest(inout w: json.Writer, v: ImportCertificateAuthorityCertificateRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -1589,14 +1589,14 @@ fn js_ImportCertificateAuthorityCertificateRequest(inout w: json.Writer, v: Impo
     w.end_object()
 }
 
-fn js_Qualifier(inout w: json.Writer, v: Qualifier) {
+private fn js_Qualifier(inout w: json.Writer, v: Qualifier) {
     w.begin_object()
     w.key(sys.lit("CpsUri"))
     w.string(v.cps_uri.bytes())
     w.end_object()
 }
 
-fn js_PolicyQualifierInfo(inout w: json.Writer, v: PolicyQualifierInfo) {
+private fn js_PolicyQualifierInfo(inout w: json.Writer, v: PolicyQualifierInfo) {
     w.begin_object()
     w.key(sys.lit("PolicyQualifierId"))
     w.string(v.policy_qualifier_id.bytes())
@@ -1605,7 +1605,7 @@ fn js_PolicyQualifierInfo(inout w: json.Writer, v: PolicyQualifierInfo) {
     w.end_object()
 }
 
-fn js_CPolicyQualifierInfoList(inout w: json.Writer, v: List[PolicyQualifierInfo]) {
+private fn js_CPolicyQualifierInfoList(inout w: json.Writer, v: List[PolicyQualifierInfo]) {
     w.begin_array()
     for x in v {
         js_PolicyQualifierInfo(inout w, x)
@@ -1613,7 +1613,7 @@ fn js_CPolicyQualifierInfoList(inout w: json.Writer, v: List[PolicyQualifierInfo
     w.end_array()
 }
 
-fn js_PolicyInformation(inout w: json.Writer, v: PolicyInformation) {
+private fn js_PolicyInformation(inout w: json.Writer, v: PolicyInformation) {
     w.begin_object()
     w.key(sys.lit("CertPolicyId"))
     w.string(v.cert_policy_id.bytes())
@@ -1627,7 +1627,7 @@ fn js_PolicyInformation(inout w: json.Writer, v: PolicyInformation) {
     w.end_object()
 }
 
-fn js_CCertificatePolicyList(inout w: json.Writer, v: List[PolicyInformation]) {
+private fn js_CCertificatePolicyList(inout w: json.Writer, v: List[PolicyInformation]) {
     w.begin_array()
     for x in v {
         js_PolicyInformation(inout w, x)
@@ -1635,7 +1635,7 @@ fn js_CCertificatePolicyList(inout w: json.Writer, v: List[PolicyInformation]) {
     w.end_array()
 }
 
-fn js_ExtendedKeyUsage(inout w: json.Writer, v: ExtendedKeyUsage) {
+private fn js_ExtendedKeyUsage(inout w: json.Writer, v: ExtendedKeyUsage) {
     w.begin_object()
     match v.extended_key_usage_type {
         Some(x) => {
@@ -1654,7 +1654,7 @@ fn js_ExtendedKeyUsage(inout w: json.Writer, v: ExtendedKeyUsage) {
     w.end_object()
 }
 
-fn js_CExtendedKeyUsageList(inout w: json.Writer, v: List[ExtendedKeyUsage]) {
+private fn js_CExtendedKeyUsageList(inout w: json.Writer, v: List[ExtendedKeyUsage]) {
     w.begin_array()
     for x in v {
         js_ExtendedKeyUsage(inout w, x)
@@ -1662,7 +1662,7 @@ fn js_CExtendedKeyUsageList(inout w: json.Writer, v: List[ExtendedKeyUsage]) {
     w.end_array()
 }
 
-fn js_CGeneralNameList(inout w: json.Writer, v: List[GeneralName]) {
+private fn js_CGeneralNameList(inout w: json.Writer, v: List[GeneralName]) {
     w.begin_array()
     for x in v {
         js_GeneralName(inout w, x)
@@ -1670,7 +1670,7 @@ fn js_CGeneralNameList(inout w: json.Writer, v: List[GeneralName]) {
     w.end_array()
 }
 
-fn js_CustomExtension(inout w: json.Writer, v: CustomExtension) {
+private fn js_CustomExtension(inout w: json.Writer, v: CustomExtension) {
     w.begin_object()
     w.key(sys.lit("ObjectIdentifier"))
     w.string(v.object_identifier.bytes())
@@ -1686,7 +1686,7 @@ fn js_CustomExtension(inout w: json.Writer, v: CustomExtension) {
     w.end_object()
 }
 
-fn js_CCustomExtensionList(inout w: json.Writer, v: List[CustomExtension]) {
+private fn js_CCustomExtensionList(inout w: json.Writer, v: List[CustomExtension]) {
     w.begin_array()
     for x in v {
         js_CustomExtension(inout w, x)
@@ -1694,7 +1694,7 @@ fn js_CCustomExtensionList(inout w: json.Writer, v: List[CustomExtension]) {
     w.end_array()
 }
 
-fn js_Extensions(inout w: json.Writer, v: Extensions) {
+private fn js_Extensions(inout w: json.Writer, v: Extensions) {
     w.begin_object()
     match v.certificate_policies {
         Some(x) => {
@@ -1734,7 +1734,7 @@ fn js_Extensions(inout w: json.Writer, v: Extensions) {
     w.end_object()
 }
 
-fn js_ApiPassthrough(inout w: json.Writer, v: ApiPassthrough) {
+private fn js_ApiPassthrough(inout w: json.Writer, v: ApiPassthrough) {
     w.begin_object()
     match v.extensions {
         Some(x) => {
@@ -1753,7 +1753,7 @@ fn js_ApiPassthrough(inout w: json.Writer, v: ApiPassthrough) {
     w.end_object()
 }
 
-fn js_Validity(inout w: json.Writer, v: Validity) {
+private fn js_Validity(inout w: json.Writer, v: Validity) {
     w.begin_object()
     w.key(sys.lit("Value"))
     w.int(v.value)
@@ -1762,7 +1762,7 @@ fn js_Validity(inout w: json.Writer, v: Validity) {
     w.end_object()
 }
 
-fn js_IssueCertificateRequest(inout w: json.Writer, v: IssueCertificateRequest) {
+private fn js_IssueCertificateRequest(inout w: json.Writer, v: IssueCertificateRequest) {
     w.begin_object()
     match v.api_passthrough {
         Some(x) => {
@@ -1810,7 +1810,7 @@ fn js_IssueCertificateRequest(inout w: json.Writer, v: IssueCertificateRequest) 
     w.end_object()
 }
 
-fn jd_IssueCertificateResponse(d: json.Doc, id: u32) -> IssueCertificateResponse {
+private fn jd_IssueCertificateResponse(d: json.Doc, id: u32) -> IssueCertificateResponse {
     IssueCertificateResponse(
         match codec.member(d, id, "CertificateArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Certificate") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1818,7 +1818,7 @@ fn jd_IssueCertificateResponse(d: json.Doc, id: u32) -> IssueCertificateResponse
     )
 }
 
-fn js_ListCertificateAuthoritiesRequest(inout w: json.Writer, v: ListCertificateAuthoritiesRequest) {
+private fn js_ListCertificateAuthoritiesRequest(inout w: json.Writer, v: ListCertificateAuthoritiesRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -1844,7 +1844,7 @@ fn js_ListCertificateAuthoritiesRequest(inout w: json.Writer, v: ListCertificate
     w.end_object()
 }
 
-fn jd_CCertificateAuthorities(d: json.Doc, id: u32) -> List[CertificateAuthority] {
+private fn jd_CCertificateAuthorities(d: json.Doc, id: u32) -> List[CertificateAuthority] {
     let mut out: List[CertificateAuthority] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1853,14 +1853,14 @@ fn jd_CCertificateAuthorities(d: json.Doc, id: u32) -> List[CertificateAuthority
     out
 }
 
-fn jd_ListCertificateAuthoritiesResponse(d: json.Doc, id: u32) -> ListCertificateAuthoritiesResponse {
+private fn jd_ListCertificateAuthoritiesResponse(d: json.Doc, id: u32) -> ListCertificateAuthoritiesResponse {
     ListCertificateAuthoritiesResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CertificateAuthorities") { Some(n) => Some(jd_CCertificateAuthorities(d, n)), None => None }
     )
 }
 
-fn js_ListCertificateAuthorityAssociationsRequest(inout w: json.Writer, v: ListCertificateAuthorityAssociationsRequest) {
+private fn js_ListCertificateAuthorityAssociationsRequest(inout w: json.Writer, v: ListCertificateAuthorityAssociationsRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -1881,7 +1881,7 @@ fn js_ListCertificateAuthorityAssociationsRequest(inout w: json.Writer, v: ListC
     w.end_object()
 }
 
-fn jd_Association(d: json.Doc, id: u32) -> Association {
+private fn jd_Association(d: json.Doc, id: u32) -> Association {
     Association(
         match codec.member(d, id, "CertificateAuthorityArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "AssociatedResourceArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1889,7 +1889,7 @@ fn jd_Association(d: json.Doc, id: u32) -> Association {
     )
 }
 
-fn jd_CAssociationList(d: json.Doc, id: u32) -> List[Association] {
+private fn jd_CAssociationList(d: json.Doc, id: u32) -> List[Association] {
     let mut out: List[Association] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1898,7 +1898,7 @@ fn jd_CAssociationList(d: json.Doc, id: u32) -> List[Association] {
     out
 }
 
-fn jd_ListCertificateAuthorityAssociationsResponse(d: json.Doc, id: u32) -> ListCertificateAuthorityAssociationsResponse {
+private fn jd_ListCertificateAuthorityAssociationsResponse(d: json.Doc, id: u32) -> ListCertificateAuthorityAssociationsResponse {
     ListCertificateAuthorityAssociationsResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Associations") { Some(n) => Some(jd_CAssociationList(d, n)), None => None },
@@ -1906,7 +1906,7 @@ fn jd_ListCertificateAuthorityAssociationsResponse(d: json.Doc, id: u32) -> List
     )
 }
 
-fn js_ListCertificateAuthorityReplicasRequest(inout w: json.Writer, v: ListCertificateAuthorityReplicasRequest) {
+private fn js_ListCertificateAuthorityReplicasRequest(inout w: json.Writer, v: ListCertificateAuthorityReplicasRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -1927,14 +1927,14 @@ fn js_ListCertificateAuthorityReplicasRequest(inout w: json.Writer, v: ListCerti
     w.end_object()
 }
 
-fn jd_ListCertificateAuthorityReplicasResponse(d: json.Doc, id: u32) -> ListCertificateAuthorityReplicasResponse {
+private fn jd_ListCertificateAuthorityReplicasResponse(d: json.Doc, id: u32) -> ListCertificateAuthorityReplicasResponse {
     ListCertificateAuthorityReplicasResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Replicas") { Some(n) => Some(jd_CReplicas(d, n)), None => None }
     )
 }
 
-fn js_ListPermissionsRequest(inout w: json.Writer, v: ListPermissionsRequest) {
+private fn js_ListPermissionsRequest(inout w: json.Writer, v: ListPermissionsRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -1955,7 +1955,7 @@ fn js_ListPermissionsRequest(inout w: json.Writer, v: ListPermissionsRequest) {
     w.end_object()
 }
 
-fn jd_Permission(d: json.Doc, id: u32) -> Permission {
+private fn jd_Permission(d: json.Doc, id: u32) -> Permission {
     Permission(
         match codec.member(d, id, "CertificateAuthorityArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CreatedAt") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1966,7 +1966,7 @@ fn jd_Permission(d: json.Doc, id: u32) -> Permission {
     )
 }
 
-fn jd_CPermissionList(d: json.Doc, id: u32) -> List[Permission] {
+private fn jd_CPermissionList(d: json.Doc, id: u32) -> List[Permission] {
     let mut out: List[Permission] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1975,14 +1975,14 @@ fn jd_CPermissionList(d: json.Doc, id: u32) -> List[Permission] {
     out
 }
 
-fn jd_ListPermissionsResponse(d: json.Doc, id: u32) -> ListPermissionsResponse {
+private fn jd_ListPermissionsResponse(d: json.Doc, id: u32) -> ListPermissionsResponse {
     ListPermissionsResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Permissions") { Some(n) => Some(jd_CPermissionList(d, n)), None => None }
     )
 }
 
-fn js_ListTagsRequest(inout w: json.Writer, v: ListTagsRequest) {
+private fn js_ListTagsRequest(inout w: json.Writer, v: ListTagsRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -2003,14 +2003,14 @@ fn js_ListTagsRequest(inout w: json.Writer, v: ListTagsRequest) {
     w.end_object()
 }
 
-fn jd_ListTagsResponse(d: json.Doc, id: u32) -> ListTagsResponse {
+private fn jd_ListTagsResponse(d: json.Doc, id: u32) -> ListTagsResponse {
     ListTagsResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn js_PutPolicyRequest(inout w: json.Writer, v: PutPolicyRequest) {
+private fn js_PutPolicyRequest(inout w: json.Writer, v: PutPolicyRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
@@ -2019,14 +2019,14 @@ fn js_PutPolicyRequest(inout w: json.Writer, v: PutPolicyRequest) {
     w.end_object()
 }
 
-fn js_RestoreCertificateAuthorityRequest(inout w: json.Writer, v: RestoreCertificateAuthorityRequest) {
+private fn js_RestoreCertificateAuthorityRequest(inout w: json.Writer, v: RestoreCertificateAuthorityRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
     w.end_object()
 }
 
-fn js_RevokeCertificateRequest(inout w: json.Writer, v: RevokeCertificateRequest) {
+private fn js_RevokeCertificateRequest(inout w: json.Writer, v: RevokeCertificateRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -2037,7 +2037,7 @@ fn js_RevokeCertificateRequest(inout w: json.Writer, v: RevokeCertificateRequest
     w.end_object()
 }
 
-fn js_TagCertificateAuthorityRequest(inout w: json.Writer, v: TagCertificateAuthorityRequest) {
+private fn js_TagCertificateAuthorityRequest(inout w: json.Writer, v: TagCertificateAuthorityRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -2046,7 +2046,7 @@ fn js_TagCertificateAuthorityRequest(inout w: json.Writer, v: TagCertificateAuth
     w.end_object()
 }
 
-fn js_UntagCertificateAuthorityRequest(inout w: json.Writer, v: UntagCertificateAuthorityRequest) {
+private fn js_UntagCertificateAuthorityRequest(inout w: json.Writer, v: UntagCertificateAuthorityRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -2055,7 +2055,7 @@ fn js_UntagCertificateAuthorityRequest(inout w: json.Writer, v: UntagCertificate
     w.end_object()
 }
 
-fn js_UpdateCertificateAuthorityRequest(inout w: json.Writer, v: UpdateCertificateAuthorityRequest) {
+private fn js_UpdateCertificateAuthorityRequest(inout w: json.Writer, v: UpdateCertificateAuthorityRequest) {
     w.begin_object()
     w.key(sys.lit("CertificateAuthorityArn"))
     w.string(v.certificate_authority_arn.bytes())
@@ -2077,7 +2077,7 @@ fn js_UpdateCertificateAuthorityRequest(inout w: json.Writer, v: UpdateCertifica
 }
 
 /// Creates replicas of an ACTIVE multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions.
-pub fn batch_create_certificate_authority_replica(c: Client, input: BatchCreateCertificateAuthorityReplicaRequest) -> Result[BatchCreateCertificateAuthorityReplicaResponse, client.Error] uses net, io, clock, threads, fs {
+fn batch_create_certificate_authority_replica(c: Client, input: BatchCreateCertificateAuthorityReplicaRequest) -> Result[BatchCreateCertificateAuthorityReplicaResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BatchCreateCertificateAuthorityReplica")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.BatchCreateCertificateAuthorityReplica"))
@@ -2093,7 +2093,7 @@ pub fn batch_create_certificate_authority_replica(c: Client, input: BatchCreateC
 }
 
 /// Creates a root or subordinate private certificate authority (CA).
-pub fn create_certificate_authority(c: Client, input: CreateCertificateAuthorityRequest) -> Result[CreateCertificateAuthorityResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_certificate_authority(c: Client, input: CreateCertificateAuthorityRequest) -> Result[CreateCertificateAuthorityResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCertificateAuthority")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.CreateCertificateAuthority"))
@@ -2109,7 +2109,7 @@ pub fn create_certificate_authority(c: Client, input: CreateCertificateAuthority
 }
 
 /// Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates...
-pub fn create_certificate_authority_association(c: Client, input: CreateCertificateAuthorityAssociationRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn create_certificate_authority_association(c: Client, input: CreateCertificateAuthorityAssociationRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCertificateAuthorityAssociation")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.CreateCertificateAuthorityAssociation"))
@@ -2122,7 +2122,7 @@ pub fn create_certificate_authority_association(c: Client, input: CreateCertific
 }
 
 /// Creates an audit report that lists every time that your CA private key is used to issue a certificate.
-pub fn create_certificate_authority_audit_report(c: Client, input: CreateCertificateAuthorityAuditReportRequest) -> Result[CreateCertificateAuthorityAuditReportResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_certificate_authority_audit_report(c: Client, input: CreateCertificateAuthorityAuditReportRequest) -> Result[CreateCertificateAuthorityAuditReportResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCertificateAuthorityAuditReport")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.CreateCertificateAuthorityAuditReport"))
@@ -2138,7 +2138,7 @@ pub fn create_certificate_authority_audit_report(c: Client, input: CreateCertifi
 }
 
 /// Creates a replica of an ACTIVE multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify.
-pub fn create_certificate_authority_replica(c: Client, input: CreateCertificateAuthorityReplicaRequest) -> Result[CreateCertificateAuthorityReplicaResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_certificate_authority_replica(c: Client, input: CreateCertificateAuthorityReplicaRequest) -> Result[CreateCertificateAuthorityReplicaResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCertificateAuthorityReplica")
     let mut input = input.copy()
     if input.idempotency_token.is_none() { input.idempotency_token = Some(client.token()) }
@@ -2156,7 +2156,7 @@ pub fn create_certificate_authority_replica(c: Client, input: CreateCertificateA
 }
 
 /// Grants one or more permissions on a private CA to the Certificate Manager (ACM) service principal (acm.amazonaws.com).
-pub fn create_permission(c: Client, input: CreatePermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn create_permission(c: Client, input: CreatePermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreatePermission")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.CreatePermission"))
@@ -2169,7 +2169,7 @@ pub fn create_permission(c: Client, input: CreatePermissionRequest) -> Result[()
 }
 
 /// Deletes a private certificate authority (CA).
-pub fn delete_certificate_authority(c: Client, input: DeleteCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_certificate_authority(c: Client, input: DeleteCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteCertificateAuthority")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.DeleteCertificateAuthority"))
@@ -2182,7 +2182,7 @@ pub fn delete_certificate_authority(c: Client, input: DeleteCertificateAuthority
 }
 
 /// Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA).
-pub fn delete_certificate_authority_association(c: Client, input: DeleteCertificateAuthorityAssociationRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_certificate_authority_association(c: Client, input: DeleteCertificateAuthorityAssociationRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteCertificateAuthorityAssociation")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.DeleteCertificateAuthorityAssociation"))
@@ -2195,7 +2195,7 @@ pub fn delete_certificate_authority_association(c: Client, input: DeleteCertific
 }
 
 /// Revokes permissions on a private CA granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com).
-pub fn delete_permission(c: Client, input: DeletePermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_permission(c: Client, input: DeletePermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePermission")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.DeletePermission"))
@@ -2208,7 +2208,7 @@ pub fn delete_permission(c: Client, input: DeletePermissionRequest) -> Result[()
 }
 
 /// Deletes the resource-based policy attached to a private CA.
-pub fn delete_policy(c: Client, input: DeletePolicyRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_policy(c: Client, input: DeletePolicyRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePolicy")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.DeletePolicy"))
@@ -2221,7 +2221,7 @@ pub fn delete_policy(c: Client, input: DeletePolicyRequest) -> Result[(), client
 }
 
 /// Lists information about your private certificate authority (CA) or one that has been shared with you.
-pub fn describe_certificate_authority(c: Client, input: DescribeCertificateAuthorityRequest) -> Result[DescribeCertificateAuthorityResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_certificate_authority(c: Client, input: DescribeCertificateAuthorityRequest) -> Result[DescribeCertificateAuthorityResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeCertificateAuthority")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.DescribeCertificateAuthority"))
@@ -2237,7 +2237,7 @@ pub fn describe_certificate_authority(c: Client, input: DescribeCertificateAutho
 }
 
 /// Lists information about a specific audit report created by calling the CreateCertificateAuthorityAuditReport action.
-pub fn describe_certificate_authority_audit_report(c: Client, input: DescribeCertificateAuthorityAuditReportRequest) -> Result[DescribeCertificateAuthorityAuditReportResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_certificate_authority_audit_report(c: Client, input: DescribeCertificateAuthorityAuditReportRequest) -> Result[DescribeCertificateAuthorityAuditReportResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeCertificateAuthorityAuditReport")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.DescribeCertificateAuthorityAuditReport"))
@@ -2253,7 +2253,7 @@ pub fn describe_certificate_authority_audit_report(c: Client, input: DescribeCer
 }
 
 /// Retrieves a certificate from your private CA or one that has been shared with you.
-pub fn get_certificate(c: Client, input: GetCertificateRequest) -> Result[GetCertificateResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_certificate(c: Client, input: GetCertificateRequest) -> Result[GetCertificateResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCertificate")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.GetCertificate"))
@@ -2269,7 +2269,7 @@ pub fn get_certificate(c: Client, input: GetCertificateRequest) -> Result[GetCer
 }
 
 /// Retrieves the certificate and certificate chain for your private certificate authority (CA) or one that has been shared with you.
-pub fn get_certificate_authority_certificate(c: Client, input: GetCertificateAuthorityCertificateRequest) -> Result[GetCertificateAuthorityCertificateResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_certificate_authority_certificate(c: Client, input: GetCertificateAuthorityCertificateRequest) -> Result[GetCertificateAuthorityCertificateResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCertificateAuthorityCertificate")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.GetCertificateAuthorityCertificate"))
@@ -2285,7 +2285,7 @@ pub fn get_certificate_authority_certificate(c: Client, input: GetCertificateAut
 }
 
 /// Retrieves the certificate signing request (CSR) for your private certificate authority (CA).
-pub fn get_certificate_authority_csr(c: Client, input: GetCertificateAuthorityCsrRequest) -> Result[GetCertificateAuthorityCsrResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_certificate_authority_csr(c: Client, input: GetCertificateAuthorityCsrRequest) -> Result[GetCertificateAuthorityCsrResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCertificateAuthorityCsr")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.GetCertificateAuthorityCsr"))
@@ -2301,7 +2301,7 @@ pub fn get_certificate_authority_csr(c: Client, input: GetCertificateAuthorityCs
 }
 
 /// Retrieves the resource-based policy attached to a private CA.
-pub fn get_policy(c: Client, input: GetPolicyRequest) -> Result[GetPolicyResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_policy(c: Client, input: GetPolicyRequest) -> Result[GetPolicyResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPolicy")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.GetPolicy"))
@@ -2317,7 +2317,7 @@ pub fn get_policy(c: Client, input: GetPolicyRequest) -> Result[GetPolicyRespons
 }
 
 /// Imports a signed private CA certificate into Amazon Web Services Private CA.
-pub fn import_certificate_authority_certificate(c: Client, input: ImportCertificateAuthorityCertificateRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn import_certificate_authority_certificate(c: Client, input: ImportCertificateAuthorityCertificateRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ImportCertificateAuthorityCertificate")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.ImportCertificateAuthorityCertificate"))
@@ -2330,7 +2330,7 @@ pub fn import_certificate_authority_certificate(c: Client, input: ImportCertific
 }
 
 /// Uses your private certificate authority (CA), or one that has been shared with you, to issue a client certificate.
-pub fn issue_certificate(c: Client, input: IssueCertificateRequest) -> Result[IssueCertificateResponse, client.Error] uses net, io, clock, threads, fs {
+fn issue_certificate(c: Client, input: IssueCertificateRequest) -> Result[IssueCertificateResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("IssueCertificate")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.IssueCertificate"))
@@ -2346,7 +2346,7 @@ pub fn issue_certificate(c: Client, input: IssueCertificateRequest) -> Result[Is
 }
 
 /// Lists the private certificate authorities that you created by using the CreateCertificateAuthority action.
-pub fn list_certificate_authorities(c: Client, input: ListCertificateAuthoritiesRequest) -> Result[ListCertificateAuthoritiesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_certificate_authorities(c: Client, input: ListCertificateAuthoritiesRequest) -> Result[ListCertificateAuthoritiesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCertificateAuthorities")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.ListCertificateAuthorities"))
@@ -2362,7 +2362,7 @@ pub fn list_certificate_authorities(c: Client, input: ListCertificateAuthorities
 }
 
 /// Every page of `list_certificate_authorities`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_certificate_authorities_pages(c: Client, input: ListCertificateAuthoritiesRequest, max_pages: usize) -> Result[List[ListCertificateAuthoritiesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_certificate_authorities_pages(c: Client, input: ListCertificateAuthoritiesRequest, max_pages: usize) -> Result[List[ListCertificateAuthoritiesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCertificateAuthoritiesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2385,7 +2385,7 @@ pub fn list_certificate_authorities_pages(c: Client, input: ListCertificateAutho
 }
 
 /// Lists the resource associations for a service-affiliated private certificate authority (CA).
-pub fn list_certificate_authority_associations(c: Client, input: ListCertificateAuthorityAssociationsRequest) -> Result[ListCertificateAuthorityAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_certificate_authority_associations(c: Client, input: ListCertificateAuthorityAssociationsRequest) -> Result[ListCertificateAuthorityAssociationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCertificateAuthorityAssociations")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.ListCertificateAuthorityAssociations"))
@@ -2401,7 +2401,7 @@ pub fn list_certificate_authority_associations(c: Client, input: ListCertificate
 }
 
 /// Every page of `list_certificate_authority_associations`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_certificate_authority_associations_pages(c: Client, input: ListCertificateAuthorityAssociationsRequest, max_pages: usize) -> Result[List[ListCertificateAuthorityAssociationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_certificate_authority_associations_pages(c: Client, input: ListCertificateAuthorityAssociationsRequest, max_pages: usize) -> Result[List[ListCertificateAuthorityAssociationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCertificateAuthorityAssociationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2424,7 +2424,7 @@ pub fn list_certificate_authority_associations_pages(c: Client, input: ListCerti
 }
 
 /// Lists the replicas of a multi-Region private certificate authority (CA).
-pub fn list_certificate_authority_replicas(c: Client, input: ListCertificateAuthorityReplicasRequest) -> Result[ListCertificateAuthorityReplicasResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_certificate_authority_replicas(c: Client, input: ListCertificateAuthorityReplicasRequest) -> Result[ListCertificateAuthorityReplicasResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCertificateAuthorityReplicas")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.ListCertificateAuthorityReplicas"))
@@ -2440,7 +2440,7 @@ pub fn list_certificate_authority_replicas(c: Client, input: ListCertificateAuth
 }
 
 /// Every page of `list_certificate_authority_replicas`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_certificate_authority_replicas_pages(c: Client, input: ListCertificateAuthorityReplicasRequest, max_pages: usize) -> Result[List[ListCertificateAuthorityReplicasResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_certificate_authority_replicas_pages(c: Client, input: ListCertificateAuthorityReplicasRequest, max_pages: usize) -> Result[List[ListCertificateAuthorityReplicasResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCertificateAuthorityReplicasResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2463,7 +2463,7 @@ pub fn list_certificate_authority_replicas_pages(c: Client, input: ListCertifica
 }
 
 /// List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com).
-pub fn list_permissions(c: Client, input: ListPermissionsRequest) -> Result[ListPermissionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_permissions(c: Client, input: ListPermissionsRequest) -> Result[ListPermissionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPermissions")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.ListPermissions"))
@@ -2479,7 +2479,7 @@ pub fn list_permissions(c: Client, input: ListPermissionsRequest) -> Result[List
 }
 
 /// Every page of `list_permissions`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_permissions_pages(c: Client, input: ListPermissionsRequest, max_pages: usize) -> Result[List[ListPermissionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_permissions_pages(c: Client, input: ListPermissionsRequest, max_pages: usize) -> Result[List[ListPermissionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPermissionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2502,7 +2502,7 @@ pub fn list_permissions_pages(c: Client, input: ListPermissionsRequest, max_page
 }
 
 /// Lists the tags, if any, that are associated with your private CA or one that has been shared with you.
-pub fn list_tags(c: Client, input: ListTagsRequest) -> Result[ListTagsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags(c: Client, input: ListTagsRequest) -> Result[ListTagsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTags")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.ListTags"))
@@ -2518,7 +2518,7 @@ pub fn list_tags(c: Client, input: ListTagsRequest) -> Result[ListTagsResponse, 
 }
 
 /// Every page of `list_tags`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_tags_pages(c: Client, input: ListTagsRequest, max_pages: usize) -> Result[List[ListTagsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_tags_pages(c: Client, input: ListTagsRequest, max_pages: usize) -> Result[List[ListTagsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTagsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2541,7 +2541,7 @@ pub fn list_tags_pages(c: Client, input: ListTagsRequest, max_pages: usize) -> R
 }
 
 /// Attaches a resource-based policy to a private CA.
-pub fn put_policy(c: Client, input: PutPolicyRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn put_policy(c: Client, input: PutPolicyRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutPolicy")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.PutPolicy"))
@@ -2554,7 +2554,7 @@ pub fn put_policy(c: Client, input: PutPolicyRequest) -> Result[(), client.Error
 }
 
 /// Restores a certificate authority (CA) that is in the DELETED state.
-pub fn restore_certificate_authority(c: Client, input: RestoreCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn restore_certificate_authority(c: Client, input: RestoreCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RestoreCertificateAuthority")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.RestoreCertificateAuthority"))
@@ -2567,7 +2567,7 @@ pub fn restore_certificate_authority(c: Client, input: RestoreCertificateAuthori
 }
 
 /// Revokes a certificate that was issued inside Amazon Web Services Private CA.
-pub fn revoke_certificate(c: Client, input: RevokeCertificateRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn revoke_certificate(c: Client, input: RevokeCertificateRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RevokeCertificate")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.RevokeCertificate"))
@@ -2580,7 +2580,7 @@ pub fn revoke_certificate(c: Client, input: RevokeCertificateRequest) -> Result[
 }
 
 /// Adds one or more tags to your private CA.
-pub fn tag_certificate_authority(c: Client, input: TagCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_certificate_authority(c: Client, input: TagCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagCertificateAuthority")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.TagCertificateAuthority"))
@@ -2593,7 +2593,7 @@ pub fn tag_certificate_authority(c: Client, input: TagCertificateAuthorityReques
 }
 
 /// Remove one or more tags from your private CA.
-pub fn untag_certificate_authority(c: Client, input: UntagCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_certificate_authority(c: Client, input: UntagCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagCertificateAuthority")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.UntagCertificateAuthority"))
@@ -2606,7 +2606,7 @@ pub fn untag_certificate_authority(c: Client, input: UntagCertificateAuthorityRe
 }
 
 /// Updates the status or configuration of a private certificate authority (CA).
-pub fn update_certificate_authority(c: Client, input: UpdateCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn update_certificate_authority(c: Client, input: UpdateCertificateAuthorityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateCertificateAuthority")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("ACMPrivateCA.UpdateCertificateAuthority"))
@@ -2618,16 +2618,16 @@ pub fn update_certificate_authority(c: Client, input: UpdateCertificateAuthority
     Ok(())
 }
 
-fn wp0(v: DescribeCertificateAuthorityAuditReportResponse) -> Option[String] {
+private fn wp0(v: DescribeCertificateAuthorityAuditReportResponse) -> Option[String] {
     v.audit_report_status.copy()
 }
 
-fn wp1(v: DescribeCertificateAuthorityAuditReportResponse) -> Option[String] {
+private fn wp1(v: DescribeCertificateAuthorityAuditReportResponse) -> Option[String] {
     v.audit_report_status.copy()
 }
 
 /// Wait until a Audit Report is created Polls `describe_certificate_authority_audit_report` (3 to 180 s apart) for at most `max_wait_secs`.
-pub fn wait_audit_report_created(c: Client, input: DescribeCertificateAuthorityAuditReportRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_audit_report_created(c: Client, input: DescribeCertificateAuthorityAuditReportRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -2664,7 +2664,7 @@ pub fn wait_audit_report_created(c: Client, input: DescribeCertificateAuthorityA
 }
 
 /// Wait until a certificate is issued Polls `get_certificate` (1 to 60 s apart) for at most `max_wait_secs`.
-pub fn wait_certificate_issued(c: Client, input: GetCertificateRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_certificate_issued(c: Client, input: GetCertificateRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -2701,7 +2701,7 @@ pub fn wait_certificate_issued(c: Client, input: GetCertificateRequest, max_wait
 }
 
 /// Wait until a Certificate Authority CSR is created Polls `get_certificate_authority_csr` (3 to 180 s apart) for at most `max_wait_secs`.
-pub fn wait_certificate_authority_csr_created(c: Client, input: GetCertificateAuthorityCsrRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_certificate_authority_csr_created(c: Client, input: GetCertificateAuthorityCsrRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -2737,4 +2737,4 @@ pub fn wait_certificate_authority_csr_created(c: Client, input: GetCertificateAu
     Err(client.Waiter(String.from("unreachable")))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://acm-pca-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://acm-pca.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://acm-pca-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://acm-pca.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://acm-pca.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://acm-pca-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://acm-pca.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://acm-pca-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://acm-pca.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://acm-pca.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

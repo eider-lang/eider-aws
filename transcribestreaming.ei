@@ -17,476 +17,476 @@ import smithy.eventstream
 import aws.streaming
 
 /// A Transcribe Streaming client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Transcribe Streaming"), String.from("transcribe"), client.RestJson1, String.from("2017-10-26"), rules, String.from("Transcribe"), false)))
 }
 
-pub type GetMedicalScribeStreamRequest = { session_id: String }
+type GetMedicalScribeStreamRequest = { session_id: String }
 
 /// Makes it possible to specify which speaker is on which channel.
-pub type MedicalScribeChannelDefinition = { channel_id: i32, participant_role: String }
+type MedicalScribeChannelDefinition = { channel_id: i32, participant_role: String }
 
 /// Contains encryption related settings to be used for data encryption with Key Management Service, including KmsEncryptionContext and KmsKeyId.
-pub type MedicalScribeEncryptionSettings = { kms_encryption_context: Option[Map[String, String]], kms_key_id: String }
+type MedicalScribeEncryptionSettings = { kms_encryption_context: Option[Map[String, String]], kms_key_id: String }
 
 /// The output configuration for aggregated transcript and clinical note generation.
-pub type ClinicalNoteGenerationSettings = { output_bucket_name: String, note_template: Option[String] }
+type ClinicalNoteGenerationSettings = { output_bucket_name: String, note_template: Option[String] }
 
 /// The settings for post-stream analytics.
-pub type MedicalScribePostStreamAnalyticsSettings = { clinical_note_generation_settings: ClinicalNoteGenerationSettings }
+type MedicalScribePostStreamAnalyticsSettings = { clinical_note_generation_settings: ClinicalNoteGenerationSettings }
 
 /// The details for clinical note generation, including status, and output locations for clinical note and aggregated transcript if the analytics completed, or failure reason if the analytics failed.
-pub type ClinicalNoteGenerationResult = { clinical_note_output_location: Option[String], transcript_output_location: Option[String], status: Option[String], failure_reason: Option[String] }
+type ClinicalNoteGenerationResult = { clinical_note_output_location: Option[String], transcript_output_location: Option[String], status: Option[String], failure_reason: Option[String] }
 
 /// Contains details for the result of post-stream analytics.
-pub type MedicalScribePostStreamAnalyticsResult = { clinical_note_generation_result: Option[ClinicalNoteGenerationResult] }
+type MedicalScribePostStreamAnalyticsResult = { clinical_note_generation_result: Option[ClinicalNoteGenerationResult] }
 
 /// Contains details about a Amazon Web Services HealthScribe streaming session.
-pub type MedicalScribeStreamDetails = { session_id: Option[String], stream_created_at: Option[time.Timestamp], stream_ended_at: Option[time.Timestamp], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], vocabulary_name: Option[String], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], resource_access_role_arn: Option[String], channel_definitions: Option[List[MedicalScribeChannelDefinition]], encryption_settings: Option[MedicalScribeEncryptionSettings], stream_status: Option[String], post_stream_analytics_settings: Option[MedicalScribePostStreamAnalyticsSettings], post_stream_analytics_result: Option[MedicalScribePostStreamAnalyticsResult], medical_scribe_context_provided: Option[bool] }
+type MedicalScribeStreamDetails = { session_id: Option[String], stream_created_at: Option[time.Timestamp], stream_ended_at: Option[time.Timestamp], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], vocabulary_name: Option[String], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], resource_access_role_arn: Option[String], channel_definitions: Option[List[MedicalScribeChannelDefinition]], encryption_settings: Option[MedicalScribeEncryptionSettings], stream_status: Option[String], post_stream_analytics_settings: Option[MedicalScribePostStreamAnalyticsSettings], post_stream_analytics_result: Option[MedicalScribePostStreamAnalyticsResult], medical_scribe_context_provided: Option[bool] }
 
-pub type GetMedicalScribeStreamResponse = { medical_scribe_stream_details: Option[MedicalScribeStreamDetails] }
+type GetMedicalScribeStreamResponse = { medical_scribe_stream_details: Option[MedicalScribeStreamDetails] }
 
 /// A wrapper for your audio chunks.
-pub type AudioEvent = { audio_chunk: Option[List[u8]] }
+type AudioEvent = { audio_chunk: Option[List[u8]] }
 
 /// Makes it possible to specify which speaker is on which audio channel.
-pub type ChannelDefinition = { channel_id: i32, participant_role: String }
+type ChannelDefinition = { channel_id: i32, participant_role: String }
 
 /// Allows you to specify additional settings for your Call Analytics post-call request, including output locations for your redacted transcript, which IAM role to use, and which encryption key to use.
-pub type PostCallAnalyticsSettings = { output_location: String, data_access_role_arn: String, content_redaction_output: Option[String], output_encryption_kms_key_id: Option[String] }
+type PostCallAnalyticsSettings = { output_location: String, data_access_role_arn: String, content_redaction_output: Option[String], output_encryption_kms_key_id: Option[String] }
 
 /// Allows you to set audio channel definitions and post-call analytics settings.
-pub type ConfigurationEvent = { channel_definitions: Option[List[ChannelDefinition]], post_call_analytics_settings: Option[PostCallAnalyticsSettings] }
+type ConfigurationEvent = { channel_definitions: Option[List[ChannelDefinition]], post_call_analytics_settings: Option[PostCallAnalyticsSettings] }
 
 /// An encoded stream of audio blobs.
-pub type AudioStream = | AudioStream_AudioEvent(v: AudioEvent) | AudioStream_ConfigurationEvent(v: ConfigurationEvent) | AudioStream_Unknown(name: String)
+type AudioStream = | AudioStream_AudioEvent(v: AudioEvent) | AudioStream_ConfigurationEvent(v: ConfigurationEvent) | AudioStream_Unknown(name: String)
 
-pub type StartCallAnalyticsStreamTranscriptionRequest = { language_code: Option[String], media_sample_rate_hertz: i32, media_encoding: String, vocabulary_name: Option[String], session_id: Option[String], audio_stream: List[AudioStream], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], language_model_name: Option[String], identify_language: Option[bool], language_options: Option[String], preferred_language: Option[String], vocabulary_names: Option[String], vocabulary_filter_names: Option[String], enable_partial_results_stabilization: Option[bool], partial_results_stability: Option[String], content_identification_type: Option[String], content_redaction_type: Option[String], pii_entity_types: Option[String] }
+type StartCallAnalyticsStreamTranscriptionRequest = { language_code: Option[String], media_sample_rate_hertz: i32, media_encoding: String, vocabulary_name: Option[String], session_id: Option[String], audio_stream: List[AudioStream], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], language_model_name: Option[String], identify_language: Option[bool], language_options: Option[String], preferred_language: Option[String], vocabulary_names: Option[String], vocabulary_filter_names: Option[String], enable_partial_results_stabilization: Option[bool], partial_results_stability: Option[String], content_identification_type: Option[String], content_redaction_type: Option[String], pii_entity_types: Option[String] }
 
 /// A word, phrase, or punctuation mark in your Call Analytics transcription output, along with various associated attributes, such as confidence score, type, and start and end times.
-pub type CallAnalyticsItem = { begin_offset_millis: Option[i64], end_offset_millis: Option[i64], type_: Option[String], content: Option[String], confidence: Option[f64], vocabulary_filter_match: bool, stable: Option[bool] }
+type CallAnalyticsItem = { begin_offset_millis: Option[i64], end_offset_millis: Option[i64], type_: Option[String], content: Option[String], confidence: Option[f64], vocabulary_filter_match: bool, stable: Option[bool] }
 
 /// Contains entities identified as personally identifiable information (PII) in your transcription output, along with various associated attributes.
-pub type CallAnalyticsEntity = { begin_offset_millis: Option[i64], end_offset_millis: Option[i64], category: Option[String], type_: Option[String], content: Option[String], confidence: Option[f64] }
+type CallAnalyticsEntity = { begin_offset_millis: Option[i64], end_offset_millis: Option[i64], category: Option[String], type_: Option[String], content: Option[String], confidence: Option[f64] }
 
 /// Provides the location, using character count, in your transcript where a match is identified.
-pub type CharacterOffsets = { begin: Option[i32], end: Option[i32] }
+type CharacterOffsets = { begin: Option[i32], end: Option[i32] }
 
 /// Lists the issues that were identified in your audio segment.
-pub type IssueDetected = { character_offsets: Option[CharacterOffsets] }
+type IssueDetected = { character_offsets: Option[CharacterOffsets] }
 
 /// The language code that represents the language identified in your audio, including the associated confidence score.
-pub type CallAnalyticsLanguageWithScore = { language_code: Option[String], score: f64 }
+type CallAnalyticsLanguageWithScore = { language_code: Option[String], score: f64 }
 
 /// Contains set of transcription results from one or more audio segments, along with additional information about the parameters included in your request.
-pub type UtteranceEvent = { utterance_id: Option[String], is_partial: bool, participant_role: Option[String], begin_offset_millis: Option[i64], end_offset_millis: Option[i64], transcript: Option[String], items: Option[List[CallAnalyticsItem]], entities: Option[List[CallAnalyticsEntity]], sentiment: Option[String], issues_detected: Option[List[IssueDetected]], language_code: Option[String], language_identification: Option[List[CallAnalyticsLanguageWithScore]] }
+type UtteranceEvent = { utterance_id: Option[String], is_partial: bool, participant_role: Option[String], begin_offset_millis: Option[i64], end_offset_millis: Option[i64], transcript: Option[String], items: Option[List[CallAnalyticsItem]], entities: Option[List[CallAnalyticsEntity]], sentiment: Option[String], issues_detected: Option[List[IssueDetected]], language_code: Option[String], language_identification: Option[List[CallAnalyticsLanguageWithScore]] }
 
 /// Contains the timestamp range (start time through end time) of a matched category.
-pub type TimestampRange = { begin_offset_millis: Option[i64], end_offset_millis: Option[i64] }
+type TimestampRange = { begin_offset_millis: Option[i64], end_offset_millis: Option[i64] }
 
 /// Contains the timestamps of matched categories.
-pub type PointsOfInterest = { timestamp_ranges: Option[List[TimestampRange]] }
+type PointsOfInterest = { timestamp_ranges: Option[List[TimestampRange]] }
 
 /// Provides information on any TranscriptFilterType categories that matched your transcription output.
-pub type CategoryEvent = { matched_categories: Option[List[String]], matched_details: Option[Map[String, PointsOfInterest]] }
+type CategoryEvent = { matched_categories: Option[List[String]], matched_details: Option[Map[String, PointsOfInterest]] }
 
 /// One or more arguments to the StartStreamTranscription, StartMedicalStreamTranscription, or StartCallAnalyticsStreamTranscription operation was not valid.
-pub type BadRequestException = { message: Option[String] }
+type BadRequestException = { message: Option[String] }
 
 /// Your client has exceeded one of the Amazon Transcribe limits, typically the concurrent stream service quota.
-pub type LimitExceededException = { message: Option[String] }
+type LimitExceededException = { message: Option[String] }
 
 /// A problem occurred while processing the audio.
-pub type InternalFailureException = { message: Option[String] }
+type InternalFailureException = { message: Option[String] }
 
 /// A new stream started with the same session ID.
-pub type ConflictException = { message: Option[String] }
+type ConflictException = { message: Option[String] }
 
 /// The service is currently unavailable.
-pub type ServiceUnavailableException = { message: Option[String] }
+type ServiceUnavailableException = { message: Option[String] }
 
 /// Contains detailed information about your real-time Call Analytics session.
-pub type CallAnalyticsTranscriptResultStream = | CallAnalyticsTranscriptResultStream_UtteranceEvent(v: UtteranceEvent) | CallAnalyticsTranscriptResultStream_CategoryEvent(v: CategoryEvent) | CallAnalyticsTranscriptResultStream_BadRequestException(v: BadRequestException) | CallAnalyticsTranscriptResultStream_LimitExceededException(v: LimitExceededException) | CallAnalyticsTranscriptResultStream_InternalFailureException(v: InternalFailureException) | CallAnalyticsTranscriptResultStream_ConflictException(v: ConflictException) | CallAnalyticsTranscriptResultStream_ServiceUnavailableException(v: ServiceUnavailableException) | CallAnalyticsTranscriptResultStream_Unknown(name: String)
+type CallAnalyticsTranscriptResultStream = | CallAnalyticsTranscriptResultStream_UtteranceEvent(v: UtteranceEvent) | CallAnalyticsTranscriptResultStream_CategoryEvent(v: CategoryEvent) | CallAnalyticsTranscriptResultStream_BadRequestException(v: BadRequestException) | CallAnalyticsTranscriptResultStream_LimitExceededException(v: LimitExceededException) | CallAnalyticsTranscriptResultStream_InternalFailureException(v: InternalFailureException) | CallAnalyticsTranscriptResultStream_ConflictException(v: ConflictException) | CallAnalyticsTranscriptResultStream_ServiceUnavailableException(v: ServiceUnavailableException) | CallAnalyticsTranscriptResultStream_Unknown(name: String)
 
-pub type StartCallAnalyticsStreamTranscriptionResponse = { request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], vocabulary_name: Option[String], session_id: Option[String], call_analytics_transcript_result_stream: List[CallAnalyticsTranscriptResultStream], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], language_model_name: Option[String], identify_language: bool, language_options: Option[String], preferred_language: Option[String], vocabulary_names: Option[String], vocabulary_filter_names: Option[String], enable_partial_results_stabilization: bool, partial_results_stability: Option[String], content_identification_type: Option[String], content_redaction_type: Option[String], pii_entity_types: Option[String] }
+type StartCallAnalyticsStreamTranscriptionResponse = { request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], vocabulary_name: Option[String], session_id: Option[String], call_analytics_transcript_result_stream: List[CallAnalyticsTranscriptResultStream], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], language_model_name: Option[String], identify_language: bool, language_options: Option[String], preferred_language: Option[String], vocabulary_names: Option[String], vocabulary_filter_names: Option[String], enable_partial_results_stabilization: bool, partial_results_stability: Option[String], content_identification_type: Option[String], content_redaction_type: Option[String], pii_entity_types: Option[String] }
 
 /// A wrapper for your audio chunks For more information, see Event stream encoding.
-pub type MedicalScribeAudioEvent = { audio_chunk: List[u8] }
+type MedicalScribeAudioEvent = { audio_chunk: List[u8] }
 
 /// Specify the lifecycle of your streaming session.
-pub type MedicalScribeSessionControlEvent = { type_: String }
+type MedicalScribeSessionControlEvent = { type_: String }
 
 /// Contains patient-specific information.
-pub type MedicalScribePatientContext = { pronouns: Option[String] }
+type MedicalScribePatientContext = { pronouns: Option[String] }
 
 /// The MedicalScribeContext object that contains contextual information which is used during clinical note generation to add relevant context to the note.
-pub type MedicalScribeContext = { patient_context: Option[MedicalScribePatientContext] }
+type MedicalScribeContext = { patient_context: Option[MedicalScribePatientContext] }
 
 /// Specify details to configure the streaming session, including channel definitions, encryption settings, post-stream analytics settings, resource access role ARN and vocabulary settings.
-pub type MedicalScribeConfigurationEvent = { vocabulary_name: Option[String], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], resource_access_role_arn: String, channel_definitions: Option[List[MedicalScribeChannelDefinition]], encryption_settings: Option[MedicalScribeEncryptionSettings], post_stream_analytics_settings: MedicalScribePostStreamAnalyticsSettings, medical_scribe_context: Option[MedicalScribeContext] }
+type MedicalScribeConfigurationEvent = { vocabulary_name: Option[String], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], resource_access_role_arn: String, channel_definitions: Option[List[MedicalScribeChannelDefinition]], encryption_settings: Option[MedicalScribeEncryptionSettings], post_stream_analytics_settings: MedicalScribePostStreamAnalyticsSettings, medical_scribe_context: Option[MedicalScribeContext] }
 
 /// An encoded stream of events.
-pub type MedicalScribeInputStream = | MedicalScribeInputStream_AudioEvent(v: MedicalScribeAudioEvent) | MedicalScribeInputStream_SessionControlEvent(v: MedicalScribeSessionControlEvent) | MedicalScribeInputStream_ConfigurationEvent(v: MedicalScribeConfigurationEvent) | MedicalScribeInputStream_Unknown(name: String)
+type MedicalScribeInputStream = | MedicalScribeInputStream_AudioEvent(v: MedicalScribeAudioEvent) | MedicalScribeInputStream_SessionControlEvent(v: MedicalScribeSessionControlEvent) | MedicalScribeInputStream_ConfigurationEvent(v: MedicalScribeConfigurationEvent) | MedicalScribeInputStream_Unknown(name: String)
 
-pub type StartMedicalScribeStreamRequest = { session_id: Option[String], language_code: String, media_sample_rate_hertz: i32, media_encoding: String, input_stream: List[MedicalScribeInputStream] }
+type StartMedicalScribeStreamRequest = { session_id: Option[String], language_code: String, media_sample_rate_hertz: i32, media_encoding: String, input_stream: List[MedicalScribeInputStream] }
 
 /// A word, phrase, or punctuation mark in your transcription output, along with various associated attributes, such as confidence score, type, and start and end times.
-pub type MedicalScribeTranscriptItem = { begin_audio_time: f64, end_audio_time: f64, type_: Option[String], confidence: Option[f64], content: Option[String], vocabulary_filter_match: Option[bool] }
+type MedicalScribeTranscriptItem = { begin_audio_time: f64, end_audio_time: f64, type_: Option[String], confidence: Option[f64], content: Option[String], vocabulary_filter_match: Option[bool] }
 
 /// Contains a set of transcription results, along with additional information of the segment.
-pub type MedicalScribeTranscriptSegment = { segment_id: Option[String], begin_audio_time: f64, end_audio_time: f64, content: Option[String], items: Option[List[MedicalScribeTranscriptItem]], is_partial: bool, channel_id: Option[String] }
+type MedicalScribeTranscriptSegment = { segment_id: Option[String], begin_audio_time: f64, end_audio_time: f64, content: Option[String], items: Option[List[MedicalScribeTranscriptItem]], is_partial: bool, channel_id: Option[String] }
 
 /// The event associated with MedicalScribeResultStream.
-pub type MedicalScribeTranscriptEvent = { transcript_segment: Option[MedicalScribeTranscriptSegment] }
+type MedicalScribeTranscriptEvent = { transcript_segment: Option[MedicalScribeTranscriptSegment] }
 
 /// Result stream where you will receive the output events.
-pub type MedicalScribeResultStream = | MedicalScribeResultStream_TranscriptEvent(v: MedicalScribeTranscriptEvent) | MedicalScribeResultStream_BadRequestException(v: BadRequestException) | MedicalScribeResultStream_LimitExceededException(v: LimitExceededException) | MedicalScribeResultStream_InternalFailureException(v: InternalFailureException) | MedicalScribeResultStream_ConflictException(v: ConflictException) | MedicalScribeResultStream_ServiceUnavailableException(v: ServiceUnavailableException) | MedicalScribeResultStream_Unknown(name: String)
+type MedicalScribeResultStream = | MedicalScribeResultStream_TranscriptEvent(v: MedicalScribeTranscriptEvent) | MedicalScribeResultStream_BadRequestException(v: BadRequestException) | MedicalScribeResultStream_LimitExceededException(v: LimitExceededException) | MedicalScribeResultStream_InternalFailureException(v: InternalFailureException) | MedicalScribeResultStream_ConflictException(v: ConflictException) | MedicalScribeResultStream_ServiceUnavailableException(v: ServiceUnavailableException) | MedicalScribeResultStream_Unknown(name: String)
 
-pub type StartMedicalScribeStreamResponse = { session_id: Option[String], request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], result_stream: List[MedicalScribeResultStream] }
+type StartMedicalScribeStreamResponse = { session_id: Option[String], request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], result_stream: List[MedicalScribeResultStream] }
 
-pub type StartMedicalStreamTranscriptionRequest = { language_code: String, media_sample_rate_hertz: i32, media_encoding: String, vocabulary_name: Option[String], specialty: String, type_: String, show_speaker_label: Option[bool], session_id: Option[String], audio_stream: List[AudioStream], enable_channel_identification: Option[bool], number_of_channels: Option[i32], content_identification_type: Option[String] }
+type StartMedicalStreamTranscriptionRequest = { language_code: String, media_sample_rate_hertz: i32, media_encoding: String, vocabulary_name: Option[String], specialty: String, type_: String, show_speaker_label: Option[bool], session_id: Option[String], audio_stream: List[AudioStream], enable_channel_identification: Option[bool], number_of_channels: Option[i32], content_identification_type: Option[String] }
 
 /// A word, phrase, or punctuation mark in your transcription output, along with various associated attributes, such as confidence score, type, and start and end times.
-pub type MedicalItem = { start_time: f64, end_time: f64, type_: Option[String], content: Option[String], confidence: Option[f64], speaker: Option[String] }
+type MedicalItem = { start_time: f64, end_time: f64, type_: Option[String], content: Option[String], confidence: Option[f64], speaker: Option[String] }
 
 /// Contains entities identified as personal health information (PHI) in your transcription output, along with various associated attributes.
-pub type MedicalEntity = { start_time: f64, end_time: f64, category: Option[String], content: Option[String], confidence: Option[f64] }
+type MedicalEntity = { start_time: f64, end_time: f64, category: Option[String], content: Option[String], confidence: Option[f64] }
 
 /// A list of possible alternative transcriptions for the input audio.
-pub type MedicalAlternative = { transcript: Option[String], items: Option[List[MedicalItem]], entities: Option[List[MedicalEntity]] }
+type MedicalAlternative = { transcript: Option[String], items: Option[List[MedicalItem]], entities: Option[List[MedicalEntity]] }
 
 /// The Result associated with a .
-pub type MedicalResult = { result_id: Option[String], start_time: f64, end_time: f64, is_partial: bool, alternatives: Option[List[MedicalAlternative]], channel_id: Option[String] }
+type MedicalResult = { result_id: Option[String], start_time: f64, end_time: f64, is_partial: bool, alternatives: Option[List[MedicalAlternative]], channel_id: Option[String] }
 
 /// The MedicalTranscript associated with a .
-pub type MedicalTranscript = { results: Option[List[MedicalResult]] }
+type MedicalTranscript = { results: Option[List[MedicalResult]] }
 
 /// The MedicalTranscriptEvent associated with a MedicalTranscriptResultStream.
-pub type MedicalTranscriptEvent = { transcript: Option[MedicalTranscript] }
+type MedicalTranscriptEvent = { transcript: Option[MedicalTranscript] }
 
 /// Contains detailed information about your streaming session.
-pub type MedicalTranscriptResultStream = | MedicalTranscriptResultStream_TranscriptEvent(v: MedicalTranscriptEvent) | MedicalTranscriptResultStream_BadRequestException(v: BadRequestException) | MedicalTranscriptResultStream_LimitExceededException(v: LimitExceededException) | MedicalTranscriptResultStream_InternalFailureException(v: InternalFailureException) | MedicalTranscriptResultStream_ConflictException(v: ConflictException) | MedicalTranscriptResultStream_ServiceUnavailableException(v: ServiceUnavailableException) | MedicalTranscriptResultStream_Unknown(name: String)
+type MedicalTranscriptResultStream = | MedicalTranscriptResultStream_TranscriptEvent(v: MedicalTranscriptEvent) | MedicalTranscriptResultStream_BadRequestException(v: BadRequestException) | MedicalTranscriptResultStream_LimitExceededException(v: LimitExceededException) | MedicalTranscriptResultStream_InternalFailureException(v: InternalFailureException) | MedicalTranscriptResultStream_ConflictException(v: ConflictException) | MedicalTranscriptResultStream_ServiceUnavailableException(v: ServiceUnavailableException) | MedicalTranscriptResultStream_Unknown(name: String)
 
-pub type StartMedicalStreamTranscriptionResponse = { request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], vocabulary_name: Option[String], specialty: Option[String], type_: Option[String], show_speaker_label: bool, session_id: Option[String], transcript_result_stream: List[MedicalTranscriptResultStream], enable_channel_identification: bool, number_of_channels: Option[i32], content_identification_type: Option[String] }
+type StartMedicalStreamTranscriptionResponse = { request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], vocabulary_name: Option[String], specialty: Option[String], type_: Option[String], show_speaker_label: bool, session_id: Option[String], transcript_result_stream: List[MedicalTranscriptResultStream], enable_channel_identification: bool, number_of_channels: Option[i32], content_identification_type: Option[String] }
 
-pub type StartStreamTranscriptionRequest = { language_code: Option[String], media_sample_rate_hertz: i32, media_encoding: String, vocabulary_name: Option[String], session_id: Option[String], audio_stream: List[AudioStream], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], show_speaker_label: Option[bool], enable_channel_identification: Option[bool], number_of_channels: Option[i32], enable_partial_results_stabilization: Option[bool], partial_results_stability: Option[String], content_identification_type: Option[String], content_redaction_type: Option[String], pii_entity_types: Option[String], language_model_name: Option[String], identify_language: Option[bool], language_options: Option[String], preferred_language: Option[String], identify_multiple_languages: Option[bool], vocabulary_names: Option[String], vocabulary_filter_names: Option[String], session_resume_window: Option[i32], transcript_format: Option[String] }
+type StartStreamTranscriptionRequest = { language_code: Option[String], media_sample_rate_hertz: i32, media_encoding: String, vocabulary_name: Option[String], session_id: Option[String], audio_stream: List[AudioStream], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], show_speaker_label: Option[bool], enable_channel_identification: Option[bool], number_of_channels: Option[i32], enable_partial_results_stabilization: Option[bool], partial_results_stability: Option[String], content_identification_type: Option[String], content_redaction_type: Option[String], pii_entity_types: Option[String], language_model_name: Option[String], identify_language: Option[bool], language_options: Option[String], preferred_language: Option[String], identify_multiple_languages: Option[bool], vocabulary_names: Option[String], vocabulary_filter_names: Option[String], session_resume_window: Option[i32], transcript_format: Option[String] }
 
 /// A word, phrase, or punctuation mark in your transcription output, along with various associated attributes, such as confidence score, type, and start and end times.
-pub type Item = { start_time: f64, end_time: f64, type_: Option[String], content: Option[String], vocabulary_filter_match: bool, speaker: Option[String], confidence: Option[f64], stable: Option[bool] }
+type Item = { start_time: f64, end_time: f64, type_: Option[String], content: Option[String], vocabulary_filter_match: bool, speaker: Option[String], confidence: Option[f64], stable: Option[bool] }
 
 /// Contains entities identified as personally identifiable information (PII) in your transcription output, along with various associated attributes.
-pub type Entity = { start_time: f64, end_time: f64, category: Option[String], type_: Option[String], content: Option[String], confidence: Option[f64] }
+type Entity = { start_time: f64, end_time: f64, category: Option[String], type_: Option[String], content: Option[String], confidence: Option[f64] }
 
 /// A list of possible alternative transcriptions for the input audio.
-pub type Alternative = { transcript: Option[String], items: Option[List[Item]], entities: Option[List[Entity]] }
+type Alternative = { transcript: Option[String], items: Option[List[Item]], entities: Option[List[Entity]] }
 
 /// The language code that represents the language identified in your audio, including the associated confidence score.
-pub type LanguageWithScore = { language_code: Option[String], score: f64 }
+type LanguageWithScore = { language_code: Option[String], score: f64 }
 
 /// The Result associated with a .
-pub type ResultShape = { result_id: Option[String], start_time: f64, end_time: f64, is_partial: bool, alternatives: Option[List[Alternative]], channel_id: Option[String], language_code: Option[String], language_identification: Option[List[LanguageWithScore]] }
+type ResultShape = { result_id: Option[String], start_time: f64, end_time: f64, is_partial: bool, alternatives: Option[List[Alternative]], channel_id: Option[String], language_code: Option[String], language_identification: Option[List[LanguageWithScore]] }
 
 /// The Transcript associated with a .
-pub type Transcript = { results: Option[List[ResultShape]] }
+type Transcript = { results: Option[List[ResultShape]] }
 
 /// The TranscriptEvent associated with a TranscriptResultStream.
-pub type TranscriptEvent = { transcript: Option[Transcript] }
+type TranscriptEvent = { transcript: Option[Transcript] }
 
 /// Contains detailed information about your streaming session.
-pub type TranscriptResultStream = | TranscriptResultStream_TranscriptEvent(v: TranscriptEvent) | TranscriptResultStream_BadRequestException(v: BadRequestException) | TranscriptResultStream_LimitExceededException(v: LimitExceededException) | TranscriptResultStream_InternalFailureException(v: InternalFailureException) | TranscriptResultStream_ConflictException(v: ConflictException) | TranscriptResultStream_ServiceUnavailableException(v: ServiceUnavailableException) | TranscriptResultStream_Unknown(name: String)
+type TranscriptResultStream = | TranscriptResultStream_TranscriptEvent(v: TranscriptEvent) | TranscriptResultStream_BadRequestException(v: BadRequestException) | TranscriptResultStream_LimitExceededException(v: LimitExceededException) | TranscriptResultStream_InternalFailureException(v: InternalFailureException) | TranscriptResultStream_ConflictException(v: ConflictException) | TranscriptResultStream_ServiceUnavailableException(v: ServiceUnavailableException) | TranscriptResultStream_Unknown(name: String)
 
-pub type StartStreamTranscriptionResponse = { request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], vocabulary_name: Option[String], session_id: Option[String], transcript_result_stream: List[TranscriptResultStream], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], show_speaker_label: bool, enable_channel_identification: bool, number_of_channels: Option[i32], enable_partial_results_stabilization: bool, partial_results_stability: Option[String], content_identification_type: Option[String], content_redaction_type: Option[String], pii_entity_types: Option[String], language_model_name: Option[String], identify_language: bool, language_options: Option[String], preferred_language: Option[String], identify_multiple_languages: bool, vocabulary_names: Option[String], vocabulary_filter_names: Option[String], session_resume_window: Option[i32], transcript_format: Option[String] }
+type StartStreamTranscriptionResponse = { request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], vocabulary_name: Option[String], session_id: Option[String], transcript_result_stream: List[TranscriptResultStream], vocabulary_filter_name: Option[String], vocabulary_filter_method: Option[String], show_speaker_label: bool, enable_channel_identification: bool, number_of_channels: Option[i32], enable_partial_results_stabilization: bool, partial_results_stability: Option[String], content_identification_type: Option[String], content_redaction_type: Option[String], pii_entity_types: Option[String], language_model_name: Option[String], identify_language: bool, language_options: Option[String], preferred_language: Option[String], identify_multiple_languages: bool, vocabulary_names: Option[String], vocabulary_filter_names: Option[String], session_resume_window: Option[i32], transcript_format: Option[String] }
 
 /// A GetMedicalScribeStreamRequest with its required members, the others unset.
-pub fn new_get_medical_scribe_stream_request(session_id: String) -> GetMedicalScribeStreamRequest { GetMedicalScribeStreamRequest(session_id) }
+fn new_get_medical_scribe_stream_request(session_id: String) -> GetMedicalScribeStreamRequest { GetMedicalScribeStreamRequest(session_id) }
 
-fn zero_GetMedicalScribeStreamRequest() -> GetMedicalScribeStreamRequest { GetMedicalScribeStreamRequest(String.from("")) }
+private fn zero_GetMedicalScribeStreamRequest() -> GetMedicalScribeStreamRequest { GetMedicalScribeStreamRequest(String.from("")) }
 
 /// A MedicalScribeChannelDefinition with its required members, the others unset.
-pub fn new_medical_scribe_channel_definition(participant_role: String) -> MedicalScribeChannelDefinition { MedicalScribeChannelDefinition(0, participant_role) }
+fn new_medical_scribe_channel_definition(participant_role: String) -> MedicalScribeChannelDefinition { MedicalScribeChannelDefinition(0, participant_role) }
 
-fn zero_MedicalScribeChannelDefinition() -> MedicalScribeChannelDefinition { MedicalScribeChannelDefinition(0, String.from("")) }
+private fn zero_MedicalScribeChannelDefinition() -> MedicalScribeChannelDefinition { MedicalScribeChannelDefinition(0, String.from("")) }
 
 /// A MedicalScribeEncryptionSettings with its required members, the others unset.
-pub fn new_medical_scribe_encryption_settings(kms_key_id: String) -> MedicalScribeEncryptionSettings { MedicalScribeEncryptionSettings(None, kms_key_id) }
+fn new_medical_scribe_encryption_settings(kms_key_id: String) -> MedicalScribeEncryptionSettings { MedicalScribeEncryptionSettings(None, kms_key_id) }
 
-fn zero_MedicalScribeEncryptionSettings() -> MedicalScribeEncryptionSettings { MedicalScribeEncryptionSettings(None, String.from("")) }
+private fn zero_MedicalScribeEncryptionSettings() -> MedicalScribeEncryptionSettings { MedicalScribeEncryptionSettings(None, String.from("")) }
 
 /// A ClinicalNoteGenerationSettings with its required members, the others unset.
-pub fn new_clinical_note_generation_settings(output_bucket_name: String) -> ClinicalNoteGenerationSettings { ClinicalNoteGenerationSettings(output_bucket_name, None) }
+fn new_clinical_note_generation_settings(output_bucket_name: String) -> ClinicalNoteGenerationSettings { ClinicalNoteGenerationSettings(output_bucket_name, None) }
 
-fn zero_ClinicalNoteGenerationSettings() -> ClinicalNoteGenerationSettings { ClinicalNoteGenerationSettings(String.from(""), None) }
+private fn zero_ClinicalNoteGenerationSettings() -> ClinicalNoteGenerationSettings { ClinicalNoteGenerationSettings(String.from(""), None) }
 
 /// A MedicalScribePostStreamAnalyticsSettings with its required members, the others unset.
-pub fn new_medical_scribe_post_stream_analytics_settings(clinical_note_generation_settings: ClinicalNoteGenerationSettings) -> MedicalScribePostStreamAnalyticsSettings { MedicalScribePostStreamAnalyticsSettings(clinical_note_generation_settings) }
+fn new_medical_scribe_post_stream_analytics_settings(clinical_note_generation_settings: ClinicalNoteGenerationSettings) -> MedicalScribePostStreamAnalyticsSettings { MedicalScribePostStreamAnalyticsSettings(clinical_note_generation_settings) }
 
-fn zero_MedicalScribePostStreamAnalyticsSettings() -> MedicalScribePostStreamAnalyticsSettings { MedicalScribePostStreamAnalyticsSettings(zero_ClinicalNoteGenerationSettings()) }
+private fn zero_MedicalScribePostStreamAnalyticsSettings() -> MedicalScribePostStreamAnalyticsSettings { MedicalScribePostStreamAnalyticsSettings(zero_ClinicalNoteGenerationSettings()) }
 
 /// A ClinicalNoteGenerationResult with its required members, the others unset.
-pub fn new_clinical_note_generation_result() -> ClinicalNoteGenerationResult { ClinicalNoteGenerationResult(None, None, None, None) }
+fn new_clinical_note_generation_result() -> ClinicalNoteGenerationResult { ClinicalNoteGenerationResult(None, None, None, None) }
 
-fn zero_ClinicalNoteGenerationResult() -> ClinicalNoteGenerationResult { ClinicalNoteGenerationResult(None, None, None, None) }
+private fn zero_ClinicalNoteGenerationResult() -> ClinicalNoteGenerationResult { ClinicalNoteGenerationResult(None, None, None, None) }
 
 /// A MedicalScribePostStreamAnalyticsResult with its required members, the others unset.
-pub fn new_medical_scribe_post_stream_analytics_result() -> MedicalScribePostStreamAnalyticsResult { MedicalScribePostStreamAnalyticsResult(None) }
+fn new_medical_scribe_post_stream_analytics_result() -> MedicalScribePostStreamAnalyticsResult { MedicalScribePostStreamAnalyticsResult(None) }
 
-fn zero_MedicalScribePostStreamAnalyticsResult() -> MedicalScribePostStreamAnalyticsResult { MedicalScribePostStreamAnalyticsResult(None) }
+private fn zero_MedicalScribePostStreamAnalyticsResult() -> MedicalScribePostStreamAnalyticsResult { MedicalScribePostStreamAnalyticsResult(None) }
 
 /// A MedicalScribeStreamDetails with its required members, the others unset.
-pub fn new_medical_scribe_stream_details() -> MedicalScribeStreamDetails { MedicalScribeStreamDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_medical_scribe_stream_details() -> MedicalScribeStreamDetails { MedicalScribeStreamDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_MedicalScribeStreamDetails() -> MedicalScribeStreamDetails { MedicalScribeStreamDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_MedicalScribeStreamDetails() -> MedicalScribeStreamDetails { MedicalScribeStreamDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetMedicalScribeStreamResponse with its required members, the others unset.
-pub fn new_get_medical_scribe_stream_response() -> GetMedicalScribeStreamResponse { GetMedicalScribeStreamResponse(None) }
+fn new_get_medical_scribe_stream_response() -> GetMedicalScribeStreamResponse { GetMedicalScribeStreamResponse(None) }
 
-fn zero_GetMedicalScribeStreamResponse() -> GetMedicalScribeStreamResponse { GetMedicalScribeStreamResponse(None) }
+private fn zero_GetMedicalScribeStreamResponse() -> GetMedicalScribeStreamResponse { GetMedicalScribeStreamResponse(None) }
 
 /// A AudioEvent with its required members, the others unset.
-pub fn new_audio_event() -> AudioEvent { AudioEvent(None) }
+fn new_audio_event() -> AudioEvent { AudioEvent(None) }
 
-fn zero_AudioEvent() -> AudioEvent { AudioEvent(None) }
+private fn zero_AudioEvent() -> AudioEvent { AudioEvent(None) }
 
 /// A ChannelDefinition with its required members, the others unset.
-pub fn new_channel_definition(participant_role: String) -> ChannelDefinition { ChannelDefinition(0, participant_role) }
+fn new_channel_definition(participant_role: String) -> ChannelDefinition { ChannelDefinition(0, participant_role) }
 
-fn zero_ChannelDefinition() -> ChannelDefinition { ChannelDefinition(0, String.from("")) }
+private fn zero_ChannelDefinition() -> ChannelDefinition { ChannelDefinition(0, String.from("")) }
 
 /// A PostCallAnalyticsSettings with its required members, the others unset.
-pub fn new_post_call_analytics_settings(output_location: String, data_access_role_arn: String) -> PostCallAnalyticsSettings { PostCallAnalyticsSettings(output_location, data_access_role_arn, None, None) }
+fn new_post_call_analytics_settings(output_location: String, data_access_role_arn: String) -> PostCallAnalyticsSettings { PostCallAnalyticsSettings(output_location, data_access_role_arn, None, None) }
 
-fn zero_PostCallAnalyticsSettings() -> PostCallAnalyticsSettings { PostCallAnalyticsSettings(String.from(""), String.from(""), None, None) }
+private fn zero_PostCallAnalyticsSettings() -> PostCallAnalyticsSettings { PostCallAnalyticsSettings(String.from(""), String.from(""), None, None) }
 
 /// A ConfigurationEvent with its required members, the others unset.
-pub fn new_configuration_event() -> ConfigurationEvent { ConfigurationEvent(None, None) }
+fn new_configuration_event() -> ConfigurationEvent { ConfigurationEvent(None, None) }
 
-fn zero_ConfigurationEvent() -> ConfigurationEvent { ConfigurationEvent(None, None) }
+private fn zero_ConfigurationEvent() -> ConfigurationEvent { ConfigurationEvent(None, None) }
 
 /// A StartCallAnalyticsStreamTranscriptionRequest with its required members, the others unset.
-pub fn new_start_call_analytics_stream_transcription_request(media_sample_rate_hertz: i32, media_encoding: String) -> StartCallAnalyticsStreamTranscriptionRequest { StartCallAnalyticsStreamTranscriptionRequest(None, media_sample_rate_hertz, media_encoding, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_start_call_analytics_stream_transcription_request(media_sample_rate_hertz: i32, media_encoding: String) -> StartCallAnalyticsStreamTranscriptionRequest { StartCallAnalyticsStreamTranscriptionRequest(None, media_sample_rate_hertz, media_encoding, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_StartCallAnalyticsStreamTranscriptionRequest() -> StartCallAnalyticsStreamTranscriptionRequest { StartCallAnalyticsStreamTranscriptionRequest(None, 0, String.from(""), None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_StartCallAnalyticsStreamTranscriptionRequest() -> StartCallAnalyticsStreamTranscriptionRequest { StartCallAnalyticsStreamTranscriptionRequest(None, 0, String.from(""), None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CallAnalyticsItem with its required members, the others unset.
-pub fn new_call_analytics_item() -> CallAnalyticsItem { CallAnalyticsItem(None, None, None, None, None, false, None) }
+fn new_call_analytics_item() -> CallAnalyticsItem { CallAnalyticsItem(None, None, None, None, None, false, None) }
 
-fn zero_CallAnalyticsItem() -> CallAnalyticsItem { CallAnalyticsItem(None, None, None, None, None, false, None) }
+private fn zero_CallAnalyticsItem() -> CallAnalyticsItem { CallAnalyticsItem(None, None, None, None, None, false, None) }
 
 /// A CallAnalyticsEntity with its required members, the others unset.
-pub fn new_call_analytics_entity() -> CallAnalyticsEntity { CallAnalyticsEntity(None, None, None, None, None, None) }
+fn new_call_analytics_entity() -> CallAnalyticsEntity { CallAnalyticsEntity(None, None, None, None, None, None) }
 
-fn zero_CallAnalyticsEntity() -> CallAnalyticsEntity { CallAnalyticsEntity(None, None, None, None, None, None) }
+private fn zero_CallAnalyticsEntity() -> CallAnalyticsEntity { CallAnalyticsEntity(None, None, None, None, None, None) }
 
 /// A CharacterOffsets with its required members, the others unset.
-pub fn new_character_offsets() -> CharacterOffsets { CharacterOffsets(None, None) }
+fn new_character_offsets() -> CharacterOffsets { CharacterOffsets(None, None) }
 
-fn zero_CharacterOffsets() -> CharacterOffsets { CharacterOffsets(None, None) }
+private fn zero_CharacterOffsets() -> CharacterOffsets { CharacterOffsets(None, None) }
 
 /// A IssueDetected with its required members, the others unset.
-pub fn new_issue_detected() -> IssueDetected { IssueDetected(None) }
+fn new_issue_detected() -> IssueDetected { IssueDetected(None) }
 
-fn zero_IssueDetected() -> IssueDetected { IssueDetected(None) }
+private fn zero_IssueDetected() -> IssueDetected { IssueDetected(None) }
 
 /// A CallAnalyticsLanguageWithScore with its required members, the others unset.
-pub fn new_call_analytics_language_with_score() -> CallAnalyticsLanguageWithScore { CallAnalyticsLanguageWithScore(None, 0.0) }
+fn new_call_analytics_language_with_score() -> CallAnalyticsLanguageWithScore { CallAnalyticsLanguageWithScore(None, 0.0) }
 
-fn zero_CallAnalyticsLanguageWithScore() -> CallAnalyticsLanguageWithScore { CallAnalyticsLanguageWithScore(None, 0.0) }
+private fn zero_CallAnalyticsLanguageWithScore() -> CallAnalyticsLanguageWithScore { CallAnalyticsLanguageWithScore(None, 0.0) }
 
 /// A UtteranceEvent with its required members, the others unset.
-pub fn new_utterance_event() -> UtteranceEvent { UtteranceEvent(None, false, None, None, None, None, None, None, None, None, None, None) }
+fn new_utterance_event() -> UtteranceEvent { UtteranceEvent(None, false, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UtteranceEvent() -> UtteranceEvent { UtteranceEvent(None, false, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UtteranceEvent() -> UtteranceEvent { UtteranceEvent(None, false, None, None, None, None, None, None, None, None, None, None) }
 
 /// A TimestampRange with its required members, the others unset.
-pub fn new_timestamp_range() -> TimestampRange { TimestampRange(None, None) }
+fn new_timestamp_range() -> TimestampRange { TimestampRange(None, None) }
 
-fn zero_TimestampRange() -> TimestampRange { TimestampRange(None, None) }
+private fn zero_TimestampRange() -> TimestampRange { TimestampRange(None, None) }
 
 /// A PointsOfInterest with its required members, the others unset.
-pub fn new_points_of_interest() -> PointsOfInterest { PointsOfInterest(None) }
+fn new_points_of_interest() -> PointsOfInterest { PointsOfInterest(None) }
 
-fn zero_PointsOfInterest() -> PointsOfInterest { PointsOfInterest(None) }
+private fn zero_PointsOfInterest() -> PointsOfInterest { PointsOfInterest(None) }
 
 /// A CategoryEvent with its required members, the others unset.
-pub fn new_category_event() -> CategoryEvent { CategoryEvent(None, None) }
+fn new_category_event() -> CategoryEvent { CategoryEvent(None, None) }
 
-fn zero_CategoryEvent() -> CategoryEvent { CategoryEvent(None, None) }
+private fn zero_CategoryEvent() -> CategoryEvent { CategoryEvent(None, None) }
 
 /// A BadRequestException with its required members, the others unset.
-pub fn new_bad_request_exception() -> BadRequestException { BadRequestException(None) }
+fn new_bad_request_exception() -> BadRequestException { BadRequestException(None) }
 
-fn zero_BadRequestException() -> BadRequestException { BadRequestException(None) }
+private fn zero_BadRequestException() -> BadRequestException { BadRequestException(None) }
 
 /// A LimitExceededException with its required members, the others unset.
-pub fn new_limit_exceeded_exception() -> LimitExceededException { LimitExceededException(None) }
+fn new_limit_exceeded_exception() -> LimitExceededException { LimitExceededException(None) }
 
-fn zero_LimitExceededException() -> LimitExceededException { LimitExceededException(None) }
+private fn zero_LimitExceededException() -> LimitExceededException { LimitExceededException(None) }
 
 /// A InternalFailureException with its required members, the others unset.
-pub fn new_internal_failure_exception() -> InternalFailureException { InternalFailureException(None) }
+fn new_internal_failure_exception() -> InternalFailureException { InternalFailureException(None) }
 
-fn zero_InternalFailureException() -> InternalFailureException { InternalFailureException(None) }
+private fn zero_InternalFailureException() -> InternalFailureException { InternalFailureException(None) }
 
 /// A ConflictException with its required members, the others unset.
-pub fn new_conflict_exception() -> ConflictException { ConflictException(None) }
+fn new_conflict_exception() -> ConflictException { ConflictException(None) }
 
-fn zero_ConflictException() -> ConflictException { ConflictException(None) }
+private fn zero_ConflictException() -> ConflictException { ConflictException(None) }
 
 /// A ServiceUnavailableException with its required members, the others unset.
-pub fn new_service_unavailable_exception() -> ServiceUnavailableException { ServiceUnavailableException(None) }
+fn new_service_unavailable_exception() -> ServiceUnavailableException { ServiceUnavailableException(None) }
 
-fn zero_ServiceUnavailableException() -> ServiceUnavailableException { ServiceUnavailableException(None) }
+private fn zero_ServiceUnavailableException() -> ServiceUnavailableException { ServiceUnavailableException(None) }
 
 /// A StartCallAnalyticsStreamTranscriptionResponse with its required members, the others unset.
-pub fn new_start_call_analytics_stream_transcription_response() -> StartCallAnalyticsStreamTranscriptionResponse { StartCallAnalyticsStreamTranscriptionResponse(None, None, None, None, None, None, List.new(), None, None, None, false, None, None, None, None, false, None, None, None, None) }
+fn new_start_call_analytics_stream_transcription_response() -> StartCallAnalyticsStreamTranscriptionResponse { StartCallAnalyticsStreamTranscriptionResponse(None, None, None, None, None, None, List.new(), None, None, None, false, None, None, None, None, false, None, None, None, None) }
 
-fn zero_StartCallAnalyticsStreamTranscriptionResponse() -> StartCallAnalyticsStreamTranscriptionResponse { StartCallAnalyticsStreamTranscriptionResponse(None, None, None, None, None, None, List.new(), None, None, None, false, None, None, None, None, false, None, None, None, None) }
+private fn zero_StartCallAnalyticsStreamTranscriptionResponse() -> StartCallAnalyticsStreamTranscriptionResponse { StartCallAnalyticsStreamTranscriptionResponse(None, None, None, None, None, None, List.new(), None, None, None, false, None, None, None, None, false, None, None, None, None) }
 
 /// A MedicalScribeAudioEvent with its required members, the others unset.
-pub fn new_medical_scribe_audio_event(audio_chunk: List[u8]) -> MedicalScribeAudioEvent { MedicalScribeAudioEvent(audio_chunk) }
+fn new_medical_scribe_audio_event(audio_chunk: List[u8]) -> MedicalScribeAudioEvent { MedicalScribeAudioEvent(audio_chunk) }
 
-fn zero_MedicalScribeAudioEvent() -> MedicalScribeAudioEvent { MedicalScribeAudioEvent(List.new()) }
+private fn zero_MedicalScribeAudioEvent() -> MedicalScribeAudioEvent { MedicalScribeAudioEvent(List.new()) }
 
 /// A MedicalScribeSessionControlEvent with its required members, the others unset.
-pub fn new_medical_scribe_session_control_event(type_: String) -> MedicalScribeSessionControlEvent { MedicalScribeSessionControlEvent(type_) }
+fn new_medical_scribe_session_control_event(type_: String) -> MedicalScribeSessionControlEvent { MedicalScribeSessionControlEvent(type_) }
 
-fn zero_MedicalScribeSessionControlEvent() -> MedicalScribeSessionControlEvent { MedicalScribeSessionControlEvent(String.from("")) }
+private fn zero_MedicalScribeSessionControlEvent() -> MedicalScribeSessionControlEvent { MedicalScribeSessionControlEvent(String.from("")) }
 
 /// A MedicalScribePatientContext with its required members, the others unset.
-pub fn new_medical_scribe_patient_context() -> MedicalScribePatientContext { MedicalScribePatientContext(None) }
+fn new_medical_scribe_patient_context() -> MedicalScribePatientContext { MedicalScribePatientContext(None) }
 
-fn zero_MedicalScribePatientContext() -> MedicalScribePatientContext { MedicalScribePatientContext(None) }
+private fn zero_MedicalScribePatientContext() -> MedicalScribePatientContext { MedicalScribePatientContext(None) }
 
 /// A MedicalScribeContext with its required members, the others unset.
-pub fn new_medical_scribe_context() -> MedicalScribeContext { MedicalScribeContext(None) }
+fn new_medical_scribe_context() -> MedicalScribeContext { MedicalScribeContext(None) }
 
-fn zero_MedicalScribeContext() -> MedicalScribeContext { MedicalScribeContext(None) }
+private fn zero_MedicalScribeContext() -> MedicalScribeContext { MedicalScribeContext(None) }
 
 /// A MedicalScribeConfigurationEvent with its required members, the others unset.
-pub fn new_medical_scribe_configuration_event(resource_access_role_arn: String, post_stream_analytics_settings: MedicalScribePostStreamAnalyticsSettings) -> MedicalScribeConfigurationEvent { MedicalScribeConfigurationEvent(None, None, None, resource_access_role_arn, None, None, post_stream_analytics_settings, None) }
+fn new_medical_scribe_configuration_event(resource_access_role_arn: String, post_stream_analytics_settings: MedicalScribePostStreamAnalyticsSettings) -> MedicalScribeConfigurationEvent { MedicalScribeConfigurationEvent(None, None, None, resource_access_role_arn, None, None, post_stream_analytics_settings, None) }
 
-fn zero_MedicalScribeConfigurationEvent() -> MedicalScribeConfigurationEvent { MedicalScribeConfigurationEvent(None, None, None, String.from(""), None, None, zero_MedicalScribePostStreamAnalyticsSettings(), None) }
+private fn zero_MedicalScribeConfigurationEvent() -> MedicalScribeConfigurationEvent { MedicalScribeConfigurationEvent(None, None, None, String.from(""), None, None, zero_MedicalScribePostStreamAnalyticsSettings(), None) }
 
 /// A StartMedicalScribeStreamRequest with its required members, the others unset.
-pub fn new_start_medical_scribe_stream_request(language_code: String, media_sample_rate_hertz: i32, media_encoding: String) -> StartMedicalScribeStreamRequest { StartMedicalScribeStreamRequest(None, language_code, media_sample_rate_hertz, media_encoding, List.new()) }
+fn new_start_medical_scribe_stream_request(language_code: String, media_sample_rate_hertz: i32, media_encoding: String) -> StartMedicalScribeStreamRequest { StartMedicalScribeStreamRequest(None, language_code, media_sample_rate_hertz, media_encoding, List.new()) }
 
-fn zero_StartMedicalScribeStreamRequest() -> StartMedicalScribeStreamRequest { StartMedicalScribeStreamRequest(None, String.from(""), 0, String.from(""), List.new()) }
+private fn zero_StartMedicalScribeStreamRequest() -> StartMedicalScribeStreamRequest { StartMedicalScribeStreamRequest(None, String.from(""), 0, String.from(""), List.new()) }
 
 /// A MedicalScribeTranscriptItem with its required members, the others unset.
-pub fn new_medical_scribe_transcript_item() -> MedicalScribeTranscriptItem { MedicalScribeTranscriptItem(0.0, 0.0, None, None, None, None) }
+fn new_medical_scribe_transcript_item() -> MedicalScribeTranscriptItem { MedicalScribeTranscriptItem(0.0, 0.0, None, None, None, None) }
 
-fn zero_MedicalScribeTranscriptItem() -> MedicalScribeTranscriptItem { MedicalScribeTranscriptItem(0.0, 0.0, None, None, None, None) }
+private fn zero_MedicalScribeTranscriptItem() -> MedicalScribeTranscriptItem { MedicalScribeTranscriptItem(0.0, 0.0, None, None, None, None) }
 
 /// A MedicalScribeTranscriptSegment with its required members, the others unset.
-pub fn new_medical_scribe_transcript_segment() -> MedicalScribeTranscriptSegment { MedicalScribeTranscriptSegment(None, 0.0, 0.0, None, None, false, None) }
+fn new_medical_scribe_transcript_segment() -> MedicalScribeTranscriptSegment { MedicalScribeTranscriptSegment(None, 0.0, 0.0, None, None, false, None) }
 
-fn zero_MedicalScribeTranscriptSegment() -> MedicalScribeTranscriptSegment { MedicalScribeTranscriptSegment(None, 0.0, 0.0, None, None, false, None) }
+private fn zero_MedicalScribeTranscriptSegment() -> MedicalScribeTranscriptSegment { MedicalScribeTranscriptSegment(None, 0.0, 0.0, None, None, false, None) }
 
 /// A MedicalScribeTranscriptEvent with its required members, the others unset.
-pub fn new_medical_scribe_transcript_event() -> MedicalScribeTranscriptEvent { MedicalScribeTranscriptEvent(None) }
+fn new_medical_scribe_transcript_event() -> MedicalScribeTranscriptEvent { MedicalScribeTranscriptEvent(None) }
 
-fn zero_MedicalScribeTranscriptEvent() -> MedicalScribeTranscriptEvent { MedicalScribeTranscriptEvent(None) }
+private fn zero_MedicalScribeTranscriptEvent() -> MedicalScribeTranscriptEvent { MedicalScribeTranscriptEvent(None) }
 
 /// A StartMedicalScribeStreamResponse with its required members, the others unset.
-pub fn new_start_medical_scribe_stream_response() -> StartMedicalScribeStreamResponse { StartMedicalScribeStreamResponse(None, None, None, None, None, List.new()) }
+fn new_start_medical_scribe_stream_response() -> StartMedicalScribeStreamResponse { StartMedicalScribeStreamResponse(None, None, None, None, None, List.new()) }
 
-fn zero_StartMedicalScribeStreamResponse() -> StartMedicalScribeStreamResponse { StartMedicalScribeStreamResponse(None, None, None, None, None, List.new()) }
+private fn zero_StartMedicalScribeStreamResponse() -> StartMedicalScribeStreamResponse { StartMedicalScribeStreamResponse(None, None, None, None, None, List.new()) }
 
 /// A StartMedicalStreamTranscriptionRequest with its required members, the others unset.
-pub fn new_start_medical_stream_transcription_request(language_code: String, media_sample_rate_hertz: i32, media_encoding: String, specialty: String, type_: String) -> StartMedicalStreamTranscriptionRequest { StartMedicalStreamTranscriptionRequest(language_code, media_sample_rate_hertz, media_encoding, None, specialty, type_, None, None, List.new(), None, None, None) }
+fn new_start_medical_stream_transcription_request(language_code: String, media_sample_rate_hertz: i32, media_encoding: String, specialty: String, type_: String) -> StartMedicalStreamTranscriptionRequest { StartMedicalStreamTranscriptionRequest(language_code, media_sample_rate_hertz, media_encoding, None, specialty, type_, None, None, List.new(), None, None, None) }
 
-fn zero_StartMedicalStreamTranscriptionRequest() -> StartMedicalStreamTranscriptionRequest { StartMedicalStreamTranscriptionRequest(String.from(""), 0, String.from(""), None, String.from(""), String.from(""), None, None, List.new(), None, None, None) }
+private fn zero_StartMedicalStreamTranscriptionRequest() -> StartMedicalStreamTranscriptionRequest { StartMedicalStreamTranscriptionRequest(String.from(""), 0, String.from(""), None, String.from(""), String.from(""), None, None, List.new(), None, None, None) }
 
 /// A MedicalItem with its required members, the others unset.
-pub fn new_medical_item() -> MedicalItem { MedicalItem(0.0, 0.0, None, None, None, None) }
+fn new_medical_item() -> MedicalItem { MedicalItem(0.0, 0.0, None, None, None, None) }
 
-fn zero_MedicalItem() -> MedicalItem { MedicalItem(0.0, 0.0, None, None, None, None) }
+private fn zero_MedicalItem() -> MedicalItem { MedicalItem(0.0, 0.0, None, None, None, None) }
 
 /// A MedicalEntity with its required members, the others unset.
-pub fn new_medical_entity() -> MedicalEntity { MedicalEntity(0.0, 0.0, None, None, None) }
+fn new_medical_entity() -> MedicalEntity { MedicalEntity(0.0, 0.0, None, None, None) }
 
-fn zero_MedicalEntity() -> MedicalEntity { MedicalEntity(0.0, 0.0, None, None, None) }
+private fn zero_MedicalEntity() -> MedicalEntity { MedicalEntity(0.0, 0.0, None, None, None) }
 
 /// A MedicalAlternative with its required members, the others unset.
-pub fn new_medical_alternative() -> MedicalAlternative { MedicalAlternative(None, None, None) }
+fn new_medical_alternative() -> MedicalAlternative { MedicalAlternative(None, None, None) }
 
-fn zero_MedicalAlternative() -> MedicalAlternative { MedicalAlternative(None, None, None) }
+private fn zero_MedicalAlternative() -> MedicalAlternative { MedicalAlternative(None, None, None) }
 
 /// A MedicalResult with its required members, the others unset.
-pub fn new_medical_result() -> MedicalResult { MedicalResult(None, 0.0, 0.0, false, None, None) }
+fn new_medical_result() -> MedicalResult { MedicalResult(None, 0.0, 0.0, false, None, None) }
 
-fn zero_MedicalResult() -> MedicalResult { MedicalResult(None, 0.0, 0.0, false, None, None) }
+private fn zero_MedicalResult() -> MedicalResult { MedicalResult(None, 0.0, 0.0, false, None, None) }
 
 /// A MedicalTranscript with its required members, the others unset.
-pub fn new_medical_transcript() -> MedicalTranscript { MedicalTranscript(None) }
+fn new_medical_transcript() -> MedicalTranscript { MedicalTranscript(None) }
 
-fn zero_MedicalTranscript() -> MedicalTranscript { MedicalTranscript(None) }
+private fn zero_MedicalTranscript() -> MedicalTranscript { MedicalTranscript(None) }
 
 /// A MedicalTranscriptEvent with its required members, the others unset.
-pub fn new_medical_transcript_event() -> MedicalTranscriptEvent { MedicalTranscriptEvent(None) }
+fn new_medical_transcript_event() -> MedicalTranscriptEvent { MedicalTranscriptEvent(None) }
 
-fn zero_MedicalTranscriptEvent() -> MedicalTranscriptEvent { MedicalTranscriptEvent(None) }
+private fn zero_MedicalTranscriptEvent() -> MedicalTranscriptEvent { MedicalTranscriptEvent(None) }
 
 /// A StartMedicalStreamTranscriptionResponse with its required members, the others unset.
-pub fn new_start_medical_stream_transcription_response() -> StartMedicalStreamTranscriptionResponse { StartMedicalStreamTranscriptionResponse(None, None, None, None, None, None, None, false, None, List.new(), false, None, None) }
+fn new_start_medical_stream_transcription_response() -> StartMedicalStreamTranscriptionResponse { StartMedicalStreamTranscriptionResponse(None, None, None, None, None, None, None, false, None, List.new(), false, None, None) }
 
-fn zero_StartMedicalStreamTranscriptionResponse() -> StartMedicalStreamTranscriptionResponse { StartMedicalStreamTranscriptionResponse(None, None, None, None, None, None, None, false, None, List.new(), false, None, None) }
+private fn zero_StartMedicalStreamTranscriptionResponse() -> StartMedicalStreamTranscriptionResponse { StartMedicalStreamTranscriptionResponse(None, None, None, None, None, None, None, false, None, List.new(), false, None, None) }
 
 /// A StartStreamTranscriptionRequest with its required members, the others unset.
-pub fn new_start_stream_transcription_request(media_sample_rate_hertz: i32, media_encoding: String) -> StartStreamTranscriptionRequest { StartStreamTranscriptionRequest(None, media_sample_rate_hertz, media_encoding, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_start_stream_transcription_request(media_sample_rate_hertz: i32, media_encoding: String) -> StartStreamTranscriptionRequest { StartStreamTranscriptionRequest(None, media_sample_rate_hertz, media_encoding, None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_StartStreamTranscriptionRequest() -> StartStreamTranscriptionRequest { StartStreamTranscriptionRequest(None, 0, String.from(""), None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_StartStreamTranscriptionRequest() -> StartStreamTranscriptionRequest { StartStreamTranscriptionRequest(None, 0, String.from(""), None, None, List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A Item with its required members, the others unset.
-pub fn new_item() -> Item { Item(0.0, 0.0, None, None, false, None, None, None) }
+fn new_item() -> Item { Item(0.0, 0.0, None, None, false, None, None, None) }
 
-fn zero_Item() -> Item { Item(0.0, 0.0, None, None, false, None, None, None) }
+private fn zero_Item() -> Item { Item(0.0, 0.0, None, None, false, None, None, None) }
 
 /// A Entity with its required members, the others unset.
-pub fn new_entity() -> Entity { Entity(0.0, 0.0, None, None, None, None) }
+fn new_entity() -> Entity { Entity(0.0, 0.0, None, None, None, None) }
 
-fn zero_Entity() -> Entity { Entity(0.0, 0.0, None, None, None, None) }
+private fn zero_Entity() -> Entity { Entity(0.0, 0.0, None, None, None, None) }
 
 /// A Alternative with its required members, the others unset.
-pub fn new_alternative() -> Alternative { Alternative(None, None, None) }
+fn new_alternative() -> Alternative { Alternative(None, None, None) }
 
-fn zero_Alternative() -> Alternative { Alternative(None, None, None) }
+private fn zero_Alternative() -> Alternative { Alternative(None, None, None) }
 
 /// A LanguageWithScore with its required members, the others unset.
-pub fn new_language_with_score() -> LanguageWithScore { LanguageWithScore(None, 0.0) }
+fn new_language_with_score() -> LanguageWithScore { LanguageWithScore(None, 0.0) }
 
-fn zero_LanguageWithScore() -> LanguageWithScore { LanguageWithScore(None, 0.0) }
+private fn zero_LanguageWithScore() -> LanguageWithScore { LanguageWithScore(None, 0.0) }
 
 /// A ResultShape with its required members, the others unset.
-pub fn new_result_shape() -> ResultShape { ResultShape(None, 0.0, 0.0, false, None, None, None, None) }
+fn new_result_shape() -> ResultShape { ResultShape(None, 0.0, 0.0, false, None, None, None, None) }
 
-fn zero_ResultShape() -> ResultShape { ResultShape(None, 0.0, 0.0, false, None, None, None, None) }
+private fn zero_ResultShape() -> ResultShape { ResultShape(None, 0.0, 0.0, false, None, None, None, None) }
 
 /// A Transcript with its required members, the others unset.
-pub fn new_transcript() -> Transcript { Transcript(None) }
+fn new_transcript() -> Transcript { Transcript(None) }
 
-fn zero_Transcript() -> Transcript { Transcript(None) }
+private fn zero_Transcript() -> Transcript { Transcript(None) }
 
 /// A TranscriptEvent with its required members, the others unset.
-pub fn new_transcript_event() -> TranscriptEvent { TranscriptEvent(None) }
+fn new_transcript_event() -> TranscriptEvent { TranscriptEvent(None) }
 
-fn zero_TranscriptEvent() -> TranscriptEvent { TranscriptEvent(None) }
+private fn zero_TranscriptEvent() -> TranscriptEvent { TranscriptEvent(None) }
 
 /// A StartStreamTranscriptionResponse with its required members, the others unset.
-pub fn new_start_stream_transcription_response() -> StartStreamTranscriptionResponse { StartStreamTranscriptionResponse(None, None, None, None, None, None, List.new(), None, None, false, false, None, false, None, None, None, None, None, false, None, None, false, None, None, None, None) }
+fn new_start_stream_transcription_response() -> StartStreamTranscriptionResponse { StartStreamTranscriptionResponse(None, None, None, None, None, None, List.new(), None, None, false, false, None, false, None, None, None, None, None, false, None, None, false, None, None, None, None) }
 
-fn zero_StartStreamTranscriptionResponse() -> StartStreamTranscriptionResponse { StartStreamTranscriptionResponse(None, None, None, None, None, None, List.new(), None, None, false, false, None, false, None, None, None, None, None, false, None, None, false, None, None, None, None) }
+private fn zero_StartStreamTranscriptionResponse() -> StartStreamTranscriptionResponse { StartStreamTranscriptionResponse(None, None, None, None, None, None, List.new(), None, None, false, false, None, false, None, None, None, None, None, false, None, None, false, None, None, None, None) }
 
-fn js_GetMedicalScribeStreamRequest(inout w: json.Writer, v: GetMedicalScribeStreamRequest) {
+private fn js_GetMedicalScribeStreamRequest(inout w: json.Writer, v: GetMedicalScribeStreamRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_MedicalScribeChannelDefinition(inout w: json.Writer, v: MedicalScribeChannelDefinition) {
+private fn js_MedicalScribeChannelDefinition(inout w: json.Writer, v: MedicalScribeChannelDefinition) {
     w.begin_object()
     w.key(sys.lit("ChannelId"))
     w.int(v.channel_id as i64)
@@ -495,14 +495,14 @@ fn js_MedicalScribeChannelDefinition(inout w: json.Writer, v: MedicalScribeChann
     w.end_object()
 }
 
-fn jd_MedicalScribeChannelDefinition(d: json.Doc, id: u32) -> MedicalScribeChannelDefinition {
+private fn jd_MedicalScribeChannelDefinition(d: json.Doc, id: u32) -> MedicalScribeChannelDefinition {
     MedicalScribeChannelDefinition(
         match codec.member(d, id, "ChannelId") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "ParticipantRole") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CMedicalScribeChannelDefinitions(inout w: json.Writer, v: List[MedicalScribeChannelDefinition]) {
+private fn js_CMedicalScribeChannelDefinitions(inout w: json.Writer, v: List[MedicalScribeChannelDefinition]) {
     w.begin_array()
     for x in v {
         js_MedicalScribeChannelDefinition(inout w, x)
@@ -510,7 +510,7 @@ fn js_CMedicalScribeChannelDefinitions(inout w: json.Writer, v: List[MedicalScri
     w.end_array()
 }
 
-fn jd_CMedicalScribeChannelDefinitions(d: json.Doc, id: u32) -> List[MedicalScribeChannelDefinition] {
+private fn jd_CMedicalScribeChannelDefinitions(d: json.Doc, id: u32) -> List[MedicalScribeChannelDefinition] {
     let mut out: List[MedicalScribeChannelDefinition] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -519,7 +519,7 @@ fn jd_CMedicalScribeChannelDefinitions(d: json.Doc, id: u32) -> List[MedicalScri
     out
 }
 
-fn js_CKMSEncryptionContextMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CKMSEncryptionContextMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -528,7 +528,7 @@ fn js_CKMSEncryptionContextMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CKMSEncryptionContextMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CKMSEncryptionContextMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -540,7 +540,7 @@ fn jd_CKMSEncryptionContextMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_MedicalScribeEncryptionSettings(inout w: json.Writer, v: MedicalScribeEncryptionSettings) {
+private fn js_MedicalScribeEncryptionSettings(inout w: json.Writer, v: MedicalScribeEncryptionSettings) {
     w.begin_object()
     match v.kms_encryption_context {
         Some(x) => {
@@ -554,14 +554,14 @@ fn js_MedicalScribeEncryptionSettings(inout w: json.Writer, v: MedicalScribeEncr
     w.end_object()
 }
 
-fn jd_MedicalScribeEncryptionSettings(d: json.Doc, id: u32) -> MedicalScribeEncryptionSettings {
+private fn jd_MedicalScribeEncryptionSettings(d: json.Doc, id: u32) -> MedicalScribeEncryptionSettings {
     MedicalScribeEncryptionSettings(
         match codec.member(d, id, "KmsEncryptionContext") { Some(n) => Some(jd_CKMSEncryptionContextMap(d, n)), None => None },
         match codec.member(d, id, "KmsKeyId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_ClinicalNoteGenerationSettings(inout w: json.Writer, v: ClinicalNoteGenerationSettings) {
+private fn js_ClinicalNoteGenerationSettings(inout w: json.Writer, v: ClinicalNoteGenerationSettings) {
     w.begin_object()
     w.key(sys.lit("OutputBucketName"))
     w.string(v.output_bucket_name.bytes())
@@ -575,27 +575,27 @@ fn js_ClinicalNoteGenerationSettings(inout w: json.Writer, v: ClinicalNoteGenera
     w.end_object()
 }
 
-fn jd_ClinicalNoteGenerationSettings(d: json.Doc, id: u32) -> ClinicalNoteGenerationSettings {
+private fn jd_ClinicalNoteGenerationSettings(d: json.Doc, id: u32) -> ClinicalNoteGenerationSettings {
     ClinicalNoteGenerationSettings(
         match codec.member(d, id, "OutputBucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "NoteTemplate") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_MedicalScribePostStreamAnalyticsSettings(inout w: json.Writer, v: MedicalScribePostStreamAnalyticsSettings) {
+private fn js_MedicalScribePostStreamAnalyticsSettings(inout w: json.Writer, v: MedicalScribePostStreamAnalyticsSettings) {
     w.begin_object()
     w.key(sys.lit("ClinicalNoteGenerationSettings"))
     js_ClinicalNoteGenerationSettings(inout w, v.clinical_note_generation_settings)
     w.end_object()
 }
 
-fn jd_MedicalScribePostStreamAnalyticsSettings(d: json.Doc, id: u32) -> MedicalScribePostStreamAnalyticsSettings {
+private fn jd_MedicalScribePostStreamAnalyticsSettings(d: json.Doc, id: u32) -> MedicalScribePostStreamAnalyticsSettings {
     MedicalScribePostStreamAnalyticsSettings(
         match codec.member(d, id, "ClinicalNoteGenerationSettings") { Some(n) => jd_ClinicalNoteGenerationSettings(d, n), None => zero_ClinicalNoteGenerationSettings() }
     )
 }
 
-fn jd_ClinicalNoteGenerationResult(d: json.Doc, id: u32) -> ClinicalNoteGenerationResult {
+private fn jd_ClinicalNoteGenerationResult(d: json.Doc, id: u32) -> ClinicalNoteGenerationResult {
     ClinicalNoteGenerationResult(
         match codec.member(d, id, "ClinicalNoteOutputLocation") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TranscriptOutputLocation") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -604,13 +604,13 @@ fn jd_ClinicalNoteGenerationResult(d: json.Doc, id: u32) -> ClinicalNoteGenerati
     )
 }
 
-fn jd_MedicalScribePostStreamAnalyticsResult(d: json.Doc, id: u32) -> MedicalScribePostStreamAnalyticsResult {
+private fn jd_MedicalScribePostStreamAnalyticsResult(d: json.Doc, id: u32) -> MedicalScribePostStreamAnalyticsResult {
     MedicalScribePostStreamAnalyticsResult(
         match codec.member(d, id, "ClinicalNoteGenerationResult") { Some(n) => Some(jd_ClinicalNoteGenerationResult(d, n)), None => None }
     )
 }
 
-fn jd_MedicalScribeStreamDetails(d: json.Doc, id: u32) -> MedicalScribeStreamDetails {
+private fn jd_MedicalScribeStreamDetails(d: json.Doc, id: u32) -> MedicalScribeStreamDetails {
     MedicalScribeStreamDetails(
         match codec.member(d, id, "SessionId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "StreamCreatedAt") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -631,13 +631,13 @@ fn jd_MedicalScribeStreamDetails(d: json.Doc, id: u32) -> MedicalScribeStreamDet
     )
 }
 
-fn jd_GetMedicalScribeStreamResponse(d: json.Doc, id: u32) -> GetMedicalScribeStreamResponse {
+private fn jd_GetMedicalScribeStreamResponse(d: json.Doc, id: u32) -> GetMedicalScribeStreamResponse {
     GetMedicalScribeStreamResponse(
         match codec.member(d, id, "MedicalScribeStreamDetails") { Some(n) => Some(jd_MedicalScribeStreamDetails(d, n)), None => None }
     )
 }
 
-fn js_AudioEvent(inout w: json.Writer, v: AudioEvent) {
+private fn js_AudioEvent(inout w: json.Writer, v: AudioEvent) {
     w.begin_object()
     match v.audio_chunk {
         Some(x) => {
@@ -649,7 +649,7 @@ fn js_AudioEvent(inout w: json.Writer, v: AudioEvent) {
     w.end_object()
 }
 
-fn js_ChannelDefinition(inout w: json.Writer, v: ChannelDefinition) {
+private fn js_ChannelDefinition(inout w: json.Writer, v: ChannelDefinition) {
     w.begin_object()
     w.key(sys.lit("ChannelId"))
     w.int(v.channel_id as i64)
@@ -658,7 +658,7 @@ fn js_ChannelDefinition(inout w: json.Writer, v: ChannelDefinition) {
     w.end_object()
 }
 
-fn js_CChannelDefinitions(inout w: json.Writer, v: List[ChannelDefinition]) {
+private fn js_CChannelDefinitions(inout w: json.Writer, v: List[ChannelDefinition]) {
     w.begin_array()
     for x in v {
         js_ChannelDefinition(inout w, x)
@@ -666,7 +666,7 @@ fn js_CChannelDefinitions(inout w: json.Writer, v: List[ChannelDefinition]) {
     w.end_array()
 }
 
-fn js_PostCallAnalyticsSettings(inout w: json.Writer, v: PostCallAnalyticsSettings) {
+private fn js_PostCallAnalyticsSettings(inout w: json.Writer, v: PostCallAnalyticsSettings) {
     w.begin_object()
     w.key(sys.lit("OutputLocation"))
     w.string(v.output_location.bytes())
@@ -689,7 +689,7 @@ fn js_PostCallAnalyticsSettings(inout w: json.Writer, v: PostCallAnalyticsSettin
     w.end_object()
 }
 
-fn js_ConfigurationEvent(inout w: json.Writer, v: ConfigurationEvent) {
+private fn js_ConfigurationEvent(inout w: json.Writer, v: ConfigurationEvent) {
     w.begin_object()
     match v.channel_definitions {
         Some(x) => {
@@ -708,7 +708,7 @@ fn js_ConfigurationEvent(inout w: json.Writer, v: ConfigurationEvent) {
     w.end_object()
 }
 
-fn js_AudioStream(inout w: json.Writer, v: AudioStream) {
+private fn js_AudioStream(inout w: json.Writer, v: AudioStream) {
     w.begin_object()
     match v {
         AudioStream_AudioEvent(x) => {
@@ -724,12 +724,12 @@ fn js_AudioStream(inout w: json.Writer, v: AudioStream) {
     w.end_object()
 }
 
-fn js_StartCallAnalyticsStreamTranscriptionRequest(inout w: json.Writer, v: StartCallAnalyticsStreamTranscriptionRequest) {
+private fn js_StartCallAnalyticsStreamTranscriptionRequest(inout w: json.Writer, v: StartCallAnalyticsStreamTranscriptionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CallAnalyticsItem(d: json.Doc, id: u32) -> CallAnalyticsItem {
+private fn jd_CallAnalyticsItem(d: json.Doc, id: u32) -> CallAnalyticsItem {
     CallAnalyticsItem(
         match codec.member(d, id, "BeginOffsetMillis") { Some(n) => Some(codec.j_i64(d, n)), None => None },
         match codec.member(d, id, "EndOffsetMillis") { Some(n) => Some(codec.j_i64(d, n)), None => None },
@@ -741,7 +741,7 @@ fn jd_CallAnalyticsItem(d: json.Doc, id: u32) -> CallAnalyticsItem {
     )
 }
 
-fn jd_CCallAnalyticsItemList(d: json.Doc, id: u32) -> List[CallAnalyticsItem] {
+private fn jd_CCallAnalyticsItemList(d: json.Doc, id: u32) -> List[CallAnalyticsItem] {
     let mut out: List[CallAnalyticsItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -750,7 +750,7 @@ fn jd_CCallAnalyticsItemList(d: json.Doc, id: u32) -> List[CallAnalyticsItem] {
     out
 }
 
-fn jd_CallAnalyticsEntity(d: json.Doc, id: u32) -> CallAnalyticsEntity {
+private fn jd_CallAnalyticsEntity(d: json.Doc, id: u32) -> CallAnalyticsEntity {
     CallAnalyticsEntity(
         match codec.member(d, id, "BeginOffsetMillis") { Some(n) => Some(codec.j_i64(d, n)), None => None },
         match codec.member(d, id, "EndOffsetMillis") { Some(n) => Some(codec.j_i64(d, n)), None => None },
@@ -761,7 +761,7 @@ fn jd_CallAnalyticsEntity(d: json.Doc, id: u32) -> CallAnalyticsEntity {
     )
 }
 
-fn jd_CCallAnalyticsEntityList(d: json.Doc, id: u32) -> List[CallAnalyticsEntity] {
+private fn jd_CCallAnalyticsEntityList(d: json.Doc, id: u32) -> List[CallAnalyticsEntity] {
     let mut out: List[CallAnalyticsEntity] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -770,20 +770,20 @@ fn jd_CCallAnalyticsEntityList(d: json.Doc, id: u32) -> List[CallAnalyticsEntity
     out
 }
 
-fn jd_CharacterOffsets(d: json.Doc, id: u32) -> CharacterOffsets {
+private fn jd_CharacterOffsets(d: json.Doc, id: u32) -> CharacterOffsets {
     CharacterOffsets(
         match codec.member(d, id, "Begin") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "End") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_IssueDetected(d: json.Doc, id: u32) -> IssueDetected {
+private fn jd_IssueDetected(d: json.Doc, id: u32) -> IssueDetected {
     IssueDetected(
         match codec.member(d, id, "CharacterOffsets") { Some(n) => Some(jd_CharacterOffsets(d, n)), None => None }
     )
 }
 
-fn jd_CIssuesDetected(d: json.Doc, id: u32) -> List[IssueDetected] {
+private fn jd_CIssuesDetected(d: json.Doc, id: u32) -> List[IssueDetected] {
     let mut out: List[IssueDetected] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -792,14 +792,14 @@ fn jd_CIssuesDetected(d: json.Doc, id: u32) -> List[IssueDetected] {
     out
 }
 
-fn jd_CallAnalyticsLanguageWithScore(d: json.Doc, id: u32) -> CallAnalyticsLanguageWithScore {
+private fn jd_CallAnalyticsLanguageWithScore(d: json.Doc, id: u32) -> CallAnalyticsLanguageWithScore {
     CallAnalyticsLanguageWithScore(
         match codec.member(d, id, "LanguageCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Score") { Some(n) => codec.j_f64(d, n), None => 0.0 }
     )
 }
 
-fn jd_CCallAnalyticsLanguageIdentification(d: json.Doc, id: u32) -> List[CallAnalyticsLanguageWithScore] {
+private fn jd_CCallAnalyticsLanguageIdentification(d: json.Doc, id: u32) -> List[CallAnalyticsLanguageWithScore] {
     let mut out: List[CallAnalyticsLanguageWithScore] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -808,7 +808,7 @@ fn jd_CCallAnalyticsLanguageIdentification(d: json.Doc, id: u32) -> List[CallAna
     out
 }
 
-fn jd_UtteranceEvent(d: json.Doc, id: u32) -> UtteranceEvent {
+private fn jd_UtteranceEvent(d: json.Doc, id: u32) -> UtteranceEvent {
     UtteranceEvent(
         match codec.member(d, id, "UtteranceId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "IsPartial") { Some(n) => codec.j_bool(d, n), None => false },
@@ -825,7 +825,7 @@ fn jd_UtteranceEvent(d: json.Doc, id: u32) -> UtteranceEvent {
     )
 }
 
-fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -834,14 +834,14 @@ fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_TimestampRange(d: json.Doc, id: u32) -> TimestampRange {
+private fn jd_TimestampRange(d: json.Doc, id: u32) -> TimestampRange {
     TimestampRange(
         match codec.member(d, id, "BeginOffsetMillis") { Some(n) => Some(codec.j_i64(d, n)), None => None },
         match codec.member(d, id, "EndOffsetMillis") { Some(n) => Some(codec.j_i64(d, n)), None => None }
     )
 }
 
-fn jd_CTimestampRanges(d: json.Doc, id: u32) -> List[TimestampRange] {
+private fn jd_CTimestampRanges(d: json.Doc, id: u32) -> List[TimestampRange] {
     let mut out: List[TimestampRange] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -850,13 +850,13 @@ fn jd_CTimestampRanges(d: json.Doc, id: u32) -> List[TimestampRange] {
     out
 }
 
-fn jd_PointsOfInterest(d: json.Doc, id: u32) -> PointsOfInterest {
+private fn jd_PointsOfInterest(d: json.Doc, id: u32) -> PointsOfInterest {
     PointsOfInterest(
         match codec.member(d, id, "TimestampRanges") { Some(n) => Some(jd_CTimestampRanges(d, n)), None => None }
     )
 }
 
-fn jd_CMatchedCategoryDetails(d: json.Doc, id: u32) -> Map[String, PointsOfInterest] {
+private fn jd_CMatchedCategoryDetails(d: json.Doc, id: u32) -> Map[String, PointsOfInterest] {
     let mut out: Map[String, PointsOfInterest] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -868,44 +868,44 @@ fn jd_CMatchedCategoryDetails(d: json.Doc, id: u32) -> Map[String, PointsOfInter
     out
 }
 
-fn jd_CategoryEvent(d: json.Doc, id: u32) -> CategoryEvent {
+private fn jd_CategoryEvent(d: json.Doc, id: u32) -> CategoryEvent {
     CategoryEvent(
         match codec.member(d, id, "MatchedCategories") { Some(n) => Some(jd_CStringList(d, n)), None => None },
         match codec.member(d, id, "MatchedDetails") { Some(n) => Some(jd_CMatchedCategoryDetails(d, n)), None => None }
     )
 }
 
-fn jd_BadRequestException(d: json.Doc, id: u32) -> BadRequestException {
+private fn jd_BadRequestException(d: json.Doc, id: u32) -> BadRequestException {
     BadRequestException(
         match codec.member(d, id, "Message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_LimitExceededException(d: json.Doc, id: u32) -> LimitExceededException {
+private fn jd_LimitExceededException(d: json.Doc, id: u32) -> LimitExceededException {
     LimitExceededException(
         match codec.member(d, id, "Message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_InternalFailureException(d: json.Doc, id: u32) -> InternalFailureException {
+private fn jd_InternalFailureException(d: json.Doc, id: u32) -> InternalFailureException {
     InternalFailureException(
         match codec.member(d, id, "Message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ConflictException(d: json.Doc, id: u32) -> ConflictException {
+private fn jd_ConflictException(d: json.Doc, id: u32) -> ConflictException {
     ConflictException(
         match codec.member(d, id, "Message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ServiceUnavailableException(d: json.Doc, id: u32) -> ServiceUnavailableException {
+private fn jd_ServiceUnavailableException(d: json.Doc, id: u32) -> ServiceUnavailableException {
     ServiceUnavailableException(
         match codec.member(d, id, "Message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CallAnalyticsTranscriptResultStream(d: json.Doc, id: u32) -> CallAnalyticsTranscriptResultStream {
+private fn jd_CallAnalyticsTranscriptResultStream(d: json.Doc, id: u32) -> CallAnalyticsTranscriptResultStream {
     match codec.member(d, id, "UtteranceEvent") {
         Some(n) => return CallAnalyticsTranscriptResultStream_UtteranceEvent(jd_UtteranceEvent(d, n))
         None => {}
@@ -943,7 +943,7 @@ fn jd_CallAnalyticsTranscriptResultStream(d: json.Doc, id: u32) -> CallAnalytics
     CallAnalyticsTranscriptResultStream_Unknown(String.from(""))
 }
 
-fn jd_StartCallAnalyticsStreamTranscriptionResponse(d: json.Doc, id: u32) -> StartCallAnalyticsStreamTranscriptionResponse {
+private fn jd_StartCallAnalyticsStreamTranscriptionResponse(d: json.Doc, id: u32) -> StartCallAnalyticsStreamTranscriptionResponse {
     StartCallAnalyticsStreamTranscriptionResponse(
         match codec.member(d, id, "RequestId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "LanguageCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -968,21 +968,21 @@ fn jd_StartCallAnalyticsStreamTranscriptionResponse(d: json.Doc, id: u32) -> Sta
     )
 }
 
-fn js_MedicalScribeAudioEvent(inout w: json.Writer, v: MedicalScribeAudioEvent) {
+private fn js_MedicalScribeAudioEvent(inout w: json.Writer, v: MedicalScribeAudioEvent) {
     w.begin_object()
     w.key(sys.lit("AudioChunk"))
     w.string(codec.blob_text(v.audio_chunk.copy()).bytes())
     w.end_object()
 }
 
-fn js_MedicalScribeSessionControlEvent(inout w: json.Writer, v: MedicalScribeSessionControlEvent) {
+private fn js_MedicalScribeSessionControlEvent(inout w: json.Writer, v: MedicalScribeSessionControlEvent) {
     w.begin_object()
     w.key(sys.lit("Type"))
     w.string(v.type_.bytes())
     w.end_object()
 }
 
-fn js_MedicalScribePatientContext(inout w: json.Writer, v: MedicalScribePatientContext) {
+private fn js_MedicalScribePatientContext(inout w: json.Writer, v: MedicalScribePatientContext) {
     w.begin_object()
     match v.pronouns {
         Some(x) => {
@@ -994,7 +994,7 @@ fn js_MedicalScribePatientContext(inout w: json.Writer, v: MedicalScribePatientC
     w.end_object()
 }
 
-fn js_MedicalScribeContext(inout w: json.Writer, v: MedicalScribeContext) {
+private fn js_MedicalScribeContext(inout w: json.Writer, v: MedicalScribeContext) {
     w.begin_object()
     match v.patient_context {
         Some(x) => {
@@ -1006,7 +1006,7 @@ fn js_MedicalScribeContext(inout w: json.Writer, v: MedicalScribeContext) {
     w.end_object()
 }
 
-fn js_MedicalScribeConfigurationEvent(inout w: json.Writer, v: MedicalScribeConfigurationEvent) {
+private fn js_MedicalScribeConfigurationEvent(inout w: json.Writer, v: MedicalScribeConfigurationEvent) {
     w.begin_object()
     match v.vocabulary_name {
         Some(x) => {
@@ -1057,7 +1057,7 @@ fn js_MedicalScribeConfigurationEvent(inout w: json.Writer, v: MedicalScribeConf
     w.end_object()
 }
 
-fn js_MedicalScribeInputStream(inout w: json.Writer, v: MedicalScribeInputStream) {
+private fn js_MedicalScribeInputStream(inout w: json.Writer, v: MedicalScribeInputStream) {
     w.begin_object()
     match v {
         MedicalScribeInputStream_AudioEvent(x) => {
@@ -1077,12 +1077,12 @@ fn js_MedicalScribeInputStream(inout w: json.Writer, v: MedicalScribeInputStream
     w.end_object()
 }
 
-fn js_StartMedicalScribeStreamRequest(inout w: json.Writer, v: StartMedicalScribeStreamRequest) {
+private fn js_StartMedicalScribeStreamRequest(inout w: json.Writer, v: StartMedicalScribeStreamRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_MedicalScribeTranscriptItem(d: json.Doc, id: u32) -> MedicalScribeTranscriptItem {
+private fn jd_MedicalScribeTranscriptItem(d: json.Doc, id: u32) -> MedicalScribeTranscriptItem {
     MedicalScribeTranscriptItem(
         match codec.member(d, id, "BeginAudioTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
         match codec.member(d, id, "EndAudioTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
@@ -1093,7 +1093,7 @@ fn jd_MedicalScribeTranscriptItem(d: json.Doc, id: u32) -> MedicalScribeTranscri
     )
 }
 
-fn jd_CMedicalScribeTranscriptItemList(d: json.Doc, id: u32) -> List[MedicalScribeTranscriptItem] {
+private fn jd_CMedicalScribeTranscriptItemList(d: json.Doc, id: u32) -> List[MedicalScribeTranscriptItem] {
     let mut out: List[MedicalScribeTranscriptItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1102,7 +1102,7 @@ fn jd_CMedicalScribeTranscriptItemList(d: json.Doc, id: u32) -> List[MedicalScri
     out
 }
 
-fn jd_MedicalScribeTranscriptSegment(d: json.Doc, id: u32) -> MedicalScribeTranscriptSegment {
+private fn jd_MedicalScribeTranscriptSegment(d: json.Doc, id: u32) -> MedicalScribeTranscriptSegment {
     MedicalScribeTranscriptSegment(
         match codec.member(d, id, "SegmentId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "BeginAudioTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
@@ -1114,13 +1114,13 @@ fn jd_MedicalScribeTranscriptSegment(d: json.Doc, id: u32) -> MedicalScribeTrans
     )
 }
 
-fn jd_MedicalScribeTranscriptEvent(d: json.Doc, id: u32) -> MedicalScribeTranscriptEvent {
+private fn jd_MedicalScribeTranscriptEvent(d: json.Doc, id: u32) -> MedicalScribeTranscriptEvent {
     MedicalScribeTranscriptEvent(
         match codec.member(d, id, "TranscriptSegment") { Some(n) => Some(jd_MedicalScribeTranscriptSegment(d, n)), None => None }
     )
 }
 
-fn jd_MedicalScribeResultStream(d: json.Doc, id: u32) -> MedicalScribeResultStream {
+private fn jd_MedicalScribeResultStream(d: json.Doc, id: u32) -> MedicalScribeResultStream {
     match codec.member(d, id, "TranscriptEvent") {
         Some(n) => return MedicalScribeResultStream_TranscriptEvent(jd_MedicalScribeTranscriptEvent(d, n))
         None => {}
@@ -1154,7 +1154,7 @@ fn jd_MedicalScribeResultStream(d: json.Doc, id: u32) -> MedicalScribeResultStre
     MedicalScribeResultStream_Unknown(String.from(""))
 }
 
-fn jd_StartMedicalScribeStreamResponse(d: json.Doc, id: u32) -> StartMedicalScribeStreamResponse {
+private fn jd_StartMedicalScribeStreamResponse(d: json.Doc, id: u32) -> StartMedicalScribeStreamResponse {
     StartMedicalScribeStreamResponse(
         match codec.member(d, id, "SessionId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "RequestId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1165,12 +1165,12 @@ fn jd_StartMedicalScribeStreamResponse(d: json.Doc, id: u32) -> StartMedicalScri
     )
 }
 
-fn js_StartMedicalStreamTranscriptionRequest(inout w: json.Writer, v: StartMedicalStreamTranscriptionRequest) {
+private fn js_StartMedicalStreamTranscriptionRequest(inout w: json.Writer, v: StartMedicalStreamTranscriptionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_MedicalItem(d: json.Doc, id: u32) -> MedicalItem {
+private fn jd_MedicalItem(d: json.Doc, id: u32) -> MedicalItem {
     MedicalItem(
         match codec.member(d, id, "StartTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
         match codec.member(d, id, "EndTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
@@ -1181,7 +1181,7 @@ fn jd_MedicalItem(d: json.Doc, id: u32) -> MedicalItem {
     )
 }
 
-fn jd_CMedicalItemList(d: json.Doc, id: u32) -> List[MedicalItem] {
+private fn jd_CMedicalItemList(d: json.Doc, id: u32) -> List[MedicalItem] {
     let mut out: List[MedicalItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1190,7 +1190,7 @@ fn jd_CMedicalItemList(d: json.Doc, id: u32) -> List[MedicalItem] {
     out
 }
 
-fn jd_MedicalEntity(d: json.Doc, id: u32) -> MedicalEntity {
+private fn jd_MedicalEntity(d: json.Doc, id: u32) -> MedicalEntity {
     MedicalEntity(
         match codec.member(d, id, "StartTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
         match codec.member(d, id, "EndTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
@@ -1200,7 +1200,7 @@ fn jd_MedicalEntity(d: json.Doc, id: u32) -> MedicalEntity {
     )
 }
 
-fn jd_CMedicalEntityList(d: json.Doc, id: u32) -> List[MedicalEntity] {
+private fn jd_CMedicalEntityList(d: json.Doc, id: u32) -> List[MedicalEntity] {
     let mut out: List[MedicalEntity] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1209,7 +1209,7 @@ fn jd_CMedicalEntityList(d: json.Doc, id: u32) -> List[MedicalEntity] {
     out
 }
 
-fn jd_MedicalAlternative(d: json.Doc, id: u32) -> MedicalAlternative {
+private fn jd_MedicalAlternative(d: json.Doc, id: u32) -> MedicalAlternative {
     MedicalAlternative(
         match codec.member(d, id, "Transcript") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Items") { Some(n) => Some(jd_CMedicalItemList(d, n)), None => None },
@@ -1217,7 +1217,7 @@ fn jd_MedicalAlternative(d: json.Doc, id: u32) -> MedicalAlternative {
     )
 }
 
-fn jd_CMedicalAlternativeList(d: json.Doc, id: u32) -> List[MedicalAlternative] {
+private fn jd_CMedicalAlternativeList(d: json.Doc, id: u32) -> List[MedicalAlternative] {
     let mut out: List[MedicalAlternative] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1226,7 +1226,7 @@ fn jd_CMedicalAlternativeList(d: json.Doc, id: u32) -> List[MedicalAlternative] 
     out
 }
 
-fn jd_MedicalResult(d: json.Doc, id: u32) -> MedicalResult {
+private fn jd_MedicalResult(d: json.Doc, id: u32) -> MedicalResult {
     MedicalResult(
         match codec.member(d, id, "ResultId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "StartTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
@@ -1237,7 +1237,7 @@ fn jd_MedicalResult(d: json.Doc, id: u32) -> MedicalResult {
     )
 }
 
-fn jd_CMedicalResultList(d: json.Doc, id: u32) -> List[MedicalResult] {
+private fn jd_CMedicalResultList(d: json.Doc, id: u32) -> List[MedicalResult] {
     let mut out: List[MedicalResult] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1246,19 +1246,19 @@ fn jd_CMedicalResultList(d: json.Doc, id: u32) -> List[MedicalResult] {
     out
 }
 
-fn jd_MedicalTranscript(d: json.Doc, id: u32) -> MedicalTranscript {
+private fn jd_MedicalTranscript(d: json.Doc, id: u32) -> MedicalTranscript {
     MedicalTranscript(
         match codec.member(d, id, "Results") { Some(n) => Some(jd_CMedicalResultList(d, n)), None => None }
     )
 }
 
-fn jd_MedicalTranscriptEvent(d: json.Doc, id: u32) -> MedicalTranscriptEvent {
+private fn jd_MedicalTranscriptEvent(d: json.Doc, id: u32) -> MedicalTranscriptEvent {
     MedicalTranscriptEvent(
         match codec.member(d, id, "Transcript") { Some(n) => Some(jd_MedicalTranscript(d, n)), None => None }
     )
 }
 
-fn jd_MedicalTranscriptResultStream(d: json.Doc, id: u32) -> MedicalTranscriptResultStream {
+private fn jd_MedicalTranscriptResultStream(d: json.Doc, id: u32) -> MedicalTranscriptResultStream {
     match codec.member(d, id, "TranscriptEvent") {
         Some(n) => return MedicalTranscriptResultStream_TranscriptEvent(jd_MedicalTranscriptEvent(d, n))
         None => {}
@@ -1292,7 +1292,7 @@ fn jd_MedicalTranscriptResultStream(d: json.Doc, id: u32) -> MedicalTranscriptRe
     MedicalTranscriptResultStream_Unknown(String.from(""))
 }
 
-fn jd_StartMedicalStreamTranscriptionResponse(d: json.Doc, id: u32) -> StartMedicalStreamTranscriptionResponse {
+private fn jd_StartMedicalStreamTranscriptionResponse(d: json.Doc, id: u32) -> StartMedicalStreamTranscriptionResponse {
     StartMedicalStreamTranscriptionResponse(
         match codec.member(d, id, "RequestId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "LanguageCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1310,12 +1310,12 @@ fn jd_StartMedicalStreamTranscriptionResponse(d: json.Doc, id: u32) -> StartMedi
     )
 }
 
-fn js_StartStreamTranscriptionRequest(inout w: json.Writer, v: StartStreamTranscriptionRequest) {
+private fn js_StartStreamTranscriptionRequest(inout w: json.Writer, v: StartStreamTranscriptionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Item(d: json.Doc, id: u32) -> Item {
+private fn jd_Item(d: json.Doc, id: u32) -> Item {
     Item(
         match codec.member(d, id, "StartTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
         match codec.member(d, id, "EndTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
@@ -1328,7 +1328,7 @@ fn jd_Item(d: json.Doc, id: u32) -> Item {
     )
 }
 
-fn jd_CItemList(d: json.Doc, id: u32) -> List[Item] {
+private fn jd_CItemList(d: json.Doc, id: u32) -> List[Item] {
     let mut out: List[Item] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1337,7 +1337,7 @@ fn jd_CItemList(d: json.Doc, id: u32) -> List[Item] {
     out
 }
 
-fn jd_Entity(d: json.Doc, id: u32) -> Entity {
+private fn jd_Entity(d: json.Doc, id: u32) -> Entity {
     Entity(
         match codec.member(d, id, "StartTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
         match codec.member(d, id, "EndTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
@@ -1348,7 +1348,7 @@ fn jd_Entity(d: json.Doc, id: u32) -> Entity {
     )
 }
 
-fn jd_CEntityList(d: json.Doc, id: u32) -> List[Entity] {
+private fn jd_CEntityList(d: json.Doc, id: u32) -> List[Entity] {
     let mut out: List[Entity] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1357,7 +1357,7 @@ fn jd_CEntityList(d: json.Doc, id: u32) -> List[Entity] {
     out
 }
 
-fn jd_Alternative(d: json.Doc, id: u32) -> Alternative {
+private fn jd_Alternative(d: json.Doc, id: u32) -> Alternative {
     Alternative(
         match codec.member(d, id, "Transcript") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Items") { Some(n) => Some(jd_CItemList(d, n)), None => None },
@@ -1365,7 +1365,7 @@ fn jd_Alternative(d: json.Doc, id: u32) -> Alternative {
     )
 }
 
-fn jd_CAlternativeList(d: json.Doc, id: u32) -> List[Alternative] {
+private fn jd_CAlternativeList(d: json.Doc, id: u32) -> List[Alternative] {
     let mut out: List[Alternative] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1374,14 +1374,14 @@ fn jd_CAlternativeList(d: json.Doc, id: u32) -> List[Alternative] {
     out
 }
 
-fn jd_LanguageWithScore(d: json.Doc, id: u32) -> LanguageWithScore {
+private fn jd_LanguageWithScore(d: json.Doc, id: u32) -> LanguageWithScore {
     LanguageWithScore(
         match codec.member(d, id, "LanguageCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Score") { Some(n) => codec.j_f64(d, n), None => 0.0 }
     )
 }
 
-fn jd_CLanguageIdentification(d: json.Doc, id: u32) -> List[LanguageWithScore] {
+private fn jd_CLanguageIdentification(d: json.Doc, id: u32) -> List[LanguageWithScore] {
     let mut out: List[LanguageWithScore] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1390,7 +1390,7 @@ fn jd_CLanguageIdentification(d: json.Doc, id: u32) -> List[LanguageWithScore] {
     out
 }
 
-fn jd_ResultShape(d: json.Doc, id: u32) -> ResultShape {
+private fn jd_ResultShape(d: json.Doc, id: u32) -> ResultShape {
     ResultShape(
         match codec.member(d, id, "ResultId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "StartTime") { Some(n) => codec.j_f64(d, n), None => 0.0 },
@@ -1403,7 +1403,7 @@ fn jd_ResultShape(d: json.Doc, id: u32) -> ResultShape {
     )
 }
 
-fn jd_CResultList(d: json.Doc, id: u32) -> List[ResultShape] {
+private fn jd_CResultList(d: json.Doc, id: u32) -> List[ResultShape] {
     let mut out: List[ResultShape] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1412,19 +1412,19 @@ fn jd_CResultList(d: json.Doc, id: u32) -> List[ResultShape] {
     out
 }
 
-fn jd_Transcript(d: json.Doc, id: u32) -> Transcript {
+private fn jd_Transcript(d: json.Doc, id: u32) -> Transcript {
     Transcript(
         match codec.member(d, id, "Results") { Some(n) => Some(jd_CResultList(d, n)), None => None }
     )
 }
 
-fn jd_TranscriptEvent(d: json.Doc, id: u32) -> TranscriptEvent {
+private fn jd_TranscriptEvent(d: json.Doc, id: u32) -> TranscriptEvent {
     TranscriptEvent(
         match codec.member(d, id, "Transcript") { Some(n) => Some(jd_Transcript(d, n)), None => None }
     )
 }
 
-fn jd_TranscriptResultStream(d: json.Doc, id: u32) -> TranscriptResultStream {
+private fn jd_TranscriptResultStream(d: json.Doc, id: u32) -> TranscriptResultStream {
     match codec.member(d, id, "TranscriptEvent") {
         Some(n) => return TranscriptResultStream_TranscriptEvent(jd_TranscriptEvent(d, n))
         None => {}
@@ -1458,7 +1458,7 @@ fn jd_TranscriptResultStream(d: json.Doc, id: u32) -> TranscriptResultStream {
     TranscriptResultStream_Unknown(String.from(""))
 }
 
-fn jd_StartStreamTranscriptionResponse(d: json.Doc, id: u32) -> StartStreamTranscriptionResponse {
+private fn jd_StartStreamTranscriptionResponse(d: json.Doc, id: u32) -> StartStreamTranscriptionResponse {
     StartStreamTranscriptionResponse(
         match codec.member(d, id, "RequestId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "LanguageCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1490,7 +1490,7 @@ fn jd_StartStreamTranscriptionResponse(d: json.Doc, id: u32) -> StartStreamTrans
 }
 
 /// Provides details about the specified Amazon Web Services HealthScribe streaming session.
-pub fn get_medical_scribe_stream(c: Client, input: GetMedicalScribeStreamRequest) -> Result[GetMedicalScribeStreamResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_medical_scribe_stream(c: Client, input: GetMedicalScribeStreamRequest) -> Result[GetMedicalScribeStreamResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetMedicalScribeStream")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1506,7 +1506,7 @@ pub fn get_medical_scribe_stream(c: Client, input: GetMedicalScribeStreamRequest
     Ok(out)
 }
 
-fn rq_start_call_analytics_stream_transcription(input: StartCallAnalyticsStreamTranscriptionRequest) -> client.Request uses io {
+private fn rq_start_call_analytics_stream_transcription(input: StartCallAnalyticsStreamTranscriptionRequest) -> client.Request uses io {
     let mut req = client.request("StartCallAnalyticsStreamTranscription")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1584,7 +1584,7 @@ fn rq_start_call_analytics_stream_transcription(input: StartCallAnalyticsStreamT
 
 /// An open `start_call_analytics_stream_transcription`: events go out through `sender` (or `send`) and come back from `next`, at the
 /// same time if two tasks do it. Keep it for as long as either: dropping its last copy ends the connection.
-pub type StartCallAnalyticsStreamTranscriptionStream = { sender: AudioStreamSender, two: streaming.Duplex }
+type StartCallAnalyticsStreamTranscriptionStream = { sender: AudioStreamSender, two: streaming.Duplex }
 
 impl StartCallAnalyticsStreamTranscriptionStream {
     /// Sends one event (`sender.send`).
@@ -1703,14 +1703,14 @@ impl StartCallAnalyticsStreamTranscriptionStream {
 ///
 /// Opens the stream and sends the events `input.audio_stream` holds, which may be none; `aws.streaming`'s
 /// `Duplex` says how it behaves.
-pub fn start_call_analytics_stream_transcription(c: Client, input: StartCallAnalyticsStreamTranscriptionRequest) -> Result[StartCallAnalyticsStreamTranscriptionStream, client.Error] uses net, io, clock, threads, fs {
+fn start_call_analytics_stream_transcription(c: Client, input: StartCallAnalyticsStreamTranscriptionRequest) -> Result[StartCallAnalyticsStreamTranscriptionStream, client.Error] uses net, io, clock, threads, fs {
     let two = runtime.duplex(c.cfg, c.svc, rq_start_call_analytics_stream_transcription(input))?
     let st = StartCallAnalyticsStreamTranscriptionStream(AudioStreamSender(two.sender), two)
     for e in input.audio_stream { st.send(e)? }
     Ok(st)
 }
 
-fn rq_start_medical_scribe_stream(input: StartMedicalScribeStreamRequest) -> client.Request uses io {
+private fn rq_start_medical_scribe_stream(input: StartMedicalScribeStreamRequest) -> client.Request uses io {
     let mut req = client.request("StartMedicalScribeStream")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1729,7 +1729,7 @@ fn rq_start_medical_scribe_stream(input: StartMedicalScribeStreamRequest) -> cli
 
 /// An open `start_medical_scribe_stream`: events go out through `sender` (or `send`) and come back from `next`, at the
 /// same time if two tasks do it. Keep it for as long as either: dropping its last copy ends the connection.
-pub type StartMedicalScribeStream = { sender: MedicalScribeInputStreamSender, two: streaming.Duplex }
+type StartMedicalScribeStream = { sender: MedicalScribeInputStreamSender, two: streaming.Duplex }
 
 impl StartMedicalScribeStream {
     /// Sends one event (`sender.send`).
@@ -1792,14 +1792,14 @@ impl StartMedicalScribeStream {
 ///
 /// Opens the stream and sends the events `input.input_stream` holds, which may be none; `aws.streaming`'s
 /// `Duplex` says how it behaves.
-pub fn start_medical_scribe_stream(c: Client, input: StartMedicalScribeStreamRequest) -> Result[StartMedicalScribeStream, client.Error] uses net, io, clock, threads, fs {
+fn start_medical_scribe_stream(c: Client, input: StartMedicalScribeStreamRequest) -> Result[StartMedicalScribeStream, client.Error] uses net, io, clock, threads, fs {
     let two = runtime.duplex(c.cfg, c.svc, rq_start_medical_scribe_stream(input))?
     let st = StartMedicalScribeStream(MedicalScribeInputStreamSender(two.sender), two)
     for e in input.input_stream { st.send(e)? }
     Ok(st)
 }
 
-fn rq_start_medical_stream_transcription(input: StartMedicalStreamTranscriptionRequest) -> client.Request uses io {
+private fn rq_start_medical_stream_transcription(input: StartMedicalStreamTranscriptionRequest) -> client.Request uses io {
     let mut req = client.request("StartMedicalStreamTranscription")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1840,7 +1840,7 @@ fn rq_start_medical_stream_transcription(input: StartMedicalStreamTranscriptionR
 
 /// An open `start_medical_stream_transcription`: events go out through `sender` (or `send`) and come back from `next`, at the
 /// same time if two tasks do it. Keep it for as long as either: dropping its last copy ends the connection.
-pub type StartMedicalStreamTranscriptionStream = { sender: AudioStreamSender, two: streaming.Duplex }
+type StartMedicalStreamTranscriptionStream = { sender: AudioStreamSender, two: streaming.Duplex }
 
 impl StartMedicalStreamTranscriptionStream {
     /// Sends one event (`sender.send`).
@@ -1931,14 +1931,14 @@ impl StartMedicalStreamTranscriptionStream {
 ///
 /// Opens the stream and sends the events `input.audio_stream` holds, which may be none; `aws.streaming`'s
 /// `Duplex` says how it behaves.
-pub fn start_medical_stream_transcription(c: Client, input: StartMedicalStreamTranscriptionRequest) -> Result[StartMedicalStreamTranscriptionStream, client.Error] uses net, io, clock, threads, fs {
+fn start_medical_stream_transcription(c: Client, input: StartMedicalStreamTranscriptionRequest) -> Result[StartMedicalStreamTranscriptionStream, client.Error] uses net, io, clock, threads, fs {
     let two = runtime.duplex(c.cfg, c.svc, rq_start_medical_stream_transcription(input))?
     let st = StartMedicalStreamTranscriptionStream(AudioStreamSender(two.sender), two)
     for e in input.audio_stream { st.send(e)? }
     Ok(st)
 }
 
-fn rq_start_stream_transcription(input: StartStreamTranscriptionRequest) -> client.Request uses io {
+private fn rq_start_stream_transcription(input: StartStreamTranscriptionRequest) -> client.Request uses io {
     let mut req = client.request("StartStreamTranscription")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2040,7 +2040,7 @@ fn rq_start_stream_transcription(input: StartStreamTranscriptionRequest) -> clie
 
 /// An open `start_stream_transcription`: events go out through `sender` (or `send`) and come back from `next`, at the
 /// same time if two tasks do it. Keep it for as long as either: dropping its last copy ends the connection.
-pub type StartStreamTranscriptionStream = { sender: AudioStreamSender, two: streaming.Duplex }
+type StartStreamTranscriptionStream = { sender: AudioStreamSender, two: streaming.Duplex }
 
 impl StartStreamTranscriptionStream {
     /// Sends one event (`sender.send`).
@@ -2183,14 +2183,14 @@ impl StartStreamTranscriptionStream {
 ///
 /// Opens the stream and sends the events `input.audio_stream` holds, which may be none; `aws.streaming`'s
 /// `Duplex` says how it behaves.
-pub fn start_stream_transcription(c: Client, input: StartStreamTranscriptionRequest) -> Result[StartStreamTranscriptionStream, client.Error] uses net, io, clock, threads, fs {
+fn start_stream_transcription(c: Client, input: StartStreamTranscriptionRequest) -> Result[StartStreamTranscriptionStream, client.Error] uses net, io, clock, threads, fs {
     let two = runtime.duplex(c.cfg, c.svc, rq_start_stream_transcription(input))?
     let st = StartStreamTranscriptionStream(AudioStreamSender(two.sender), two)
     for e in input.audio_stream { st.send(e)? }
     Ok(st)
 }
 
-fn es_CallAnalyticsTranscriptResultStream(body: List[u8]) -> Result[List[CallAnalyticsTranscriptResultStream], client.Error] {
+private fn es_CallAnalyticsTranscriptResultStream(body: List[u8]) -> Result[List[CallAnalyticsTranscriptResultStream], client.Error] {
     let msgs = match eventstream.decode(body) {
         Ok(x) => x
         Err(m) => return Err(client.Decode(m))
@@ -2210,7 +2210,7 @@ fn es_CallAnalyticsTranscriptResultStream(body: List[u8]) -> Result[List[CallAna
     Ok(out)
 }
 
-fn ev_CallAnalyticsTranscriptResultStream(m: eventstream.Message) -> Result[CallAnalyticsTranscriptResultStream, client.Error] {
+private fn ev_CallAnalyticsTranscriptResultStream(m: eventstream.Message) -> Result[CallAnalyticsTranscriptResultStream, client.Error] {
     let et = eventstream.header_text(m, ":event-type")
     if et == String.from("UtteranceEvent") {
         let d = match codec.j_parse(m.payload.copy()) {
@@ -2231,7 +2231,7 @@ fn ev_CallAnalyticsTranscriptResultStream(m: eventstream.Message) -> Result[Call
     Ok(CallAnalyticsTranscriptResultStream_Unknown(et))
 }
 
-fn es_MedicalScribeResultStream(body: List[u8]) -> Result[List[MedicalScribeResultStream], client.Error] {
+private fn es_MedicalScribeResultStream(body: List[u8]) -> Result[List[MedicalScribeResultStream], client.Error] {
     let msgs = match eventstream.decode(body) {
         Ok(x) => x
         Err(m) => return Err(client.Decode(m))
@@ -2251,7 +2251,7 @@ fn es_MedicalScribeResultStream(body: List[u8]) -> Result[List[MedicalScribeResu
     Ok(out)
 }
 
-fn ev_MedicalScribeResultStream(m: eventstream.Message) -> Result[MedicalScribeResultStream, client.Error] {
+private fn ev_MedicalScribeResultStream(m: eventstream.Message) -> Result[MedicalScribeResultStream, client.Error] {
     let et = eventstream.header_text(m, ":event-type")
     if et == String.from("TranscriptEvent") {
         let d = match codec.j_parse(m.payload.copy()) {
@@ -2264,7 +2264,7 @@ fn ev_MedicalScribeResultStream(m: eventstream.Message) -> Result[MedicalScribeR
     Ok(MedicalScribeResultStream_Unknown(et))
 }
 
-fn es_MedicalTranscriptResultStream(body: List[u8]) -> Result[List[MedicalTranscriptResultStream], client.Error] {
+private fn es_MedicalTranscriptResultStream(body: List[u8]) -> Result[List[MedicalTranscriptResultStream], client.Error] {
     let msgs = match eventstream.decode(body) {
         Ok(x) => x
         Err(m) => return Err(client.Decode(m))
@@ -2284,7 +2284,7 @@ fn es_MedicalTranscriptResultStream(body: List[u8]) -> Result[List[MedicalTransc
     Ok(out)
 }
 
-fn ev_MedicalTranscriptResultStream(m: eventstream.Message) -> Result[MedicalTranscriptResultStream, client.Error] {
+private fn ev_MedicalTranscriptResultStream(m: eventstream.Message) -> Result[MedicalTranscriptResultStream, client.Error] {
     let et = eventstream.header_text(m, ":event-type")
     if et == String.from("TranscriptEvent") {
         let d = match codec.j_parse(m.payload.copy()) {
@@ -2297,7 +2297,7 @@ fn ev_MedicalTranscriptResultStream(m: eventstream.Message) -> Result[MedicalTra
     Ok(MedicalTranscriptResultStream_Unknown(et))
 }
 
-fn es_TranscriptResultStream(body: List[u8]) -> Result[List[TranscriptResultStream], client.Error] {
+private fn es_TranscriptResultStream(body: List[u8]) -> Result[List[TranscriptResultStream], client.Error] {
     let msgs = match eventstream.decode(body) {
         Ok(x) => x
         Err(m) => return Err(client.Decode(m))
@@ -2317,7 +2317,7 @@ fn es_TranscriptResultStream(body: List[u8]) -> Result[List[TranscriptResultStre
     Ok(out)
 }
 
-fn ev_TranscriptResultStream(m: eventstream.Message) -> Result[TranscriptResultStream, client.Error] {
+private fn ev_TranscriptResultStream(m: eventstream.Message) -> Result[TranscriptResultStream, client.Error] {
     let et = eventstream.header_text(m, ":event-type")
     if et == String.from("TranscriptEvent") {
         let d = match codec.j_parse(m.payload.copy()) {
@@ -2330,7 +2330,7 @@ fn ev_TranscriptResultStream(m: eventstream.Message) -> Result[TranscriptResultS
     Ok(TranscriptResultStream_Unknown(et))
 }
 
-fn en_AudioStream(e: AudioStream) -> Result[eventstream.Message, client.Error] {
+private fn en_AudioStream(e: AudioStream) -> Result[eventstream.Message, client.Error] {
     let mut hs = List[eventstream.string_header(":message-type", sys.lit("event"))]
     let mut body: List[u8] = List.new()
     match e {
@@ -2355,7 +2355,7 @@ fn en_AudioStream(e: AudioStream) -> Result[eventstream.Message, client.Error] {
 }
 
 /// Sends `AudioStream` events, from any task, one after the other. A copy sends on the same stream.
-pub type AudioStreamSender = { out: streaming.Sender }
+type AudioStreamSender = { out: streaming.Sender }
 
 impl AudioStreamSender {
     /// Signs and sends one event, waiting at most the client's timeout for the service to take it.
@@ -2365,7 +2365,7 @@ impl AudioStreamSender {
     fn finish(self) -> Result[(), client.Error] uses io, clock, threads { self.out.finish() }
 }
 
-fn en_MedicalScribeInputStream(e: MedicalScribeInputStream) -> Result[eventstream.Message, client.Error] {
+private fn en_MedicalScribeInputStream(e: MedicalScribeInputStream) -> Result[eventstream.Message, client.Error] {
     let mut hs = List[eventstream.string_header(":message-type", sys.lit("event"))]
     let mut body: List[u8] = List.new()
     match e {
@@ -2394,7 +2394,7 @@ fn en_MedicalScribeInputStream(e: MedicalScribeInputStream) -> Result[eventstrea
 }
 
 /// Sends `MedicalScribeInputStream` events, from any task, one after the other. A copy sends on the same stream.
-pub type MedicalScribeInputStreamSender = { out: streaming.Sender }
+type MedicalScribeInputStreamSender = { out: streaming.Sender }
 
 impl MedicalScribeInputStreamSender {
     /// Signs and sends one event, waiting at most the client's timeout for the service to take it.
@@ -2404,4 +2404,4 @@ impl MedicalScribeInputStreamSender {
     fn finish(self) -> Result[(), client.Error] uses io, clock, threads { self.out.finish() }
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://transcribestreaming-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://transcribestreaming-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://transcribestreaming.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://transcribestreaming.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://transcribestreaming-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://transcribestreaming-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://transcribestreaming.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://transcribestreaming.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

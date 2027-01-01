@@ -15,348 +15,348 @@ import aws.client as runtime
 import aws.partitions
 
 /// A DSQL client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("DSQL"), String.from("dsql"), client.RestJson1, String.from("2018-05-10"), rules, String.from("DSQL"), false)))
 }
 
 /// Defines the structure for multi-Region cluster configurations, including the set of linked clusters and, for a cluster that has a witness Region, the witness Region.
-pub type MultiRegionProperties = { witness_region: Option[String], clusters: Option[List[String]], multi_region_enabled: Option[bool] }
+type MultiRegionProperties = { witness_region: Option[String], clusters: Option[List[String]], multi_region_enabled: Option[bool] }
 
 /// Specifies a point in time to nanosecond precision, as a number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z) plus a number of nanoseconds within that second.
-pub type Timespec = { seconds: i64, nanoseconds: i32 }
+type Timespec = { seconds: i64, nanoseconds: i32 }
 
 /// Specifies a point in a source cluster's history, either as a timestamp to millisecond precision or as a Timespec to nanosecond precision.
-pub type PointInTimeTarget = | PointInTimeTarget_timestamp(v: time.Timestamp) | PointInTimeTarget_timespec(v: Timespec) | PointInTimeTarget_Unknown(name: String)
+type PointInTimeTarget = | PointInTimeTarget_timestamp(v: time.Timestamp) | PointInTimeTarget_timespec(v: Timespec) | PointInTimeTarget_Unknown(name: String)
 
 /// Specifies the source cluster and the point in its history to create a new cluster from.
-pub type PointInTimeSource = { source_cluster_identifier: String, target: PointInTimeTarget }
+type PointInTimeSource = { source_cluster_identifier: String, target: PointInTimeTarget }
 
 /// Specifies where a new cluster's data comes from.
-pub type ClusterSource = | ClusterSource_pointInTime(v: PointInTimeSource) | ClusterSource_Unknown(name: String)
+type ClusterSource = | ClusterSource_pointInTime(v: PointInTimeSource) | ClusterSource_Unknown(name: String)
 
 /// A metric group to enable for advanced monitoring.
-pub type MetricGroupRequest = { metric_group: String }
+type MetricGroupRequest = { metric_group: String }
 
-pub type CreateClusterInput = { deletion_protection_enabled: Option[bool], kms_encryption_key: Option[String], tags: Option[Map[String, String]], client_token: Option[String], multi_region_properties: Option[MultiRegionProperties], policy: Option[String], recovery_period_in_days: Option[i32], source: Option[ClusterSource], metric_groups: Option[List[MetricGroupRequest]], bypass_policy_lockout_safety_check: Option[bool] }
+type CreateClusterInput = { deletion_protection_enabled: Option[bool], kms_encryption_key: Option[String], tags: Option[Map[String, String]], client_token: Option[String], multi_region_properties: Option[MultiRegionProperties], policy: Option[String], recovery_period_in_days: Option[i32], source: Option[ClusterSource], metric_groups: Option[List[MetricGroupRequest]], bypass_policy_lockout_safety_check: Option[bool] }
 
 /// Configuration details about encryption for the cluster including the KMS key ARN, encryption type, and encryption status.
-pub type EncryptionDetails = { encryption_type: String, kms_key_arn: Option[String], encryption_status: String }
+type EncryptionDetails = { encryption_type: String, kms_key_arn: Option[String], encryption_status: String }
 
 /// Contains a cluster's point-in-time recovery settings and recovery window.
-pub type RecoveryDetails = { earliest_recoverable_time: Option[time.Timestamp], recovery_period_in_days: i32, recoverable_until: Option[time.Timestamp] }
+type RecoveryDetails = { earliest_recoverable_time: Option[time.Timestamp], recovery_period_in_days: i32, recoverable_until: Option[time.Timestamp] }
 
 /// Contains information about the source cluster that you created a cluster from.
-pub type PointInTimeSourceDetails = { source_cluster_arn: String }
+type PointInTimeSourceDetails = { source_cluster_arn: String }
 
 /// Contains information about the source that you created a cluster from, including the source cluster's ARN.
-pub type ClusterSourceDetails = | ClusterSourceDetails_pointInTime(v: PointInTimeSourceDetails) | ClusterSourceDetails_Unknown(name: String)
+type ClusterSourceDetails = | ClusterSourceDetails_pointInTime(v: PointInTimeSourceDetails) | ClusterSourceDetails_Unknown(name: String)
 
 /// A metric group that you enabled for advanced monitoring on a cluster.
-pub type MetricGroupResponse = { metric_group: String }
+type MetricGroupResponse = { metric_group: String }
 
 /// The output of a created cluster.
-pub type CreateClusterOutput = { identifier: String, arn: String, status: String, creation_time: time.Timestamp, multi_region_properties: Option[MultiRegionProperties], encryption_details: Option[EncryptionDetails], deletion_protection_enabled: bool, endpoint: Option[String], recovery_details: Option[RecoveryDetails], source: Option[ClusterSourceDetails], metric_groups: Option[List[MetricGroupResponse]] }
+type CreateClusterOutput = { identifier: String, arn: String, status: String, creation_time: time.Timestamp, multi_region_properties: Option[MultiRegionProperties], encryption_details: Option[EncryptionDetails], deletion_protection_enabled: bool, endpoint: Option[String], recovery_details: Option[RecoveryDetails], source: Option[ClusterSourceDetails], metric_groups: Option[List[MetricGroupResponse]] }
 
 /// Kinesis stream target configuration.
-pub type KinesisTargetDefinition = { stream_arn: String, role_arn: String }
+type KinesisTargetDefinition = { stream_arn: String, role_arn: String }
 
 /// Target definition for stream destination.
-pub type TargetDefinition = | TargetDefinition_kinesis(v: KinesisTargetDefinition) | TargetDefinition_Unknown(name: String)
+type TargetDefinition = | TargetDefinition_kinesis(v: KinesisTargetDefinition) | TargetDefinition_Unknown(name: String)
 
-pub type CreateStreamInput = { cluster_identifier: String, target_definition: TargetDefinition, ordering: String, format: String, tags: Option[Map[String, String]], client_token: Option[String] }
+type CreateStreamInput = { cluster_identifier: String, target_definition: TargetDefinition, ordering: String, format: String, tags: Option[Map[String, String]], client_token: Option[String] }
 
 /// The output of a created stream.
-pub type CreateStreamOutput = { cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp, ordering: String, format: String }
+type CreateStreamOutput = { cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp, ordering: String, format: String }
 
-pub type DeleteClusterInput = { identifier: String, client_token: Option[String] }
+type DeleteClusterInput = { identifier: String, client_token: Option[String] }
 
 /// The output from a deleted cluster.
-pub type DeleteClusterOutput = { identifier: String, arn: String, status: String, creation_time: time.Timestamp }
+type DeleteClusterOutput = { identifier: String, arn: String, status: String, creation_time: time.Timestamp }
 
-pub type DeleteClusterPolicyInput = { identifier: String, expected_policy_version: Option[String], client_token: Option[String] }
+type DeleteClusterPolicyInput = { identifier: String, expected_policy_version: Option[String], client_token: Option[String] }
 
-pub type DeleteClusterPolicyOutput = { policy_version: String }
+type DeleteClusterPolicyOutput = { policy_version: String }
 
-pub type DeleteStreamInput = { cluster_identifier: String, stream_identifier: String, client_token: Option[String] }
+type DeleteStreamInput = { cluster_identifier: String, stream_identifier: String, client_token: Option[String] }
 
 /// The output from a deleted stream.
-pub type DeleteStreamOutput = { cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp }
+type DeleteStreamOutput = { cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp }
 
-pub type GetClusterInput = { identifier: String, include_deleted: Option[bool] }
+type GetClusterInput = { identifier: String, include_deleted: Option[bool] }
 
 /// Contains the reason that a cluster is in its current status.
-pub type ClusterStatusReason = { error: String }
+type ClusterStatusReason = { error: String }
 
 /// The output of a cluster.
-pub type GetClusterOutput = { identifier: String, arn: String, status: String, creation_time: time.Timestamp, deletion_protection_enabled: bool, deletion_time: Option[time.Timestamp], multi_region_properties: Option[MultiRegionProperties], tags: Option[Map[String, String]], encryption_details: Option[EncryptionDetails], endpoint: Option[String], recovery_details: Option[RecoveryDetails], source: Option[ClusterSourceDetails], creation_progress_percent: Option[i32], status_reason: Option[ClusterStatusReason], metric_groups: Option[List[MetricGroupResponse]] }
+type GetClusterOutput = { identifier: String, arn: String, status: String, creation_time: time.Timestamp, deletion_protection_enabled: bool, deletion_time: Option[time.Timestamp], multi_region_properties: Option[MultiRegionProperties], tags: Option[Map[String, String]], encryption_details: Option[EncryptionDetails], endpoint: Option[String], recovery_details: Option[RecoveryDetails], source: Option[ClusterSourceDetails], creation_progress_percent: Option[i32], status_reason: Option[ClusterStatusReason], metric_groups: Option[List[MetricGroupResponse]] }
 
-pub type GetClusterPolicyInput = { identifier: String }
+type GetClusterPolicyInput = { identifier: String }
 
-pub type GetClusterPolicyOutput = { policy: String, policy_version: String }
+type GetClusterPolicyOutput = { policy: String, policy_version: String }
 
-pub type GetStreamInput = { cluster_identifier: String, stream_identifier: String }
+type GetStreamInput = { cluster_identifier: String, stream_identifier: String }
 
 /// Stream status reason with error and timestamp.
-pub type StatusReason = { error: String, updated_at: time.Timestamp }
+type StatusReason = { error: String, updated_at: time.Timestamp }
 
 /// The output of a retrieved stream.
-pub type GetStreamOutput = { cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp, ordering: String, format: String, target_definition: Option[TargetDefinition], status_reason: Option[StatusReason], tags: Option[Map[String, String]] }
+type GetStreamOutput = { cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp, ordering: String, format: String, target_definition: Option[TargetDefinition], status_reason: Option[StatusReason], tags: Option[Map[String, String]] }
 
-pub type GetVpcEndpointServiceNameInput = { identifier: String }
+type GetVpcEndpointServiceNameInput = { identifier: String }
 
-pub type GetVpcEndpointServiceNameOutput = { service_name: String, cluster_vpc_endpoint: Option[String] }
+type GetVpcEndpointServiceNameOutput = { service_name: String, cluster_vpc_endpoint: Option[String] }
 
-pub type ListClustersInput = { max_results: Option[i32], next_token: Option[String], include_deleted: Option[bool] }
+type ListClustersInput = { max_results: Option[i32], next_token: Option[String], include_deleted: Option[bool] }
 
 /// A summary of the properties of a cluster.
-pub type ClusterSummary = { identifier: String, arn: String }
+type ClusterSummary = { identifier: String, arn: String }
 
-pub type ListClustersOutput = { next_token: Option[String], clusters: List[ClusterSummary] }
+type ListClustersOutput = { next_token: Option[String], clusters: List[ClusterSummary] }
 
-pub type ListStreamsInput = { cluster_identifier: String, max_results: Option[i32], next_token: Option[String] }
+type ListStreamsInput = { cluster_identifier: String, max_results: Option[i32], next_token: Option[String] }
 
 /// Summary information about a stream.
-pub type StreamSummary = { cluster_identifier: String, stream_identifier: String, arn: String, creation_time: time.Timestamp, status: String }
+type StreamSummary = { cluster_identifier: String, stream_identifier: String, arn: String, creation_time: time.Timestamp, status: String }
 
-pub type ListStreamsOutput = { next_token: Option[String], streams: List[StreamSummary] }
+type ListStreamsOutput = { next_token: Option[String], streams: List[StreamSummary] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
+type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
 
-pub type PutClusterPolicyInput = { identifier: String, policy: String, bypass_policy_lockout_safety_check: Option[bool], expected_policy_version: Option[String], client_token: Option[String] }
+type PutClusterPolicyInput = { identifier: String, policy: String, bypass_policy_lockout_safety_check: Option[bool], expected_policy_version: Option[String], client_token: Option[String] }
 
-pub type PutClusterPolicyOutput = { policy_version: String }
+type PutClusterPolicyOutput = { policy_version: String }
 
-pub type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
+type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UpdateClusterInput = { identifier: String, deletion_protection_enabled: Option[bool], kms_encryption_key: Option[String], client_token: Option[String], multi_region_properties: Option[MultiRegionProperties], recovery_period_in_days: Option[i32], metric_groups: Option[List[MetricGroupRequest]] }
+type UpdateClusterInput = { identifier: String, deletion_protection_enabled: Option[bool], kms_encryption_key: Option[String], client_token: Option[String], multi_region_properties: Option[MultiRegionProperties], recovery_period_in_days: Option[i32], metric_groups: Option[List[MetricGroupRequest]] }
 
 /// The details of the cluster after it has been updated.
-pub type UpdateClusterOutput = { identifier: String, arn: String, status: String, creation_time: time.Timestamp }
+type UpdateClusterOutput = { identifier: String, arn: String, status: String, creation_time: time.Timestamp }
 
 /// A MultiRegionProperties with its required members, the others unset.
-pub fn new_multi_region_properties() -> MultiRegionProperties { MultiRegionProperties(None, None, None) }
+fn new_multi_region_properties() -> MultiRegionProperties { MultiRegionProperties(None, None, None) }
 
-fn zero_MultiRegionProperties() -> MultiRegionProperties { MultiRegionProperties(None, None, None) }
+private fn zero_MultiRegionProperties() -> MultiRegionProperties { MultiRegionProperties(None, None, None) }
 
 /// A Timespec with its required members, the others unset.
-pub fn new_timespec(seconds: i64) -> Timespec { Timespec(seconds, 0) }
+fn new_timespec(seconds: i64) -> Timespec { Timespec(seconds, 0) }
 
-fn zero_Timespec() -> Timespec { Timespec(0, 0) }
+private fn zero_Timespec() -> Timespec { Timespec(0, 0) }
 
 /// A PointInTimeSource with its required members, the others unset.
-pub fn new_point_in_time_source(source_cluster_identifier: String, target: PointInTimeTarget) -> PointInTimeSource { PointInTimeSource(source_cluster_identifier, target) }
+fn new_point_in_time_source(source_cluster_identifier: String, target: PointInTimeTarget) -> PointInTimeSource { PointInTimeSource(source_cluster_identifier, target) }
 
-fn zero_PointInTimeSource() -> PointInTimeSource { PointInTimeSource(String.from(""), PointInTimeTarget_Unknown(String.from(""))) }
+private fn zero_PointInTimeSource() -> PointInTimeSource { PointInTimeSource(String.from(""), PointInTimeTarget_Unknown(String.from(""))) }
 
 /// A MetricGroupRequest with its required members, the others unset.
-pub fn new_metric_group_request(metric_group: String) -> MetricGroupRequest { MetricGroupRequest(metric_group) }
+fn new_metric_group_request(metric_group: String) -> MetricGroupRequest { MetricGroupRequest(metric_group) }
 
-fn zero_MetricGroupRequest() -> MetricGroupRequest { MetricGroupRequest(String.from("")) }
+private fn zero_MetricGroupRequest() -> MetricGroupRequest { MetricGroupRequest(String.from("")) }
 
 /// A CreateClusterInput with its required members, the others unset.
-pub fn new_create_cluster_input() -> CreateClusterInput { CreateClusterInput(None, None, None, None, None, None, None, None, None, None) }
+fn new_create_cluster_input() -> CreateClusterInput { CreateClusterInput(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateClusterInput() -> CreateClusterInput { CreateClusterInput(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateClusterInput() -> CreateClusterInput { CreateClusterInput(None, None, None, None, None, None, None, None, None, None) }
 
 /// A EncryptionDetails with its required members, the others unset.
-pub fn new_encryption_details(encryption_type: String, encryption_status: String) -> EncryptionDetails { EncryptionDetails(encryption_type, None, encryption_status) }
+fn new_encryption_details(encryption_type: String, encryption_status: String) -> EncryptionDetails { EncryptionDetails(encryption_type, None, encryption_status) }
 
-fn zero_EncryptionDetails() -> EncryptionDetails { EncryptionDetails(String.from(""), None, String.from("")) }
+private fn zero_EncryptionDetails() -> EncryptionDetails { EncryptionDetails(String.from(""), None, String.from("")) }
 
 /// A RecoveryDetails with its required members, the others unset.
-pub fn new_recovery_details(recovery_period_in_days: i32) -> RecoveryDetails { RecoveryDetails(None, recovery_period_in_days, None) }
+fn new_recovery_details(recovery_period_in_days: i32) -> RecoveryDetails { RecoveryDetails(None, recovery_period_in_days, None) }
 
-fn zero_RecoveryDetails() -> RecoveryDetails { RecoveryDetails(None, 0, None) }
+private fn zero_RecoveryDetails() -> RecoveryDetails { RecoveryDetails(None, 0, None) }
 
 /// A PointInTimeSourceDetails with its required members, the others unset.
-pub fn new_point_in_time_source_details(source_cluster_arn: String) -> PointInTimeSourceDetails { PointInTimeSourceDetails(source_cluster_arn) }
+fn new_point_in_time_source_details(source_cluster_arn: String) -> PointInTimeSourceDetails { PointInTimeSourceDetails(source_cluster_arn) }
 
-fn zero_PointInTimeSourceDetails() -> PointInTimeSourceDetails { PointInTimeSourceDetails(String.from("")) }
+private fn zero_PointInTimeSourceDetails() -> PointInTimeSourceDetails { PointInTimeSourceDetails(String.from("")) }
 
 /// A MetricGroupResponse with its required members, the others unset.
-pub fn new_metric_group_response(metric_group: String) -> MetricGroupResponse { MetricGroupResponse(metric_group) }
+fn new_metric_group_response(metric_group: String) -> MetricGroupResponse { MetricGroupResponse(metric_group) }
 
-fn zero_MetricGroupResponse() -> MetricGroupResponse { MetricGroupResponse(String.from("")) }
+private fn zero_MetricGroupResponse() -> MetricGroupResponse { MetricGroupResponse(String.from("")) }
 
 /// A CreateClusterOutput with its required members, the others unset.
-pub fn new_create_cluster_output(identifier: String, arn: String, status: String, creation_time: time.Timestamp, deletion_protection_enabled: bool) -> CreateClusterOutput { CreateClusterOutput(identifier, arn, status, creation_time, None, None, deletion_protection_enabled, None, None, None, None) }
+fn new_create_cluster_output(identifier: String, arn: String, status: String, creation_time: time.Timestamp, deletion_protection_enabled: bool) -> CreateClusterOutput { CreateClusterOutput(identifier, arn, status, creation_time, None, None, deletion_protection_enabled, None, None, None, None) }
 
-fn zero_CreateClusterOutput() -> CreateClusterOutput { CreateClusterOutput(String.from(""), String.from(""), String.from(""), time.unix(0), None, None, false, None, None, None, None) }
+private fn zero_CreateClusterOutput() -> CreateClusterOutput { CreateClusterOutput(String.from(""), String.from(""), String.from(""), time.unix(0), None, None, false, None, None, None, None) }
 
 /// A KinesisTargetDefinition with its required members, the others unset.
-pub fn new_kinesis_target_definition(stream_arn: String, role_arn: String) -> KinesisTargetDefinition { KinesisTargetDefinition(stream_arn, role_arn) }
+fn new_kinesis_target_definition(stream_arn: String, role_arn: String) -> KinesisTargetDefinition { KinesisTargetDefinition(stream_arn, role_arn) }
 
-fn zero_KinesisTargetDefinition() -> KinesisTargetDefinition { KinesisTargetDefinition(String.from(""), String.from("")) }
+private fn zero_KinesisTargetDefinition() -> KinesisTargetDefinition { KinesisTargetDefinition(String.from(""), String.from("")) }
 
 /// A CreateStreamInput with its required members, the others unset.
-pub fn new_create_stream_input(cluster_identifier: String, target_definition: TargetDefinition, ordering: String, format: String) -> CreateStreamInput { CreateStreamInput(cluster_identifier, target_definition, ordering, format, None, None) }
+fn new_create_stream_input(cluster_identifier: String, target_definition: TargetDefinition, ordering: String, format: String) -> CreateStreamInput { CreateStreamInput(cluster_identifier, target_definition, ordering, format, None, None) }
 
-fn zero_CreateStreamInput() -> CreateStreamInput { CreateStreamInput(String.from(""), TargetDefinition_Unknown(String.from("")), String.from(""), String.from(""), None, None) }
+private fn zero_CreateStreamInput() -> CreateStreamInput { CreateStreamInput(String.from(""), TargetDefinition_Unknown(String.from("")), String.from(""), String.from(""), None, None) }
 
 /// A CreateStreamOutput with its required members, the others unset.
-pub fn new_create_stream_output(cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp, ordering: String, format: String) -> CreateStreamOutput { CreateStreamOutput(cluster_identifier, stream_identifier, arn, status, creation_time, ordering, format) }
+fn new_create_stream_output(cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp, ordering: String, format: String) -> CreateStreamOutput { CreateStreamOutput(cluster_identifier, stream_identifier, arn, status, creation_time, ordering, format) }
 
-fn zero_CreateStreamOutput() -> CreateStreamOutput { CreateStreamOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), String.from(""), String.from("")) }
+private fn zero_CreateStreamOutput() -> CreateStreamOutput { CreateStreamOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), String.from(""), String.from("")) }
 
 /// A DeleteClusterInput with its required members, the others unset.
-pub fn new_delete_cluster_input(identifier: String) -> DeleteClusterInput { DeleteClusterInput(identifier, None) }
+fn new_delete_cluster_input(identifier: String) -> DeleteClusterInput { DeleteClusterInput(identifier, None) }
 
-fn zero_DeleteClusterInput() -> DeleteClusterInput { DeleteClusterInput(String.from(""), None) }
+private fn zero_DeleteClusterInput() -> DeleteClusterInput { DeleteClusterInput(String.from(""), None) }
 
 /// A DeleteClusterOutput with its required members, the others unset.
-pub fn new_delete_cluster_output(identifier: String, arn: String, status: String, creation_time: time.Timestamp) -> DeleteClusterOutput { DeleteClusterOutput(identifier, arn, status, creation_time) }
+fn new_delete_cluster_output(identifier: String, arn: String, status: String, creation_time: time.Timestamp) -> DeleteClusterOutput { DeleteClusterOutput(identifier, arn, status, creation_time) }
 
-fn zero_DeleteClusterOutput() -> DeleteClusterOutput { DeleteClusterOutput(String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_DeleteClusterOutput() -> DeleteClusterOutput { DeleteClusterOutput(String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
 /// A DeleteClusterPolicyInput with its required members, the others unset.
-pub fn new_delete_cluster_policy_input(identifier: String) -> DeleteClusterPolicyInput { DeleteClusterPolicyInput(identifier, None, None) }
+fn new_delete_cluster_policy_input(identifier: String) -> DeleteClusterPolicyInput { DeleteClusterPolicyInput(identifier, None, None) }
 
-fn zero_DeleteClusterPolicyInput() -> DeleteClusterPolicyInput { DeleteClusterPolicyInput(String.from(""), None, None) }
+private fn zero_DeleteClusterPolicyInput() -> DeleteClusterPolicyInput { DeleteClusterPolicyInput(String.from(""), None, None) }
 
 /// A DeleteClusterPolicyOutput with its required members, the others unset.
-pub fn new_delete_cluster_policy_output(policy_version: String) -> DeleteClusterPolicyOutput { DeleteClusterPolicyOutput(policy_version) }
+fn new_delete_cluster_policy_output(policy_version: String) -> DeleteClusterPolicyOutput { DeleteClusterPolicyOutput(policy_version) }
 
-fn zero_DeleteClusterPolicyOutput() -> DeleteClusterPolicyOutput { DeleteClusterPolicyOutput(String.from("")) }
+private fn zero_DeleteClusterPolicyOutput() -> DeleteClusterPolicyOutput { DeleteClusterPolicyOutput(String.from("")) }
 
 /// A DeleteStreamInput with its required members, the others unset.
-pub fn new_delete_stream_input(cluster_identifier: String, stream_identifier: String) -> DeleteStreamInput { DeleteStreamInput(cluster_identifier, stream_identifier, None) }
+fn new_delete_stream_input(cluster_identifier: String, stream_identifier: String) -> DeleteStreamInput { DeleteStreamInput(cluster_identifier, stream_identifier, None) }
 
-fn zero_DeleteStreamInput() -> DeleteStreamInput { DeleteStreamInput(String.from(""), String.from(""), None) }
+private fn zero_DeleteStreamInput() -> DeleteStreamInput { DeleteStreamInput(String.from(""), String.from(""), None) }
 
 /// A DeleteStreamOutput with its required members, the others unset.
-pub fn new_delete_stream_output(cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp) -> DeleteStreamOutput { DeleteStreamOutput(cluster_identifier, stream_identifier, arn, status, creation_time) }
+fn new_delete_stream_output(cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp) -> DeleteStreamOutput { DeleteStreamOutput(cluster_identifier, stream_identifier, arn, status, creation_time) }
 
-fn zero_DeleteStreamOutput() -> DeleteStreamOutput { DeleteStreamOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_DeleteStreamOutput() -> DeleteStreamOutput { DeleteStreamOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
 /// A GetClusterInput with its required members, the others unset.
-pub fn new_get_cluster_input(identifier: String) -> GetClusterInput { GetClusterInput(identifier, None) }
+fn new_get_cluster_input(identifier: String) -> GetClusterInput { GetClusterInput(identifier, None) }
 
-fn zero_GetClusterInput() -> GetClusterInput { GetClusterInput(String.from(""), None) }
+private fn zero_GetClusterInput() -> GetClusterInput { GetClusterInput(String.from(""), None) }
 
 /// A ClusterStatusReason with its required members, the others unset.
-pub fn new_cluster_status_reason(error: String) -> ClusterStatusReason { ClusterStatusReason(error) }
+fn new_cluster_status_reason(error: String) -> ClusterStatusReason { ClusterStatusReason(error) }
 
-fn zero_ClusterStatusReason() -> ClusterStatusReason { ClusterStatusReason(String.from("")) }
+private fn zero_ClusterStatusReason() -> ClusterStatusReason { ClusterStatusReason(String.from("")) }
 
 /// A GetClusterOutput with its required members, the others unset.
-pub fn new_get_cluster_output(identifier: String, arn: String, status: String, creation_time: time.Timestamp, deletion_protection_enabled: bool) -> GetClusterOutput { GetClusterOutput(identifier, arn, status, creation_time, deletion_protection_enabled, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_cluster_output(identifier: String, arn: String, status: String, creation_time: time.Timestamp, deletion_protection_enabled: bool) -> GetClusterOutput { GetClusterOutput(identifier, arn, status, creation_time, deletion_protection_enabled, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetClusterOutput() -> GetClusterOutput { GetClusterOutput(String.from(""), String.from(""), String.from(""), time.unix(0), false, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetClusterOutput() -> GetClusterOutput { GetClusterOutput(String.from(""), String.from(""), String.from(""), time.unix(0), false, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetClusterPolicyInput with its required members, the others unset.
-pub fn new_get_cluster_policy_input(identifier: String) -> GetClusterPolicyInput { GetClusterPolicyInput(identifier) }
+fn new_get_cluster_policy_input(identifier: String) -> GetClusterPolicyInput { GetClusterPolicyInput(identifier) }
 
-fn zero_GetClusterPolicyInput() -> GetClusterPolicyInput { GetClusterPolicyInput(String.from("")) }
+private fn zero_GetClusterPolicyInput() -> GetClusterPolicyInput { GetClusterPolicyInput(String.from("")) }
 
 /// A GetClusterPolicyOutput with its required members, the others unset.
-pub fn new_get_cluster_policy_output(policy: String, policy_version: String) -> GetClusterPolicyOutput { GetClusterPolicyOutput(policy, policy_version) }
+fn new_get_cluster_policy_output(policy: String, policy_version: String) -> GetClusterPolicyOutput { GetClusterPolicyOutput(policy, policy_version) }
 
-fn zero_GetClusterPolicyOutput() -> GetClusterPolicyOutput { GetClusterPolicyOutput(String.from(""), String.from("")) }
+private fn zero_GetClusterPolicyOutput() -> GetClusterPolicyOutput { GetClusterPolicyOutput(String.from(""), String.from("")) }
 
 /// A GetStreamInput with its required members, the others unset.
-pub fn new_get_stream_input(cluster_identifier: String, stream_identifier: String) -> GetStreamInput { GetStreamInput(cluster_identifier, stream_identifier) }
+fn new_get_stream_input(cluster_identifier: String, stream_identifier: String) -> GetStreamInput { GetStreamInput(cluster_identifier, stream_identifier) }
 
-fn zero_GetStreamInput() -> GetStreamInput { GetStreamInput(String.from(""), String.from("")) }
+private fn zero_GetStreamInput() -> GetStreamInput { GetStreamInput(String.from(""), String.from("")) }
 
 /// A StatusReason with its required members, the others unset.
-pub fn new_status_reason(error: String, updated_at: time.Timestamp) -> StatusReason { StatusReason(error, updated_at) }
+fn new_status_reason(error: String, updated_at: time.Timestamp) -> StatusReason { StatusReason(error, updated_at) }
 
-fn zero_StatusReason() -> StatusReason { StatusReason(String.from(""), time.unix(0)) }
+private fn zero_StatusReason() -> StatusReason { StatusReason(String.from(""), time.unix(0)) }
 
 /// A GetStreamOutput with its required members, the others unset.
-pub fn new_get_stream_output(cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp, ordering: String, format: String) -> GetStreamOutput { GetStreamOutput(cluster_identifier, stream_identifier, arn, status, creation_time, ordering, format, None, None, None) }
+fn new_get_stream_output(cluster_identifier: String, stream_identifier: String, arn: String, status: String, creation_time: time.Timestamp, ordering: String, format: String) -> GetStreamOutput { GetStreamOutput(cluster_identifier, stream_identifier, arn, status, creation_time, ordering, format, None, None, None) }
 
-fn zero_GetStreamOutput() -> GetStreamOutput { GetStreamOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), String.from(""), String.from(""), None, None, None) }
+private fn zero_GetStreamOutput() -> GetStreamOutput { GetStreamOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), String.from(""), String.from(""), None, None, None) }
 
 /// A GetVpcEndpointServiceNameInput with its required members, the others unset.
-pub fn new_get_vpc_endpoint_service_name_input(identifier: String) -> GetVpcEndpointServiceNameInput { GetVpcEndpointServiceNameInput(identifier) }
+fn new_get_vpc_endpoint_service_name_input(identifier: String) -> GetVpcEndpointServiceNameInput { GetVpcEndpointServiceNameInput(identifier) }
 
-fn zero_GetVpcEndpointServiceNameInput() -> GetVpcEndpointServiceNameInput { GetVpcEndpointServiceNameInput(String.from("")) }
+private fn zero_GetVpcEndpointServiceNameInput() -> GetVpcEndpointServiceNameInput { GetVpcEndpointServiceNameInput(String.from("")) }
 
 /// A GetVpcEndpointServiceNameOutput with its required members, the others unset.
-pub fn new_get_vpc_endpoint_service_name_output(service_name: String) -> GetVpcEndpointServiceNameOutput { GetVpcEndpointServiceNameOutput(service_name, None) }
+fn new_get_vpc_endpoint_service_name_output(service_name: String) -> GetVpcEndpointServiceNameOutput { GetVpcEndpointServiceNameOutput(service_name, None) }
 
-fn zero_GetVpcEndpointServiceNameOutput() -> GetVpcEndpointServiceNameOutput { GetVpcEndpointServiceNameOutput(String.from(""), None) }
+private fn zero_GetVpcEndpointServiceNameOutput() -> GetVpcEndpointServiceNameOutput { GetVpcEndpointServiceNameOutput(String.from(""), None) }
 
 /// A ListClustersInput with its required members, the others unset.
-pub fn new_list_clusters_input() -> ListClustersInput { ListClustersInput(None, None, None) }
+fn new_list_clusters_input() -> ListClustersInput { ListClustersInput(None, None, None) }
 
-fn zero_ListClustersInput() -> ListClustersInput { ListClustersInput(None, None, None) }
+private fn zero_ListClustersInput() -> ListClustersInput { ListClustersInput(None, None, None) }
 
 /// A ClusterSummary with its required members, the others unset.
-pub fn new_cluster_summary(identifier: String, arn: String) -> ClusterSummary { ClusterSummary(identifier, arn) }
+fn new_cluster_summary(identifier: String, arn: String) -> ClusterSummary { ClusterSummary(identifier, arn) }
 
-fn zero_ClusterSummary() -> ClusterSummary { ClusterSummary(String.from(""), String.from("")) }
+private fn zero_ClusterSummary() -> ClusterSummary { ClusterSummary(String.from(""), String.from("")) }
 
 /// A ListClustersOutput with its required members, the others unset.
-pub fn new_list_clusters_output() -> ListClustersOutput { ListClustersOutput(None, List.new()) }
+fn new_list_clusters_output() -> ListClustersOutput { ListClustersOutput(None, List.new()) }
 
-fn zero_ListClustersOutput() -> ListClustersOutput { ListClustersOutput(None, List.new()) }
+private fn zero_ListClustersOutput() -> ListClustersOutput { ListClustersOutput(None, List.new()) }
 
 /// A ListStreamsInput with its required members, the others unset.
-pub fn new_list_streams_input(cluster_identifier: String) -> ListStreamsInput { ListStreamsInput(cluster_identifier, None, None) }
+fn new_list_streams_input(cluster_identifier: String) -> ListStreamsInput { ListStreamsInput(cluster_identifier, None, None) }
 
-fn zero_ListStreamsInput() -> ListStreamsInput { ListStreamsInput(String.from(""), None, None) }
+private fn zero_ListStreamsInput() -> ListStreamsInput { ListStreamsInput(String.from(""), None, None) }
 
 /// A StreamSummary with its required members, the others unset.
-pub fn new_stream_summary(cluster_identifier: String, stream_identifier: String, arn: String, creation_time: time.Timestamp, status: String) -> StreamSummary { StreamSummary(cluster_identifier, stream_identifier, arn, creation_time, status) }
+fn new_stream_summary(cluster_identifier: String, stream_identifier: String, arn: String, creation_time: time.Timestamp, status: String) -> StreamSummary { StreamSummary(cluster_identifier, stream_identifier, arn, creation_time, status) }
 
-fn zero_StreamSummary() -> StreamSummary { StreamSummary(String.from(""), String.from(""), String.from(""), time.unix(0), String.from("")) }
+private fn zero_StreamSummary() -> StreamSummary { StreamSummary(String.from(""), String.from(""), String.from(""), time.unix(0), String.from("")) }
 
 /// A ListStreamsOutput with its required members, the others unset.
-pub fn new_list_streams_output() -> ListStreamsOutput { ListStreamsOutput(None, List.new()) }
+fn new_list_streams_output() -> ListStreamsOutput { ListStreamsOutput(None, List.new()) }
 
-fn zero_ListStreamsOutput() -> ListStreamsOutput { ListStreamsOutput(None, List.new()) }
+private fn zero_ListStreamsOutput() -> ListStreamsOutput { ListStreamsOutput(None, List.new()) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
 /// A PutClusterPolicyInput with its required members, the others unset.
-pub fn new_put_cluster_policy_input(identifier: String, policy: String) -> PutClusterPolicyInput { PutClusterPolicyInput(identifier, policy, None, None, None) }
+fn new_put_cluster_policy_input(identifier: String, policy: String) -> PutClusterPolicyInput { PutClusterPolicyInput(identifier, policy, None, None, None) }
 
-fn zero_PutClusterPolicyInput() -> PutClusterPolicyInput { PutClusterPolicyInput(String.from(""), String.from(""), None, None, None) }
+private fn zero_PutClusterPolicyInput() -> PutClusterPolicyInput { PutClusterPolicyInput(String.from(""), String.from(""), None, None, None) }
 
 /// A PutClusterPolicyOutput with its required members, the others unset.
-pub fn new_put_cluster_policy_output(policy_version: String) -> PutClusterPolicyOutput { PutClusterPolicyOutput(policy_version) }
+fn new_put_cluster_policy_output(policy_version: String) -> PutClusterPolicyOutput { PutClusterPolicyOutput(policy_version) }
 
-fn zero_PutClusterPolicyOutput() -> PutClusterPolicyOutput { PutClusterPolicyOutput(String.from("")) }
+private fn zero_PutClusterPolicyOutput() -> PutClusterPolicyOutput { PutClusterPolicyOutput(String.from("")) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UpdateClusterInput with its required members, the others unset.
-pub fn new_update_cluster_input(identifier: String) -> UpdateClusterInput { UpdateClusterInput(identifier, None, None, None, None, None, None) }
+fn new_update_cluster_input(identifier: String) -> UpdateClusterInput { UpdateClusterInput(identifier, None, None, None, None, None, None) }
 
-fn zero_UpdateClusterInput() -> UpdateClusterInput { UpdateClusterInput(String.from(""), None, None, None, None, None, None) }
+private fn zero_UpdateClusterInput() -> UpdateClusterInput { UpdateClusterInput(String.from(""), None, None, None, None, None, None) }
 
 /// A UpdateClusterOutput with its required members, the others unset.
-pub fn new_update_cluster_output(identifier: String, arn: String, status: String, creation_time: time.Timestamp) -> UpdateClusterOutput { UpdateClusterOutput(identifier, arn, status, creation_time) }
+fn new_update_cluster_output(identifier: String, arn: String, status: String, creation_time: time.Timestamp) -> UpdateClusterOutput { UpdateClusterOutput(identifier, arn, status, creation_time) }
 
-fn zero_UpdateClusterOutput() -> UpdateClusterOutput { UpdateClusterOutput(String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_UpdateClusterOutput() -> UpdateClusterOutput { UpdateClusterOutput(String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -365,7 +365,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -377,7 +377,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CClusterArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CClusterArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -385,7 +385,7 @@ fn js_CClusterArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CClusterArnList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CClusterArnList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -394,7 +394,7 @@ fn jd_CClusterArnList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_MultiRegionProperties(inout w: json.Writer, v: MultiRegionProperties) {
+private fn js_MultiRegionProperties(inout w: json.Writer, v: MultiRegionProperties) {
     w.begin_object()
     match v.witness_region {
         Some(x) => {
@@ -420,7 +420,7 @@ fn js_MultiRegionProperties(inout w: json.Writer, v: MultiRegionProperties) {
     w.end_object()
 }
 
-fn jd_MultiRegionProperties(d: json.Doc, id: u32) -> MultiRegionProperties {
+private fn jd_MultiRegionProperties(d: json.Doc, id: u32) -> MultiRegionProperties {
     MultiRegionProperties(
         match codec.member(d, id, "witnessRegion") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "clusters") { Some(n) => Some(jd_CClusterArnList(d, n)), None => None },
@@ -428,7 +428,7 @@ fn jd_MultiRegionProperties(d: json.Doc, id: u32) -> MultiRegionProperties {
     )
 }
 
-fn js_Timespec(inout w: json.Writer, v: Timespec) {
+private fn js_Timespec(inout w: json.Writer, v: Timespec) {
     w.begin_object()
     w.key(sys.lit("seconds"))
     w.int(v.seconds)
@@ -437,7 +437,7 @@ fn js_Timespec(inout w: json.Writer, v: Timespec) {
     w.end_object()
 }
 
-fn js_PointInTimeTarget(inout w: json.Writer, v: PointInTimeTarget) {
+private fn js_PointInTimeTarget(inout w: json.Writer, v: PointInTimeTarget) {
     w.begin_object()
     match v {
         PointInTimeTarget_timestamp(x) => {
@@ -453,7 +453,7 @@ fn js_PointInTimeTarget(inout w: json.Writer, v: PointInTimeTarget) {
     w.end_object()
 }
 
-fn js_PointInTimeSource(inout w: json.Writer, v: PointInTimeSource) {
+private fn js_PointInTimeSource(inout w: json.Writer, v: PointInTimeSource) {
     w.begin_object()
     w.key(sys.lit("sourceClusterIdentifier"))
     w.string(v.source_cluster_identifier.bytes())
@@ -462,7 +462,7 @@ fn js_PointInTimeSource(inout w: json.Writer, v: PointInTimeSource) {
     w.end_object()
 }
 
-fn js_ClusterSource(inout w: json.Writer, v: ClusterSource) {
+private fn js_ClusterSource(inout w: json.Writer, v: ClusterSource) {
     w.begin_object()
     match v {
         ClusterSource_pointInTime(x) => {
@@ -474,14 +474,14 @@ fn js_ClusterSource(inout w: json.Writer, v: ClusterSource) {
     w.end_object()
 }
 
-fn js_MetricGroupRequest(inout w: json.Writer, v: MetricGroupRequest) {
+private fn js_MetricGroupRequest(inout w: json.Writer, v: MetricGroupRequest) {
     w.begin_object()
     w.key(sys.lit("metricGroup"))
     w.string(v.metric_group.bytes())
     w.end_object()
 }
 
-fn js_CMetricGroupRequestList(inout w: json.Writer, v: List[MetricGroupRequest]) {
+private fn js_CMetricGroupRequestList(inout w: json.Writer, v: List[MetricGroupRequest]) {
     w.begin_array()
     for x in v {
         js_MetricGroupRequest(inout w, x)
@@ -489,7 +489,7 @@ fn js_CMetricGroupRequestList(inout w: json.Writer, v: List[MetricGroupRequest])
     w.end_array()
 }
 
-fn js_CreateClusterInput(inout w: json.Writer, v: CreateClusterInput) {
+private fn js_CreateClusterInput(inout w: json.Writer, v: CreateClusterInput) {
     w.begin_object()
     match v.deletion_protection_enabled {
         Some(x) => {
@@ -564,7 +564,7 @@ fn js_CreateClusterInput(inout w: json.Writer, v: CreateClusterInput) {
     w.end_object()
 }
 
-fn jd_EncryptionDetails(d: json.Doc, id: u32) -> EncryptionDetails {
+private fn jd_EncryptionDetails(d: json.Doc, id: u32) -> EncryptionDetails {
     EncryptionDetails(
         match codec.member(d, id, "encryptionType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "kmsKeyArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -572,7 +572,7 @@ fn jd_EncryptionDetails(d: json.Doc, id: u32) -> EncryptionDetails {
     )
 }
 
-fn jd_RecoveryDetails(d: json.Doc, id: u32) -> RecoveryDetails {
+private fn jd_RecoveryDetails(d: json.Doc, id: u32) -> RecoveryDetails {
     RecoveryDetails(
         match codec.member(d, id, "earliestRecoverableTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "recoveryPeriodInDays") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -580,13 +580,13 @@ fn jd_RecoveryDetails(d: json.Doc, id: u32) -> RecoveryDetails {
     )
 }
 
-fn jd_PointInTimeSourceDetails(d: json.Doc, id: u32) -> PointInTimeSourceDetails {
+private fn jd_PointInTimeSourceDetails(d: json.Doc, id: u32) -> PointInTimeSourceDetails {
     PointInTimeSourceDetails(
         match codec.member(d, id, "sourceClusterArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_ClusterSourceDetails(d: json.Doc, id: u32) -> ClusterSourceDetails {
+private fn jd_ClusterSourceDetails(d: json.Doc, id: u32) -> ClusterSourceDetails {
     match codec.member(d, id, "pointInTime") {
         Some(n) => return ClusterSourceDetails_pointInTime(jd_PointInTimeSourceDetails(d, n))
         None => {}
@@ -600,13 +600,13 @@ fn jd_ClusterSourceDetails(d: json.Doc, id: u32) -> ClusterSourceDetails {
     ClusterSourceDetails_Unknown(String.from(""))
 }
 
-fn jd_MetricGroupResponse(d: json.Doc, id: u32) -> MetricGroupResponse {
+private fn jd_MetricGroupResponse(d: json.Doc, id: u32) -> MetricGroupResponse {
     MetricGroupResponse(
         match codec.member(d, id, "metricGroup") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CMetricGroupResponseList(d: json.Doc, id: u32) -> List[MetricGroupResponse] {
+private fn jd_CMetricGroupResponseList(d: json.Doc, id: u32) -> List[MetricGroupResponse] {
     let mut out: List[MetricGroupResponse] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -615,7 +615,7 @@ fn jd_CMetricGroupResponseList(d: json.Doc, id: u32) -> List[MetricGroupResponse
     out
 }
 
-fn jd_CreateClusterOutput(d: json.Doc, id: u32) -> CreateClusterOutput {
+private fn jd_CreateClusterOutput(d: json.Doc, id: u32) -> CreateClusterOutput {
     CreateClusterOutput(
         match codec.member(d, id, "identifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -631,7 +631,7 @@ fn jd_CreateClusterOutput(d: json.Doc, id: u32) -> CreateClusterOutput {
     )
 }
 
-fn js_KinesisTargetDefinition(inout w: json.Writer, v: KinesisTargetDefinition) {
+private fn js_KinesisTargetDefinition(inout w: json.Writer, v: KinesisTargetDefinition) {
     w.begin_object()
     w.key(sys.lit("streamArn"))
     w.string(v.stream_arn.bytes())
@@ -640,14 +640,14 @@ fn js_KinesisTargetDefinition(inout w: json.Writer, v: KinesisTargetDefinition) 
     w.end_object()
 }
 
-fn jd_KinesisTargetDefinition(d: json.Doc, id: u32) -> KinesisTargetDefinition {
+private fn jd_KinesisTargetDefinition(d: json.Doc, id: u32) -> KinesisTargetDefinition {
     KinesisTargetDefinition(
         match codec.member(d, id, "streamArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "roleArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_TargetDefinition(inout w: json.Writer, v: TargetDefinition) {
+private fn js_TargetDefinition(inout w: json.Writer, v: TargetDefinition) {
     w.begin_object()
     match v {
         TargetDefinition_kinesis(x) => {
@@ -659,7 +659,7 @@ fn js_TargetDefinition(inout w: json.Writer, v: TargetDefinition) {
     w.end_object()
 }
 
-fn jd_TargetDefinition(d: json.Doc, id: u32) -> TargetDefinition {
+private fn jd_TargetDefinition(d: json.Doc, id: u32) -> TargetDefinition {
     match codec.member(d, id, "kinesis") {
         Some(n) => return TargetDefinition_kinesis(jd_KinesisTargetDefinition(d, n))
         None => {}
@@ -673,7 +673,7 @@ fn jd_TargetDefinition(d: json.Doc, id: u32) -> TargetDefinition {
     TargetDefinition_Unknown(String.from(""))
 }
 
-fn js_CreateStreamInput(inout w: json.Writer, v: CreateStreamInput) {
+private fn js_CreateStreamInput(inout w: json.Writer, v: CreateStreamInput) {
     w.begin_object()
     w.key(sys.lit("targetDefinition"))
     js_TargetDefinition(inout w, v.target_definition)
@@ -698,7 +698,7 @@ fn js_CreateStreamInput(inout w: json.Writer, v: CreateStreamInput) {
     w.end_object()
 }
 
-fn jd_CreateStreamOutput(d: json.Doc, id: u32) -> CreateStreamOutput {
+private fn jd_CreateStreamOutput(d: json.Doc, id: u32) -> CreateStreamOutput {
     CreateStreamOutput(
         match codec.member(d, id, "clusterIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "streamIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -710,12 +710,12 @@ fn jd_CreateStreamOutput(d: json.Doc, id: u32) -> CreateStreamOutput {
     )
 }
 
-fn js_DeleteClusterInput(inout w: json.Writer, v: DeleteClusterInput) {
+private fn js_DeleteClusterInput(inout w: json.Writer, v: DeleteClusterInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteClusterOutput(d: json.Doc, id: u32) -> DeleteClusterOutput {
+private fn jd_DeleteClusterOutput(d: json.Doc, id: u32) -> DeleteClusterOutput {
     DeleteClusterOutput(
         match codec.member(d, id, "identifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -724,23 +724,23 @@ fn jd_DeleteClusterOutput(d: json.Doc, id: u32) -> DeleteClusterOutput {
     )
 }
 
-fn js_DeleteClusterPolicyInput(inout w: json.Writer, v: DeleteClusterPolicyInput) {
+private fn js_DeleteClusterPolicyInput(inout w: json.Writer, v: DeleteClusterPolicyInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteClusterPolicyOutput(d: json.Doc, id: u32) -> DeleteClusterPolicyOutput {
+private fn jd_DeleteClusterPolicyOutput(d: json.Doc, id: u32) -> DeleteClusterPolicyOutput {
     DeleteClusterPolicyOutput(
         match codec.member(d, id, "policyVersion") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DeleteStreamInput(inout w: json.Writer, v: DeleteStreamInput) {
+private fn js_DeleteStreamInput(inout w: json.Writer, v: DeleteStreamInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteStreamOutput(d: json.Doc, id: u32) -> DeleteStreamOutput {
+private fn jd_DeleteStreamOutput(d: json.Doc, id: u32) -> DeleteStreamOutput {
     DeleteStreamOutput(
         match codec.member(d, id, "clusterIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "streamIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -750,18 +750,18 @@ fn jd_DeleteStreamOutput(d: json.Doc, id: u32) -> DeleteStreamOutput {
     )
 }
 
-fn js_GetClusterInput(inout w: json.Writer, v: GetClusterInput) {
+private fn js_GetClusterInput(inout w: json.Writer, v: GetClusterInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ClusterStatusReason(d: json.Doc, id: u32) -> ClusterStatusReason {
+private fn jd_ClusterStatusReason(d: json.Doc, id: u32) -> ClusterStatusReason {
     ClusterStatusReason(
         match codec.member(d, id, "error") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_GetClusterOutput(d: json.Doc, id: u32) -> GetClusterOutput {
+private fn jd_GetClusterOutput(d: json.Doc, id: u32) -> GetClusterOutput {
     GetClusterOutput(
         match codec.member(d, id, "identifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -781,31 +781,31 @@ fn jd_GetClusterOutput(d: json.Doc, id: u32) -> GetClusterOutput {
     )
 }
 
-fn js_GetClusterPolicyInput(inout w: json.Writer, v: GetClusterPolicyInput) {
+private fn js_GetClusterPolicyInput(inout w: json.Writer, v: GetClusterPolicyInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetClusterPolicyOutput(d: json.Doc, id: u32) -> GetClusterPolicyOutput {
+private fn jd_GetClusterPolicyOutput(d: json.Doc, id: u32) -> GetClusterPolicyOutput {
     GetClusterPolicyOutput(
         match codec.member(d, id, "policy") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "policyVersion") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_GetStreamInput(inout w: json.Writer, v: GetStreamInput) {
+private fn js_GetStreamInput(inout w: json.Writer, v: GetStreamInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_StatusReason(d: json.Doc, id: u32) -> StatusReason {
+private fn jd_StatusReason(d: json.Doc, id: u32) -> StatusReason {
     StatusReason(
         match codec.member(d, id, "error") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "updatedAt") { Some(n) => codec.j_ts(d, n), None => time.unix(0) }
     )
 }
 
-fn jd_GetStreamOutput(d: json.Doc, id: u32) -> GetStreamOutput {
+private fn jd_GetStreamOutput(d: json.Doc, id: u32) -> GetStreamOutput {
     GetStreamOutput(
         match codec.member(d, id, "clusterIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "streamIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -820,31 +820,31 @@ fn jd_GetStreamOutput(d: json.Doc, id: u32) -> GetStreamOutput {
     )
 }
 
-fn js_GetVpcEndpointServiceNameInput(inout w: json.Writer, v: GetVpcEndpointServiceNameInput) {
+private fn js_GetVpcEndpointServiceNameInput(inout w: json.Writer, v: GetVpcEndpointServiceNameInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetVpcEndpointServiceNameOutput(d: json.Doc, id: u32) -> GetVpcEndpointServiceNameOutput {
+private fn jd_GetVpcEndpointServiceNameOutput(d: json.Doc, id: u32) -> GetVpcEndpointServiceNameOutput {
     GetVpcEndpointServiceNameOutput(
         match codec.member(d, id, "serviceName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "clusterVpcEndpoint") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListClustersInput(inout w: json.Writer, v: ListClustersInput) {
+private fn js_ListClustersInput(inout w: json.Writer, v: ListClustersInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ClusterSummary(d: json.Doc, id: u32) -> ClusterSummary {
+private fn jd_ClusterSummary(d: json.Doc, id: u32) -> ClusterSummary {
     ClusterSummary(
         match codec.member(d, id, "identifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CClusterList(d: json.Doc, id: u32) -> List[ClusterSummary] {
+private fn jd_CClusterList(d: json.Doc, id: u32) -> List[ClusterSummary] {
     let mut out: List[ClusterSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -853,19 +853,19 @@ fn jd_CClusterList(d: json.Doc, id: u32) -> List[ClusterSummary] {
     out
 }
 
-fn jd_ListClustersOutput(d: json.Doc, id: u32) -> ListClustersOutput {
+private fn jd_ListClustersOutput(d: json.Doc, id: u32) -> ListClustersOutput {
     ListClustersOutput(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "clusters") { Some(n) => jd_CClusterList(d, n), None => List.new() }
     )
 }
 
-fn js_ListStreamsInput(inout w: json.Writer, v: ListStreamsInput) {
+private fn js_ListStreamsInput(inout w: json.Writer, v: ListStreamsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_StreamSummary(d: json.Doc, id: u32) -> StreamSummary {
+private fn jd_StreamSummary(d: json.Doc, id: u32) -> StreamSummary {
     StreamSummary(
         match codec.member(d, id, "clusterIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "streamIdentifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -875,7 +875,7 @@ fn jd_StreamSummary(d: json.Doc, id: u32) -> StreamSummary {
     )
 }
 
-fn jd_CStreamList(d: json.Doc, id: u32) -> List[StreamSummary] {
+private fn jd_CStreamList(d: json.Doc, id: u32) -> List[StreamSummary] {
     let mut out: List[StreamSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -884,25 +884,25 @@ fn jd_CStreamList(d: json.Doc, id: u32) -> List[StreamSummary] {
     out
 }
 
-fn jd_ListStreamsOutput(d: json.Doc, id: u32) -> ListStreamsOutput {
+private fn jd_ListStreamsOutput(d: json.Doc, id: u32) -> ListStreamsOutput {
     ListStreamsOutput(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "streams") { Some(n) => jd_CStreamList(d, n), None => List.new() }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_PutClusterPolicyInput(inout w: json.Writer, v: PutClusterPolicyInput) {
+private fn js_PutClusterPolicyInput(inout w: json.Writer, v: PutClusterPolicyInput) {
     w.begin_object()
     w.key(sys.lit("policy"))
     w.string(v.policy.bytes())
@@ -930,20 +930,20 @@ fn js_PutClusterPolicyInput(inout w: json.Writer, v: PutClusterPolicyInput) {
     w.end_object()
 }
 
-fn jd_PutClusterPolicyOutput(d: json.Doc, id: u32) -> PutClusterPolicyOutput {
+private fn jd_PutClusterPolicyOutput(d: json.Doc, id: u32) -> PutClusterPolicyOutput {
     PutClusterPolicyOutput(
         match codec.member(d, id, "policyVersion") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -951,12 +951,12 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_UpdateClusterInput(inout w: json.Writer, v: UpdateClusterInput) {
+private fn js_UpdateClusterInput(inout w: json.Writer, v: UpdateClusterInput) {
     w.begin_object()
     match v.deletion_protection_enabled {
         Some(x) => {
@@ -1003,7 +1003,7 @@ fn js_UpdateClusterInput(inout w: json.Writer, v: UpdateClusterInput) {
     w.end_object()
 }
 
-fn jd_UpdateClusterOutput(d: json.Doc, id: u32) -> UpdateClusterOutput {
+private fn jd_UpdateClusterOutput(d: json.Doc, id: u32) -> UpdateClusterOutput {
     UpdateClusterOutput(
         match codec.member(d, id, "identifier") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1013,7 +1013,7 @@ fn jd_UpdateClusterOutput(d: json.Doc, id: u32) -> UpdateClusterOutput {
 }
 
 /// The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters.
-pub fn create_cluster(c: Client, input: CreateClusterInput) -> Result[CreateClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_cluster(c: Client, input: CreateClusterInput) -> Result[CreateClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCluster")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1035,7 +1035,7 @@ pub fn create_cluster(c: Client, input: CreateClusterInput) -> Result[CreateClus
 }
 
 /// Creates a new change data capture (CDC) stream for an Aurora DSQL cluster.
-pub fn create_stream(c: Client, input: CreateStreamInput) -> Result[CreateStreamOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_stream(c: Client, input: CreateStreamInput) -> Result[CreateStreamOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateStream")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1058,7 +1058,7 @@ pub fn create_stream(c: Client, input: CreateStreamInput) -> Result[CreateStream
 }
 
 /// Deletes a cluster in Amazon Aurora DSQL.
-pub fn delete_cluster(c: Client, input: DeleteClusterInput) -> Result[DeleteClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_cluster(c: Client, input: DeleteClusterInput) -> Result[DeleteClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteCluster")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1081,7 +1081,7 @@ pub fn delete_cluster(c: Client, input: DeleteClusterInput) -> Result[DeleteClus
 }
 
 /// Deletes the resource-based policy attached to a cluster.
-pub fn delete_cluster_policy(c: Client, input: DeleteClusterPolicyInput) -> Result[DeleteClusterPolicyOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_cluster_policy(c: Client, input: DeleteClusterPolicyInput) -> Result[DeleteClusterPolicyOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteClusterPolicy")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1109,7 +1109,7 @@ pub fn delete_cluster_policy(c: Client, input: DeleteClusterPolicyInput) -> Resu
 }
 
 /// Deletes a stream from a cluster.
-pub fn delete_stream(c: Client, input: DeleteStreamInput) -> Result[DeleteStreamOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_stream(c: Client, input: DeleteStreamInput) -> Result[DeleteStreamOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteStream")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1134,7 +1134,7 @@ pub fn delete_stream(c: Client, input: DeleteStreamInput) -> Result[DeleteStream
 }
 
 /// Retrieves information about a cluster.
-pub fn get_cluster(c: Client, input: GetClusterInput) -> Result[GetClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_cluster(c: Client, input: GetClusterInput) -> Result[GetClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCluster")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1155,7 +1155,7 @@ pub fn get_cluster(c: Client, input: GetClusterInput) -> Result[GetClusterOutput
 }
 
 /// Retrieves the resource-based policy document attached to a cluster.
-pub fn get_cluster_policy(c: Client, input: GetClusterPolicyInput) -> Result[GetClusterPolicyOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_cluster_policy(c: Client, input: GetClusterPolicyInput) -> Result[GetClusterPolicyOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetClusterPolicy")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1173,7 +1173,7 @@ pub fn get_cluster_policy(c: Client, input: GetClusterPolicyInput) -> Result[Get
 }
 
 /// Retrieves information about a stream.
-pub fn get_stream(c: Client, input: GetStreamInput) -> Result[GetStreamOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_stream(c: Client, input: GetStreamInput) -> Result[GetStreamOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetStream")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1192,7 +1192,7 @@ pub fn get_stream(c: Client, input: GetStreamInput) -> Result[GetStreamOutput, c
 }
 
 /// Retrieves the VPC endpoint service name.
-pub fn get_vpc_endpoint_service_name(c: Client, input: GetVpcEndpointServiceNameInput) -> Result[GetVpcEndpointServiceNameOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_vpc_endpoint_service_name(c: Client, input: GetVpcEndpointServiceNameInput) -> Result[GetVpcEndpointServiceNameOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetVpcEndpointServiceName")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1210,7 +1210,7 @@ pub fn get_vpc_endpoint_service_name(c: Client, input: GetVpcEndpointServiceName
 }
 
 /// Retrieves information about a list of clusters.
-pub fn list_clusters(c: Client, input: ListClustersInput) -> Result[ListClustersOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_clusters(c: Client, input: ListClustersInput) -> Result[ListClustersOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListClusters")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1238,7 +1238,7 @@ pub fn list_clusters(c: Client, input: ListClustersInput) -> Result[ListClusters
 }
 
 /// Every page of `list_clusters`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_clusters_pages(c: Client, input: ListClustersInput, max_pages: usize) -> Result[List[ListClustersOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_clusters_pages(c: Client, input: ListClustersInput, max_pages: usize) -> Result[List[ListClustersOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListClustersOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1261,7 +1261,7 @@ pub fn list_clusters_pages(c: Client, input: ListClustersInput, max_pages: usize
 }
 
 /// Retrieves information about a list of streams for a cluster.
-pub fn list_streams(c: Client, input: ListStreamsInput) -> Result[ListStreamsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_streams(c: Client, input: ListStreamsInput) -> Result[ListStreamsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListStreams")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1286,7 +1286,7 @@ pub fn list_streams(c: Client, input: ListStreamsInput) -> Result[ListStreamsOut
 }
 
 /// Every page of `list_streams`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_streams_pages(c: Client, input: ListStreamsInput, max_pages: usize) -> Result[List[ListStreamsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_streams_pages(c: Client, input: ListStreamsInput, max_pages: usize) -> Result[List[ListStreamsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListStreamsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1309,7 +1309,7 @@ pub fn list_streams_pages(c: Client, input: ListStreamsInput, max_pages: usize) 
 }
 
 /// Lists all of the tags for a resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1326,7 +1326,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Attaches a resource-based policy to a cluster.
-pub fn put_cluster_policy(c: Client, input: PutClusterPolicyInput) -> Result[PutClusterPolicyOutput, client.Error] uses net, io, clock, threads, fs {
+fn put_cluster_policy(c: Client, input: PutClusterPolicyInput) -> Result[PutClusterPolicyOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutClusterPolicy")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1350,7 +1350,7 @@ pub fn put_cluster_policy(c: Client, input: PutClusterPolicyInput) -> Result[Put
 }
 
 /// Tags a resource with a map of key and value pairs.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1367,7 +1367,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Err
 }
 
 /// Removes a tag from a resource.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1383,7 +1383,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client
 }
 
 /// The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations.
-pub fn update_cluster(c: Client, input: UpdateClusterInput) -> Result[UpdateClusterOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_cluster(c: Client, input: UpdateClusterInput) -> Result[UpdateClusterOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateCluster")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1405,12 +1405,12 @@ pub fn update_cluster(c: Client, input: UpdateClusterInput) -> Result[UpdateClus
     Ok(out)
 }
 
-fn wp0(v: GetClusterOutput) -> Option[String] {
+private fn wp0(v: GetClusterOutput) -> Option[String] {
     Some(v.status.copy())
 }
 
 /// Wait until a Cluster is ACTIVE Polls `get_cluster` (2 to 120 s apart) for at most `max_wait_secs`.
-pub fn wait_cluster_active(c: Client, input: GetClusterInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_cluster_active(c: Client, input: GetClusterInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -1445,7 +1445,7 @@ pub fn wait_cluster_active(c: Client, input: GetClusterInput, max_wait_secs: i64
 }
 
 /// Wait until a Cluster is gone Polls `get_cluster` (2 to 120 s apart) for at most `max_wait_secs`.
-pub fn wait_cluster_not_exists(c: Client, input: GetClusterInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_cluster_not_exists(c: Client, input: GetClusterInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -1479,12 +1479,12 @@ pub fn wait_cluster_not_exists(c: Client, input: GetClusterInput, max_wait_secs:
     Err(client.Waiter(String.from("unreachable")))
 }
 
-fn wp1(v: GetStreamOutput) -> Option[String] {
+private fn wp1(v: GetStreamOutput) -> Option[String] {
     Some(v.status.copy())
 }
 
 /// Wait until a Stream is ACTIVE Polls `get_stream` (2 to 120 s apart) for at most `max_wait_secs`.
-pub fn wait_stream_active(c: Client, input: GetStreamInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_stream_active(c: Client, input: GetStreamInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -1519,7 +1519,7 @@ pub fn wait_stream_active(c: Client, input: GetStreamInput, max_wait_secs: i64) 
 }
 
 /// Wait until a Stream is gone Polls `get_stream` (2 to 120 s apart) for at most `max_wait_secs`.
-pub fn wait_stream_not_exists(c: Client, input: GetStreamInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_stream_not_exists(c: Client, input: GetStreamInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -1553,4 +1553,4 @@ pub fn wait_stream_not_exists(c: Client, input: GetStreamInput, max_wait_secs: i
     Err(client.Waiter(String.from("unreachable")))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://dsql-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dsql.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://dsql-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dsql.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

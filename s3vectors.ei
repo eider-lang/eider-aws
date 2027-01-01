@@ -15,522 +15,522 @@ import aws.client as runtime
 import aws.partitions
 
 /// A S3Vectors client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("S3Vectors"), String.from("s3vectors"), client.RestJson1, String.from("2025-07-15"), rules, String.from("S3Vectors"), false)))
 }
 
 /// A full-text search configuration for a single metadata key.
-pub type TextSearchConfiguration = { metadata_key: String, language: Option[String], status: Option[String] }
+type TextSearchConfiguration = { metadata_key: String, language: Option[String], status: Option[String] }
 
 /// The metadata configuration for a vector index.
-pub type MetadataConfiguration = { non_filterable_metadata_keys: List[String], text_search_configurations: List[TextSearchConfiguration] }
+type MetadataConfiguration = { non_filterable_metadata_keys: List[String], text_search_configurations: List[TextSearchConfiguration] }
 
 /// The encryption configuration for a vector bucket or index.
-pub type EncryptionConfiguration = { sse_type: String, kms_key_arn: Option[String] }
+type EncryptionConfiguration = { sse_type: String, kms_key_arn: Option[String] }
 
-pub type CreateIndexInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], index_name: String, data_type: String, dimension: i32, distance_metric: String, metadata_configuration: Option[MetadataConfiguration], encryption_configuration: Option[EncryptionConfiguration], tags: Option[Map[String, String]] }
+type CreateIndexInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], index_name: String, data_type: String, dimension: i32, distance_metric: String, metadata_configuration: Option[MetadataConfiguration], encryption_configuration: Option[EncryptionConfiguration], tags: Option[Map[String, String]] }
 
-pub type CreateIndexOutput = { index_arn: String }
+type CreateIndexOutput = { index_arn: String }
 
-pub type CreateVectorBucketInput = { vector_bucket_name: String, encryption_configuration: Option[EncryptionConfiguration], tags: Option[Map[String, String]] }
+type CreateVectorBucketInput = { vector_bucket_name: String, encryption_configuration: Option[EncryptionConfiguration], tags: Option[Map[String, String]] }
 
-pub type CreateVectorBucketOutput = { vector_bucket_arn: String }
+type CreateVectorBucketOutput = { vector_bucket_arn: String }
 
-pub type DeleteIndexInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String] }
+type DeleteIndexInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String] }
 
-pub type DeleteIndexOutput = { unused_: bool }
+type DeleteIndexOutput = { unused_: bool }
 
-pub type DeleteVectorBucketInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
+type DeleteVectorBucketInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
 
-pub type DeleteVectorBucketOutput = { unused_: bool }
+type DeleteVectorBucketOutput = { unused_: bool }
 
-pub type DeleteVectorBucketPolicyInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
+type DeleteVectorBucketPolicyInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
 
-pub type DeleteVectorBucketPolicyOutput = { unused_: bool }
+type DeleteVectorBucketPolicyOutput = { unused_: bool }
 
-pub type DeleteVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], keys: List[String] }
+type DeleteVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], keys: List[String] }
 
-pub type DeleteVectorsOutput = { unused_: bool }
+type DeleteVectorsOutput = { unused_: bool }
 
-pub type GetIndexInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String] }
+type GetIndexInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String] }
 
 /// The attributes of a vector index.
-pub type Index = { vector_bucket_name: String, index_name: String, index_arn: String, creation_time: time.Timestamp, data_type: String, dimension: i32, distance_metric: String, metadata_configuration: Option[MetadataConfiguration], encryption_configuration: Option[EncryptionConfiguration], index_mode: Option[String] }
+type Index = { vector_bucket_name: String, index_name: String, index_arn: String, creation_time: time.Timestamp, data_type: String, dimension: i32, distance_metric: String, metadata_configuration: Option[MetadataConfiguration], encryption_configuration: Option[EncryptionConfiguration], index_mode: Option[String] }
 
-pub type GetIndexOutput = { index: Index }
+type GetIndexOutput = { index: Index }
 
-pub type GetVectorBucketInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
+type GetVectorBucketInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
 
 /// The attributes of a vector bucket.
-pub type VectorBucket = { vector_bucket_name: String, vector_bucket_arn: String, creation_time: time.Timestamp, encryption_configuration: Option[EncryptionConfiguration], default_index_mode: Option[String] }
+type VectorBucket = { vector_bucket_name: String, vector_bucket_arn: String, creation_time: time.Timestamp, encryption_configuration: Option[EncryptionConfiguration], default_index_mode: Option[String] }
 
-pub type GetVectorBucketOutput = { vector_bucket: VectorBucket }
+type GetVectorBucketOutput = { vector_bucket: VectorBucket }
 
-pub type GetVectorBucketLoggingInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
+type GetVectorBucketLoggingInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
 
 /// Amazon S3 keys for log objects are partitioned in the following format:...
-pub type PartitionedPrefix = { partition_date_source: String }
+type PartitionedPrefix = { partition_date_source: String }
 
 /// The key format of the log objects.
-pub type TargetObjectKeyFormat = { partitioned_prefix: PartitionedPrefix }
+type TargetObjectKeyFormat = { partitioned_prefix: PartitionedPrefix }
 
 /// Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.
-pub type LoggingEnabled = { target_bucket: String, target_prefix: String, target_object_key_format: TargetObjectKeyFormat }
+type LoggingEnabled = { target_bucket: String, target_prefix: String, target_object_key_format: TargetObjectKeyFormat }
 
 /// The server access logging status of a vector bucket.
-pub type VectorBucketLoggingStatus = { logging_enabled: Option[LoggingEnabled] }
+type VectorBucketLoggingStatus = { logging_enabled: Option[LoggingEnabled] }
 
-pub type GetVectorBucketLoggingOutput = { vector_bucket_logging_status: VectorBucketLoggingStatus }
+type GetVectorBucketLoggingOutput = { vector_bucket_logging_status: VectorBucketLoggingStatus }
 
-pub type GetVectorBucketPolicyInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
+type GetVectorBucketPolicyInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String] }
 
-pub type GetVectorBucketPolicyOutput = { policy: Option[String] }
+type GetVectorBucketPolicyOutput = { policy: Option[String] }
 
-pub type GetVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], keys: List[String], return_data: Option[bool], return_metadata: Option[bool] }
+type GetVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], keys: List[String], return_data: Option[bool], return_metadata: Option[bool] }
 
 /// The vector data in different formats.
-pub type VectorData = | VectorData_float32(v: List[f64]) | VectorData_Unknown(name: String)
+type VectorData = | VectorData_float32(v: List[f64]) | VectorData_Unknown(name: String)
 
 /// The attributes of a vector returned by the GetVectors operation.
-pub type GetOutputVector = { key: String, data: Option[VectorData], metadata: Option[String] }
+type GetOutputVector = { key: String, data: Option[VectorData], metadata: Option[String] }
 
-pub type GetVectorsOutput = { vectors: List[GetOutputVector] }
+type GetVectorsOutput = { vectors: List[GetOutputVector] }
 
-pub type ListIndexesInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], max_results: Option[i32], next_token: Option[String], prefix: Option[String] }
+type ListIndexesInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], max_results: Option[i32], next_token: Option[String], prefix: Option[String] }
 
 /// Summary information about a vector index.
-pub type IndexSummary = { vector_bucket_name: String, index_name: String, index_arn: String, creation_time: time.Timestamp }
+type IndexSummary = { vector_bucket_name: String, index_name: String, index_arn: String, creation_time: time.Timestamp }
 
-pub type ListIndexesOutput = { next_token: Option[String], indexes: List[IndexSummary] }
+type ListIndexesOutput = { next_token: Option[String], indexes: List[IndexSummary] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Map[String, String] }
+type ListTagsForResourceOutput = { tags: Map[String, String] }
 
-pub type ListVectorBucketsInput = { max_results: Option[i32], next_token: Option[String], prefix: Option[String] }
+type ListVectorBucketsInput = { max_results: Option[i32], next_token: Option[String], prefix: Option[String] }
 
 /// Summary information about a vector bucket.
-pub type VectorBucketSummary = { vector_bucket_name: String, vector_bucket_arn: String, creation_time: time.Timestamp }
+type VectorBucketSummary = { vector_bucket_name: String, vector_bucket_arn: String, creation_time: time.Timestamp }
 
-pub type ListVectorBucketsOutput = { next_token: Option[String], vector_buckets: List[VectorBucketSummary] }
+type ListVectorBucketsOutput = { next_token: Option[String], vector_buckets: List[VectorBucketSummary] }
 
-pub type ListVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], max_results: Option[i32], next_token: Option[String], segment_count: Option[i32], segment_index: Option[i32], return_data: Option[bool], return_metadata: Option[bool] }
+type ListVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], max_results: Option[i32], next_token: Option[String], segment_count: Option[i32], segment_index: Option[i32], return_data: Option[bool], return_metadata: Option[bool] }
 
 /// The attributes of a vector returned by the ListVectors operation.
-pub type ListOutputVector = { key: String, data: Option[VectorData], metadata: Option[String] }
+type ListOutputVector = { key: String, data: Option[VectorData], metadata: Option[String] }
 
-pub type ListVectorsOutput = { next_token: Option[String], vectors: List[ListOutputVector] }
+type ListVectorsOutput = { next_token: Option[String], vectors: List[ListOutputVector] }
 
-pub type PutVectorBucketDefaultIndexModeInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], default_index_mode: String }
+type PutVectorBucketDefaultIndexModeInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], default_index_mode: String }
 
-pub type PutVectorBucketDefaultIndexModeOutput = { unused_: bool }
+type PutVectorBucketDefaultIndexModeOutput = { unused_: bool }
 
-pub type PutVectorBucketLoggingInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], vector_bucket_logging_status: VectorBucketLoggingStatus }
+type PutVectorBucketLoggingInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], vector_bucket_logging_status: VectorBucketLoggingStatus }
 
-pub type PutVectorBucketLoggingOutput = { unused_: bool }
+type PutVectorBucketLoggingOutput = { unused_: bool }
 
-pub type PutVectorBucketPolicyInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], policy: String }
+type PutVectorBucketPolicyInput = { vector_bucket_name: Option[String], vector_bucket_arn: Option[String], policy: String }
 
-pub type PutVectorBucketPolicyOutput = { unused_: bool }
+type PutVectorBucketPolicyOutput = { unused_: bool }
 
 /// The attributes of a vector to add to a vector index.
-pub type PutInputVector = { key: String, data: VectorData, metadata: String }
+type PutInputVector = { key: String, data: VectorData, metadata: String }
 
-pub type PutVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], vectors: List[PutInputVector] }
+type PutVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], vectors: List[PutInputVector] }
 
-pub type PutVectorsOutput = { unused_: bool }
+type PutVectorsOutput = { unused_: bool }
 
 /// A full-text search query for a single metadata key.
-pub type QueryText = { text: String, metadata_key: String }
+type QueryText = { text: String, metadata_key: String }
 
-pub type QueryVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], top_k: i32, query_vector: Option[VectorData], filter: Option[String], query_mode: Option[String], return_metadata: Option[bool], return_distance: Option[bool], query_texts: Option[List[QueryText]], return_scores: Option[bool], next_token: Option[String] }
+type QueryVectorsInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], top_k: i32, query_vector: Option[VectorData], filter: Option[String], query_mode: Option[String], return_metadata: Option[bool], return_distance: Option[bool], query_texts: Option[List[QueryText]], return_scores: Option[bool], next_token: Option[String] }
 
 /// The raw BM25 relevance score for a single searchable metadata key.
-pub type Bm25Score = { metadata_key: String, score: f64 }
+type Bm25Score = { metadata_key: String, score: f64 }
 
 /// Relevance scores for a full-text-only or hybrid search result.
-pub type QueryScores = { fused: Option[f64], bm25_scores: Option[List[Bm25Score]], vector_distance: Option[f64] }
+type QueryScores = { fused: Option[f64], bm25_scores: Option[List[Bm25Score]], vector_distance: Option[f64] }
 
 /// Contains the key and optional distance, relevance scores, and metadata for a vector returned by the QueryVectors operation.
-pub type QueryOutputVector = { distance: Option[f64], scores: Option[QueryScores], key: String, metadata: Option[String] }
+type QueryOutputVector = { distance: Option[f64], scores: Option[QueryScores], key: String, metadata: Option[String] }
 
-pub type QueryVectorsOutput = { vectors: List[QueryOutputVector], distance_metric: String, next_token: Option[String] }
+type QueryVectorsOutput = { vectors: List[QueryOutputVector], distance_metric: String, next_token: Option[String] }
 
-pub type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
+type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceOutput = { unused_: bool }
+type TagResourceOutput = { unused_: bool }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceOutput = { unused_: bool }
+type UntagResourceOutput = { unused_: bool }
 
-pub type UpdateIndexModeInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], index_mode: String }
+type UpdateIndexModeInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], index_mode: String }
 
-pub type UpdateIndexModeOutput = { unused_: bool }
+type UpdateIndexModeOutput = { unused_: bool }
 
 /// Text search configurations to add to a vector index.
-pub type MetadataConfigurationAdd = { text_search_configurations: Option[List[TextSearchConfiguration]] }
+type MetadataConfigurationAdd = { text_search_configurations: Option[List[TextSearchConfiguration]] }
 
 /// A searchable metadata key that identifies a text search configuration.
-pub type TextSearchConfigurationKey = { metadata_key: String }
+type TextSearchConfigurationKey = { metadata_key: String }
 
 /// Text search configurations to delete from a vector index.
-pub type MetadataConfigurationDelete = { text_search_configurations: Option[List[TextSearchConfigurationKey]] }
+type MetadataConfigurationDelete = { text_search_configurations: Option[List[TextSearchConfigurationKey]] }
 
-pub type UpdateMetadataConfigurationInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], add: Option[MetadataConfigurationAdd], delete: Option[MetadataConfigurationDelete] }
+type UpdateMetadataConfigurationInput = { vector_bucket_name: Option[String], index_name: Option[String], index_arn: Option[String], add: Option[MetadataConfigurationAdd], delete: Option[MetadataConfigurationDelete] }
 
-pub type UpdateMetadataConfigurationOutput = { index_arn: String }
+type UpdateMetadataConfigurationOutput = { index_arn: String }
 
 /// A TextSearchConfiguration with its required members, the others unset.
-pub fn new_text_search_configuration(metadata_key: String) -> TextSearchConfiguration { TextSearchConfiguration(metadata_key, None, None) }
+fn new_text_search_configuration(metadata_key: String) -> TextSearchConfiguration { TextSearchConfiguration(metadata_key, None, None) }
 
-fn zero_TextSearchConfiguration() -> TextSearchConfiguration { TextSearchConfiguration(String.from(""), None, None) }
+private fn zero_TextSearchConfiguration() -> TextSearchConfiguration { TextSearchConfiguration(String.from(""), None, None) }
 
 /// A MetadataConfiguration with its required members, the others unset.
-pub fn new_metadata_configuration() -> MetadataConfiguration { MetadataConfiguration(List.new(), List.new()) }
+fn new_metadata_configuration() -> MetadataConfiguration { MetadataConfiguration(List.new(), List.new()) }
 
-fn zero_MetadataConfiguration() -> MetadataConfiguration { MetadataConfiguration(List.new(), List.new()) }
+private fn zero_MetadataConfiguration() -> MetadataConfiguration { MetadataConfiguration(List.new(), List.new()) }
 
 /// A EncryptionConfiguration with its required members, the others unset.
-pub fn new_encryption_configuration() -> EncryptionConfiguration { EncryptionConfiguration(String.from("AES256"), None) }
+fn new_encryption_configuration() -> EncryptionConfiguration { EncryptionConfiguration(String.from("AES256"), None) }
 
-fn zero_EncryptionConfiguration() -> EncryptionConfiguration { EncryptionConfiguration(String.from("AES256"), None) }
+private fn zero_EncryptionConfiguration() -> EncryptionConfiguration { EncryptionConfiguration(String.from("AES256"), None) }
 
 /// A CreateIndexInput with its required members, the others unset.
-pub fn new_create_index_input(index_name: String, data_type: String, dimension: i32, distance_metric: String) -> CreateIndexInput { CreateIndexInput(None, None, index_name, data_type, dimension, distance_metric, None, None, None) }
+fn new_create_index_input(index_name: String, data_type: String, dimension: i32, distance_metric: String) -> CreateIndexInput { CreateIndexInput(None, None, index_name, data_type, dimension, distance_metric, None, None, None) }
 
-fn zero_CreateIndexInput() -> CreateIndexInput { CreateIndexInput(None, None, String.from(""), String.from(""), 0, String.from(""), None, None, None) }
+private fn zero_CreateIndexInput() -> CreateIndexInput { CreateIndexInput(None, None, String.from(""), String.from(""), 0, String.from(""), None, None, None) }
 
 /// A CreateIndexOutput with its required members, the others unset.
-pub fn new_create_index_output(index_arn: String) -> CreateIndexOutput { CreateIndexOutput(index_arn) }
+fn new_create_index_output(index_arn: String) -> CreateIndexOutput { CreateIndexOutput(index_arn) }
 
-fn zero_CreateIndexOutput() -> CreateIndexOutput { CreateIndexOutput(String.from("")) }
+private fn zero_CreateIndexOutput() -> CreateIndexOutput { CreateIndexOutput(String.from("")) }
 
 /// A CreateVectorBucketInput with its required members, the others unset.
-pub fn new_create_vector_bucket_input(vector_bucket_name: String) -> CreateVectorBucketInput { CreateVectorBucketInput(vector_bucket_name, None, None) }
+fn new_create_vector_bucket_input(vector_bucket_name: String) -> CreateVectorBucketInput { CreateVectorBucketInput(vector_bucket_name, None, None) }
 
-fn zero_CreateVectorBucketInput() -> CreateVectorBucketInput { CreateVectorBucketInput(String.from(""), None, None) }
+private fn zero_CreateVectorBucketInput() -> CreateVectorBucketInput { CreateVectorBucketInput(String.from(""), None, None) }
 
 /// A CreateVectorBucketOutput with its required members, the others unset.
-pub fn new_create_vector_bucket_output(vector_bucket_arn: String) -> CreateVectorBucketOutput { CreateVectorBucketOutput(vector_bucket_arn) }
+fn new_create_vector_bucket_output(vector_bucket_arn: String) -> CreateVectorBucketOutput { CreateVectorBucketOutput(vector_bucket_arn) }
 
-fn zero_CreateVectorBucketOutput() -> CreateVectorBucketOutput { CreateVectorBucketOutput(String.from("")) }
+private fn zero_CreateVectorBucketOutput() -> CreateVectorBucketOutput { CreateVectorBucketOutput(String.from("")) }
 
 /// A DeleteIndexInput with its required members, the others unset.
-pub fn new_delete_index_input() -> DeleteIndexInput { DeleteIndexInput(None, None, None) }
+fn new_delete_index_input() -> DeleteIndexInput { DeleteIndexInput(None, None, None) }
 
-fn zero_DeleteIndexInput() -> DeleteIndexInput { DeleteIndexInput(None, None, None) }
+private fn zero_DeleteIndexInput() -> DeleteIndexInput { DeleteIndexInput(None, None, None) }
 
 /// A DeleteIndexOutput with its required members, the others unset.
-pub fn new_delete_index_output() -> DeleteIndexOutput { DeleteIndexOutput(false) }
+fn new_delete_index_output() -> DeleteIndexOutput { DeleteIndexOutput(false) }
 
-fn zero_DeleteIndexOutput() -> DeleteIndexOutput { DeleteIndexOutput(false) }
+private fn zero_DeleteIndexOutput() -> DeleteIndexOutput { DeleteIndexOutput(false) }
 
 /// A DeleteVectorBucketInput with its required members, the others unset.
-pub fn new_delete_vector_bucket_input() -> DeleteVectorBucketInput { DeleteVectorBucketInput(None, None) }
+fn new_delete_vector_bucket_input() -> DeleteVectorBucketInput { DeleteVectorBucketInput(None, None) }
 
-fn zero_DeleteVectorBucketInput() -> DeleteVectorBucketInput { DeleteVectorBucketInput(None, None) }
+private fn zero_DeleteVectorBucketInput() -> DeleteVectorBucketInput { DeleteVectorBucketInput(None, None) }
 
 /// A DeleteVectorBucketOutput with its required members, the others unset.
-pub fn new_delete_vector_bucket_output() -> DeleteVectorBucketOutput { DeleteVectorBucketOutput(false) }
+fn new_delete_vector_bucket_output() -> DeleteVectorBucketOutput { DeleteVectorBucketOutput(false) }
 
-fn zero_DeleteVectorBucketOutput() -> DeleteVectorBucketOutput { DeleteVectorBucketOutput(false) }
+private fn zero_DeleteVectorBucketOutput() -> DeleteVectorBucketOutput { DeleteVectorBucketOutput(false) }
 
 /// A DeleteVectorBucketPolicyInput with its required members, the others unset.
-pub fn new_delete_vector_bucket_policy_input() -> DeleteVectorBucketPolicyInput { DeleteVectorBucketPolicyInput(None, None) }
+fn new_delete_vector_bucket_policy_input() -> DeleteVectorBucketPolicyInput { DeleteVectorBucketPolicyInput(None, None) }
 
-fn zero_DeleteVectorBucketPolicyInput() -> DeleteVectorBucketPolicyInput { DeleteVectorBucketPolicyInput(None, None) }
+private fn zero_DeleteVectorBucketPolicyInput() -> DeleteVectorBucketPolicyInput { DeleteVectorBucketPolicyInput(None, None) }
 
 /// A DeleteVectorBucketPolicyOutput with its required members, the others unset.
-pub fn new_delete_vector_bucket_policy_output() -> DeleteVectorBucketPolicyOutput { DeleteVectorBucketPolicyOutput(false) }
+fn new_delete_vector_bucket_policy_output() -> DeleteVectorBucketPolicyOutput { DeleteVectorBucketPolicyOutput(false) }
 
-fn zero_DeleteVectorBucketPolicyOutput() -> DeleteVectorBucketPolicyOutput { DeleteVectorBucketPolicyOutput(false) }
+private fn zero_DeleteVectorBucketPolicyOutput() -> DeleteVectorBucketPolicyOutput { DeleteVectorBucketPolicyOutput(false) }
 
 /// A DeleteVectorsInput with its required members, the others unset.
-pub fn new_delete_vectors_input() -> DeleteVectorsInput { DeleteVectorsInput(None, None, None, List.new()) }
+fn new_delete_vectors_input() -> DeleteVectorsInput { DeleteVectorsInput(None, None, None, List.new()) }
 
-fn zero_DeleteVectorsInput() -> DeleteVectorsInput { DeleteVectorsInput(None, None, None, List.new()) }
+private fn zero_DeleteVectorsInput() -> DeleteVectorsInput { DeleteVectorsInput(None, None, None, List.new()) }
 
 /// A DeleteVectorsOutput with its required members, the others unset.
-pub fn new_delete_vectors_output() -> DeleteVectorsOutput { DeleteVectorsOutput(false) }
+fn new_delete_vectors_output() -> DeleteVectorsOutput { DeleteVectorsOutput(false) }
 
-fn zero_DeleteVectorsOutput() -> DeleteVectorsOutput { DeleteVectorsOutput(false) }
+private fn zero_DeleteVectorsOutput() -> DeleteVectorsOutput { DeleteVectorsOutput(false) }
 
 /// A GetIndexInput with its required members, the others unset.
-pub fn new_get_index_input() -> GetIndexInput { GetIndexInput(None, None, None) }
+fn new_get_index_input() -> GetIndexInput { GetIndexInput(None, None, None) }
 
-fn zero_GetIndexInput() -> GetIndexInput { GetIndexInput(None, None, None) }
+private fn zero_GetIndexInput() -> GetIndexInput { GetIndexInput(None, None, None) }
 
 /// A Index with its required members, the others unset.
-pub fn new_index(vector_bucket_name: String, index_name: String, index_arn: String, creation_time: time.Timestamp, data_type: String, dimension: i32, distance_metric: String) -> Index { Index(vector_bucket_name, index_name, index_arn, creation_time, data_type, dimension, distance_metric, None, None, None) }
+fn new_index(vector_bucket_name: String, index_name: String, index_arn: String, creation_time: time.Timestamp, data_type: String, dimension: i32, distance_metric: String) -> Index { Index(vector_bucket_name, index_name, index_arn, creation_time, data_type, dimension, distance_metric, None, None, None) }
 
-fn zero_Index() -> Index { Index(String.from(""), String.from(""), String.from(""), time.unix(0), String.from(""), 0, String.from(""), None, None, None) }
+private fn zero_Index() -> Index { Index(String.from(""), String.from(""), String.from(""), time.unix(0), String.from(""), 0, String.from(""), None, None, None) }
 
 /// A GetIndexOutput with its required members, the others unset.
-pub fn new_get_index_output(index: Index) -> GetIndexOutput { GetIndexOutput(index) }
+fn new_get_index_output(index: Index) -> GetIndexOutput { GetIndexOutput(index) }
 
-fn zero_GetIndexOutput() -> GetIndexOutput { GetIndexOutput(zero_Index()) }
+private fn zero_GetIndexOutput() -> GetIndexOutput { GetIndexOutput(zero_Index()) }
 
 /// A GetVectorBucketInput with its required members, the others unset.
-pub fn new_get_vector_bucket_input() -> GetVectorBucketInput { GetVectorBucketInput(None, None) }
+fn new_get_vector_bucket_input() -> GetVectorBucketInput { GetVectorBucketInput(None, None) }
 
-fn zero_GetVectorBucketInput() -> GetVectorBucketInput { GetVectorBucketInput(None, None) }
+private fn zero_GetVectorBucketInput() -> GetVectorBucketInput { GetVectorBucketInput(None, None) }
 
 /// A VectorBucket with its required members, the others unset.
-pub fn new_vector_bucket(vector_bucket_name: String, vector_bucket_arn: String, creation_time: time.Timestamp) -> VectorBucket { VectorBucket(vector_bucket_name, vector_bucket_arn, creation_time, None, None) }
+fn new_vector_bucket(vector_bucket_name: String, vector_bucket_arn: String, creation_time: time.Timestamp) -> VectorBucket { VectorBucket(vector_bucket_name, vector_bucket_arn, creation_time, None, None) }
 
-fn zero_VectorBucket() -> VectorBucket { VectorBucket(String.from(""), String.from(""), time.unix(0), None, None) }
+private fn zero_VectorBucket() -> VectorBucket { VectorBucket(String.from(""), String.from(""), time.unix(0), None, None) }
 
 /// A GetVectorBucketOutput with its required members, the others unset.
-pub fn new_get_vector_bucket_output(vector_bucket: VectorBucket) -> GetVectorBucketOutput { GetVectorBucketOutput(vector_bucket) }
+fn new_get_vector_bucket_output(vector_bucket: VectorBucket) -> GetVectorBucketOutput { GetVectorBucketOutput(vector_bucket) }
 
-fn zero_GetVectorBucketOutput() -> GetVectorBucketOutput { GetVectorBucketOutput(zero_VectorBucket()) }
+private fn zero_GetVectorBucketOutput() -> GetVectorBucketOutput { GetVectorBucketOutput(zero_VectorBucket()) }
 
 /// A GetVectorBucketLoggingInput with its required members, the others unset.
-pub fn new_get_vector_bucket_logging_input() -> GetVectorBucketLoggingInput { GetVectorBucketLoggingInput(None, None) }
+fn new_get_vector_bucket_logging_input() -> GetVectorBucketLoggingInput { GetVectorBucketLoggingInput(None, None) }
 
-fn zero_GetVectorBucketLoggingInput() -> GetVectorBucketLoggingInput { GetVectorBucketLoggingInput(None, None) }
+private fn zero_GetVectorBucketLoggingInput() -> GetVectorBucketLoggingInput { GetVectorBucketLoggingInput(None, None) }
 
 /// A PartitionedPrefix with its required members, the others unset.
-pub fn new_partitioned_prefix(partition_date_source: String) -> PartitionedPrefix { PartitionedPrefix(partition_date_source) }
+fn new_partitioned_prefix(partition_date_source: String) -> PartitionedPrefix { PartitionedPrefix(partition_date_source) }
 
-fn zero_PartitionedPrefix() -> PartitionedPrefix { PartitionedPrefix(String.from("")) }
+private fn zero_PartitionedPrefix() -> PartitionedPrefix { PartitionedPrefix(String.from("")) }
 
 /// A TargetObjectKeyFormat with its required members, the others unset.
-pub fn new_target_object_key_format(partitioned_prefix: PartitionedPrefix) -> TargetObjectKeyFormat { TargetObjectKeyFormat(partitioned_prefix) }
+fn new_target_object_key_format(partitioned_prefix: PartitionedPrefix) -> TargetObjectKeyFormat { TargetObjectKeyFormat(partitioned_prefix) }
 
-fn zero_TargetObjectKeyFormat() -> TargetObjectKeyFormat { TargetObjectKeyFormat(zero_PartitionedPrefix()) }
+private fn zero_TargetObjectKeyFormat() -> TargetObjectKeyFormat { TargetObjectKeyFormat(zero_PartitionedPrefix()) }
 
 /// A LoggingEnabled with its required members, the others unset.
-pub fn new_logging_enabled(target_bucket: String, target_prefix: String, target_object_key_format: TargetObjectKeyFormat) -> LoggingEnabled { LoggingEnabled(target_bucket, target_prefix, target_object_key_format) }
+fn new_logging_enabled(target_bucket: String, target_prefix: String, target_object_key_format: TargetObjectKeyFormat) -> LoggingEnabled { LoggingEnabled(target_bucket, target_prefix, target_object_key_format) }
 
-fn zero_LoggingEnabled() -> LoggingEnabled { LoggingEnabled(String.from(""), String.from(""), zero_TargetObjectKeyFormat()) }
+private fn zero_LoggingEnabled() -> LoggingEnabled { LoggingEnabled(String.from(""), String.from(""), zero_TargetObjectKeyFormat()) }
 
 /// A VectorBucketLoggingStatus with its required members, the others unset.
-pub fn new_vector_bucket_logging_status() -> VectorBucketLoggingStatus { VectorBucketLoggingStatus(None) }
+fn new_vector_bucket_logging_status() -> VectorBucketLoggingStatus { VectorBucketLoggingStatus(None) }
 
-fn zero_VectorBucketLoggingStatus() -> VectorBucketLoggingStatus { VectorBucketLoggingStatus(None) }
+private fn zero_VectorBucketLoggingStatus() -> VectorBucketLoggingStatus { VectorBucketLoggingStatus(None) }
 
 /// A GetVectorBucketLoggingOutput with its required members, the others unset.
-pub fn new_get_vector_bucket_logging_output(vector_bucket_logging_status: VectorBucketLoggingStatus) -> GetVectorBucketLoggingOutput { GetVectorBucketLoggingOutput(vector_bucket_logging_status) }
+fn new_get_vector_bucket_logging_output(vector_bucket_logging_status: VectorBucketLoggingStatus) -> GetVectorBucketLoggingOutput { GetVectorBucketLoggingOutput(vector_bucket_logging_status) }
 
-fn zero_GetVectorBucketLoggingOutput() -> GetVectorBucketLoggingOutput { GetVectorBucketLoggingOutput(zero_VectorBucketLoggingStatus()) }
+private fn zero_GetVectorBucketLoggingOutput() -> GetVectorBucketLoggingOutput { GetVectorBucketLoggingOutput(zero_VectorBucketLoggingStatus()) }
 
 /// A GetVectorBucketPolicyInput with its required members, the others unset.
-pub fn new_get_vector_bucket_policy_input() -> GetVectorBucketPolicyInput { GetVectorBucketPolicyInput(None, None) }
+fn new_get_vector_bucket_policy_input() -> GetVectorBucketPolicyInput { GetVectorBucketPolicyInput(None, None) }
 
-fn zero_GetVectorBucketPolicyInput() -> GetVectorBucketPolicyInput { GetVectorBucketPolicyInput(None, None) }
+private fn zero_GetVectorBucketPolicyInput() -> GetVectorBucketPolicyInput { GetVectorBucketPolicyInput(None, None) }
 
 /// A GetVectorBucketPolicyOutput with its required members, the others unset.
-pub fn new_get_vector_bucket_policy_output() -> GetVectorBucketPolicyOutput { GetVectorBucketPolicyOutput(None) }
+fn new_get_vector_bucket_policy_output() -> GetVectorBucketPolicyOutput { GetVectorBucketPolicyOutput(None) }
 
-fn zero_GetVectorBucketPolicyOutput() -> GetVectorBucketPolicyOutput { GetVectorBucketPolicyOutput(None) }
+private fn zero_GetVectorBucketPolicyOutput() -> GetVectorBucketPolicyOutput { GetVectorBucketPolicyOutput(None) }
 
 /// A GetVectorsInput with its required members, the others unset.
-pub fn new_get_vectors_input() -> GetVectorsInput { GetVectorsInput(None, None, None, List.new(), None, None) }
+fn new_get_vectors_input() -> GetVectorsInput { GetVectorsInput(None, None, None, List.new(), None, None) }
 
-fn zero_GetVectorsInput() -> GetVectorsInput { GetVectorsInput(None, None, None, List.new(), None, None) }
+private fn zero_GetVectorsInput() -> GetVectorsInput { GetVectorsInput(None, None, None, List.new(), None, None) }
 
 /// A GetOutputVector with its required members, the others unset.
-pub fn new_get_output_vector(key: String) -> GetOutputVector { GetOutputVector(key, None, None) }
+fn new_get_output_vector(key: String) -> GetOutputVector { GetOutputVector(key, None, None) }
 
-fn zero_GetOutputVector() -> GetOutputVector { GetOutputVector(String.from(""), None, None) }
+private fn zero_GetOutputVector() -> GetOutputVector { GetOutputVector(String.from(""), None, None) }
 
 /// A GetVectorsOutput with its required members, the others unset.
-pub fn new_get_vectors_output() -> GetVectorsOutput { GetVectorsOutput(List.new()) }
+fn new_get_vectors_output() -> GetVectorsOutput { GetVectorsOutput(List.new()) }
 
-fn zero_GetVectorsOutput() -> GetVectorsOutput { GetVectorsOutput(List.new()) }
+private fn zero_GetVectorsOutput() -> GetVectorsOutput { GetVectorsOutput(List.new()) }
 
 /// A ListIndexesInput with its required members, the others unset.
-pub fn new_list_indexes_input() -> ListIndexesInput { ListIndexesInput(None, None, None, None, None) }
+fn new_list_indexes_input() -> ListIndexesInput { ListIndexesInput(None, None, None, None, None) }
 
-fn zero_ListIndexesInput() -> ListIndexesInput { ListIndexesInput(None, None, None, None, None) }
+private fn zero_ListIndexesInput() -> ListIndexesInput { ListIndexesInput(None, None, None, None, None) }
 
 /// A IndexSummary with its required members, the others unset.
-pub fn new_index_summary(vector_bucket_name: String, index_name: String, index_arn: String, creation_time: time.Timestamp) -> IndexSummary { IndexSummary(vector_bucket_name, index_name, index_arn, creation_time) }
+fn new_index_summary(vector_bucket_name: String, index_name: String, index_arn: String, creation_time: time.Timestamp) -> IndexSummary { IndexSummary(vector_bucket_name, index_name, index_arn, creation_time) }
 
-fn zero_IndexSummary() -> IndexSummary { IndexSummary(String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_IndexSummary() -> IndexSummary { IndexSummary(String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
 /// A ListIndexesOutput with its required members, the others unset.
-pub fn new_list_indexes_output() -> ListIndexesOutput { ListIndexesOutput(None, List.new()) }
+fn new_list_indexes_output() -> ListIndexesOutput { ListIndexesOutput(None, List.new()) }
 
-fn zero_ListIndexesOutput() -> ListIndexesOutput { ListIndexesOutput(None, List.new()) }
+private fn zero_ListIndexesOutput() -> ListIndexesOutput { ListIndexesOutput(None, List.new()) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(Map.deterministic()) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(Map.deterministic()) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(Map.deterministic()) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(Map.deterministic()) }
 
 /// A ListVectorBucketsInput with its required members, the others unset.
-pub fn new_list_vector_buckets_input() -> ListVectorBucketsInput { ListVectorBucketsInput(None, None, None) }
+fn new_list_vector_buckets_input() -> ListVectorBucketsInput { ListVectorBucketsInput(None, None, None) }
 
-fn zero_ListVectorBucketsInput() -> ListVectorBucketsInput { ListVectorBucketsInput(None, None, None) }
+private fn zero_ListVectorBucketsInput() -> ListVectorBucketsInput { ListVectorBucketsInput(None, None, None) }
 
 /// A VectorBucketSummary with its required members, the others unset.
-pub fn new_vector_bucket_summary(vector_bucket_name: String, vector_bucket_arn: String, creation_time: time.Timestamp) -> VectorBucketSummary { VectorBucketSummary(vector_bucket_name, vector_bucket_arn, creation_time) }
+fn new_vector_bucket_summary(vector_bucket_name: String, vector_bucket_arn: String, creation_time: time.Timestamp) -> VectorBucketSummary { VectorBucketSummary(vector_bucket_name, vector_bucket_arn, creation_time) }
 
-fn zero_VectorBucketSummary() -> VectorBucketSummary { VectorBucketSummary(String.from(""), String.from(""), time.unix(0)) }
+private fn zero_VectorBucketSummary() -> VectorBucketSummary { VectorBucketSummary(String.from(""), String.from(""), time.unix(0)) }
 
 /// A ListVectorBucketsOutput with its required members, the others unset.
-pub fn new_list_vector_buckets_output() -> ListVectorBucketsOutput { ListVectorBucketsOutput(None, List.new()) }
+fn new_list_vector_buckets_output() -> ListVectorBucketsOutput { ListVectorBucketsOutput(None, List.new()) }
 
-fn zero_ListVectorBucketsOutput() -> ListVectorBucketsOutput { ListVectorBucketsOutput(None, List.new()) }
+private fn zero_ListVectorBucketsOutput() -> ListVectorBucketsOutput { ListVectorBucketsOutput(None, List.new()) }
 
 /// A ListVectorsInput with its required members, the others unset.
-pub fn new_list_vectors_input() -> ListVectorsInput { ListVectorsInput(None, None, None, None, None, None, None, None, None) }
+fn new_list_vectors_input() -> ListVectorsInput { ListVectorsInput(None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListVectorsInput() -> ListVectorsInput { ListVectorsInput(None, None, None, None, None, None, None, None, None) }
+private fn zero_ListVectorsInput() -> ListVectorsInput { ListVectorsInput(None, None, None, None, None, None, None, None, None) }
 
 /// A ListOutputVector with its required members, the others unset.
-pub fn new_list_output_vector(key: String) -> ListOutputVector { ListOutputVector(key, None, None) }
+fn new_list_output_vector(key: String) -> ListOutputVector { ListOutputVector(key, None, None) }
 
-fn zero_ListOutputVector() -> ListOutputVector { ListOutputVector(String.from(""), None, None) }
+private fn zero_ListOutputVector() -> ListOutputVector { ListOutputVector(String.from(""), None, None) }
 
 /// A ListVectorsOutput with its required members, the others unset.
-pub fn new_list_vectors_output() -> ListVectorsOutput { ListVectorsOutput(None, List.new()) }
+fn new_list_vectors_output() -> ListVectorsOutput { ListVectorsOutput(None, List.new()) }
 
-fn zero_ListVectorsOutput() -> ListVectorsOutput { ListVectorsOutput(None, List.new()) }
+private fn zero_ListVectorsOutput() -> ListVectorsOutput { ListVectorsOutput(None, List.new()) }
 
 /// A PutVectorBucketDefaultIndexModeInput with its required members, the others unset.
-pub fn new_put_vector_bucket_default_index_mode_input(default_index_mode: String) -> PutVectorBucketDefaultIndexModeInput { PutVectorBucketDefaultIndexModeInput(None, None, default_index_mode) }
+fn new_put_vector_bucket_default_index_mode_input(default_index_mode: String) -> PutVectorBucketDefaultIndexModeInput { PutVectorBucketDefaultIndexModeInput(None, None, default_index_mode) }
 
-fn zero_PutVectorBucketDefaultIndexModeInput() -> PutVectorBucketDefaultIndexModeInput { PutVectorBucketDefaultIndexModeInput(None, None, String.from("")) }
+private fn zero_PutVectorBucketDefaultIndexModeInput() -> PutVectorBucketDefaultIndexModeInput { PutVectorBucketDefaultIndexModeInput(None, None, String.from("")) }
 
 /// A PutVectorBucketDefaultIndexModeOutput with its required members, the others unset.
-pub fn new_put_vector_bucket_default_index_mode_output() -> PutVectorBucketDefaultIndexModeOutput { PutVectorBucketDefaultIndexModeOutput(false) }
+fn new_put_vector_bucket_default_index_mode_output() -> PutVectorBucketDefaultIndexModeOutput { PutVectorBucketDefaultIndexModeOutput(false) }
 
-fn zero_PutVectorBucketDefaultIndexModeOutput() -> PutVectorBucketDefaultIndexModeOutput { PutVectorBucketDefaultIndexModeOutput(false) }
+private fn zero_PutVectorBucketDefaultIndexModeOutput() -> PutVectorBucketDefaultIndexModeOutput { PutVectorBucketDefaultIndexModeOutput(false) }
 
 /// A PutVectorBucketLoggingInput with its required members, the others unset.
-pub fn new_put_vector_bucket_logging_input(vector_bucket_logging_status: VectorBucketLoggingStatus) -> PutVectorBucketLoggingInput { PutVectorBucketLoggingInput(None, None, vector_bucket_logging_status) }
+fn new_put_vector_bucket_logging_input(vector_bucket_logging_status: VectorBucketLoggingStatus) -> PutVectorBucketLoggingInput { PutVectorBucketLoggingInput(None, None, vector_bucket_logging_status) }
 
-fn zero_PutVectorBucketLoggingInput() -> PutVectorBucketLoggingInput { PutVectorBucketLoggingInput(None, None, zero_VectorBucketLoggingStatus()) }
+private fn zero_PutVectorBucketLoggingInput() -> PutVectorBucketLoggingInput { PutVectorBucketLoggingInput(None, None, zero_VectorBucketLoggingStatus()) }
 
 /// A PutVectorBucketLoggingOutput with its required members, the others unset.
-pub fn new_put_vector_bucket_logging_output() -> PutVectorBucketLoggingOutput { PutVectorBucketLoggingOutput(false) }
+fn new_put_vector_bucket_logging_output() -> PutVectorBucketLoggingOutput { PutVectorBucketLoggingOutput(false) }
 
-fn zero_PutVectorBucketLoggingOutput() -> PutVectorBucketLoggingOutput { PutVectorBucketLoggingOutput(false) }
+private fn zero_PutVectorBucketLoggingOutput() -> PutVectorBucketLoggingOutput { PutVectorBucketLoggingOutput(false) }
 
 /// A PutVectorBucketPolicyInput with its required members, the others unset.
-pub fn new_put_vector_bucket_policy_input(policy: String) -> PutVectorBucketPolicyInput { PutVectorBucketPolicyInput(None, None, policy) }
+fn new_put_vector_bucket_policy_input(policy: String) -> PutVectorBucketPolicyInput { PutVectorBucketPolicyInput(None, None, policy) }
 
-fn zero_PutVectorBucketPolicyInput() -> PutVectorBucketPolicyInput { PutVectorBucketPolicyInput(None, None, String.from("")) }
+private fn zero_PutVectorBucketPolicyInput() -> PutVectorBucketPolicyInput { PutVectorBucketPolicyInput(None, None, String.from("")) }
 
 /// A PutVectorBucketPolicyOutput with its required members, the others unset.
-pub fn new_put_vector_bucket_policy_output() -> PutVectorBucketPolicyOutput { PutVectorBucketPolicyOutput(false) }
+fn new_put_vector_bucket_policy_output() -> PutVectorBucketPolicyOutput { PutVectorBucketPolicyOutput(false) }
 
-fn zero_PutVectorBucketPolicyOutput() -> PutVectorBucketPolicyOutput { PutVectorBucketPolicyOutput(false) }
+private fn zero_PutVectorBucketPolicyOutput() -> PutVectorBucketPolicyOutput { PutVectorBucketPolicyOutput(false) }
 
 /// A PutInputVector with its required members, the others unset.
-pub fn new_put_input_vector(key: String, data: VectorData) -> PutInputVector { PutInputVector(key, data, String.from("{{}}")) }
+fn new_put_input_vector(key: String, data: VectorData) -> PutInputVector { PutInputVector(key, data, String.from("{{}}")) }
 
-fn zero_PutInputVector() -> PutInputVector { PutInputVector(String.from(""), VectorData_Unknown(String.from("")), String.from("{{}}")) }
+private fn zero_PutInputVector() -> PutInputVector { PutInputVector(String.from(""), VectorData_Unknown(String.from("")), String.from("{{}}")) }
 
 /// A PutVectorsInput with its required members, the others unset.
-pub fn new_put_vectors_input() -> PutVectorsInput { PutVectorsInput(None, None, None, List.new()) }
+fn new_put_vectors_input() -> PutVectorsInput { PutVectorsInput(None, None, None, List.new()) }
 
-fn zero_PutVectorsInput() -> PutVectorsInput { PutVectorsInput(None, None, None, List.new()) }
+private fn zero_PutVectorsInput() -> PutVectorsInput { PutVectorsInput(None, None, None, List.new()) }
 
 /// A PutVectorsOutput with its required members, the others unset.
-pub fn new_put_vectors_output() -> PutVectorsOutput { PutVectorsOutput(false) }
+fn new_put_vectors_output() -> PutVectorsOutput { PutVectorsOutput(false) }
 
-fn zero_PutVectorsOutput() -> PutVectorsOutput { PutVectorsOutput(false) }
+private fn zero_PutVectorsOutput() -> PutVectorsOutput { PutVectorsOutput(false) }
 
 /// A QueryText with its required members, the others unset.
-pub fn new_query_text(text: String, metadata_key: String) -> QueryText { QueryText(text, metadata_key) }
+fn new_query_text(text: String, metadata_key: String) -> QueryText { QueryText(text, metadata_key) }
 
-fn zero_QueryText() -> QueryText { QueryText(String.from(""), String.from("")) }
+private fn zero_QueryText() -> QueryText { QueryText(String.from(""), String.from("")) }
 
 /// A QueryVectorsInput with its required members, the others unset.
-pub fn new_query_vectors_input(top_k: i32) -> QueryVectorsInput { QueryVectorsInput(None, None, None, top_k, None, None, None, None, None, None, None, None) }
+fn new_query_vectors_input(top_k: i32) -> QueryVectorsInput { QueryVectorsInput(None, None, None, top_k, None, None, None, None, None, None, None, None) }
 
-fn zero_QueryVectorsInput() -> QueryVectorsInput { QueryVectorsInput(None, None, None, 0, None, None, None, None, None, None, None, None) }
+private fn zero_QueryVectorsInput() -> QueryVectorsInput { QueryVectorsInput(None, None, None, 0, None, None, None, None, None, None, None, None) }
 
 /// A Bm25Score with its required members, the others unset.
-pub fn new_bm25_score(metadata_key: String, score: f64) -> Bm25Score { Bm25Score(metadata_key, score) }
+fn new_bm25_score(metadata_key: String, score: f64) -> Bm25Score { Bm25Score(metadata_key, score) }
 
-fn zero_Bm25Score() -> Bm25Score { Bm25Score(String.from(""), 0.0) }
+private fn zero_Bm25Score() -> Bm25Score { Bm25Score(String.from(""), 0.0) }
 
 /// A QueryScores with its required members, the others unset.
-pub fn new_query_scores() -> QueryScores { QueryScores(None, None, None) }
+fn new_query_scores() -> QueryScores { QueryScores(None, None, None) }
 
-fn zero_QueryScores() -> QueryScores { QueryScores(None, None, None) }
+private fn zero_QueryScores() -> QueryScores { QueryScores(None, None, None) }
 
 /// A QueryOutputVector with its required members, the others unset.
-pub fn new_query_output_vector(key: String) -> QueryOutputVector { QueryOutputVector(None, None, key, None) }
+fn new_query_output_vector(key: String) -> QueryOutputVector { QueryOutputVector(None, None, key, None) }
 
-fn zero_QueryOutputVector() -> QueryOutputVector { QueryOutputVector(None, None, String.from(""), None) }
+private fn zero_QueryOutputVector() -> QueryOutputVector { QueryOutputVector(None, None, String.from(""), None) }
 
 /// A QueryVectorsOutput with its required members, the others unset.
-pub fn new_query_vectors_output(distance_metric: String) -> QueryVectorsOutput { QueryVectorsOutput(List.new(), distance_metric, None) }
+fn new_query_vectors_output(distance_metric: String) -> QueryVectorsOutput { QueryVectorsOutput(List.new(), distance_metric, None) }
 
-fn zero_QueryVectorsOutput() -> QueryVectorsOutput { QueryVectorsOutput(List.new(), String.from(""), None) }
+private fn zero_QueryVectorsOutput() -> QueryVectorsOutput { QueryVectorsOutput(List.new(), String.from(""), None) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
 
 /// A TagResourceOutput with its required members, the others unset.
-pub fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
+fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
 
-fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
+private fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UntagResourceOutput with its required members, the others unset.
-pub fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
+fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
 
-fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
+private fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
 
 /// A UpdateIndexModeInput with its required members, the others unset.
-pub fn new_update_index_mode_input(index_mode: String) -> UpdateIndexModeInput { UpdateIndexModeInput(None, None, None, index_mode) }
+fn new_update_index_mode_input(index_mode: String) -> UpdateIndexModeInput { UpdateIndexModeInput(None, None, None, index_mode) }
 
-fn zero_UpdateIndexModeInput() -> UpdateIndexModeInput { UpdateIndexModeInput(None, None, None, String.from("")) }
+private fn zero_UpdateIndexModeInput() -> UpdateIndexModeInput { UpdateIndexModeInput(None, None, None, String.from("")) }
 
 /// A UpdateIndexModeOutput with its required members, the others unset.
-pub fn new_update_index_mode_output() -> UpdateIndexModeOutput { UpdateIndexModeOutput(false) }
+fn new_update_index_mode_output() -> UpdateIndexModeOutput { UpdateIndexModeOutput(false) }
 
-fn zero_UpdateIndexModeOutput() -> UpdateIndexModeOutput { UpdateIndexModeOutput(false) }
+private fn zero_UpdateIndexModeOutput() -> UpdateIndexModeOutput { UpdateIndexModeOutput(false) }
 
 /// A MetadataConfigurationAdd with its required members, the others unset.
-pub fn new_metadata_configuration_add() -> MetadataConfigurationAdd { MetadataConfigurationAdd(None) }
+fn new_metadata_configuration_add() -> MetadataConfigurationAdd { MetadataConfigurationAdd(None) }
 
-fn zero_MetadataConfigurationAdd() -> MetadataConfigurationAdd { MetadataConfigurationAdd(None) }
+private fn zero_MetadataConfigurationAdd() -> MetadataConfigurationAdd { MetadataConfigurationAdd(None) }
 
 /// A TextSearchConfigurationKey with its required members, the others unset.
-pub fn new_text_search_configuration_key(metadata_key: String) -> TextSearchConfigurationKey { TextSearchConfigurationKey(metadata_key) }
+fn new_text_search_configuration_key(metadata_key: String) -> TextSearchConfigurationKey { TextSearchConfigurationKey(metadata_key) }
 
-fn zero_TextSearchConfigurationKey() -> TextSearchConfigurationKey { TextSearchConfigurationKey(String.from("")) }
+private fn zero_TextSearchConfigurationKey() -> TextSearchConfigurationKey { TextSearchConfigurationKey(String.from("")) }
 
 /// A MetadataConfigurationDelete with its required members, the others unset.
-pub fn new_metadata_configuration_delete() -> MetadataConfigurationDelete { MetadataConfigurationDelete(None) }
+fn new_metadata_configuration_delete() -> MetadataConfigurationDelete { MetadataConfigurationDelete(None) }
 
-fn zero_MetadataConfigurationDelete() -> MetadataConfigurationDelete { MetadataConfigurationDelete(None) }
+private fn zero_MetadataConfigurationDelete() -> MetadataConfigurationDelete { MetadataConfigurationDelete(None) }
 
 /// A UpdateMetadataConfigurationInput with its required members, the others unset.
-pub fn new_update_metadata_configuration_input() -> UpdateMetadataConfigurationInput { UpdateMetadataConfigurationInput(None, None, None, None, None) }
+fn new_update_metadata_configuration_input() -> UpdateMetadataConfigurationInput { UpdateMetadataConfigurationInput(None, None, None, None, None) }
 
-fn zero_UpdateMetadataConfigurationInput() -> UpdateMetadataConfigurationInput { UpdateMetadataConfigurationInput(None, None, None, None, None) }
+private fn zero_UpdateMetadataConfigurationInput() -> UpdateMetadataConfigurationInput { UpdateMetadataConfigurationInput(None, None, None, None, None) }
 
 /// A UpdateMetadataConfigurationOutput with its required members, the others unset.
-pub fn new_update_metadata_configuration_output(index_arn: String) -> UpdateMetadataConfigurationOutput { UpdateMetadataConfigurationOutput(index_arn) }
+fn new_update_metadata_configuration_output(index_arn: String) -> UpdateMetadataConfigurationOutput { UpdateMetadataConfigurationOutput(index_arn) }
 
-fn zero_UpdateMetadataConfigurationOutput() -> UpdateMetadataConfigurationOutput { UpdateMetadataConfigurationOutput(String.from("")) }
+private fn zero_UpdateMetadataConfigurationOutput() -> UpdateMetadataConfigurationOutput { UpdateMetadataConfigurationOutput(String.from("")) }
 
-fn js_CNonFilterableMetadataKeys(inout w: json.Writer, v: List[String]) {
+private fn js_CNonFilterableMetadataKeys(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -538,7 +538,7 @@ fn js_CNonFilterableMetadataKeys(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CNonFilterableMetadataKeys(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CNonFilterableMetadataKeys(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -547,7 +547,7 @@ fn jd_CNonFilterableMetadataKeys(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_TextSearchConfiguration(inout w: json.Writer, v: TextSearchConfiguration) {
+private fn js_TextSearchConfiguration(inout w: json.Writer, v: TextSearchConfiguration) {
     w.begin_object()
     w.key(sys.lit("metadataKey"))
     w.string(v.metadata_key.bytes())
@@ -568,7 +568,7 @@ fn js_TextSearchConfiguration(inout w: json.Writer, v: TextSearchConfiguration) 
     w.end_object()
 }
 
-fn jd_TextSearchConfiguration(d: json.Doc, id: u32) -> TextSearchConfiguration {
+private fn jd_TextSearchConfiguration(d: json.Doc, id: u32) -> TextSearchConfiguration {
     TextSearchConfiguration(
         match codec.member(d, id, "metadataKey") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "language") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -576,7 +576,7 @@ fn jd_TextSearchConfiguration(d: json.Doc, id: u32) -> TextSearchConfiguration {
     )
 }
 
-fn js_CTextSearchConfigurations(inout w: json.Writer, v: List[TextSearchConfiguration]) {
+private fn js_CTextSearchConfigurations(inout w: json.Writer, v: List[TextSearchConfiguration]) {
     w.begin_array()
     for x in v {
         js_TextSearchConfiguration(inout w, x)
@@ -584,7 +584,7 @@ fn js_CTextSearchConfigurations(inout w: json.Writer, v: List[TextSearchConfigur
     w.end_array()
 }
 
-fn jd_CTextSearchConfigurations(d: json.Doc, id: u32) -> List[TextSearchConfiguration] {
+private fn jd_CTextSearchConfigurations(d: json.Doc, id: u32) -> List[TextSearchConfiguration] {
     let mut out: List[TextSearchConfiguration] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -593,7 +593,7 @@ fn jd_CTextSearchConfigurations(d: json.Doc, id: u32) -> List[TextSearchConfigur
     out
 }
 
-fn js_MetadataConfiguration(inout w: json.Writer, v: MetadataConfiguration) {
+private fn js_MetadataConfiguration(inout w: json.Writer, v: MetadataConfiguration) {
     w.begin_object()
     w.key(sys.lit("nonFilterableMetadataKeys"))
     js_CNonFilterableMetadataKeys(inout w, v.non_filterable_metadata_keys)
@@ -602,14 +602,14 @@ fn js_MetadataConfiguration(inout w: json.Writer, v: MetadataConfiguration) {
     w.end_object()
 }
 
-fn jd_MetadataConfiguration(d: json.Doc, id: u32) -> MetadataConfiguration {
+private fn jd_MetadataConfiguration(d: json.Doc, id: u32) -> MetadataConfiguration {
     MetadataConfiguration(
         match codec.member(d, id, "nonFilterableMetadataKeys") { Some(n) => jd_CNonFilterableMetadataKeys(d, n), None => List.new() },
         match codec.member(d, id, "textSearchConfigurations") { Some(n) => jd_CTextSearchConfigurations(d, n), None => List.new() }
     )
 }
 
-fn js_EncryptionConfiguration(inout w: json.Writer, v: EncryptionConfiguration) {
+private fn js_EncryptionConfiguration(inout w: json.Writer, v: EncryptionConfiguration) {
     w.begin_object()
     w.key(sys.lit("sseType"))
     w.string(v.sse_type.bytes())
@@ -623,14 +623,14 @@ fn js_EncryptionConfiguration(inout w: json.Writer, v: EncryptionConfiguration) 
     w.end_object()
 }
 
-fn jd_EncryptionConfiguration(d: json.Doc, id: u32) -> EncryptionConfiguration {
+private fn jd_EncryptionConfiguration(d: json.Doc, id: u32) -> EncryptionConfiguration {
     EncryptionConfiguration(
         match codec.member(d, id, "sseType") { Some(n) => codec.j_string(d, n), None => String.from("AES256") },
         match codec.member(d, id, "kmsKeyArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -639,7 +639,7 @@ fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -651,7 +651,7 @@ fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateIndexInput(inout w: json.Writer, v: CreateIndexInput) {
+private fn js_CreateIndexInput(inout w: json.Writer, v: CreateIndexInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -699,13 +699,13 @@ fn js_CreateIndexInput(inout w: json.Writer, v: CreateIndexInput) {
     w.end_object()
 }
 
-fn jd_CreateIndexOutput(d: json.Doc, id: u32) -> CreateIndexOutput {
+private fn jd_CreateIndexOutput(d: json.Doc, id: u32) -> CreateIndexOutput {
     CreateIndexOutput(
         match codec.member(d, id, "indexArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CreateVectorBucketInput(inout w: json.Writer, v: CreateVectorBucketInput) {
+private fn js_CreateVectorBucketInput(inout w: json.Writer, v: CreateVectorBucketInput) {
     w.begin_object()
     w.key(sys.lit("vectorBucketName"))
     w.string(v.vector_bucket_name.bytes())
@@ -726,13 +726,13 @@ fn js_CreateVectorBucketInput(inout w: json.Writer, v: CreateVectorBucketInput) 
     w.end_object()
 }
 
-fn jd_CreateVectorBucketOutput(d: json.Doc, id: u32) -> CreateVectorBucketOutput {
+private fn jd_CreateVectorBucketOutput(d: json.Doc, id: u32) -> CreateVectorBucketOutput {
     CreateVectorBucketOutput(
         match codec.member(d, id, "vectorBucketArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DeleteIndexInput(inout w: json.Writer, v: DeleteIndexInput) {
+private fn js_DeleteIndexInput(inout w: json.Writer, v: DeleteIndexInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -758,13 +758,13 @@ fn js_DeleteIndexInput(inout w: json.Writer, v: DeleteIndexInput) {
     w.end_object()
 }
 
-fn jd_DeleteIndexOutput(d: json.Doc, id: u32) -> DeleteIndexOutput {
+private fn jd_DeleteIndexOutput(d: json.Doc, id: u32) -> DeleteIndexOutput {
     DeleteIndexOutput(
         false
     )
 }
 
-fn js_DeleteVectorBucketInput(inout w: json.Writer, v: DeleteVectorBucketInput) {
+private fn js_DeleteVectorBucketInput(inout w: json.Writer, v: DeleteVectorBucketInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -783,13 +783,13 @@ fn js_DeleteVectorBucketInput(inout w: json.Writer, v: DeleteVectorBucketInput) 
     w.end_object()
 }
 
-fn jd_DeleteVectorBucketOutput(d: json.Doc, id: u32) -> DeleteVectorBucketOutput {
+private fn jd_DeleteVectorBucketOutput(d: json.Doc, id: u32) -> DeleteVectorBucketOutput {
     DeleteVectorBucketOutput(
         false
     )
 }
 
-fn js_DeleteVectorBucketPolicyInput(inout w: json.Writer, v: DeleteVectorBucketPolicyInput) {
+private fn js_DeleteVectorBucketPolicyInput(inout w: json.Writer, v: DeleteVectorBucketPolicyInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -808,13 +808,13 @@ fn js_DeleteVectorBucketPolicyInput(inout w: json.Writer, v: DeleteVectorBucketP
     w.end_object()
 }
 
-fn jd_DeleteVectorBucketPolicyOutput(d: json.Doc, id: u32) -> DeleteVectorBucketPolicyOutput {
+private fn jd_DeleteVectorBucketPolicyOutput(d: json.Doc, id: u32) -> DeleteVectorBucketPolicyOutput {
     DeleteVectorBucketPolicyOutput(
         false
     )
 }
 
-fn js_CDeleteVectorsInputList(inout w: json.Writer, v: List[String]) {
+private fn js_CDeleteVectorsInputList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -822,7 +822,7 @@ fn js_CDeleteVectorsInputList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DeleteVectorsInput(inout w: json.Writer, v: DeleteVectorsInput) {
+private fn js_DeleteVectorsInput(inout w: json.Writer, v: DeleteVectorsInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -850,13 +850,13 @@ fn js_DeleteVectorsInput(inout w: json.Writer, v: DeleteVectorsInput) {
     w.end_object()
 }
 
-fn jd_DeleteVectorsOutput(d: json.Doc, id: u32) -> DeleteVectorsOutput {
+private fn jd_DeleteVectorsOutput(d: json.Doc, id: u32) -> DeleteVectorsOutput {
     DeleteVectorsOutput(
         false
     )
 }
 
-fn js_GetIndexInput(inout w: json.Writer, v: GetIndexInput) {
+private fn js_GetIndexInput(inout w: json.Writer, v: GetIndexInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -882,7 +882,7 @@ fn js_GetIndexInput(inout w: json.Writer, v: GetIndexInput) {
     w.end_object()
 }
 
-fn jd_Index(d: json.Doc, id: u32) -> Index {
+private fn jd_Index(d: json.Doc, id: u32) -> Index {
     Index(
         match codec.member(d, id, "vectorBucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "indexName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -897,13 +897,13 @@ fn jd_Index(d: json.Doc, id: u32) -> Index {
     )
 }
 
-fn jd_GetIndexOutput(d: json.Doc, id: u32) -> GetIndexOutput {
+private fn jd_GetIndexOutput(d: json.Doc, id: u32) -> GetIndexOutput {
     GetIndexOutput(
         match codec.member(d, id, "index") { Some(n) => jd_Index(d, n), None => zero_Index() }
     )
 }
 
-fn js_GetVectorBucketInput(inout w: json.Writer, v: GetVectorBucketInput) {
+private fn js_GetVectorBucketInput(inout w: json.Writer, v: GetVectorBucketInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -922,7 +922,7 @@ fn js_GetVectorBucketInput(inout w: json.Writer, v: GetVectorBucketInput) {
     w.end_object()
 }
 
-fn jd_VectorBucket(d: json.Doc, id: u32) -> VectorBucket {
+private fn jd_VectorBucket(d: json.Doc, id: u32) -> VectorBucket {
     VectorBucket(
         match codec.member(d, id, "vectorBucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "vectorBucketArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -932,13 +932,13 @@ fn jd_VectorBucket(d: json.Doc, id: u32) -> VectorBucket {
     )
 }
 
-fn jd_GetVectorBucketOutput(d: json.Doc, id: u32) -> GetVectorBucketOutput {
+private fn jd_GetVectorBucketOutput(d: json.Doc, id: u32) -> GetVectorBucketOutput {
     GetVectorBucketOutput(
         match codec.member(d, id, "vectorBucket") { Some(n) => jd_VectorBucket(d, n), None => zero_VectorBucket() }
     )
 }
 
-fn js_GetVectorBucketLoggingInput(inout w: json.Writer, v: GetVectorBucketLoggingInput) {
+private fn js_GetVectorBucketLoggingInput(inout w: json.Writer, v: GetVectorBucketLoggingInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -957,33 +957,33 @@ fn js_GetVectorBucketLoggingInput(inout w: json.Writer, v: GetVectorBucketLoggin
     w.end_object()
 }
 
-fn js_PartitionedPrefix(inout w: json.Writer, v: PartitionedPrefix) {
+private fn js_PartitionedPrefix(inout w: json.Writer, v: PartitionedPrefix) {
     w.begin_object()
     w.key(sys.lit("partitionDateSource"))
     w.string(v.partition_date_source.bytes())
     w.end_object()
 }
 
-fn jd_PartitionedPrefix(d: json.Doc, id: u32) -> PartitionedPrefix {
+private fn jd_PartitionedPrefix(d: json.Doc, id: u32) -> PartitionedPrefix {
     PartitionedPrefix(
         match codec.member(d, id, "partitionDateSource") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_TargetObjectKeyFormat(inout w: json.Writer, v: TargetObjectKeyFormat) {
+private fn js_TargetObjectKeyFormat(inout w: json.Writer, v: TargetObjectKeyFormat) {
     w.begin_object()
     w.key(sys.lit("partitionedPrefix"))
     js_PartitionedPrefix(inout w, v.partitioned_prefix)
     w.end_object()
 }
 
-fn jd_TargetObjectKeyFormat(d: json.Doc, id: u32) -> TargetObjectKeyFormat {
+private fn jd_TargetObjectKeyFormat(d: json.Doc, id: u32) -> TargetObjectKeyFormat {
     TargetObjectKeyFormat(
         match codec.member(d, id, "partitionedPrefix") { Some(n) => jd_PartitionedPrefix(d, n), None => zero_PartitionedPrefix() }
     )
 }
 
-fn js_LoggingEnabled(inout w: json.Writer, v: LoggingEnabled) {
+private fn js_LoggingEnabled(inout w: json.Writer, v: LoggingEnabled) {
     w.begin_object()
     w.key(sys.lit("targetBucket"))
     w.string(v.target_bucket.bytes())
@@ -994,7 +994,7 @@ fn js_LoggingEnabled(inout w: json.Writer, v: LoggingEnabled) {
     w.end_object()
 }
 
-fn jd_LoggingEnabled(d: json.Doc, id: u32) -> LoggingEnabled {
+private fn jd_LoggingEnabled(d: json.Doc, id: u32) -> LoggingEnabled {
     LoggingEnabled(
         match codec.member(d, id, "targetBucket") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "targetPrefix") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1002,7 +1002,7 @@ fn jd_LoggingEnabled(d: json.Doc, id: u32) -> LoggingEnabled {
     )
 }
 
-fn js_VectorBucketLoggingStatus(inout w: json.Writer, v: VectorBucketLoggingStatus) {
+private fn js_VectorBucketLoggingStatus(inout w: json.Writer, v: VectorBucketLoggingStatus) {
     w.begin_object()
     match v.logging_enabled {
         Some(x) => {
@@ -1014,19 +1014,19 @@ fn js_VectorBucketLoggingStatus(inout w: json.Writer, v: VectorBucketLoggingStat
     w.end_object()
 }
 
-fn jd_VectorBucketLoggingStatus(d: json.Doc, id: u32) -> VectorBucketLoggingStatus {
+private fn jd_VectorBucketLoggingStatus(d: json.Doc, id: u32) -> VectorBucketLoggingStatus {
     VectorBucketLoggingStatus(
         match codec.member(d, id, "loggingEnabled") { Some(n) => Some(jd_LoggingEnabled(d, n)), None => None }
     )
 }
 
-fn jd_GetVectorBucketLoggingOutput(d: json.Doc, id: u32) -> GetVectorBucketLoggingOutput {
+private fn jd_GetVectorBucketLoggingOutput(d: json.Doc, id: u32) -> GetVectorBucketLoggingOutput {
     GetVectorBucketLoggingOutput(
         match codec.member(d, id, "vectorBucketLoggingStatus") { Some(n) => jd_VectorBucketLoggingStatus(d, n), None => zero_VectorBucketLoggingStatus() }
     )
 }
 
-fn js_GetVectorBucketPolicyInput(inout w: json.Writer, v: GetVectorBucketPolicyInput) {
+private fn js_GetVectorBucketPolicyInput(inout w: json.Writer, v: GetVectorBucketPolicyInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1045,13 +1045,13 @@ fn js_GetVectorBucketPolicyInput(inout w: json.Writer, v: GetVectorBucketPolicyI
     w.end_object()
 }
 
-fn jd_GetVectorBucketPolicyOutput(d: json.Doc, id: u32) -> GetVectorBucketPolicyOutput {
+private fn jd_GetVectorBucketPolicyOutput(d: json.Doc, id: u32) -> GetVectorBucketPolicyOutput {
     GetVectorBucketPolicyOutput(
         match codec.member(d, id, "policy") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CGetVectorsInputList(inout w: json.Writer, v: List[String]) {
+private fn js_CGetVectorsInputList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1059,7 +1059,7 @@ fn js_CGetVectorsInputList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_GetVectorsInput(inout w: json.Writer, v: GetVectorsInput) {
+private fn js_GetVectorsInput(inout w: json.Writer, v: GetVectorsInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1101,7 +1101,7 @@ fn js_GetVectorsInput(inout w: json.Writer, v: GetVectorsInput) {
     w.end_object()
 }
 
-fn js_CFloat32VectorData(inout w: json.Writer, v: List[f64]) {
+private fn js_CFloat32VectorData(inout w: json.Writer, v: List[f64]) {
     w.begin_array()
     for x in v {
         codec.put_f64(inout w, x)
@@ -1109,7 +1109,7 @@ fn js_CFloat32VectorData(inout w: json.Writer, v: List[f64]) {
     w.end_array()
 }
 
-fn jd_CFloat32VectorData(d: json.Doc, id: u32) -> List[f64] {
+private fn jd_CFloat32VectorData(d: json.Doc, id: u32) -> List[f64] {
     let mut out: List[f64] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1118,7 +1118,7 @@ fn jd_CFloat32VectorData(d: json.Doc, id: u32) -> List[f64] {
     out
 }
 
-fn js_VectorData(inout w: json.Writer, v: VectorData) {
+private fn js_VectorData(inout w: json.Writer, v: VectorData) {
     w.begin_object()
     match v {
         VectorData_float32(x) => {
@@ -1130,7 +1130,7 @@ fn js_VectorData(inout w: json.Writer, v: VectorData) {
     w.end_object()
 }
 
-fn jd_VectorData(d: json.Doc, id: u32) -> VectorData {
+private fn jd_VectorData(d: json.Doc, id: u32) -> VectorData {
     match codec.member(d, id, "float32") {
         Some(n) => return VectorData_float32(jd_CFloat32VectorData(d, n))
         None => {}
@@ -1144,7 +1144,7 @@ fn jd_VectorData(d: json.Doc, id: u32) -> VectorData {
     VectorData_Unknown(String.from(""))
 }
 
-fn jd_GetOutputVector(d: json.Doc, id: u32) -> GetOutputVector {
+private fn jd_GetOutputVector(d: json.Doc, id: u32) -> GetOutputVector {
     GetOutputVector(
         match codec.member(d, id, "key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "data") { Some(n) => Some(jd_VectorData(d, n)), None => None },
@@ -1152,7 +1152,7 @@ fn jd_GetOutputVector(d: json.Doc, id: u32) -> GetOutputVector {
     )
 }
 
-fn jd_CGetVectorsOutputList(d: json.Doc, id: u32) -> List[GetOutputVector] {
+private fn jd_CGetVectorsOutputList(d: json.Doc, id: u32) -> List[GetOutputVector] {
     let mut out: List[GetOutputVector] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1161,13 +1161,13 @@ fn jd_CGetVectorsOutputList(d: json.Doc, id: u32) -> List[GetOutputVector] {
     out
 }
 
-fn jd_GetVectorsOutput(d: json.Doc, id: u32) -> GetVectorsOutput {
+private fn jd_GetVectorsOutput(d: json.Doc, id: u32) -> GetVectorsOutput {
     GetVectorsOutput(
         match codec.member(d, id, "vectors") { Some(n) => jd_CGetVectorsOutputList(d, n), None => List.new() }
     )
 }
 
-fn js_ListIndexesInput(inout w: json.Writer, v: ListIndexesInput) {
+private fn js_ListIndexesInput(inout w: json.Writer, v: ListIndexesInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1207,7 +1207,7 @@ fn js_ListIndexesInput(inout w: json.Writer, v: ListIndexesInput) {
     w.end_object()
 }
 
-fn jd_IndexSummary(d: json.Doc, id: u32) -> IndexSummary {
+private fn jd_IndexSummary(d: json.Doc, id: u32) -> IndexSummary {
     IndexSummary(
         match codec.member(d, id, "vectorBucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "indexName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1216,7 +1216,7 @@ fn jd_IndexSummary(d: json.Doc, id: u32) -> IndexSummary {
     )
 }
 
-fn jd_CListIndexesOutputList(d: json.Doc, id: u32) -> List[IndexSummary] {
+private fn jd_CListIndexesOutputList(d: json.Doc, id: u32) -> List[IndexSummary] {
     let mut out: List[IndexSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1225,25 +1225,25 @@ fn jd_CListIndexesOutputList(d: json.Doc, id: u32) -> List[IndexSummary] {
     out
 }
 
-fn jd_ListIndexesOutput(d: json.Doc, id: u32) -> ListIndexesOutput {
+private fn jd_ListIndexesOutput(d: json.Doc, id: u32) -> ListIndexesOutput {
     ListIndexesOutput(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "indexes") { Some(n) => jd_CListIndexesOutputList(d, n), None => List.new() }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "tags") { Some(n) => jd_CTagsMap(d, n), None => Map.deterministic() }
     )
 }
 
-fn js_ListVectorBucketsInput(inout w: json.Writer, v: ListVectorBucketsInput) {
+private fn js_ListVectorBucketsInput(inout w: json.Writer, v: ListVectorBucketsInput) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -1269,7 +1269,7 @@ fn js_ListVectorBucketsInput(inout w: json.Writer, v: ListVectorBucketsInput) {
     w.end_object()
 }
 
-fn jd_VectorBucketSummary(d: json.Doc, id: u32) -> VectorBucketSummary {
+private fn jd_VectorBucketSummary(d: json.Doc, id: u32) -> VectorBucketSummary {
     VectorBucketSummary(
         match codec.member(d, id, "vectorBucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "vectorBucketArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1277,7 +1277,7 @@ fn jd_VectorBucketSummary(d: json.Doc, id: u32) -> VectorBucketSummary {
     )
 }
 
-fn jd_CListVectorBucketsOutputList(d: json.Doc, id: u32) -> List[VectorBucketSummary] {
+private fn jd_CListVectorBucketsOutputList(d: json.Doc, id: u32) -> List[VectorBucketSummary] {
     let mut out: List[VectorBucketSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1286,14 +1286,14 @@ fn jd_CListVectorBucketsOutputList(d: json.Doc, id: u32) -> List[VectorBucketSum
     out
 }
 
-fn jd_ListVectorBucketsOutput(d: json.Doc, id: u32) -> ListVectorBucketsOutput {
+private fn jd_ListVectorBucketsOutput(d: json.Doc, id: u32) -> ListVectorBucketsOutput {
     ListVectorBucketsOutput(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "vectorBuckets") { Some(n) => jd_CListVectorBucketsOutputList(d, n), None => List.new() }
     )
 }
 
-fn js_ListVectorsInput(inout w: json.Writer, v: ListVectorsInput) {
+private fn js_ListVectorsInput(inout w: json.Writer, v: ListVectorsInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1361,7 +1361,7 @@ fn js_ListVectorsInput(inout w: json.Writer, v: ListVectorsInput) {
     w.end_object()
 }
 
-fn jd_ListOutputVector(d: json.Doc, id: u32) -> ListOutputVector {
+private fn jd_ListOutputVector(d: json.Doc, id: u32) -> ListOutputVector {
     ListOutputVector(
         match codec.member(d, id, "key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "data") { Some(n) => Some(jd_VectorData(d, n)), None => None },
@@ -1369,7 +1369,7 @@ fn jd_ListOutputVector(d: json.Doc, id: u32) -> ListOutputVector {
     )
 }
 
-fn jd_CListVectorsOutputList(d: json.Doc, id: u32) -> List[ListOutputVector] {
+private fn jd_CListVectorsOutputList(d: json.Doc, id: u32) -> List[ListOutputVector] {
     let mut out: List[ListOutputVector] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1378,14 +1378,14 @@ fn jd_CListVectorsOutputList(d: json.Doc, id: u32) -> List[ListOutputVector] {
     out
 }
 
-fn jd_ListVectorsOutput(d: json.Doc, id: u32) -> ListVectorsOutput {
+private fn jd_ListVectorsOutput(d: json.Doc, id: u32) -> ListVectorsOutput {
     ListVectorsOutput(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "vectors") { Some(n) => jd_CListVectorsOutputList(d, n), None => List.new() }
     )
 }
 
-fn js_PutVectorBucketDefaultIndexModeInput(inout w: json.Writer, v: PutVectorBucketDefaultIndexModeInput) {
+private fn js_PutVectorBucketDefaultIndexModeInput(inout w: json.Writer, v: PutVectorBucketDefaultIndexModeInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1406,13 +1406,13 @@ fn js_PutVectorBucketDefaultIndexModeInput(inout w: json.Writer, v: PutVectorBuc
     w.end_object()
 }
 
-fn jd_PutVectorBucketDefaultIndexModeOutput(d: json.Doc, id: u32) -> PutVectorBucketDefaultIndexModeOutput {
+private fn jd_PutVectorBucketDefaultIndexModeOutput(d: json.Doc, id: u32) -> PutVectorBucketDefaultIndexModeOutput {
     PutVectorBucketDefaultIndexModeOutput(
         false
     )
 }
 
-fn js_PutVectorBucketLoggingInput(inout w: json.Writer, v: PutVectorBucketLoggingInput) {
+private fn js_PutVectorBucketLoggingInput(inout w: json.Writer, v: PutVectorBucketLoggingInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1433,13 +1433,13 @@ fn js_PutVectorBucketLoggingInput(inout w: json.Writer, v: PutVectorBucketLoggin
     w.end_object()
 }
 
-fn jd_PutVectorBucketLoggingOutput(d: json.Doc, id: u32) -> PutVectorBucketLoggingOutput {
+private fn jd_PutVectorBucketLoggingOutput(d: json.Doc, id: u32) -> PutVectorBucketLoggingOutput {
     PutVectorBucketLoggingOutput(
         false
     )
 }
 
-fn js_PutVectorBucketPolicyInput(inout w: json.Writer, v: PutVectorBucketPolicyInput) {
+private fn js_PutVectorBucketPolicyInput(inout w: json.Writer, v: PutVectorBucketPolicyInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1460,13 +1460,13 @@ fn js_PutVectorBucketPolicyInput(inout w: json.Writer, v: PutVectorBucketPolicyI
     w.end_object()
 }
 
-fn jd_PutVectorBucketPolicyOutput(d: json.Doc, id: u32) -> PutVectorBucketPolicyOutput {
+private fn jd_PutVectorBucketPolicyOutput(d: json.Doc, id: u32) -> PutVectorBucketPolicyOutput {
     PutVectorBucketPolicyOutput(
         false
     )
 }
 
-fn js_PutInputVector(inout w: json.Writer, v: PutInputVector) {
+private fn js_PutInputVector(inout w: json.Writer, v: PutInputVector) {
     w.begin_object()
     w.key(sys.lit("key"))
     w.string(v.key.bytes())
@@ -1477,7 +1477,7 @@ fn js_PutInputVector(inout w: json.Writer, v: PutInputVector) {
     w.end_object()
 }
 
-fn js_CPutVectorsInputList(inout w: json.Writer, v: List[PutInputVector]) {
+private fn js_CPutVectorsInputList(inout w: json.Writer, v: List[PutInputVector]) {
     w.begin_array()
     for x in v {
         js_PutInputVector(inout w, x)
@@ -1485,7 +1485,7 @@ fn js_CPutVectorsInputList(inout w: json.Writer, v: List[PutInputVector]) {
     w.end_array()
 }
 
-fn js_PutVectorsInput(inout w: json.Writer, v: PutVectorsInput) {
+private fn js_PutVectorsInput(inout w: json.Writer, v: PutVectorsInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1513,13 +1513,13 @@ fn js_PutVectorsInput(inout w: json.Writer, v: PutVectorsInput) {
     w.end_object()
 }
 
-fn jd_PutVectorsOutput(d: json.Doc, id: u32) -> PutVectorsOutput {
+private fn jd_PutVectorsOutput(d: json.Doc, id: u32) -> PutVectorsOutput {
     PutVectorsOutput(
         false
     )
 }
 
-fn js_QueryText(inout w: json.Writer, v: QueryText) {
+private fn js_QueryText(inout w: json.Writer, v: QueryText) {
     w.begin_object()
     w.key(sys.lit("text"))
     w.string(v.text.bytes())
@@ -1528,7 +1528,7 @@ fn js_QueryText(inout w: json.Writer, v: QueryText) {
     w.end_object()
 }
 
-fn js_CQueryTextList(inout w: json.Writer, v: List[QueryText]) {
+private fn js_CQueryTextList(inout w: json.Writer, v: List[QueryText]) {
     w.begin_array()
     for x in v {
         js_QueryText(inout w, x)
@@ -1536,7 +1536,7 @@ fn js_CQueryTextList(inout w: json.Writer, v: List[QueryText]) {
     w.end_array()
 }
 
-fn js_QueryVectorsInput(inout w: json.Writer, v: QueryVectorsInput) {
+private fn js_QueryVectorsInput(inout w: json.Writer, v: QueryVectorsInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1620,14 +1620,14 @@ fn js_QueryVectorsInput(inout w: json.Writer, v: QueryVectorsInput) {
     w.end_object()
 }
 
-fn jd_Bm25Score(d: json.Doc, id: u32) -> Bm25Score {
+private fn jd_Bm25Score(d: json.Doc, id: u32) -> Bm25Score {
     Bm25Score(
         match codec.member(d, id, "metadataKey") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "score") { Some(n) => codec.j_f64(d, n), None => 0.0 }
     )
 }
 
-fn jd_CBm25ScoreList(d: json.Doc, id: u32) -> List[Bm25Score] {
+private fn jd_CBm25ScoreList(d: json.Doc, id: u32) -> List[Bm25Score] {
     let mut out: List[Bm25Score] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1636,7 +1636,7 @@ fn jd_CBm25ScoreList(d: json.Doc, id: u32) -> List[Bm25Score] {
     out
 }
 
-fn jd_QueryScores(d: json.Doc, id: u32) -> QueryScores {
+private fn jd_QueryScores(d: json.Doc, id: u32) -> QueryScores {
     QueryScores(
         match codec.member(d, id, "fused") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "bm25Scores") { Some(n) => Some(jd_CBm25ScoreList(d, n)), None => None },
@@ -1644,7 +1644,7 @@ fn jd_QueryScores(d: json.Doc, id: u32) -> QueryScores {
     )
 }
 
-fn jd_QueryOutputVector(d: json.Doc, id: u32) -> QueryOutputVector {
+private fn jd_QueryOutputVector(d: json.Doc, id: u32) -> QueryOutputVector {
     QueryOutputVector(
         match codec.member(d, id, "distance") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "scores") { Some(n) => Some(jd_QueryScores(d, n)), None => None },
@@ -1653,7 +1653,7 @@ fn jd_QueryOutputVector(d: json.Doc, id: u32) -> QueryOutputVector {
     )
 }
 
-fn jd_CQueryVectorsOutputList(d: json.Doc, id: u32) -> List[QueryOutputVector] {
+private fn jd_CQueryVectorsOutputList(d: json.Doc, id: u32) -> List[QueryOutputVector] {
     let mut out: List[QueryOutputVector] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1662,7 +1662,7 @@ fn jd_CQueryVectorsOutputList(d: json.Doc, id: u32) -> List[QueryOutputVector] {
     out
 }
 
-fn jd_QueryVectorsOutput(d: json.Doc, id: u32) -> QueryVectorsOutput {
+private fn jd_QueryVectorsOutput(d: json.Doc, id: u32) -> QueryVectorsOutput {
     QueryVectorsOutput(
         match codec.member(d, id, "vectors") { Some(n) => jd_CQueryVectorsOutputList(d, n), None => List.new() },
         match codec.member(d, id, "distanceMetric") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1670,20 +1670,20 @@ fn jd_QueryVectorsOutput(d: json.Doc, id: u32) -> QueryVectorsOutput {
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagsMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
+private fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
     TagResourceOutput(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1691,18 +1691,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
+private fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
     UntagResourceOutput(
         false
     )
 }
 
-fn js_UpdateIndexModeInput(inout w: json.Writer, v: UpdateIndexModeInput) {
+private fn js_UpdateIndexModeInput(inout w: json.Writer, v: UpdateIndexModeInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1730,13 +1730,13 @@ fn js_UpdateIndexModeInput(inout w: json.Writer, v: UpdateIndexModeInput) {
     w.end_object()
 }
 
-fn jd_UpdateIndexModeOutput(d: json.Doc, id: u32) -> UpdateIndexModeOutput {
+private fn jd_UpdateIndexModeOutput(d: json.Doc, id: u32) -> UpdateIndexModeOutput {
     UpdateIndexModeOutput(
         false
     )
 }
 
-fn js_MetadataConfigurationAdd(inout w: json.Writer, v: MetadataConfigurationAdd) {
+private fn js_MetadataConfigurationAdd(inout w: json.Writer, v: MetadataConfigurationAdd) {
     w.begin_object()
     match v.text_search_configurations {
         Some(x) => {
@@ -1748,14 +1748,14 @@ fn js_MetadataConfigurationAdd(inout w: json.Writer, v: MetadataConfigurationAdd
     w.end_object()
 }
 
-fn js_TextSearchConfigurationKey(inout w: json.Writer, v: TextSearchConfigurationKey) {
+private fn js_TextSearchConfigurationKey(inout w: json.Writer, v: TextSearchConfigurationKey) {
     w.begin_object()
     w.key(sys.lit("metadataKey"))
     w.string(v.metadata_key.bytes())
     w.end_object()
 }
 
-fn js_CTextSearchConfigurationKeys(inout w: json.Writer, v: List[TextSearchConfigurationKey]) {
+private fn js_CTextSearchConfigurationKeys(inout w: json.Writer, v: List[TextSearchConfigurationKey]) {
     w.begin_array()
     for x in v {
         js_TextSearchConfigurationKey(inout w, x)
@@ -1763,7 +1763,7 @@ fn js_CTextSearchConfigurationKeys(inout w: json.Writer, v: List[TextSearchConfi
     w.end_array()
 }
 
-fn js_MetadataConfigurationDelete(inout w: json.Writer, v: MetadataConfigurationDelete) {
+private fn js_MetadataConfigurationDelete(inout w: json.Writer, v: MetadataConfigurationDelete) {
     w.begin_object()
     match v.text_search_configurations {
         Some(x) => {
@@ -1775,7 +1775,7 @@ fn js_MetadataConfigurationDelete(inout w: json.Writer, v: MetadataConfiguration
     w.end_object()
 }
 
-fn js_UpdateMetadataConfigurationInput(inout w: json.Writer, v: UpdateMetadataConfigurationInput) {
+private fn js_UpdateMetadataConfigurationInput(inout w: json.Writer, v: UpdateMetadataConfigurationInput) {
     w.begin_object()
     match v.vector_bucket_name {
         Some(x) => {
@@ -1815,14 +1815,14 @@ fn js_UpdateMetadataConfigurationInput(inout w: json.Writer, v: UpdateMetadataCo
     w.end_object()
 }
 
-fn jd_UpdateMetadataConfigurationOutput(d: json.Doc, id: u32) -> UpdateMetadataConfigurationOutput {
+private fn jd_UpdateMetadataConfigurationOutput(d: json.Doc, id: u32) -> UpdateMetadataConfigurationOutput {
     UpdateMetadataConfigurationOutput(
         match codec.member(d, id, "indexArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
 /// Creates a vector index within a vector bucket.
-pub fn create_index(c: Client, input: CreateIndexInput) -> Result[CreateIndexOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_index(c: Client, input: CreateIndexInput) -> Result[CreateIndexOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateIndex")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1842,7 +1842,7 @@ pub fn create_index(c: Client, input: CreateIndexInput) -> Result[CreateIndexOut
 }
 
 /// Creates a vector bucket in the Amazon Web Services Region that you want your bucket to be in.
-pub fn create_vector_bucket(c: Client, input: CreateVectorBucketInput) -> Result[CreateVectorBucketOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_vector_bucket(c: Client, input: CreateVectorBucketInput) -> Result[CreateVectorBucketOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateVectorBucket")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1862,7 +1862,7 @@ pub fn create_vector_bucket(c: Client, input: CreateVectorBucketInput) -> Result
 }
 
 /// Deletes a vector index.
-pub fn delete_index(c: Client, input: DeleteIndexInput) -> Result[DeleteIndexOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_index(c: Client, input: DeleteIndexInput) -> Result[DeleteIndexOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteIndex")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1878,7 +1878,7 @@ pub fn delete_index(c: Client, input: DeleteIndexInput) -> Result[DeleteIndexOut
 }
 
 /// Deletes a vector bucket.
-pub fn delete_vector_bucket(c: Client, input: DeleteVectorBucketInput) -> Result[DeleteVectorBucketOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_vector_bucket(c: Client, input: DeleteVectorBucketInput) -> Result[DeleteVectorBucketOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteVectorBucket")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1894,7 +1894,7 @@ pub fn delete_vector_bucket(c: Client, input: DeleteVectorBucketInput) -> Result
 }
 
 /// Deletes a vector bucket policy.
-pub fn delete_vector_bucket_policy(c: Client, input: DeleteVectorBucketPolicyInput) -> Result[DeleteVectorBucketPolicyOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_vector_bucket_policy(c: Client, input: DeleteVectorBucketPolicyInput) -> Result[DeleteVectorBucketPolicyOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteVectorBucketPolicy")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1910,7 +1910,7 @@ pub fn delete_vector_bucket_policy(c: Client, input: DeleteVectorBucketPolicyInp
 }
 
 /// Deletes one or more vectors in a vector index.
-pub fn delete_vectors(c: Client, input: DeleteVectorsInput) -> Result[DeleteVectorsOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_vectors(c: Client, input: DeleteVectorsInput) -> Result[DeleteVectorsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteVectors")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1926,7 +1926,7 @@ pub fn delete_vectors(c: Client, input: DeleteVectorsInput) -> Result[DeleteVect
 }
 
 /// Returns vector index attributes.
-pub fn get_index(c: Client, input: GetIndexInput) -> Result[GetIndexOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_index(c: Client, input: GetIndexInput) -> Result[GetIndexOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetIndex")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1946,7 +1946,7 @@ pub fn get_index(c: Client, input: GetIndexInput) -> Result[GetIndexOutput, clie
 }
 
 /// Returns vector bucket attributes.
-pub fn get_vector_bucket(c: Client, input: GetVectorBucketInput) -> Result[GetVectorBucketOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_vector_bucket(c: Client, input: GetVectorBucketInput) -> Result[GetVectorBucketOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetVectorBucket")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1966,7 +1966,7 @@ pub fn get_vector_bucket(c: Client, input: GetVectorBucketInput) -> Result[GetVe
 }
 
 /// Gets the server access logging configuration for a vector bucket.
-pub fn get_vector_bucket_logging(c: Client, input: GetVectorBucketLoggingInput) -> Result[GetVectorBucketLoggingOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_vector_bucket_logging(c: Client, input: GetVectorBucketLoggingInput) -> Result[GetVectorBucketLoggingOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetVectorBucketLogging")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1986,7 +1986,7 @@ pub fn get_vector_bucket_logging(c: Client, input: GetVectorBucketLoggingInput) 
 }
 
 /// Gets details about a vector bucket policy.
-pub fn get_vector_bucket_policy(c: Client, input: GetVectorBucketPolicyInput) -> Result[GetVectorBucketPolicyOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_vector_bucket_policy(c: Client, input: GetVectorBucketPolicyInput) -> Result[GetVectorBucketPolicyOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetVectorBucketPolicy")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2006,7 +2006,7 @@ pub fn get_vector_bucket_policy(c: Client, input: GetVectorBucketPolicyInput) ->
 }
 
 /// Returns vector attributes.
-pub fn get_vectors(c: Client, input: GetVectorsInput) -> Result[GetVectorsOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_vectors(c: Client, input: GetVectorsInput) -> Result[GetVectorsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetVectors")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2026,7 +2026,7 @@ pub fn get_vectors(c: Client, input: GetVectorsInput) -> Result[GetVectorsOutput
 }
 
 /// Returns a list of all the vector indexes within the specified vector bucket.
-pub fn list_indexes(c: Client, input: ListIndexesInput) -> Result[ListIndexesOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_indexes(c: Client, input: ListIndexesInput) -> Result[ListIndexesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListIndexes")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2046,7 +2046,7 @@ pub fn list_indexes(c: Client, input: ListIndexesInput) -> Result[ListIndexesOut
 }
 
 /// Every page of `list_indexes`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_indexes_pages(c: Client, input: ListIndexesInput, max_pages: usize) -> Result[List[ListIndexesOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_indexes_pages(c: Client, input: ListIndexesInput, max_pages: usize) -> Result[List[ListIndexesOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListIndexesOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2069,7 +2069,7 @@ pub fn list_indexes_pages(c: Client, input: ListIndexesInput, max_pages: usize) 
 }
 
 /// Lists all of the tags applied to a specified Amazon S3 Vectors resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2086,7 +2086,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Returns a list of all the vector buckets that are owned by the authenticated sender of the request.
-pub fn list_vector_buckets(c: Client, input: ListVectorBucketsInput) -> Result[ListVectorBucketsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_vector_buckets(c: Client, input: ListVectorBucketsInput) -> Result[ListVectorBucketsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListVectorBuckets")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2106,7 +2106,7 @@ pub fn list_vector_buckets(c: Client, input: ListVectorBucketsInput) -> Result[L
 }
 
 /// Every page of `list_vector_buckets`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_vector_buckets_pages(c: Client, input: ListVectorBucketsInput, max_pages: usize) -> Result[List[ListVectorBucketsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_vector_buckets_pages(c: Client, input: ListVectorBucketsInput, max_pages: usize) -> Result[List[ListVectorBucketsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListVectorBucketsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2129,7 +2129,7 @@ pub fn list_vector_buckets_pages(c: Client, input: ListVectorBucketsInput, max_p
 }
 
 /// List vectors in the specified vector index.
-pub fn list_vectors(c: Client, input: ListVectorsInput) -> Result[ListVectorsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_vectors(c: Client, input: ListVectorsInput) -> Result[ListVectorsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListVectors")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2149,7 +2149,7 @@ pub fn list_vectors(c: Client, input: ListVectorsInput) -> Result[ListVectorsOut
 }
 
 /// Every page of `list_vectors`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_vectors_pages(c: Client, input: ListVectorsInput, max_pages: usize) -> Result[List[ListVectorsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_vectors_pages(c: Client, input: ListVectorsInput, max_pages: usize) -> Result[List[ListVectorsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListVectorsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2172,7 +2172,7 @@ pub fn list_vectors_pages(c: Client, input: ListVectorsInput, max_pages: usize) 
 }
 
 /// Updates the default index mode for a vector bucket.
-pub fn put_vector_bucket_default_index_mode(c: Client, input: PutVectorBucketDefaultIndexModeInput) -> Result[PutVectorBucketDefaultIndexModeOutput, client.Error] uses net, io, clock, threads, fs {
+fn put_vector_bucket_default_index_mode(c: Client, input: PutVectorBucketDefaultIndexModeInput) -> Result[PutVectorBucketDefaultIndexModeOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutVectorBucketDefaultIndexMode")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2188,7 +2188,7 @@ pub fn put_vector_bucket_default_index_mode(c: Client, input: PutVectorBucketDef
 }
 
 /// Sets, updates, or removes the server access logging configuration for a vector bucket.
-pub fn put_vector_bucket_logging(c: Client, input: PutVectorBucketLoggingInput) -> Result[PutVectorBucketLoggingOutput, client.Error] uses net, io, clock, threads, fs {
+fn put_vector_bucket_logging(c: Client, input: PutVectorBucketLoggingInput) -> Result[PutVectorBucketLoggingOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutVectorBucketLogging")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2204,7 +2204,7 @@ pub fn put_vector_bucket_logging(c: Client, input: PutVectorBucketLoggingInput) 
 }
 
 /// Creates a bucket policy for a vector bucket.
-pub fn put_vector_bucket_policy(c: Client, input: PutVectorBucketPolicyInput) -> Result[PutVectorBucketPolicyOutput, client.Error] uses net, io, clock, threads, fs {
+fn put_vector_bucket_policy(c: Client, input: PutVectorBucketPolicyInput) -> Result[PutVectorBucketPolicyOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutVectorBucketPolicy")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2220,7 +2220,7 @@ pub fn put_vector_bucket_policy(c: Client, input: PutVectorBucketPolicyInput) ->
 }
 
 /// Adds one or more vectors to a vector index.
-pub fn put_vectors(c: Client, input: PutVectorsInput) -> Result[PutVectorsOutput, client.Error] uses net, io, clock, threads, fs {
+fn put_vectors(c: Client, input: PutVectorsInput) -> Result[PutVectorsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutVectors")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2236,7 +2236,7 @@ pub fn put_vectors(c: Client, input: PutVectorsInput) -> Result[PutVectorsOutput
 }
 
 /// Returns matching vector keys from a vector index ranked by vector similarity, full-text relevance, or both.
-pub fn query_vectors(c: Client, input: QueryVectorsInput) -> Result[QueryVectorsOutput, client.Error] uses net, io, clock, threads, fs {
+fn query_vectors(c: Client, input: QueryVectorsInput) -> Result[QueryVectorsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("QueryVectors")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2256,7 +2256,7 @@ pub fn query_vectors(c: Client, input: QueryVectorsInput) -> Result[QueryVectors
 }
 
 /// Every page of `query_vectors`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn query_vectors_pages(c: Client, input: QueryVectorsInput, max_pages: usize) -> Result[List[QueryVectorsOutput], client.Error] uses net, io, clock, threads, fs {
+fn query_vectors_pages(c: Client, input: QueryVectorsInput, max_pages: usize) -> Result[List[QueryVectorsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[QueryVectorsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2279,7 +2279,7 @@ pub fn query_vectors_pages(c: Client, input: QueryVectorsInput, max_pages: usize
 }
 
 /// Applies one or more user-defined tags to an Amazon S3 Vectors resource or updates existing tags.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2296,7 +2296,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOut
 }
 
 /// Removes the specified user-defined tags from an Amazon S3 Vectors resource.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2312,7 +2312,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResou
 }
 
 /// Updates the mode for an existing vector index.
-pub fn update_index_mode(c: Client, input: UpdateIndexModeInput) -> Result[UpdateIndexModeOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_index_mode(c: Client, input: UpdateIndexModeInput) -> Result[UpdateIndexModeOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateIndexMode")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2328,7 +2328,7 @@ pub fn update_index_mode(c: Client, input: UpdateIndexModeInput) -> Result[Updat
 }
 
 /// Adds or deletes text search configurations on a vector index.
-pub fn update_metadata_configuration(c: Client, input: UpdateMetadataConfigurationInput) -> Result[UpdateMetadataConfigurationOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_metadata_configuration(c: Client, input: UpdateMetadataConfigurationInput) -> Result[UpdateMetadataConfigurationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateMetadataConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2347,4 +2347,4 @@ pub fn update_metadata_configuration(c: Client, input: UpdateMetadataConfigurati
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://s3vectors-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://s3vectors.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://s3vectors-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://s3vectors.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

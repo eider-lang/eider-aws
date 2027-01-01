@@ -17,109 +17,109 @@ import smithy.eventstream
 import aws.streaming
 
 /// A SageMaker Gateway Runtime client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("SageMaker Gateway Runtime"), String.from("sagemaker"), client.RestJson1, String.from("2026-10-01"), rules, String.from("GlobalInferenceGatewayRuntime"), false)))
 }
 
 /// The request for InvokeGlobalInferenceGateway.
-pub type InvokeGlobalInferenceGatewayInput = { gateway_id: String, accept: Option[String], content_type: String, customer_identity_token: Option[String], body: List[u8] }
+type InvokeGlobalInferenceGatewayInput = { gateway_id: String, accept: Option[String], content_type: String, customer_identity_token: Option[String], body: List[u8] }
 
 /// The response from InvokeGlobalInferenceGateway.
-pub type InvokeGlobalInferenceGatewayOutput = { body: Option[List[u8]] }
+type InvokeGlobalInferenceGatewayOutput = { body: Option[List[u8]] }
 
 /// The request for InvokeGlobalInferenceGatewayWithResponseStream.
-pub type InvokeGlobalInferenceGatewayWithResponseStreamInput = { gateway_id: String, accept: Option[String], content_type: String, customer_identity_token: Option[String], body: List[u8] }
+type InvokeGlobalInferenceGatewayWithResponseStreamInput = { gateway_id: String, accept: Option[String], content_type: String, customer_identity_token: Option[String], body: List[u8] }
 
 /// A part of the streamed response.
-pub type PayloadPart = { bytes: Option[List[u8]] }
+type PayloadPart = { bytes: Option[List[u8]] }
 
 /// Reserved for a model error during the stream.
-pub type ModelStreamError = { message: String, error_code: Option[String] }
+type ModelStreamError = { message: String, error_code: Option[String] }
 
 /// A failure after the stream started.
-pub type InternalStreamFailure = { message: String }
+type InternalStreamFailure = { message: String }
 
 /// The events in the response stream.
-pub type ResponseStream = | ResponseStream_PayloadPart(v: PayloadPart) | ResponseStream_ModelStreamError(v: ModelStreamError) | ResponseStream_InternalStreamFailure(v: InternalStreamFailure) | ResponseStream_Unknown(name: String)
+type ResponseStream = | ResponseStream_PayloadPart(v: PayloadPart) | ResponseStream_ModelStreamError(v: ModelStreamError) | ResponseStream_InternalStreamFailure(v: InternalStreamFailure) | ResponseStream_Unknown(name: String)
 
 /// The response from InvokeGlobalInferenceGatewayWithResponseStream.
-pub type InvokeGlobalInferenceGatewayWithResponseStreamOutput = { body: List[ResponseStream] }
+type InvokeGlobalInferenceGatewayWithResponseStreamOutput = { body: List[ResponseStream] }
 
 /// A InvokeGlobalInferenceGatewayInput with its required members, the others unset.
-pub fn new_invoke_global_inference_gateway_input(gateway_id: String, content_type: String, body: List[u8]) -> InvokeGlobalInferenceGatewayInput { InvokeGlobalInferenceGatewayInput(gateway_id, None, content_type, None, body) }
+fn new_invoke_global_inference_gateway_input(gateway_id: String, content_type: String, body: List[u8]) -> InvokeGlobalInferenceGatewayInput { InvokeGlobalInferenceGatewayInput(gateway_id, None, content_type, None, body) }
 
-fn zero_InvokeGlobalInferenceGatewayInput() -> InvokeGlobalInferenceGatewayInput { InvokeGlobalInferenceGatewayInput(String.from(""), None, String.from(""), None, List.new()) }
+private fn zero_InvokeGlobalInferenceGatewayInput() -> InvokeGlobalInferenceGatewayInput { InvokeGlobalInferenceGatewayInput(String.from(""), None, String.from(""), None, List.new()) }
 
 /// A InvokeGlobalInferenceGatewayOutput with its required members, the others unset.
-pub fn new_invoke_global_inference_gateway_output() -> InvokeGlobalInferenceGatewayOutput { InvokeGlobalInferenceGatewayOutput(None) }
+fn new_invoke_global_inference_gateway_output() -> InvokeGlobalInferenceGatewayOutput { InvokeGlobalInferenceGatewayOutput(None) }
 
-fn zero_InvokeGlobalInferenceGatewayOutput() -> InvokeGlobalInferenceGatewayOutput { InvokeGlobalInferenceGatewayOutput(None) }
+private fn zero_InvokeGlobalInferenceGatewayOutput() -> InvokeGlobalInferenceGatewayOutput { InvokeGlobalInferenceGatewayOutput(None) }
 
 /// A InvokeGlobalInferenceGatewayWithResponseStreamInput with its required members, the others unset.
-pub fn new_invoke_global_inference_gateway_with_response_stream_input(gateway_id: String, content_type: String, body: List[u8]) -> InvokeGlobalInferenceGatewayWithResponseStreamInput { InvokeGlobalInferenceGatewayWithResponseStreamInput(gateway_id, None, content_type, None, body) }
+fn new_invoke_global_inference_gateway_with_response_stream_input(gateway_id: String, content_type: String, body: List[u8]) -> InvokeGlobalInferenceGatewayWithResponseStreamInput { InvokeGlobalInferenceGatewayWithResponseStreamInput(gateway_id, None, content_type, None, body) }
 
-fn zero_InvokeGlobalInferenceGatewayWithResponseStreamInput() -> InvokeGlobalInferenceGatewayWithResponseStreamInput { InvokeGlobalInferenceGatewayWithResponseStreamInput(String.from(""), None, String.from(""), None, List.new()) }
+private fn zero_InvokeGlobalInferenceGatewayWithResponseStreamInput() -> InvokeGlobalInferenceGatewayWithResponseStreamInput { InvokeGlobalInferenceGatewayWithResponseStreamInput(String.from(""), None, String.from(""), None, List.new()) }
 
 /// A PayloadPart with its required members, the others unset.
-pub fn new_payload_part() -> PayloadPart { PayloadPart(None) }
+fn new_payload_part() -> PayloadPart { PayloadPart(None) }
 
-fn zero_PayloadPart() -> PayloadPart { PayloadPart(None) }
+private fn zero_PayloadPart() -> PayloadPart { PayloadPart(None) }
 
 /// A ModelStreamError with its required members, the others unset.
-pub fn new_model_stream_error(message: String) -> ModelStreamError { ModelStreamError(message, None) }
+fn new_model_stream_error(message: String) -> ModelStreamError { ModelStreamError(message, None) }
 
-fn zero_ModelStreamError() -> ModelStreamError { ModelStreamError(String.from(""), None) }
+private fn zero_ModelStreamError() -> ModelStreamError { ModelStreamError(String.from(""), None) }
 
 /// A InternalStreamFailure with its required members, the others unset.
-pub fn new_internal_stream_failure(message: String) -> InternalStreamFailure { InternalStreamFailure(message) }
+fn new_internal_stream_failure(message: String) -> InternalStreamFailure { InternalStreamFailure(message) }
 
-fn zero_InternalStreamFailure() -> InternalStreamFailure { InternalStreamFailure(String.from("")) }
+private fn zero_InternalStreamFailure() -> InternalStreamFailure { InternalStreamFailure(String.from("")) }
 
 /// A InvokeGlobalInferenceGatewayWithResponseStreamOutput with its required members, the others unset.
-pub fn new_invoke_global_inference_gateway_with_response_stream_output() -> InvokeGlobalInferenceGatewayWithResponseStreamOutput { InvokeGlobalInferenceGatewayWithResponseStreamOutput(List.new()) }
+fn new_invoke_global_inference_gateway_with_response_stream_output() -> InvokeGlobalInferenceGatewayWithResponseStreamOutput { InvokeGlobalInferenceGatewayWithResponseStreamOutput(List.new()) }
 
-fn zero_InvokeGlobalInferenceGatewayWithResponseStreamOutput() -> InvokeGlobalInferenceGatewayWithResponseStreamOutput { InvokeGlobalInferenceGatewayWithResponseStreamOutput(List.new()) }
+private fn zero_InvokeGlobalInferenceGatewayWithResponseStreamOutput() -> InvokeGlobalInferenceGatewayWithResponseStreamOutput { InvokeGlobalInferenceGatewayWithResponseStreamOutput(List.new()) }
 
-fn js_InvokeGlobalInferenceGatewayInput(inout w: json.Writer, v: InvokeGlobalInferenceGatewayInput) {
+private fn js_InvokeGlobalInferenceGatewayInput(inout w: json.Writer, v: InvokeGlobalInferenceGatewayInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_InvokeGlobalInferenceGatewayOutput(d: json.Doc, id: u32) -> InvokeGlobalInferenceGatewayOutput {
+private fn jd_InvokeGlobalInferenceGatewayOutput(d: json.Doc, id: u32) -> InvokeGlobalInferenceGatewayOutput {
     InvokeGlobalInferenceGatewayOutput(
         match codec.member(d, id, "Body") { Some(n) => Some(codec.j_blob(d, n)), None => None }
     )
 }
 
-fn js_InvokeGlobalInferenceGatewayWithResponseStreamInput(inout w: json.Writer, v: InvokeGlobalInferenceGatewayWithResponseStreamInput) {
+private fn js_InvokeGlobalInferenceGatewayWithResponseStreamInput(inout w: json.Writer, v: InvokeGlobalInferenceGatewayWithResponseStreamInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PayloadPart(d: json.Doc, id: u32) -> PayloadPart {
+private fn jd_PayloadPart(d: json.Doc, id: u32) -> PayloadPart {
     PayloadPart(
         match codec.member(d, id, "Bytes") { Some(n) => Some(codec.j_blob(d, n)), None => None }
     )
 }
 
-fn jd_ModelStreamError(d: json.Doc, id: u32) -> ModelStreamError {
+private fn jd_ModelStreamError(d: json.Doc, id: u32) -> ModelStreamError {
     ModelStreamError(
         match codec.member(d, id, "Message") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ErrorCode") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_InternalStreamFailure(d: json.Doc, id: u32) -> InternalStreamFailure {
+private fn jd_InternalStreamFailure(d: json.Doc, id: u32) -> InternalStreamFailure {
     InternalStreamFailure(
         match codec.member(d, id, "Message") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_ResponseStream(d: json.Doc, id: u32) -> ResponseStream {
+private fn jd_ResponseStream(d: json.Doc, id: u32) -> ResponseStream {
     match codec.member(d, id, "PayloadPart") {
         Some(n) => return ResponseStream_PayloadPart(jd_PayloadPart(d, n))
         None => {}
@@ -141,14 +141,14 @@ fn jd_ResponseStream(d: json.Doc, id: u32) -> ResponseStream {
     ResponseStream_Unknown(String.from(""))
 }
 
-fn jd_InvokeGlobalInferenceGatewayWithResponseStreamOutput(d: json.Doc, id: u32) -> InvokeGlobalInferenceGatewayWithResponseStreamOutput {
+private fn jd_InvokeGlobalInferenceGatewayWithResponseStreamOutput(d: json.Doc, id: u32) -> InvokeGlobalInferenceGatewayWithResponseStreamOutput {
     InvokeGlobalInferenceGatewayWithResponseStreamOutput(
         List.new()
     )
 }
 
 /// Buffered (non-streaming) inference.
-pub fn invoke_global_inference_gateway(c: Client, input: InvokeGlobalInferenceGatewayInput) -> Result[InvokeGlobalInferenceGatewayOutput, client.Error] uses net, io, clock, threads, fs {
+fn invoke_global_inference_gateway(c: Client, input: InvokeGlobalInferenceGatewayInput) -> Result[InvokeGlobalInferenceGatewayOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("InvokeGlobalInferenceGateway")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -173,7 +173,7 @@ pub fn invoke_global_inference_gateway(c: Client, input: InvokeGlobalInferenceGa
     Ok(out)
 }
 
-fn rq_invoke_global_inference_gateway_with_response_stream(input: InvokeGlobalInferenceGatewayWithResponseStreamInput) -> client.Request uses io {
+private fn rq_invoke_global_inference_gateway_with_response_stream(input: InvokeGlobalInferenceGatewayWithResponseStreamInput) -> client.Request uses io {
     let mut req = client.request("InvokeGlobalInferenceGatewayWithResponseStream")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -198,7 +198,7 @@ fn rq_invoke_global_inference_gateway_with_response_stream(input: InvokeGlobalIn
 /// The events of `open_invoke_global_inference_gateway_with_response_stream`, as they arrive (`aws.streaming`): call `next` until it returns
 /// None, and `close` to stop before that. Each read waits at most the client's timeout.
 /// `head` is the output's other members (its `body` is empty).
-pub type InvokeGlobalInferenceGatewayWithResponseStream = { head: InvokeGlobalInferenceGatewayWithResponseStreamOutput, events: streaming.Events }
+type InvokeGlobalInferenceGatewayWithResponseStream = { head: InvokeGlobalInferenceGatewayWithResponseStreamOutput, events: streaming.Events }
 
 impl InvokeGlobalInferenceGatewayWithResponseStream {
     /// The next event, waiting for it; None once the service has ended the stream.
@@ -222,7 +222,7 @@ impl InvokeGlobalInferenceGatewayWithResponseStream {
 }
 
 /// `invoke_global_inference_gateway_with_response_stream`, returning once the response's head is there, with `body` read as it arrives.
-pub fn open_invoke_global_inference_gateway_with_response_stream(c: Client, input: InvokeGlobalInferenceGatewayWithResponseStreamInput) -> Result[InvokeGlobalInferenceGatewayWithResponseStream, client.Error] uses net, io, clock, threads, fs {
+fn open_invoke_global_inference_gateway_with_response_stream(c: Client, input: InvokeGlobalInferenceGatewayWithResponseStreamInput) -> Result[InvokeGlobalInferenceGatewayWithResponseStream, client.Error] uses net, io, clock, threads, fs {
     let req = rq_invoke_global_inference_gateway_with_response_stream(input)
     let stop = streaming.canceller()
     let opened = runtime.open(c.cfg, c.svc, req, stop)?
@@ -233,7 +233,7 @@ pub fn open_invoke_global_inference_gateway_with_response_stream(c: Client, inpu
 }
 
 /// Streaming inference.
-pub fn invoke_global_inference_gateway_with_response_stream(c: Client, input: InvokeGlobalInferenceGatewayWithResponseStreamInput) -> Result[InvokeGlobalInferenceGatewayWithResponseStreamOutput, client.Error] uses net, io, clock, threads, fs {
+fn invoke_global_inference_gateway_with_response_stream(c: Client, input: InvokeGlobalInferenceGatewayWithResponseStreamInput) -> Result[InvokeGlobalInferenceGatewayWithResponseStreamOutput, client.Error] uses net, io, clock, threads, fs {
     let req = rq_invoke_global_inference_gateway_with_response_stream(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_InvokeGlobalInferenceGatewayWithResponseStreamOutput()
@@ -241,7 +241,7 @@ pub fn invoke_global_inference_gateway_with_response_stream(c: Client, input: In
     Ok(out)
 }
 
-fn es_ResponseStream(body: List[u8]) -> Result[List[ResponseStream], client.Error] {
+private fn es_ResponseStream(body: List[u8]) -> Result[List[ResponseStream], client.Error] {
     let msgs = match eventstream.decode(body) {
         Ok(x) => x
         Err(m) => return Err(client.Decode(m))
@@ -261,7 +261,7 @@ fn es_ResponseStream(body: List[u8]) -> Result[List[ResponseStream], client.Erro
     Ok(out)
 }
 
-fn ev_ResponseStream(m: eventstream.Message) -> Result[ResponseStream, client.Error] {
+private fn ev_ResponseStream(m: eventstream.Message) -> Result[ResponseStream, client.Error] {
     let et = eventstream.header_text(m, ":event-type")
     if et == String.from("PayloadPart") {
         let mut v = zero_PayloadPart()
@@ -271,4 +271,4 @@ fn ev_ResponseStream(m: eventstream.Message) -> Result[ResponseStream, client.Er
     Ok(ResponseStream_Unknown(et))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://gateway-runtime.sagemaker-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://gateway-runtime.sagemaker-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://gateway-runtime.sagemaker.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://gateway-runtime.sagemaker.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://gateway-runtime.sagemaker-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://gateway-runtime.sagemaker-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://gateway-runtime.sagemaker.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://gateway-runtime.sagemaker.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

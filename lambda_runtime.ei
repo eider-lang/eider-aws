@@ -27,18 +27,18 @@ import http.pool
 import json
 
 /// The runtime API: its base URL and an HTTP client.
-pub type Runtime = { base: String, http: pool.Client }
+type Runtime = { base: String, http: pool.Client }
 
 /// One invocation: the request id, the event (the JSON the function was invoked with), the
 /// time it must finish by (ms since the epoch), the function's ARN, the X-Ray trace header
 /// (pass it on as `X-Amzn-Trace-Id` to trace calls this invocation makes),
 /// and the client context and Cognito identity when the caller sent them.
-pub type Invocation = { request_id: String, event: List[u8], deadline_ms: i64, function_arn: String, trace_id: String, client_context: Option[String], cognito_identity: Option[String] }
+type Invocation = { request_id: String, event: List[u8], deadline_ms: i64, function_arn: String, trace_id: String, client_context: Option[String], cognito_identity: Option[String] }
 
-fn txt(b: List[u8]) -> String { String.from_bytes(b).unwrap_or(String.from("")) }
+private fn txt(b: List[u8]) -> String { String.from_bytes(b).unwrap_or(String.from("")) }
 
 /// The runtime API named by `AWS_LAMBDA_RUNTIME_API` (Err outside Lambda).
-pub fn from_env() -> Result[Runtime, String] uses io {
+fn from_env() -> Result[Runtime, String] uses io {
     match env.get(sys.lit("AWS_LAMBDA_RUNTIME_API")) {
         Some(h) => Ok(at(txt(h)))
         None => Err(String.from("AWS_LAMBDA_RUNTIME_API is not set: this is not running in Lambda"))
@@ -46,20 +46,20 @@ pub fn from_env() -> Result[Runtime, String] uses io {
 }
 
 /// The runtime API at `host:port` (tests run a stand-in).
-pub fn at(host: String) -> Runtime {
+fn at(host: String) -> Runtime {
     let mut b = String.from("http://")
     b.append(host)
     b.push_str("/2018-06-01/runtime")
     Runtime(b, pool.new().with_max_redirects(0))
 }
 
-fn url(rt: Runtime, path: str) -> List[u8] {
+private fn url(rt: Runtime, path: str) -> List[u8] {
     let mut u = rt.base.bytes()
     bytes.append(inout u, sys.lit(path))
     u
 }
 
-fn header(r: http.Response, name: str) -> Option[String] {
+private fn header(r: http.Response, name: str) -> Option[String] {
     for h in r.headers {
         if http.eq_ci_s(h.name, name) { return Some(txt(h.value.copy())) }
     }
@@ -67,7 +67,7 @@ fn header(r: http.Response, name: str) -> Option[String] {
 }
 
 /// Waits for the next invocation.
-pub fn next(rt: Runtime) -> Result[Invocation, ioerror.Error] uses net, io, clock, threads {
+fn next(rt: Runtime) -> Result[Invocation, ioerror.Error] uses net, io, clock, threads {
     // the call blocks until an event arrives: no deadline but a day
     let call = pool.call("GET", url(rt, "/invocation/next")).with_timeout(time.seconds(86400))
     let r = rt.http.send(call)?
@@ -88,7 +88,7 @@ pub fn next(rt: Runtime) -> Result[Invocation, ioerror.Error] uses net, io, cloc
     Ok(Invocation(id, r.body.copy(), deadline, header(r, "Lambda-Runtime-Invoked-Function-Arn").unwrap_or(String.from("")), trace, header(r, "Lambda-Runtime-Client-Context"), header(r, "Lambda-Runtime-Cognito-Identity")))
 }
 
-fn post(rt: Runtime, path: List[u8], body: List[u8], err_type: Option[String]) -> Result[(), ioerror.Error] uses net, io, clock, threads {
+private fn post(rt: Runtime, path: List[u8], body: List[u8], err_type: Option[String]) -> Result[(), ioerror.Error] uses net, io, clock, threads {
     let mut u = rt.base.bytes()
     bytes.append(inout u, path)
     let mut call = pool.call("POST", u).with_timeout(time.seconds(30))
@@ -111,7 +111,7 @@ fn post(rt: Runtime, path: List[u8], body: List[u8], err_type: Option[String]) -
     Ok(())
 }
 
-fn inv_path(inv: Invocation, what: str) -> List[u8] {
+private fn inv_path(inv: Invocation, what: str) -> List[u8] {
     let mut p = sys.lit("/invocation/")
     bytes.append(inout p, inv.request_id.bytes())
     bytes.append(inout p, sys.lit(what))
@@ -119,11 +119,11 @@ fn inv_path(inv: Invocation, what: str) -> List[u8] {
 }
 
 /// The function's result for `inv` (the body the caller gets).
-pub fn respond(rt: Runtime, inv: Invocation, body: List[u8]) -> Result[(), ioerror.Error] uses net, io, clock, threads {
+fn respond(rt: Runtime, inv: Invocation, body: List[u8]) -> Result[(), ioerror.Error] uses net, io, clock, threads {
     post(rt, inv_path(inv, "/response"), body, None)
 }
 
-fn error_doc(err_type: str, msg: String) -> List[u8] {
+private fn error_doc(err_type: str, msg: String) -> List[u8] {
     let mut w = json.writer()
     w.begin_object()
     w.key(sys.lit("errorMessage"))
@@ -135,16 +135,16 @@ fn error_doc(err_type: str, msg: String) -> List[u8] {
 }
 
 /// Reports that `inv` failed: the caller gets `{"errorMessage": msg, "errorType": err_type}`.
-pub fn fail(rt: Runtime, inv: Invocation, err_type: str, msg: String) -> Result[(), ioerror.Error] uses net, io, clock, threads {
+fn fail(rt: Runtime, inv: Invocation, err_type: str, msg: String) -> Result[(), ioerror.Error] uses net, io, clock, threads {
     post(rt, inv_path(inv, "/error"), error_doc(err_type, msg), Some(String.from(err_type)))
 }
 
 /// Reports that the function could not start (before the first `next`); Lambda then stops it.
-pub fn init_failed(rt: Runtime, err_type: str, msg: String) -> Result[(), ioerror.Error] uses net, io, clock, threads {
+fn init_failed(rt: Runtime, err_type: str, msg: String) -> Result[(), ioerror.Error] uses net, io, clock, threads {
     post(rt, sys.lit("/init/error"), error_doc(err_type, msg), Some(String.from(err_type)))
 }
 
 /// Milliseconds left before `inv`'s deadline.
-pub fn remaining_ms(inv: Invocation) -> i64 uses clock {
+fn remaining_ms(inv: Invocation) -> i64 uses clock {
     inv.deadline_ms - time.now_utc().unix_nanos() / 1000000
 }

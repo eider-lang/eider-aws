@@ -15,459 +15,459 @@ import aws.client as runtime
 import aws.partitions
 
 /// A CloudExtensions client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("CloudExtensions"), String.from("cloudextensions"), client.RestJson1, String.from("2026-11-29"), rules, String.from("ControlPlane"), false)))
 }
 
 /// Verifies clients against the Cloud Extensions Runtime's own AWS credentials.
-pub type RuntimeCredentials = { unused_: bool }
+type RuntimeCredentials = { unused_: bool }
 
 /// A SigV4 secret key, supplied inline or by reference to a Secrets Manager secret.
-pub type SecretKey = | SecretKey_literal(v: String) | SecretKey_reference(v: String) | SecretKey_Unknown(name: String)
+type SecretKey = | SecretKey_literal(v: String) | SecretKey_reference(v: String) | SecretKey_Unknown(name: String)
 
 /// A SigV4 key clients use to interact with an extension interface.
-pub type ExtensionKey = { access_key_id: Option[String], secret_key: Option[SecretKey] }
+type ExtensionKey = { access_key_id: Option[String], secret_key: Option[SecretKey] }
 
 /// Controls how clients identify themselves when interacting with an extension.
-pub type Authentication = | Authentication_none(v: bool) | Authentication_runtimeCredentials | Authentication_extensionKey(v: ExtensionKey) | Authentication_Unknown(name: String)
+type Authentication = | Authentication_none(v: bool) | Authentication_runtimeCredentials | Authentication_extensionKey(v: ExtensionKey) | Authentication_Unknown(name: String)
 
 /// Default options for the HTTP interfaces of the extensions in this profile.
-pub type HttpInterfaceDefaults = { authentication: Option[Authentication] }
+type HttpInterfaceDefaults = { authentication: Option[Authentication] }
 
 /// Default interface options, with one member per interface type.
-pub type InterfaceDefaults = { http: Option[HttpInterfaceDefaults] }
+type InterfaceDefaults = { http: Option[HttpInterfaceDefaults] }
 
 /// Default runtime settings for the profile entries in this profile.
-pub type ExtensionDefaults = { execution_role: Option[String], interface_defaults: Option[InterfaceDefaults] }
+type ExtensionDefaults = { execution_role: Option[String], interface_defaults: Option[InterfaceDefaults] }
 
 /// The properties for the new profile.
-pub type CreateProfileInput = { client_token: Option[String], name: String, description: Option[String], extension_defaults: Option[ExtensionDefaults], tags: Option[Map[String, String]] }
+type CreateProfileInput = { client_token: Option[String], name: String, description: Option[String], extension_defaults: Option[ExtensionDefaults], tags: Option[Map[String, String]] }
 
 /// A profile represents a deployment target — the configuration context in which extensions run.
-pub type CreateProfileOutput = { id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp, description: Option[String], extension_defaults: Option[ExtensionDefaults] }
+type CreateProfileOutput = { id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp, description: Option[String], extension_defaults: Option[ExtensionDefaults] }
 
 /// Options for an HTTP interface of an extension.
-pub type HttpInterfaceOptions = { authentication: Option[Authentication], base_path: Option[String] }
+type HttpInterfaceOptions = { authentication: Option[Authentication], base_path: Option[String] }
 
 /// Options for one interface of an extension.
-pub type InterfaceOptions = | InterfaceOptions_http(v: HttpInterfaceOptions) | InterfaceOptions_Unknown(name: String)
+type InterfaceOptions = | InterfaceOptions_http(v: HttpInterfaceOptions) | InterfaceOptions_Unknown(name: String)
 
 /// Specifies how a profile entry selects which extension version to use.
-pub type VersionPolicy = { update_strategy: Option[String], version_selector: Option[String] }
+type VersionPolicy = { update_strategy: Option[String], version_selector: Option[String] }
 
 /// The profile, extension, and configuration for the new entry.
-pub type CreateProfileEntryInput = { profile_identifier: String, client_token: Option[String], extension_identifier: String, name: Option[String], description: Option[String], interfaces: Option[Map[String, InterfaceOptions]], execution_role: Option[String], version_policy: Option[VersionPolicy], settings: Option[String], approve: Option[List[String]], tags: Option[Map[String, String]] }
+type CreateProfileEntryInput = { profile_identifier: String, client_token: Option[String], extension_identifier: String, name: Option[String], description: Option[String], interfaces: Option[Map[String, InterfaceOptions]], execution_role: Option[String], version_policy: Option[VersionPolicy], settings: Option[String], approve: Option[List[String]], tags: Option[Map[String, String]] }
 
 /// Requests access to the host filesystem.
-pub type FileSystemCapability = { directory: Option[String], paths: Option[List[String]], access_mode: String, create_mode: Option[String] }
+type FileSystemCapability = { directory: Option[String], paths: Option[List[String]], access_mode: String, create_mode: Option[String] }
 
 /// Requests permission to call AWS service APIs.
-pub type AwsServiceCapability = { services: Map[String, List[String]] }
+type AwsServiceCapability = { services: Map[String, List[String]] }
 
 /// Requests permission to execute a host command.
-pub type ExecCapability = { command: String, args: Option[List[String]], timeout_in_seconds: Option[i32] }
+type ExecCapability = { command: String, args: Option[List[String]], timeout_in_seconds: Option[i32] }
 
 /// The definition for a requested capability.
-pub type CapabilityDefinition = | CapabilityDefinition_filesystem(v: FileSystemCapability) | CapabilityDefinition_aws(v: AwsServiceCapability) | CapabilityDefinition_exec(v: ExecCapability) | CapabilityDefinition_Unknown(name: String)
+type CapabilityDefinition = | CapabilityDefinition_filesystem(v: FileSystemCapability) | CapabilityDefinition_aws(v: AwsServiceCapability) | CapabilityDefinition_exec(v: ExecCapability) | CapabilityDefinition_Unknown(name: String)
 
 /// A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context.
-pub type CreateProfileEntryOutput = { id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, version_policy: Option[VersionPolicy], resolved_version: Option[String], latest_version: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: Option[String], description: Option[String], effective_settings: Option[String], approved_capabilities: Option[Map[String, CapabilityDefinition]], inherited: Option[ExtensionDefaults], interfaces: Option[Map[String, InterfaceOptions]] }
+type CreateProfileEntryOutput = { id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, version_policy: Option[VersionPolicy], resolved_version: Option[String], latest_version: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: Option[String], description: Option[String], effective_settings: Option[String], approved_capabilities: Option[Map[String, CapabilityDefinition]], inherited: Option[ExtensionDefaults], interfaces: Option[Map[String, InterfaceOptions]] }
 
 /// Identifies the profile to delete.
-pub type DeleteProfileInput = { identifier: String }
+type DeleteProfileInput = { identifier: String }
 
 /// Identifies the profile entry to delete.
-pub type DeleteProfileEntryInput = { identifier: String, profile_identifier: String }
+type DeleteProfileEntryInput = { identifier: String, profile_identifier: String }
 
 /// Identifies the extension and optionally a specific version to retrieve.
-pub type GetExtensionInput = { identifier: String, extension_version: Option[String] }
+type GetExtensionInput = { identifier: String, extension_version: Option[String] }
 
 /// Specification for a string-typed setting.
-pub type StringSetting = { default: Option[String], format: Option[String], pattern: Option[String], enum_: Option[List[String]], min_length: Option[i32], max_length: Option[i32] }
+type StringSetting = { default: Option[String], format: Option[String], pattern: Option[String], enum_: Option[List[String]], min_length: Option[i32], max_length: Option[i32] }
 
 /// Specification for an integer-typed setting.
-pub type IntegerSetting = { default: Option[i64], min: Option[i64], max: Option[i64] }
+type IntegerSetting = { default: Option[i64], min: Option[i64], max: Option[i64] }
 
 /// Specification for a floating-point-typed setting.
-pub type FloatSetting = { default: Option[f64], min: Option[f64], max: Option[f64] }
+type FloatSetting = { default: Option[f64], min: Option[f64], max: Option[f64] }
 
 /// Specification for a boolean-typed setting.
-pub type BooleanSetting = { default: Option[bool] }
+type BooleanSetting = { default: Option[bool] }
 
 /// Specification for an array-typed setting.
-pub type ArraySetting = { min_length: Option[i32], max_length: Option[i32], item_definition: List[SettingDefinition] }
+type ArraySetting = { min_length: Option[i32], max_length: Option[i32], item_definition: List[SettingDefinition] }
 
 /// Declares a host capability that an extension requires.
-pub type Capability = { id: String, purpose: String, required: Option[bool], definition: CapabilityDefinition }
+type Capability = { id: String, purpose: String, required: Option[bool], definition: CapabilityDefinition }
 
 /// Specification for a group-typed setting.
-pub type GroupSetting = { settings: List[Setting], capabilities: Option[List[Capability]] }
+type GroupSetting = { settings: List[Setting], capabilities: Option[List[Capability]] }
 
 /// Defines the data type and validation constraints for a setting value.
-pub type SettingDefinition = | SettingDefinition_string(v: StringSetting) | SettingDefinition_integer(v: IntegerSetting) | SettingDefinition_float(v: FloatSetting) | SettingDefinition_boolean(v: BooleanSetting) | SettingDefinition_array(v: List[ArraySetting]) | SettingDefinition_group(v: GroupSetting) | SettingDefinition_Unknown(name: String)
+type SettingDefinition = | SettingDefinition_string(v: StringSetting) | SettingDefinition_integer(v: IntegerSetting) | SettingDefinition_float(v: FloatSetting) | SettingDefinition_boolean(v: BooleanSetting) | SettingDefinition_array(v: List[ArraySetting]) | SettingDefinition_group(v: GroupSetting) | SettingDefinition_Unknown(name: String)
 
 /// Defines a configurable setting that an extension exposes to deployers.
-pub type Setting = { id: String, display_name: String, description: String, required: Option[bool], active_when: Option[String], definition: SettingDefinition }
+type Setting = { id: String, display_name: String, description: String, required: Option[bool], active_when: Option[String], definition: SettingDefinition }
 
 /// Declares an HTTP interface that an extension serves to clients.
-pub type Interface = { id: String }
+type Interface = { id: String }
 
 /// The configuration schema declared by an extension, defining settings the deployer can customize and capabilities the extension requires from the host environment.
-pub type ExtensionConfiguration = { settings: Option[List[Setting]], capabilities: Option[List[Capability]], interfaces: Option[List[Interface]] }
+type ExtensionConfiguration = { settings: Option[List[Setting]], capabilities: Option[List[Capability]], interfaces: Option[List[Interface]] }
 
 /// A released, immutable extension package.
-pub type GetExtensionOutput = { id: String, display_name: String, arn: String, version: String, overview: Option[String], documentation_link: Option[String], release_notes: Option[String], released_at: time.Timestamp, description: Option[String], configuration: Option[ExtensionConfiguration] }
+type GetExtensionOutput = { id: String, display_name: String, arn: String, version: String, overview: Option[String], documentation_link: Option[String], release_notes: Option[String], released_at: time.Timestamp, description: Option[String], configuration: Option[ExtensionConfiguration] }
 
 /// Identifies the profile to retrieve.
-pub type GetProfileInput = { identifier: String }
+type GetProfileInput = { identifier: String }
 
 /// A profile represents a deployment target — the configuration context in which extensions run.
-pub type GetProfileOutput = { id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp, description: Option[String], extension_defaults: Option[ExtensionDefaults] }
+type GetProfileOutput = { id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp, description: Option[String], extension_defaults: Option[ExtensionDefaults] }
 
 /// Identifies the profile entry to retrieve.
-pub type GetProfileEntryInput = { identifier: String, profile_identifier: String }
+type GetProfileEntryInput = { identifier: String, profile_identifier: String }
 
 /// A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context.
-pub type GetProfileEntryOutput = { id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, version_policy: Option[VersionPolicy], resolved_version: Option[String], latest_version: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: Option[String], description: Option[String], effective_settings: Option[String], approved_capabilities: Option[Map[String, CapabilityDefinition]], inherited: Option[ExtensionDefaults], interfaces: Option[Map[String, InterfaceOptions]] }
+type GetProfileEntryOutput = { id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, version_policy: Option[VersionPolicy], resolved_version: Option[String], latest_version: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: Option[String], description: Option[String], effective_settings: Option[String], approved_capabilities: Option[Map[String, CapabilityDefinition]], inherited: Option[ExtensionDefaults], interfaces: Option[Map[String, InterfaceOptions]] }
 
 /// The extension whose versions to list, with an optional filter and pagination parameters.
-pub type ListExtensionVersionsInput = { identifier: String, version_selector: Option[String], max_results: Option[i32], next_token: Option[String] }
+type ListExtensionVersionsInput = { identifier: String, version_selector: Option[String], max_results: Option[i32], next_token: Option[String] }
 
 /// A summary view of a released extension, returned in list operations.
-pub type ExtensionSummary = { id: String, display_name: String, arn: String, version: String, overview: Option[String], documentation_link: Option[String], release_notes: Option[String], released_at: time.Timestamp }
+type ExtensionSummary = { id: String, display_name: String, arn: String, version: String, overview: Option[String], documentation_link: Option[String], release_notes: Option[String], released_at: time.Timestamp }
 
 /// A page of extension versions.
-pub type ListExtensionVersionsOutput = { items: List[ExtensionSummary], next_token: Option[String] }
+type ListExtensionVersionsOutput = { items: List[ExtensionSummary], next_token: Option[String] }
 
 /// Pagination parameters.
-pub type ListExtensionsInput = { max_results: Option[i32], next_token: Option[String] }
+type ListExtensionsInput = { max_results: Option[i32], next_token: Option[String] }
 
 /// A page of extensions.
-pub type ListExtensionsOutput = { items: List[ExtensionSummary], next_token: Option[String] }
+type ListExtensionsOutput = { items: List[ExtensionSummary], next_token: Option[String] }
 
 /// The profile whose entries to list, with pagination parameters.
-pub type ListProfileEntriesInput = { profile_identifier: String, max_results: Option[i32], next_token: Option[String] }
+type ListProfileEntriesInput = { profile_identifier: String, max_results: Option[i32], next_token: Option[String] }
 
 /// A summary view of a profile entry.
-pub type ProfileEntrySummary = { id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, version_policy: Option[VersionPolicy], resolved_version: Option[String], latest_version: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp }
+type ProfileEntrySummary = { id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, version_policy: Option[VersionPolicy], resolved_version: Option[String], latest_version: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp }
 
 /// A page of profile entries.
-pub type ListProfileEntriesOutput = { items: List[ProfileEntrySummary], next_token: Option[String] }
+type ListProfileEntriesOutput = { items: List[ProfileEntrySummary], next_token: Option[String] }
 
 /// Optional filters and pagination parameters.
-pub type ListProfilesInput = { name: Option[String], max_results: Option[i32], next_token: Option[String] }
+type ListProfilesInput = { name: Option[String], max_results: Option[i32], next_token: Option[String] }
 
 /// A summary view of a profile, returned in list operations.
-pub type ProfileSummary = { id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp }
+type ProfileSummary = { id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp }
 
 /// A page of profiles.
-pub type ListProfilesOutput = { items: List[ProfileSummary], next_token: Option[String] }
+type ListProfilesOutput = { items: List[ProfileSummary], next_token: Option[String] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
+type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
 
-pub type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
+type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceOutput = { unused_: bool }
+type TagResourceOutput = { unused_: bool }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceOutput = { unused_: bool }
+type UntagResourceOutput = { unused_: bool }
 
 /// The identifier of the profile to update and the fields to change.
-pub type UpdateProfileInput = { identifier: String, name: Option[String], description: Option[String], extension_defaults: Option[ExtensionDefaults] }
+type UpdateProfileInput = { identifier: String, name: Option[String], description: Option[String], extension_defaults: Option[ExtensionDefaults] }
 
 /// A profile represents a deployment target — the configuration context in which extensions run.
-pub type UpdateProfileOutput = { id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp, description: Option[String], extension_defaults: Option[ExtensionDefaults] }
+type UpdateProfileOutput = { id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp, description: Option[String], extension_defaults: Option[ExtensionDefaults] }
 
 /// The identifier of the profile entry to update and the fields to change.
-pub type UpdateProfileEntryInput = { identifier: String, profile_identifier: String, name: Option[String], description: Option[String], interfaces: Option[Map[String, InterfaceOptions]], execution_role: Option[String], version_policy: Option[VersionPolicy], settings: Option[String], approve: Option[List[String]] }
+type UpdateProfileEntryInput = { identifier: String, profile_identifier: String, name: Option[String], description: Option[String], interfaces: Option[Map[String, InterfaceOptions]], execution_role: Option[String], version_policy: Option[VersionPolicy], settings: Option[String], approve: Option[List[String]] }
 
 /// A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context.
-pub type UpdateProfileEntryOutput = { id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, version_policy: Option[VersionPolicy], resolved_version: Option[String], latest_version: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: Option[String], description: Option[String], effective_settings: Option[String], approved_capabilities: Option[Map[String, CapabilityDefinition]], inherited: Option[ExtensionDefaults], interfaces: Option[Map[String, InterfaceOptions]] }
+type UpdateProfileEntryOutput = { id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, version_policy: Option[VersionPolicy], resolved_version: Option[String], latest_version: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: Option[String], description: Option[String], effective_settings: Option[String], approved_capabilities: Option[Map[String, CapabilityDefinition]], inherited: Option[ExtensionDefaults], interfaces: Option[Map[String, InterfaceOptions]] }
 
 /// A RuntimeCredentials with its required members, the others unset.
-pub fn new_runtime_credentials() -> RuntimeCredentials { RuntimeCredentials(false) }
+fn new_runtime_credentials() -> RuntimeCredentials { RuntimeCredentials(false) }
 
-fn zero_RuntimeCredentials() -> RuntimeCredentials { RuntimeCredentials(false) }
+private fn zero_RuntimeCredentials() -> RuntimeCredentials { RuntimeCredentials(false) }
 
 /// A ExtensionKey with its required members, the others unset.
-pub fn new_extension_key() -> ExtensionKey { ExtensionKey(None, None) }
+fn new_extension_key() -> ExtensionKey { ExtensionKey(None, None) }
 
-fn zero_ExtensionKey() -> ExtensionKey { ExtensionKey(None, None) }
+private fn zero_ExtensionKey() -> ExtensionKey { ExtensionKey(None, None) }
 
 /// A HttpInterfaceDefaults with its required members, the others unset.
-pub fn new_http_interface_defaults() -> HttpInterfaceDefaults { HttpInterfaceDefaults(None) }
+fn new_http_interface_defaults() -> HttpInterfaceDefaults { HttpInterfaceDefaults(None) }
 
-fn zero_HttpInterfaceDefaults() -> HttpInterfaceDefaults { HttpInterfaceDefaults(None) }
+private fn zero_HttpInterfaceDefaults() -> HttpInterfaceDefaults { HttpInterfaceDefaults(None) }
 
 /// A InterfaceDefaults with its required members, the others unset.
-pub fn new_interface_defaults() -> InterfaceDefaults { InterfaceDefaults(None) }
+fn new_interface_defaults() -> InterfaceDefaults { InterfaceDefaults(None) }
 
-fn zero_InterfaceDefaults() -> InterfaceDefaults { InterfaceDefaults(None) }
+private fn zero_InterfaceDefaults() -> InterfaceDefaults { InterfaceDefaults(None) }
 
 /// A ExtensionDefaults with its required members, the others unset.
-pub fn new_extension_defaults() -> ExtensionDefaults { ExtensionDefaults(None, None) }
+fn new_extension_defaults() -> ExtensionDefaults { ExtensionDefaults(None, None) }
 
-fn zero_ExtensionDefaults() -> ExtensionDefaults { ExtensionDefaults(None, None) }
+private fn zero_ExtensionDefaults() -> ExtensionDefaults { ExtensionDefaults(None, None) }
 
 /// A CreateProfileInput with its required members, the others unset.
-pub fn new_create_profile_input(name: String) -> CreateProfileInput { CreateProfileInput(None, name, None, None, None) }
+fn new_create_profile_input(name: String) -> CreateProfileInput { CreateProfileInput(None, name, None, None, None) }
 
-fn zero_CreateProfileInput() -> CreateProfileInput { CreateProfileInput(None, String.from(""), None, None, None) }
+private fn zero_CreateProfileInput() -> CreateProfileInput { CreateProfileInput(None, String.from(""), None, None, None) }
 
 /// A CreateProfileOutput with its required members, the others unset.
-pub fn new_create_profile_output(id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp) -> CreateProfileOutput { CreateProfileOutput(id, name, arn, entry_count, created_at, updated_at, None, None) }
+fn new_create_profile_output(id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp) -> CreateProfileOutput { CreateProfileOutput(id, name, arn, entry_count, created_at, updated_at, None, None) }
 
-fn zero_CreateProfileOutput() -> CreateProfileOutput { CreateProfileOutput(String.from(""), String.from(""), String.from(""), 0, time.unix(0), time.unix(0), None, None) }
+private fn zero_CreateProfileOutput() -> CreateProfileOutput { CreateProfileOutput(String.from(""), String.from(""), String.from(""), 0, time.unix(0), time.unix(0), None, None) }
 
 /// A HttpInterfaceOptions with its required members, the others unset.
-pub fn new_http_interface_options() -> HttpInterfaceOptions { HttpInterfaceOptions(None, None) }
+fn new_http_interface_options() -> HttpInterfaceOptions { HttpInterfaceOptions(None, None) }
 
-fn zero_HttpInterfaceOptions() -> HttpInterfaceOptions { HttpInterfaceOptions(None, None) }
+private fn zero_HttpInterfaceOptions() -> HttpInterfaceOptions { HttpInterfaceOptions(None, None) }
 
 /// A VersionPolicy with its required members, the others unset.
-pub fn new_version_policy() -> VersionPolicy { VersionPolicy(None, None) }
+fn new_version_policy() -> VersionPolicy { VersionPolicy(None, None) }
 
-fn zero_VersionPolicy() -> VersionPolicy { VersionPolicy(None, None) }
+private fn zero_VersionPolicy() -> VersionPolicy { VersionPolicy(None, None) }
 
 /// A CreateProfileEntryInput with its required members, the others unset.
-pub fn new_create_profile_entry_input(profile_identifier: String, extension_identifier: String) -> CreateProfileEntryInput { CreateProfileEntryInput(profile_identifier, None, extension_identifier, None, None, None, None, None, None, None, None) }
+fn new_create_profile_entry_input(profile_identifier: String, extension_identifier: String) -> CreateProfileEntryInput { CreateProfileEntryInput(profile_identifier, None, extension_identifier, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateProfileEntryInput() -> CreateProfileEntryInput { CreateProfileEntryInput(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_CreateProfileEntryInput() -> CreateProfileEntryInput { CreateProfileEntryInput(String.from(""), None, String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A FileSystemCapability with its required members, the others unset.
-pub fn new_file_system_capability(access_mode: String) -> FileSystemCapability { FileSystemCapability(None, None, access_mode, None) }
+fn new_file_system_capability(access_mode: String) -> FileSystemCapability { FileSystemCapability(None, None, access_mode, None) }
 
-fn zero_FileSystemCapability() -> FileSystemCapability { FileSystemCapability(None, None, String.from(""), None) }
+private fn zero_FileSystemCapability() -> FileSystemCapability { FileSystemCapability(None, None, String.from(""), None) }
 
 /// A AwsServiceCapability with its required members, the others unset.
-pub fn new_aws_service_capability() -> AwsServiceCapability { AwsServiceCapability(Map.deterministic()) }
+fn new_aws_service_capability() -> AwsServiceCapability { AwsServiceCapability(Map.deterministic()) }
 
-fn zero_AwsServiceCapability() -> AwsServiceCapability { AwsServiceCapability(Map.deterministic()) }
+private fn zero_AwsServiceCapability() -> AwsServiceCapability { AwsServiceCapability(Map.deterministic()) }
 
 /// A ExecCapability with its required members, the others unset.
-pub fn new_exec_capability(command: String) -> ExecCapability { ExecCapability(command, None, None) }
+fn new_exec_capability(command: String) -> ExecCapability { ExecCapability(command, None, None) }
 
-fn zero_ExecCapability() -> ExecCapability { ExecCapability(String.from(""), None, None) }
+private fn zero_ExecCapability() -> ExecCapability { ExecCapability(String.from(""), None, None) }
 
 /// A CreateProfileEntryOutput with its required members, the others unset.
-pub fn new_create_profile_entry_output(id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> CreateProfileEntryOutput { CreateProfileEntryOutput(id, name, arn, profile_id, profile_name, extension_id, extension_display_name, None, None, None, created_at, updated_at, None, None, None, None, None, None) }
+fn new_create_profile_entry_output(id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> CreateProfileEntryOutput { CreateProfileEntryOutput(id, name, arn, profile_id, profile_name, extension_id, extension_display_name, None, None, None, created_at, updated_at, None, None, None, None, None, None) }
 
-fn zero_CreateProfileEntryOutput() -> CreateProfileEntryOutput { CreateProfileEntryOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0), None, None, None, None, None, None) }
+private fn zero_CreateProfileEntryOutput() -> CreateProfileEntryOutput { CreateProfileEntryOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0), None, None, None, None, None, None) }
 
 /// A DeleteProfileInput with its required members, the others unset.
-pub fn new_delete_profile_input(identifier: String) -> DeleteProfileInput { DeleteProfileInput(identifier) }
+fn new_delete_profile_input(identifier: String) -> DeleteProfileInput { DeleteProfileInput(identifier) }
 
-fn zero_DeleteProfileInput() -> DeleteProfileInput { DeleteProfileInput(String.from("")) }
+private fn zero_DeleteProfileInput() -> DeleteProfileInput { DeleteProfileInput(String.from("")) }
 
 /// A DeleteProfileEntryInput with its required members, the others unset.
-pub fn new_delete_profile_entry_input(identifier: String, profile_identifier: String) -> DeleteProfileEntryInput { DeleteProfileEntryInput(identifier, profile_identifier) }
+fn new_delete_profile_entry_input(identifier: String, profile_identifier: String) -> DeleteProfileEntryInput { DeleteProfileEntryInput(identifier, profile_identifier) }
 
-fn zero_DeleteProfileEntryInput() -> DeleteProfileEntryInput { DeleteProfileEntryInput(String.from(""), String.from("")) }
+private fn zero_DeleteProfileEntryInput() -> DeleteProfileEntryInput { DeleteProfileEntryInput(String.from(""), String.from("")) }
 
 /// A GetExtensionInput with its required members, the others unset.
-pub fn new_get_extension_input(identifier: String) -> GetExtensionInput { GetExtensionInput(identifier, None) }
+fn new_get_extension_input(identifier: String) -> GetExtensionInput { GetExtensionInput(identifier, None) }
 
-fn zero_GetExtensionInput() -> GetExtensionInput { GetExtensionInput(String.from(""), None) }
+private fn zero_GetExtensionInput() -> GetExtensionInput { GetExtensionInput(String.from(""), None) }
 
 /// A StringSetting with its required members, the others unset.
-pub fn new_string_setting() -> StringSetting { StringSetting(None, None, None, None, None, None) }
+fn new_string_setting() -> StringSetting { StringSetting(None, None, None, None, None, None) }
 
-fn zero_StringSetting() -> StringSetting { StringSetting(None, None, None, None, None, None) }
+private fn zero_StringSetting() -> StringSetting { StringSetting(None, None, None, None, None, None) }
 
 /// A IntegerSetting with its required members, the others unset.
-pub fn new_integer_setting() -> IntegerSetting { IntegerSetting(None, None, None) }
+fn new_integer_setting() -> IntegerSetting { IntegerSetting(None, None, None) }
 
-fn zero_IntegerSetting() -> IntegerSetting { IntegerSetting(None, None, None) }
+private fn zero_IntegerSetting() -> IntegerSetting { IntegerSetting(None, None, None) }
 
 /// A FloatSetting with its required members, the others unset.
-pub fn new_float_setting() -> FloatSetting { FloatSetting(None, None, None) }
+fn new_float_setting() -> FloatSetting { FloatSetting(None, None, None) }
 
-fn zero_FloatSetting() -> FloatSetting { FloatSetting(None, None, None) }
+private fn zero_FloatSetting() -> FloatSetting { FloatSetting(None, None, None) }
 
 /// A BooleanSetting with its required members, the others unset.
-pub fn new_boolean_setting() -> BooleanSetting { BooleanSetting(None) }
+fn new_boolean_setting() -> BooleanSetting { BooleanSetting(None) }
 
-fn zero_BooleanSetting() -> BooleanSetting { BooleanSetting(None) }
+private fn zero_BooleanSetting() -> BooleanSetting { BooleanSetting(None) }
 
 /// A ArraySetting with its required members, the others unset.
-pub fn new_array_setting() -> ArraySetting { ArraySetting(None, None, List.new()) }
+fn new_array_setting() -> ArraySetting { ArraySetting(None, None, List.new()) }
 
-fn zero_ArraySetting() -> ArraySetting { ArraySetting(None, None, List.new()) }
+private fn zero_ArraySetting() -> ArraySetting { ArraySetting(None, None, List.new()) }
 
 /// A Capability with its required members, the others unset.
-pub fn new_capability(id: String, purpose: String, definition: CapabilityDefinition) -> Capability { Capability(id, purpose, None, definition) }
+fn new_capability(id: String, purpose: String, definition: CapabilityDefinition) -> Capability { Capability(id, purpose, None, definition) }
 
-fn zero_Capability() -> Capability { Capability(String.from(""), String.from(""), None, CapabilityDefinition_Unknown(String.from(""))) }
+private fn zero_Capability() -> Capability { Capability(String.from(""), String.from(""), None, CapabilityDefinition_Unknown(String.from(""))) }
 
 /// A GroupSetting with its required members, the others unset.
-pub fn new_group_setting() -> GroupSetting { GroupSetting(List.new(), None) }
+fn new_group_setting() -> GroupSetting { GroupSetting(List.new(), None) }
 
-fn zero_GroupSetting() -> GroupSetting { GroupSetting(List.new(), None) }
+private fn zero_GroupSetting() -> GroupSetting { GroupSetting(List.new(), None) }
 
 /// A Setting with its required members, the others unset.
-pub fn new_setting(id: String, display_name: String, description: String, definition: SettingDefinition) -> Setting { Setting(id, display_name, description, None, None, definition) }
+fn new_setting(id: String, display_name: String, description: String, definition: SettingDefinition) -> Setting { Setting(id, display_name, description, None, None, definition) }
 
-fn zero_Setting() -> Setting { Setting(String.from(""), String.from(""), String.from(""), None, None, SettingDefinition_Unknown(String.from(""))) }
+private fn zero_Setting() -> Setting { Setting(String.from(""), String.from(""), String.from(""), None, None, SettingDefinition_Unknown(String.from(""))) }
 
 /// A Interface with its required members, the others unset.
-pub fn new_interface(id: String) -> Interface { Interface(id) }
+fn new_interface(id: String) -> Interface { Interface(id) }
 
-fn zero_Interface() -> Interface { Interface(String.from("")) }
+private fn zero_Interface() -> Interface { Interface(String.from("")) }
 
 /// A ExtensionConfiguration with its required members, the others unset.
-pub fn new_extension_configuration() -> ExtensionConfiguration { ExtensionConfiguration(None, None, None) }
+fn new_extension_configuration() -> ExtensionConfiguration { ExtensionConfiguration(None, None, None) }
 
-fn zero_ExtensionConfiguration() -> ExtensionConfiguration { ExtensionConfiguration(None, None, None) }
+private fn zero_ExtensionConfiguration() -> ExtensionConfiguration { ExtensionConfiguration(None, None, None) }
 
 /// A GetExtensionOutput with its required members, the others unset.
-pub fn new_get_extension_output(id: String, display_name: String, arn: String, version: String, released_at: time.Timestamp) -> GetExtensionOutput { GetExtensionOutput(id, display_name, arn, version, None, None, None, released_at, None, None) }
+fn new_get_extension_output(id: String, display_name: String, arn: String, version: String, released_at: time.Timestamp) -> GetExtensionOutput { GetExtensionOutput(id, display_name, arn, version, None, None, None, released_at, None, None) }
 
-fn zero_GetExtensionOutput() -> GetExtensionOutput { GetExtensionOutput(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), None, None) }
+private fn zero_GetExtensionOutput() -> GetExtensionOutput { GetExtensionOutput(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), None, None) }
 
 /// A GetProfileInput with its required members, the others unset.
-pub fn new_get_profile_input(identifier: String) -> GetProfileInput { GetProfileInput(identifier) }
+fn new_get_profile_input(identifier: String) -> GetProfileInput { GetProfileInput(identifier) }
 
-fn zero_GetProfileInput() -> GetProfileInput { GetProfileInput(String.from("")) }
+private fn zero_GetProfileInput() -> GetProfileInput { GetProfileInput(String.from("")) }
 
 /// A GetProfileOutput with its required members, the others unset.
-pub fn new_get_profile_output(id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp) -> GetProfileOutput { GetProfileOutput(id, name, arn, entry_count, created_at, updated_at, None, None) }
+fn new_get_profile_output(id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp) -> GetProfileOutput { GetProfileOutput(id, name, arn, entry_count, created_at, updated_at, None, None) }
 
-fn zero_GetProfileOutput() -> GetProfileOutput { GetProfileOutput(String.from(""), String.from(""), String.from(""), 0, time.unix(0), time.unix(0), None, None) }
+private fn zero_GetProfileOutput() -> GetProfileOutput { GetProfileOutput(String.from(""), String.from(""), String.from(""), 0, time.unix(0), time.unix(0), None, None) }
 
 /// A GetProfileEntryInput with its required members, the others unset.
-pub fn new_get_profile_entry_input(identifier: String, profile_identifier: String) -> GetProfileEntryInput { GetProfileEntryInput(identifier, profile_identifier) }
+fn new_get_profile_entry_input(identifier: String, profile_identifier: String) -> GetProfileEntryInput { GetProfileEntryInput(identifier, profile_identifier) }
 
-fn zero_GetProfileEntryInput() -> GetProfileEntryInput { GetProfileEntryInput(String.from(""), String.from("")) }
+private fn zero_GetProfileEntryInput() -> GetProfileEntryInput { GetProfileEntryInput(String.from(""), String.from("")) }
 
 /// A GetProfileEntryOutput with its required members, the others unset.
-pub fn new_get_profile_entry_output(id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> GetProfileEntryOutput { GetProfileEntryOutput(id, name, arn, profile_id, profile_name, extension_id, extension_display_name, None, None, None, created_at, updated_at, None, None, None, None, None, None) }
+fn new_get_profile_entry_output(id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> GetProfileEntryOutput { GetProfileEntryOutput(id, name, arn, profile_id, profile_name, extension_id, extension_display_name, None, None, None, created_at, updated_at, None, None, None, None, None, None) }
 
-fn zero_GetProfileEntryOutput() -> GetProfileEntryOutput { GetProfileEntryOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0), None, None, None, None, None, None) }
+private fn zero_GetProfileEntryOutput() -> GetProfileEntryOutput { GetProfileEntryOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0), None, None, None, None, None, None) }
 
 /// A ListExtensionVersionsInput with its required members, the others unset.
-pub fn new_list_extension_versions_input(identifier: String) -> ListExtensionVersionsInput { ListExtensionVersionsInput(identifier, None, None, None) }
+fn new_list_extension_versions_input(identifier: String) -> ListExtensionVersionsInput { ListExtensionVersionsInput(identifier, None, None, None) }
 
-fn zero_ListExtensionVersionsInput() -> ListExtensionVersionsInput { ListExtensionVersionsInput(String.from(""), None, None, None) }
+private fn zero_ListExtensionVersionsInput() -> ListExtensionVersionsInput { ListExtensionVersionsInput(String.from(""), None, None, None) }
 
 /// A ExtensionSummary with its required members, the others unset.
-pub fn new_extension_summary(id: String, display_name: String, arn: String, version: String, released_at: time.Timestamp) -> ExtensionSummary { ExtensionSummary(id, display_name, arn, version, None, None, None, released_at) }
+fn new_extension_summary(id: String, display_name: String, arn: String, version: String, released_at: time.Timestamp) -> ExtensionSummary { ExtensionSummary(id, display_name, arn, version, None, None, None, released_at) }
 
-fn zero_ExtensionSummary() -> ExtensionSummary { ExtensionSummary(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0)) }
+private fn zero_ExtensionSummary() -> ExtensionSummary { ExtensionSummary(String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0)) }
 
 /// A ListExtensionVersionsOutput with its required members, the others unset.
-pub fn new_list_extension_versions_output() -> ListExtensionVersionsOutput { ListExtensionVersionsOutput(List.new(), None) }
+fn new_list_extension_versions_output() -> ListExtensionVersionsOutput { ListExtensionVersionsOutput(List.new(), None) }
 
-fn zero_ListExtensionVersionsOutput() -> ListExtensionVersionsOutput { ListExtensionVersionsOutput(List.new(), None) }
+private fn zero_ListExtensionVersionsOutput() -> ListExtensionVersionsOutput { ListExtensionVersionsOutput(List.new(), None) }
 
 /// A ListExtensionsInput with its required members, the others unset.
-pub fn new_list_extensions_input() -> ListExtensionsInput { ListExtensionsInput(None, None) }
+fn new_list_extensions_input() -> ListExtensionsInput { ListExtensionsInput(None, None) }
 
-fn zero_ListExtensionsInput() -> ListExtensionsInput { ListExtensionsInput(None, None) }
+private fn zero_ListExtensionsInput() -> ListExtensionsInput { ListExtensionsInput(None, None) }
 
 /// A ListExtensionsOutput with its required members, the others unset.
-pub fn new_list_extensions_output() -> ListExtensionsOutput { ListExtensionsOutput(List.new(), None) }
+fn new_list_extensions_output() -> ListExtensionsOutput { ListExtensionsOutput(List.new(), None) }
 
-fn zero_ListExtensionsOutput() -> ListExtensionsOutput { ListExtensionsOutput(List.new(), None) }
+private fn zero_ListExtensionsOutput() -> ListExtensionsOutput { ListExtensionsOutput(List.new(), None) }
 
 /// A ListProfileEntriesInput with its required members, the others unset.
-pub fn new_list_profile_entries_input(profile_identifier: String) -> ListProfileEntriesInput { ListProfileEntriesInput(profile_identifier, None, None) }
+fn new_list_profile_entries_input(profile_identifier: String) -> ListProfileEntriesInput { ListProfileEntriesInput(profile_identifier, None, None) }
 
-fn zero_ListProfileEntriesInput() -> ListProfileEntriesInput { ListProfileEntriesInput(String.from(""), None, None) }
+private fn zero_ListProfileEntriesInput() -> ListProfileEntriesInput { ListProfileEntriesInput(String.from(""), None, None) }
 
 /// A ProfileEntrySummary with its required members, the others unset.
-pub fn new_profile_entry_summary(id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> ProfileEntrySummary { ProfileEntrySummary(id, name, arn, profile_id, profile_name, extension_id, extension_display_name, None, None, None, created_at, updated_at) }
+fn new_profile_entry_summary(id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> ProfileEntrySummary { ProfileEntrySummary(id, name, arn, profile_id, profile_name, extension_id, extension_display_name, None, None, None, created_at, updated_at) }
 
-fn zero_ProfileEntrySummary() -> ProfileEntrySummary { ProfileEntrySummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0)) }
+private fn zero_ProfileEntrySummary() -> ProfileEntrySummary { ProfileEntrySummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0)) }
 
 /// A ListProfileEntriesOutput with its required members, the others unset.
-pub fn new_list_profile_entries_output() -> ListProfileEntriesOutput { ListProfileEntriesOutput(List.new(), None) }
+fn new_list_profile_entries_output() -> ListProfileEntriesOutput { ListProfileEntriesOutput(List.new(), None) }
 
-fn zero_ListProfileEntriesOutput() -> ListProfileEntriesOutput { ListProfileEntriesOutput(List.new(), None) }
+private fn zero_ListProfileEntriesOutput() -> ListProfileEntriesOutput { ListProfileEntriesOutput(List.new(), None) }
 
 /// A ListProfilesInput with its required members, the others unset.
-pub fn new_list_profiles_input() -> ListProfilesInput { ListProfilesInput(None, None, None) }
+fn new_list_profiles_input() -> ListProfilesInput { ListProfilesInput(None, None, None) }
 
-fn zero_ListProfilesInput() -> ListProfilesInput { ListProfilesInput(None, None, None) }
+private fn zero_ListProfilesInput() -> ListProfilesInput { ListProfilesInput(None, None, None) }
 
 /// A ProfileSummary with its required members, the others unset.
-pub fn new_profile_summary(id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp) -> ProfileSummary { ProfileSummary(id, name, arn, entry_count, created_at, updated_at) }
+fn new_profile_summary(id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp) -> ProfileSummary { ProfileSummary(id, name, arn, entry_count, created_at, updated_at) }
 
-fn zero_ProfileSummary() -> ProfileSummary { ProfileSummary(String.from(""), String.from(""), String.from(""), 0, time.unix(0), time.unix(0)) }
+private fn zero_ProfileSummary() -> ProfileSummary { ProfileSummary(String.from(""), String.from(""), String.from(""), 0, time.unix(0), time.unix(0)) }
 
 /// A ListProfilesOutput with its required members, the others unset.
-pub fn new_list_profiles_output() -> ListProfilesOutput { ListProfilesOutput(List.new(), None) }
+fn new_list_profiles_output() -> ListProfilesOutput { ListProfilesOutput(List.new(), None) }
 
-fn zero_ListProfilesOutput() -> ListProfilesOutput { ListProfilesOutput(List.new(), None) }
+private fn zero_ListProfilesOutput() -> ListProfilesOutput { ListProfilesOutput(List.new(), None) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
 
 /// A TagResourceOutput with its required members, the others unset.
-pub fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
+fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
 
-fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
+private fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UntagResourceOutput with its required members, the others unset.
-pub fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
+fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
 
-fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
+private fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
 
 /// A UpdateProfileInput with its required members, the others unset.
-pub fn new_update_profile_input(identifier: String) -> UpdateProfileInput { UpdateProfileInput(identifier, None, None, None) }
+fn new_update_profile_input(identifier: String) -> UpdateProfileInput { UpdateProfileInput(identifier, None, None, None) }
 
-fn zero_UpdateProfileInput() -> UpdateProfileInput { UpdateProfileInput(String.from(""), None, None, None) }
+private fn zero_UpdateProfileInput() -> UpdateProfileInput { UpdateProfileInput(String.from(""), None, None, None) }
 
 /// A UpdateProfileOutput with its required members, the others unset.
-pub fn new_update_profile_output(id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp) -> UpdateProfileOutput { UpdateProfileOutput(id, name, arn, entry_count, created_at, updated_at, None, None) }
+fn new_update_profile_output(id: String, name: String, arn: String, entry_count: i32, created_at: time.Timestamp, updated_at: time.Timestamp) -> UpdateProfileOutput { UpdateProfileOutput(id, name, arn, entry_count, created_at, updated_at, None, None) }
 
-fn zero_UpdateProfileOutput() -> UpdateProfileOutput { UpdateProfileOutput(String.from(""), String.from(""), String.from(""), 0, time.unix(0), time.unix(0), None, None) }
+private fn zero_UpdateProfileOutput() -> UpdateProfileOutput { UpdateProfileOutput(String.from(""), String.from(""), String.from(""), 0, time.unix(0), time.unix(0), None, None) }
 
 /// A UpdateProfileEntryInput with its required members, the others unset.
-pub fn new_update_profile_entry_input(identifier: String, profile_identifier: String) -> UpdateProfileEntryInput { UpdateProfileEntryInput(identifier, profile_identifier, None, None, None, None, None, None, None) }
+fn new_update_profile_entry_input(identifier: String, profile_identifier: String) -> UpdateProfileEntryInput { UpdateProfileEntryInput(identifier, profile_identifier, None, None, None, None, None, None, None) }
 
-fn zero_UpdateProfileEntryInput() -> UpdateProfileEntryInput { UpdateProfileEntryInput(String.from(""), String.from(""), None, None, None, None, None, None, None) }
+private fn zero_UpdateProfileEntryInput() -> UpdateProfileEntryInput { UpdateProfileEntryInput(String.from(""), String.from(""), None, None, None, None, None, None, None) }
 
 /// A UpdateProfileEntryOutput with its required members, the others unset.
-pub fn new_update_profile_entry_output(id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> UpdateProfileEntryOutput { UpdateProfileEntryOutput(id, name, arn, profile_id, profile_name, extension_id, extension_display_name, None, None, None, created_at, updated_at, None, None, None, None, None, None) }
+fn new_update_profile_entry_output(id: String, name: String, arn: String, profile_id: String, profile_name: String, extension_id: String, extension_display_name: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> UpdateProfileEntryOutput { UpdateProfileEntryOutput(id, name, arn, profile_id, profile_name, extension_id, extension_display_name, None, None, None, created_at, updated_at, None, None, None, None, None, None) }
 
-fn zero_UpdateProfileEntryOutput() -> UpdateProfileEntryOutput { UpdateProfileEntryOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0), None, None, None, None, None, None) }
+private fn zero_UpdateProfileEntryOutput() -> UpdateProfileEntryOutput { UpdateProfileEntryOutput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0), None, None, None, None, None, None) }
 
-fn js_RuntimeCredentials(inout w: json.Writer, v: RuntimeCredentials) {
+private fn js_RuntimeCredentials(inout w: json.Writer, v: RuntimeCredentials) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_RuntimeCredentials(d: json.Doc, id: u32) -> RuntimeCredentials {
+private fn jd_RuntimeCredentials(d: json.Doc, id: u32) -> RuntimeCredentials {
     RuntimeCredentials(
         false
     )
 }
 
-fn js_SecretKey(inout w: json.Writer, v: SecretKey) {
+private fn js_SecretKey(inout w: json.Writer, v: SecretKey) {
     w.begin_object()
     match v {
         SecretKey_literal(x) => {
@@ -483,7 +483,7 @@ fn js_SecretKey(inout w: json.Writer, v: SecretKey) {
     w.end_object()
 }
 
-fn jd_SecretKey(d: json.Doc, id: u32) -> SecretKey {
+private fn jd_SecretKey(d: json.Doc, id: u32) -> SecretKey {
     match codec.member(d, id, "literal") {
         Some(n) => return SecretKey_literal(codec.j_string(d, n))
         None => {}
@@ -501,7 +501,7 @@ fn jd_SecretKey(d: json.Doc, id: u32) -> SecretKey {
     SecretKey_Unknown(String.from(""))
 }
 
-fn js_ExtensionKey(inout w: json.Writer, v: ExtensionKey) {
+private fn js_ExtensionKey(inout w: json.Writer, v: ExtensionKey) {
     w.begin_object()
     match v.access_key_id {
         Some(x) => {
@@ -520,14 +520,14 @@ fn js_ExtensionKey(inout w: json.Writer, v: ExtensionKey) {
     w.end_object()
 }
 
-fn jd_ExtensionKey(d: json.Doc, id: u32) -> ExtensionKey {
+private fn jd_ExtensionKey(d: json.Doc, id: u32) -> ExtensionKey {
     ExtensionKey(
         match codec.member(d, id, "accessKeyId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "secretKey") { Some(n) => Some(jd_SecretKey(d, n)), None => None }
     )
 }
 
-fn js_Authentication(inout w: json.Writer, v: Authentication) {
+private fn js_Authentication(inout w: json.Writer, v: Authentication) {
     w.begin_object()
     match v {
         Authentication_none(x) => {
@@ -548,7 +548,7 @@ fn js_Authentication(inout w: json.Writer, v: Authentication) {
     w.end_object()
 }
 
-fn jd_Authentication(d: json.Doc, id: u32) -> Authentication {
+private fn jd_Authentication(d: json.Doc, id: u32) -> Authentication {
     match codec.member(d, id, "none") {
         Some(n) => return Authentication_none(codec.j_bool(d, n))
         None => {}
@@ -570,7 +570,7 @@ fn jd_Authentication(d: json.Doc, id: u32) -> Authentication {
     Authentication_Unknown(String.from(""))
 }
 
-fn js_HttpInterfaceDefaults(inout w: json.Writer, v: HttpInterfaceDefaults) {
+private fn js_HttpInterfaceDefaults(inout w: json.Writer, v: HttpInterfaceDefaults) {
     w.begin_object()
     match v.authentication {
         Some(x) => {
@@ -582,13 +582,13 @@ fn js_HttpInterfaceDefaults(inout w: json.Writer, v: HttpInterfaceDefaults) {
     w.end_object()
 }
 
-fn jd_HttpInterfaceDefaults(d: json.Doc, id: u32) -> HttpInterfaceDefaults {
+private fn jd_HttpInterfaceDefaults(d: json.Doc, id: u32) -> HttpInterfaceDefaults {
     HttpInterfaceDefaults(
         match codec.member(d, id, "authentication") { Some(n) => Some(jd_Authentication(d, n)), None => None }
     )
 }
 
-fn js_InterfaceDefaults(inout w: json.Writer, v: InterfaceDefaults) {
+private fn js_InterfaceDefaults(inout w: json.Writer, v: InterfaceDefaults) {
     w.begin_object()
     match v.http {
         Some(x) => {
@@ -600,13 +600,13 @@ fn js_InterfaceDefaults(inout w: json.Writer, v: InterfaceDefaults) {
     w.end_object()
 }
 
-fn jd_InterfaceDefaults(d: json.Doc, id: u32) -> InterfaceDefaults {
+private fn jd_InterfaceDefaults(d: json.Doc, id: u32) -> InterfaceDefaults {
     InterfaceDefaults(
         match codec.member(d, id, "http") { Some(n) => Some(jd_HttpInterfaceDefaults(d, n)), None => None }
     )
 }
 
-fn js_ExtensionDefaults(inout w: json.Writer, v: ExtensionDefaults) {
+private fn js_ExtensionDefaults(inout w: json.Writer, v: ExtensionDefaults) {
     w.begin_object()
     match v.execution_role {
         Some(x) => {
@@ -625,14 +625,14 @@ fn js_ExtensionDefaults(inout w: json.Writer, v: ExtensionDefaults) {
     w.end_object()
 }
 
-fn jd_ExtensionDefaults(d: json.Doc, id: u32) -> ExtensionDefaults {
+private fn jd_ExtensionDefaults(d: json.Doc, id: u32) -> ExtensionDefaults {
     ExtensionDefaults(
         match codec.member(d, id, "executionRole") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "interfaceDefaults") { Some(n) => Some(jd_InterfaceDefaults(d, n)), None => None }
     )
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -641,7 +641,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -653,7 +653,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateProfileInput(inout w: json.Writer, v: CreateProfileInput) {
+private fn js_CreateProfileInput(inout w: json.Writer, v: CreateProfileInput) {
     w.begin_object()
     match v.client_token {
         Some(x) => {
@@ -688,7 +688,7 @@ fn js_CreateProfileInput(inout w: json.Writer, v: CreateProfileInput) {
     w.end_object()
 }
 
-fn jd_CreateProfileOutput(d: json.Doc, id: u32) -> CreateProfileOutput {
+private fn jd_CreateProfileOutput(d: json.Doc, id: u32) -> CreateProfileOutput {
     CreateProfileOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -701,7 +701,7 @@ fn jd_CreateProfileOutput(d: json.Doc, id: u32) -> CreateProfileOutput {
     )
 }
 
-fn js_HttpInterfaceOptions(inout w: json.Writer, v: HttpInterfaceOptions) {
+private fn js_HttpInterfaceOptions(inout w: json.Writer, v: HttpInterfaceOptions) {
     w.begin_object()
     match v.authentication {
         Some(x) => {
@@ -720,14 +720,14 @@ fn js_HttpInterfaceOptions(inout w: json.Writer, v: HttpInterfaceOptions) {
     w.end_object()
 }
 
-fn jd_HttpInterfaceOptions(d: json.Doc, id: u32) -> HttpInterfaceOptions {
+private fn jd_HttpInterfaceOptions(d: json.Doc, id: u32) -> HttpInterfaceOptions {
     HttpInterfaceOptions(
         match codec.member(d, id, "authentication") { Some(n) => Some(jd_Authentication(d, n)), None => None },
         match codec.member(d, id, "basePath") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_InterfaceOptions(inout w: json.Writer, v: InterfaceOptions) {
+private fn js_InterfaceOptions(inout w: json.Writer, v: InterfaceOptions) {
     w.begin_object()
     match v {
         InterfaceOptions_http(x) => {
@@ -739,7 +739,7 @@ fn js_InterfaceOptions(inout w: json.Writer, v: InterfaceOptions) {
     w.end_object()
 }
 
-fn jd_InterfaceOptions(d: json.Doc, id: u32) -> InterfaceOptions {
+private fn jd_InterfaceOptions(d: json.Doc, id: u32) -> InterfaceOptions {
     match codec.member(d, id, "http") {
         Some(n) => return InterfaceOptions_http(jd_HttpInterfaceOptions(d, n))
         None => {}
@@ -753,7 +753,7 @@ fn jd_InterfaceOptions(d: json.Doc, id: u32) -> InterfaceOptions {
     InterfaceOptions_Unknown(String.from(""))
 }
 
-fn js_CInterfaceOptionsMap(inout w: json.Writer, v: Map[String, InterfaceOptions]) {
+private fn js_CInterfaceOptionsMap(inout w: json.Writer, v: Map[String, InterfaceOptions]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -762,7 +762,7 @@ fn js_CInterfaceOptionsMap(inout w: json.Writer, v: Map[String, InterfaceOptions
     w.end_object()
 }
 
-fn jd_CInterfaceOptionsMap(d: json.Doc, id: u32) -> Map[String, InterfaceOptions] {
+private fn jd_CInterfaceOptionsMap(d: json.Doc, id: u32) -> Map[String, InterfaceOptions] {
     let mut out: Map[String, InterfaceOptions] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -774,7 +774,7 @@ fn jd_CInterfaceOptionsMap(d: json.Doc, id: u32) -> Map[String, InterfaceOptions
     out
 }
 
-fn js_VersionPolicy(inout w: json.Writer, v: VersionPolicy) {
+private fn js_VersionPolicy(inout w: json.Writer, v: VersionPolicy) {
     w.begin_object()
     match v.update_strategy {
         Some(x) => {
@@ -793,14 +793,14 @@ fn js_VersionPolicy(inout w: json.Writer, v: VersionPolicy) {
     w.end_object()
 }
 
-fn jd_VersionPolicy(d: json.Doc, id: u32) -> VersionPolicy {
+private fn jd_VersionPolicy(d: json.Doc, id: u32) -> VersionPolicy {
     VersionPolicy(
         match codec.member(d, id, "updateStrategy") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "versionSelector") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CCapabilityPathList(inout w: json.Writer, v: List[String]) {
+private fn js_CCapabilityPathList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -808,7 +808,7 @@ fn js_CCapabilityPathList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CreateProfileEntryInput(inout w: json.Writer, v: CreateProfileEntryInput) {
+private fn js_CreateProfileEntryInput(inout w: json.Writer, v: CreateProfileEntryInput) {
     w.begin_object()
     match v.client_token {
         Some(x) => {
@@ -878,7 +878,7 @@ fn js_CreateProfileEntryInput(inout w: json.Writer, v: CreateProfileEntryInput) 
     w.end_object()
 }
 
-fn jd_CPathList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPathList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -887,7 +887,7 @@ fn jd_CPathList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_FileSystemCapability(d: json.Doc, id: u32) -> FileSystemCapability {
+private fn jd_FileSystemCapability(d: json.Doc, id: u32) -> FileSystemCapability {
     FileSystemCapability(
         match codec.member(d, id, "directory") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "paths") { Some(n) => Some(jd_CPathList(d, n)), None => None },
@@ -896,7 +896,7 @@ fn jd_FileSystemCapability(d: json.Doc, id: u32) -> FileSystemCapability {
     )
 }
 
-fn jd_COperationList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_COperationList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -905,7 +905,7 @@ fn jd_COperationList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CMapServiceToOperationList(d: json.Doc, id: u32) -> Map[String, List[String]] {
+private fn jd_CMapServiceToOperationList(d: json.Doc, id: u32) -> Map[String, List[String]] {
     let mut out: Map[String, List[String]] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -917,13 +917,13 @@ fn jd_CMapServiceToOperationList(d: json.Doc, id: u32) -> Map[String, List[Strin
     out
 }
 
-fn jd_AwsServiceCapability(d: json.Doc, id: u32) -> AwsServiceCapability {
+private fn jd_AwsServiceCapability(d: json.Doc, id: u32) -> AwsServiceCapability {
     AwsServiceCapability(
         match codec.member(d, id, "services") { Some(n) => jd_CMapServiceToOperationList(d, n), None => Map.deterministic() }
     )
 }
 
-fn jd_CArgList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CArgList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -932,7 +932,7 @@ fn jd_CArgList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_ExecCapability(d: json.Doc, id: u32) -> ExecCapability {
+private fn jd_ExecCapability(d: json.Doc, id: u32) -> ExecCapability {
     ExecCapability(
         match codec.member(d, id, "command") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "args") { Some(n) => Some(jd_CArgList(d, n)), None => None },
@@ -940,7 +940,7 @@ fn jd_ExecCapability(d: json.Doc, id: u32) -> ExecCapability {
     )
 }
 
-fn jd_CapabilityDefinition(d: json.Doc, id: u32) -> CapabilityDefinition {
+private fn jd_CapabilityDefinition(d: json.Doc, id: u32) -> CapabilityDefinition {
     match codec.member(d, id, "filesystem") {
         Some(n) => return CapabilityDefinition_filesystem(jd_FileSystemCapability(d, n))
         None => {}
@@ -962,7 +962,7 @@ fn jd_CapabilityDefinition(d: json.Doc, id: u32) -> CapabilityDefinition {
     CapabilityDefinition_Unknown(String.from(""))
 }
 
-fn jd_CApprovedCapabilities(d: json.Doc, id: u32) -> Map[String, CapabilityDefinition] {
+private fn jd_CApprovedCapabilities(d: json.Doc, id: u32) -> Map[String, CapabilityDefinition] {
     let mut out: Map[String, CapabilityDefinition] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -974,7 +974,7 @@ fn jd_CApprovedCapabilities(d: json.Doc, id: u32) -> Map[String, CapabilityDefin
     out
 }
 
-fn jd_CreateProfileEntryOutput(d: json.Doc, id: u32) -> CreateProfileEntryOutput {
+private fn jd_CreateProfileEntryOutput(d: json.Doc, id: u32) -> CreateProfileEntryOutput {
     CreateProfileEntryOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -997,22 +997,22 @@ fn jd_CreateProfileEntryOutput(d: json.Doc, id: u32) -> CreateProfileEntryOutput
     )
 }
 
-fn js_DeleteProfileInput(inout w: json.Writer, v: DeleteProfileInput) {
+private fn js_DeleteProfileInput(inout w: json.Writer, v: DeleteProfileInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteProfileEntryInput(inout w: json.Writer, v: DeleteProfileEntryInput) {
+private fn js_DeleteProfileEntryInput(inout w: json.Writer, v: DeleteProfileEntryInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_GetExtensionInput(inout w: json.Writer, v: GetExtensionInput) {
+private fn js_GetExtensionInput(inout w: json.Writer, v: GetExtensionInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CStringEnumList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CStringEnumList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1021,7 +1021,7 @@ fn jd_CStringEnumList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_StringSetting(d: json.Doc, id: u32) -> StringSetting {
+private fn jd_StringSetting(d: json.Doc, id: u32) -> StringSetting {
     StringSetting(
         match codec.member(d, id, "default") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "format") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1032,7 +1032,7 @@ fn jd_StringSetting(d: json.Doc, id: u32) -> StringSetting {
     )
 }
 
-fn jd_IntegerSetting(d: json.Doc, id: u32) -> IntegerSetting {
+private fn jd_IntegerSetting(d: json.Doc, id: u32) -> IntegerSetting {
     IntegerSetting(
         match codec.member(d, id, "default") { Some(n) => Some(codec.j_i64(d, n)), None => None },
         match codec.member(d, id, "min") { Some(n) => Some(codec.j_i64(d, n)), None => None },
@@ -1040,7 +1040,7 @@ fn jd_IntegerSetting(d: json.Doc, id: u32) -> IntegerSetting {
     )
 }
 
-fn jd_FloatSetting(d: json.Doc, id: u32) -> FloatSetting {
+private fn jd_FloatSetting(d: json.Doc, id: u32) -> FloatSetting {
     FloatSetting(
         match codec.member(d, id, "default") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "min") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -1048,13 +1048,13 @@ fn jd_FloatSetting(d: json.Doc, id: u32) -> FloatSetting {
     )
 }
 
-fn jd_BooleanSetting(d: json.Doc, id: u32) -> BooleanSetting {
+private fn jd_BooleanSetting(d: json.Doc, id: u32) -> BooleanSetting {
     BooleanSetting(
         match codec.member(d, id, "default") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn jd_ArraySetting(d: json.Doc, id: u32) -> ArraySetting {
+private fn jd_ArraySetting(d: json.Doc, id: u32) -> ArraySetting {
     ArraySetting(
         match codec.member(d, id, "minLength") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "maxLength") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1062,7 +1062,7 @@ fn jd_ArraySetting(d: json.Doc, id: u32) -> ArraySetting {
     )
 }
 
-fn jd_Capability(d: json.Doc, id: u32) -> Capability {
+private fn jd_Capability(d: json.Doc, id: u32) -> Capability {
     Capability(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "purpose") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1071,7 +1071,7 @@ fn jd_Capability(d: json.Doc, id: u32) -> Capability {
     )
 }
 
-fn jd_CCapabilityList(d: json.Doc, id: u32) -> List[Capability] {
+private fn jd_CCapabilityList(d: json.Doc, id: u32) -> List[Capability] {
     let mut out: List[Capability] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1080,14 +1080,14 @@ fn jd_CCapabilityList(d: json.Doc, id: u32) -> List[Capability] {
     out
 }
 
-fn jd_GroupSetting(d: json.Doc, id: u32) -> GroupSetting {
+private fn jd_GroupSetting(d: json.Doc, id: u32) -> GroupSetting {
     GroupSetting(
         match codec.member(d, id, "settings") { Some(n) => jd_CSettingList(d, n), None => List.new() },
         match codec.member(d, id, "capabilities") { Some(n) => Some(jd_CCapabilityList(d, n)), None => None }
     )
 }
 
-fn jd_SettingDefinition(d: json.Doc, id: u32) -> SettingDefinition {
+private fn jd_SettingDefinition(d: json.Doc, id: u32) -> SettingDefinition {
     match codec.member(d, id, "string") {
         Some(n) => return SettingDefinition_string(jd_StringSetting(d, n))
         None => {}
@@ -1121,7 +1121,7 @@ fn jd_SettingDefinition(d: json.Doc, id: u32) -> SettingDefinition {
     SettingDefinition_Unknown(String.from(""))
 }
 
-fn jd_Setting(d: json.Doc, id: u32) -> Setting {
+private fn jd_Setting(d: json.Doc, id: u32) -> Setting {
     Setting(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "displayName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1132,7 +1132,7 @@ fn jd_Setting(d: json.Doc, id: u32) -> Setting {
     )
 }
 
-fn jd_CSettingList(d: json.Doc, id: u32) -> List[Setting] {
+private fn jd_CSettingList(d: json.Doc, id: u32) -> List[Setting] {
     let mut out: List[Setting] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1141,13 +1141,13 @@ fn jd_CSettingList(d: json.Doc, id: u32) -> List[Setting] {
     out
 }
 
-fn jd_Interface(d: json.Doc, id: u32) -> Interface {
+private fn jd_Interface(d: json.Doc, id: u32) -> Interface {
     Interface(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CInterfaceList(d: json.Doc, id: u32) -> List[Interface] {
+private fn jd_CInterfaceList(d: json.Doc, id: u32) -> List[Interface] {
     let mut out: List[Interface] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1156,7 +1156,7 @@ fn jd_CInterfaceList(d: json.Doc, id: u32) -> List[Interface] {
     out
 }
 
-fn jd_ExtensionConfiguration(d: json.Doc, id: u32) -> ExtensionConfiguration {
+private fn jd_ExtensionConfiguration(d: json.Doc, id: u32) -> ExtensionConfiguration {
     ExtensionConfiguration(
         match codec.member(d, id, "settings") { Some(n) => Some(jd_CSettingList(d, n)), None => None },
         match codec.member(d, id, "capabilities") { Some(n) => Some(jd_CCapabilityList(d, n)), None => None },
@@ -1164,7 +1164,7 @@ fn jd_ExtensionConfiguration(d: json.Doc, id: u32) -> ExtensionConfiguration {
     )
 }
 
-fn jd_GetExtensionOutput(d: json.Doc, id: u32) -> GetExtensionOutput {
+private fn jd_GetExtensionOutput(d: json.Doc, id: u32) -> GetExtensionOutput {
     GetExtensionOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "displayName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1179,12 +1179,12 @@ fn jd_GetExtensionOutput(d: json.Doc, id: u32) -> GetExtensionOutput {
     )
 }
 
-fn js_GetProfileInput(inout w: json.Writer, v: GetProfileInput) {
+private fn js_GetProfileInput(inout w: json.Writer, v: GetProfileInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetProfileOutput(d: json.Doc, id: u32) -> GetProfileOutput {
+private fn jd_GetProfileOutput(d: json.Doc, id: u32) -> GetProfileOutput {
     GetProfileOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1197,12 +1197,12 @@ fn jd_GetProfileOutput(d: json.Doc, id: u32) -> GetProfileOutput {
     )
 }
 
-fn js_GetProfileEntryInput(inout w: json.Writer, v: GetProfileEntryInput) {
+private fn js_GetProfileEntryInput(inout w: json.Writer, v: GetProfileEntryInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetProfileEntryOutput(d: json.Doc, id: u32) -> GetProfileEntryOutput {
+private fn jd_GetProfileEntryOutput(d: json.Doc, id: u32) -> GetProfileEntryOutput {
     GetProfileEntryOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1225,12 +1225,12 @@ fn jd_GetProfileEntryOutput(d: json.Doc, id: u32) -> GetProfileEntryOutput {
     )
 }
 
-fn js_ListExtensionVersionsInput(inout w: json.Writer, v: ListExtensionVersionsInput) {
+private fn js_ListExtensionVersionsInput(inout w: json.Writer, v: ListExtensionVersionsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ExtensionSummary(d: json.Doc, id: u32) -> ExtensionSummary {
+private fn jd_ExtensionSummary(d: json.Doc, id: u32) -> ExtensionSummary {
     ExtensionSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "displayName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1243,7 +1243,7 @@ fn jd_ExtensionSummary(d: json.Doc, id: u32) -> ExtensionSummary {
     )
 }
 
-fn jd_CExtensionSummaries(d: json.Doc, id: u32) -> List[ExtensionSummary] {
+private fn jd_CExtensionSummaries(d: json.Doc, id: u32) -> List[ExtensionSummary] {
     let mut out: List[ExtensionSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1252,31 +1252,31 @@ fn jd_CExtensionSummaries(d: json.Doc, id: u32) -> List[ExtensionSummary] {
     out
 }
 
-fn jd_ListExtensionVersionsOutput(d: json.Doc, id: u32) -> ListExtensionVersionsOutput {
+private fn jd_ListExtensionVersionsOutput(d: json.Doc, id: u32) -> ListExtensionVersionsOutput {
     ListExtensionVersionsOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CExtensionSummaries(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListExtensionsInput(inout w: json.Writer, v: ListExtensionsInput) {
+private fn js_ListExtensionsInput(inout w: json.Writer, v: ListExtensionsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListExtensionsOutput(d: json.Doc, id: u32) -> ListExtensionsOutput {
+private fn jd_ListExtensionsOutput(d: json.Doc, id: u32) -> ListExtensionsOutput {
     ListExtensionsOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CExtensionSummaries(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListProfileEntriesInput(inout w: json.Writer, v: ListProfileEntriesInput) {
+private fn js_ListProfileEntriesInput(inout w: json.Writer, v: ListProfileEntriesInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ProfileEntrySummary(d: json.Doc, id: u32) -> ProfileEntrySummary {
+private fn jd_ProfileEntrySummary(d: json.Doc, id: u32) -> ProfileEntrySummary {
     ProfileEntrySummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1293,7 +1293,7 @@ fn jd_ProfileEntrySummary(d: json.Doc, id: u32) -> ProfileEntrySummary {
     )
 }
 
-fn jd_CProfileEntrySummaries(d: json.Doc, id: u32) -> List[ProfileEntrySummary] {
+private fn jd_CProfileEntrySummaries(d: json.Doc, id: u32) -> List[ProfileEntrySummary] {
     let mut out: List[ProfileEntrySummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1302,19 +1302,19 @@ fn jd_CProfileEntrySummaries(d: json.Doc, id: u32) -> List[ProfileEntrySummary] 
     out
 }
 
-fn jd_ListProfileEntriesOutput(d: json.Doc, id: u32) -> ListProfileEntriesOutput {
+private fn jd_ListProfileEntriesOutput(d: json.Doc, id: u32) -> ListProfileEntriesOutput {
     ListProfileEntriesOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CProfileEntrySummaries(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListProfilesInput(inout w: json.Writer, v: ListProfilesInput) {
+private fn js_ListProfilesInput(inout w: json.Writer, v: ListProfilesInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ProfileSummary(d: json.Doc, id: u32) -> ProfileSummary {
+private fn jd_ProfileSummary(d: json.Doc, id: u32) -> ProfileSummary {
     ProfileSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1325,7 +1325,7 @@ fn jd_ProfileSummary(d: json.Doc, id: u32) -> ProfileSummary {
     )
 }
 
-fn jd_CProfileSummaries(d: json.Doc, id: u32) -> List[ProfileSummary] {
+private fn jd_CProfileSummaries(d: json.Doc, id: u32) -> List[ProfileSummary] {
     let mut out: List[ProfileSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1334,38 +1334,38 @@ fn jd_CProfileSummaries(d: json.Doc, id: u32) -> List[ProfileSummary] {
     out
 }
 
-fn jd_ListProfilesOutput(d: json.Doc, id: u32) -> ListProfilesOutput {
+private fn jd_ListProfilesOutput(d: json.Doc, id: u32) -> ListProfilesOutput {
     ListProfilesOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CProfileSummaries(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
+private fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
     TagResourceOutput(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1373,18 +1373,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
+private fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
     UntagResourceOutput(
         false
     )
 }
 
-fn js_UpdateProfileInput(inout w: json.Writer, v: UpdateProfileInput) {
+private fn js_UpdateProfileInput(inout w: json.Writer, v: UpdateProfileInput) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1410,7 +1410,7 @@ fn js_UpdateProfileInput(inout w: json.Writer, v: UpdateProfileInput) {
     w.end_object()
 }
 
-fn jd_UpdateProfileOutput(d: json.Doc, id: u32) -> UpdateProfileOutput {
+private fn jd_UpdateProfileOutput(d: json.Doc, id: u32) -> UpdateProfileOutput {
     UpdateProfileOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1423,7 +1423,7 @@ fn jd_UpdateProfileOutput(d: json.Doc, id: u32) -> UpdateProfileOutput {
     )
 }
 
-fn js_UpdateProfileEntryInput(inout w: json.Writer, v: UpdateProfileEntryInput) {
+private fn js_UpdateProfileEntryInput(inout w: json.Writer, v: UpdateProfileEntryInput) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1477,7 +1477,7 @@ fn js_UpdateProfileEntryInput(inout w: json.Writer, v: UpdateProfileEntryInput) 
     w.end_object()
 }
 
-fn jd_UpdateProfileEntryOutput(d: json.Doc, id: u32) -> UpdateProfileEntryOutput {
+private fn jd_UpdateProfileEntryOutput(d: json.Doc, id: u32) -> UpdateProfileEntryOutput {
     UpdateProfileEntryOutput(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1501,7 +1501,7 @@ fn jd_UpdateProfileEntryOutput(d: json.Doc, id: u32) -> UpdateProfileEntryOutput
 }
 
 /// Creates a new profile.
-pub fn create_profile(c: Client, input: CreateProfileInput) -> Result[CreateProfileOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_profile(c: Client, input: CreateProfileInput) -> Result[CreateProfileOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateProfile")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1523,7 +1523,7 @@ pub fn create_profile(c: Client, input: CreateProfileInput) -> Result[CreateProf
 }
 
 /// Creates a profile entry that binds an extension to a profile.
-pub fn create_profile_entry(c: Client, input: CreateProfileEntryInput) -> Result[CreateProfileEntryOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_profile_entry(c: Client, input: CreateProfileEntryInput) -> Result[CreateProfileEntryOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateProfileEntry")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1547,7 +1547,7 @@ pub fn create_profile_entry(c: Client, input: CreateProfileEntryInput) -> Result
 }
 
 /// Deletes a profile and its profile entries.
-pub fn delete_profile(c: Client, input: DeleteProfileInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_profile(c: Client, input: DeleteProfileInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteProfile")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1560,7 +1560,7 @@ pub fn delete_profile(c: Client, input: DeleteProfileInput) -> Result[(), client
 }
 
 /// Removes a profile entry, unbinding the extension from the profile.
-pub fn delete_profile_entry(c: Client, input: DeleteProfileEntryInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_profile_entry(c: Client, input: DeleteProfileEntryInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteProfileEntry")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1575,7 +1575,7 @@ pub fn delete_profile_entry(c: Client, input: DeleteProfileEntryInput) -> Result
 }
 
 /// Retrieves a released extension by its id.
-pub fn get_extension(c: Client, input: GetExtensionInput) -> Result[GetExtensionOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_extension(c: Client, input: GetExtensionInput) -> Result[GetExtensionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetExtension")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1596,7 +1596,7 @@ pub fn get_extension(c: Client, input: GetExtensionInput) -> Result[GetExtension
 }
 
 /// Retrieves a profile by its identifier (id or name).
-pub fn get_profile(c: Client, input: GetProfileInput) -> Result[GetProfileOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_profile(c: Client, input: GetProfileInput) -> Result[GetProfileOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetProfile")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1613,7 +1613,7 @@ pub fn get_profile(c: Client, input: GetProfileInput) -> Result[GetProfileOutput
 }
 
 /// Retrieves a profile entry by its profile identifier and entry identifier.
-pub fn get_profile_entry(c: Client, input: GetProfileEntryInput) -> Result[GetProfileEntryOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_profile_entry(c: Client, input: GetProfileEntryInput) -> Result[GetProfileEntryOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetProfileEntry")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1632,7 +1632,7 @@ pub fn get_profile_entry(c: Client, input: GetProfileEntryInput) -> Result[GetPr
 }
 
 /// Lists the released versions of an extension, newest first, optionally filtered by a version selector.
-pub fn list_extension_versions(c: Client, input: ListExtensionVersionsInput) -> Result[ListExtensionVersionsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_extension_versions(c: Client, input: ListExtensionVersionsInput) -> Result[ListExtensionVersionsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListExtensionVersions")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1662,7 +1662,7 @@ pub fn list_extension_versions(c: Client, input: ListExtensionVersionsInput) -> 
 }
 
 /// Every page of `list_extension_versions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_extension_versions_pages(c: Client, input: ListExtensionVersionsInput, max_pages: usize) -> Result[List[ListExtensionVersionsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_extension_versions_pages(c: Client, input: ListExtensionVersionsInput, max_pages: usize) -> Result[List[ListExtensionVersionsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListExtensionVersionsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1685,7 +1685,7 @@ pub fn list_extension_versions_pages(c: Client, input: ListExtensionVersionsInpu
 }
 
 /// Lists released extensions.
-pub fn list_extensions(c: Client, input: ListExtensionsInput) -> Result[ListExtensionsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_extensions(c: Client, input: ListExtensionsInput) -> Result[ListExtensionsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListExtensions")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1709,7 +1709,7 @@ pub fn list_extensions(c: Client, input: ListExtensionsInput) -> Result[ListExte
 }
 
 /// Every page of `list_extensions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_extensions_pages(c: Client, input: ListExtensionsInput, max_pages: usize) -> Result[List[ListExtensionsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_extensions_pages(c: Client, input: ListExtensionsInput, max_pages: usize) -> Result[List[ListExtensionsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListExtensionsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1732,7 +1732,7 @@ pub fn list_extensions_pages(c: Client, input: ListExtensionsInput, max_pages: u
 }
 
 /// Lists profile entries for a given profile.
-pub fn list_profile_entries(c: Client, input: ListProfileEntriesInput) -> Result[ListProfileEntriesOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_profile_entries(c: Client, input: ListProfileEntriesInput) -> Result[ListProfileEntriesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListProfileEntries")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1758,7 +1758,7 @@ pub fn list_profile_entries(c: Client, input: ListProfileEntriesInput) -> Result
 }
 
 /// Every page of `list_profile_entries`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_profile_entries_pages(c: Client, input: ListProfileEntriesInput, max_pages: usize) -> Result[List[ListProfileEntriesOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_profile_entries_pages(c: Client, input: ListProfileEntriesInput, max_pages: usize) -> Result[List[ListProfileEntriesOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListProfileEntriesOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1781,7 +1781,7 @@ pub fn list_profile_entries_pages(c: Client, input: ListProfileEntriesInput, max
 }
 
 /// Lists profiles in the account, optionally filtered by name.
-pub fn list_profiles(c: Client, input: ListProfilesInput) -> Result[ListProfilesOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_profiles(c: Client, input: ListProfilesInput) -> Result[ListProfilesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListProfiles")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1809,7 +1809,7 @@ pub fn list_profiles(c: Client, input: ListProfilesInput) -> Result[ListProfiles
 }
 
 /// Every page of `list_profiles`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_profiles_pages(c: Client, input: ListProfilesInput, max_pages: usize) -> Result[List[ListProfilesOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_profiles_pages(c: Client, input: ListProfilesInput, max_pages: usize) -> Result[List[ListProfilesOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListProfilesOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1832,7 +1832,7 @@ pub fn list_profiles_pages(c: Client, input: ListProfilesInput, max_pages: usize
 }
 
 /// Lists the tags on a profile or profile entry.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1849,7 +1849,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Adds tags to a profile or profile entry.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1866,7 +1866,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOut
 }
 
 /// Removes tags from a profile or profile entry.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1882,7 +1882,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResou
 }
 
 /// Updates a profile's mutable properties.
-pub fn update_profile(c: Client, input: UpdateProfileInput) -> Result[UpdateProfileOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_profile(c: Client, input: UpdateProfileInput) -> Result[UpdateProfileOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateProfile")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1903,7 +1903,7 @@ pub fn update_profile(c: Client, input: UpdateProfileInput) -> Result[UpdateProf
 }
 
 /// Updates a profile entry's configuration.
-pub fn update_profile_entry(c: Client, input: UpdateProfileEntryInput) -> Result[UpdateProfileEntryOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_profile_entry(c: Client, input: UpdateProfileEntryInput) -> Result[UpdateProfileEntryOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateProfileEntry")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1925,4 +1925,4 @@ pub fn update_profile_entry(c: Client, input: UpdateProfileEntryInput) -> Result
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://cloudextensions-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cloudextensions.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://cloudextensions-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cloudextensions.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

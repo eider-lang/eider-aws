@@ -10,9 +10,9 @@ import std.sort
 import smithy.client
 
 /// A message attribute (or system attribute) as the checksum reads it.
-pub type Attribute = { name: String, data_type: String, string_value: Option[String], binary_value: Option[List[u8]], string_list: List[String], binary_list: List[List[u8]] }
+type Attribute = { name: String, data_type: String, string_value: Option[String], binary_value: Option[List[u8]], string_list: List[String], binary_list: List[List[u8]] }
 
-fn table() -> List[u32] {
+private fn table() -> List[u32] {
     List[
         0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501,
         0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821,
@@ -25,10 +25,10 @@ fn table() -> List[u32] {
     ]
 }
 
-fn shifts() -> List[u32] { List[7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21] }
+private fn shifts() -> List[u32] { List[7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21] }
 
 /// The MD5 (RFC 1321) of `data`: 16 bytes.
-pub fn md5(data: List[u8]) -> List[u8] {
+fn md5(data: List[u8]) -> List[u8] {
     let k = table()
     let r = shifts()
     // the message, a 1 bit, zeros to 56 modulo 64, and its length in bits
@@ -90,9 +90,9 @@ pub fn md5(data: List[u8]) -> List[u8] {
 }
 
 /// The checksum of a message body, in hexadecimal.
-pub fn body(text: String) -> String { encoding.hex(md5(text.bytes())) }
+fn body(text: String) -> String { encoding.hex(md5(text.bytes())) }
 
-fn field(inout o: List[u8], b: List[u8]) {
+private fn field(inout o: List[u8], b: List[u8]) {
     encoding.push_u32_be(inout o, b.len() as u32)
     for x in b { o.push(x) }
 }
@@ -100,7 +100,7 @@ fn field(inout o: List[u8], b: List[u8]) {
 /// The checksum of message attributes, in hexadecimal (SQS Developer Guide, "Calculating the
 /// MD5 message digest for message attributes"): by name, each one's name, type and value with
 /// their lengths, and a byte for the kind of value.
-pub fn attributes(attrs: List[Attribute]) -> String {
+fn attributes(attrs: List[Attribute]) -> String {
     let mut o: List[u8] = List.new()
     for a in sort.sort_by(attrs, |x: Attribute, y: Attribute| -> Ordering x.name.compare(y.name)) {
         field(inout o, a.name.bytes())
@@ -130,14 +130,14 @@ pub fn attributes(attrs: List[Attribute]) -> String {
     encoding.hex(md5(o))
 }
 
-fn compare(inout bad: List[String], what: str, id: String, theirs: String, ours: String) {
+private fn compare(inout bad: List[String], what: str, id: String, theirs: String, ours: String) {
     if theirs == ours { return }
     bad.push("the {what} of message {id}: SQS says {theirs}, computed {ours}")
 }
 
 /// Notes in `bad` when `theirs`, the checksum SQS returned, isn't `text`'s. An answer without
 /// a checksum has nothing to compare.
-pub fn check_body(inout bad: List[String], id: String, text: String, theirs: Option[String]) {
+fn check_body(inout bad: List[String], id: String, text: String, theirs: Option[String]) {
     match theirs {
         Some(t) => compare(inout bad, "body", id, t, body(text))
         None => {}
@@ -145,7 +145,7 @@ pub fn check_body(inout bad: List[String], id: String, text: String, theirs: Opt
 }
 
 /// As `check_body`, for attributes; `what` names them.
-pub fn check_attributes(inout bad: List[String], what: str, id: String, attrs: List[Attribute], theirs: Option[String]) {
+fn check_attributes(inout bad: List[String], what: str, id: String, attrs: List[Attribute], theirs: Option[String]) {
     if attrs.len() == 0 { return }
     match theirs {
         Some(t) => compare(inout bad, what, id, t, attributes(attrs))
@@ -154,7 +154,7 @@ pub fn check_attributes(inout bad: List[String], what: str, id: String, attrs: L
 }
 
 /// The call's error when a check failed: every message that did not match.
-pub fn result(bad: List[String]) -> Result[(), client.Error] {
+fn result(bad: List[String]) -> Result[(), client.Error] {
     if bad.len() == 0 { return Ok(()) }
     let mut m = String.from("MD5 mismatch in ")
     for i in (0 as usize)..bad.len() {

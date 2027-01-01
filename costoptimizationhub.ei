@@ -15,687 +15,687 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Cost Optimization Hub client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Cost Optimization Hub"), String.from("cost-optimization-hub"), client.AwsJson1_0, String.from("2022-07-26"), rules, String.from("CostOptimizationHubService"), false)))
 }
 
-pub type GetPreferencesRequest = { unused_: bool }
+type GetPreferencesRequest = { unused_: bool }
 
 /// The preferred configuration for Reserved Instances and Savings Plans commitment-based discounts, consisting of a payment option and a commitment duration.
-pub type PreferredCommitment = { term: Option[String], payment_option: Option[String] }
+type PreferredCommitment = { term: Option[String], payment_option: Option[String] }
 
-pub type GetPreferencesResponse = { savings_estimation_mode: Option[String], member_account_discount_visibility: Option[String], preferred_commitment: Option[PreferredCommitment] }
+type GetPreferencesResponse = { savings_estimation_mode: Option[String], member_account_discount_visibility: Option[String], preferred_commitment: Option[PreferredCommitment] }
 
-pub type GetRecommendationRequest = { recommendation_id: String }
+type GetRecommendationRequest = { recommendation_id: String }
 
 /// Describes the performance configuration for compute services such as Amazon EC2, Lambda, and ECS.
-pub type ComputeConfiguration = { v_cpu: Option[f64], memory_size_in_mb: Option[i32], architecture: Option[String], platform: Option[String] }
+type ComputeConfiguration = { v_cpu: Option[f64], memory_size_in_mb: Option[i32], architecture: Option[String], platform: Option[String] }
 
 /// The Lambda function configuration used for recommendations.
-pub type LambdaFunctionConfiguration = { compute: Option[ComputeConfiguration] }
+type LambdaFunctionConfiguration = { compute: Option[ComputeConfiguration] }
 
 /// Details about the usage.
-pub type Usage = { usage_type: Option[String], usage_amount: Option[f64], operation: Option[String], product_code: Option[String], unit: Option[String] }
+type Usage = { usage_type: Option[String], usage_amount: Option[f64], operation: Option[String], product_code: Option[String], unit: Option[String] }
 
 /// Estimated discount details of the current and recommended resource configuration for a recommendation.
-pub type EstimatedDiscounts = { savings_plans_discount: Option[f64], reserved_instances_discount: Option[f64], other_discount: Option[f64] }
+type EstimatedDiscounts = { savings_plans_discount: Option[f64], reserved_instances_discount: Option[f64], other_discount: Option[f64] }
 
 /// Contains pricing information about the specified resource.
-pub type ResourcePricing = { estimated_cost_before_discounts: Option[f64], estimated_net_unused_amortized_commitments: Option[f64], estimated_discounts: Option[EstimatedDiscounts], estimated_cost_after_discounts: Option[f64] }
+type ResourcePricing = { estimated_cost_before_discounts: Option[f64], estimated_net_unused_amortized_commitments: Option[f64], estimated_discounts: Option[EstimatedDiscounts], estimated_cost_after_discounts: Option[f64] }
 
 /// Cost impact of the resource recommendation.
-pub type ResourceCostCalculation = { usages: Option[List[Usage]], pricing: Option[ResourcePricing] }
+type ResourceCostCalculation = { usages: Option[List[Usage]], pricing: Option[ResourcePricing] }
 
 /// The Lambda function recommendation details.
-pub type LambdaFunction = { configuration: Option[LambdaFunctionConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type LambdaFunction = { configuration: Option[LambdaFunctionConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The ECS service configuration used for recommendations.
-pub type EcsServiceConfiguration = { compute: Option[ComputeConfiguration] }
+type EcsServiceConfiguration = { compute: Option[ComputeConfiguration] }
 
 /// The ECS service recommendation details.
-pub type EcsService = { configuration: Option[EcsServiceConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type EcsService = { configuration: Option[EcsServiceConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The instance configuration used for recommendations.
-pub type InstanceConfiguration = { type_: Option[String] }
+type InstanceConfiguration = { type_: Option[String] }
 
 /// The EC2 instance configuration used for recommendations.
-pub type Ec2InstanceConfiguration = { instance: Option[InstanceConfiguration] }
+type Ec2InstanceConfiguration = { instance: Option[InstanceConfiguration] }
 
 /// Describes the EC2 instance configuration of the current and recommended resource configuration for a recommendation.
-pub type Ec2Instance = { configuration: Option[Ec2InstanceConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type Ec2Instance = { configuration: Option[Ec2InstanceConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The storage configuration used for recommendations.
-pub type StorageConfiguration = { type_: Option[String], size_in_gb: Option[f64] }
+type StorageConfiguration = { type_: Option[String], size_in_gb: Option[f64] }
 
 /// Describes the Amazon Elastic Block Store performance configuration of the current and recommended resource configuration for a recommendation.
-pub type BlockStoragePerformanceConfiguration = { iops: Option[f64], throughput: Option[f64] }
+type BlockStoragePerformanceConfiguration = { iops: Option[f64], throughput: Option[f64] }
 
 /// The Amazon Elastic Block Store volume configuration used for recommendations.
-pub type EbsVolumeConfiguration = { storage: Option[StorageConfiguration], performance: Option[BlockStoragePerformanceConfiguration], attachment_state: Option[String] }
+type EbsVolumeConfiguration = { storage: Option[StorageConfiguration], performance: Option[BlockStoragePerformanceConfiguration], attachment_state: Option[String] }
 
 /// Describes the Amazon Elastic Block Store volume configuration of the current and recommended resource configuration for a recommendation.
-pub type EbsVolume = { configuration: Option[EbsVolumeConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type EbsVolume = { configuration: Option[EbsVolumeConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The configuration for the EC2 Auto Scaling group with mixed instance types.
-pub type MixedInstanceConfiguration = { type_: Option[String] }
+type MixedInstanceConfiguration = { type_: Option[String] }
 
 /// The EC2 Auto Scaling group configuration used for recommendations.
-pub type Ec2AutoScalingGroupConfiguration = { instance: Option[InstanceConfiguration], mixed_instances: Option[List[MixedInstanceConfiguration]], type_: Option[String], allocation_strategy: Option[String] }
+type Ec2AutoScalingGroupConfiguration = { instance: Option[InstanceConfiguration], mixed_instances: Option[List[MixedInstanceConfiguration]], type_: Option[String], allocation_strategy: Option[String] }
 
 /// The EC2 Auto Scaling group recommendation details.
-pub type Ec2AutoScalingGroup = { configuration: Option[Ec2AutoScalingGroupConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type Ec2AutoScalingGroup = { configuration: Option[Ec2AutoScalingGroupConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The EC2 reserved instances configuration used for recommendations.
-pub type Ec2ReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], offering_class: Option[String], instance_family: Option[String], instance_type: Option[String], current_generation: Option[String], platform: Option[String], tenancy: Option[String], size_flex_eligible: Option[bool] }
+type Ec2ReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], offering_class: Option[String], instance_family: Option[String], instance_type: Option[String], current_generation: Option[String], platform: Option[String], tenancy: Option[String], size_flex_eligible: Option[bool] }
 
 /// Pricing details for your recommended reserved instance.
-pub type ReservedInstancesPricing = { estimated_on_demand_cost: Option[f64], monthly_reservation_eligible_cost: Option[f64], savings_percentage: Option[f64], estimated_monthly_amortized_reservation_cost: Option[f64] }
+type ReservedInstancesPricing = { estimated_on_demand_cost: Option[f64], monthly_reservation_eligible_cost: Option[f64], savings_percentage: Option[f64], estimated_monthly_amortized_reservation_cost: Option[f64] }
 
 /// Cost impact of the purchase recommendation.
-pub type ReservedInstancesCostCalculation = { pricing: Option[ReservedInstancesPricing] }
+type ReservedInstancesCostCalculation = { pricing: Option[ReservedInstancesPricing] }
 
 /// The EC2 reserved instances recommendation details.
-pub type Ec2ReservedInstances = { configuration: Option[Ec2ReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
+type Ec2ReservedInstances = { configuration: Option[Ec2ReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
 
 /// The RDS reserved instances configuration used for recommendations.
-pub type RdsReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_family: Option[String], instance_type: Option[String], size_flex_eligible: Option[bool], current_generation: Option[String], license_model: Option[String], database_edition: Option[String], database_engine: Option[String], deployment_option: Option[String] }
+type RdsReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_family: Option[String], instance_type: Option[String], size_flex_eligible: Option[bool], current_generation: Option[String], license_model: Option[String], database_edition: Option[String], database_engine: Option[String], deployment_option: Option[String] }
 
 /// The RDS reserved instances recommendation details.
-pub type RdsReservedInstances = { configuration: Option[RdsReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
+type RdsReservedInstances = { configuration: Option[RdsReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
 
 /// The ElastiCache reserved instances configuration used for recommendations.
-pub type ElastiCacheReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_family: Option[String], instance_type: Option[String], current_generation: Option[String], size_flex_eligible: Option[bool] }
+type ElastiCacheReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_family: Option[String], instance_type: Option[String], current_generation: Option[String], size_flex_eligible: Option[bool] }
 
 /// The ElastiCache reserved instances recommendation details.
-pub type ElastiCacheReservedInstances = { configuration: Option[ElastiCacheReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
+type ElastiCacheReservedInstances = { configuration: Option[ElastiCacheReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
 
 /// The OpenSearch reserved instances configuration used for recommendations.
-pub type OpenSearchReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_type: Option[String], current_generation: Option[String], size_flex_eligible: Option[bool] }
+type OpenSearchReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_type: Option[String], current_generation: Option[String], size_flex_eligible: Option[bool] }
 
 /// The OpenSearch reserved instances recommendation details.
-pub type OpenSearchReservedInstances = { configuration: Option[OpenSearchReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
+type OpenSearchReservedInstances = { configuration: Option[OpenSearchReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
 
 /// The Redshift reserved instances configuration used for recommendations.
-pub type RedshiftReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_family: Option[String], instance_type: Option[String], size_flex_eligible: Option[bool], current_generation: Option[String] }
+type RedshiftReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_family: Option[String], instance_type: Option[String], size_flex_eligible: Option[bool], current_generation: Option[String] }
 
 /// The Redshift reserved instances recommendation details.
-pub type RedshiftReservedInstances = { configuration: Option[RedshiftReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
+type RedshiftReservedInstances = { configuration: Option[RedshiftReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
 
 /// The EC2 instance Savings Plans configuration used for recommendations.
-pub type Ec2InstanceSavingsPlansConfiguration = { account_scope: Option[String], term: Option[String], payment_option: Option[String], hourly_commitment: Option[String], instance_family: Option[String], savings_plans_region: Option[String] }
+type Ec2InstanceSavingsPlansConfiguration = { account_scope: Option[String], term: Option[String], payment_option: Option[String], hourly_commitment: Option[String], instance_family: Option[String], savings_plans_region: Option[String] }
 
 /// Pricing information about a Savings Plans.
-pub type SavingsPlansPricing = { monthly_savings_plans_eligible_cost: Option[f64], estimated_monthly_commitment: Option[f64], savings_percentage: Option[f64], estimated_on_demand_cost: Option[f64] }
+type SavingsPlansPricing = { monthly_savings_plans_eligible_cost: Option[f64], estimated_monthly_commitment: Option[f64], savings_percentage: Option[f64], estimated_on_demand_cost: Option[f64] }
 
 /// Cost impact of the purchase recommendation.
-pub type SavingsPlansCostCalculation = { pricing: Option[SavingsPlansPricing] }
+type SavingsPlansCostCalculation = { pricing: Option[SavingsPlansPricing] }
 
 /// The EC2 instance Savings Plans recommendation details.
-pub type Ec2InstanceSavingsPlans = { configuration: Option[Ec2InstanceSavingsPlansConfiguration], cost_calculation: Option[SavingsPlansCostCalculation] }
+type Ec2InstanceSavingsPlans = { configuration: Option[Ec2InstanceSavingsPlansConfiguration], cost_calculation: Option[SavingsPlansCostCalculation] }
 
 /// The Compute Savings Plans configuration used for recommendations.
-pub type ComputeSavingsPlansConfiguration = { account_scope: Option[String], term: Option[String], payment_option: Option[String], hourly_commitment: Option[String] }
+type ComputeSavingsPlansConfiguration = { account_scope: Option[String], term: Option[String], payment_option: Option[String], hourly_commitment: Option[String] }
 
 /// The Compute Savings Plans recommendation details.
-pub type ComputeSavingsPlans = { configuration: Option[ComputeSavingsPlansConfiguration], cost_calculation: Option[SavingsPlansCostCalculation] }
+type ComputeSavingsPlans = { configuration: Option[ComputeSavingsPlansConfiguration], cost_calculation: Option[SavingsPlansCostCalculation] }
 
 /// The SageMaker Savings Plans configuration used for recommendations.
-pub type SageMakerSavingsPlansConfiguration = { account_scope: Option[String], term: Option[String], payment_option: Option[String], hourly_commitment: Option[String] }
+type SageMakerSavingsPlansConfiguration = { account_scope: Option[String], term: Option[String], payment_option: Option[String], hourly_commitment: Option[String] }
 
 /// The SageMaker Savings Plans recommendation details.
-pub type SageMakerSavingsPlans = { configuration: Option[SageMakerSavingsPlansConfiguration], cost_calculation: Option[SavingsPlansCostCalculation] }
+type SageMakerSavingsPlans = { configuration: Option[SageMakerSavingsPlansConfiguration], cost_calculation: Option[SavingsPlansCostCalculation] }
 
 /// The DB instance configuration used for recommendations.
-pub type DbInstanceConfiguration = { db_instance_class: Option[String] }
+type DbInstanceConfiguration = { db_instance_class: Option[String] }
 
 /// The Amazon RDS DB instance configuration used for recommendations.
-pub type RdsDbInstanceConfiguration = { instance: Option[DbInstanceConfiguration] }
+type RdsDbInstanceConfiguration = { instance: Option[DbInstanceConfiguration] }
 
 /// Contains the details of an Amazon RDS DB instance.
-pub type RdsDbInstance = { configuration: Option[RdsDbInstanceConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type RdsDbInstance = { configuration: Option[RdsDbInstanceConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The Amazon RDS DB instance storage configuration used for recommendations.
-pub type RdsDbInstanceStorageConfiguration = { storage_type: Option[String], allocated_storage_in_gb: Option[f64], iops: Option[f64], storage_throughput: Option[f64] }
+type RdsDbInstanceStorageConfiguration = { storage_type: Option[String], allocated_storage_in_gb: Option[f64], iops: Option[f64], storage_throughput: Option[f64] }
 
 /// Contains the details of an Amazon RDS DB instance storage.
-pub type RdsDbInstanceStorage = { configuration: Option[RdsDbInstanceStorageConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type RdsDbInstanceStorage = { configuration: Option[RdsDbInstanceStorageConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The Aurora DB cluster storage configuration used for recommendations.
-pub type AuroraDbClusterStorageConfiguration = { storage_type: Option[String] }
+type AuroraDbClusterStorageConfiguration = { storage_type: Option[String] }
 
 /// Contains the details of an Aurora DB cluster storage.
-pub type AuroraDbClusterStorage = { configuration: Option[AuroraDbClusterStorageConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type AuroraDbClusterStorage = { configuration: Option[AuroraDbClusterStorageConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The DynamoDB reserved capacity configuration used for recommendations.
-pub type DynamoDbReservedCapacityConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], number_of_capacity_units_to_purchase: Option[String], capacity_units: Option[String] }
+type DynamoDbReservedCapacityConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], number_of_capacity_units_to_purchase: Option[String], capacity_units: Option[String] }
 
 /// The DynamoDB reserved capacity recommendation details.
-pub type DynamoDbReservedCapacity = { configuration: Option[DynamoDbReservedCapacityConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
+type DynamoDbReservedCapacity = { configuration: Option[DynamoDbReservedCapacityConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
 
 /// The MemoryDB reserved instances configuration used for recommendations.
-pub type MemoryDbReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_type: Option[String], instance_family: Option[String], size_flex_eligible: Option[bool], current_generation: Option[String] }
+type MemoryDbReservedInstancesConfiguration = { account_scope: Option[String], service: Option[String], term: Option[String], payment_option: Option[String], reserved_instances_region: Option[String], upfront_cost: Option[String], monthly_recurring_cost: Option[String], normalized_units_to_purchase: Option[String], number_of_instances_to_purchase: Option[String], instance_type: Option[String], instance_family: Option[String], size_flex_eligible: Option[bool], current_generation: Option[String] }
 
 /// The MemoryDB reserved instances recommendation details.
-pub type MemoryDbReservedInstances = { configuration: Option[MemoryDbReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
+type MemoryDbReservedInstances = { configuration: Option[MemoryDbReservedInstancesConfiguration], cost_calculation: Option[ReservedInstancesCostCalculation] }
 
 /// The NAT Gateway configuration used for recommendations.
-pub type NatGatewayConfiguration = { active_connection_count: Option[i64], packets_in_from_source: Option[i64], packets_in_from_destination: Option[i64] }
+type NatGatewayConfiguration = { active_connection_count: Option[i64], packets_in_from_source: Option[i64], packets_in_from_destination: Option[i64] }
 
 /// The NAT Gateway recommendation details.
-pub type NatGateway = { configuration: Option[NatGatewayConfiguration], cost_calculation: Option[ResourceCostCalculation] }
+type NatGateway = { configuration: Option[NatGatewayConfiguration], cost_calculation: Option[ResourceCostCalculation] }
 
 /// The DynamoDB table recommendation details.
-pub type DynamoDbTable = { cost_calculation: Option[ResourceCostCalculation] }
+type DynamoDbTable = { cost_calculation: Option[ResourceCostCalculation] }
 
 /// The ElastiCache cluster recommendation details.
-pub type ElastiCacheCluster = { cost_calculation: Option[ResourceCostCalculation] }
+type ElastiCacheCluster = { cost_calculation: Option[ResourceCostCalculation] }
 
 /// The MemoryDB cluster recommendation details.
-pub type MemoryDbCluster = { cost_calculation: Option[ResourceCostCalculation] }
+type MemoryDbCluster = { cost_calculation: Option[ResourceCostCalculation] }
 
 /// The Amazon DocumentDB cluster recommendation details.
-pub type DocumentDbCluster = { cost_calculation: Option[ResourceCostCalculation] }
+type DocumentDbCluster = { cost_calculation: Option[ResourceCostCalculation] }
 
 /// The WorkSpaces recommendation details.
-pub type WorkSpaces = { cost_calculation: Option[ResourceCostCalculation] }
+type WorkSpaces = { cost_calculation: Option[ResourceCostCalculation] }
 
 /// The SageMaker endpoint recommendation details.
-pub type SageMakerEndpoint = { cost_calculation: Option[ResourceCostCalculation] }
+type SageMakerEndpoint = { cost_calculation: Option[ResourceCostCalculation] }
 
 /// Contains detailed information about the specified resource.
-pub type ResourceDetails = | ResourceDetails_lambdaFunction(v: LambdaFunction) | ResourceDetails_ecsService(v: EcsService) | ResourceDetails_ec2Instance(v: Ec2Instance) | ResourceDetails_ebsVolume(v: EbsVolume) | ResourceDetails_ec2AutoScalingGroup(v: Ec2AutoScalingGroup) | ResourceDetails_ec2ReservedInstances(v: Ec2ReservedInstances) | ResourceDetails_rdsReservedInstances(v: RdsReservedInstances) | ResourceDetails_elastiCacheReservedInstances(v: ElastiCacheReservedInstances) | ResourceDetails_openSearchReservedInstances(v: OpenSearchReservedInstances) | ResourceDetails_redshiftReservedInstances(v: RedshiftReservedInstances) | ResourceDetails_ec2InstanceSavingsPlans(v: Ec2InstanceSavingsPlans) | ResourceDetails_computeSavingsPlans(v: ComputeSavingsPlans) | ResourceDetails_sageMakerSavingsPlans(v: SageMakerSavingsPlans) | ResourceDetails_rdsDbInstance(v: RdsDbInstance) | ResourceDetails_rdsDbInstanceStorage(v: RdsDbInstanceStorage) | ResourceDetails_auroraDbClusterStorage(v: AuroraDbClusterStorage) | ResourceDetails_dynamoDbReservedCapacity(v: DynamoDbReservedCapacity) | ResourceDetails_memoryDbReservedInstances(v: MemoryDbReservedInstances) | ResourceDetails_natGateway(v: NatGateway) | ResourceDetails_dynamoDbTable(v: DynamoDbTable) | ResourceDetails_elastiCacheCluster(v: ElastiCacheCluster) | ResourceDetails_memoryDbCluster(v: MemoryDbCluster) | ResourceDetails_documentDbCluster(v: DocumentDbCluster) | ResourceDetails_workSpaces(v: WorkSpaces) | ResourceDetails_sageMakerEndpoint(v: SageMakerEndpoint) | ResourceDetails_Unknown(name: String)
+type ResourceDetails = | ResourceDetails_lambdaFunction(v: LambdaFunction) | ResourceDetails_ecsService(v: EcsService) | ResourceDetails_ec2Instance(v: Ec2Instance) | ResourceDetails_ebsVolume(v: EbsVolume) | ResourceDetails_ec2AutoScalingGroup(v: Ec2AutoScalingGroup) | ResourceDetails_ec2ReservedInstances(v: Ec2ReservedInstances) | ResourceDetails_rdsReservedInstances(v: RdsReservedInstances) | ResourceDetails_elastiCacheReservedInstances(v: ElastiCacheReservedInstances) | ResourceDetails_openSearchReservedInstances(v: OpenSearchReservedInstances) | ResourceDetails_redshiftReservedInstances(v: RedshiftReservedInstances) | ResourceDetails_ec2InstanceSavingsPlans(v: Ec2InstanceSavingsPlans) | ResourceDetails_computeSavingsPlans(v: ComputeSavingsPlans) | ResourceDetails_sageMakerSavingsPlans(v: SageMakerSavingsPlans) | ResourceDetails_rdsDbInstance(v: RdsDbInstance) | ResourceDetails_rdsDbInstanceStorage(v: RdsDbInstanceStorage) | ResourceDetails_auroraDbClusterStorage(v: AuroraDbClusterStorage) | ResourceDetails_dynamoDbReservedCapacity(v: DynamoDbReservedCapacity) | ResourceDetails_memoryDbReservedInstances(v: MemoryDbReservedInstances) | ResourceDetails_natGateway(v: NatGateway) | ResourceDetails_dynamoDbTable(v: DynamoDbTable) | ResourceDetails_elastiCacheCluster(v: ElastiCacheCluster) | ResourceDetails_memoryDbCluster(v: MemoryDbCluster) | ResourceDetails_documentDbCluster(v: DocumentDbCluster) | ResourceDetails_workSpaces(v: WorkSpaces) | ResourceDetails_sageMakerEndpoint(v: SageMakerEndpoint) | ResourceDetails_Unknown(name: String)
 
 /// The tag structure that contains a tag key and value.
-pub type Tag = { key: Option[String], value: Option[String] }
+type Tag = { key: Option[String], value: Option[String] }
 
-pub type GetRecommendationResponse = { recommendation_id: Option[String], resource_id: Option[String], resource_arn: Option[String], account_id: Option[String], currency_code: Option[String], recommendation_lookback_period_in_days: Option[i32], cost_calculation_lookback_period_in_days: Option[i32], estimated_savings_percentage: Option[f64], estimated_savings_over_cost_calculation_lookback_period: Option[f64], current_resource_type: Option[String], recommended_resource_type: Option[String], region: Option[String], source: Option[String], last_refresh_timestamp: Option[time.Timestamp], estimated_monthly_savings: Option[f64], estimated_monthly_cost: Option[f64], implementation_effort: Option[String], restart_needed: Option[bool], action_type: Option[String], rollback_possible: Option[bool], current_resource_details: Option[ResourceDetails], recommended_resource_details: Option[ResourceDetails], tags: Option[List[Tag]] }
+type GetRecommendationResponse = { recommendation_id: Option[String], resource_id: Option[String], resource_arn: Option[String], account_id: Option[String], currency_code: Option[String], recommendation_lookback_period_in_days: Option[i32], cost_calculation_lookback_period_in_days: Option[i32], estimated_savings_percentage: Option[f64], estimated_savings_over_cost_calculation_lookback_period: Option[f64], current_resource_type: Option[String], recommended_resource_type: Option[String], region: Option[String], source: Option[String], last_refresh_timestamp: Option[time.Timestamp], estimated_monthly_savings: Option[f64], estimated_monthly_cost: Option[f64], implementation_effort: Option[String], restart_needed: Option[bool], action_type: Option[String], rollback_possible: Option[bool], current_resource_details: Option[ResourceDetails], recommended_resource_details: Option[ResourceDetails], tags: Option[List[Tag]] }
 
 /// Specifies a date range for retrieving efficiency metrics.
-pub type TimePeriod = { start: String, end: String }
+type TimePeriod = { start: String, end: String }
 
 /// Defines how rows will be sorted in the response.
-pub type OrderBy = { dimension: Option[String], order: Option[String] }
+type OrderBy = { dimension: Option[String], order: Option[String] }
 
-pub type ListEfficiencyMetricsRequest = { group_by: Option[String], granularity: String, time_period: TimePeriod, max_results: Option[i32], order_by: Option[OrderBy], next_token: Option[String] }
+type ListEfficiencyMetricsRequest = { group_by: Option[String], granularity: String, time_period: TimePeriod, max_results: Option[i32], order_by: Option[OrderBy], next_token: Option[String] }
 
 /// Contains efficiency metrics for a specific point in time, including an efficiency score, potential savings, optimizable spend, and timestamp.
-pub type MetricsByTime = { score: Option[f64], savings: Option[f64], spend: Option[f64], timestamp: Option[String] }
+type MetricsByTime = { score: Option[f64], savings: Option[f64], spend: Option[f64], timestamp: Option[String] }
 
 /// Contains cost efficiency metrics for a specific group over time.
-pub type EfficiencyMetricsByGroup = { metrics_by_time: Option[List[MetricsByTime]], group: Option[String], message: Option[String] }
+type EfficiencyMetricsByGroup = { metrics_by_time: Option[List[MetricsByTime]], group: Option[String], message: Option[String] }
 
-pub type ListEfficiencyMetricsResponse = { efficiency_metrics_by_group: Option[List[EfficiencyMetricsByGroup]], next_token: Option[String] }
+type ListEfficiencyMetricsResponse = { efficiency_metrics_by_group: Option[List[EfficiencyMetricsByGroup]], next_token: Option[String] }
 
-pub type ListEnrollmentStatusesRequest = { include_organization_info: Option[bool], account_id: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListEnrollmentStatusesRequest = { include_organization_info: Option[bool], account_id: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Describes the enrollment status of an organization's member accounts in Cost Optimization Hub.
-pub type AccountEnrollmentStatus = { account_id: Option[String], status: Option[String], last_updated_timestamp: Option[time.Timestamp], created_timestamp: Option[time.Timestamp] }
+type AccountEnrollmentStatus = { account_id: Option[String], status: Option[String], last_updated_timestamp: Option[time.Timestamp], created_timestamp: Option[time.Timestamp] }
 
-pub type ListEnrollmentStatusesResponse = { items: Option[List[AccountEnrollmentStatus]], include_member_accounts: Option[bool], next_token: Option[String] }
+type ListEnrollmentStatusesResponse = { items: Option[List[AccountEnrollmentStatus]], include_member_accounts: Option[bool], next_token: Option[String] }
 
 /// Describes a filter that returns a more specific list of recommendations.
-pub type Filter = { restart_needed: Option[bool], rollback_possible: Option[bool], implementation_efforts: Option[List[String]], account_ids: Option[List[String]], regions: Option[List[String]], resource_types: Option[List[String]], action_types: Option[List[String]], tags: Option[List[Tag]], resource_ids: Option[List[String]], resource_arns: Option[List[String]], recommendation_ids: Option[List[String]] }
+type Filter = { restart_needed: Option[bool], rollback_possible: Option[bool], implementation_efforts: Option[List[String]], account_ids: Option[List[String]], regions: Option[List[String]], resource_types: Option[List[String]], action_types: Option[List[String]], tags: Option[List[Tag]], resource_ids: Option[List[String]], resource_arns: Option[List[String]], recommendation_ids: Option[List[String]] }
 
-pub type ListRecommendationSummariesRequest = { filter: Option[Filter], group_by: String, max_results: Option[i32], metrics: Option[List[String]], next_token: Option[String] }
+type ListRecommendationSummariesRequest = { filter: Option[Filter], group_by: String, max_results: Option[i32], metrics: Option[List[String]], next_token: Option[String] }
 
 /// The summary of rightsizing recommendations, including de-duped savings from all types of recommendations.
-pub type RecommendationSummary = { group: Option[String], estimated_monthly_savings: Option[f64], recommendation_count: Option[i32] }
+type RecommendationSummary = { group: Option[String], estimated_monthly_savings: Option[f64], recommendation_count: Option[i32] }
 
 /// The results or descriptions for the additional metrics, based on whether the metrics were or were not requested.
-pub type SummaryMetricsResult = { savings_percentage: Option[String] }
+type SummaryMetricsResult = { savings_percentage: Option[String] }
 
-pub type ListRecommendationSummariesResponse = { estimated_total_deduped_savings: Option[f64], items: Option[List[RecommendationSummary]], group_by: Option[String], currency_code: Option[String], metrics: Option[SummaryMetricsResult], next_token: Option[String] }
+type ListRecommendationSummariesResponse = { estimated_total_deduped_savings: Option[f64], items: Option[List[RecommendationSummary]], group_by: Option[String], currency_code: Option[String], metrics: Option[SummaryMetricsResult], next_token: Option[String] }
 
-pub type ListRecommendationsRequest = { filter: Option[Filter], order_by: Option[OrderBy], include_all_recommendations: Option[bool], max_results: Option[i32], next_token: Option[String] }
+type ListRecommendationsRequest = { filter: Option[Filter], order_by: Option[OrderBy], include_all_recommendations: Option[bool], max_results: Option[i32], next_token: Option[String] }
 
 /// Describes a recommendation.
-pub type Recommendation = { recommendation_id: Option[String], account_id: Option[String], region: Option[String], resource_id: Option[String], resource_arn: Option[String], current_resource_type: Option[String], recommended_resource_type: Option[String], estimated_monthly_savings: Option[f64], estimated_savings_percentage: Option[f64], estimated_monthly_cost: Option[f64], currency_code: Option[String], implementation_effort: Option[String], restart_needed: Option[bool], action_type: Option[String], rollback_possible: Option[bool], current_resource_summary: Option[String], recommended_resource_summary: Option[String], last_refresh_timestamp: Option[time.Timestamp], recommendation_lookback_period_in_days: Option[i32], source: Option[String], tags: Option[List[Tag]] }
+type Recommendation = { recommendation_id: Option[String], account_id: Option[String], region: Option[String], resource_id: Option[String], resource_arn: Option[String], current_resource_type: Option[String], recommended_resource_type: Option[String], estimated_monthly_savings: Option[f64], estimated_savings_percentage: Option[f64], estimated_monthly_cost: Option[f64], currency_code: Option[String], implementation_effort: Option[String], restart_needed: Option[bool], action_type: Option[String], rollback_possible: Option[bool], current_resource_summary: Option[String], recommended_resource_summary: Option[String], last_refresh_timestamp: Option[time.Timestamp], recommendation_lookback_period_in_days: Option[i32], source: Option[String], tags: Option[List[Tag]] }
 
-pub type ListRecommendationsResponse = { items: Option[List[Recommendation]], next_token: Option[String] }
+type ListRecommendationsResponse = { items: Option[List[Recommendation]], next_token: Option[String] }
 
-pub type UpdateEnrollmentStatusRequest = { status: String, include_member_accounts: Option[bool] }
+type UpdateEnrollmentStatusRequest = { status: String, include_member_accounts: Option[bool] }
 
-pub type UpdateEnrollmentStatusResponse = { status: Option[String] }
+type UpdateEnrollmentStatusResponse = { status: Option[String] }
 
-pub type UpdatePreferencesRequest = { savings_estimation_mode: Option[String], member_account_discount_visibility: Option[String], preferred_commitment: Option[PreferredCommitment] }
+type UpdatePreferencesRequest = { savings_estimation_mode: Option[String], member_account_discount_visibility: Option[String], preferred_commitment: Option[PreferredCommitment] }
 
-pub type UpdatePreferencesResponse = { savings_estimation_mode: Option[String], member_account_discount_visibility: Option[String], preferred_commitment: Option[PreferredCommitment] }
+type UpdatePreferencesResponse = { savings_estimation_mode: Option[String], member_account_discount_visibility: Option[String], preferred_commitment: Option[PreferredCommitment] }
 
 /// A GetPreferencesRequest with its required members, the others unset.
-pub fn new_get_preferences_request() -> GetPreferencesRequest { GetPreferencesRequest(false) }
+fn new_get_preferences_request() -> GetPreferencesRequest { GetPreferencesRequest(false) }
 
-fn zero_GetPreferencesRequest() -> GetPreferencesRequest { GetPreferencesRequest(false) }
+private fn zero_GetPreferencesRequest() -> GetPreferencesRequest { GetPreferencesRequest(false) }
 
 /// A PreferredCommitment with its required members, the others unset.
-pub fn new_preferred_commitment() -> PreferredCommitment { PreferredCommitment(None, None) }
+fn new_preferred_commitment() -> PreferredCommitment { PreferredCommitment(None, None) }
 
-fn zero_PreferredCommitment() -> PreferredCommitment { PreferredCommitment(None, None) }
+private fn zero_PreferredCommitment() -> PreferredCommitment { PreferredCommitment(None, None) }
 
 /// A GetPreferencesResponse with its required members, the others unset.
-pub fn new_get_preferences_response() -> GetPreferencesResponse { GetPreferencesResponse(None, None, None) }
+fn new_get_preferences_response() -> GetPreferencesResponse { GetPreferencesResponse(None, None, None) }
 
-fn zero_GetPreferencesResponse() -> GetPreferencesResponse { GetPreferencesResponse(None, None, None) }
+private fn zero_GetPreferencesResponse() -> GetPreferencesResponse { GetPreferencesResponse(None, None, None) }
 
 /// A GetRecommendationRequest with its required members, the others unset.
-pub fn new_get_recommendation_request(recommendation_id: String) -> GetRecommendationRequest { GetRecommendationRequest(recommendation_id) }
+fn new_get_recommendation_request(recommendation_id: String) -> GetRecommendationRequest { GetRecommendationRequest(recommendation_id) }
 
-fn zero_GetRecommendationRequest() -> GetRecommendationRequest { GetRecommendationRequest(String.from("")) }
+private fn zero_GetRecommendationRequest() -> GetRecommendationRequest { GetRecommendationRequest(String.from("")) }
 
 /// A ComputeConfiguration with its required members, the others unset.
-pub fn new_compute_configuration() -> ComputeConfiguration { ComputeConfiguration(None, None, None, None) }
+fn new_compute_configuration() -> ComputeConfiguration { ComputeConfiguration(None, None, None, None) }
 
-fn zero_ComputeConfiguration() -> ComputeConfiguration { ComputeConfiguration(None, None, None, None) }
+private fn zero_ComputeConfiguration() -> ComputeConfiguration { ComputeConfiguration(None, None, None, None) }
 
 /// A LambdaFunctionConfiguration with its required members, the others unset.
-pub fn new_lambda_function_configuration() -> LambdaFunctionConfiguration { LambdaFunctionConfiguration(None) }
+fn new_lambda_function_configuration() -> LambdaFunctionConfiguration { LambdaFunctionConfiguration(None) }
 
-fn zero_LambdaFunctionConfiguration() -> LambdaFunctionConfiguration { LambdaFunctionConfiguration(None) }
+private fn zero_LambdaFunctionConfiguration() -> LambdaFunctionConfiguration { LambdaFunctionConfiguration(None) }
 
 /// A Usage with its required members, the others unset.
-pub fn new_usage() -> Usage { Usage(None, None, None, None, None) }
+fn new_usage() -> Usage { Usage(None, None, None, None, None) }
 
-fn zero_Usage() -> Usage { Usage(None, None, None, None, None) }
+private fn zero_Usage() -> Usage { Usage(None, None, None, None, None) }
 
 /// A EstimatedDiscounts with its required members, the others unset.
-pub fn new_estimated_discounts() -> EstimatedDiscounts { EstimatedDiscounts(None, None, None) }
+fn new_estimated_discounts() -> EstimatedDiscounts { EstimatedDiscounts(None, None, None) }
 
-fn zero_EstimatedDiscounts() -> EstimatedDiscounts { EstimatedDiscounts(None, None, None) }
+private fn zero_EstimatedDiscounts() -> EstimatedDiscounts { EstimatedDiscounts(None, None, None) }
 
 /// A ResourcePricing with its required members, the others unset.
-pub fn new_resource_pricing() -> ResourcePricing { ResourcePricing(None, None, None, None) }
+fn new_resource_pricing() -> ResourcePricing { ResourcePricing(None, None, None, None) }
 
-fn zero_ResourcePricing() -> ResourcePricing { ResourcePricing(None, None, None, None) }
+private fn zero_ResourcePricing() -> ResourcePricing { ResourcePricing(None, None, None, None) }
 
 /// A ResourceCostCalculation with its required members, the others unset.
-pub fn new_resource_cost_calculation() -> ResourceCostCalculation { ResourceCostCalculation(None, None) }
+fn new_resource_cost_calculation() -> ResourceCostCalculation { ResourceCostCalculation(None, None) }
 
-fn zero_ResourceCostCalculation() -> ResourceCostCalculation { ResourceCostCalculation(None, None) }
+private fn zero_ResourceCostCalculation() -> ResourceCostCalculation { ResourceCostCalculation(None, None) }
 
 /// A LambdaFunction with its required members, the others unset.
-pub fn new_lambda_function() -> LambdaFunction { LambdaFunction(None, None) }
+fn new_lambda_function() -> LambdaFunction { LambdaFunction(None, None) }
 
-fn zero_LambdaFunction() -> LambdaFunction { LambdaFunction(None, None) }
+private fn zero_LambdaFunction() -> LambdaFunction { LambdaFunction(None, None) }
 
 /// A EcsServiceConfiguration with its required members, the others unset.
-pub fn new_ecs_service_configuration() -> EcsServiceConfiguration { EcsServiceConfiguration(None) }
+fn new_ecs_service_configuration() -> EcsServiceConfiguration { EcsServiceConfiguration(None) }
 
-fn zero_EcsServiceConfiguration() -> EcsServiceConfiguration { EcsServiceConfiguration(None) }
+private fn zero_EcsServiceConfiguration() -> EcsServiceConfiguration { EcsServiceConfiguration(None) }
 
 /// A EcsService with its required members, the others unset.
-pub fn new_ecs_service() -> EcsService { EcsService(None, None) }
+fn new_ecs_service() -> EcsService { EcsService(None, None) }
 
-fn zero_EcsService() -> EcsService { EcsService(None, None) }
+private fn zero_EcsService() -> EcsService { EcsService(None, None) }
 
 /// A InstanceConfiguration with its required members, the others unset.
-pub fn new_instance_configuration() -> InstanceConfiguration { InstanceConfiguration(None) }
+fn new_instance_configuration() -> InstanceConfiguration { InstanceConfiguration(None) }
 
-fn zero_InstanceConfiguration() -> InstanceConfiguration { InstanceConfiguration(None) }
+private fn zero_InstanceConfiguration() -> InstanceConfiguration { InstanceConfiguration(None) }
 
 /// A Ec2InstanceConfiguration with its required members, the others unset.
-pub fn new_ec2_instance_configuration() -> Ec2InstanceConfiguration { Ec2InstanceConfiguration(None) }
+fn new_ec2_instance_configuration() -> Ec2InstanceConfiguration { Ec2InstanceConfiguration(None) }
 
-fn zero_Ec2InstanceConfiguration() -> Ec2InstanceConfiguration { Ec2InstanceConfiguration(None) }
+private fn zero_Ec2InstanceConfiguration() -> Ec2InstanceConfiguration { Ec2InstanceConfiguration(None) }
 
 /// A Ec2Instance with its required members, the others unset.
-pub fn new_ec2_instance() -> Ec2Instance { Ec2Instance(None, None) }
+fn new_ec2_instance() -> Ec2Instance { Ec2Instance(None, None) }
 
-fn zero_Ec2Instance() -> Ec2Instance { Ec2Instance(None, None) }
+private fn zero_Ec2Instance() -> Ec2Instance { Ec2Instance(None, None) }
 
 /// A StorageConfiguration with its required members, the others unset.
-pub fn new_storage_configuration() -> StorageConfiguration { StorageConfiguration(None, None) }
+fn new_storage_configuration() -> StorageConfiguration { StorageConfiguration(None, None) }
 
-fn zero_StorageConfiguration() -> StorageConfiguration { StorageConfiguration(None, None) }
+private fn zero_StorageConfiguration() -> StorageConfiguration { StorageConfiguration(None, None) }
 
 /// A BlockStoragePerformanceConfiguration with its required members, the others unset.
-pub fn new_block_storage_performance_configuration() -> BlockStoragePerformanceConfiguration { BlockStoragePerformanceConfiguration(None, None) }
+fn new_block_storage_performance_configuration() -> BlockStoragePerformanceConfiguration { BlockStoragePerformanceConfiguration(None, None) }
 
-fn zero_BlockStoragePerformanceConfiguration() -> BlockStoragePerformanceConfiguration { BlockStoragePerformanceConfiguration(None, None) }
+private fn zero_BlockStoragePerformanceConfiguration() -> BlockStoragePerformanceConfiguration { BlockStoragePerformanceConfiguration(None, None) }
 
 /// A EbsVolumeConfiguration with its required members, the others unset.
-pub fn new_ebs_volume_configuration() -> EbsVolumeConfiguration { EbsVolumeConfiguration(None, None, None) }
+fn new_ebs_volume_configuration() -> EbsVolumeConfiguration { EbsVolumeConfiguration(None, None, None) }
 
-fn zero_EbsVolumeConfiguration() -> EbsVolumeConfiguration { EbsVolumeConfiguration(None, None, None) }
+private fn zero_EbsVolumeConfiguration() -> EbsVolumeConfiguration { EbsVolumeConfiguration(None, None, None) }
 
 /// A EbsVolume with its required members, the others unset.
-pub fn new_ebs_volume() -> EbsVolume { EbsVolume(None, None) }
+fn new_ebs_volume() -> EbsVolume { EbsVolume(None, None) }
 
-fn zero_EbsVolume() -> EbsVolume { EbsVolume(None, None) }
+private fn zero_EbsVolume() -> EbsVolume { EbsVolume(None, None) }
 
 /// A MixedInstanceConfiguration with its required members, the others unset.
-pub fn new_mixed_instance_configuration() -> MixedInstanceConfiguration { MixedInstanceConfiguration(None) }
+fn new_mixed_instance_configuration() -> MixedInstanceConfiguration { MixedInstanceConfiguration(None) }
 
-fn zero_MixedInstanceConfiguration() -> MixedInstanceConfiguration { MixedInstanceConfiguration(None) }
+private fn zero_MixedInstanceConfiguration() -> MixedInstanceConfiguration { MixedInstanceConfiguration(None) }
 
 /// A Ec2AutoScalingGroupConfiguration with its required members, the others unset.
-pub fn new_ec2_auto_scaling_group_configuration() -> Ec2AutoScalingGroupConfiguration { Ec2AutoScalingGroupConfiguration(None, None, None, None) }
+fn new_ec2_auto_scaling_group_configuration() -> Ec2AutoScalingGroupConfiguration { Ec2AutoScalingGroupConfiguration(None, None, None, None) }
 
-fn zero_Ec2AutoScalingGroupConfiguration() -> Ec2AutoScalingGroupConfiguration { Ec2AutoScalingGroupConfiguration(None, None, None, None) }
+private fn zero_Ec2AutoScalingGroupConfiguration() -> Ec2AutoScalingGroupConfiguration { Ec2AutoScalingGroupConfiguration(None, None, None, None) }
 
 /// A Ec2AutoScalingGroup with its required members, the others unset.
-pub fn new_ec2_auto_scaling_group() -> Ec2AutoScalingGroup { Ec2AutoScalingGroup(None, None) }
+fn new_ec2_auto_scaling_group() -> Ec2AutoScalingGroup { Ec2AutoScalingGroup(None, None) }
 
-fn zero_Ec2AutoScalingGroup() -> Ec2AutoScalingGroup { Ec2AutoScalingGroup(None, None) }
+private fn zero_Ec2AutoScalingGroup() -> Ec2AutoScalingGroup { Ec2AutoScalingGroup(None, None) }
 
 /// A Ec2ReservedInstancesConfiguration with its required members, the others unset.
-pub fn new_ec2_reserved_instances_configuration() -> Ec2ReservedInstancesConfiguration { Ec2ReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_ec2_reserved_instances_configuration() -> Ec2ReservedInstancesConfiguration { Ec2ReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Ec2ReservedInstancesConfiguration() -> Ec2ReservedInstancesConfiguration { Ec2ReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Ec2ReservedInstancesConfiguration() -> Ec2ReservedInstancesConfiguration { Ec2ReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ReservedInstancesPricing with its required members, the others unset.
-pub fn new_reserved_instances_pricing() -> ReservedInstancesPricing { ReservedInstancesPricing(None, None, None, None) }
+fn new_reserved_instances_pricing() -> ReservedInstancesPricing { ReservedInstancesPricing(None, None, None, None) }
 
-fn zero_ReservedInstancesPricing() -> ReservedInstancesPricing { ReservedInstancesPricing(None, None, None, None) }
+private fn zero_ReservedInstancesPricing() -> ReservedInstancesPricing { ReservedInstancesPricing(None, None, None, None) }
 
 /// A ReservedInstancesCostCalculation with its required members, the others unset.
-pub fn new_reserved_instances_cost_calculation() -> ReservedInstancesCostCalculation { ReservedInstancesCostCalculation(None) }
+fn new_reserved_instances_cost_calculation() -> ReservedInstancesCostCalculation { ReservedInstancesCostCalculation(None) }
 
-fn zero_ReservedInstancesCostCalculation() -> ReservedInstancesCostCalculation { ReservedInstancesCostCalculation(None) }
+private fn zero_ReservedInstancesCostCalculation() -> ReservedInstancesCostCalculation { ReservedInstancesCostCalculation(None) }
 
 /// A Ec2ReservedInstances with its required members, the others unset.
-pub fn new_ec2_reserved_instances() -> Ec2ReservedInstances { Ec2ReservedInstances(None, None) }
+fn new_ec2_reserved_instances() -> Ec2ReservedInstances { Ec2ReservedInstances(None, None) }
 
-fn zero_Ec2ReservedInstances() -> Ec2ReservedInstances { Ec2ReservedInstances(None, None) }
+private fn zero_Ec2ReservedInstances() -> Ec2ReservedInstances { Ec2ReservedInstances(None, None) }
 
 /// A RdsReservedInstancesConfiguration with its required members, the others unset.
-pub fn new_rds_reserved_instances_configuration() -> RdsReservedInstancesConfiguration { RdsReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_rds_reserved_instances_configuration() -> RdsReservedInstancesConfiguration { RdsReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_RdsReservedInstancesConfiguration() -> RdsReservedInstancesConfiguration { RdsReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_RdsReservedInstancesConfiguration() -> RdsReservedInstancesConfiguration { RdsReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A RdsReservedInstances with its required members, the others unset.
-pub fn new_rds_reserved_instances() -> RdsReservedInstances { RdsReservedInstances(None, None) }
+fn new_rds_reserved_instances() -> RdsReservedInstances { RdsReservedInstances(None, None) }
 
-fn zero_RdsReservedInstances() -> RdsReservedInstances { RdsReservedInstances(None, None) }
+private fn zero_RdsReservedInstances() -> RdsReservedInstances { RdsReservedInstances(None, None) }
 
 /// A ElastiCacheReservedInstancesConfiguration with its required members, the others unset.
-pub fn new_elasti_cache_reserved_instances_configuration() -> ElastiCacheReservedInstancesConfiguration { ElastiCacheReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_elasti_cache_reserved_instances_configuration() -> ElastiCacheReservedInstancesConfiguration { ElastiCacheReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ElastiCacheReservedInstancesConfiguration() -> ElastiCacheReservedInstancesConfiguration { ElastiCacheReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ElastiCacheReservedInstancesConfiguration() -> ElastiCacheReservedInstancesConfiguration { ElastiCacheReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ElastiCacheReservedInstances with its required members, the others unset.
-pub fn new_elasti_cache_reserved_instances() -> ElastiCacheReservedInstances { ElastiCacheReservedInstances(None, None) }
+fn new_elasti_cache_reserved_instances() -> ElastiCacheReservedInstances { ElastiCacheReservedInstances(None, None) }
 
-fn zero_ElastiCacheReservedInstances() -> ElastiCacheReservedInstances { ElastiCacheReservedInstances(None, None) }
+private fn zero_ElastiCacheReservedInstances() -> ElastiCacheReservedInstances { ElastiCacheReservedInstances(None, None) }
 
 /// A OpenSearchReservedInstancesConfiguration with its required members, the others unset.
-pub fn new_open_search_reserved_instances_configuration() -> OpenSearchReservedInstancesConfiguration { OpenSearchReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_open_search_reserved_instances_configuration() -> OpenSearchReservedInstancesConfiguration { OpenSearchReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_OpenSearchReservedInstancesConfiguration() -> OpenSearchReservedInstancesConfiguration { OpenSearchReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_OpenSearchReservedInstancesConfiguration() -> OpenSearchReservedInstancesConfiguration { OpenSearchReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A OpenSearchReservedInstances with its required members, the others unset.
-pub fn new_open_search_reserved_instances() -> OpenSearchReservedInstances { OpenSearchReservedInstances(None, None) }
+fn new_open_search_reserved_instances() -> OpenSearchReservedInstances { OpenSearchReservedInstances(None, None) }
 
-fn zero_OpenSearchReservedInstances() -> OpenSearchReservedInstances { OpenSearchReservedInstances(None, None) }
+private fn zero_OpenSearchReservedInstances() -> OpenSearchReservedInstances { OpenSearchReservedInstances(None, None) }
 
 /// A RedshiftReservedInstancesConfiguration with its required members, the others unset.
-pub fn new_redshift_reserved_instances_configuration() -> RedshiftReservedInstancesConfiguration { RedshiftReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_redshift_reserved_instances_configuration() -> RedshiftReservedInstancesConfiguration { RedshiftReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_RedshiftReservedInstancesConfiguration() -> RedshiftReservedInstancesConfiguration { RedshiftReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_RedshiftReservedInstancesConfiguration() -> RedshiftReservedInstancesConfiguration { RedshiftReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A RedshiftReservedInstances with its required members, the others unset.
-pub fn new_redshift_reserved_instances() -> RedshiftReservedInstances { RedshiftReservedInstances(None, None) }
+fn new_redshift_reserved_instances() -> RedshiftReservedInstances { RedshiftReservedInstances(None, None) }
 
-fn zero_RedshiftReservedInstances() -> RedshiftReservedInstances { RedshiftReservedInstances(None, None) }
+private fn zero_RedshiftReservedInstances() -> RedshiftReservedInstances { RedshiftReservedInstances(None, None) }
 
 /// A Ec2InstanceSavingsPlansConfiguration with its required members, the others unset.
-pub fn new_ec2_instance_savings_plans_configuration() -> Ec2InstanceSavingsPlansConfiguration { Ec2InstanceSavingsPlansConfiguration(None, None, None, None, None, None) }
+fn new_ec2_instance_savings_plans_configuration() -> Ec2InstanceSavingsPlansConfiguration { Ec2InstanceSavingsPlansConfiguration(None, None, None, None, None, None) }
 
-fn zero_Ec2InstanceSavingsPlansConfiguration() -> Ec2InstanceSavingsPlansConfiguration { Ec2InstanceSavingsPlansConfiguration(None, None, None, None, None, None) }
+private fn zero_Ec2InstanceSavingsPlansConfiguration() -> Ec2InstanceSavingsPlansConfiguration { Ec2InstanceSavingsPlansConfiguration(None, None, None, None, None, None) }
 
 /// A SavingsPlansPricing with its required members, the others unset.
-pub fn new_savings_plans_pricing() -> SavingsPlansPricing { SavingsPlansPricing(None, None, None, None) }
+fn new_savings_plans_pricing() -> SavingsPlansPricing { SavingsPlansPricing(None, None, None, None) }
 
-fn zero_SavingsPlansPricing() -> SavingsPlansPricing { SavingsPlansPricing(None, None, None, None) }
+private fn zero_SavingsPlansPricing() -> SavingsPlansPricing { SavingsPlansPricing(None, None, None, None) }
 
 /// A SavingsPlansCostCalculation with its required members, the others unset.
-pub fn new_savings_plans_cost_calculation() -> SavingsPlansCostCalculation { SavingsPlansCostCalculation(None) }
+fn new_savings_plans_cost_calculation() -> SavingsPlansCostCalculation { SavingsPlansCostCalculation(None) }
 
-fn zero_SavingsPlansCostCalculation() -> SavingsPlansCostCalculation { SavingsPlansCostCalculation(None) }
+private fn zero_SavingsPlansCostCalculation() -> SavingsPlansCostCalculation { SavingsPlansCostCalculation(None) }
 
 /// A Ec2InstanceSavingsPlans with its required members, the others unset.
-pub fn new_ec2_instance_savings_plans() -> Ec2InstanceSavingsPlans { Ec2InstanceSavingsPlans(None, None) }
+fn new_ec2_instance_savings_plans() -> Ec2InstanceSavingsPlans { Ec2InstanceSavingsPlans(None, None) }
 
-fn zero_Ec2InstanceSavingsPlans() -> Ec2InstanceSavingsPlans { Ec2InstanceSavingsPlans(None, None) }
+private fn zero_Ec2InstanceSavingsPlans() -> Ec2InstanceSavingsPlans { Ec2InstanceSavingsPlans(None, None) }
 
 /// A ComputeSavingsPlansConfiguration with its required members, the others unset.
-pub fn new_compute_savings_plans_configuration() -> ComputeSavingsPlansConfiguration { ComputeSavingsPlansConfiguration(None, None, None, None) }
+fn new_compute_savings_plans_configuration() -> ComputeSavingsPlansConfiguration { ComputeSavingsPlansConfiguration(None, None, None, None) }
 
-fn zero_ComputeSavingsPlansConfiguration() -> ComputeSavingsPlansConfiguration { ComputeSavingsPlansConfiguration(None, None, None, None) }
+private fn zero_ComputeSavingsPlansConfiguration() -> ComputeSavingsPlansConfiguration { ComputeSavingsPlansConfiguration(None, None, None, None) }
 
 /// A ComputeSavingsPlans with its required members, the others unset.
-pub fn new_compute_savings_plans() -> ComputeSavingsPlans { ComputeSavingsPlans(None, None) }
+fn new_compute_savings_plans() -> ComputeSavingsPlans { ComputeSavingsPlans(None, None) }
 
-fn zero_ComputeSavingsPlans() -> ComputeSavingsPlans { ComputeSavingsPlans(None, None) }
+private fn zero_ComputeSavingsPlans() -> ComputeSavingsPlans { ComputeSavingsPlans(None, None) }
 
 /// A SageMakerSavingsPlansConfiguration with its required members, the others unset.
-pub fn new_sage_maker_savings_plans_configuration() -> SageMakerSavingsPlansConfiguration { SageMakerSavingsPlansConfiguration(None, None, None, None) }
+fn new_sage_maker_savings_plans_configuration() -> SageMakerSavingsPlansConfiguration { SageMakerSavingsPlansConfiguration(None, None, None, None) }
 
-fn zero_SageMakerSavingsPlansConfiguration() -> SageMakerSavingsPlansConfiguration { SageMakerSavingsPlansConfiguration(None, None, None, None) }
+private fn zero_SageMakerSavingsPlansConfiguration() -> SageMakerSavingsPlansConfiguration { SageMakerSavingsPlansConfiguration(None, None, None, None) }
 
 /// A SageMakerSavingsPlans with its required members, the others unset.
-pub fn new_sage_maker_savings_plans() -> SageMakerSavingsPlans { SageMakerSavingsPlans(None, None) }
+fn new_sage_maker_savings_plans() -> SageMakerSavingsPlans { SageMakerSavingsPlans(None, None) }
 
-fn zero_SageMakerSavingsPlans() -> SageMakerSavingsPlans { SageMakerSavingsPlans(None, None) }
+private fn zero_SageMakerSavingsPlans() -> SageMakerSavingsPlans { SageMakerSavingsPlans(None, None) }
 
 /// A DbInstanceConfiguration with its required members, the others unset.
-pub fn new_db_instance_configuration() -> DbInstanceConfiguration { DbInstanceConfiguration(None) }
+fn new_db_instance_configuration() -> DbInstanceConfiguration { DbInstanceConfiguration(None) }
 
-fn zero_DbInstanceConfiguration() -> DbInstanceConfiguration { DbInstanceConfiguration(None) }
+private fn zero_DbInstanceConfiguration() -> DbInstanceConfiguration { DbInstanceConfiguration(None) }
 
 /// A RdsDbInstanceConfiguration with its required members, the others unset.
-pub fn new_rds_db_instance_configuration() -> RdsDbInstanceConfiguration { RdsDbInstanceConfiguration(None) }
+fn new_rds_db_instance_configuration() -> RdsDbInstanceConfiguration { RdsDbInstanceConfiguration(None) }
 
-fn zero_RdsDbInstanceConfiguration() -> RdsDbInstanceConfiguration { RdsDbInstanceConfiguration(None) }
+private fn zero_RdsDbInstanceConfiguration() -> RdsDbInstanceConfiguration { RdsDbInstanceConfiguration(None) }
 
 /// A RdsDbInstance with its required members, the others unset.
-pub fn new_rds_db_instance() -> RdsDbInstance { RdsDbInstance(None, None) }
+fn new_rds_db_instance() -> RdsDbInstance { RdsDbInstance(None, None) }
 
-fn zero_RdsDbInstance() -> RdsDbInstance { RdsDbInstance(None, None) }
+private fn zero_RdsDbInstance() -> RdsDbInstance { RdsDbInstance(None, None) }
 
 /// A RdsDbInstanceStorageConfiguration with its required members, the others unset.
-pub fn new_rds_db_instance_storage_configuration() -> RdsDbInstanceStorageConfiguration { RdsDbInstanceStorageConfiguration(None, None, None, None) }
+fn new_rds_db_instance_storage_configuration() -> RdsDbInstanceStorageConfiguration { RdsDbInstanceStorageConfiguration(None, None, None, None) }
 
-fn zero_RdsDbInstanceStorageConfiguration() -> RdsDbInstanceStorageConfiguration { RdsDbInstanceStorageConfiguration(None, None, None, None) }
+private fn zero_RdsDbInstanceStorageConfiguration() -> RdsDbInstanceStorageConfiguration { RdsDbInstanceStorageConfiguration(None, None, None, None) }
 
 /// A RdsDbInstanceStorage with its required members, the others unset.
-pub fn new_rds_db_instance_storage() -> RdsDbInstanceStorage { RdsDbInstanceStorage(None, None) }
+fn new_rds_db_instance_storage() -> RdsDbInstanceStorage { RdsDbInstanceStorage(None, None) }
 
-fn zero_RdsDbInstanceStorage() -> RdsDbInstanceStorage { RdsDbInstanceStorage(None, None) }
+private fn zero_RdsDbInstanceStorage() -> RdsDbInstanceStorage { RdsDbInstanceStorage(None, None) }
 
 /// A AuroraDbClusterStorageConfiguration with its required members, the others unset.
-pub fn new_aurora_db_cluster_storage_configuration() -> AuroraDbClusterStorageConfiguration { AuroraDbClusterStorageConfiguration(None) }
+fn new_aurora_db_cluster_storage_configuration() -> AuroraDbClusterStorageConfiguration { AuroraDbClusterStorageConfiguration(None) }
 
-fn zero_AuroraDbClusterStorageConfiguration() -> AuroraDbClusterStorageConfiguration { AuroraDbClusterStorageConfiguration(None) }
+private fn zero_AuroraDbClusterStorageConfiguration() -> AuroraDbClusterStorageConfiguration { AuroraDbClusterStorageConfiguration(None) }
 
 /// A AuroraDbClusterStorage with its required members, the others unset.
-pub fn new_aurora_db_cluster_storage() -> AuroraDbClusterStorage { AuroraDbClusterStorage(None, None) }
+fn new_aurora_db_cluster_storage() -> AuroraDbClusterStorage { AuroraDbClusterStorage(None, None) }
 
-fn zero_AuroraDbClusterStorage() -> AuroraDbClusterStorage { AuroraDbClusterStorage(None, None) }
+private fn zero_AuroraDbClusterStorage() -> AuroraDbClusterStorage { AuroraDbClusterStorage(None, None) }
 
 /// A DynamoDbReservedCapacityConfiguration with its required members, the others unset.
-pub fn new_dynamo_db_reserved_capacity_configuration() -> DynamoDbReservedCapacityConfiguration { DynamoDbReservedCapacityConfiguration(None, None, None, None, None, None, None, None, None) }
+fn new_dynamo_db_reserved_capacity_configuration() -> DynamoDbReservedCapacityConfiguration { DynamoDbReservedCapacityConfiguration(None, None, None, None, None, None, None, None, None) }
 
-fn zero_DynamoDbReservedCapacityConfiguration() -> DynamoDbReservedCapacityConfiguration { DynamoDbReservedCapacityConfiguration(None, None, None, None, None, None, None, None, None) }
+private fn zero_DynamoDbReservedCapacityConfiguration() -> DynamoDbReservedCapacityConfiguration { DynamoDbReservedCapacityConfiguration(None, None, None, None, None, None, None, None, None) }
 
 /// A DynamoDbReservedCapacity with its required members, the others unset.
-pub fn new_dynamo_db_reserved_capacity() -> DynamoDbReservedCapacity { DynamoDbReservedCapacity(None, None) }
+fn new_dynamo_db_reserved_capacity() -> DynamoDbReservedCapacity { DynamoDbReservedCapacity(None, None) }
 
-fn zero_DynamoDbReservedCapacity() -> DynamoDbReservedCapacity { DynamoDbReservedCapacity(None, None) }
+private fn zero_DynamoDbReservedCapacity() -> DynamoDbReservedCapacity { DynamoDbReservedCapacity(None, None) }
 
 /// A MemoryDbReservedInstancesConfiguration with its required members, the others unset.
-pub fn new_memory_db_reserved_instances_configuration() -> MemoryDbReservedInstancesConfiguration { MemoryDbReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_memory_db_reserved_instances_configuration() -> MemoryDbReservedInstancesConfiguration { MemoryDbReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_MemoryDbReservedInstancesConfiguration() -> MemoryDbReservedInstancesConfiguration { MemoryDbReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_MemoryDbReservedInstancesConfiguration() -> MemoryDbReservedInstancesConfiguration { MemoryDbReservedInstancesConfiguration(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A MemoryDbReservedInstances with its required members, the others unset.
-pub fn new_memory_db_reserved_instances() -> MemoryDbReservedInstances { MemoryDbReservedInstances(None, None) }
+fn new_memory_db_reserved_instances() -> MemoryDbReservedInstances { MemoryDbReservedInstances(None, None) }
 
-fn zero_MemoryDbReservedInstances() -> MemoryDbReservedInstances { MemoryDbReservedInstances(None, None) }
+private fn zero_MemoryDbReservedInstances() -> MemoryDbReservedInstances { MemoryDbReservedInstances(None, None) }
 
 /// A NatGatewayConfiguration with its required members, the others unset.
-pub fn new_nat_gateway_configuration() -> NatGatewayConfiguration { NatGatewayConfiguration(None, None, None) }
+fn new_nat_gateway_configuration() -> NatGatewayConfiguration { NatGatewayConfiguration(None, None, None) }
 
-fn zero_NatGatewayConfiguration() -> NatGatewayConfiguration { NatGatewayConfiguration(None, None, None) }
+private fn zero_NatGatewayConfiguration() -> NatGatewayConfiguration { NatGatewayConfiguration(None, None, None) }
 
 /// A NatGateway with its required members, the others unset.
-pub fn new_nat_gateway() -> NatGateway { NatGateway(None, None) }
+fn new_nat_gateway() -> NatGateway { NatGateway(None, None) }
 
-fn zero_NatGateway() -> NatGateway { NatGateway(None, None) }
+private fn zero_NatGateway() -> NatGateway { NatGateway(None, None) }
 
 /// A DynamoDbTable with its required members, the others unset.
-pub fn new_dynamo_db_table() -> DynamoDbTable { DynamoDbTable(None) }
+fn new_dynamo_db_table() -> DynamoDbTable { DynamoDbTable(None) }
 
-fn zero_DynamoDbTable() -> DynamoDbTable { DynamoDbTable(None) }
+private fn zero_DynamoDbTable() -> DynamoDbTable { DynamoDbTable(None) }
 
 /// A ElastiCacheCluster with its required members, the others unset.
-pub fn new_elasti_cache_cluster() -> ElastiCacheCluster { ElastiCacheCluster(None) }
+fn new_elasti_cache_cluster() -> ElastiCacheCluster { ElastiCacheCluster(None) }
 
-fn zero_ElastiCacheCluster() -> ElastiCacheCluster { ElastiCacheCluster(None) }
+private fn zero_ElastiCacheCluster() -> ElastiCacheCluster { ElastiCacheCluster(None) }
 
 /// A MemoryDbCluster with its required members, the others unset.
-pub fn new_memory_db_cluster() -> MemoryDbCluster { MemoryDbCluster(None) }
+fn new_memory_db_cluster() -> MemoryDbCluster { MemoryDbCluster(None) }
 
-fn zero_MemoryDbCluster() -> MemoryDbCluster { MemoryDbCluster(None) }
+private fn zero_MemoryDbCluster() -> MemoryDbCluster { MemoryDbCluster(None) }
 
 /// A DocumentDbCluster with its required members, the others unset.
-pub fn new_document_db_cluster() -> DocumentDbCluster { DocumentDbCluster(None) }
+fn new_document_db_cluster() -> DocumentDbCluster { DocumentDbCluster(None) }
 
-fn zero_DocumentDbCluster() -> DocumentDbCluster { DocumentDbCluster(None) }
+private fn zero_DocumentDbCluster() -> DocumentDbCluster { DocumentDbCluster(None) }
 
 /// A WorkSpaces with its required members, the others unset.
-pub fn new_work_spaces() -> WorkSpaces { WorkSpaces(None) }
+fn new_work_spaces() -> WorkSpaces { WorkSpaces(None) }
 
-fn zero_WorkSpaces() -> WorkSpaces { WorkSpaces(None) }
+private fn zero_WorkSpaces() -> WorkSpaces { WorkSpaces(None) }
 
 /// A SageMakerEndpoint with its required members, the others unset.
-pub fn new_sage_maker_endpoint() -> SageMakerEndpoint { SageMakerEndpoint(None) }
+fn new_sage_maker_endpoint() -> SageMakerEndpoint { SageMakerEndpoint(None) }
 
-fn zero_SageMakerEndpoint() -> SageMakerEndpoint { SageMakerEndpoint(None) }
+private fn zero_SageMakerEndpoint() -> SageMakerEndpoint { SageMakerEndpoint(None) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag() -> Tag { Tag(None, None) }
+fn new_tag() -> Tag { Tag(None, None) }
 
-fn zero_Tag() -> Tag { Tag(None, None) }
+private fn zero_Tag() -> Tag { Tag(None, None) }
 
 /// A GetRecommendationResponse with its required members, the others unset.
-pub fn new_get_recommendation_response() -> GetRecommendationResponse { GetRecommendationResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_recommendation_response() -> GetRecommendationResponse { GetRecommendationResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetRecommendationResponse() -> GetRecommendationResponse { GetRecommendationResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetRecommendationResponse() -> GetRecommendationResponse { GetRecommendationResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A TimePeriod with its required members, the others unset.
-pub fn new_time_period(start: String, end: String) -> TimePeriod { TimePeriod(start, end) }
+fn new_time_period(start: String, end: String) -> TimePeriod { TimePeriod(start, end) }
 
-fn zero_TimePeriod() -> TimePeriod { TimePeriod(String.from(""), String.from("")) }
+private fn zero_TimePeriod() -> TimePeriod { TimePeriod(String.from(""), String.from("")) }
 
 /// A OrderBy with its required members, the others unset.
-pub fn new_order_by() -> OrderBy { OrderBy(None, None) }
+fn new_order_by() -> OrderBy { OrderBy(None, None) }
 
-fn zero_OrderBy() -> OrderBy { OrderBy(None, None) }
+private fn zero_OrderBy() -> OrderBy { OrderBy(None, None) }
 
 /// A ListEfficiencyMetricsRequest with its required members, the others unset.
-pub fn new_list_efficiency_metrics_request(granularity: String, time_period: TimePeriod) -> ListEfficiencyMetricsRequest { ListEfficiencyMetricsRequest(None, granularity, time_period, None, None, None) }
+fn new_list_efficiency_metrics_request(granularity: String, time_period: TimePeriod) -> ListEfficiencyMetricsRequest { ListEfficiencyMetricsRequest(None, granularity, time_period, None, None, None) }
 
-fn zero_ListEfficiencyMetricsRequest() -> ListEfficiencyMetricsRequest { ListEfficiencyMetricsRequest(None, String.from(""), zero_TimePeriod(), None, None, None) }
+private fn zero_ListEfficiencyMetricsRequest() -> ListEfficiencyMetricsRequest { ListEfficiencyMetricsRequest(None, String.from(""), zero_TimePeriod(), None, None, None) }
 
 /// A MetricsByTime with its required members, the others unset.
-pub fn new_metrics_by_time() -> MetricsByTime { MetricsByTime(None, None, None, None) }
+fn new_metrics_by_time() -> MetricsByTime { MetricsByTime(None, None, None, None) }
 
-fn zero_MetricsByTime() -> MetricsByTime { MetricsByTime(None, None, None, None) }
+private fn zero_MetricsByTime() -> MetricsByTime { MetricsByTime(None, None, None, None) }
 
 /// A EfficiencyMetricsByGroup with its required members, the others unset.
-pub fn new_efficiency_metrics_by_group() -> EfficiencyMetricsByGroup { EfficiencyMetricsByGroup(None, None, None) }
+fn new_efficiency_metrics_by_group() -> EfficiencyMetricsByGroup { EfficiencyMetricsByGroup(None, None, None) }
 
-fn zero_EfficiencyMetricsByGroup() -> EfficiencyMetricsByGroup { EfficiencyMetricsByGroup(None, None, None) }
+private fn zero_EfficiencyMetricsByGroup() -> EfficiencyMetricsByGroup { EfficiencyMetricsByGroup(None, None, None) }
 
 /// A ListEfficiencyMetricsResponse with its required members, the others unset.
-pub fn new_list_efficiency_metrics_response() -> ListEfficiencyMetricsResponse { ListEfficiencyMetricsResponse(None, None) }
+fn new_list_efficiency_metrics_response() -> ListEfficiencyMetricsResponse { ListEfficiencyMetricsResponse(None, None) }
 
-fn zero_ListEfficiencyMetricsResponse() -> ListEfficiencyMetricsResponse { ListEfficiencyMetricsResponse(None, None) }
+private fn zero_ListEfficiencyMetricsResponse() -> ListEfficiencyMetricsResponse { ListEfficiencyMetricsResponse(None, None) }
 
 /// A ListEnrollmentStatusesRequest with its required members, the others unset.
-pub fn new_list_enrollment_statuses_request() -> ListEnrollmentStatusesRequest { ListEnrollmentStatusesRequest(None, None, None, None) }
+fn new_list_enrollment_statuses_request() -> ListEnrollmentStatusesRequest { ListEnrollmentStatusesRequest(None, None, None, None) }
 
-fn zero_ListEnrollmentStatusesRequest() -> ListEnrollmentStatusesRequest { ListEnrollmentStatusesRequest(None, None, None, None) }
+private fn zero_ListEnrollmentStatusesRequest() -> ListEnrollmentStatusesRequest { ListEnrollmentStatusesRequest(None, None, None, None) }
 
 /// A AccountEnrollmentStatus with its required members, the others unset.
-pub fn new_account_enrollment_status() -> AccountEnrollmentStatus { AccountEnrollmentStatus(None, None, None, None) }
+fn new_account_enrollment_status() -> AccountEnrollmentStatus { AccountEnrollmentStatus(None, None, None, None) }
 
-fn zero_AccountEnrollmentStatus() -> AccountEnrollmentStatus { AccountEnrollmentStatus(None, None, None, None) }
+private fn zero_AccountEnrollmentStatus() -> AccountEnrollmentStatus { AccountEnrollmentStatus(None, None, None, None) }
 
 /// A ListEnrollmentStatusesResponse with its required members, the others unset.
-pub fn new_list_enrollment_statuses_response() -> ListEnrollmentStatusesResponse { ListEnrollmentStatusesResponse(None, None, None) }
+fn new_list_enrollment_statuses_response() -> ListEnrollmentStatusesResponse { ListEnrollmentStatusesResponse(None, None, None) }
 
-fn zero_ListEnrollmentStatusesResponse() -> ListEnrollmentStatusesResponse { ListEnrollmentStatusesResponse(None, None, None) }
+private fn zero_ListEnrollmentStatusesResponse() -> ListEnrollmentStatusesResponse { ListEnrollmentStatusesResponse(None, None, None) }
 
 /// A Filter with its required members, the others unset.
-pub fn new_filter() -> Filter { Filter(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_filter() -> Filter { Filter(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Filter() -> Filter { Filter(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Filter() -> Filter { Filter(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListRecommendationSummariesRequest with its required members, the others unset.
-pub fn new_list_recommendation_summaries_request(group_by: String) -> ListRecommendationSummariesRequest { ListRecommendationSummariesRequest(None, group_by, None, None, None) }
+fn new_list_recommendation_summaries_request(group_by: String) -> ListRecommendationSummariesRequest { ListRecommendationSummariesRequest(None, group_by, None, None, None) }
 
-fn zero_ListRecommendationSummariesRequest() -> ListRecommendationSummariesRequest { ListRecommendationSummariesRequest(None, String.from(""), None, None, None) }
+private fn zero_ListRecommendationSummariesRequest() -> ListRecommendationSummariesRequest { ListRecommendationSummariesRequest(None, String.from(""), None, None, None) }
 
 /// A RecommendationSummary with its required members, the others unset.
-pub fn new_recommendation_summary() -> RecommendationSummary { RecommendationSummary(None, None, None) }
+fn new_recommendation_summary() -> RecommendationSummary { RecommendationSummary(None, None, None) }
 
-fn zero_RecommendationSummary() -> RecommendationSummary { RecommendationSummary(None, None, None) }
+private fn zero_RecommendationSummary() -> RecommendationSummary { RecommendationSummary(None, None, None) }
 
 /// A SummaryMetricsResult with its required members, the others unset.
-pub fn new_summary_metrics_result() -> SummaryMetricsResult { SummaryMetricsResult(None) }
+fn new_summary_metrics_result() -> SummaryMetricsResult { SummaryMetricsResult(None) }
 
-fn zero_SummaryMetricsResult() -> SummaryMetricsResult { SummaryMetricsResult(None) }
+private fn zero_SummaryMetricsResult() -> SummaryMetricsResult { SummaryMetricsResult(None) }
 
 /// A ListRecommendationSummariesResponse with its required members, the others unset.
-pub fn new_list_recommendation_summaries_response() -> ListRecommendationSummariesResponse { ListRecommendationSummariesResponse(None, None, None, None, None, None) }
+fn new_list_recommendation_summaries_response() -> ListRecommendationSummariesResponse { ListRecommendationSummariesResponse(None, None, None, None, None, None) }
 
-fn zero_ListRecommendationSummariesResponse() -> ListRecommendationSummariesResponse { ListRecommendationSummariesResponse(None, None, None, None, None, None) }
+private fn zero_ListRecommendationSummariesResponse() -> ListRecommendationSummariesResponse { ListRecommendationSummariesResponse(None, None, None, None, None, None) }
 
 /// A ListRecommendationsRequest with its required members, the others unset.
-pub fn new_list_recommendations_request() -> ListRecommendationsRequest { ListRecommendationsRequest(None, None, None, None, None) }
+fn new_list_recommendations_request() -> ListRecommendationsRequest { ListRecommendationsRequest(None, None, None, None, None) }
 
-fn zero_ListRecommendationsRequest() -> ListRecommendationsRequest { ListRecommendationsRequest(None, None, None, None, None) }
+private fn zero_ListRecommendationsRequest() -> ListRecommendationsRequest { ListRecommendationsRequest(None, None, None, None, None) }
 
 /// A Recommendation with its required members, the others unset.
-pub fn new_recommendation() -> Recommendation { Recommendation(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_recommendation() -> Recommendation { Recommendation(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Recommendation() -> Recommendation { Recommendation(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Recommendation() -> Recommendation { Recommendation(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListRecommendationsResponse with its required members, the others unset.
-pub fn new_list_recommendations_response() -> ListRecommendationsResponse { ListRecommendationsResponse(None, None) }
+fn new_list_recommendations_response() -> ListRecommendationsResponse { ListRecommendationsResponse(None, None) }
 
-fn zero_ListRecommendationsResponse() -> ListRecommendationsResponse { ListRecommendationsResponse(None, None) }
+private fn zero_ListRecommendationsResponse() -> ListRecommendationsResponse { ListRecommendationsResponse(None, None) }
 
 /// A UpdateEnrollmentStatusRequest with its required members, the others unset.
-pub fn new_update_enrollment_status_request(status: String) -> UpdateEnrollmentStatusRequest { UpdateEnrollmentStatusRequest(status, None) }
+fn new_update_enrollment_status_request(status: String) -> UpdateEnrollmentStatusRequest { UpdateEnrollmentStatusRequest(status, None) }
 
-fn zero_UpdateEnrollmentStatusRequest() -> UpdateEnrollmentStatusRequest { UpdateEnrollmentStatusRequest(String.from(""), None) }
+private fn zero_UpdateEnrollmentStatusRequest() -> UpdateEnrollmentStatusRequest { UpdateEnrollmentStatusRequest(String.from(""), None) }
 
 /// A UpdateEnrollmentStatusResponse with its required members, the others unset.
-pub fn new_update_enrollment_status_response() -> UpdateEnrollmentStatusResponse { UpdateEnrollmentStatusResponse(None) }
+fn new_update_enrollment_status_response() -> UpdateEnrollmentStatusResponse { UpdateEnrollmentStatusResponse(None) }
 
-fn zero_UpdateEnrollmentStatusResponse() -> UpdateEnrollmentStatusResponse { UpdateEnrollmentStatusResponse(None) }
+private fn zero_UpdateEnrollmentStatusResponse() -> UpdateEnrollmentStatusResponse { UpdateEnrollmentStatusResponse(None) }
 
 /// A UpdatePreferencesRequest with its required members, the others unset.
-pub fn new_update_preferences_request() -> UpdatePreferencesRequest { UpdatePreferencesRequest(None, None, None) }
+fn new_update_preferences_request() -> UpdatePreferencesRequest { UpdatePreferencesRequest(None, None, None) }
 
-fn zero_UpdatePreferencesRequest() -> UpdatePreferencesRequest { UpdatePreferencesRequest(None, None, None) }
+private fn zero_UpdatePreferencesRequest() -> UpdatePreferencesRequest { UpdatePreferencesRequest(None, None, None) }
 
 /// A UpdatePreferencesResponse with its required members, the others unset.
-pub fn new_update_preferences_response() -> UpdatePreferencesResponse { UpdatePreferencesResponse(None, None, None) }
+fn new_update_preferences_response() -> UpdatePreferencesResponse { UpdatePreferencesResponse(None, None, None) }
 
-fn zero_UpdatePreferencesResponse() -> UpdatePreferencesResponse { UpdatePreferencesResponse(None, None, None) }
+private fn zero_UpdatePreferencesResponse() -> UpdatePreferencesResponse { UpdatePreferencesResponse(None, None, None) }
 
-fn js_GetPreferencesRequest(inout w: json.Writer, v: GetPreferencesRequest) {
+private fn js_GetPreferencesRequest(inout w: json.Writer, v: GetPreferencesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_PreferredCommitment(inout w: json.Writer, v: PreferredCommitment) {
+private fn js_PreferredCommitment(inout w: json.Writer, v: PreferredCommitment) {
     w.begin_object()
     match v.term {
         Some(x) => {
@@ -714,14 +714,14 @@ fn js_PreferredCommitment(inout w: json.Writer, v: PreferredCommitment) {
     w.end_object()
 }
 
-fn jd_PreferredCommitment(d: json.Doc, id: u32) -> PreferredCommitment {
+private fn jd_PreferredCommitment(d: json.Doc, id: u32) -> PreferredCommitment {
     PreferredCommitment(
         match codec.member(d, id, "term") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "paymentOption") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_GetPreferencesResponse(d: json.Doc, id: u32) -> GetPreferencesResponse {
+private fn jd_GetPreferencesResponse(d: json.Doc, id: u32) -> GetPreferencesResponse {
     GetPreferencesResponse(
         match codec.member(d, id, "savingsEstimationMode") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "memberAccountDiscountVisibility") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -729,14 +729,14 @@ fn jd_GetPreferencesResponse(d: json.Doc, id: u32) -> GetPreferencesResponse {
     )
 }
 
-fn js_GetRecommendationRequest(inout w: json.Writer, v: GetRecommendationRequest) {
+private fn js_GetRecommendationRequest(inout w: json.Writer, v: GetRecommendationRequest) {
     w.begin_object()
     w.key(sys.lit("recommendationId"))
     w.string(v.recommendation_id.bytes())
     w.end_object()
 }
 
-fn jd_ComputeConfiguration(d: json.Doc, id: u32) -> ComputeConfiguration {
+private fn jd_ComputeConfiguration(d: json.Doc, id: u32) -> ComputeConfiguration {
     ComputeConfiguration(
         match codec.member(d, id, "vCpu") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "memorySizeInMB") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -745,13 +745,13 @@ fn jd_ComputeConfiguration(d: json.Doc, id: u32) -> ComputeConfiguration {
     )
 }
 
-fn jd_LambdaFunctionConfiguration(d: json.Doc, id: u32) -> LambdaFunctionConfiguration {
+private fn jd_LambdaFunctionConfiguration(d: json.Doc, id: u32) -> LambdaFunctionConfiguration {
     LambdaFunctionConfiguration(
         match codec.member(d, id, "compute") { Some(n) => Some(jd_ComputeConfiguration(d, n)), None => None }
     )
 }
 
-fn jd_Usage(d: json.Doc, id: u32) -> Usage {
+private fn jd_Usage(d: json.Doc, id: u32) -> Usage {
     Usage(
         match codec.member(d, id, "usageType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "usageAmount") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -761,7 +761,7 @@ fn jd_Usage(d: json.Doc, id: u32) -> Usage {
     )
 }
 
-fn jd_CUsageList(d: json.Doc, id: u32) -> List[Usage] {
+private fn jd_CUsageList(d: json.Doc, id: u32) -> List[Usage] {
     let mut out: List[Usage] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -770,7 +770,7 @@ fn jd_CUsageList(d: json.Doc, id: u32) -> List[Usage] {
     out
 }
 
-fn jd_EstimatedDiscounts(d: json.Doc, id: u32) -> EstimatedDiscounts {
+private fn jd_EstimatedDiscounts(d: json.Doc, id: u32) -> EstimatedDiscounts {
     EstimatedDiscounts(
         match codec.member(d, id, "savingsPlansDiscount") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "reservedInstancesDiscount") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -778,7 +778,7 @@ fn jd_EstimatedDiscounts(d: json.Doc, id: u32) -> EstimatedDiscounts {
     )
 }
 
-fn jd_ResourcePricing(d: json.Doc, id: u32) -> ResourcePricing {
+private fn jd_ResourcePricing(d: json.Doc, id: u32) -> ResourcePricing {
     ResourcePricing(
         match codec.member(d, id, "estimatedCostBeforeDiscounts") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "estimatedNetUnusedAmortizedCommitments") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -787,67 +787,67 @@ fn jd_ResourcePricing(d: json.Doc, id: u32) -> ResourcePricing {
     )
 }
 
-fn jd_ResourceCostCalculation(d: json.Doc, id: u32) -> ResourceCostCalculation {
+private fn jd_ResourceCostCalculation(d: json.Doc, id: u32) -> ResourceCostCalculation {
     ResourceCostCalculation(
         match codec.member(d, id, "usages") { Some(n) => Some(jd_CUsageList(d, n)), None => None },
         match codec.member(d, id, "pricing") { Some(n) => Some(jd_ResourcePricing(d, n)), None => None }
     )
 }
 
-fn jd_LambdaFunction(d: json.Doc, id: u32) -> LambdaFunction {
+private fn jd_LambdaFunction(d: json.Doc, id: u32) -> LambdaFunction {
     LambdaFunction(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_LambdaFunctionConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_EcsServiceConfiguration(d: json.Doc, id: u32) -> EcsServiceConfiguration {
+private fn jd_EcsServiceConfiguration(d: json.Doc, id: u32) -> EcsServiceConfiguration {
     EcsServiceConfiguration(
         match codec.member(d, id, "compute") { Some(n) => Some(jd_ComputeConfiguration(d, n)), None => None }
     )
 }
 
-fn jd_EcsService(d: json.Doc, id: u32) -> EcsService {
+private fn jd_EcsService(d: json.Doc, id: u32) -> EcsService {
     EcsService(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_EcsServiceConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_InstanceConfiguration(d: json.Doc, id: u32) -> InstanceConfiguration {
+private fn jd_InstanceConfiguration(d: json.Doc, id: u32) -> InstanceConfiguration {
     InstanceConfiguration(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_Ec2InstanceConfiguration(d: json.Doc, id: u32) -> Ec2InstanceConfiguration {
+private fn jd_Ec2InstanceConfiguration(d: json.Doc, id: u32) -> Ec2InstanceConfiguration {
     Ec2InstanceConfiguration(
         match codec.member(d, id, "instance") { Some(n) => Some(jd_InstanceConfiguration(d, n)), None => None }
     )
 }
 
-fn jd_Ec2Instance(d: json.Doc, id: u32) -> Ec2Instance {
+private fn jd_Ec2Instance(d: json.Doc, id: u32) -> Ec2Instance {
     Ec2Instance(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_Ec2InstanceConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_StorageConfiguration(d: json.Doc, id: u32) -> StorageConfiguration {
+private fn jd_StorageConfiguration(d: json.Doc, id: u32) -> StorageConfiguration {
     StorageConfiguration(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "sizeInGb") { Some(n) => Some(codec.j_f64(d, n)), None => None }
     )
 }
 
-fn jd_BlockStoragePerformanceConfiguration(d: json.Doc, id: u32) -> BlockStoragePerformanceConfiguration {
+private fn jd_BlockStoragePerformanceConfiguration(d: json.Doc, id: u32) -> BlockStoragePerformanceConfiguration {
     BlockStoragePerformanceConfiguration(
         match codec.member(d, id, "iops") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "throughput") { Some(n) => Some(codec.j_f64(d, n)), None => None }
     )
 }
 
-fn jd_EbsVolumeConfiguration(d: json.Doc, id: u32) -> EbsVolumeConfiguration {
+private fn jd_EbsVolumeConfiguration(d: json.Doc, id: u32) -> EbsVolumeConfiguration {
     EbsVolumeConfiguration(
         match codec.member(d, id, "storage") { Some(n) => Some(jd_StorageConfiguration(d, n)), None => None },
         match codec.member(d, id, "performance") { Some(n) => Some(jd_BlockStoragePerformanceConfiguration(d, n)), None => None },
@@ -855,20 +855,20 @@ fn jd_EbsVolumeConfiguration(d: json.Doc, id: u32) -> EbsVolumeConfiguration {
     )
 }
 
-fn jd_EbsVolume(d: json.Doc, id: u32) -> EbsVolume {
+private fn jd_EbsVolume(d: json.Doc, id: u32) -> EbsVolume {
     EbsVolume(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_EbsVolumeConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_MixedInstanceConfiguration(d: json.Doc, id: u32) -> MixedInstanceConfiguration {
+private fn jd_MixedInstanceConfiguration(d: json.Doc, id: u32) -> MixedInstanceConfiguration {
     MixedInstanceConfiguration(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CMixedInstanceConfigurationList(d: json.Doc, id: u32) -> List[MixedInstanceConfiguration] {
+private fn jd_CMixedInstanceConfigurationList(d: json.Doc, id: u32) -> List[MixedInstanceConfiguration] {
     let mut out: List[MixedInstanceConfiguration] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -877,7 +877,7 @@ fn jd_CMixedInstanceConfigurationList(d: json.Doc, id: u32) -> List[MixedInstanc
     out
 }
 
-fn jd_Ec2AutoScalingGroupConfiguration(d: json.Doc, id: u32) -> Ec2AutoScalingGroupConfiguration {
+private fn jd_Ec2AutoScalingGroupConfiguration(d: json.Doc, id: u32) -> Ec2AutoScalingGroupConfiguration {
     Ec2AutoScalingGroupConfiguration(
         match codec.member(d, id, "instance") { Some(n) => Some(jd_InstanceConfiguration(d, n)), None => None },
         match codec.member(d, id, "mixedInstances") { Some(n) => Some(jd_CMixedInstanceConfigurationList(d, n)), None => None },
@@ -886,14 +886,14 @@ fn jd_Ec2AutoScalingGroupConfiguration(d: json.Doc, id: u32) -> Ec2AutoScalingGr
     )
 }
 
-fn jd_Ec2AutoScalingGroup(d: json.Doc, id: u32) -> Ec2AutoScalingGroup {
+private fn jd_Ec2AutoScalingGroup(d: json.Doc, id: u32) -> Ec2AutoScalingGroup {
     Ec2AutoScalingGroup(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_Ec2AutoScalingGroupConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_Ec2ReservedInstancesConfiguration(d: json.Doc, id: u32) -> Ec2ReservedInstancesConfiguration {
+private fn jd_Ec2ReservedInstancesConfiguration(d: json.Doc, id: u32) -> Ec2ReservedInstancesConfiguration {
     Ec2ReservedInstancesConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -914,7 +914,7 @@ fn jd_Ec2ReservedInstancesConfiguration(d: json.Doc, id: u32) -> Ec2ReservedInst
     )
 }
 
-fn jd_ReservedInstancesPricing(d: json.Doc, id: u32) -> ReservedInstancesPricing {
+private fn jd_ReservedInstancesPricing(d: json.Doc, id: u32) -> ReservedInstancesPricing {
     ReservedInstancesPricing(
         match codec.member(d, id, "estimatedOnDemandCost") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "monthlyReservationEligibleCost") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -923,20 +923,20 @@ fn jd_ReservedInstancesPricing(d: json.Doc, id: u32) -> ReservedInstancesPricing
     )
 }
 
-fn jd_ReservedInstancesCostCalculation(d: json.Doc, id: u32) -> ReservedInstancesCostCalculation {
+private fn jd_ReservedInstancesCostCalculation(d: json.Doc, id: u32) -> ReservedInstancesCostCalculation {
     ReservedInstancesCostCalculation(
         match codec.member(d, id, "pricing") { Some(n) => Some(jd_ReservedInstancesPricing(d, n)), None => None }
     )
 }
 
-fn jd_Ec2ReservedInstances(d: json.Doc, id: u32) -> Ec2ReservedInstances {
+private fn jd_Ec2ReservedInstances(d: json.Doc, id: u32) -> Ec2ReservedInstances {
     Ec2ReservedInstances(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_Ec2ReservedInstancesConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ReservedInstancesCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_RdsReservedInstancesConfiguration(d: json.Doc, id: u32) -> RdsReservedInstancesConfiguration {
+private fn jd_RdsReservedInstancesConfiguration(d: json.Doc, id: u32) -> RdsReservedInstancesConfiguration {
     RdsReservedInstancesConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -958,14 +958,14 @@ fn jd_RdsReservedInstancesConfiguration(d: json.Doc, id: u32) -> RdsReservedInst
     )
 }
 
-fn jd_RdsReservedInstances(d: json.Doc, id: u32) -> RdsReservedInstances {
+private fn jd_RdsReservedInstances(d: json.Doc, id: u32) -> RdsReservedInstances {
     RdsReservedInstances(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_RdsReservedInstancesConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ReservedInstancesCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_ElastiCacheReservedInstancesConfiguration(d: json.Doc, id: u32) -> ElastiCacheReservedInstancesConfiguration {
+private fn jd_ElastiCacheReservedInstancesConfiguration(d: json.Doc, id: u32) -> ElastiCacheReservedInstancesConfiguration {
     ElastiCacheReservedInstancesConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -983,14 +983,14 @@ fn jd_ElastiCacheReservedInstancesConfiguration(d: json.Doc, id: u32) -> ElastiC
     )
 }
 
-fn jd_ElastiCacheReservedInstances(d: json.Doc, id: u32) -> ElastiCacheReservedInstances {
+private fn jd_ElastiCacheReservedInstances(d: json.Doc, id: u32) -> ElastiCacheReservedInstances {
     ElastiCacheReservedInstances(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_ElastiCacheReservedInstancesConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ReservedInstancesCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_OpenSearchReservedInstancesConfiguration(d: json.Doc, id: u32) -> OpenSearchReservedInstancesConfiguration {
+private fn jd_OpenSearchReservedInstancesConfiguration(d: json.Doc, id: u32) -> OpenSearchReservedInstancesConfiguration {
     OpenSearchReservedInstancesConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1007,14 +1007,14 @@ fn jd_OpenSearchReservedInstancesConfiguration(d: json.Doc, id: u32) -> OpenSear
     )
 }
 
-fn jd_OpenSearchReservedInstances(d: json.Doc, id: u32) -> OpenSearchReservedInstances {
+private fn jd_OpenSearchReservedInstances(d: json.Doc, id: u32) -> OpenSearchReservedInstances {
     OpenSearchReservedInstances(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_OpenSearchReservedInstancesConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ReservedInstancesCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_RedshiftReservedInstancesConfiguration(d: json.Doc, id: u32) -> RedshiftReservedInstancesConfiguration {
+private fn jd_RedshiftReservedInstancesConfiguration(d: json.Doc, id: u32) -> RedshiftReservedInstancesConfiguration {
     RedshiftReservedInstancesConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1032,14 +1032,14 @@ fn jd_RedshiftReservedInstancesConfiguration(d: json.Doc, id: u32) -> RedshiftRe
     )
 }
 
-fn jd_RedshiftReservedInstances(d: json.Doc, id: u32) -> RedshiftReservedInstances {
+private fn jd_RedshiftReservedInstances(d: json.Doc, id: u32) -> RedshiftReservedInstances {
     RedshiftReservedInstances(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_RedshiftReservedInstancesConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ReservedInstancesCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_Ec2InstanceSavingsPlansConfiguration(d: json.Doc, id: u32) -> Ec2InstanceSavingsPlansConfiguration {
+private fn jd_Ec2InstanceSavingsPlansConfiguration(d: json.Doc, id: u32) -> Ec2InstanceSavingsPlansConfiguration {
     Ec2InstanceSavingsPlansConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "term") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1050,7 +1050,7 @@ fn jd_Ec2InstanceSavingsPlansConfiguration(d: json.Doc, id: u32) -> Ec2InstanceS
     )
 }
 
-fn jd_SavingsPlansPricing(d: json.Doc, id: u32) -> SavingsPlansPricing {
+private fn jd_SavingsPlansPricing(d: json.Doc, id: u32) -> SavingsPlansPricing {
     SavingsPlansPricing(
         match codec.member(d, id, "monthlySavingsPlansEligibleCost") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "estimatedMonthlyCommitment") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -1059,20 +1059,20 @@ fn jd_SavingsPlansPricing(d: json.Doc, id: u32) -> SavingsPlansPricing {
     )
 }
 
-fn jd_SavingsPlansCostCalculation(d: json.Doc, id: u32) -> SavingsPlansCostCalculation {
+private fn jd_SavingsPlansCostCalculation(d: json.Doc, id: u32) -> SavingsPlansCostCalculation {
     SavingsPlansCostCalculation(
         match codec.member(d, id, "pricing") { Some(n) => Some(jd_SavingsPlansPricing(d, n)), None => None }
     )
 }
 
-fn jd_Ec2InstanceSavingsPlans(d: json.Doc, id: u32) -> Ec2InstanceSavingsPlans {
+private fn jd_Ec2InstanceSavingsPlans(d: json.Doc, id: u32) -> Ec2InstanceSavingsPlans {
     Ec2InstanceSavingsPlans(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_Ec2InstanceSavingsPlansConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_SavingsPlansCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_ComputeSavingsPlansConfiguration(d: json.Doc, id: u32) -> ComputeSavingsPlansConfiguration {
+private fn jd_ComputeSavingsPlansConfiguration(d: json.Doc, id: u32) -> ComputeSavingsPlansConfiguration {
     ComputeSavingsPlansConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "term") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1081,14 +1081,14 @@ fn jd_ComputeSavingsPlansConfiguration(d: json.Doc, id: u32) -> ComputeSavingsPl
     )
 }
 
-fn jd_ComputeSavingsPlans(d: json.Doc, id: u32) -> ComputeSavingsPlans {
+private fn jd_ComputeSavingsPlans(d: json.Doc, id: u32) -> ComputeSavingsPlans {
     ComputeSavingsPlans(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_ComputeSavingsPlansConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_SavingsPlansCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_SageMakerSavingsPlansConfiguration(d: json.Doc, id: u32) -> SageMakerSavingsPlansConfiguration {
+private fn jd_SageMakerSavingsPlansConfiguration(d: json.Doc, id: u32) -> SageMakerSavingsPlansConfiguration {
     SageMakerSavingsPlansConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "term") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1097,33 +1097,33 @@ fn jd_SageMakerSavingsPlansConfiguration(d: json.Doc, id: u32) -> SageMakerSavin
     )
 }
 
-fn jd_SageMakerSavingsPlans(d: json.Doc, id: u32) -> SageMakerSavingsPlans {
+private fn jd_SageMakerSavingsPlans(d: json.Doc, id: u32) -> SageMakerSavingsPlans {
     SageMakerSavingsPlans(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_SageMakerSavingsPlansConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_SavingsPlansCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_DbInstanceConfiguration(d: json.Doc, id: u32) -> DbInstanceConfiguration {
+private fn jd_DbInstanceConfiguration(d: json.Doc, id: u32) -> DbInstanceConfiguration {
     DbInstanceConfiguration(
         match codec.member(d, id, "dbInstanceClass") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_RdsDbInstanceConfiguration(d: json.Doc, id: u32) -> RdsDbInstanceConfiguration {
+private fn jd_RdsDbInstanceConfiguration(d: json.Doc, id: u32) -> RdsDbInstanceConfiguration {
     RdsDbInstanceConfiguration(
         match codec.member(d, id, "instance") { Some(n) => Some(jd_DbInstanceConfiguration(d, n)), None => None }
     )
 }
 
-fn jd_RdsDbInstance(d: json.Doc, id: u32) -> RdsDbInstance {
+private fn jd_RdsDbInstance(d: json.Doc, id: u32) -> RdsDbInstance {
     RdsDbInstance(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_RdsDbInstanceConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_RdsDbInstanceStorageConfiguration(d: json.Doc, id: u32) -> RdsDbInstanceStorageConfiguration {
+private fn jd_RdsDbInstanceStorageConfiguration(d: json.Doc, id: u32) -> RdsDbInstanceStorageConfiguration {
     RdsDbInstanceStorageConfiguration(
         match codec.member(d, id, "storageType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "allocatedStorageInGb") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -1132,27 +1132,27 @@ fn jd_RdsDbInstanceStorageConfiguration(d: json.Doc, id: u32) -> RdsDbInstanceSt
     )
 }
 
-fn jd_RdsDbInstanceStorage(d: json.Doc, id: u32) -> RdsDbInstanceStorage {
+private fn jd_RdsDbInstanceStorage(d: json.Doc, id: u32) -> RdsDbInstanceStorage {
     RdsDbInstanceStorage(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_RdsDbInstanceStorageConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_AuroraDbClusterStorageConfiguration(d: json.Doc, id: u32) -> AuroraDbClusterStorageConfiguration {
+private fn jd_AuroraDbClusterStorageConfiguration(d: json.Doc, id: u32) -> AuroraDbClusterStorageConfiguration {
     AuroraDbClusterStorageConfiguration(
         match codec.member(d, id, "storageType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_AuroraDbClusterStorage(d: json.Doc, id: u32) -> AuroraDbClusterStorage {
+private fn jd_AuroraDbClusterStorage(d: json.Doc, id: u32) -> AuroraDbClusterStorage {
     AuroraDbClusterStorage(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_AuroraDbClusterStorageConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_DynamoDbReservedCapacityConfiguration(d: json.Doc, id: u32) -> DynamoDbReservedCapacityConfiguration {
+private fn jd_DynamoDbReservedCapacityConfiguration(d: json.Doc, id: u32) -> DynamoDbReservedCapacityConfiguration {
     DynamoDbReservedCapacityConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1166,14 +1166,14 @@ fn jd_DynamoDbReservedCapacityConfiguration(d: json.Doc, id: u32) -> DynamoDbRes
     )
 }
 
-fn jd_DynamoDbReservedCapacity(d: json.Doc, id: u32) -> DynamoDbReservedCapacity {
+private fn jd_DynamoDbReservedCapacity(d: json.Doc, id: u32) -> DynamoDbReservedCapacity {
     DynamoDbReservedCapacity(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_DynamoDbReservedCapacityConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ReservedInstancesCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_MemoryDbReservedInstancesConfiguration(d: json.Doc, id: u32) -> MemoryDbReservedInstancesConfiguration {
+private fn jd_MemoryDbReservedInstancesConfiguration(d: json.Doc, id: u32) -> MemoryDbReservedInstancesConfiguration {
     MemoryDbReservedInstancesConfiguration(
         match codec.member(d, id, "accountScope") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1191,14 +1191,14 @@ fn jd_MemoryDbReservedInstancesConfiguration(d: json.Doc, id: u32) -> MemoryDbRe
     )
 }
 
-fn jd_MemoryDbReservedInstances(d: json.Doc, id: u32) -> MemoryDbReservedInstances {
+private fn jd_MemoryDbReservedInstances(d: json.Doc, id: u32) -> MemoryDbReservedInstances {
     MemoryDbReservedInstances(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_MemoryDbReservedInstancesConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ReservedInstancesCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_NatGatewayConfiguration(d: json.Doc, id: u32) -> NatGatewayConfiguration {
+private fn jd_NatGatewayConfiguration(d: json.Doc, id: u32) -> NatGatewayConfiguration {
     NatGatewayConfiguration(
         match codec.member(d, id, "activeConnectionCount") { Some(n) => Some(codec.j_i64(d, n)), None => None },
         match codec.member(d, id, "packetsInFromSource") { Some(n) => Some(codec.j_i64(d, n)), None => None },
@@ -1206,50 +1206,50 @@ fn jd_NatGatewayConfiguration(d: json.Doc, id: u32) -> NatGatewayConfiguration {
     )
 }
 
-fn jd_NatGateway(d: json.Doc, id: u32) -> NatGateway {
+private fn jd_NatGateway(d: json.Doc, id: u32) -> NatGateway {
     NatGateway(
         match codec.member(d, id, "configuration") { Some(n) => Some(jd_NatGatewayConfiguration(d, n)), None => None },
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_DynamoDbTable(d: json.Doc, id: u32) -> DynamoDbTable {
+private fn jd_DynamoDbTable(d: json.Doc, id: u32) -> DynamoDbTable {
     DynamoDbTable(
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_ElastiCacheCluster(d: json.Doc, id: u32) -> ElastiCacheCluster {
+private fn jd_ElastiCacheCluster(d: json.Doc, id: u32) -> ElastiCacheCluster {
     ElastiCacheCluster(
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_MemoryDbCluster(d: json.Doc, id: u32) -> MemoryDbCluster {
+private fn jd_MemoryDbCluster(d: json.Doc, id: u32) -> MemoryDbCluster {
     MemoryDbCluster(
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_DocumentDbCluster(d: json.Doc, id: u32) -> DocumentDbCluster {
+private fn jd_DocumentDbCluster(d: json.Doc, id: u32) -> DocumentDbCluster {
     DocumentDbCluster(
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_WorkSpaces(d: json.Doc, id: u32) -> WorkSpaces {
+private fn jd_WorkSpaces(d: json.Doc, id: u32) -> WorkSpaces {
     WorkSpaces(
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_SageMakerEndpoint(d: json.Doc, id: u32) -> SageMakerEndpoint {
+private fn jd_SageMakerEndpoint(d: json.Doc, id: u32) -> SageMakerEndpoint {
     SageMakerEndpoint(
         match codec.member(d, id, "costCalculation") { Some(n) => Some(jd_ResourceCostCalculation(d, n)), None => None }
     )
 }
 
-fn jd_ResourceDetails(d: json.Doc, id: u32) -> ResourceDetails {
+private fn jd_ResourceDetails(d: json.Doc, id: u32) -> ResourceDetails {
     match codec.member(d, id, "lambdaFunction") {
         Some(n) => return ResourceDetails_lambdaFunction(jd_LambdaFunction(d, n))
         None => {}
@@ -1359,7 +1359,7 @@ fn jd_ResourceDetails(d: json.Doc, id: u32) -> ResourceDetails {
     ResourceDetails_Unknown(String.from(""))
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     match v.key {
         Some(x) => {
@@ -1378,14 +1378,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "value") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -1393,7 +1393,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1402,7 +1402,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn jd_GetRecommendationResponse(d: json.Doc, id: u32) -> GetRecommendationResponse {
+private fn jd_GetRecommendationResponse(d: json.Doc, id: u32) -> GetRecommendationResponse {
     GetRecommendationResponse(
         match codec.member(d, id, "recommendationId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "resourceId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1430,7 +1430,7 @@ fn jd_GetRecommendationResponse(d: json.Doc, id: u32) -> GetRecommendationRespon
     )
 }
 
-fn js_TimePeriod(inout w: json.Writer, v: TimePeriod) {
+private fn js_TimePeriod(inout w: json.Writer, v: TimePeriod) {
     w.begin_object()
     w.key(sys.lit("start"))
     w.string(v.start.bytes())
@@ -1439,7 +1439,7 @@ fn js_TimePeriod(inout w: json.Writer, v: TimePeriod) {
     w.end_object()
 }
 
-fn js_OrderBy(inout w: json.Writer, v: OrderBy) {
+private fn js_OrderBy(inout w: json.Writer, v: OrderBy) {
     w.begin_object()
     match v.dimension {
         Some(x) => {
@@ -1458,7 +1458,7 @@ fn js_OrderBy(inout w: json.Writer, v: OrderBy) {
     w.end_object()
 }
 
-fn js_ListEfficiencyMetricsRequest(inout w: json.Writer, v: ListEfficiencyMetricsRequest) {
+private fn js_ListEfficiencyMetricsRequest(inout w: json.Writer, v: ListEfficiencyMetricsRequest) {
     w.begin_object()
     match v.group_by {
         Some(x) => {
@@ -1495,7 +1495,7 @@ fn js_ListEfficiencyMetricsRequest(inout w: json.Writer, v: ListEfficiencyMetric
     w.end_object()
 }
 
-fn jd_MetricsByTime(d: json.Doc, id: u32) -> MetricsByTime {
+private fn jd_MetricsByTime(d: json.Doc, id: u32) -> MetricsByTime {
     MetricsByTime(
         match codec.member(d, id, "score") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "savings") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -1504,7 +1504,7 @@ fn jd_MetricsByTime(d: json.Doc, id: u32) -> MetricsByTime {
     )
 }
 
-fn jd_CMetricsByTimeList(d: json.Doc, id: u32) -> List[MetricsByTime] {
+private fn jd_CMetricsByTimeList(d: json.Doc, id: u32) -> List[MetricsByTime] {
     let mut out: List[MetricsByTime] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1513,7 +1513,7 @@ fn jd_CMetricsByTimeList(d: json.Doc, id: u32) -> List[MetricsByTime] {
     out
 }
 
-fn jd_EfficiencyMetricsByGroup(d: json.Doc, id: u32) -> EfficiencyMetricsByGroup {
+private fn jd_EfficiencyMetricsByGroup(d: json.Doc, id: u32) -> EfficiencyMetricsByGroup {
     EfficiencyMetricsByGroup(
         match codec.member(d, id, "metricsByTime") { Some(n) => Some(jd_CMetricsByTimeList(d, n)), None => None },
         match codec.member(d, id, "group") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1521,7 +1521,7 @@ fn jd_EfficiencyMetricsByGroup(d: json.Doc, id: u32) -> EfficiencyMetricsByGroup
     )
 }
 
-fn jd_CEfficiencyMetricsByGroupList(d: json.Doc, id: u32) -> List[EfficiencyMetricsByGroup] {
+private fn jd_CEfficiencyMetricsByGroupList(d: json.Doc, id: u32) -> List[EfficiencyMetricsByGroup] {
     let mut out: List[EfficiencyMetricsByGroup] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1530,14 +1530,14 @@ fn jd_CEfficiencyMetricsByGroupList(d: json.Doc, id: u32) -> List[EfficiencyMetr
     out
 }
 
-fn jd_ListEfficiencyMetricsResponse(d: json.Doc, id: u32) -> ListEfficiencyMetricsResponse {
+private fn jd_ListEfficiencyMetricsResponse(d: json.Doc, id: u32) -> ListEfficiencyMetricsResponse {
     ListEfficiencyMetricsResponse(
         match codec.member(d, id, "efficiencyMetricsByGroup") { Some(n) => Some(jd_CEfficiencyMetricsByGroupList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListEnrollmentStatusesRequest(inout w: json.Writer, v: ListEnrollmentStatusesRequest) {
+private fn js_ListEnrollmentStatusesRequest(inout w: json.Writer, v: ListEnrollmentStatusesRequest) {
     w.begin_object()
     match v.include_organization_info {
         Some(x) => {
@@ -1570,7 +1570,7 @@ fn js_ListEnrollmentStatusesRequest(inout w: json.Writer, v: ListEnrollmentStatu
     w.end_object()
 }
 
-fn jd_AccountEnrollmentStatus(d: json.Doc, id: u32) -> AccountEnrollmentStatus {
+private fn jd_AccountEnrollmentStatus(d: json.Doc, id: u32) -> AccountEnrollmentStatus {
     AccountEnrollmentStatus(
         match codec.member(d, id, "accountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1579,7 +1579,7 @@ fn jd_AccountEnrollmentStatus(d: json.Doc, id: u32) -> AccountEnrollmentStatus {
     )
 }
 
-fn jd_CAccountEnrollmentStatuses(d: json.Doc, id: u32) -> List[AccountEnrollmentStatus] {
+private fn jd_CAccountEnrollmentStatuses(d: json.Doc, id: u32) -> List[AccountEnrollmentStatus] {
     let mut out: List[AccountEnrollmentStatus] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1588,7 +1588,7 @@ fn jd_CAccountEnrollmentStatuses(d: json.Doc, id: u32) -> List[AccountEnrollment
     out
 }
 
-fn jd_ListEnrollmentStatusesResponse(d: json.Doc, id: u32) -> ListEnrollmentStatusesResponse {
+private fn jd_ListEnrollmentStatusesResponse(d: json.Doc, id: u32) -> ListEnrollmentStatusesResponse {
     ListEnrollmentStatusesResponse(
         match codec.member(d, id, "items") { Some(n) => Some(jd_CAccountEnrollmentStatuses(d, n)), None => None },
         match codec.member(d, id, "includeMemberAccounts") { Some(n) => Some(codec.j_bool(d, n)), None => None },
@@ -1596,7 +1596,7 @@ fn jd_ListEnrollmentStatusesResponse(d: json.Doc, id: u32) -> ListEnrollmentStat
     )
 }
 
-fn js_CImplementationEffortList(inout w: json.Writer, v: List[String]) {
+private fn js_CImplementationEffortList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1604,7 +1604,7 @@ fn js_CImplementationEffortList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CAccountIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CAccountIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1612,7 +1612,7 @@ fn js_CAccountIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CRegionList(inout w: json.Writer, v: List[String]) {
+private fn js_CRegionList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1620,7 +1620,7 @@ fn js_CRegionList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CResourceTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1628,7 +1628,7 @@ fn js_CResourceTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CActionTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CActionTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1636,7 +1636,7 @@ fn js_CActionTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CResourceIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1644,7 +1644,7 @@ fn js_CResourceIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CResourceArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1652,7 +1652,7 @@ fn js_CResourceArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CRecommendationIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CRecommendationIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1660,7 +1660,7 @@ fn js_CRecommendationIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_Filter(inout w: json.Writer, v: Filter) {
+private fn js_Filter(inout w: json.Writer, v: Filter) {
     w.begin_object()
     match v.restart_needed {
         Some(x) => {
@@ -1742,7 +1742,7 @@ fn js_Filter(inout w: json.Writer, v: Filter) {
     w.end_object()
 }
 
-fn js_CSummaryMetricsList(inout w: json.Writer, v: List[String]) {
+private fn js_CSummaryMetricsList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1750,7 +1750,7 @@ fn js_CSummaryMetricsList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListRecommendationSummariesRequest(inout w: json.Writer, v: ListRecommendationSummariesRequest) {
+private fn js_ListRecommendationSummariesRequest(inout w: json.Writer, v: ListRecommendationSummariesRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -1785,7 +1785,7 @@ fn js_ListRecommendationSummariesRequest(inout w: json.Writer, v: ListRecommenda
     w.end_object()
 }
 
-fn jd_RecommendationSummary(d: json.Doc, id: u32) -> RecommendationSummary {
+private fn jd_RecommendationSummary(d: json.Doc, id: u32) -> RecommendationSummary {
     RecommendationSummary(
         match codec.member(d, id, "group") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "estimatedMonthlySavings") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -1793,7 +1793,7 @@ fn jd_RecommendationSummary(d: json.Doc, id: u32) -> RecommendationSummary {
     )
 }
 
-fn jd_CRecommendationSummariesList(d: json.Doc, id: u32) -> List[RecommendationSummary] {
+private fn jd_CRecommendationSummariesList(d: json.Doc, id: u32) -> List[RecommendationSummary] {
     let mut out: List[RecommendationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1802,13 +1802,13 @@ fn jd_CRecommendationSummariesList(d: json.Doc, id: u32) -> List[RecommendationS
     out
 }
 
-fn jd_SummaryMetricsResult(d: json.Doc, id: u32) -> SummaryMetricsResult {
+private fn jd_SummaryMetricsResult(d: json.Doc, id: u32) -> SummaryMetricsResult {
     SummaryMetricsResult(
         match codec.member(d, id, "savingsPercentage") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ListRecommendationSummariesResponse(d: json.Doc, id: u32) -> ListRecommendationSummariesResponse {
+private fn jd_ListRecommendationSummariesResponse(d: json.Doc, id: u32) -> ListRecommendationSummariesResponse {
     ListRecommendationSummariesResponse(
         match codec.member(d, id, "estimatedTotalDedupedSavings") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "items") { Some(n) => Some(jd_CRecommendationSummariesList(d, n)), None => None },
@@ -1819,7 +1819,7 @@ fn jd_ListRecommendationSummariesResponse(d: json.Doc, id: u32) -> ListRecommend
     )
 }
 
-fn js_ListRecommendationsRequest(inout w: json.Writer, v: ListRecommendationsRequest) {
+private fn js_ListRecommendationsRequest(inout w: json.Writer, v: ListRecommendationsRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -1859,7 +1859,7 @@ fn js_ListRecommendationsRequest(inout w: json.Writer, v: ListRecommendationsReq
     w.end_object()
 }
 
-fn jd_Recommendation(d: json.Doc, id: u32) -> Recommendation {
+private fn jd_Recommendation(d: json.Doc, id: u32) -> Recommendation {
     Recommendation(
         match codec.member(d, id, "recommendationId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "accountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1885,7 +1885,7 @@ fn jd_Recommendation(d: json.Doc, id: u32) -> Recommendation {
     )
 }
 
-fn jd_CRecommendationList(d: json.Doc, id: u32) -> List[Recommendation] {
+private fn jd_CRecommendationList(d: json.Doc, id: u32) -> List[Recommendation] {
     let mut out: List[Recommendation] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1894,14 +1894,14 @@ fn jd_CRecommendationList(d: json.Doc, id: u32) -> List[Recommendation] {
     out
 }
 
-fn jd_ListRecommendationsResponse(d: json.Doc, id: u32) -> ListRecommendationsResponse {
+private fn jd_ListRecommendationsResponse(d: json.Doc, id: u32) -> ListRecommendationsResponse {
     ListRecommendationsResponse(
         match codec.member(d, id, "items") { Some(n) => Some(jd_CRecommendationList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_UpdateEnrollmentStatusRequest(inout w: json.Writer, v: UpdateEnrollmentStatusRequest) {
+private fn js_UpdateEnrollmentStatusRequest(inout w: json.Writer, v: UpdateEnrollmentStatusRequest) {
     w.begin_object()
     w.key(sys.lit("status"))
     w.string(v.status.bytes())
@@ -1915,13 +1915,13 @@ fn js_UpdateEnrollmentStatusRequest(inout w: json.Writer, v: UpdateEnrollmentSta
     w.end_object()
 }
 
-fn jd_UpdateEnrollmentStatusResponse(d: json.Doc, id: u32) -> UpdateEnrollmentStatusResponse {
+private fn jd_UpdateEnrollmentStatusResponse(d: json.Doc, id: u32) -> UpdateEnrollmentStatusResponse {
     UpdateEnrollmentStatusResponse(
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_UpdatePreferencesRequest(inout w: json.Writer, v: UpdatePreferencesRequest) {
+private fn js_UpdatePreferencesRequest(inout w: json.Writer, v: UpdatePreferencesRequest) {
     w.begin_object()
     match v.savings_estimation_mode {
         Some(x) => {
@@ -1947,7 +1947,7 @@ fn js_UpdatePreferencesRequest(inout w: json.Writer, v: UpdatePreferencesRequest
     w.end_object()
 }
 
-fn jd_UpdatePreferencesResponse(d: json.Doc, id: u32) -> UpdatePreferencesResponse {
+private fn jd_UpdatePreferencesResponse(d: json.Doc, id: u32) -> UpdatePreferencesResponse {
     UpdatePreferencesResponse(
         match codec.member(d, id, "savingsEstimationMode") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "memberAccountDiscountVisibility") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1956,7 +1956,7 @@ fn jd_UpdatePreferencesResponse(d: json.Doc, id: u32) -> UpdatePreferencesRespon
 }
 
 /// Returns a set of preferences for an account in order to add account-specific preferences into the service.
-pub fn get_preferences(c: Client, input: GetPreferencesRequest) -> Result[GetPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_preferences(c: Client, input: GetPreferencesRequest) -> Result[GetPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPreferences")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("CostOptimizationHubService.GetPreferences"))
@@ -1972,7 +1972,7 @@ pub fn get_preferences(c: Client, input: GetPreferencesRequest) -> Result[GetPre
 }
 
 /// Returns both the current and recommended resource configuration and the estimated cost impact for a recommendation.
-pub fn get_recommendation(c: Client, input: GetRecommendationRequest) -> Result[GetRecommendationResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_recommendation(c: Client, input: GetRecommendationRequest) -> Result[GetRecommendationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRecommendation")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("CostOptimizationHubService.GetRecommendation"))
@@ -1988,7 +1988,7 @@ pub fn get_recommendation(c: Client, input: GetRecommendationRequest) -> Result[
 }
 
 /// Returns cost efficiency metrics aggregated over time and optionally grouped by a specified dimension.
-pub fn list_efficiency_metrics(c: Client, input: ListEfficiencyMetricsRequest) -> Result[ListEfficiencyMetricsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_efficiency_metrics(c: Client, input: ListEfficiencyMetricsRequest) -> Result[ListEfficiencyMetricsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListEfficiencyMetrics")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("CostOptimizationHubService.ListEfficiencyMetrics"))
@@ -2004,7 +2004,7 @@ pub fn list_efficiency_metrics(c: Client, input: ListEfficiencyMetricsRequest) -
 }
 
 /// Every page of `list_efficiency_metrics`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_efficiency_metrics_pages(c: Client, input: ListEfficiencyMetricsRequest, max_pages: usize) -> Result[List[ListEfficiencyMetricsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_efficiency_metrics_pages(c: Client, input: ListEfficiencyMetricsRequest, max_pages: usize) -> Result[List[ListEfficiencyMetricsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListEfficiencyMetricsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2027,7 +2027,7 @@ pub fn list_efficiency_metrics_pages(c: Client, input: ListEfficiencyMetricsRequ
 }
 
 /// Retrieves the enrollment status for an account.
-pub fn list_enrollment_statuses(c: Client, input: ListEnrollmentStatusesRequest) -> Result[ListEnrollmentStatusesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_enrollment_statuses(c: Client, input: ListEnrollmentStatusesRequest) -> Result[ListEnrollmentStatusesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListEnrollmentStatuses")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("CostOptimizationHubService.ListEnrollmentStatuses"))
@@ -2043,7 +2043,7 @@ pub fn list_enrollment_statuses(c: Client, input: ListEnrollmentStatusesRequest)
 }
 
 /// Every page of `list_enrollment_statuses`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_enrollment_statuses_pages(c: Client, input: ListEnrollmentStatusesRequest, max_pages: usize) -> Result[List[ListEnrollmentStatusesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_enrollment_statuses_pages(c: Client, input: ListEnrollmentStatusesRequest, max_pages: usize) -> Result[List[ListEnrollmentStatusesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListEnrollmentStatusesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2066,7 +2066,7 @@ pub fn list_enrollment_statuses_pages(c: Client, input: ListEnrollmentStatusesRe
 }
 
 /// Returns a concise representation of savings estimates for resources.
-pub fn list_recommendation_summaries(c: Client, input: ListRecommendationSummariesRequest) -> Result[ListRecommendationSummariesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_recommendation_summaries(c: Client, input: ListRecommendationSummariesRequest) -> Result[ListRecommendationSummariesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListRecommendationSummaries")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("CostOptimizationHubService.ListRecommendationSummaries"))
@@ -2082,7 +2082,7 @@ pub fn list_recommendation_summaries(c: Client, input: ListRecommendationSummari
 }
 
 /// Every page of `list_recommendation_summaries`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_recommendation_summaries_pages(c: Client, input: ListRecommendationSummariesRequest, max_pages: usize) -> Result[List[ListRecommendationSummariesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_recommendation_summaries_pages(c: Client, input: ListRecommendationSummariesRequest, max_pages: usize) -> Result[List[ListRecommendationSummariesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListRecommendationSummariesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2105,7 +2105,7 @@ pub fn list_recommendation_summaries_pages(c: Client, input: ListRecommendationS
 }
 
 /// Returns a list of recommendations.
-pub fn list_recommendations(c: Client, input: ListRecommendationsRequest) -> Result[ListRecommendationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_recommendations(c: Client, input: ListRecommendationsRequest) -> Result[ListRecommendationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListRecommendations")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("CostOptimizationHubService.ListRecommendations"))
@@ -2121,7 +2121,7 @@ pub fn list_recommendations(c: Client, input: ListRecommendationsRequest) -> Res
 }
 
 /// Every page of `list_recommendations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_recommendations_pages(c: Client, input: ListRecommendationsRequest, max_pages: usize) -> Result[List[ListRecommendationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_recommendations_pages(c: Client, input: ListRecommendationsRequest, max_pages: usize) -> Result[List[ListRecommendationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListRecommendationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2144,7 +2144,7 @@ pub fn list_recommendations_pages(c: Client, input: ListRecommendationsRequest, 
 }
 
 /// Updates the enrollment (opt in and opt out) status of an account to the Cost Optimization Hub service.
-pub fn update_enrollment_status(c: Client, input: UpdateEnrollmentStatusRequest) -> Result[UpdateEnrollmentStatusResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_enrollment_status(c: Client, input: UpdateEnrollmentStatusRequest) -> Result[UpdateEnrollmentStatusResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateEnrollmentStatus")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("CostOptimizationHubService.UpdateEnrollmentStatus"))
@@ -2160,7 +2160,7 @@ pub fn update_enrollment_status(c: Client, input: UpdateEnrollmentStatusRequest)
 }
 
 /// Updates a set of preferences for an account in order to add account-specific preferences into the service.
-pub fn update_preferences(c: Client, input: UpdatePreferencesRequest) -> Result[UpdatePreferencesResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_preferences(c: Client, input: UpdatePreferencesRequest) -> Result[UpdatePreferencesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdatePreferences")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("CostOptimizationHubService.UpdatePreferences"))
@@ -2175,4 +2175,4 @@ pub fn update_preferences(c: Client, input: UpdatePreferencesRequest) -> Result[
     Ok(jd_UpdatePreferencesResponse(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cost-optimization-hub-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cost-optimization-hub-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cost-optimization-hub.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cost-optimization-hub.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cost-optimization-hub-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cost-optimization-hub-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cost-optimization-hub.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://cost-optimization-hub.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

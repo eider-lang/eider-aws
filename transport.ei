@@ -21,14 +21,14 @@ import aws.sigv4
 
 /// How to sign: the credentials, the signing region and service name, S3's rules, and the
 /// payload hash to use instead of hashing the body (`UNSIGNED-PAYLOAD`).
-pub type Signing = { creds: identity.Credentials, region: String, service: String, s3: bool, payload_hash: List[u8] }
+type Signing = { creds: identity.Credentials, region: String, service: String, s3: bool, payload_hash: List[u8] }
 
 /// A request to send: `url` is absolute (`https://host[:port]/path?query`), already encoded.
-pub type Outgoing = { method: String, url: String, headers: List[http.Header], body: List[u8] }
+type Outgoing = { method: String, url: String, headers: List[http.Header], body: List[u8] }
 
 /// An HTTP client with the system's trust roots, that follows no redirects (AWS answers 3xx
 /// itself where it means them) and reads bodies up to `max_body` bytes.
-pub fn http_client(max_body: usize) -> Result[pool.Client, ioerror.Error] uses fs {
+fn http_client(max_body: usize) -> Result[pool.Client, ioerror.Error] uses fs {
     let c = pool.system()?
     let mut lim = http.limits()
     lim.max_body = max_body
@@ -37,7 +37,7 @@ pub fn http_client(max_body: usize) -> Result[pool.Client, ioerror.Error] uses f
 
 /// The HTTPS client for an environment: `http_client`, or, when `config.ca_bundle` names a PEM
 /// file (`AWS_CA_BUNDLE`, the profile's `ca_bundle`), one that trusts only those certificates.
-pub fn client_for(e: config.Env, max_body: usize) -> Result[pool.Client, ioerror.Error] uses fs {
+fn client_for(e: config.Env, max_body: usize) -> Result[pool.Client, ioerror.Error] uses fs {
     match config.ca_bundle(e) {
         Some(path) => {
             let pem = match fs.read(config.path_of(e, path.copy())) {
@@ -60,18 +60,18 @@ pub fn client_for(e: config.Env, max_body: usize) -> Result[pool.Client, ioerror
 }
 
 /// A client for plain-HTTP endpoints only (IMDS, container credentials, local test servers).
-pub fn plain_client() -> pool.Client { pool.new().with_max_redirects(0) }
+fn plain_client() -> pool.Client { pool.new().with_max_redirects(0) }
 
-pub fn signing(creds: identity.Credentials, region: String, service: String) -> Signing {
+fn signing(creds: identity.Credentials, region: String, service: String) -> Signing {
     Signing(creds, region, service, false, List.new())
 }
 
-pub fn outgoing(method: str, url: String) -> Outgoing { Outgoing(String.from(method), url, List.new(), List.new()) }
+fn outgoing(method: str, url: String) -> Outgoing { Outgoing(String.from(method), url, List.new(), List.new()) }
 
-pub fn header(name: str, value: List[u8]) -> http.Header { http.Header(sys.lit(name), value) }
+fn header(name: str, value: List[u8]) -> http.Header { http.Header(sys.lit(name), value) }
 
 /// The URL's parts: whether it is https, the Host header's value, and the request target.
-pub fn split_url(url: String) -> Result[(bool, List[u8], List[u8]), ioerror.Error] {
+fn split_url(url: String) -> Result[(bool, List[u8], List[u8]), ioerror.Error] {
     match secure.parse_url(url.bytes()) {
         Ok(u) => {
             let dflt = if u.secure { 443 } else { 80 }
@@ -89,13 +89,13 @@ pub fn split_url(url: String) -> Result[(bool, List[u8], List[u8]), ioerror.Erro
 
 /// The request with `Host`, and with `X-Amz-Date`, the session token and `Authorization` when
 /// `sign` is given, signed at `now`.
-pub fn signed(o: Outgoing, sign: Option[Signing], now: time.Timestamp) -> Result[Outgoing, ioerror.Error] {
+fn signed(o: Outgoing, sign: Option[Signing], now: time.Timestamp) -> Result[Outgoing, ioerror.Error] {
     let (out, _) = signed_with(o, sign, now)?
     Ok(out)
 }
 
 /// `signed`, and what the body's own signatures continue from: the parameters and the request's signature.
-fn signed_with(o: Outgoing, sign: Option[Signing], now: time.Timestamp) -> Result[(Outgoing, Option[(sigv4.Params, List[u8])]), ioerror.Error] {
+private fn signed_with(o: Outgoing, sign: Option[Signing], now: time.Timestamp) -> Result[(Outgoing, Option[(sigv4.Params, List[u8])]), ioerror.Error] {
     let (_, host, target) = split_url(o.url.copy())?
     let mut hs: List[http.Header] = List.new()
     hs.push(header("Host", host))
@@ -140,7 +140,7 @@ fn signed_with(o: Outgoing, sign: Option[Signing], now: time.Timestamp) -> Resul
 }
 
 /// Signs `o` (when `sign` is given) and sends it before `timeout`. Any status is an Ok.
-pub fn send(c: pool.Client, o: Outgoing, sign: Option[Signing], timeout: time.Duration) -> Result[http.Response, ioerror.Error] uses net, io, clock, threads {
+fn send(c: pool.Client, o: Outgoing, sign: Option[Signing], timeout: time.Duration) -> Result[http.Response, ioerror.Error] uses net, io, clock, threads {
     let call = prepared(o, sign, timeout)?
     c.send(call)
 }
@@ -148,7 +148,7 @@ pub fn send(c: pool.Client, o: Outgoing, sign: Option[Signing], timeout: time.Du
 /// `send`, returning as soon as the response's head is there, with the body still to be read
 /// (`timeout` covers the head, then each read).
 @[allow(deprecated)] // (a stop has the error kind that callers know)
-pub fn open(c: pool.Client, o: Outgoing, sign: Option[Signing], timeout: time.Duration, stop: pool.Cancel) -> Result[pool.Opened, ioerror.Error] uses net, io, clock, threads {
+fn open(c: pool.Client, o: Outgoing, sign: Option[Signing], timeout: time.Duration, stop: pool.Cancel) -> Result[pool.Opened, ioerror.Error] uses net, io, clock, threads {
     let call = prepared(o, sign, timeout)?
     match c.open_cancellable(call, stop) {
         Ok(r) => Ok(r)
@@ -157,14 +157,14 @@ pub fn open(c: pool.Client, o: Outgoing, sign: Option[Signing], timeout: time.Du
 }
 
 /// The size of the chunks a body is signed in.
-const CHUNK: usize = 65536
+private const CHUNK: usize = 65536
 
-const CRC32: str = "x-amz-checksum-crc32"
+private const CRC32: str = "x-amz-checksum-crc32"
 
 /// `send` with the body read from `src` while it goes out; `timeout` is the time for each piece of it,
 /// and for the response. For S3 (`sign.s3`, unless its payload hash is `UNSIGNED-PAYLOAD`) the
 /// body is signed in chunks (`aws-chunked`), followed by its CRC-32 when `checksum` is set.
-pub fn send_from(c: pool.Client, o: Outgoing, src: pool.Source, checksum: bool, sign: Signing, timeout: time.Duration) -> Result[http.Response, ioerror.Error] uses net, io, clock, threads {
+fn send_from(c: pool.Client, o: Outgoing, src: pool.Source, checksum: bool, sign: Signing, timeout: time.Duration) -> Result[http.Response, ioerror.Error] uses net, io, clock, threads {
     let size = match src.size {
         Some(n) => n
         None => return Err(ioerror.new(ioerror.InvalidInput, "the size of the request body must be known"))
@@ -210,11 +210,11 @@ pub fn send_from(c: pool.Client, o: Outgoing, src: pool.Source, checksum: bool, 
 /// A request whose body is a stream of events, sent while the response is read: an HTTP/2 connection of its
 /// own, the open stream (its head sent, nothing else), and what signs the events. The connection ends
 /// when its last copy is dropped.
-pub type TwoWay = { conn: h2.Client, stream: h2.Stream, signer: sigv4.EventSigner }
+type TwoWay = { conn: h2.Client, stream: h2.Stream, signer: sigv4.EventSigner }
 
 /// Connects to `o`'s endpoint and sends the signed head, all before `timeout`. HTTP/2 only: over TLS
 /// the server must select it, and a plain `http://` endpoint (a test's) must speak it from the start.
-pub fn open_two_way(c: pool.Client, o: Outgoing, sign: Signing, timeout: time.Duration) -> Result[TwoWay, ioerror.Error] uses net, io, clock, threads {
+fn open_two_way(c: pool.Client, o: Outgoing, sign: Signing, timeout: time.Duration) -> Result[TwoWay, ioerror.Error] uses net, io, clock, threads {
     let dl = time.after(timeout)
     let mut sg = sign.copy()
     sg.payload_hash = sys.lit(sigv4.STREAMING_EVENTS)
@@ -262,10 +262,10 @@ pub fn open_two_way(c: pool.Client, o: Outgoing, sign: Signing, timeout: time.Du
     }
 }
 
-type Encoding = { chunks: sigv4.Chunks, crc: checksum.Crc32, ready: List[u8], at: usize, over: bool }
+private type Encoding = { chunks: sigv4.Chunks, crc: checksum.Crc32, ready: List[u8], at: usize, over: bool }
 
 /// `body` as signed chunks of `CHUNK` bytes and their end.
-fn in_chunks(body: http.Body, chunks: sigv4.Chunks, trailer: bool) -> http.Body {
+private fn in_chunks(body: http.Body, chunks: sigv4.Chunks, trailer: bool) -> http.Body {
     let st = sync.lock(Encoding(chunks, checksum.crc32_new(), List.new(), 0, false))
     let pull = body.pull
     http.Body(|max: usize, dl: time.Deadline| -> Result[List[u8], ioerror.Error] {
@@ -299,11 +299,11 @@ fn in_chunks(body: http.Body, chunks: sigv4.Chunks, trailer: bool) -> http.Body 
     })
 }
 
-fn crc_text(c: u32) -> List[u8] {
+private fn crc_text(c: u32) -> List[u8] {
     encoding.base64(List[((c >> 24) & 255) as u8, ((c >> 16) & 255) as u8, ((c >> 8) & 255) as u8, (c & 255) as u8]).bytes()
 }
 
-fn prepared(o: Outgoing, sign: Option[Signing], timeout: time.Duration) -> Result[pool.Call, ioerror.Error] uses clock {
+private fn prepared(o: Outgoing, sign: Option[Signing], timeout: time.Duration) -> Result[pool.Call, ioerror.Error] uses clock {
     let s = signed(o, sign, time.now_utc())?
     let mut call = pool.call("GET", s.url.bytes()).with_timeout(timeout).with_max_redirects(0)
     call.method = s.method.bytes()

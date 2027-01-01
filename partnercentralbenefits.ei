@@ -15,384 +15,384 @@ import aws.client as runtime
 import aws.partitions
 
 /// A PartnerCentral Benefits client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("PartnerCentral Benefits"), String.from("partnercentral-benefits"), client.AwsJson1_0, String.from("2018-05-10"), rules, String.from("PartnerCentralBenefitsService"), false)))
 }
 
 /// Represents a specific change to be made to a benefit application field.
-pub type Amendment = { field_path: String, new_value: String }
+type Amendment = { field_path: String, new_value: String }
 
-pub type AmendBenefitApplicationInput = { catalog: String, client_token: String, revision: String, identifier: String, amendment_reason: String, amendments: List[Amendment] }
+type AmendBenefitApplicationInput = { catalog: String, client_token: String, revision: String, identifier: String, amendment_reason: String, amendments: List[Amendment] }
 
-pub type AmendBenefitApplicationOutput = { unused_: bool }
+type AmendBenefitApplicationOutput = { unused_: bool }
 
-pub type AssociateBenefitApplicationResourceInput = { catalog: String, benefit_application_identifier: String, resource_arn: String }
+type AssociateBenefitApplicationResourceInput = { catalog: String, benefit_application_identifier: String, resource_arn: String }
 
-pub type AssociateBenefitApplicationResourceOutput = { id: Option[String], arn: Option[String], revision: Option[String] }
+type AssociateBenefitApplicationResourceOutput = { id: Option[String], arn: Option[String], revision: Option[String] }
 
-pub type CancelBenefitApplicationInput = { catalog: String, client_token: String, identifier: String, reason: Option[String] }
+type CancelBenefitApplicationInput = { catalog: String, client_token: String, identifier: String, reason: Option[String] }
 
-pub type CancelBenefitApplicationOutput = { unused_: bool }
+type CancelBenefitApplicationOutput = { unused_: bool }
 
 /// Represents a key-value pair used for categorizing and organizing AWS resources.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
 /// Represents contact information for a partner representative.
-pub type Contact = { email: Option[String], first_name: Option[String], last_name: Option[String], business_title: Option[String], phone: Option[String] }
+type Contact = { email: Option[String], first_name: Option[String], last_name: Option[String], business_title: Option[String], phone: Option[String] }
 
 /// Represents input information for uploading a file to a benefit application.
-pub type FileInput = { file_uri: String, business_use_case: Option[String] }
+type FileInput = { file_uri: String, business_use_case: Option[String] }
 
-pub type CreateBenefitApplicationInput = { catalog: String, client_token: String, name: Option[String], description: Option[String], benefit_identifier: String, fulfillment_types: Option[List[String]], benefit_application_details: Option[String], tags: Option[List[Tag]], associated_resources: Option[List[String]], partner_contacts: Option[List[Contact]], file_details: Option[List[FileInput]] }
+type CreateBenefitApplicationInput = { catalog: String, client_token: String, name: Option[String], description: Option[String], benefit_identifier: String, fulfillment_types: Option[List[String]], benefit_application_details: Option[String], tags: Option[List[Tag]], associated_resources: Option[List[String]], partner_contacts: Option[List[Contact]], file_details: Option[List[FileInput]] }
 
-pub type CreateBenefitApplicationOutput = { id: Option[String], arn: Option[String], revision: Option[String] }
+type CreateBenefitApplicationOutput = { id: Option[String], arn: Option[String], revision: Option[String] }
 
-pub type DisassociateBenefitApplicationResourceInput = { catalog: String, benefit_application_identifier: String, resource_arn: String }
+type DisassociateBenefitApplicationResourceInput = { catalog: String, benefit_application_identifier: String, resource_arn: String }
 
-pub type DisassociateBenefitApplicationResourceOutput = { id: Option[String], arn: Option[String], revision: Option[String] }
+type DisassociateBenefitApplicationResourceOutput = { id: Option[String], arn: Option[String], revision: Option[String] }
 
-pub type GetBenefitInput = { catalog: String, identifier: String }
+type GetBenefitInput = { catalog: String, identifier: String }
 
-pub type GetBenefitOutput = { id: Option[String], catalog: Option[String], arn: Option[String], name: Option[String], description: Option[String], programs: Option[List[String]], fulfillment_types: Option[List[String]], benefit_request_schema: Option[String], status: Option[String] }
+type GetBenefitOutput = { id: Option[String], catalog: Option[String], arn: Option[String], name: Option[String], description: Option[String], programs: Option[List[String]], fulfillment_types: Option[List[String]], benefit_request_schema: Option[String], status: Option[String] }
 
-pub type GetBenefitAllocationInput = { catalog: String, identifier: String }
+type GetBenefitAllocationInput = { catalog: String, identifier: String }
 
 /// Represents a monetary amount with its associated currency.
-pub type MonetaryValue = { amount: String, currency_code: String }
+type MonetaryValue = { amount: String, currency_code: String }
 
 /// Represents detailed information about a specific issuance of benefit value.
-pub type IssuanceDetail = { issuance_id: Option[String], issuance_amount: Option[MonetaryValue], issued_at: Option[time.Timestamp] }
+type IssuanceDetail = { issuance_id: Option[String], issuance_amount: Option[MonetaryValue], issued_at: Option[time.Timestamp] }
 
 /// Contains information about disbursement-based benefit fulfillment, such as direct payments or reimbursements.
-pub type DisbursementDetails = { disbursed_amount: Option[MonetaryValue], issuance_details: Option[IssuanceDetail] }
+type DisbursementDetails = { disbursed_amount: Option[MonetaryValue], issuance_details: Option[IssuanceDetail] }
 
 /// Contains information about consumable benefit fulfillment, such as usage quotas or service limits.
-pub type ConsumableDetails = { allocated_amount: Option[MonetaryValue], remaining_amount: Option[MonetaryValue], utilized_amount: Option[MonetaryValue], issuance_details: Option[IssuanceDetail] }
+type ConsumableDetails = { allocated_amount: Option[MonetaryValue], remaining_amount: Option[MonetaryValue], utilized_amount: Option[MonetaryValue], issuance_details: Option[IssuanceDetail] }
 
 /// Represents an AWS credit code that can be applied to an AWS account for billing purposes.
-pub type CreditCode = { aws_account_id: String, value: MonetaryValue, aws_credit_code: String, status: String, issued_at: time.Timestamp, expires_at: time.Timestamp }
+type CreditCode = { aws_account_id: String, value: MonetaryValue, aws_credit_code: String, status: String, issued_at: time.Timestamp, expires_at: time.Timestamp }
 
 /// Contains information about credit-based benefit fulfillment, including AWS promotional credits.
-pub type CreditDetails = { allocated_amount: MonetaryValue, issued_amount: MonetaryValue, codes: List[CreditCode] }
+type CreditDetails = { allocated_amount: MonetaryValue, issued_amount: MonetaryValue, codes: List[CreditCode] }
 
 /// Contains information about access-based benefit fulfillment, such as service permissions or feature access.
-pub type AccessDetails = { description: Option[String] }
+type AccessDetails = { description: Option[String] }
 
 /// Contains comprehensive information about how a benefit allocation is fulfilled across different fulfillment types.
-pub type FulfillmentDetails = | FulfillmentDetails_DisbursementDetails(v: DisbursementDetails) | FulfillmentDetails_ConsumableDetails(v: ConsumableDetails) | FulfillmentDetails_CreditDetails(v: CreditDetails) | FulfillmentDetails_AccessDetails(v: AccessDetails) | FulfillmentDetails_Unknown(name: String)
+type FulfillmentDetails = | FulfillmentDetails_DisbursementDetails(v: DisbursementDetails) | FulfillmentDetails_ConsumableDetails(v: ConsumableDetails) | FulfillmentDetails_CreditDetails(v: CreditDetails) | FulfillmentDetails_AccessDetails(v: AccessDetails) | FulfillmentDetails_Unknown(name: String)
 
-pub type GetBenefitAllocationOutput = { id: Option[String], catalog: Option[String], arn: Option[String], name: Option[String], description: Option[String], status: Option[String], status_reason: Option[String], benefit_application_id: Option[String], benefit_id: Option[String], fulfillment_type: Option[String], applicable_benefit_ids: Option[List[String]], fulfillment_detail: Option[FulfillmentDetails], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], starts_at: Option[time.Timestamp], expires_at: Option[time.Timestamp] }
+type GetBenefitAllocationOutput = { id: Option[String], catalog: Option[String], arn: Option[String], name: Option[String], description: Option[String], status: Option[String], status_reason: Option[String], benefit_application_id: Option[String], benefit_id: Option[String], fulfillment_type: Option[String], applicable_benefit_ids: Option[List[String]], fulfillment_detail: Option[FulfillmentDetails], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], starts_at: Option[time.Timestamp], expires_at: Option[time.Timestamp] }
 
-pub type GetBenefitApplicationInput = { catalog: String, identifier: String }
+type GetBenefitApplicationInput = { catalog: String, identifier: String }
 
 /// Represents detailed information about a file attached to a benefit application.
-pub type FileDetail = { file_uri: String, business_use_case: Option[String], file_name: Option[String], file_status: Option[String], file_status_reason: Option[String], file_type: Option[String], created_by: Option[String], created_at: Option[time.Timestamp] }
+type FileDetail = { file_uri: String, business_use_case: Option[String], file_name: Option[String], file_status: Option[String], file_status_reason: Option[String], file_type: Option[String], created_by: Option[String], created_at: Option[time.Timestamp] }
 
-pub type GetBenefitApplicationOutput = { id: Option[String], arn: Option[String], catalog: Option[String], benefit_id: Option[String], name: Option[String], description: Option[String], fulfillment_types: Option[List[String]], benefit_application_details: Option[String], programs: Option[List[String]], status: Option[String], stage: Option[String], status_reason: Option[String], status_reason_code: Option[String], status_reason_codes: Option[List[String]], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], revision: Option[String], associated_resources: Option[List[String]], partner_contacts: Option[List[Contact]], file_details: Option[List[FileDetail]] }
+type GetBenefitApplicationOutput = { id: Option[String], arn: Option[String], catalog: Option[String], benefit_id: Option[String], name: Option[String], description: Option[String], fulfillment_types: Option[List[String]], benefit_application_details: Option[String], programs: Option[List[String]], status: Option[String], stage: Option[String], status_reason: Option[String], status_reason_code: Option[String], status_reason_codes: Option[List[String]], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], revision: Option[String], associated_resources: Option[List[String]], partner_contacts: Option[List[Contact]], file_details: Option[List[FileDetail]] }
 
-pub type ListBenefitAllocationsInput = { catalog: String, fulfillment_types: Option[List[String]], benefit_identifiers: Option[List[String]], benefit_application_identifiers: Option[List[String]], status: Option[List[String]], max_results: Option[i32], next_token: Option[String] }
+type ListBenefitAllocationsInput = { catalog: String, fulfillment_types: Option[List[String]], benefit_identifiers: Option[List[String]], benefit_application_identifiers: Option[List[String]], status: Option[List[String]], max_results: Option[i32], next_token: Option[String] }
 
 /// A summary view of a benefit allocation containing key information for list operations.
-pub type BenefitAllocationSummary = { id: Option[String], catalog: Option[String], arn: Option[String], status: Option[String], status_reason: Option[String], name: Option[String], benefit_id: Option[String], benefit_application_id: Option[String], fulfillment_types: Option[List[String]], created_at: Option[time.Timestamp], expires_at: Option[time.Timestamp], applicable_benefit_ids: Option[List[String]] }
+type BenefitAllocationSummary = { id: Option[String], catalog: Option[String], arn: Option[String], status: Option[String], status_reason: Option[String], name: Option[String], benefit_id: Option[String], benefit_application_id: Option[String], fulfillment_types: Option[List[String]], created_at: Option[time.Timestamp], expires_at: Option[time.Timestamp], applicable_benefit_ids: Option[List[String]] }
 
-pub type ListBenefitAllocationsOutput = { benefit_allocation_summaries: Option[List[BenefitAllocationSummary]], next_token: Option[String] }
+type ListBenefitAllocationsOutput = { benefit_allocation_summaries: Option[List[BenefitAllocationSummary]], next_token: Option[String] }
 
 /// Represents an AWS resource that is associated with a benefit application for tracking and management.
-pub type AssociatedResource = { resource_type: Option[String], resource_identifier: Option[String], resource_arn: Option[String] }
+type AssociatedResource = { resource_type: Option[String], resource_identifier: Option[String], resource_arn: Option[String] }
 
-pub type ListBenefitApplicationsInput = { catalog: String, programs: Option[List[String]], fulfillment_types: Option[List[String]], benefit_identifiers: Option[List[String]], status: Option[List[String]], stages: Option[List[String]], associated_resources: Option[List[AssociatedResource]], associated_resource_arns: Option[List[String]], max_results: Option[i32], next_token: Option[String] }
+type ListBenefitApplicationsInput = { catalog: String, programs: Option[List[String]], fulfillment_types: Option[List[String]], benefit_identifiers: Option[List[String]], status: Option[List[String]], stages: Option[List[String]], associated_resources: Option[List[AssociatedResource]], associated_resource_arns: Option[List[String]], max_results: Option[i32], next_token: Option[String] }
 
 /// A summary view of a benefit application containing key information for list operations.
-pub type BenefitApplicationSummary = { catalog: Option[String], name: Option[String], id: Option[String], arn: Option[String], benefit_id: Option[String], programs: Option[List[String]], fulfillment_types: Option[List[String]], status: Option[String], stage: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], benefit_application_details: Option[Map[String, String]], associated_resources: Option[List[String]] }
+type BenefitApplicationSummary = { catalog: Option[String], name: Option[String], id: Option[String], arn: Option[String], benefit_id: Option[String], programs: Option[List[String]], fulfillment_types: Option[List[String]], status: Option[String], stage: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], benefit_application_details: Option[Map[String, String]], associated_resources: Option[List[String]] }
 
-pub type ListBenefitApplicationsOutput = { benefit_application_summaries: Option[List[BenefitApplicationSummary]], next_token: Option[String] }
+type ListBenefitApplicationsOutput = { benefit_application_summaries: Option[List[BenefitApplicationSummary]], next_token: Option[String] }
 
-pub type ListBenefitsInput = { catalog: String, programs: Option[List[String]], fulfillment_types: Option[List[String]], status: Option[List[String]], max_results: Option[i32], next_token: Option[String] }
+type ListBenefitsInput = { catalog: String, programs: Option[List[String]], fulfillment_types: Option[List[String]], status: Option[List[String]], max_results: Option[i32], next_token: Option[String] }
 
 /// A summary view of a benefit containing key information for list operations.
-pub type BenefitSummary = { id: Option[String], catalog: Option[String], arn: Option[String], name: Option[String], description: Option[String], programs: Option[List[String]], fulfillment_types: Option[List[String]], status: Option[String] }
+type BenefitSummary = { id: Option[String], catalog: Option[String], arn: Option[String], name: Option[String], description: Option[String], programs: Option[List[String]], fulfillment_types: Option[List[String]], status: Option[String] }
 
-pub type ListBenefitsOutput = { benefit_summaries: Option[List[BenefitSummary]], next_token: Option[String] }
+type ListBenefitsOutput = { benefit_summaries: Option[List[BenefitSummary]], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
+type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
 
-pub type RecallBenefitApplicationInput = { catalog: String, client_token: Option[String], identifier: String, reason: String }
+type RecallBenefitApplicationInput = { catalog: String, client_token: Option[String], identifier: String, reason: String }
 
-pub type RecallBenefitApplicationOutput = { unused_: bool }
+type RecallBenefitApplicationOutput = { unused_: bool }
 
-pub type SubmitBenefitApplicationInput = { catalog: String, identifier: String }
+type SubmitBenefitApplicationInput = { catalog: String, identifier: String }
 
-pub type SubmitBenefitApplicationOutput = { unused_: bool }
+type SubmitBenefitApplicationOutput = { unused_: bool }
 
-pub type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
+type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateBenefitApplicationInput = { catalog: String, client_token: String, name: Option[String], description: Option[String], identifier: String, revision: String, benefit_application_details: Option[String], partner_contacts: Option[List[Contact]], file_details: Option[List[FileInput]] }
+type UpdateBenefitApplicationInput = { catalog: String, client_token: String, name: Option[String], description: Option[String], identifier: String, revision: String, benefit_application_details: Option[String], partner_contacts: Option[List[Contact]], file_details: Option[List[FileInput]] }
 
-pub type UpdateBenefitApplicationOutput = { id: Option[String], arn: Option[String], revision: Option[String] }
+type UpdateBenefitApplicationOutput = { id: Option[String], arn: Option[String], revision: Option[String] }
 
 /// A Amendment with its required members, the others unset.
-pub fn new_amendment(field_path: String, new_value: String) -> Amendment { Amendment(field_path, new_value) }
+fn new_amendment(field_path: String, new_value: String) -> Amendment { Amendment(field_path, new_value) }
 
-fn zero_Amendment() -> Amendment { Amendment(String.from(""), String.from("")) }
+private fn zero_Amendment() -> Amendment { Amendment(String.from(""), String.from("")) }
 
 /// A AmendBenefitApplicationInput with its required members, the others unset.
-pub fn new_amend_benefit_application_input(catalog: String, client_token: String, revision: String, identifier: String, amendment_reason: String) -> AmendBenefitApplicationInput { AmendBenefitApplicationInput(catalog, client_token, revision, identifier, amendment_reason, List.new()) }
+fn new_amend_benefit_application_input(catalog: String, client_token: String, revision: String, identifier: String, amendment_reason: String) -> AmendBenefitApplicationInput { AmendBenefitApplicationInput(catalog, client_token, revision, identifier, amendment_reason, List.new()) }
 
-fn zero_AmendBenefitApplicationInput() -> AmendBenefitApplicationInput { AmendBenefitApplicationInput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), List.new()) }
+private fn zero_AmendBenefitApplicationInput() -> AmendBenefitApplicationInput { AmendBenefitApplicationInput(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), List.new()) }
 
 /// A AmendBenefitApplicationOutput with its required members, the others unset.
-pub fn new_amend_benefit_application_output() -> AmendBenefitApplicationOutput { AmendBenefitApplicationOutput(false) }
+fn new_amend_benefit_application_output() -> AmendBenefitApplicationOutput { AmendBenefitApplicationOutput(false) }
 
-fn zero_AmendBenefitApplicationOutput() -> AmendBenefitApplicationOutput { AmendBenefitApplicationOutput(false) }
+private fn zero_AmendBenefitApplicationOutput() -> AmendBenefitApplicationOutput { AmendBenefitApplicationOutput(false) }
 
 /// A AssociateBenefitApplicationResourceInput with its required members, the others unset.
-pub fn new_associate_benefit_application_resource_input(catalog: String, benefit_application_identifier: String, resource_arn: String) -> AssociateBenefitApplicationResourceInput { AssociateBenefitApplicationResourceInput(catalog, benefit_application_identifier, resource_arn) }
+fn new_associate_benefit_application_resource_input(catalog: String, benefit_application_identifier: String, resource_arn: String) -> AssociateBenefitApplicationResourceInput { AssociateBenefitApplicationResourceInput(catalog, benefit_application_identifier, resource_arn) }
 
-fn zero_AssociateBenefitApplicationResourceInput() -> AssociateBenefitApplicationResourceInput { AssociateBenefitApplicationResourceInput(String.from(""), String.from(""), String.from("")) }
+private fn zero_AssociateBenefitApplicationResourceInput() -> AssociateBenefitApplicationResourceInput { AssociateBenefitApplicationResourceInput(String.from(""), String.from(""), String.from("")) }
 
 /// A AssociateBenefitApplicationResourceOutput with its required members, the others unset.
-pub fn new_associate_benefit_application_resource_output() -> AssociateBenefitApplicationResourceOutput { AssociateBenefitApplicationResourceOutput(None, None, None) }
+fn new_associate_benefit_application_resource_output() -> AssociateBenefitApplicationResourceOutput { AssociateBenefitApplicationResourceOutput(None, None, None) }
 
-fn zero_AssociateBenefitApplicationResourceOutput() -> AssociateBenefitApplicationResourceOutput { AssociateBenefitApplicationResourceOutput(None, None, None) }
+private fn zero_AssociateBenefitApplicationResourceOutput() -> AssociateBenefitApplicationResourceOutput { AssociateBenefitApplicationResourceOutput(None, None, None) }
 
 /// A CancelBenefitApplicationInput with its required members, the others unset.
-pub fn new_cancel_benefit_application_input(catalog: String, client_token: String, identifier: String) -> CancelBenefitApplicationInput { CancelBenefitApplicationInput(catalog, client_token, identifier, None) }
+fn new_cancel_benefit_application_input(catalog: String, client_token: String, identifier: String) -> CancelBenefitApplicationInput { CancelBenefitApplicationInput(catalog, client_token, identifier, None) }
 
-fn zero_CancelBenefitApplicationInput() -> CancelBenefitApplicationInput { CancelBenefitApplicationInput(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_CancelBenefitApplicationInput() -> CancelBenefitApplicationInput { CancelBenefitApplicationInput(String.from(""), String.from(""), String.from(""), None) }
 
 /// A CancelBenefitApplicationOutput with its required members, the others unset.
-pub fn new_cancel_benefit_application_output() -> CancelBenefitApplicationOutput { CancelBenefitApplicationOutput(false) }
+fn new_cancel_benefit_application_output() -> CancelBenefitApplicationOutput { CancelBenefitApplicationOutput(false) }
 
-fn zero_CancelBenefitApplicationOutput() -> CancelBenefitApplicationOutput { CancelBenefitApplicationOutput(false) }
+private fn zero_CancelBenefitApplicationOutput() -> CancelBenefitApplicationOutput { CancelBenefitApplicationOutput(false) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A Contact with its required members, the others unset.
-pub fn new_contact() -> Contact { Contact(None, None, None, None, None) }
+fn new_contact() -> Contact { Contact(None, None, None, None, None) }
 
-fn zero_Contact() -> Contact { Contact(None, None, None, None, None) }
+private fn zero_Contact() -> Contact { Contact(None, None, None, None, None) }
 
 /// A FileInput with its required members, the others unset.
-pub fn new_file_input(file_uri: String) -> FileInput { FileInput(file_uri, None) }
+fn new_file_input(file_uri: String) -> FileInput { FileInput(file_uri, None) }
 
-fn zero_FileInput() -> FileInput { FileInput(String.from(""), None) }
+private fn zero_FileInput() -> FileInput { FileInput(String.from(""), None) }
 
 /// A CreateBenefitApplicationInput with its required members, the others unset.
-pub fn new_create_benefit_application_input(catalog: String, client_token: String, benefit_identifier: String) -> CreateBenefitApplicationInput { CreateBenefitApplicationInput(catalog, client_token, None, None, benefit_identifier, None, None, None, None, None, None) }
+fn new_create_benefit_application_input(catalog: String, client_token: String, benefit_identifier: String) -> CreateBenefitApplicationInput { CreateBenefitApplicationInput(catalog, client_token, None, None, benefit_identifier, None, None, None, None, None, None) }
 
-fn zero_CreateBenefitApplicationInput() -> CreateBenefitApplicationInput { CreateBenefitApplicationInput(String.from(""), String.from(""), None, None, String.from(""), None, None, None, None, None, None) }
+private fn zero_CreateBenefitApplicationInput() -> CreateBenefitApplicationInput { CreateBenefitApplicationInput(String.from(""), String.from(""), None, None, String.from(""), None, None, None, None, None, None) }
 
 /// A CreateBenefitApplicationOutput with its required members, the others unset.
-pub fn new_create_benefit_application_output() -> CreateBenefitApplicationOutput { CreateBenefitApplicationOutput(None, None, None) }
+fn new_create_benefit_application_output() -> CreateBenefitApplicationOutput { CreateBenefitApplicationOutput(None, None, None) }
 
-fn zero_CreateBenefitApplicationOutput() -> CreateBenefitApplicationOutput { CreateBenefitApplicationOutput(None, None, None) }
+private fn zero_CreateBenefitApplicationOutput() -> CreateBenefitApplicationOutput { CreateBenefitApplicationOutput(None, None, None) }
 
 /// A DisassociateBenefitApplicationResourceInput with its required members, the others unset.
-pub fn new_disassociate_benefit_application_resource_input(catalog: String, benefit_application_identifier: String, resource_arn: String) -> DisassociateBenefitApplicationResourceInput { DisassociateBenefitApplicationResourceInput(catalog, benefit_application_identifier, resource_arn) }
+fn new_disassociate_benefit_application_resource_input(catalog: String, benefit_application_identifier: String, resource_arn: String) -> DisassociateBenefitApplicationResourceInput { DisassociateBenefitApplicationResourceInput(catalog, benefit_application_identifier, resource_arn) }
 
-fn zero_DisassociateBenefitApplicationResourceInput() -> DisassociateBenefitApplicationResourceInput { DisassociateBenefitApplicationResourceInput(String.from(""), String.from(""), String.from("")) }
+private fn zero_DisassociateBenefitApplicationResourceInput() -> DisassociateBenefitApplicationResourceInput { DisassociateBenefitApplicationResourceInput(String.from(""), String.from(""), String.from("")) }
 
 /// A DisassociateBenefitApplicationResourceOutput with its required members, the others unset.
-pub fn new_disassociate_benefit_application_resource_output() -> DisassociateBenefitApplicationResourceOutput { DisassociateBenefitApplicationResourceOutput(None, None, None) }
+fn new_disassociate_benefit_application_resource_output() -> DisassociateBenefitApplicationResourceOutput { DisassociateBenefitApplicationResourceOutput(None, None, None) }
 
-fn zero_DisassociateBenefitApplicationResourceOutput() -> DisassociateBenefitApplicationResourceOutput { DisassociateBenefitApplicationResourceOutput(None, None, None) }
+private fn zero_DisassociateBenefitApplicationResourceOutput() -> DisassociateBenefitApplicationResourceOutput { DisassociateBenefitApplicationResourceOutput(None, None, None) }
 
 /// A GetBenefitInput with its required members, the others unset.
-pub fn new_get_benefit_input(catalog: String, identifier: String) -> GetBenefitInput { GetBenefitInput(catalog, identifier) }
+fn new_get_benefit_input(catalog: String, identifier: String) -> GetBenefitInput { GetBenefitInput(catalog, identifier) }
 
-fn zero_GetBenefitInput() -> GetBenefitInput { GetBenefitInput(String.from(""), String.from("")) }
+private fn zero_GetBenefitInput() -> GetBenefitInput { GetBenefitInput(String.from(""), String.from("")) }
 
 /// A GetBenefitOutput with its required members, the others unset.
-pub fn new_get_benefit_output() -> GetBenefitOutput { GetBenefitOutput(None, None, None, None, None, None, None, None, None) }
+fn new_get_benefit_output() -> GetBenefitOutput { GetBenefitOutput(None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetBenefitOutput() -> GetBenefitOutput { GetBenefitOutput(None, None, None, None, None, None, None, None, None) }
+private fn zero_GetBenefitOutput() -> GetBenefitOutput { GetBenefitOutput(None, None, None, None, None, None, None, None, None) }
 
 /// A GetBenefitAllocationInput with its required members, the others unset.
-pub fn new_get_benefit_allocation_input(catalog: String, identifier: String) -> GetBenefitAllocationInput { GetBenefitAllocationInput(catalog, identifier) }
+fn new_get_benefit_allocation_input(catalog: String, identifier: String) -> GetBenefitAllocationInput { GetBenefitAllocationInput(catalog, identifier) }
 
-fn zero_GetBenefitAllocationInput() -> GetBenefitAllocationInput { GetBenefitAllocationInput(String.from(""), String.from("")) }
+private fn zero_GetBenefitAllocationInput() -> GetBenefitAllocationInput { GetBenefitAllocationInput(String.from(""), String.from("")) }
 
 /// A MonetaryValue with its required members, the others unset.
-pub fn new_monetary_value(amount: String, currency_code: String) -> MonetaryValue { MonetaryValue(amount, currency_code) }
+fn new_monetary_value(amount: String, currency_code: String) -> MonetaryValue { MonetaryValue(amount, currency_code) }
 
-fn zero_MonetaryValue() -> MonetaryValue { MonetaryValue(String.from(""), String.from("")) }
+private fn zero_MonetaryValue() -> MonetaryValue { MonetaryValue(String.from(""), String.from("")) }
 
 /// A IssuanceDetail with its required members, the others unset.
-pub fn new_issuance_detail() -> IssuanceDetail { IssuanceDetail(None, None, None) }
+fn new_issuance_detail() -> IssuanceDetail { IssuanceDetail(None, None, None) }
 
-fn zero_IssuanceDetail() -> IssuanceDetail { IssuanceDetail(None, None, None) }
+private fn zero_IssuanceDetail() -> IssuanceDetail { IssuanceDetail(None, None, None) }
 
 /// A DisbursementDetails with its required members, the others unset.
-pub fn new_disbursement_details() -> DisbursementDetails { DisbursementDetails(None, None) }
+fn new_disbursement_details() -> DisbursementDetails { DisbursementDetails(None, None) }
 
-fn zero_DisbursementDetails() -> DisbursementDetails { DisbursementDetails(None, None) }
+private fn zero_DisbursementDetails() -> DisbursementDetails { DisbursementDetails(None, None) }
 
 /// A ConsumableDetails with its required members, the others unset.
-pub fn new_consumable_details() -> ConsumableDetails { ConsumableDetails(None, None, None, None) }
+fn new_consumable_details() -> ConsumableDetails { ConsumableDetails(None, None, None, None) }
 
-fn zero_ConsumableDetails() -> ConsumableDetails { ConsumableDetails(None, None, None, None) }
+private fn zero_ConsumableDetails() -> ConsumableDetails { ConsumableDetails(None, None, None, None) }
 
 /// A CreditCode with its required members, the others unset.
-pub fn new_credit_code(aws_account_id: String, value: MonetaryValue, aws_credit_code: String, status: String, issued_at: time.Timestamp, expires_at: time.Timestamp) -> CreditCode { CreditCode(aws_account_id, value, aws_credit_code, status, issued_at, expires_at) }
+fn new_credit_code(aws_account_id: String, value: MonetaryValue, aws_credit_code: String, status: String, issued_at: time.Timestamp, expires_at: time.Timestamp) -> CreditCode { CreditCode(aws_account_id, value, aws_credit_code, status, issued_at, expires_at) }
 
-fn zero_CreditCode() -> CreditCode { CreditCode(String.from(""), zero_MonetaryValue(), String.from(""), String.from(""), time.unix(0), time.unix(0)) }
+private fn zero_CreditCode() -> CreditCode { CreditCode(String.from(""), zero_MonetaryValue(), String.from(""), String.from(""), time.unix(0), time.unix(0)) }
 
 /// A CreditDetails with its required members, the others unset.
-pub fn new_credit_details(allocated_amount: MonetaryValue, issued_amount: MonetaryValue) -> CreditDetails { CreditDetails(allocated_amount, issued_amount, List.new()) }
+fn new_credit_details(allocated_amount: MonetaryValue, issued_amount: MonetaryValue) -> CreditDetails { CreditDetails(allocated_amount, issued_amount, List.new()) }
 
-fn zero_CreditDetails() -> CreditDetails { CreditDetails(zero_MonetaryValue(), zero_MonetaryValue(), List.new()) }
+private fn zero_CreditDetails() -> CreditDetails { CreditDetails(zero_MonetaryValue(), zero_MonetaryValue(), List.new()) }
 
 /// A AccessDetails with its required members, the others unset.
-pub fn new_access_details() -> AccessDetails { AccessDetails(None) }
+fn new_access_details() -> AccessDetails { AccessDetails(None) }
 
-fn zero_AccessDetails() -> AccessDetails { AccessDetails(None) }
+private fn zero_AccessDetails() -> AccessDetails { AccessDetails(None) }
 
 /// A GetBenefitAllocationOutput with its required members, the others unset.
-pub fn new_get_benefit_allocation_output() -> GetBenefitAllocationOutput { GetBenefitAllocationOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_benefit_allocation_output() -> GetBenefitAllocationOutput { GetBenefitAllocationOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetBenefitAllocationOutput() -> GetBenefitAllocationOutput { GetBenefitAllocationOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetBenefitAllocationOutput() -> GetBenefitAllocationOutput { GetBenefitAllocationOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetBenefitApplicationInput with its required members, the others unset.
-pub fn new_get_benefit_application_input(catalog: String, identifier: String) -> GetBenefitApplicationInput { GetBenefitApplicationInput(catalog, identifier) }
+fn new_get_benefit_application_input(catalog: String, identifier: String) -> GetBenefitApplicationInput { GetBenefitApplicationInput(catalog, identifier) }
 
-fn zero_GetBenefitApplicationInput() -> GetBenefitApplicationInput { GetBenefitApplicationInput(String.from(""), String.from("")) }
+private fn zero_GetBenefitApplicationInput() -> GetBenefitApplicationInput { GetBenefitApplicationInput(String.from(""), String.from("")) }
 
 /// A FileDetail with its required members, the others unset.
-pub fn new_file_detail(file_uri: String) -> FileDetail { FileDetail(file_uri, None, None, None, None, None, None, None) }
+fn new_file_detail(file_uri: String) -> FileDetail { FileDetail(file_uri, None, None, None, None, None, None, None) }
 
-fn zero_FileDetail() -> FileDetail { FileDetail(String.from(""), None, None, None, None, None, None, None) }
+private fn zero_FileDetail() -> FileDetail { FileDetail(String.from(""), None, None, None, None, None, None, None) }
 
 /// A GetBenefitApplicationOutput with its required members, the others unset.
-pub fn new_get_benefit_application_output() -> GetBenefitApplicationOutput { GetBenefitApplicationOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_benefit_application_output() -> GetBenefitApplicationOutput { GetBenefitApplicationOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetBenefitApplicationOutput() -> GetBenefitApplicationOutput { GetBenefitApplicationOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetBenefitApplicationOutput() -> GetBenefitApplicationOutput { GetBenefitApplicationOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListBenefitAllocationsInput with its required members, the others unset.
-pub fn new_list_benefit_allocations_input(catalog: String) -> ListBenefitAllocationsInput { ListBenefitAllocationsInput(catalog, None, None, None, None, None, None) }
+fn new_list_benefit_allocations_input(catalog: String) -> ListBenefitAllocationsInput { ListBenefitAllocationsInput(catalog, None, None, None, None, None, None) }
 
-fn zero_ListBenefitAllocationsInput() -> ListBenefitAllocationsInput { ListBenefitAllocationsInput(String.from(""), None, None, None, None, None, None) }
+private fn zero_ListBenefitAllocationsInput() -> ListBenefitAllocationsInput { ListBenefitAllocationsInput(String.from(""), None, None, None, None, None, None) }
 
 /// A BenefitAllocationSummary with its required members, the others unset.
-pub fn new_benefit_allocation_summary() -> BenefitAllocationSummary { BenefitAllocationSummary(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_benefit_allocation_summary() -> BenefitAllocationSummary { BenefitAllocationSummary(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_BenefitAllocationSummary() -> BenefitAllocationSummary { BenefitAllocationSummary(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_BenefitAllocationSummary() -> BenefitAllocationSummary { BenefitAllocationSummary(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListBenefitAllocationsOutput with its required members, the others unset.
-pub fn new_list_benefit_allocations_output() -> ListBenefitAllocationsOutput { ListBenefitAllocationsOutput(None, None) }
+fn new_list_benefit_allocations_output() -> ListBenefitAllocationsOutput { ListBenefitAllocationsOutput(None, None) }
 
-fn zero_ListBenefitAllocationsOutput() -> ListBenefitAllocationsOutput { ListBenefitAllocationsOutput(None, None) }
+private fn zero_ListBenefitAllocationsOutput() -> ListBenefitAllocationsOutput { ListBenefitAllocationsOutput(None, None) }
 
 /// A AssociatedResource with its required members, the others unset.
-pub fn new_associated_resource() -> AssociatedResource { AssociatedResource(None, None, None) }
+fn new_associated_resource() -> AssociatedResource { AssociatedResource(None, None, None) }
 
-fn zero_AssociatedResource() -> AssociatedResource { AssociatedResource(None, None, None) }
+private fn zero_AssociatedResource() -> AssociatedResource { AssociatedResource(None, None, None) }
 
 /// A ListBenefitApplicationsInput with its required members, the others unset.
-pub fn new_list_benefit_applications_input(catalog: String) -> ListBenefitApplicationsInput { ListBenefitApplicationsInput(catalog, None, None, None, None, None, None, None, None, None) }
+fn new_list_benefit_applications_input(catalog: String) -> ListBenefitApplicationsInput { ListBenefitApplicationsInput(catalog, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListBenefitApplicationsInput() -> ListBenefitApplicationsInput { ListBenefitApplicationsInput(String.from(""), None, None, None, None, None, None, None, None, None) }
+private fn zero_ListBenefitApplicationsInput() -> ListBenefitApplicationsInput { ListBenefitApplicationsInput(String.from(""), None, None, None, None, None, None, None, None, None) }
 
 /// A BenefitApplicationSummary with its required members, the others unset.
-pub fn new_benefit_application_summary() -> BenefitApplicationSummary { BenefitApplicationSummary(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_benefit_application_summary() -> BenefitApplicationSummary { BenefitApplicationSummary(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_BenefitApplicationSummary() -> BenefitApplicationSummary { BenefitApplicationSummary(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_BenefitApplicationSummary() -> BenefitApplicationSummary { BenefitApplicationSummary(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListBenefitApplicationsOutput with its required members, the others unset.
-pub fn new_list_benefit_applications_output() -> ListBenefitApplicationsOutput { ListBenefitApplicationsOutput(None, None) }
+fn new_list_benefit_applications_output() -> ListBenefitApplicationsOutput { ListBenefitApplicationsOutput(None, None) }
 
-fn zero_ListBenefitApplicationsOutput() -> ListBenefitApplicationsOutput { ListBenefitApplicationsOutput(None, None) }
+private fn zero_ListBenefitApplicationsOutput() -> ListBenefitApplicationsOutput { ListBenefitApplicationsOutput(None, None) }
 
 /// A ListBenefitsInput with its required members, the others unset.
-pub fn new_list_benefits_input(catalog: String) -> ListBenefitsInput { ListBenefitsInput(catalog, None, None, None, None, None) }
+fn new_list_benefits_input(catalog: String) -> ListBenefitsInput { ListBenefitsInput(catalog, None, None, None, None, None) }
 
-fn zero_ListBenefitsInput() -> ListBenefitsInput { ListBenefitsInput(String.from(""), None, None, None, None, None) }
+private fn zero_ListBenefitsInput() -> ListBenefitsInput { ListBenefitsInput(String.from(""), None, None, None, None, None) }
 
 /// A BenefitSummary with its required members, the others unset.
-pub fn new_benefit_summary() -> BenefitSummary { BenefitSummary(None, None, None, None, None, None, None, None) }
+fn new_benefit_summary() -> BenefitSummary { BenefitSummary(None, None, None, None, None, None, None, None) }
 
-fn zero_BenefitSummary() -> BenefitSummary { BenefitSummary(None, None, None, None, None, None, None, None) }
+private fn zero_BenefitSummary() -> BenefitSummary { BenefitSummary(None, None, None, None, None, None, None, None) }
 
 /// A ListBenefitsOutput with its required members, the others unset.
-pub fn new_list_benefits_output() -> ListBenefitsOutput { ListBenefitsOutput(None, None) }
+fn new_list_benefits_output() -> ListBenefitsOutput { ListBenefitsOutput(None, None) }
 
-fn zero_ListBenefitsOutput() -> ListBenefitsOutput { ListBenefitsOutput(None, None) }
+private fn zero_ListBenefitsOutput() -> ListBenefitsOutput { ListBenefitsOutput(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A RecallBenefitApplicationInput with its required members, the others unset.
-pub fn new_recall_benefit_application_input(catalog: String, identifier: String, reason: String) -> RecallBenefitApplicationInput { RecallBenefitApplicationInput(catalog, None, identifier, reason) }
+fn new_recall_benefit_application_input(catalog: String, identifier: String, reason: String) -> RecallBenefitApplicationInput { RecallBenefitApplicationInput(catalog, None, identifier, reason) }
 
-fn zero_RecallBenefitApplicationInput() -> RecallBenefitApplicationInput { RecallBenefitApplicationInput(String.from(""), None, String.from(""), String.from("")) }
+private fn zero_RecallBenefitApplicationInput() -> RecallBenefitApplicationInput { RecallBenefitApplicationInput(String.from(""), None, String.from(""), String.from("")) }
 
 /// A RecallBenefitApplicationOutput with its required members, the others unset.
-pub fn new_recall_benefit_application_output() -> RecallBenefitApplicationOutput { RecallBenefitApplicationOutput(false) }
+fn new_recall_benefit_application_output() -> RecallBenefitApplicationOutput { RecallBenefitApplicationOutput(false) }
 
-fn zero_RecallBenefitApplicationOutput() -> RecallBenefitApplicationOutput { RecallBenefitApplicationOutput(false) }
+private fn zero_RecallBenefitApplicationOutput() -> RecallBenefitApplicationOutput { RecallBenefitApplicationOutput(false) }
 
 /// A SubmitBenefitApplicationInput with its required members, the others unset.
-pub fn new_submit_benefit_application_input(catalog: String, identifier: String) -> SubmitBenefitApplicationInput { SubmitBenefitApplicationInput(catalog, identifier) }
+fn new_submit_benefit_application_input(catalog: String, identifier: String) -> SubmitBenefitApplicationInput { SubmitBenefitApplicationInput(catalog, identifier) }
 
-fn zero_SubmitBenefitApplicationInput() -> SubmitBenefitApplicationInput { SubmitBenefitApplicationInput(String.from(""), String.from("")) }
+private fn zero_SubmitBenefitApplicationInput() -> SubmitBenefitApplicationInput { SubmitBenefitApplicationInput(String.from(""), String.from("")) }
 
 /// A SubmitBenefitApplicationOutput with its required members, the others unset.
-pub fn new_submit_benefit_application_output() -> SubmitBenefitApplicationOutput { SubmitBenefitApplicationOutput(false) }
+fn new_submit_benefit_application_output() -> SubmitBenefitApplicationOutput { SubmitBenefitApplicationOutput(false) }
 
-fn zero_SubmitBenefitApplicationOutput() -> SubmitBenefitApplicationOutput { SubmitBenefitApplicationOutput(false) }
+private fn zero_SubmitBenefitApplicationOutput() -> SubmitBenefitApplicationOutput { SubmitBenefitApplicationOutput(false) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateBenefitApplicationInput with its required members, the others unset.
-pub fn new_update_benefit_application_input(catalog: String, client_token: String, identifier: String, revision: String) -> UpdateBenefitApplicationInput { UpdateBenefitApplicationInput(catalog, client_token, None, None, identifier, revision, None, None, None) }
+fn new_update_benefit_application_input(catalog: String, client_token: String, identifier: String, revision: String) -> UpdateBenefitApplicationInput { UpdateBenefitApplicationInput(catalog, client_token, None, None, identifier, revision, None, None, None) }
 
-fn zero_UpdateBenefitApplicationInput() -> UpdateBenefitApplicationInput { UpdateBenefitApplicationInput(String.from(""), String.from(""), None, None, String.from(""), String.from(""), None, None, None) }
+private fn zero_UpdateBenefitApplicationInput() -> UpdateBenefitApplicationInput { UpdateBenefitApplicationInput(String.from(""), String.from(""), None, None, String.from(""), String.from(""), None, None, None) }
 
 /// A UpdateBenefitApplicationOutput with its required members, the others unset.
-pub fn new_update_benefit_application_output() -> UpdateBenefitApplicationOutput { UpdateBenefitApplicationOutput(None, None, None) }
+fn new_update_benefit_application_output() -> UpdateBenefitApplicationOutput { UpdateBenefitApplicationOutput(None, None, None) }
 
-fn zero_UpdateBenefitApplicationOutput() -> UpdateBenefitApplicationOutput { UpdateBenefitApplicationOutput(None, None, None) }
+private fn zero_UpdateBenefitApplicationOutput() -> UpdateBenefitApplicationOutput { UpdateBenefitApplicationOutput(None, None, None) }
 
-fn js_Amendment(inout w: json.Writer, v: Amendment) {
+private fn js_Amendment(inout w: json.Writer, v: Amendment) {
     w.begin_object()
     w.key(sys.lit("FieldPath"))
     w.string(v.field_path.bytes())
@@ -401,7 +401,7 @@ fn js_Amendment(inout w: json.Writer, v: Amendment) {
     w.end_object()
 }
 
-fn js_CAmendmentList(inout w: json.Writer, v: List[Amendment]) {
+private fn js_CAmendmentList(inout w: json.Writer, v: List[Amendment]) {
     w.begin_array()
     for x in v {
         js_Amendment(inout w, x)
@@ -409,7 +409,7 @@ fn js_CAmendmentList(inout w: json.Writer, v: List[Amendment]) {
     w.end_array()
 }
 
-fn js_AmendBenefitApplicationInput(inout w: json.Writer, v: AmendBenefitApplicationInput) {
+private fn js_AmendBenefitApplicationInput(inout w: json.Writer, v: AmendBenefitApplicationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -426,13 +426,13 @@ fn js_AmendBenefitApplicationInput(inout w: json.Writer, v: AmendBenefitApplicat
     w.end_object()
 }
 
-fn jd_AmendBenefitApplicationOutput(d: json.Doc, id: u32) -> AmendBenefitApplicationOutput {
+private fn jd_AmendBenefitApplicationOutput(d: json.Doc, id: u32) -> AmendBenefitApplicationOutput {
     AmendBenefitApplicationOutput(
         false
     )
 }
 
-fn js_AssociateBenefitApplicationResourceInput(inout w: json.Writer, v: AssociateBenefitApplicationResourceInput) {
+private fn js_AssociateBenefitApplicationResourceInput(inout w: json.Writer, v: AssociateBenefitApplicationResourceInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -443,7 +443,7 @@ fn js_AssociateBenefitApplicationResourceInput(inout w: json.Writer, v: Associat
     w.end_object()
 }
 
-fn jd_AssociateBenefitApplicationResourceOutput(d: json.Doc, id: u32) -> AssociateBenefitApplicationResourceOutput {
+private fn jd_AssociateBenefitApplicationResourceOutput(d: json.Doc, id: u32) -> AssociateBenefitApplicationResourceOutput {
     AssociateBenefitApplicationResourceOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -451,7 +451,7 @@ fn jd_AssociateBenefitApplicationResourceOutput(d: json.Doc, id: u32) -> Associa
     )
 }
 
-fn js_CancelBenefitApplicationInput(inout w: json.Writer, v: CancelBenefitApplicationInput) {
+private fn js_CancelBenefitApplicationInput(inout w: json.Writer, v: CancelBenefitApplicationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -469,13 +469,13 @@ fn js_CancelBenefitApplicationInput(inout w: json.Writer, v: CancelBenefitApplic
     w.end_object()
 }
 
-fn jd_CancelBenefitApplicationOutput(d: json.Doc, id: u32) -> CancelBenefitApplicationOutput {
+private fn jd_CancelBenefitApplicationOutput(d: json.Doc, id: u32) -> CancelBenefitApplicationOutput {
     CancelBenefitApplicationOutput(
         false
     )
 }
 
-fn js_CFulfillmentTypes(inout w: json.Writer, v: List[String]) {
+private fn js_CFulfillmentTypes(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -483,7 +483,7 @@ fn js_CFulfillmentTypes(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CFulfillmentTypes(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CFulfillmentTypes(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -492,7 +492,7 @@ fn jd_CFulfillmentTypes(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -501,14 +501,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTags(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTags(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -516,7 +516,7 @@ fn js_CTags(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -525,7 +525,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CArns(inout w: json.Writer, v: List[String]) {
+private fn js_CArns(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -533,7 +533,7 @@ fn js_CArns(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CArns(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CArns(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -542,7 +542,7 @@ fn jd_CArns(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_Contact(inout w: json.Writer, v: Contact) {
+private fn js_Contact(inout w: json.Writer, v: Contact) {
     w.begin_object()
     match v.email {
         Some(x) => {
@@ -582,7 +582,7 @@ fn js_Contact(inout w: json.Writer, v: Contact) {
     w.end_object()
 }
 
-fn jd_Contact(d: json.Doc, id: u32) -> Contact {
+private fn jd_Contact(d: json.Doc, id: u32) -> Contact {
     Contact(
         match codec.member(d, id, "Email") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "FirstName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -592,7 +592,7 @@ fn jd_Contact(d: json.Doc, id: u32) -> Contact {
     )
 }
 
-fn js_CContacts(inout w: json.Writer, v: List[Contact]) {
+private fn js_CContacts(inout w: json.Writer, v: List[Contact]) {
     w.begin_array()
     for x in v {
         js_Contact(inout w, x)
@@ -600,7 +600,7 @@ fn js_CContacts(inout w: json.Writer, v: List[Contact]) {
     w.end_array()
 }
 
-fn jd_CContacts(d: json.Doc, id: u32) -> List[Contact] {
+private fn jd_CContacts(d: json.Doc, id: u32) -> List[Contact] {
     let mut out: List[Contact] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -609,7 +609,7 @@ fn jd_CContacts(d: json.Doc, id: u32) -> List[Contact] {
     out
 }
 
-fn js_FileInput(inout w: json.Writer, v: FileInput) {
+private fn js_FileInput(inout w: json.Writer, v: FileInput) {
     w.begin_object()
     w.key(sys.lit("FileURI"))
     w.string(v.file_uri.bytes())
@@ -623,7 +623,7 @@ fn js_FileInput(inout w: json.Writer, v: FileInput) {
     w.end_object()
 }
 
-fn js_CFileInputDetails(inout w: json.Writer, v: List[FileInput]) {
+private fn js_CFileInputDetails(inout w: json.Writer, v: List[FileInput]) {
     w.begin_array()
     for x in v {
         js_FileInput(inout w, x)
@@ -631,7 +631,7 @@ fn js_CFileInputDetails(inout w: json.Writer, v: List[FileInput]) {
     w.end_array()
 }
 
-fn js_CreateBenefitApplicationInput(inout w: json.Writer, v: CreateBenefitApplicationInput) {
+private fn js_CreateBenefitApplicationInput(inout w: json.Writer, v: CreateBenefitApplicationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -698,7 +698,7 @@ fn js_CreateBenefitApplicationInput(inout w: json.Writer, v: CreateBenefitApplic
     w.end_object()
 }
 
-fn jd_CreateBenefitApplicationOutput(d: json.Doc, id: u32) -> CreateBenefitApplicationOutput {
+private fn jd_CreateBenefitApplicationOutput(d: json.Doc, id: u32) -> CreateBenefitApplicationOutput {
     CreateBenefitApplicationOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -706,7 +706,7 @@ fn jd_CreateBenefitApplicationOutput(d: json.Doc, id: u32) -> CreateBenefitAppli
     )
 }
 
-fn js_DisassociateBenefitApplicationResourceInput(inout w: json.Writer, v: DisassociateBenefitApplicationResourceInput) {
+private fn js_DisassociateBenefitApplicationResourceInput(inout w: json.Writer, v: DisassociateBenefitApplicationResourceInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -717,7 +717,7 @@ fn js_DisassociateBenefitApplicationResourceInput(inout w: json.Writer, v: Disas
     w.end_object()
 }
 
-fn jd_DisassociateBenefitApplicationResourceOutput(d: json.Doc, id: u32) -> DisassociateBenefitApplicationResourceOutput {
+private fn jd_DisassociateBenefitApplicationResourceOutput(d: json.Doc, id: u32) -> DisassociateBenefitApplicationResourceOutput {
     DisassociateBenefitApplicationResourceOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -725,7 +725,7 @@ fn jd_DisassociateBenefitApplicationResourceOutput(d: json.Doc, id: u32) -> Disa
     )
 }
 
-fn js_GetBenefitInput(inout w: json.Writer, v: GetBenefitInput) {
+private fn js_GetBenefitInput(inout w: json.Writer, v: GetBenefitInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -734,7 +734,7 @@ fn js_GetBenefitInput(inout w: json.Writer, v: GetBenefitInput) {
     w.end_object()
 }
 
-fn js_CPrograms(inout w: json.Writer, v: List[String]) {
+private fn js_CPrograms(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -742,7 +742,7 @@ fn js_CPrograms(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CPrograms(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPrograms(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -751,7 +751,7 @@ fn jd_CPrograms(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_GetBenefitOutput(d: json.Doc, id: u32) -> GetBenefitOutput {
+private fn jd_GetBenefitOutput(d: json.Doc, id: u32) -> GetBenefitOutput {
     GetBenefitOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Catalog") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -765,7 +765,7 @@ fn jd_GetBenefitOutput(d: json.Doc, id: u32) -> GetBenefitOutput {
     )
 }
 
-fn js_GetBenefitAllocationInput(inout w: json.Writer, v: GetBenefitAllocationInput) {
+private fn js_GetBenefitAllocationInput(inout w: json.Writer, v: GetBenefitAllocationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -774,7 +774,7 @@ fn js_GetBenefitAllocationInput(inout w: json.Writer, v: GetBenefitAllocationInp
     w.end_object()
 }
 
-fn js_CBenefitIdentifiers(inout w: json.Writer, v: List[String]) {
+private fn js_CBenefitIdentifiers(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -782,7 +782,7 @@ fn js_CBenefitIdentifiers(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CBenefitIdentifiers(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CBenefitIdentifiers(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -791,14 +791,14 @@ fn jd_CBenefitIdentifiers(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_MonetaryValue(d: json.Doc, id: u32) -> MonetaryValue {
+private fn jd_MonetaryValue(d: json.Doc, id: u32) -> MonetaryValue {
     MonetaryValue(
         match codec.member(d, id, "Amount") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "CurrencyCode") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_IssuanceDetail(d: json.Doc, id: u32) -> IssuanceDetail {
+private fn jd_IssuanceDetail(d: json.Doc, id: u32) -> IssuanceDetail {
     IssuanceDetail(
         match codec.member(d, id, "IssuanceId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "IssuanceAmount") { Some(n) => Some(jd_MonetaryValue(d, n)), None => None },
@@ -806,14 +806,14 @@ fn jd_IssuanceDetail(d: json.Doc, id: u32) -> IssuanceDetail {
     )
 }
 
-fn jd_DisbursementDetails(d: json.Doc, id: u32) -> DisbursementDetails {
+private fn jd_DisbursementDetails(d: json.Doc, id: u32) -> DisbursementDetails {
     DisbursementDetails(
         match codec.member(d, id, "DisbursedAmount") { Some(n) => Some(jd_MonetaryValue(d, n)), None => None },
         match codec.member(d, id, "IssuanceDetails") { Some(n) => Some(jd_IssuanceDetail(d, n)), None => None }
     )
 }
 
-fn jd_ConsumableDetails(d: json.Doc, id: u32) -> ConsumableDetails {
+private fn jd_ConsumableDetails(d: json.Doc, id: u32) -> ConsumableDetails {
     ConsumableDetails(
         match codec.member(d, id, "AllocatedAmount") { Some(n) => Some(jd_MonetaryValue(d, n)), None => None },
         match codec.member(d, id, "RemainingAmount") { Some(n) => Some(jd_MonetaryValue(d, n)), None => None },
@@ -822,7 +822,7 @@ fn jd_ConsumableDetails(d: json.Doc, id: u32) -> ConsumableDetails {
     )
 }
 
-fn jd_CreditCode(d: json.Doc, id: u32) -> CreditCode {
+private fn jd_CreditCode(d: json.Doc, id: u32) -> CreditCode {
     CreditCode(
         match codec.member(d, id, "AwsAccountId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => jd_MonetaryValue(d, n), None => zero_MonetaryValue() },
@@ -833,7 +833,7 @@ fn jd_CreditCode(d: json.Doc, id: u32) -> CreditCode {
     )
 }
 
-fn jd_CCreditCodes(d: json.Doc, id: u32) -> List[CreditCode] {
+private fn jd_CCreditCodes(d: json.Doc, id: u32) -> List[CreditCode] {
     let mut out: List[CreditCode] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -842,7 +842,7 @@ fn jd_CCreditCodes(d: json.Doc, id: u32) -> List[CreditCode] {
     out
 }
 
-fn jd_CreditDetails(d: json.Doc, id: u32) -> CreditDetails {
+private fn jd_CreditDetails(d: json.Doc, id: u32) -> CreditDetails {
     CreditDetails(
         match codec.member(d, id, "AllocatedAmount") { Some(n) => jd_MonetaryValue(d, n), None => zero_MonetaryValue() },
         match codec.member(d, id, "IssuedAmount") { Some(n) => jd_MonetaryValue(d, n), None => zero_MonetaryValue() },
@@ -850,13 +850,13 @@ fn jd_CreditDetails(d: json.Doc, id: u32) -> CreditDetails {
     )
 }
 
-fn jd_AccessDetails(d: json.Doc, id: u32) -> AccessDetails {
+private fn jd_AccessDetails(d: json.Doc, id: u32) -> AccessDetails {
     AccessDetails(
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_FulfillmentDetails(d: json.Doc, id: u32) -> FulfillmentDetails {
+private fn jd_FulfillmentDetails(d: json.Doc, id: u32) -> FulfillmentDetails {
     match codec.member(d, id, "DisbursementDetails") {
         Some(n) => return FulfillmentDetails_DisbursementDetails(jd_DisbursementDetails(d, n))
         None => {}
@@ -882,7 +882,7 @@ fn jd_FulfillmentDetails(d: json.Doc, id: u32) -> FulfillmentDetails {
     FulfillmentDetails_Unknown(String.from(""))
 }
 
-fn jd_GetBenefitAllocationOutput(d: json.Doc, id: u32) -> GetBenefitAllocationOutput {
+private fn jd_GetBenefitAllocationOutput(d: json.Doc, id: u32) -> GetBenefitAllocationOutput {
     GetBenefitAllocationOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Catalog") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -903,7 +903,7 @@ fn jd_GetBenefitAllocationOutput(d: json.Doc, id: u32) -> GetBenefitAllocationOu
     )
 }
 
-fn js_GetBenefitApplicationInput(inout w: json.Writer, v: GetBenefitApplicationInput) {
+private fn js_GetBenefitApplicationInput(inout w: json.Writer, v: GetBenefitApplicationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -912,7 +912,7 @@ fn js_GetBenefitApplicationInput(inout w: json.Writer, v: GetBenefitApplicationI
     w.end_object()
 }
 
-fn jd_CStatusReasonCodes(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CStatusReasonCodes(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -921,7 +921,7 @@ fn jd_CStatusReasonCodes(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_FileDetail(d: json.Doc, id: u32) -> FileDetail {
+private fn jd_FileDetail(d: json.Doc, id: u32) -> FileDetail {
     FileDetail(
         match codec.member(d, id, "FileURI") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "BusinessUseCase") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -934,7 +934,7 @@ fn jd_FileDetail(d: json.Doc, id: u32) -> FileDetail {
     )
 }
 
-fn jd_CFileDetails(d: json.Doc, id: u32) -> List[FileDetail] {
+private fn jd_CFileDetails(d: json.Doc, id: u32) -> List[FileDetail] {
     let mut out: List[FileDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -943,7 +943,7 @@ fn jd_CFileDetails(d: json.Doc, id: u32) -> List[FileDetail] {
     out
 }
 
-fn jd_GetBenefitApplicationOutput(d: json.Doc, id: u32) -> GetBenefitApplicationOutput {
+private fn jd_GetBenefitApplicationOutput(d: json.Doc, id: u32) -> GetBenefitApplicationOutput {
     GetBenefitApplicationOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -968,7 +968,7 @@ fn jd_GetBenefitApplicationOutput(d: json.Doc, id: u32) -> GetBenefitApplication
     )
 }
 
-fn js_CBenefitApplicationIdentifierList(inout w: json.Writer, v: List[String]) {
+private fn js_CBenefitApplicationIdentifierList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -976,7 +976,7 @@ fn js_CBenefitApplicationIdentifierList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CBenefitAllocationStatusList(inout w: json.Writer, v: List[String]) {
+private fn js_CBenefitAllocationStatusList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -984,7 +984,7 @@ fn js_CBenefitAllocationStatusList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListBenefitAllocationsInput(inout w: json.Writer, v: ListBenefitAllocationsInput) {
+private fn js_ListBenefitAllocationsInput(inout w: json.Writer, v: ListBenefitAllocationsInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1033,7 +1033,7 @@ fn js_ListBenefitAllocationsInput(inout w: json.Writer, v: ListBenefitAllocation
     w.end_object()
 }
 
-fn jd_CBenefitIds(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CBenefitIds(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1042,7 +1042,7 @@ fn jd_CBenefitIds(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_BenefitAllocationSummary(d: json.Doc, id: u32) -> BenefitAllocationSummary {
+private fn jd_BenefitAllocationSummary(d: json.Doc, id: u32) -> BenefitAllocationSummary {
     BenefitAllocationSummary(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Catalog") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1059,7 +1059,7 @@ fn jd_BenefitAllocationSummary(d: json.Doc, id: u32) -> BenefitAllocationSummary
     )
 }
 
-fn jd_CBenefitAllocationSummaries(d: json.Doc, id: u32) -> List[BenefitAllocationSummary] {
+private fn jd_CBenefitAllocationSummaries(d: json.Doc, id: u32) -> List[BenefitAllocationSummary] {
     let mut out: List[BenefitAllocationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1068,14 +1068,14 @@ fn jd_CBenefitAllocationSummaries(d: json.Doc, id: u32) -> List[BenefitAllocatio
     out
 }
 
-fn jd_ListBenefitAllocationsOutput(d: json.Doc, id: u32) -> ListBenefitAllocationsOutput {
+private fn jd_ListBenefitAllocationsOutput(d: json.Doc, id: u32) -> ListBenefitAllocationsOutput {
     ListBenefitAllocationsOutput(
         match codec.member(d, id, "BenefitAllocationSummaries") { Some(n) => Some(jd_CBenefitAllocationSummaries(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CStatuses(inout w: json.Writer, v: List[String]) {
+private fn js_CStatuses(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1083,7 +1083,7 @@ fn js_CStatuses(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CStages(inout w: json.Writer, v: List[String]) {
+private fn js_CStages(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1091,7 +1091,7 @@ fn js_CStages(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_AssociatedResource(inout w: json.Writer, v: AssociatedResource) {
+private fn js_AssociatedResource(inout w: json.Writer, v: AssociatedResource) {
     w.begin_object()
     match v.resource_type {
         Some(x) => {
@@ -1117,7 +1117,7 @@ fn js_AssociatedResource(inout w: json.Writer, v: AssociatedResource) {
     w.end_object()
 }
 
-fn js_CAssociatedResources(inout w: json.Writer, v: List[AssociatedResource]) {
+private fn js_CAssociatedResources(inout w: json.Writer, v: List[AssociatedResource]) {
     w.begin_array()
     for x in v {
         js_AssociatedResource(inout w, x)
@@ -1125,7 +1125,7 @@ fn js_CAssociatedResources(inout w: json.Writer, v: List[AssociatedResource]) {
     w.end_array()
 }
 
-fn js_ListBenefitApplicationsInput(inout w: json.Writer, v: ListBenefitApplicationsInput) {
+private fn js_ListBenefitApplicationsInput(inout w: json.Writer, v: ListBenefitApplicationsInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1195,7 +1195,7 @@ fn js_ListBenefitApplicationsInput(inout w: json.Writer, v: ListBenefitApplicati
     w.end_object()
 }
 
-fn jd_CAttributes(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CAttributes(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1207,7 +1207,7 @@ fn jd_CAttributes(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_BenefitApplicationSummary(d: json.Doc, id: u32) -> BenefitApplicationSummary {
+private fn jd_BenefitApplicationSummary(d: json.Doc, id: u32) -> BenefitApplicationSummary {
     BenefitApplicationSummary(
         match codec.member(d, id, "Catalog") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1225,7 +1225,7 @@ fn jd_BenefitApplicationSummary(d: json.Doc, id: u32) -> BenefitApplicationSumma
     )
 }
 
-fn jd_CBenefitApplicationSummaries(d: json.Doc, id: u32) -> List[BenefitApplicationSummary] {
+private fn jd_CBenefitApplicationSummaries(d: json.Doc, id: u32) -> List[BenefitApplicationSummary] {
     let mut out: List[BenefitApplicationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1234,14 +1234,14 @@ fn jd_CBenefitApplicationSummaries(d: json.Doc, id: u32) -> List[BenefitApplicat
     out
 }
 
-fn jd_ListBenefitApplicationsOutput(d: json.Doc, id: u32) -> ListBenefitApplicationsOutput {
+private fn jd_ListBenefitApplicationsOutput(d: json.Doc, id: u32) -> ListBenefitApplicationsOutput {
     ListBenefitApplicationsOutput(
         match codec.member(d, id, "BenefitApplicationSummaries") { Some(n) => Some(jd_CBenefitApplicationSummaries(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CBenefitStatuses(inout w: json.Writer, v: List[String]) {
+private fn js_CBenefitStatuses(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1249,7 +1249,7 @@ fn js_CBenefitStatuses(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListBenefitsInput(inout w: json.Writer, v: ListBenefitsInput) {
+private fn js_ListBenefitsInput(inout w: json.Writer, v: ListBenefitsInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1291,7 +1291,7 @@ fn js_ListBenefitsInput(inout w: json.Writer, v: ListBenefitsInput) {
     w.end_object()
 }
 
-fn jd_BenefitSummary(d: json.Doc, id: u32) -> BenefitSummary {
+private fn jd_BenefitSummary(d: json.Doc, id: u32) -> BenefitSummary {
     BenefitSummary(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Catalog") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1304,7 +1304,7 @@ fn jd_BenefitSummary(d: json.Doc, id: u32) -> BenefitSummary {
     )
 }
 
-fn jd_CBenefitSummaries(d: json.Doc, id: u32) -> List[BenefitSummary] {
+private fn jd_CBenefitSummaries(d: json.Doc, id: u32) -> List[BenefitSummary] {
     let mut out: List[BenefitSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1313,27 +1313,27 @@ fn jd_CBenefitSummaries(d: json.Doc, id: u32) -> List[BenefitSummary] {
     out
 }
 
-fn jd_ListBenefitsOutput(d: json.Doc, id: u32) -> ListBenefitsOutput {
+private fn jd_ListBenefitsOutput(d: json.Doc, id: u32) -> ListBenefitsOutput {
     ListBenefitsOutput(
         match codec.member(d, id, "BenefitSummaries") { Some(n) => Some(jd_CBenefitSummaries(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTags(d, n)), None => None }
     )
 }
 
-fn js_RecallBenefitApplicationInput(inout w: json.Writer, v: RecallBenefitApplicationInput) {
+private fn js_RecallBenefitApplicationInput(inout w: json.Writer, v: RecallBenefitApplicationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1351,13 +1351,13 @@ fn js_RecallBenefitApplicationInput(inout w: json.Writer, v: RecallBenefitApplic
     w.end_object()
 }
 
-fn jd_RecallBenefitApplicationOutput(d: json.Doc, id: u32) -> RecallBenefitApplicationOutput {
+private fn jd_RecallBenefitApplicationOutput(d: json.Doc, id: u32) -> RecallBenefitApplicationOutput {
     RecallBenefitApplicationOutput(
         false
     )
 }
 
-fn js_SubmitBenefitApplicationInput(inout w: json.Writer, v: SubmitBenefitApplicationInput) {
+private fn js_SubmitBenefitApplicationInput(inout w: json.Writer, v: SubmitBenefitApplicationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1366,13 +1366,13 @@ fn js_SubmitBenefitApplicationInput(inout w: json.Writer, v: SubmitBenefitApplic
     w.end_object()
 }
 
-fn jd_SubmitBenefitApplicationOutput(d: json.Doc, id: u32) -> SubmitBenefitApplicationOutput {
+private fn jd_SubmitBenefitApplicationOutput(d: json.Doc, id: u32) -> SubmitBenefitApplicationOutput {
     SubmitBenefitApplicationOutput(
         false
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1381,13 +1381,13 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1395,7 +1395,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1404,13 +1404,13 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateBenefitApplicationInput(inout w: json.Writer, v: UpdateBenefitApplicationInput) {
+private fn js_UpdateBenefitApplicationInput(inout w: json.Writer, v: UpdateBenefitApplicationInput) {
     w.begin_object()
     w.key(sys.lit("Catalog"))
     w.string(v.catalog.bytes())
@@ -1458,7 +1458,7 @@ fn js_UpdateBenefitApplicationInput(inout w: json.Writer, v: UpdateBenefitApplic
     w.end_object()
 }
 
-fn jd_UpdateBenefitApplicationOutput(d: json.Doc, id: u32) -> UpdateBenefitApplicationOutput {
+private fn jd_UpdateBenefitApplicationOutput(d: json.Doc, id: u32) -> UpdateBenefitApplicationOutput {
     UpdateBenefitApplicationOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1467,7 +1467,7 @@ fn jd_UpdateBenefitApplicationOutput(d: json.Doc, id: u32) -> UpdateBenefitAppli
 }
 
 /// Modifies an existing benefit application by applying amendments to specific fields while maintaining revision control.
-pub fn amend_benefit_application(c: Client, input: AmendBenefitApplicationInput) -> Result[AmendBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
+fn amend_benefit_application(c: Client, input: AmendBenefitApplicationInput) -> Result[AmendBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AmendBenefitApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.AmendBenefitApplication"))
@@ -1483,7 +1483,7 @@ pub fn amend_benefit_application(c: Client, input: AmendBenefitApplicationInput)
 }
 
 /// Links an AWS resource to an existing benefit application for tracking and management purposes.
-pub fn associate_benefit_application_resource(c: Client, input: AssociateBenefitApplicationResourceInput) -> Result[AssociateBenefitApplicationResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn associate_benefit_application_resource(c: Client, input: AssociateBenefitApplicationResourceInput) -> Result[AssociateBenefitApplicationResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AssociateBenefitApplicationResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.AssociateBenefitApplicationResource"))
@@ -1499,7 +1499,7 @@ pub fn associate_benefit_application_resource(c: Client, input: AssociateBenefit
 }
 
 /// Cancels a benefit application that is currently in progress, preventing further processing.
-pub fn cancel_benefit_application(c: Client, input: CancelBenefitApplicationInput) -> Result[CancelBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
+fn cancel_benefit_application(c: Client, input: CancelBenefitApplicationInput) -> Result[CancelBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CancelBenefitApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.CancelBenefitApplication"))
@@ -1515,7 +1515,7 @@ pub fn cancel_benefit_application(c: Client, input: CancelBenefitApplicationInpu
 }
 
 /// Creates a new benefit application for a partner to request access to AWS benefits and programs.
-pub fn create_benefit_application(c: Client, input: CreateBenefitApplicationInput) -> Result[CreateBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_benefit_application(c: Client, input: CreateBenefitApplicationInput) -> Result[CreateBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateBenefitApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.CreateBenefitApplication"))
@@ -1531,7 +1531,7 @@ pub fn create_benefit_application(c: Client, input: CreateBenefitApplicationInpu
 }
 
 /// Removes the association between an AWS resource and a benefit application.
-pub fn disassociate_benefit_application_resource(c: Client, input: DisassociateBenefitApplicationResourceInput) -> Result[DisassociateBenefitApplicationResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn disassociate_benefit_application_resource(c: Client, input: DisassociateBenefitApplicationResourceInput) -> Result[DisassociateBenefitApplicationResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisassociateBenefitApplicationResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.DisassociateBenefitApplicationResource"))
@@ -1547,7 +1547,7 @@ pub fn disassociate_benefit_application_resource(c: Client, input: DisassociateB
 }
 
 /// Retrieves detailed information about a specific benefit available in the partner catalog.
-pub fn get_benefit(c: Client, input: GetBenefitInput) -> Result[GetBenefitOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_benefit(c: Client, input: GetBenefitInput) -> Result[GetBenefitOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetBenefit")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.GetBenefit"))
@@ -1563,7 +1563,7 @@ pub fn get_benefit(c: Client, input: GetBenefitInput) -> Result[GetBenefitOutput
 }
 
 /// Retrieves detailed information about a specific benefit allocation that has been granted to a partner.
-pub fn get_benefit_allocation(c: Client, input: GetBenefitAllocationInput) -> Result[GetBenefitAllocationOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_benefit_allocation(c: Client, input: GetBenefitAllocationInput) -> Result[GetBenefitAllocationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetBenefitAllocation")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.GetBenefitAllocation"))
@@ -1579,7 +1579,7 @@ pub fn get_benefit_allocation(c: Client, input: GetBenefitAllocationInput) -> Re
 }
 
 /// Retrieves detailed information about a specific benefit application.
-pub fn get_benefit_application(c: Client, input: GetBenefitApplicationInput) -> Result[GetBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_benefit_application(c: Client, input: GetBenefitApplicationInput) -> Result[GetBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetBenefitApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.GetBenefitApplication"))
@@ -1595,7 +1595,7 @@ pub fn get_benefit_application(c: Client, input: GetBenefitApplicationInput) -> 
 }
 
 /// Retrieves a paginated list of benefit allocations based on specified filter criteria.
-pub fn list_benefit_allocations(c: Client, input: ListBenefitAllocationsInput) -> Result[ListBenefitAllocationsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_benefit_allocations(c: Client, input: ListBenefitAllocationsInput) -> Result[ListBenefitAllocationsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListBenefitAllocations")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.ListBenefitAllocations"))
@@ -1611,7 +1611,7 @@ pub fn list_benefit_allocations(c: Client, input: ListBenefitAllocationsInput) -
 }
 
 /// Every page of `list_benefit_allocations`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_benefit_allocations_pages(c: Client, input: ListBenefitAllocationsInput, max_pages: usize) -> Result[List[ListBenefitAllocationsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_benefit_allocations_pages(c: Client, input: ListBenefitAllocationsInput, max_pages: usize) -> Result[List[ListBenefitAllocationsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListBenefitAllocationsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1634,7 +1634,7 @@ pub fn list_benefit_allocations_pages(c: Client, input: ListBenefitAllocationsIn
 }
 
 /// Retrieves a paginated list of benefit applications based on specified filter criteria.
-pub fn list_benefit_applications(c: Client, input: ListBenefitApplicationsInput) -> Result[ListBenefitApplicationsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_benefit_applications(c: Client, input: ListBenefitApplicationsInput) -> Result[ListBenefitApplicationsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListBenefitApplications")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.ListBenefitApplications"))
@@ -1650,7 +1650,7 @@ pub fn list_benefit_applications(c: Client, input: ListBenefitApplicationsInput)
 }
 
 /// Every page of `list_benefit_applications`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_benefit_applications_pages(c: Client, input: ListBenefitApplicationsInput, max_pages: usize) -> Result[List[ListBenefitApplicationsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_benefit_applications_pages(c: Client, input: ListBenefitApplicationsInput, max_pages: usize) -> Result[List[ListBenefitApplicationsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListBenefitApplicationsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1673,7 +1673,7 @@ pub fn list_benefit_applications_pages(c: Client, input: ListBenefitApplications
 }
 
 /// Retrieves a paginated list of available benefits based on specified filter criteria.
-pub fn list_benefits(c: Client, input: ListBenefitsInput) -> Result[ListBenefitsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_benefits(c: Client, input: ListBenefitsInput) -> Result[ListBenefitsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListBenefits")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.ListBenefits"))
@@ -1689,7 +1689,7 @@ pub fn list_benefits(c: Client, input: ListBenefitsInput) -> Result[ListBenefits
 }
 
 /// Every page of `list_benefits`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_benefits_pages(c: Client, input: ListBenefitsInput, max_pages: usize) -> Result[List[ListBenefitsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_benefits_pages(c: Client, input: ListBenefitsInput, max_pages: usize) -> Result[List[ListBenefitsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListBenefitsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1712,7 +1712,7 @@ pub fn list_benefits_pages(c: Client, input: ListBenefitsInput, max_pages: usize
 }
 
 /// Retrieves all tags associated with a specific resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.ListTagsForResource"))
@@ -1728,7 +1728,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Recalls a submitted benefit application, returning it to draft status for further modifications.
-pub fn recall_benefit_application(c: Client, input: RecallBenefitApplicationInput) -> Result[RecallBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
+fn recall_benefit_application(c: Client, input: RecallBenefitApplicationInput) -> Result[RecallBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RecallBenefitApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.RecallBenefitApplication"))
@@ -1744,7 +1744,7 @@ pub fn recall_benefit_application(c: Client, input: RecallBenefitApplicationInpu
 }
 
 /// Submits a benefit application for review and processing by AWS.
-pub fn submit_benefit_application(c: Client, input: SubmitBenefitApplicationInput) -> Result[SubmitBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
+fn submit_benefit_application(c: Client, input: SubmitBenefitApplicationInput) -> Result[SubmitBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SubmitBenefitApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.SubmitBenefitApplication"))
@@ -1760,7 +1760,7 @@ pub fn submit_benefit_application(c: Client, input: SubmitBenefitApplicationInpu
 }
 
 /// Adds or updates tags for a specified resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.TagResource"))
@@ -1776,7 +1776,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes specified tags from a resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.UntagResource"))
@@ -1792,7 +1792,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates an existing benefit application with new information while maintaining revision control.
-pub fn update_benefit_application(c: Client, input: UpdateBenefitApplicationInput) -> Result[UpdateBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_benefit_application(c: Client, input: UpdateBenefitApplicationInput) -> Result[UpdateBenefitApplicationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateBenefitApplication")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("PartnerCentralBenefitsService.UpdateBenefitApplication"))
@@ -1807,4 +1807,4 @@ pub fn update_benefit_application(c: Client, input: UpdateBenefitApplicationInpu
     Ok(jd_UpdateBenefitApplicationOutput(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://partnercentral-benefits-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://partnercentral-benefits.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://partnercentral-benefits-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://partnercentral-benefits.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

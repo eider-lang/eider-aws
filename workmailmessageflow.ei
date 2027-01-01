@@ -16,70 +16,70 @@ import aws.partitions
 import aws.streaming
 
 /// A WorkMailMessageFlow client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("WorkMailMessageFlow"), String.from("workmailmessageflow"), client.RestJson1, String.from("2019-05-01"), rules, String.from("GiraffeMessageInTransitService"), false)))
 }
 
-pub type GetRawMessageContentRequest = { message_id: String }
+type GetRawMessageContentRequest = { message_id: String }
 
-pub type GetRawMessageContentResponse = { message_content: List[u8] }
+type GetRawMessageContentResponse = { message_content: List[u8] }
 
 /// Amazon S3 object representing the updated message content, in MIME format.
-pub type S3Reference = { bucket: String, key: String, object_version: Option[String] }
+type S3Reference = { bucket: String, key: String, object_version: Option[String] }
 
 /// Provides the MIME content of the updated email message as an S3 object.
-pub type RawMessageContent = { s3_reference: S3Reference }
+type RawMessageContent = { s3_reference: S3Reference }
 
-pub type PutRawMessageContentRequest = { message_id: String, content: RawMessageContent }
+type PutRawMessageContentRequest = { message_id: String, content: RawMessageContent }
 
-pub type PutRawMessageContentResponse = { unused_: bool }
+type PutRawMessageContentResponse = { unused_: bool }
 
 /// A GetRawMessageContentRequest with its required members, the others unset.
-pub fn new_get_raw_message_content_request(message_id: String) -> GetRawMessageContentRequest { GetRawMessageContentRequest(message_id) }
+fn new_get_raw_message_content_request(message_id: String) -> GetRawMessageContentRequest { GetRawMessageContentRequest(message_id) }
 
-fn zero_GetRawMessageContentRequest() -> GetRawMessageContentRequest { GetRawMessageContentRequest(String.from("")) }
+private fn zero_GetRawMessageContentRequest() -> GetRawMessageContentRequest { GetRawMessageContentRequest(String.from("")) }
 
 /// A GetRawMessageContentResponse with its required members, the others unset.
-pub fn new_get_raw_message_content_response(message_content: List[u8]) -> GetRawMessageContentResponse { GetRawMessageContentResponse(message_content) }
+fn new_get_raw_message_content_response(message_content: List[u8]) -> GetRawMessageContentResponse { GetRawMessageContentResponse(message_content) }
 
-fn zero_GetRawMessageContentResponse() -> GetRawMessageContentResponse { GetRawMessageContentResponse(List.new()) }
+private fn zero_GetRawMessageContentResponse() -> GetRawMessageContentResponse { GetRawMessageContentResponse(List.new()) }
 
 /// A S3Reference with its required members, the others unset.
-pub fn new_s3_reference(bucket: String, key: String) -> S3Reference { S3Reference(bucket, key, None) }
+fn new_s3_reference(bucket: String, key: String) -> S3Reference { S3Reference(bucket, key, None) }
 
-fn zero_S3Reference() -> S3Reference { S3Reference(String.from(""), String.from(""), None) }
+private fn zero_S3Reference() -> S3Reference { S3Reference(String.from(""), String.from(""), None) }
 
 /// A RawMessageContent with its required members, the others unset.
-pub fn new_raw_message_content(s3_reference: S3Reference) -> RawMessageContent { RawMessageContent(s3_reference) }
+fn new_raw_message_content(s3_reference: S3Reference) -> RawMessageContent { RawMessageContent(s3_reference) }
 
-fn zero_RawMessageContent() -> RawMessageContent { RawMessageContent(zero_S3Reference()) }
+private fn zero_RawMessageContent() -> RawMessageContent { RawMessageContent(zero_S3Reference()) }
 
 /// A PutRawMessageContentRequest with its required members, the others unset.
-pub fn new_put_raw_message_content_request(message_id: String, content: RawMessageContent) -> PutRawMessageContentRequest { PutRawMessageContentRequest(message_id, content) }
+fn new_put_raw_message_content_request(message_id: String, content: RawMessageContent) -> PutRawMessageContentRequest { PutRawMessageContentRequest(message_id, content) }
 
-fn zero_PutRawMessageContentRequest() -> PutRawMessageContentRequest { PutRawMessageContentRequest(String.from(""), zero_RawMessageContent()) }
+private fn zero_PutRawMessageContentRequest() -> PutRawMessageContentRequest { PutRawMessageContentRequest(String.from(""), zero_RawMessageContent()) }
 
 /// A PutRawMessageContentResponse with its required members, the others unset.
-pub fn new_put_raw_message_content_response() -> PutRawMessageContentResponse { PutRawMessageContentResponse(false) }
+fn new_put_raw_message_content_response() -> PutRawMessageContentResponse { PutRawMessageContentResponse(false) }
 
-fn zero_PutRawMessageContentResponse() -> PutRawMessageContentResponse { PutRawMessageContentResponse(false) }
+private fn zero_PutRawMessageContentResponse() -> PutRawMessageContentResponse { PutRawMessageContentResponse(false) }
 
-fn js_GetRawMessageContentRequest(inout w: json.Writer, v: GetRawMessageContentRequest) {
+private fn js_GetRawMessageContentRequest(inout w: json.Writer, v: GetRawMessageContentRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetRawMessageContentResponse(d: json.Doc, id: u32) -> GetRawMessageContentResponse {
+private fn jd_GetRawMessageContentResponse(d: json.Doc, id: u32) -> GetRawMessageContentResponse {
     GetRawMessageContentResponse(
         match codec.member(d, id, "messageContent") { Some(n) => codec.j_blob(d, n), None => List.new() }
     )
 }
 
-fn js_S3Reference(inout w: json.Writer, v: S3Reference) {
+private fn js_S3Reference(inout w: json.Writer, v: S3Reference) {
     w.begin_object()
     w.key(sys.lit("bucket"))
     w.string(v.bucket.bytes())
@@ -95,27 +95,27 @@ fn js_S3Reference(inout w: json.Writer, v: S3Reference) {
     w.end_object()
 }
 
-fn js_RawMessageContent(inout w: json.Writer, v: RawMessageContent) {
+private fn js_RawMessageContent(inout w: json.Writer, v: RawMessageContent) {
     w.begin_object()
     w.key(sys.lit("s3Reference"))
     js_S3Reference(inout w, v.s3_reference)
     w.end_object()
 }
 
-fn js_PutRawMessageContentRequest(inout w: json.Writer, v: PutRawMessageContentRequest) {
+private fn js_PutRawMessageContentRequest(inout w: json.Writer, v: PutRawMessageContentRequest) {
     w.begin_object()
     w.key(sys.lit("content"))
     js_RawMessageContent(inout w, v.content)
     w.end_object()
 }
 
-fn jd_PutRawMessageContentResponse(d: json.Doc, id: u32) -> PutRawMessageContentResponse {
+private fn jd_PutRawMessageContentResponse(d: json.Doc, id: u32) -> PutRawMessageContentResponse {
     PutRawMessageContentResponse(
         false
     )
 }
 
-fn rq_get_raw_message_content(input: GetRawMessageContentRequest) -> client.Request uses io {
+private fn rq_get_raw_message_content(input: GetRawMessageContentRequest) -> client.Request uses io {
     let mut req = client.request("GetRawMessageContent")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -127,10 +127,10 @@ fn rq_get_raw_message_content(input: GetRawMessageContentRequest) -> client.Requ
 
 /// What `open_get_raw_message_content` returns: the output with `message_content` empty, and in its place `body` to read
 /// (`aws.streaming`), to its end or until `close`.
-pub type GetRawMessageContentStream = { head: GetRawMessageContentResponse, body: streaming.Body }
+type GetRawMessageContentStream = { head: GetRawMessageContentResponse, body: streaming.Body }
 
 /// `get_raw_message_content`, returning once the response's head is there, with `message_content` read as it arrives.
-pub fn open_get_raw_message_content(c: Client, input: GetRawMessageContentRequest) -> Result[GetRawMessageContentStream, client.Error] uses net, io, clock, threads, fs {
+fn open_get_raw_message_content(c: Client, input: GetRawMessageContentRequest) -> Result[GetRawMessageContentStream, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_raw_message_content(input)
     let stop = streaming.canceller()
     let opened = runtime.open(c.cfg, c.svc, req, stop)?
@@ -141,7 +141,7 @@ pub fn open_get_raw_message_content(c: Client, input: GetRawMessageContentReques
 }
 
 /// Retrieves the raw content of an in-transit email message, in MIME format.
-pub fn get_raw_message_content(c: Client, input: GetRawMessageContentRequest) -> Result[GetRawMessageContentResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_raw_message_content(c: Client, input: GetRawMessageContentRequest) -> Result[GetRawMessageContentResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_raw_message_content(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_GetRawMessageContentResponse()
@@ -150,7 +150,7 @@ pub fn get_raw_message_content(c: Client, input: GetRawMessageContentRequest) ->
 }
 
 /// Updates the raw content of an in-transit email message, in MIME format.
-pub fn put_raw_message_content(c: Client, input: PutRawMessageContentRequest) -> Result[PutRawMessageContentResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_raw_message_content(c: Client, input: PutRawMessageContentRequest) -> Result[PutRawMessageContentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutRawMessageContent")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -166,4 +166,4 @@ pub fn put_raw_message_content(c: Client, input: PutRawMessageContentRequest) ->
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workmailmessageflow-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workmailmessageflow-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workmailmessageflow.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workmailmessageflow.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workmailmessageflow-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workmailmessageflow-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workmailmessageflow.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workmailmessageflow.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

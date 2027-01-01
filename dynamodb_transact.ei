@@ -19,7 +19,7 @@ import smithy.client
 import aws.dynamodb_item
 
 /// What stopped one item of a canceled transaction. `NoReason`: nothing, another item did.
-pub type Why =
+type Why =
     | NoReason
     | ConditionalCheckFailed
     | ItemCollectionSizeLimitExceeded
@@ -31,11 +31,11 @@ pub type Why =
 
 /// One item's reason: `why`, DynamoDB's message, and the item as it was, for a failed condition whose request had
 /// `return_values_on_condition_check_failure` set to `ALL_OLD`.
-pub type Reason = { why: Why, message: Option[String], item: Option[dynamodb_item.Item] }
+type Reason = { why: Why, message: Option[String], item: Option[dynamodb_item.Item] }
 
 /// The reasons of a canceled transaction, one for each item of the request, in its order. None: `e` is
 /// another error.
-pub fn reasons(e: client.Error) -> Option[List[Reason]] {
+fn reasons(e: client.Error) -> Option[List[Reason]] {
     let body = match e {
         client.ServiceError(code, _, _, _, body) => {
             if code != String.from("TransactionCanceledException") { return None }
@@ -62,7 +62,7 @@ pub fn reasons(e: client.Error) -> Option[List[Reason]] {
 
 /// The items that stopped the transaction: their places in the request and their reasons. Empty for any
 /// other error.
-pub fn failed(e: client.Error) -> List[(usize, Reason)] {
+fn failed(e: client.Error) -> List[(usize, Reason)] {
     let mut out: List[(usize, Reason)] = List.new()
     let all = reasons(e).unwrap_or(List.new())
     for i in 0..all.len() {
@@ -74,7 +74,7 @@ pub fn failed(e: client.Error) -> List[(usize, Reason)] {
     out
 }
 
-fn why(code: String) -> Why {
+private fn why(code: String) -> Why {
     for (name, w) in [("None", NoReason), ("ConditionalCheckFailed", ConditionalCheckFailed), ("ItemCollectionSizeLimitExceeded", ItemCollectionSizeLimitExceeded),
                       ("TransactionConflict", TransactionConflict), ("ProvisionedThroughputExceeded", ProvisionedThroughputExceeded), ("ThrottlingError", ThrottlingError),
                       ("ValidationError", ValidationError)] {
@@ -83,7 +83,7 @@ fn why(code: String) -> Why {
     OtherReason(code)
 }
 
-fn text(d: json.Doc, id: u32, name: str) -> Option[String] {
+private fn text(d: json.Doc, id: u32, name: str) -> Option[String] {
     let v = json.field(d, id, name)?
     match String.from_bytes(json.as_str(d, v)?) {
         Ok(s) => Some(s)

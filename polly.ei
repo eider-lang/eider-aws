@@ -17,405 +17,405 @@ import smithy.eventstream
 import aws.streaming
 
 /// A Polly client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Polly"), String.from("polly"), client.RestJson1, String.from("2016-06-10"), rules, String.from("Parrot_v1"), false)))
 }
 
 /// The audio source of a recording.
-pub type RecordingData = { s3_url: Option[String], bytes: Option[List[u8]] }
+type RecordingData = { s3_url: Option[String], bytes: Option[List[u8]] }
 
 /// A recording of the speaker whose voice you want to create.
-pub type Recording = { format: String, data: RecordingData }
+type Recording = { format: String, data: RecordingData }
 
 /// The audio that you provide to create a custom voice.
-pub type VoiceCreationData = { recordings: List[Recording] }
+type VoiceCreationData = { recordings: List[Recording] }
 
 /// The customer managed key that encrypts your custom voice.
-pub type CustomerManagedEncryption = { kms_key_arn: String, encryption_context: Option[Map[String, String]] }
+type CustomerManagedEncryption = { kms_key_arn: String, encryption_context: Option[Map[String, String]] }
 
-pub type CreateVoiceInput = { name: String, language_code: String, terms_accepted: bool, voice_creation_data: VoiceCreationData, customer_managed_encryption: Option[CustomerManagedEncryption], tags: Option[Map[String, String]], client_token: Option[String] }
+type CreateVoiceInput = { name: String, language_code: String, terms_accepted: bool, voice_creation_data: VoiceCreationData, customer_managed_encryption: Option[CustomerManagedEncryption], tags: Option[Map[String, String]], client_token: Option[String] }
 
 /// Describes a voice.
-pub type Voice = { arn: Option[String], gender: Option[String], id: Option[String], language_code: Option[String], language_name: Option[String], name: Option[String], origin: Option[String], status: Option[String], status_reason: Option[String], additional_language_codes: Option[List[String]], supported_engines: Option[List[String]], voice_creation_data: Option[VoiceCreationData], customer_managed_encryption: Option[CustomerManagedEncryption], creation_time: Option[time.Timestamp] }
+type Voice = { arn: Option[String], gender: Option[String], id: Option[String], language_code: Option[String], language_name: Option[String], name: Option[String], origin: Option[String], status: Option[String], status_reason: Option[String], additional_language_codes: Option[List[String]], supported_engines: Option[List[String]], voice_creation_data: Option[VoiceCreationData], customer_managed_encryption: Option[CustomerManagedEncryption], creation_time: Option[time.Timestamp] }
 
-pub type CreateVoiceOutput = { voice: Option[Voice] }
+type CreateVoiceOutput = { voice: Option[Voice] }
 
-pub type DeleteLexiconInput = { name: String }
+type DeleteLexiconInput = { name: String }
 
-pub type DeleteLexiconOutput = { unused_: bool }
+type DeleteLexiconOutput = { unused_: bool }
 
-pub type DeleteVoiceInput = { voice_id: String }
+type DeleteVoiceInput = { voice_id: String }
 
-pub type DeleteVoiceOutput = { unused_: bool }
+type DeleteVoiceOutput = { unused_: bool }
 
-pub type DescribeVoicesInput = { engine: Option[String], language_code: Option[String], include_additional_language_codes: Option[bool], next_token: Option[String] }
+type DescribeVoicesInput = { engine: Option[String], language_code: Option[String], include_additional_language_codes: Option[bool], next_token: Option[String] }
 
-pub type DescribeVoicesOutput = { voices: Option[List[Voice]], next_token: Option[String] }
+type DescribeVoicesOutput = { voices: Option[List[Voice]], next_token: Option[String] }
 
-pub type GetLexiconInput = { name: String }
+type GetLexiconInput = { name: String }
 
 /// Provides lexicon name and lexicon content in string format.
-pub type Lexicon = { content: Option[String], name: Option[String] }
+type Lexicon = { content: Option[String], name: Option[String] }
 
 /// Contains metadata describing the lexicon such as the number of lexemes, language code, and so on.
-pub type LexiconAttributes = { alphabet: Option[String], language_code: Option[String], last_modified: Option[time.Timestamp], lexicon_arn: Option[String], lexemes_count: i32, size: i32 }
+type LexiconAttributes = { alphabet: Option[String], language_code: Option[String], last_modified: Option[time.Timestamp], lexicon_arn: Option[String], lexemes_count: i32, size: i32 }
 
-pub type GetLexiconOutput = { lexicon: Option[Lexicon], lexicon_attributes: Option[LexiconAttributes] }
+type GetLexiconOutput = { lexicon: Option[Lexicon], lexicon_attributes: Option[LexiconAttributes] }
 
-pub type GetSpeechSynthesisTaskInput = { task_id: String }
+type GetSpeechSynthesisTaskInput = { task_id: String }
 
 /// SynthesisTask object that provides information about a speech synthesis task.
-pub type SynthesisTask = { engine: Option[String], task_id: Option[String], task_status: Option[String], task_status_reason: Option[String], output_uri: Option[String], creation_time: Option[time.Timestamp], request_characters: i32, sns_topic_arn: Option[String], lexicon_names: Option[List[String]], output_format: Option[String], sample_rate: Option[String], speech_mark_types: Option[List[String]], text_type: Option[String], voice_id: Option[String], language_code: Option[String] }
+type SynthesisTask = { engine: Option[String], task_id: Option[String], task_status: Option[String], task_status_reason: Option[String], output_uri: Option[String], creation_time: Option[time.Timestamp], request_characters: i32, sns_topic_arn: Option[String], lexicon_names: Option[List[String]], output_format: Option[String], sample_rate: Option[String], speech_mark_types: Option[List[String]], text_type: Option[String], voice_id: Option[String], language_code: Option[String] }
 
-pub type GetSpeechSynthesisTaskOutput = { synthesis_task: Option[SynthesisTask] }
+type GetSpeechSynthesisTaskOutput = { synthesis_task: Option[SynthesisTask] }
 
-pub type GetVoiceInput = { voice_id: String }
+type GetVoiceInput = { voice_id: String }
 
-pub type GetVoiceOutput = { voice: Option[Voice] }
+type GetVoiceOutput = { voice: Option[Voice] }
 
-pub type ListLexiconsInput = { next_token: Option[String] }
+type ListLexiconsInput = { next_token: Option[String] }
 
 /// Describes the content of the lexicon.
-pub type LexiconDescription = { name: Option[String], attributes: Option[LexiconAttributes] }
+type LexiconDescription = { name: Option[String], attributes: Option[LexiconAttributes] }
 
-pub type ListLexiconsOutput = { lexicons: Option[List[LexiconDescription]], next_token: Option[String] }
+type ListLexiconsOutput = { lexicons: Option[List[LexiconDescription]], next_token: Option[String] }
 
-pub type ListSpeechSynthesisTasksInput = { max_results: Option[i32], next_token: Option[String], status: Option[String] }
+type ListSpeechSynthesisTasksInput = { max_results: Option[i32], next_token: Option[String], status: Option[String] }
 
-pub type ListSpeechSynthesisTasksOutput = { next_token: Option[String], synthesis_tasks: Option[List[SynthesisTask]] }
+type ListSpeechSynthesisTasksOutput = { next_token: Option[String], synthesis_tasks: Option[List[SynthesisTask]] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
+type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
 
-pub type PutLexiconInput = { name: String, content: String, tags: Option[Map[String, String]] }
+type PutLexiconInput = { name: String, content: String, tags: Option[Map[String, String]] }
 
-pub type PutLexiconOutput = { unused_: bool }
+type PutLexiconOutput = { unused_: bool }
 
 /// Configuration that controls when synthesized audio data is sent on the output stream.
-pub type FlushStreamConfiguration = { force: bool }
+type FlushStreamConfiguration = { force: bool }
 
 /// Contains text content to be synthesized into speech.
-pub type TextEvent = { text: String, text_type: Option[String], flush_stream_configuration: Option[FlushStreamConfiguration] }
+type TextEvent = { text: String, text_type: Option[String], flush_stream_configuration: Option[FlushStreamConfiguration] }
 
 /// Indicates the end of the input stream.
-pub type CloseStreamEvent = { unused_: bool }
+type CloseStreamEvent = { unused_: bool }
 
 /// Inbound event stream for sending input and control events to manage bidirectional speech synthesis.
-pub type StartSpeechSynthesisStreamActionStream = | StartSpeechSynthesisStreamActionStream_TextEvent(v: TextEvent) | StartSpeechSynthesisStreamActionStream_CloseStreamEvent | StartSpeechSynthesisStreamActionStream_Unknown(name: String)
+type StartSpeechSynthesisStreamActionStream = | StartSpeechSynthesisStreamActionStream_TextEvent(v: TextEvent) | StartSpeechSynthesisStreamActionStream_CloseStreamEvent | StartSpeechSynthesisStreamActionStream_Unknown(name: String)
 
-pub type StartSpeechSynthesisStreamInput = { engine: String, language_code: Option[String], lexicon_names: Option[List[String]], output_format: String, sample_rate: Option[String], voice_id: String, action_stream: List[StartSpeechSynthesisStreamActionStream] }
+type StartSpeechSynthesisStreamInput = { engine: String, language_code: Option[String], lexicon_names: Option[List[String]], output_format: String, sample_rate: Option[String], voice_id: String, action_stream: List[StartSpeechSynthesisStreamActionStream] }
 
 /// Contains a chunk of synthesized audio data.
-pub type AudioEvent = { audio_chunk: Option[List[u8]] }
+type AudioEvent = { audio_chunk: Option[List[u8]] }
 
 /// Indicates that the synthesis stream is closed and provides summary information.
-pub type StreamClosedEvent = { request_characters: i32 }
+type StreamClosedEvent = { request_characters: i32 }
 
 /// Information about a field that failed validation.
-pub type ValidationExceptionField = { name: String, message: String }
+type ValidationExceptionField = { name: String, message: String }
 
 /// The input fails to satisfy the constraints specified by the service.
-pub type ValidationException = { message: String, reason: String, fields: Option[List[ValidationExceptionField]] }
+type ValidationException = { message: String, reason: String, fields: Option[List[ValidationExceptionField]] }
 
 /// The request would cause a service quota to be exceeded.
-pub type ServiceQuotaExceededException = { message: String, quota_code: String, service_code: String }
+type ServiceQuotaExceededException = { message: String, quota_code: String, service_code: String }
 
 /// An unknown condition has caused a service failure.
-pub type ServiceFailureException = { message: Option[String] }
+type ServiceFailureException = { message: Option[String] }
 
 /// Provides information about a specific throttling reason.
-pub type ThrottlingReason = { reason: Option[String], resource: Option[String] }
+type ThrottlingReason = { reason: Option[String], resource: Option[String] }
 
 /// The request was denied because of request throttling.
-pub type ThrottlingException = { message: Option[String], throttling_reasons: Option[List[ThrottlingReason]] }
+type ThrottlingException = { message: Option[String], throttling_reasons: Option[List[ThrottlingReason]] }
 
 /// Outbound event stream that contains synthesized audio data and stream status events.
-pub type StartSpeechSynthesisStreamEventStream = | StartSpeechSynthesisStreamEventStream_AudioEvent(v: AudioEvent) | StartSpeechSynthesisStreamEventStream_StreamClosedEvent(v: StreamClosedEvent) | StartSpeechSynthesisStreamEventStream_ValidationException(v: ValidationException) | StartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException(v: ServiceQuotaExceededException) | StartSpeechSynthesisStreamEventStream_ServiceFailureException(v: ServiceFailureException) | StartSpeechSynthesisStreamEventStream_ThrottlingException(v: ThrottlingException) | StartSpeechSynthesisStreamEventStream_Unknown(name: String)
+type StartSpeechSynthesisStreamEventStream = | StartSpeechSynthesisStreamEventStream_AudioEvent(v: AudioEvent) | StartSpeechSynthesisStreamEventStream_StreamClosedEvent(v: StreamClosedEvent) | StartSpeechSynthesisStreamEventStream_ValidationException(v: ValidationException) | StartSpeechSynthesisStreamEventStream_ServiceQuotaExceededException(v: ServiceQuotaExceededException) | StartSpeechSynthesisStreamEventStream_ServiceFailureException(v: ServiceFailureException) | StartSpeechSynthesisStreamEventStream_ThrottlingException(v: ThrottlingException) | StartSpeechSynthesisStreamEventStream_Unknown(name: String)
 
-pub type StartSpeechSynthesisStreamOutput = { event_stream: List[StartSpeechSynthesisStreamEventStream] }
+type StartSpeechSynthesisStreamOutput = { event_stream: List[StartSpeechSynthesisStreamEventStream] }
 
-pub type StartSpeechSynthesisTaskInput = { engine: Option[String], language_code: Option[String], lexicon_names: Option[List[String]], output_format: String, output_s3_bucket_name: String, output_s3_key_prefix: Option[String], sample_rate: Option[String], sns_topic_arn: Option[String], speech_mark_types: Option[List[String]], text: String, text_type: Option[String], voice_id: String }
+type StartSpeechSynthesisTaskInput = { engine: Option[String], language_code: Option[String], lexicon_names: Option[List[String]], output_format: String, output_s3_bucket_name: String, output_s3_key_prefix: Option[String], sample_rate: Option[String], sns_topic_arn: Option[String], speech_mark_types: Option[List[String]], text: String, text_type: Option[String], voice_id: String }
 
-pub type StartSpeechSynthesisTaskOutput = { synthesis_task: Option[SynthesisTask] }
+type StartSpeechSynthesisTaskOutput = { synthesis_task: Option[SynthesisTask] }
 
-pub type SynthesizeSpeechInput = { engine: Option[String], language_code: Option[String], lexicon_names: Option[List[String]], output_format: String, sample_rate: Option[String], speech_mark_types: Option[List[String]], text: String, text_type: Option[String], voice_id: String }
+type SynthesizeSpeechInput = { engine: Option[String], language_code: Option[String], lexicon_names: Option[List[String]], output_format: String, sample_rate: Option[String], speech_mark_types: Option[List[String]], text: String, text_type: Option[String], voice_id: String }
 
-pub type SynthesizeSpeechOutput = { audio_stream: List[u8], content_type: Option[String], request_characters: i32 }
+type SynthesizeSpeechOutput = { audio_stream: List[u8], content_type: Option[String], request_characters: i32 }
 
-pub type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
+type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceOutput = { unused_: bool }
+type TagResourceOutput = { unused_: bool }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceOutput = { unused_: bool }
+type UntagResourceOutput = { unused_: bool }
 
 /// A RecordingData with its required members, the others unset.
-pub fn new_recording_data() -> RecordingData { RecordingData(None, None) }
+fn new_recording_data() -> RecordingData { RecordingData(None, None) }
 
-fn zero_RecordingData() -> RecordingData { RecordingData(None, None) }
+private fn zero_RecordingData() -> RecordingData { RecordingData(None, None) }
 
 /// A Recording with its required members, the others unset.
-pub fn new_recording(format: String, data: RecordingData) -> Recording { Recording(format, data) }
+fn new_recording(format: String, data: RecordingData) -> Recording { Recording(format, data) }
 
-fn zero_Recording() -> Recording { Recording(String.from(""), zero_RecordingData()) }
+private fn zero_Recording() -> Recording { Recording(String.from(""), zero_RecordingData()) }
 
 /// A VoiceCreationData with its required members, the others unset.
-pub fn new_voice_creation_data() -> VoiceCreationData { VoiceCreationData(List.new()) }
+fn new_voice_creation_data() -> VoiceCreationData { VoiceCreationData(List.new()) }
 
-fn zero_VoiceCreationData() -> VoiceCreationData { VoiceCreationData(List.new()) }
+private fn zero_VoiceCreationData() -> VoiceCreationData { VoiceCreationData(List.new()) }
 
 /// A CustomerManagedEncryption with its required members, the others unset.
-pub fn new_customer_managed_encryption(kms_key_arn: String) -> CustomerManagedEncryption { CustomerManagedEncryption(kms_key_arn, None) }
+fn new_customer_managed_encryption(kms_key_arn: String) -> CustomerManagedEncryption { CustomerManagedEncryption(kms_key_arn, None) }
 
-fn zero_CustomerManagedEncryption() -> CustomerManagedEncryption { CustomerManagedEncryption(String.from(""), None) }
+private fn zero_CustomerManagedEncryption() -> CustomerManagedEncryption { CustomerManagedEncryption(String.from(""), None) }
 
 /// A CreateVoiceInput with its required members, the others unset.
-pub fn new_create_voice_input(name: String, language_code: String, terms_accepted: bool, voice_creation_data: VoiceCreationData) -> CreateVoiceInput { CreateVoiceInput(name, language_code, terms_accepted, voice_creation_data, None, None, None) }
+fn new_create_voice_input(name: String, language_code: String, terms_accepted: bool, voice_creation_data: VoiceCreationData) -> CreateVoiceInput { CreateVoiceInput(name, language_code, terms_accepted, voice_creation_data, None, None, None) }
 
-fn zero_CreateVoiceInput() -> CreateVoiceInput { CreateVoiceInput(String.from(""), String.from(""), false, zero_VoiceCreationData(), None, None, None) }
+private fn zero_CreateVoiceInput() -> CreateVoiceInput { CreateVoiceInput(String.from(""), String.from(""), false, zero_VoiceCreationData(), None, None, None) }
 
 /// A Voice with its required members, the others unset.
-pub fn new_voice() -> Voice { Voice(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_voice() -> Voice { Voice(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Voice() -> Voice { Voice(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Voice() -> Voice { Voice(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateVoiceOutput with its required members, the others unset.
-pub fn new_create_voice_output() -> CreateVoiceOutput { CreateVoiceOutput(None) }
+fn new_create_voice_output() -> CreateVoiceOutput { CreateVoiceOutput(None) }
 
-fn zero_CreateVoiceOutput() -> CreateVoiceOutput { CreateVoiceOutput(None) }
+private fn zero_CreateVoiceOutput() -> CreateVoiceOutput { CreateVoiceOutput(None) }
 
 /// A DeleteLexiconInput with its required members, the others unset.
-pub fn new_delete_lexicon_input(name: String) -> DeleteLexiconInput { DeleteLexiconInput(name) }
+fn new_delete_lexicon_input(name: String) -> DeleteLexiconInput { DeleteLexiconInput(name) }
 
-fn zero_DeleteLexiconInput() -> DeleteLexiconInput { DeleteLexiconInput(String.from("")) }
+private fn zero_DeleteLexiconInput() -> DeleteLexiconInput { DeleteLexiconInput(String.from("")) }
 
 /// A DeleteLexiconOutput with its required members, the others unset.
-pub fn new_delete_lexicon_output() -> DeleteLexiconOutput { DeleteLexiconOutput(false) }
+fn new_delete_lexicon_output() -> DeleteLexiconOutput { DeleteLexiconOutput(false) }
 
-fn zero_DeleteLexiconOutput() -> DeleteLexiconOutput { DeleteLexiconOutput(false) }
+private fn zero_DeleteLexiconOutput() -> DeleteLexiconOutput { DeleteLexiconOutput(false) }
 
 /// A DeleteVoiceInput with its required members, the others unset.
-pub fn new_delete_voice_input(voice_id: String) -> DeleteVoiceInput { DeleteVoiceInput(voice_id) }
+fn new_delete_voice_input(voice_id: String) -> DeleteVoiceInput { DeleteVoiceInput(voice_id) }
 
-fn zero_DeleteVoiceInput() -> DeleteVoiceInput { DeleteVoiceInput(String.from("")) }
+private fn zero_DeleteVoiceInput() -> DeleteVoiceInput { DeleteVoiceInput(String.from("")) }
 
 /// A DeleteVoiceOutput with its required members, the others unset.
-pub fn new_delete_voice_output() -> DeleteVoiceOutput { DeleteVoiceOutput(false) }
+fn new_delete_voice_output() -> DeleteVoiceOutput { DeleteVoiceOutput(false) }
 
-fn zero_DeleteVoiceOutput() -> DeleteVoiceOutput { DeleteVoiceOutput(false) }
+private fn zero_DeleteVoiceOutput() -> DeleteVoiceOutput { DeleteVoiceOutput(false) }
 
 /// A DescribeVoicesInput with its required members, the others unset.
-pub fn new_describe_voices_input() -> DescribeVoicesInput { DescribeVoicesInput(None, None, None, None) }
+fn new_describe_voices_input() -> DescribeVoicesInput { DescribeVoicesInput(None, None, None, None) }
 
-fn zero_DescribeVoicesInput() -> DescribeVoicesInput { DescribeVoicesInput(None, None, None, None) }
+private fn zero_DescribeVoicesInput() -> DescribeVoicesInput { DescribeVoicesInput(None, None, None, None) }
 
 /// A DescribeVoicesOutput with its required members, the others unset.
-pub fn new_describe_voices_output() -> DescribeVoicesOutput { DescribeVoicesOutput(None, None) }
+fn new_describe_voices_output() -> DescribeVoicesOutput { DescribeVoicesOutput(None, None) }
 
-fn zero_DescribeVoicesOutput() -> DescribeVoicesOutput { DescribeVoicesOutput(None, None) }
+private fn zero_DescribeVoicesOutput() -> DescribeVoicesOutput { DescribeVoicesOutput(None, None) }
 
 /// A GetLexiconInput with its required members, the others unset.
-pub fn new_get_lexicon_input(name: String) -> GetLexiconInput { GetLexiconInput(name) }
+fn new_get_lexicon_input(name: String) -> GetLexiconInput { GetLexiconInput(name) }
 
-fn zero_GetLexiconInput() -> GetLexiconInput { GetLexiconInput(String.from("")) }
+private fn zero_GetLexiconInput() -> GetLexiconInput { GetLexiconInput(String.from("")) }
 
 /// A Lexicon with its required members, the others unset.
-pub fn new_lexicon() -> Lexicon { Lexicon(None, None) }
+fn new_lexicon() -> Lexicon { Lexicon(None, None) }
 
-fn zero_Lexicon() -> Lexicon { Lexicon(None, None) }
+private fn zero_Lexicon() -> Lexicon { Lexicon(None, None) }
 
 /// A LexiconAttributes with its required members, the others unset.
-pub fn new_lexicon_attributes() -> LexiconAttributes { LexiconAttributes(None, None, None, None, 0, 0) }
+fn new_lexicon_attributes() -> LexiconAttributes { LexiconAttributes(None, None, None, None, 0, 0) }
 
-fn zero_LexiconAttributes() -> LexiconAttributes { LexiconAttributes(None, None, None, None, 0, 0) }
+private fn zero_LexiconAttributes() -> LexiconAttributes { LexiconAttributes(None, None, None, None, 0, 0) }
 
 /// A GetLexiconOutput with its required members, the others unset.
-pub fn new_get_lexicon_output() -> GetLexiconOutput { GetLexiconOutput(None, None) }
+fn new_get_lexicon_output() -> GetLexiconOutput { GetLexiconOutput(None, None) }
 
-fn zero_GetLexiconOutput() -> GetLexiconOutput { GetLexiconOutput(None, None) }
+private fn zero_GetLexiconOutput() -> GetLexiconOutput { GetLexiconOutput(None, None) }
 
 /// A GetSpeechSynthesisTaskInput with its required members, the others unset.
-pub fn new_get_speech_synthesis_task_input(task_id: String) -> GetSpeechSynthesisTaskInput { GetSpeechSynthesisTaskInput(task_id) }
+fn new_get_speech_synthesis_task_input(task_id: String) -> GetSpeechSynthesisTaskInput { GetSpeechSynthesisTaskInput(task_id) }
 
-fn zero_GetSpeechSynthesisTaskInput() -> GetSpeechSynthesisTaskInput { GetSpeechSynthesisTaskInput(String.from("")) }
+private fn zero_GetSpeechSynthesisTaskInput() -> GetSpeechSynthesisTaskInput { GetSpeechSynthesisTaskInput(String.from("")) }
 
 /// A SynthesisTask with its required members, the others unset.
-pub fn new_synthesis_task() -> SynthesisTask { SynthesisTask(None, None, None, None, None, None, 0, None, None, None, None, None, None, None, None) }
+fn new_synthesis_task() -> SynthesisTask { SynthesisTask(None, None, None, None, None, None, 0, None, None, None, None, None, None, None, None) }
 
-fn zero_SynthesisTask() -> SynthesisTask { SynthesisTask(None, None, None, None, None, None, 0, None, None, None, None, None, None, None, None) }
+private fn zero_SynthesisTask() -> SynthesisTask { SynthesisTask(None, None, None, None, None, None, 0, None, None, None, None, None, None, None, None) }
 
 /// A GetSpeechSynthesisTaskOutput with its required members, the others unset.
-pub fn new_get_speech_synthesis_task_output() -> GetSpeechSynthesisTaskOutput { GetSpeechSynthesisTaskOutput(None) }
+fn new_get_speech_synthesis_task_output() -> GetSpeechSynthesisTaskOutput { GetSpeechSynthesisTaskOutput(None) }
 
-fn zero_GetSpeechSynthesisTaskOutput() -> GetSpeechSynthesisTaskOutput { GetSpeechSynthesisTaskOutput(None) }
+private fn zero_GetSpeechSynthesisTaskOutput() -> GetSpeechSynthesisTaskOutput { GetSpeechSynthesisTaskOutput(None) }
 
 /// A GetVoiceInput with its required members, the others unset.
-pub fn new_get_voice_input(voice_id: String) -> GetVoiceInput { GetVoiceInput(voice_id) }
+fn new_get_voice_input(voice_id: String) -> GetVoiceInput { GetVoiceInput(voice_id) }
 
-fn zero_GetVoiceInput() -> GetVoiceInput { GetVoiceInput(String.from("")) }
+private fn zero_GetVoiceInput() -> GetVoiceInput { GetVoiceInput(String.from("")) }
 
 /// A GetVoiceOutput with its required members, the others unset.
-pub fn new_get_voice_output() -> GetVoiceOutput { GetVoiceOutput(None) }
+fn new_get_voice_output() -> GetVoiceOutput { GetVoiceOutput(None) }
 
-fn zero_GetVoiceOutput() -> GetVoiceOutput { GetVoiceOutput(None) }
+private fn zero_GetVoiceOutput() -> GetVoiceOutput { GetVoiceOutput(None) }
 
 /// A ListLexiconsInput with its required members, the others unset.
-pub fn new_list_lexicons_input() -> ListLexiconsInput { ListLexiconsInput(None) }
+fn new_list_lexicons_input() -> ListLexiconsInput { ListLexiconsInput(None) }
 
-fn zero_ListLexiconsInput() -> ListLexiconsInput { ListLexiconsInput(None) }
+private fn zero_ListLexiconsInput() -> ListLexiconsInput { ListLexiconsInput(None) }
 
 /// A LexiconDescription with its required members, the others unset.
-pub fn new_lexicon_description() -> LexiconDescription { LexiconDescription(None, None) }
+fn new_lexicon_description() -> LexiconDescription { LexiconDescription(None, None) }
 
-fn zero_LexiconDescription() -> LexiconDescription { LexiconDescription(None, None) }
+private fn zero_LexiconDescription() -> LexiconDescription { LexiconDescription(None, None) }
 
 /// A ListLexiconsOutput with its required members, the others unset.
-pub fn new_list_lexicons_output() -> ListLexiconsOutput { ListLexiconsOutput(None, None) }
+fn new_list_lexicons_output() -> ListLexiconsOutput { ListLexiconsOutput(None, None) }
 
-fn zero_ListLexiconsOutput() -> ListLexiconsOutput { ListLexiconsOutput(None, None) }
+private fn zero_ListLexiconsOutput() -> ListLexiconsOutput { ListLexiconsOutput(None, None) }
 
 /// A ListSpeechSynthesisTasksInput with its required members, the others unset.
-pub fn new_list_speech_synthesis_tasks_input() -> ListSpeechSynthesisTasksInput { ListSpeechSynthesisTasksInput(None, None, None) }
+fn new_list_speech_synthesis_tasks_input() -> ListSpeechSynthesisTasksInput { ListSpeechSynthesisTasksInput(None, None, None) }
 
-fn zero_ListSpeechSynthesisTasksInput() -> ListSpeechSynthesisTasksInput { ListSpeechSynthesisTasksInput(None, None, None) }
+private fn zero_ListSpeechSynthesisTasksInput() -> ListSpeechSynthesisTasksInput { ListSpeechSynthesisTasksInput(None, None, None) }
 
 /// A ListSpeechSynthesisTasksOutput with its required members, the others unset.
-pub fn new_list_speech_synthesis_tasks_output() -> ListSpeechSynthesisTasksOutput { ListSpeechSynthesisTasksOutput(None, None) }
+fn new_list_speech_synthesis_tasks_output() -> ListSpeechSynthesisTasksOutput { ListSpeechSynthesisTasksOutput(None, None) }
 
-fn zero_ListSpeechSynthesisTasksOutput() -> ListSpeechSynthesisTasksOutput { ListSpeechSynthesisTasksOutput(None, None) }
+private fn zero_ListSpeechSynthesisTasksOutput() -> ListSpeechSynthesisTasksOutput { ListSpeechSynthesisTasksOutput(None, None) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
 /// A PutLexiconInput with its required members, the others unset.
-pub fn new_put_lexicon_input(name: String, content: String) -> PutLexiconInput { PutLexiconInput(name, content, None) }
+fn new_put_lexicon_input(name: String, content: String) -> PutLexiconInput { PutLexiconInput(name, content, None) }
 
-fn zero_PutLexiconInput() -> PutLexiconInput { PutLexiconInput(String.from(""), String.from(""), None) }
+private fn zero_PutLexiconInput() -> PutLexiconInput { PutLexiconInput(String.from(""), String.from(""), None) }
 
 /// A PutLexiconOutput with its required members, the others unset.
-pub fn new_put_lexicon_output() -> PutLexiconOutput { PutLexiconOutput(false) }
+fn new_put_lexicon_output() -> PutLexiconOutput { PutLexiconOutput(false) }
 
-fn zero_PutLexiconOutput() -> PutLexiconOutput { PutLexiconOutput(false) }
+private fn zero_PutLexiconOutput() -> PutLexiconOutput { PutLexiconOutput(false) }
 
 /// A FlushStreamConfiguration with its required members, the others unset.
-pub fn new_flush_stream_configuration() -> FlushStreamConfiguration { FlushStreamConfiguration(false) }
+fn new_flush_stream_configuration() -> FlushStreamConfiguration { FlushStreamConfiguration(false) }
 
-fn zero_FlushStreamConfiguration() -> FlushStreamConfiguration { FlushStreamConfiguration(false) }
+private fn zero_FlushStreamConfiguration() -> FlushStreamConfiguration { FlushStreamConfiguration(false) }
 
 /// A TextEvent with its required members, the others unset.
-pub fn new_text_event(text: String) -> TextEvent { TextEvent(text, None, None) }
+fn new_text_event(text: String) -> TextEvent { TextEvent(text, None, None) }
 
-fn zero_TextEvent() -> TextEvent { TextEvent(String.from(""), None, None) }
+private fn zero_TextEvent() -> TextEvent { TextEvent(String.from(""), None, None) }
 
 /// A CloseStreamEvent with its required members, the others unset.
-pub fn new_close_stream_event() -> CloseStreamEvent { CloseStreamEvent(false) }
+fn new_close_stream_event() -> CloseStreamEvent { CloseStreamEvent(false) }
 
-fn zero_CloseStreamEvent() -> CloseStreamEvent { CloseStreamEvent(false) }
+private fn zero_CloseStreamEvent() -> CloseStreamEvent { CloseStreamEvent(false) }
 
 /// A StartSpeechSynthesisStreamInput with its required members, the others unset.
-pub fn new_start_speech_synthesis_stream_input(engine: String, output_format: String, voice_id: String) -> StartSpeechSynthesisStreamInput { StartSpeechSynthesisStreamInput(engine, None, None, output_format, None, voice_id, List.new()) }
+fn new_start_speech_synthesis_stream_input(engine: String, output_format: String, voice_id: String) -> StartSpeechSynthesisStreamInput { StartSpeechSynthesisStreamInput(engine, None, None, output_format, None, voice_id, List.new()) }
 
-fn zero_StartSpeechSynthesisStreamInput() -> StartSpeechSynthesisStreamInput { StartSpeechSynthesisStreamInput(String.from(""), None, None, String.from(""), None, String.from(""), List.new()) }
+private fn zero_StartSpeechSynthesisStreamInput() -> StartSpeechSynthesisStreamInput { StartSpeechSynthesisStreamInput(String.from(""), None, None, String.from(""), None, String.from(""), List.new()) }
 
 /// A AudioEvent with its required members, the others unset.
-pub fn new_audio_event() -> AudioEvent { AudioEvent(None) }
+fn new_audio_event() -> AudioEvent { AudioEvent(None) }
 
-fn zero_AudioEvent() -> AudioEvent { AudioEvent(None) }
+private fn zero_AudioEvent() -> AudioEvent { AudioEvent(None) }
 
 /// A StreamClosedEvent with its required members, the others unset.
-pub fn new_stream_closed_event() -> StreamClosedEvent { StreamClosedEvent(0) }
+fn new_stream_closed_event() -> StreamClosedEvent { StreamClosedEvent(0) }
 
-fn zero_StreamClosedEvent() -> StreamClosedEvent { StreamClosedEvent(0) }
+private fn zero_StreamClosedEvent() -> StreamClosedEvent { StreamClosedEvent(0) }
 
 /// A ValidationExceptionField with its required members, the others unset.
-pub fn new_validation_exception_field(name: String, message: String) -> ValidationExceptionField { ValidationExceptionField(name, message) }
+fn new_validation_exception_field(name: String, message: String) -> ValidationExceptionField { ValidationExceptionField(name, message) }
 
-fn zero_ValidationExceptionField() -> ValidationExceptionField { ValidationExceptionField(String.from(""), String.from("")) }
+private fn zero_ValidationExceptionField() -> ValidationExceptionField { ValidationExceptionField(String.from(""), String.from("")) }
 
 /// A ValidationException with its required members, the others unset.
-pub fn new_validation_exception(message: String, reason: String) -> ValidationException { ValidationException(message, reason, None) }
+fn new_validation_exception(message: String, reason: String) -> ValidationException { ValidationException(message, reason, None) }
 
-fn zero_ValidationException() -> ValidationException { ValidationException(String.from(""), String.from(""), None) }
+private fn zero_ValidationException() -> ValidationException { ValidationException(String.from(""), String.from(""), None) }
 
 /// A ServiceQuotaExceededException with its required members, the others unset.
-pub fn new_service_quota_exceeded_exception(message: String, quota_code: String, service_code: String) -> ServiceQuotaExceededException { ServiceQuotaExceededException(message, quota_code, service_code) }
+fn new_service_quota_exceeded_exception(message: String, quota_code: String, service_code: String) -> ServiceQuotaExceededException { ServiceQuotaExceededException(message, quota_code, service_code) }
 
-fn zero_ServiceQuotaExceededException() -> ServiceQuotaExceededException { ServiceQuotaExceededException(String.from(""), String.from(""), String.from("")) }
+private fn zero_ServiceQuotaExceededException() -> ServiceQuotaExceededException { ServiceQuotaExceededException(String.from(""), String.from(""), String.from("")) }
 
 /// A ServiceFailureException with its required members, the others unset.
-pub fn new_service_failure_exception() -> ServiceFailureException { ServiceFailureException(None) }
+fn new_service_failure_exception() -> ServiceFailureException { ServiceFailureException(None) }
 
-fn zero_ServiceFailureException() -> ServiceFailureException { ServiceFailureException(None) }
+private fn zero_ServiceFailureException() -> ServiceFailureException { ServiceFailureException(None) }
 
 /// A ThrottlingReason with its required members, the others unset.
-pub fn new_throttling_reason() -> ThrottlingReason { ThrottlingReason(None, None) }
+fn new_throttling_reason() -> ThrottlingReason { ThrottlingReason(None, None) }
 
-fn zero_ThrottlingReason() -> ThrottlingReason { ThrottlingReason(None, None) }
+private fn zero_ThrottlingReason() -> ThrottlingReason { ThrottlingReason(None, None) }
 
 /// A ThrottlingException with its required members, the others unset.
-pub fn new_throttling_exception() -> ThrottlingException { ThrottlingException(None, None) }
+fn new_throttling_exception() -> ThrottlingException { ThrottlingException(None, None) }
 
-fn zero_ThrottlingException() -> ThrottlingException { ThrottlingException(None, None) }
+private fn zero_ThrottlingException() -> ThrottlingException { ThrottlingException(None, None) }
 
 /// A StartSpeechSynthesisStreamOutput with its required members, the others unset.
-pub fn new_start_speech_synthesis_stream_output() -> StartSpeechSynthesisStreamOutput { StartSpeechSynthesisStreamOutput(List.new()) }
+fn new_start_speech_synthesis_stream_output() -> StartSpeechSynthesisStreamOutput { StartSpeechSynthesisStreamOutput(List.new()) }
 
-fn zero_StartSpeechSynthesisStreamOutput() -> StartSpeechSynthesisStreamOutput { StartSpeechSynthesisStreamOutput(List.new()) }
+private fn zero_StartSpeechSynthesisStreamOutput() -> StartSpeechSynthesisStreamOutput { StartSpeechSynthesisStreamOutput(List.new()) }
 
 /// A StartSpeechSynthesisTaskInput with its required members, the others unset.
-pub fn new_start_speech_synthesis_task_input(output_format: String, output_s3_bucket_name: String, text: String, voice_id: String) -> StartSpeechSynthesisTaskInput { StartSpeechSynthesisTaskInput(None, None, None, output_format, output_s3_bucket_name, None, None, None, None, text, None, voice_id) }
+fn new_start_speech_synthesis_task_input(output_format: String, output_s3_bucket_name: String, text: String, voice_id: String) -> StartSpeechSynthesisTaskInput { StartSpeechSynthesisTaskInput(None, None, None, output_format, output_s3_bucket_name, None, None, None, None, text, None, voice_id) }
 
-fn zero_StartSpeechSynthesisTaskInput() -> StartSpeechSynthesisTaskInput { StartSpeechSynthesisTaskInput(None, None, None, String.from(""), String.from(""), None, None, None, None, String.from(""), None, String.from("")) }
+private fn zero_StartSpeechSynthesisTaskInput() -> StartSpeechSynthesisTaskInput { StartSpeechSynthesisTaskInput(None, None, None, String.from(""), String.from(""), None, None, None, None, String.from(""), None, String.from("")) }
 
 /// A StartSpeechSynthesisTaskOutput with its required members, the others unset.
-pub fn new_start_speech_synthesis_task_output() -> StartSpeechSynthesisTaskOutput { StartSpeechSynthesisTaskOutput(None) }
+fn new_start_speech_synthesis_task_output() -> StartSpeechSynthesisTaskOutput { StartSpeechSynthesisTaskOutput(None) }
 
-fn zero_StartSpeechSynthesisTaskOutput() -> StartSpeechSynthesisTaskOutput { StartSpeechSynthesisTaskOutput(None) }
+private fn zero_StartSpeechSynthesisTaskOutput() -> StartSpeechSynthesisTaskOutput { StartSpeechSynthesisTaskOutput(None) }
 
 /// A SynthesizeSpeechInput with its required members, the others unset.
-pub fn new_synthesize_speech_input(output_format: String, text: String, voice_id: String) -> SynthesizeSpeechInput { SynthesizeSpeechInput(None, None, None, output_format, None, None, text, None, voice_id) }
+fn new_synthesize_speech_input(output_format: String, text: String, voice_id: String) -> SynthesizeSpeechInput { SynthesizeSpeechInput(None, None, None, output_format, None, None, text, None, voice_id) }
 
-fn zero_SynthesizeSpeechInput() -> SynthesizeSpeechInput { SynthesizeSpeechInput(None, None, None, String.from(""), None, None, String.from(""), None, String.from("")) }
+private fn zero_SynthesizeSpeechInput() -> SynthesizeSpeechInput { SynthesizeSpeechInput(None, None, None, String.from(""), None, None, String.from(""), None, String.from("")) }
 
 /// A SynthesizeSpeechOutput with its required members, the others unset.
-pub fn new_synthesize_speech_output() -> SynthesizeSpeechOutput { SynthesizeSpeechOutput(codec.parse_blob(sys.lit("")), None, 0) }
+fn new_synthesize_speech_output() -> SynthesizeSpeechOutput { SynthesizeSpeechOutput(codec.parse_blob(sys.lit("")), None, 0) }
 
-fn zero_SynthesizeSpeechOutput() -> SynthesizeSpeechOutput { SynthesizeSpeechOutput(codec.parse_blob(sys.lit("")), None, 0) }
+private fn zero_SynthesizeSpeechOutput() -> SynthesizeSpeechOutput { SynthesizeSpeechOutput(codec.parse_blob(sys.lit("")), None, 0) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
 
 /// A TagResourceOutput with its required members, the others unset.
-pub fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
+fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
 
-fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
+private fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UntagResourceOutput with its required members, the others unset.
-pub fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
+fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
 
-fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
+private fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
 
-fn js_RecordingData(inout w: json.Writer, v: RecordingData) {
+private fn js_RecordingData(inout w: json.Writer, v: RecordingData) {
     w.begin_object()
     match v.s3_url {
         Some(x) => {
@@ -434,14 +434,14 @@ fn js_RecordingData(inout w: json.Writer, v: RecordingData) {
     w.end_object()
 }
 
-fn jd_RecordingData(d: json.Doc, id: u32) -> RecordingData {
+private fn jd_RecordingData(d: json.Doc, id: u32) -> RecordingData {
     RecordingData(
         match codec.member(d, id, "S3Url") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Bytes") { Some(n) => Some(codec.j_blob(d, n)), None => None }
     )
 }
 
-fn js_Recording(inout w: json.Writer, v: Recording) {
+private fn js_Recording(inout w: json.Writer, v: Recording) {
     w.begin_object()
     w.key(sys.lit("Format"))
     w.string(v.format.bytes())
@@ -450,14 +450,14 @@ fn js_Recording(inout w: json.Writer, v: Recording) {
     w.end_object()
 }
 
-fn jd_Recording(d: json.Doc, id: u32) -> Recording {
+private fn jd_Recording(d: json.Doc, id: u32) -> Recording {
     Recording(
         match codec.member(d, id, "Format") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Data") { Some(n) => jd_RecordingData(d, n), None => zero_RecordingData() }
     )
 }
 
-fn js_CRecordingList(inout w: json.Writer, v: List[Recording]) {
+private fn js_CRecordingList(inout w: json.Writer, v: List[Recording]) {
     w.begin_array()
     for x in v {
         js_Recording(inout w, x)
@@ -465,7 +465,7 @@ fn js_CRecordingList(inout w: json.Writer, v: List[Recording]) {
     w.end_array()
 }
 
-fn jd_CRecordingList(d: json.Doc, id: u32) -> List[Recording] {
+private fn jd_CRecordingList(d: json.Doc, id: u32) -> List[Recording] {
     let mut out: List[Recording] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -474,20 +474,20 @@ fn jd_CRecordingList(d: json.Doc, id: u32) -> List[Recording] {
     out
 }
 
-fn js_VoiceCreationData(inout w: json.Writer, v: VoiceCreationData) {
+private fn js_VoiceCreationData(inout w: json.Writer, v: VoiceCreationData) {
     w.begin_object()
     w.key(sys.lit("Recordings"))
     js_CRecordingList(inout w, v.recordings)
     w.end_object()
 }
 
-fn jd_VoiceCreationData(d: json.Doc, id: u32) -> VoiceCreationData {
+private fn jd_VoiceCreationData(d: json.Doc, id: u32) -> VoiceCreationData {
     VoiceCreationData(
         match codec.member(d, id, "Recordings") { Some(n) => jd_CRecordingList(d, n), None => List.new() }
     )
 }
 
-fn js_CEncryptionContext(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CEncryptionContext(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -496,7 +496,7 @@ fn js_CEncryptionContext(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CEncryptionContext(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CEncryptionContext(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -508,7 +508,7 @@ fn jd_CEncryptionContext(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CustomerManagedEncryption(inout w: json.Writer, v: CustomerManagedEncryption) {
+private fn js_CustomerManagedEncryption(inout w: json.Writer, v: CustomerManagedEncryption) {
     w.begin_object()
     w.key(sys.lit("KmsKeyArn"))
     w.string(v.kms_key_arn.bytes())
@@ -522,14 +522,14 @@ fn js_CustomerManagedEncryption(inout w: json.Writer, v: CustomerManagedEncrypti
     w.end_object()
 }
 
-fn jd_CustomerManagedEncryption(d: json.Doc, id: u32) -> CustomerManagedEncryption {
+private fn jd_CustomerManagedEncryption(d: json.Doc, id: u32) -> CustomerManagedEncryption {
     CustomerManagedEncryption(
         match codec.member(d, id, "KmsKeyArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "EncryptionContext") { Some(n) => Some(jd_CEncryptionContext(d, n)), None => None }
     )
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -538,7 +538,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -550,7 +550,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateVoiceInput(inout w: json.Writer, v: CreateVoiceInput) {
+private fn js_CreateVoiceInput(inout w: json.Writer, v: CreateVoiceInput) {
     w.begin_object()
     w.key(sys.lit("Name"))
     w.string(v.name.bytes())
@@ -584,7 +584,7 @@ fn js_CreateVoiceInput(inout w: json.Writer, v: CreateVoiceInput) {
     w.end_object()
 }
 
-fn jd_CLanguageCodeList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CLanguageCodeList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -593,7 +593,7 @@ fn jd_CLanguageCodeList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CEngineList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CEngineList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -602,7 +602,7 @@ fn jd_CEngineList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_Voice(d: json.Doc, id: u32) -> Voice {
+private fn jd_Voice(d: json.Doc, id: u32) -> Voice {
     Voice(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Gender") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -621,40 +621,40 @@ fn jd_Voice(d: json.Doc, id: u32) -> Voice {
     )
 }
 
-fn jd_CreateVoiceOutput(d: json.Doc, id: u32) -> CreateVoiceOutput {
+private fn jd_CreateVoiceOutput(d: json.Doc, id: u32) -> CreateVoiceOutput {
     CreateVoiceOutput(
         match codec.member(d, id, "Voice") { Some(n) => Some(jd_Voice(d, n)), None => None }
     )
 }
 
-fn js_DeleteLexiconInput(inout w: json.Writer, v: DeleteLexiconInput) {
+private fn js_DeleteLexiconInput(inout w: json.Writer, v: DeleteLexiconInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteLexiconOutput(d: json.Doc, id: u32) -> DeleteLexiconOutput {
+private fn jd_DeleteLexiconOutput(d: json.Doc, id: u32) -> DeleteLexiconOutput {
     DeleteLexiconOutput(
         false
     )
 }
 
-fn js_DeleteVoiceInput(inout w: json.Writer, v: DeleteVoiceInput) {
+private fn js_DeleteVoiceInput(inout w: json.Writer, v: DeleteVoiceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteVoiceOutput(d: json.Doc, id: u32) -> DeleteVoiceOutput {
+private fn jd_DeleteVoiceOutput(d: json.Doc, id: u32) -> DeleteVoiceOutput {
     DeleteVoiceOutput(
         false
     )
 }
 
-fn js_DescribeVoicesInput(inout w: json.Writer, v: DescribeVoicesInput) {
+private fn js_DescribeVoicesInput(inout w: json.Writer, v: DescribeVoicesInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CVoiceList(d: json.Doc, id: u32) -> List[Voice] {
+private fn jd_CVoiceList(d: json.Doc, id: u32) -> List[Voice] {
     let mut out: List[Voice] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -663,26 +663,26 @@ fn jd_CVoiceList(d: json.Doc, id: u32) -> List[Voice] {
     out
 }
 
-fn jd_DescribeVoicesOutput(d: json.Doc, id: u32) -> DescribeVoicesOutput {
+private fn jd_DescribeVoicesOutput(d: json.Doc, id: u32) -> DescribeVoicesOutput {
     DescribeVoicesOutput(
         match codec.member(d, id, "Voices") { Some(n) => Some(jd_CVoiceList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetLexiconInput(inout w: json.Writer, v: GetLexiconInput) {
+private fn js_GetLexiconInput(inout w: json.Writer, v: GetLexiconInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Lexicon(d: json.Doc, id: u32) -> Lexicon {
+private fn jd_Lexicon(d: json.Doc, id: u32) -> Lexicon {
     Lexicon(
         match codec.member(d, id, "Content") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_LexiconAttributes(d: json.Doc, id: u32) -> LexiconAttributes {
+private fn jd_LexiconAttributes(d: json.Doc, id: u32) -> LexiconAttributes {
     LexiconAttributes(
         match codec.member(d, id, "Alphabet") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "LanguageCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -693,19 +693,19 @@ fn jd_LexiconAttributes(d: json.Doc, id: u32) -> LexiconAttributes {
     )
 }
 
-fn jd_GetLexiconOutput(d: json.Doc, id: u32) -> GetLexiconOutput {
+private fn jd_GetLexiconOutput(d: json.Doc, id: u32) -> GetLexiconOutput {
     GetLexiconOutput(
         match codec.member(d, id, "Lexicon") { Some(n) => Some(jd_Lexicon(d, n)), None => None },
         match codec.member(d, id, "LexiconAttributes") { Some(n) => Some(jd_LexiconAttributes(d, n)), None => None }
     )
 }
 
-fn js_GetSpeechSynthesisTaskInput(inout w: json.Writer, v: GetSpeechSynthesisTaskInput) {
+private fn js_GetSpeechSynthesisTaskInput(inout w: json.Writer, v: GetSpeechSynthesisTaskInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CLexiconNameList(inout w: json.Writer, v: List[String]) {
+private fn js_CLexiconNameList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -713,7 +713,7 @@ fn js_CLexiconNameList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CLexiconNameList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CLexiconNameList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -722,7 +722,7 @@ fn jd_CLexiconNameList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CSpeechMarkTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CSpeechMarkTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -730,7 +730,7 @@ fn js_CSpeechMarkTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSpeechMarkTypeList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSpeechMarkTypeList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -739,7 +739,7 @@ fn jd_CSpeechMarkTypeList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_SynthesisTask(d: json.Doc, id: u32) -> SynthesisTask {
+private fn jd_SynthesisTask(d: json.Doc, id: u32) -> SynthesisTask {
     SynthesisTask(
         match codec.member(d, id, "Engine") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TaskId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -759,36 +759,36 @@ fn jd_SynthesisTask(d: json.Doc, id: u32) -> SynthesisTask {
     )
 }
 
-fn jd_GetSpeechSynthesisTaskOutput(d: json.Doc, id: u32) -> GetSpeechSynthesisTaskOutput {
+private fn jd_GetSpeechSynthesisTaskOutput(d: json.Doc, id: u32) -> GetSpeechSynthesisTaskOutput {
     GetSpeechSynthesisTaskOutput(
         match codec.member(d, id, "SynthesisTask") { Some(n) => Some(jd_SynthesisTask(d, n)), None => None }
     )
 }
 
-fn js_GetVoiceInput(inout w: json.Writer, v: GetVoiceInput) {
+private fn js_GetVoiceInput(inout w: json.Writer, v: GetVoiceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetVoiceOutput(d: json.Doc, id: u32) -> GetVoiceOutput {
+private fn jd_GetVoiceOutput(d: json.Doc, id: u32) -> GetVoiceOutput {
     GetVoiceOutput(
         match codec.member(d, id, "Voice") { Some(n) => Some(jd_Voice(d, n)), None => None }
     )
 }
 
-fn js_ListLexiconsInput(inout w: json.Writer, v: ListLexiconsInput) {
+private fn js_ListLexiconsInput(inout w: json.Writer, v: ListLexiconsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_LexiconDescription(d: json.Doc, id: u32) -> LexiconDescription {
+private fn jd_LexiconDescription(d: json.Doc, id: u32) -> LexiconDescription {
     LexiconDescription(
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Attributes") { Some(n) => Some(jd_LexiconAttributes(d, n)), None => None }
     )
 }
 
-fn jd_CLexiconDescriptionList(d: json.Doc, id: u32) -> List[LexiconDescription] {
+private fn jd_CLexiconDescriptionList(d: json.Doc, id: u32) -> List[LexiconDescription] {
     let mut out: List[LexiconDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -797,19 +797,19 @@ fn jd_CLexiconDescriptionList(d: json.Doc, id: u32) -> List[LexiconDescription] 
     out
 }
 
-fn jd_ListLexiconsOutput(d: json.Doc, id: u32) -> ListLexiconsOutput {
+private fn jd_ListLexiconsOutput(d: json.Doc, id: u32) -> ListLexiconsOutput {
     ListLexiconsOutput(
         match codec.member(d, id, "Lexicons") { Some(n) => Some(jd_CLexiconDescriptionList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListSpeechSynthesisTasksInput(inout w: json.Writer, v: ListSpeechSynthesisTasksInput) {
+private fn js_ListSpeechSynthesisTasksInput(inout w: json.Writer, v: ListSpeechSynthesisTasksInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CSynthesisTasks(d: json.Doc, id: u32) -> List[SynthesisTask] {
+private fn jd_CSynthesisTasks(d: json.Doc, id: u32) -> List[SynthesisTask] {
     let mut out: List[SynthesisTask] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -818,25 +818,25 @@ fn jd_CSynthesisTasks(d: json.Doc, id: u32) -> List[SynthesisTask] {
     out
 }
 
-fn jd_ListSpeechSynthesisTasksOutput(d: json.Doc, id: u32) -> ListSpeechSynthesisTasksOutput {
+private fn jd_ListSpeechSynthesisTasksOutput(d: json.Doc, id: u32) -> ListSpeechSynthesisTasksOutput {
     ListSpeechSynthesisTasksOutput(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "SynthesisTasks") { Some(n) => Some(jd_CSynthesisTasks(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_PutLexiconInput(inout w: json.Writer, v: PutLexiconInput) {
+private fn js_PutLexiconInput(inout w: json.Writer, v: PutLexiconInput) {
     w.begin_object()
     w.key(sys.lit("Content"))
     w.string(v.content.bytes())
@@ -850,20 +850,20 @@ fn js_PutLexiconInput(inout w: json.Writer, v: PutLexiconInput) {
     w.end_object()
 }
 
-fn jd_PutLexiconOutput(d: json.Doc, id: u32) -> PutLexiconOutput {
+private fn jd_PutLexiconOutput(d: json.Doc, id: u32) -> PutLexiconOutput {
     PutLexiconOutput(
         false
     )
 }
 
-fn js_FlushStreamConfiguration(inout w: json.Writer, v: FlushStreamConfiguration) {
+private fn js_FlushStreamConfiguration(inout w: json.Writer, v: FlushStreamConfiguration) {
     w.begin_object()
     w.key(sys.lit("Force"))
     w.bool(v.force)
     w.end_object()
 }
 
-fn js_TextEvent(inout w: json.Writer, v: TextEvent) {
+private fn js_TextEvent(inout w: json.Writer, v: TextEvent) {
     w.begin_object()
     w.key(sys.lit("Text"))
     w.string(v.text.bytes())
@@ -884,12 +884,12 @@ fn js_TextEvent(inout w: json.Writer, v: TextEvent) {
     w.end_object()
 }
 
-fn js_CloseStreamEvent(inout w: json.Writer, v: CloseStreamEvent) {
+private fn js_CloseStreamEvent(inout w: json.Writer, v: CloseStreamEvent) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_StartSpeechSynthesisStreamActionStream(inout w: json.Writer, v: StartSpeechSynthesisStreamActionStream) {
+private fn js_StartSpeechSynthesisStreamActionStream(inout w: json.Writer, v: StartSpeechSynthesisStreamActionStream) {
     w.begin_object()
     match v {
         StartSpeechSynthesisStreamActionStream_TextEvent(x) => {
@@ -906,31 +906,31 @@ fn js_StartSpeechSynthesisStreamActionStream(inout w: json.Writer, v: StartSpeec
     w.end_object()
 }
 
-fn js_StartSpeechSynthesisStreamInput(inout w: json.Writer, v: StartSpeechSynthesisStreamInput) {
+private fn js_StartSpeechSynthesisStreamInput(inout w: json.Writer, v: StartSpeechSynthesisStreamInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_AudioEvent(d: json.Doc, id: u32) -> AudioEvent {
+private fn jd_AudioEvent(d: json.Doc, id: u32) -> AudioEvent {
     AudioEvent(
         match codec.member(d, id, "AudioChunk") { Some(n) => Some(codec.j_blob(d, n)), None => None }
     )
 }
 
-fn jd_StreamClosedEvent(d: json.Doc, id: u32) -> StreamClosedEvent {
+private fn jd_StreamClosedEvent(d: json.Doc, id: u32) -> StreamClosedEvent {
     StreamClosedEvent(
         match codec.member(d, id, "RequestCharacters") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn jd_ValidationExceptionField(d: json.Doc, id: u32) -> ValidationExceptionField {
+private fn jd_ValidationExceptionField(d: json.Doc, id: u32) -> ValidationExceptionField {
     ValidationExceptionField(
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "message") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CValidationExceptionFieldList(d: json.Doc, id: u32) -> List[ValidationExceptionField] {
+private fn jd_CValidationExceptionFieldList(d: json.Doc, id: u32) -> List[ValidationExceptionField] {
     let mut out: List[ValidationExceptionField] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -939,7 +939,7 @@ fn jd_CValidationExceptionFieldList(d: json.Doc, id: u32) -> List[ValidationExce
     out
 }
 
-fn jd_ValidationException(d: json.Doc, id: u32) -> ValidationException {
+private fn jd_ValidationException(d: json.Doc, id: u32) -> ValidationException {
     ValidationException(
         match codec.member(d, id, "message") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "reason") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -947,7 +947,7 @@ fn jd_ValidationException(d: json.Doc, id: u32) -> ValidationException {
     )
 }
 
-fn jd_ServiceQuotaExceededException(d: json.Doc, id: u32) -> ServiceQuotaExceededException {
+private fn jd_ServiceQuotaExceededException(d: json.Doc, id: u32) -> ServiceQuotaExceededException {
     ServiceQuotaExceededException(
         match codec.member(d, id, "message") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "quotaCode") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -955,20 +955,20 @@ fn jd_ServiceQuotaExceededException(d: json.Doc, id: u32) -> ServiceQuotaExceede
     )
 }
 
-fn jd_ServiceFailureException(d: json.Doc, id: u32) -> ServiceFailureException {
+private fn jd_ServiceFailureException(d: json.Doc, id: u32) -> ServiceFailureException {
     ServiceFailureException(
         match codec.member(d, id, "message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ThrottlingReason(d: json.Doc, id: u32) -> ThrottlingReason {
+private fn jd_ThrottlingReason(d: json.Doc, id: u32) -> ThrottlingReason {
     ThrottlingReason(
         match codec.member(d, id, "reason") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "resource") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CThrottlingReasonList(d: json.Doc, id: u32) -> List[ThrottlingReason] {
+private fn jd_CThrottlingReasonList(d: json.Doc, id: u32) -> List[ThrottlingReason] {
     let mut out: List[ThrottlingReason] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -977,14 +977,14 @@ fn jd_CThrottlingReasonList(d: json.Doc, id: u32) -> List[ThrottlingReason] {
     out
 }
 
-fn jd_ThrottlingException(d: json.Doc, id: u32) -> ThrottlingException {
+private fn jd_ThrottlingException(d: json.Doc, id: u32) -> ThrottlingException {
     ThrottlingException(
         match codec.member(d, id, "message") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "throttlingReasons") { Some(n) => Some(jd_CThrottlingReasonList(d, n)), None => None }
     )
 }
 
-fn jd_StartSpeechSynthesisStreamEventStream(d: json.Doc, id: u32) -> StartSpeechSynthesisStreamEventStream {
+private fn jd_StartSpeechSynthesisStreamEventStream(d: json.Doc, id: u32) -> StartSpeechSynthesisStreamEventStream {
     match codec.member(d, id, "AudioEvent") {
         Some(n) => return StartSpeechSynthesisStreamEventStream_AudioEvent(jd_AudioEvent(d, n))
         None => {}
@@ -1018,13 +1018,13 @@ fn jd_StartSpeechSynthesisStreamEventStream(d: json.Doc, id: u32) -> StartSpeech
     StartSpeechSynthesisStreamEventStream_Unknown(String.from(""))
 }
 
-fn jd_StartSpeechSynthesisStreamOutput(d: json.Doc, id: u32) -> StartSpeechSynthesisStreamOutput {
+private fn jd_StartSpeechSynthesisStreamOutput(d: json.Doc, id: u32) -> StartSpeechSynthesisStreamOutput {
     StartSpeechSynthesisStreamOutput(
         List.new()
     )
 }
 
-fn js_StartSpeechSynthesisTaskInput(inout w: json.Writer, v: StartSpeechSynthesisTaskInput) {
+private fn js_StartSpeechSynthesisTaskInput(inout w: json.Writer, v: StartSpeechSynthesisTaskInput) {
     w.begin_object()
     match v.engine {
         Some(x) => {
@@ -1093,13 +1093,13 @@ fn js_StartSpeechSynthesisTaskInput(inout w: json.Writer, v: StartSpeechSynthesi
     w.end_object()
 }
 
-fn jd_StartSpeechSynthesisTaskOutput(d: json.Doc, id: u32) -> StartSpeechSynthesisTaskOutput {
+private fn jd_StartSpeechSynthesisTaskOutput(d: json.Doc, id: u32) -> StartSpeechSynthesisTaskOutput {
     StartSpeechSynthesisTaskOutput(
         match codec.member(d, id, "SynthesisTask") { Some(n) => Some(jd_SynthesisTask(d, n)), None => None }
     )
 }
 
-fn js_SynthesizeSpeechInput(inout w: json.Writer, v: SynthesizeSpeechInput) {
+private fn js_SynthesizeSpeechInput(inout w: json.Writer, v: SynthesizeSpeechInput) {
     w.begin_object()
     match v.engine {
         Some(x) => {
@@ -1152,7 +1152,7 @@ fn js_SynthesizeSpeechInput(inout w: json.Writer, v: SynthesizeSpeechInput) {
     w.end_object()
 }
 
-fn jd_SynthesizeSpeechOutput(d: json.Doc, id: u32) -> SynthesizeSpeechOutput {
+private fn jd_SynthesizeSpeechOutput(d: json.Doc, id: u32) -> SynthesizeSpeechOutput {
     SynthesizeSpeechOutput(
         match codec.member(d, id, "AudioStream") { Some(n) => codec.j_blob(d, n), None => codec.parse_blob(sys.lit("")) },
         match codec.member(d, id, "ContentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1160,7 +1160,7 @@ fn jd_SynthesizeSpeechOutput(d: json.Doc, id: u32) -> SynthesizeSpeechOutput {
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1169,13 +1169,13 @@ fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.end_object()
 }
 
-fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
+private fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
     TagResourceOutput(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1183,7 +1183,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1192,14 +1192,14 @@ fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.end_object()
 }
 
-fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
+private fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
     UntagResourceOutput(
         false
     )
 }
 
 /// Creates a custom voice from recordings of a speaker and returns it in pending status.
-pub fn create_voice(c: Client, input: CreateVoiceInput) -> Result[CreateVoiceOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_voice(c: Client, input: CreateVoiceInput) -> Result[CreateVoiceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateVoice")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1221,7 +1221,7 @@ pub fn create_voice(c: Client, input: CreateVoiceInput) -> Result[CreateVoiceOut
 }
 
 /// Deletes the specified pronunciation lexicon stored in an Amazon Web Services Region.
-pub fn delete_lexicon(c: Client, input: DeleteLexiconInput) -> Result[DeleteLexiconOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_lexicon(c: Client, input: DeleteLexiconInput) -> Result[DeleteLexiconOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteLexicon")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1234,7 +1234,7 @@ pub fn delete_lexicon(c: Client, input: DeleteLexiconInput) -> Result[DeleteLexi
 }
 
 /// Deletes a custom voice.
-pub fn delete_voice(c: Client, input: DeleteVoiceInput) -> Result[DeleteVoiceOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_voice(c: Client, input: DeleteVoiceInput) -> Result[DeleteVoiceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteVoice")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1247,7 +1247,7 @@ pub fn delete_voice(c: Client, input: DeleteVoiceInput) -> Result[DeleteVoiceOut
 }
 
 /// Returns the list of voices: the voices that Amazon Polly provides and the custom voices in your account.
-pub fn describe_voices(c: Client, input: DescribeVoicesInput) -> Result[DescribeVoicesOutput, client.Error] uses net, io, clock, threads, fs {
+fn describe_voices(c: Client, input: DescribeVoicesInput) -> Result[DescribeVoicesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeVoices")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1279,7 +1279,7 @@ pub fn describe_voices(c: Client, input: DescribeVoicesInput) -> Result[Describe
 }
 
 /// Returns the content of the specified pronunciation lexicon stored in an Amazon Web Services Region.
-pub fn get_lexicon(c: Client, input: GetLexiconInput) -> Result[GetLexiconOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_lexicon(c: Client, input: GetLexiconInput) -> Result[GetLexiconOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetLexicon")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1296,7 +1296,7 @@ pub fn get_lexicon(c: Client, input: GetLexiconInput) -> Result[GetLexiconOutput
 }
 
 /// Retrieves a specific SpeechSynthesisTask object based on its TaskID.
-pub fn get_speech_synthesis_task(c: Client, input: GetSpeechSynthesisTaskInput) -> Result[GetSpeechSynthesisTaskOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_speech_synthesis_task(c: Client, input: GetSpeechSynthesisTaskInput) -> Result[GetSpeechSynthesisTaskOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetSpeechSynthesisTask")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1313,7 +1313,7 @@ pub fn get_speech_synthesis_task(c: Client, input: GetSpeechSynthesisTaskInput) 
 }
 
 /// Returns the status and properties of a custom voice.
-pub fn get_voice(c: Client, input: GetVoiceInput) -> Result[GetVoiceOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_voice(c: Client, input: GetVoiceInput) -> Result[GetVoiceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetVoice")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1330,7 +1330,7 @@ pub fn get_voice(c: Client, input: GetVoiceInput) -> Result[GetVoiceOutput, clie
 }
 
 /// Returns a list of pronunciation lexicons stored in an Amazon Web Services Region.
-pub fn list_lexicons(c: Client, input: ListLexiconsInput) -> Result[ListLexiconsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_lexicons(c: Client, input: ListLexiconsInput) -> Result[ListLexiconsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListLexicons")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1350,7 +1350,7 @@ pub fn list_lexicons(c: Client, input: ListLexiconsInput) -> Result[ListLexicons
 }
 
 /// Returns a list of SpeechSynthesisTask objects ordered by their creation date.
-pub fn list_speech_synthesis_tasks(c: Client, input: ListSpeechSynthesisTasksInput) -> Result[ListSpeechSynthesisTasksOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_speech_synthesis_tasks(c: Client, input: ListSpeechSynthesisTasksInput) -> Result[ListSpeechSynthesisTasksOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSpeechSynthesisTasks")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1378,7 +1378,7 @@ pub fn list_speech_synthesis_tasks(c: Client, input: ListSpeechSynthesisTasksInp
 }
 
 /// Every page of `list_speech_synthesis_tasks`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_speech_synthesis_tasks_pages(c: Client, input: ListSpeechSynthesisTasksInput, max_pages: usize) -> Result[List[ListSpeechSynthesisTasksOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_speech_synthesis_tasks_pages(c: Client, input: ListSpeechSynthesisTasksInput, max_pages: usize) -> Result[List[ListSpeechSynthesisTasksOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSpeechSynthesisTasksOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1401,7 +1401,7 @@ pub fn list_speech_synthesis_tasks_pages(c: Client, input: ListSpeechSynthesisTa
 }
 
 /// Lists the tags for an Amazon Polly resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1418,7 +1418,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Stores a pronunciation lexicon in an Amazon Web Services Region.
-pub fn put_lexicon(c: Client, input: PutLexiconInput) -> Result[PutLexiconOutput, client.Error] uses net, io, clock, threads, fs {
+fn put_lexicon(c: Client, input: PutLexiconInput) -> Result[PutLexiconOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutLexicon")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1434,7 +1434,7 @@ pub fn put_lexicon(c: Client, input: PutLexiconInput) -> Result[PutLexiconOutput
     Ok(out)
 }
 
-fn rq_start_speech_synthesis_stream(input: StartSpeechSynthesisStreamInput) -> client.Request uses io {
+private fn rq_start_speech_synthesis_stream(input: StartSpeechSynthesisStreamInput) -> client.Request uses io {
     let mut req = client.request("StartSpeechSynthesisStream")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1467,7 +1467,7 @@ fn rq_start_speech_synthesis_stream(input: StartSpeechSynthesisStreamInput) -> c
 
 /// An open `start_speech_synthesis_stream`: events go out through `sender` (or `send`) and come back from `next`, at the
 /// same time if two tasks do it. Keep it for as long as either: dropping its last copy ends the connection.
-pub type StartSpeechSynthesisStream = { sender: StartSpeechSynthesisStreamActionStreamSender, two: streaming.Duplex }
+type StartSpeechSynthesisStream = { sender: StartSpeechSynthesisStreamActionStreamSender, two: streaming.Duplex }
 
 impl StartSpeechSynthesisStream {
     /// Sends one event (`sender.send`).
@@ -1510,7 +1510,7 @@ impl StartSpeechSynthesisStream {
 ///
 /// Opens the stream and sends the events `input.action_stream` holds, which may be none; `aws.streaming`'s
 /// `Duplex` says how it behaves.
-pub fn start_speech_synthesis_stream(c: Client, input: StartSpeechSynthesisStreamInput) -> Result[StartSpeechSynthesisStream, client.Error] uses net, io, clock, threads, fs {
+fn start_speech_synthesis_stream(c: Client, input: StartSpeechSynthesisStreamInput) -> Result[StartSpeechSynthesisStream, client.Error] uses net, io, clock, threads, fs {
     let two = runtime.duplex(c.cfg, c.svc, rq_start_speech_synthesis_stream(input))?
     let st = StartSpeechSynthesisStream(StartSpeechSynthesisStreamActionStreamSender(two.sender), two)
     for e in input.action_stream { st.send(e)? }
@@ -1518,7 +1518,7 @@ pub fn start_speech_synthesis_stream(c: Client, input: StartSpeechSynthesisStrea
 }
 
 /// Starts an asynchronous synthesis task by creating a new SpeechSynthesisTask.
-pub fn start_speech_synthesis_task(c: Client, input: StartSpeechSynthesisTaskInput) -> Result[StartSpeechSynthesisTaskOutput, client.Error] uses net, io, clock, threads, fs {
+fn start_speech_synthesis_task(c: Client, input: StartSpeechSynthesisTaskInput) -> Result[StartSpeechSynthesisTaskOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartSpeechSynthesisTask")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1537,7 +1537,7 @@ pub fn start_speech_synthesis_task(c: Client, input: StartSpeechSynthesisTaskInp
     Ok(out)
 }
 
-fn rq_synthesize_speech(input: SynthesizeSpeechInput) -> client.Request uses io {
+private fn rq_synthesize_speech(input: SynthesizeSpeechInput) -> client.Request uses io {
     let mut req = client.request("SynthesizeSpeech")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1552,10 +1552,10 @@ fn rq_synthesize_speech(input: SynthesizeSpeechInput) -> client.Request uses io 
 
 /// What `open_synthesize_speech` returns: the output with `audio_stream` empty, and in its place `body` to read
 /// (`aws.streaming`), to its end or until `close`.
-pub type SynthesizeSpeechStream = { head: SynthesizeSpeechOutput, body: streaming.Body }
+type SynthesizeSpeechStream = { head: SynthesizeSpeechOutput, body: streaming.Body }
 
 /// `synthesize_speech`, returning once the response's head is there, with `audio_stream` read as it arrives.
-pub fn open_synthesize_speech(c: Client, input: SynthesizeSpeechInput) -> Result[SynthesizeSpeechStream, client.Error] uses net, io, clock, threads, fs {
+fn open_synthesize_speech(c: Client, input: SynthesizeSpeechInput) -> Result[SynthesizeSpeechStream, client.Error] uses net, io, clock, threads, fs {
     let req = rq_synthesize_speech(input)
     let stop = streaming.canceller()
     let opened = runtime.open(c.cfg, c.svc, req, stop)?
@@ -1574,7 +1574,7 @@ pub fn open_synthesize_speech(c: Client, input: SynthesizeSpeechInput) -> Result
 }
 
 /// Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes.
-pub fn synthesize_speech(c: Client, input: SynthesizeSpeechInput) -> Result[SynthesizeSpeechOutput, client.Error] uses net, io, clock, threads, fs {
+fn synthesize_speech(c: Client, input: SynthesizeSpeechInput) -> Result[SynthesizeSpeechOutput, client.Error] uses net, io, clock, threads, fs {
     let req = rq_synthesize_speech(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_SynthesizeSpeechOutput()
@@ -1591,7 +1591,7 @@ pub fn synthesize_speech(c: Client, input: SynthesizeSpeechInput) -> Result[Synt
 }
 
 /// Adds specified tags to a resource with the specified ARN.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1607,7 +1607,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOut
 }
 
 /// Deletes specified tags from a resource.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1622,7 +1622,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResou
     Ok(out)
 }
 
-fn es_StartSpeechSynthesisStreamEventStream(body: List[u8]) -> Result[List[StartSpeechSynthesisStreamEventStream], client.Error] {
+private fn es_StartSpeechSynthesisStreamEventStream(body: List[u8]) -> Result[List[StartSpeechSynthesisStreamEventStream], client.Error] {
     let msgs = match eventstream.decode(body) {
         Ok(x) => x
         Err(m) => return Err(client.Decode(m))
@@ -1642,7 +1642,7 @@ fn es_StartSpeechSynthesisStreamEventStream(body: List[u8]) -> Result[List[Start
     Ok(out)
 }
 
-fn ev_StartSpeechSynthesisStreamEventStream(m: eventstream.Message) -> Result[StartSpeechSynthesisStreamEventStream, client.Error] {
+private fn ev_StartSpeechSynthesisStreamEventStream(m: eventstream.Message) -> Result[StartSpeechSynthesisStreamEventStream, client.Error] {
     let et = eventstream.header_text(m, ":event-type")
     if et == String.from("AudioEvent") {
         let mut v = zero_AudioEvent()
@@ -1660,7 +1660,7 @@ fn ev_StartSpeechSynthesisStreamEventStream(m: eventstream.Message) -> Result[St
     Ok(StartSpeechSynthesisStreamEventStream_Unknown(et))
 }
 
-fn en_StartSpeechSynthesisStreamActionStream(e: StartSpeechSynthesisStreamActionStream) -> Result[eventstream.Message, client.Error] {
+private fn en_StartSpeechSynthesisStreamActionStream(e: StartSpeechSynthesisStreamActionStream) -> Result[eventstream.Message, client.Error] {
     let mut hs = List[eventstream.string_header(":message-type", sys.lit("event"))]
     let mut body: List[u8] = List.new()
     match e {
@@ -1682,7 +1682,7 @@ fn en_StartSpeechSynthesisStreamActionStream(e: StartSpeechSynthesisStreamAction
 }
 
 /// Sends `StartSpeechSynthesisStreamActionStream` events, from any task, one after the other. A copy sends on the same stream.
-pub type StartSpeechSynthesisStreamActionStreamSender = { out: streaming.Sender }
+type StartSpeechSynthesisStreamActionStreamSender = { out: streaming.Sender }
 
 impl StartSpeechSynthesisStreamActionStreamSender {
     /// Signs and sends one event, waiting at most the client's timeout for the service to take it.
@@ -1692,7 +1692,7 @@ impl StartSpeechSynthesisStreamActionStreamSender {
     fn finish(self) -> Result[(), client.Error] uses io, clock, threads { self.out.finish() }
 }
 
-fn wp0(v: GetVoiceOutput) -> Option[String] {
+private fn wp0(v: GetVoiceOutput) -> Option[String] {
     match v.voice {
         Some(x0) => {
             x0.status.copy()
@@ -1701,7 +1701,7 @@ fn wp0(v: GetVoiceOutput) -> Option[String] {
     }
 }
 
-fn wp1(v: GetVoiceOutput) -> Option[String] {
+private fn wp1(v: GetVoiceOutput) -> Option[String] {
     match v.voice {
         Some(x0) => {
             x0.status.copy()
@@ -1711,7 +1711,7 @@ fn wp1(v: GetVoiceOutput) -> Option[String] {
 }
 
 /// Wait until a custom voice is active and can be used for speech synthesis. Polls `get_voice` (15 to 120 s apart) for at most `max_wait_secs`.
-pub fn wait_voice_active(c: Client, input: GetVoiceInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_voice_active(c: Client, input: GetVoiceInput, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -1746,4 +1746,4 @@ pub fn wait_voice_active(c: Client, input: GetVoiceInput, max_wait_secs: i64) ->
     Err(client.Waiter(String.from("unreachable")))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://polly-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://polly-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://polly.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://polly.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://polly-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://polly-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://polly.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://polly.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

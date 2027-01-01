@@ -15,290 +15,290 @@ import aws.client as runtime
 import aws.partitions
 
 /// A ivschat client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("ivschat"), String.from("ivschat"), client.RestJson1, String.from("2020-07-14"), rules, String.from("AmazonInteractiveVideoServiceChat"), false)))
 }
 
-pub type CreateChatTokenRequest = { room_identifier: String, user_id: String, capabilities: Option[List[String]], session_duration_in_minutes: Option[i32], attributes: Option[Map[String, String]] }
+type CreateChatTokenRequest = { room_identifier: String, user_id: String, capabilities: Option[List[String]], session_duration_in_minutes: Option[i32], attributes: Option[Map[String, String]] }
 
-pub type CreateChatTokenResponse = { token: Option[String], token_expiration_time: Option[time.Timestamp], session_expiration_time: Option[time.Timestamp] }
+type CreateChatTokenResponse = { token: Option[String], token_expiration_time: Option[time.Timestamp], session_expiration_time: Option[time.Timestamp] }
 
 /// Specifies an S3 location where chat logs will be stored.
-pub type S3DestinationConfiguration = { bucket_name: String }
+type S3DestinationConfiguration = { bucket_name: String }
 
 /// Specifies a CloudWatch Logs location where chat logs will be stored.
-pub type CloudWatchLogsDestinationConfiguration = { log_group_name: String }
+type CloudWatchLogsDestinationConfiguration = { log_group_name: String }
 
 /// Specifies a Kinesis Firehose location where chat logs will be stored.
-pub type FirehoseDestinationConfiguration = { delivery_stream_name: String }
+type FirehoseDestinationConfiguration = { delivery_stream_name: String }
 
 /// A complex type that describes a location where chat logs will be stored.
-pub type DestinationConfiguration = | DestinationConfiguration_s3(v: S3DestinationConfiguration) | DestinationConfiguration_cloudWatchLogs(v: CloudWatchLogsDestinationConfiguration) | DestinationConfiguration_firehose(v: FirehoseDestinationConfiguration) | DestinationConfiguration_Unknown(name: String)
+type DestinationConfiguration = | DestinationConfiguration_s3(v: S3DestinationConfiguration) | DestinationConfiguration_cloudWatchLogs(v: CloudWatchLogsDestinationConfiguration) | DestinationConfiguration_firehose(v: FirehoseDestinationConfiguration) | DestinationConfiguration_Unknown(name: String)
 
-pub type CreateLoggingConfigurationRequest = { name: Option[String], destination_configuration: DestinationConfiguration, tags: Option[Map[String, String]] }
+type CreateLoggingConfigurationRequest = { name: Option[String], destination_configuration: DestinationConfiguration, tags: Option[Map[String, String]] }
 
-pub type CreateLoggingConfigurationResponse = { arn: Option[String], id: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], name: Option[String], destination_configuration: Option[DestinationConfiguration], state: Option[String], tags: Option[Map[String, String]] }
+type CreateLoggingConfigurationResponse = { arn: Option[String], id: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], name: Option[String], destination_configuration: Option[DestinationConfiguration], state: Option[String], tags: Option[Map[String, String]] }
 
 /// Configuration information for optional message review.
-pub type MessageReviewHandler = { uri: Option[String], fallback_result: Option[String] }
+type MessageReviewHandler = { uri: Option[String], fallback_result: Option[String] }
 
-pub type CreateRoomRequest = { name: Option[String], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
+type CreateRoomRequest = { name: Option[String], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
 
-pub type CreateRoomResponse = { arn: Option[String], id: Option[String], name: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
+type CreateRoomResponse = { arn: Option[String], id: Option[String], name: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
 
-pub type DeleteLoggingConfigurationRequest = { identifier: String }
+type DeleteLoggingConfigurationRequest = { identifier: String }
 
-pub type DeleteMessageRequest = { room_identifier: String, id: String, reason: Option[String] }
+type DeleteMessageRequest = { room_identifier: String, id: String, reason: Option[String] }
 
-pub type DeleteMessageResponse = { id: Option[String] }
+type DeleteMessageResponse = { id: Option[String] }
 
-pub type DeleteRoomRequest = { identifier: String }
+type DeleteRoomRequest = { identifier: String }
 
-pub type DisconnectUserRequest = { room_identifier: String, user_id: String, reason: Option[String] }
+type DisconnectUserRequest = { room_identifier: String, user_id: String, reason: Option[String] }
 
-pub type DisconnectUserResponse = { unused_: bool }
+type DisconnectUserResponse = { unused_: bool }
 
-pub type GetLoggingConfigurationRequest = { identifier: String }
+type GetLoggingConfigurationRequest = { identifier: String }
 
-pub type GetLoggingConfigurationResponse = { arn: Option[String], id: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], name: Option[String], destination_configuration: Option[DestinationConfiguration], state: Option[String], tags: Option[Map[String, String]] }
+type GetLoggingConfigurationResponse = { arn: Option[String], id: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], name: Option[String], destination_configuration: Option[DestinationConfiguration], state: Option[String], tags: Option[Map[String, String]] }
 
-pub type GetRoomRequest = { identifier: String }
+type GetRoomRequest = { identifier: String }
 
-pub type GetRoomResponse = { arn: Option[String], id: Option[String], name: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
+type GetRoomResponse = { arn: Option[String], id: Option[String], name: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
 
-pub type ListLoggingConfigurationsRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListLoggingConfigurationsRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Summary information about a logging configuration.
-pub type LoggingConfigurationSummary = { arn: Option[String], id: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], name: Option[String], destination_configuration: Option[DestinationConfiguration], state: Option[String], tags: Option[Map[String, String]] }
+type LoggingConfigurationSummary = { arn: Option[String], id: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], name: Option[String], destination_configuration: Option[DestinationConfiguration], state: Option[String], tags: Option[Map[String, String]] }
 
-pub type ListLoggingConfigurationsResponse = { logging_configurations: List[LoggingConfigurationSummary], next_token: Option[String] }
+type ListLoggingConfigurationsResponse = { logging_configurations: List[LoggingConfigurationSummary], next_token: Option[String] }
 
-pub type ListRoomsRequest = { name: Option[String], next_token: Option[String], max_results: Option[i32], message_review_handler_uri: Option[String], logging_configuration_identifier: Option[String] }
+type ListRoomsRequest = { name: Option[String], next_token: Option[String], max_results: Option[i32], message_review_handler_uri: Option[String], logging_configuration_identifier: Option[String] }
 
 /// Summary information about a room.
-pub type RoomSummary = { arn: Option[String], id: Option[String], name: Option[String], message_review_handler: Option[MessageReviewHandler], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
+type RoomSummary = { arn: Option[String], id: Option[String], name: Option[String], message_review_handler: Option[MessageReviewHandler], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
 
-pub type ListRoomsResponse = { rooms: List[RoomSummary], next_token: Option[String] }
+type ListRoomsResponse = { rooms: List[RoomSummary], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Map[String, String] }
+type ListTagsForResourceResponse = { tags: Map[String, String] }
 
-pub type SendEventRequest = { room_identifier: String, event_name: String, attributes: Option[Map[String, String]] }
+type SendEventRequest = { room_identifier: String, event_name: String, attributes: Option[Map[String, String]] }
 
-pub type SendEventResponse = { id: Option[String] }
+type SendEventResponse = { id: Option[String] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateLoggingConfigurationRequest = { identifier: String, name: Option[String], destination_configuration: Option[DestinationConfiguration] }
+type UpdateLoggingConfigurationRequest = { identifier: String, name: Option[String], destination_configuration: Option[DestinationConfiguration] }
 
-pub type UpdateLoggingConfigurationResponse = { arn: Option[String], id: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], name: Option[String], destination_configuration: Option[DestinationConfiguration], state: Option[String], tags: Option[Map[String, String]] }
+type UpdateLoggingConfigurationResponse = { arn: Option[String], id: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], name: Option[String], destination_configuration: Option[DestinationConfiguration], state: Option[String], tags: Option[Map[String, String]] }
 
-pub type UpdateRoomRequest = { identifier: String, name: Option[String], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], logging_configuration_identifiers: Option[List[String]] }
+type UpdateRoomRequest = { identifier: String, name: Option[String], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], logging_configuration_identifiers: Option[List[String]] }
 
-pub type UpdateRoomResponse = { arn: Option[String], id: Option[String], name: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
+type UpdateRoomResponse = { arn: Option[String], id: Option[String], name: Option[String], create_time: Option[time.Timestamp], update_time: Option[time.Timestamp], maximum_message_rate_per_second: Option[i32], maximum_message_length: Option[i32], message_review_handler: Option[MessageReviewHandler], tags: Option[Map[String, String]], logging_configuration_identifiers: Option[List[String]] }
 
 /// A CreateChatTokenRequest with its required members, the others unset.
-pub fn new_create_chat_token_request(room_identifier: String, user_id: String) -> CreateChatTokenRequest { CreateChatTokenRequest(room_identifier, user_id, None, None, None) }
+fn new_create_chat_token_request(room_identifier: String, user_id: String) -> CreateChatTokenRequest { CreateChatTokenRequest(room_identifier, user_id, None, None, None) }
 
-fn zero_CreateChatTokenRequest() -> CreateChatTokenRequest { CreateChatTokenRequest(String.from(""), String.from(""), None, None, None) }
+private fn zero_CreateChatTokenRequest() -> CreateChatTokenRequest { CreateChatTokenRequest(String.from(""), String.from(""), None, None, None) }
 
 /// A CreateChatTokenResponse with its required members, the others unset.
-pub fn new_create_chat_token_response() -> CreateChatTokenResponse { CreateChatTokenResponse(None, None, None) }
+fn new_create_chat_token_response() -> CreateChatTokenResponse { CreateChatTokenResponse(None, None, None) }
 
-fn zero_CreateChatTokenResponse() -> CreateChatTokenResponse { CreateChatTokenResponse(None, None, None) }
+private fn zero_CreateChatTokenResponse() -> CreateChatTokenResponse { CreateChatTokenResponse(None, None, None) }
 
 /// A S3DestinationConfiguration with its required members, the others unset.
-pub fn new_s3_destination_configuration(bucket_name: String) -> S3DestinationConfiguration { S3DestinationConfiguration(bucket_name) }
+fn new_s3_destination_configuration(bucket_name: String) -> S3DestinationConfiguration { S3DestinationConfiguration(bucket_name) }
 
-fn zero_S3DestinationConfiguration() -> S3DestinationConfiguration { S3DestinationConfiguration(String.from("")) }
+private fn zero_S3DestinationConfiguration() -> S3DestinationConfiguration { S3DestinationConfiguration(String.from("")) }
 
 /// A CloudWatchLogsDestinationConfiguration with its required members, the others unset.
-pub fn new_cloud_watch_logs_destination_configuration(log_group_name: String) -> CloudWatchLogsDestinationConfiguration { CloudWatchLogsDestinationConfiguration(log_group_name) }
+fn new_cloud_watch_logs_destination_configuration(log_group_name: String) -> CloudWatchLogsDestinationConfiguration { CloudWatchLogsDestinationConfiguration(log_group_name) }
 
-fn zero_CloudWatchLogsDestinationConfiguration() -> CloudWatchLogsDestinationConfiguration { CloudWatchLogsDestinationConfiguration(String.from("")) }
+private fn zero_CloudWatchLogsDestinationConfiguration() -> CloudWatchLogsDestinationConfiguration { CloudWatchLogsDestinationConfiguration(String.from("")) }
 
 /// A FirehoseDestinationConfiguration with its required members, the others unset.
-pub fn new_firehose_destination_configuration(delivery_stream_name: String) -> FirehoseDestinationConfiguration { FirehoseDestinationConfiguration(delivery_stream_name) }
+fn new_firehose_destination_configuration(delivery_stream_name: String) -> FirehoseDestinationConfiguration { FirehoseDestinationConfiguration(delivery_stream_name) }
 
-fn zero_FirehoseDestinationConfiguration() -> FirehoseDestinationConfiguration { FirehoseDestinationConfiguration(String.from("")) }
+private fn zero_FirehoseDestinationConfiguration() -> FirehoseDestinationConfiguration { FirehoseDestinationConfiguration(String.from("")) }
 
 /// A CreateLoggingConfigurationRequest with its required members, the others unset.
-pub fn new_create_logging_configuration_request(destination_configuration: DestinationConfiguration) -> CreateLoggingConfigurationRequest { CreateLoggingConfigurationRequest(None, destination_configuration, None) }
+fn new_create_logging_configuration_request(destination_configuration: DestinationConfiguration) -> CreateLoggingConfigurationRequest { CreateLoggingConfigurationRequest(None, destination_configuration, None) }
 
-fn zero_CreateLoggingConfigurationRequest() -> CreateLoggingConfigurationRequest { CreateLoggingConfigurationRequest(None, DestinationConfiguration_Unknown(String.from("")), None) }
+private fn zero_CreateLoggingConfigurationRequest() -> CreateLoggingConfigurationRequest { CreateLoggingConfigurationRequest(None, DestinationConfiguration_Unknown(String.from("")), None) }
 
 /// A CreateLoggingConfigurationResponse with its required members, the others unset.
-pub fn new_create_logging_configuration_response() -> CreateLoggingConfigurationResponse { CreateLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
+fn new_create_logging_configuration_response() -> CreateLoggingConfigurationResponse { CreateLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_CreateLoggingConfigurationResponse() -> CreateLoggingConfigurationResponse { CreateLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
+private fn zero_CreateLoggingConfigurationResponse() -> CreateLoggingConfigurationResponse { CreateLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
 
 /// A MessageReviewHandler with its required members, the others unset.
-pub fn new_message_review_handler() -> MessageReviewHandler { MessageReviewHandler(None, None) }
+fn new_message_review_handler() -> MessageReviewHandler { MessageReviewHandler(None, None) }
 
-fn zero_MessageReviewHandler() -> MessageReviewHandler { MessageReviewHandler(None, None) }
+private fn zero_MessageReviewHandler() -> MessageReviewHandler { MessageReviewHandler(None, None) }
 
 /// A CreateRoomRequest with its required members, the others unset.
-pub fn new_create_room_request() -> CreateRoomRequest { CreateRoomRequest(None, None, None, None, None, None) }
+fn new_create_room_request() -> CreateRoomRequest { CreateRoomRequest(None, None, None, None, None, None) }
 
-fn zero_CreateRoomRequest() -> CreateRoomRequest { CreateRoomRequest(None, None, None, None, None, None) }
+private fn zero_CreateRoomRequest() -> CreateRoomRequest { CreateRoomRequest(None, None, None, None, None, None) }
 
 /// A CreateRoomResponse with its required members, the others unset.
-pub fn new_create_room_response() -> CreateRoomResponse { CreateRoomResponse(None, None, None, None, None, None, None, None, None, None) }
+fn new_create_room_response() -> CreateRoomResponse { CreateRoomResponse(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateRoomResponse() -> CreateRoomResponse { CreateRoomResponse(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateRoomResponse() -> CreateRoomResponse { CreateRoomResponse(None, None, None, None, None, None, None, None, None, None) }
 
 /// A DeleteLoggingConfigurationRequest with its required members, the others unset.
-pub fn new_delete_logging_configuration_request(identifier: String) -> DeleteLoggingConfigurationRequest { DeleteLoggingConfigurationRequest(identifier) }
+fn new_delete_logging_configuration_request(identifier: String) -> DeleteLoggingConfigurationRequest { DeleteLoggingConfigurationRequest(identifier) }
 
-fn zero_DeleteLoggingConfigurationRequest() -> DeleteLoggingConfigurationRequest { DeleteLoggingConfigurationRequest(String.from("")) }
+private fn zero_DeleteLoggingConfigurationRequest() -> DeleteLoggingConfigurationRequest { DeleteLoggingConfigurationRequest(String.from("")) }
 
 /// A DeleteMessageRequest with its required members, the others unset.
-pub fn new_delete_message_request(room_identifier: String, id: String) -> DeleteMessageRequest { DeleteMessageRequest(room_identifier, id, None) }
+fn new_delete_message_request(room_identifier: String, id: String) -> DeleteMessageRequest { DeleteMessageRequest(room_identifier, id, None) }
 
-fn zero_DeleteMessageRequest() -> DeleteMessageRequest { DeleteMessageRequest(String.from(""), String.from(""), None) }
+private fn zero_DeleteMessageRequest() -> DeleteMessageRequest { DeleteMessageRequest(String.from(""), String.from(""), None) }
 
 /// A DeleteMessageResponse with its required members, the others unset.
-pub fn new_delete_message_response() -> DeleteMessageResponse { DeleteMessageResponse(None) }
+fn new_delete_message_response() -> DeleteMessageResponse { DeleteMessageResponse(None) }
 
-fn zero_DeleteMessageResponse() -> DeleteMessageResponse { DeleteMessageResponse(None) }
+private fn zero_DeleteMessageResponse() -> DeleteMessageResponse { DeleteMessageResponse(None) }
 
 /// A DeleteRoomRequest with its required members, the others unset.
-pub fn new_delete_room_request(identifier: String) -> DeleteRoomRequest { DeleteRoomRequest(identifier) }
+fn new_delete_room_request(identifier: String) -> DeleteRoomRequest { DeleteRoomRequest(identifier) }
 
-fn zero_DeleteRoomRequest() -> DeleteRoomRequest { DeleteRoomRequest(String.from("")) }
+private fn zero_DeleteRoomRequest() -> DeleteRoomRequest { DeleteRoomRequest(String.from("")) }
 
 /// A DisconnectUserRequest with its required members, the others unset.
-pub fn new_disconnect_user_request(room_identifier: String, user_id: String) -> DisconnectUserRequest { DisconnectUserRequest(room_identifier, user_id, None) }
+fn new_disconnect_user_request(room_identifier: String, user_id: String) -> DisconnectUserRequest { DisconnectUserRequest(room_identifier, user_id, None) }
 
-fn zero_DisconnectUserRequest() -> DisconnectUserRequest { DisconnectUserRequest(String.from(""), String.from(""), None) }
+private fn zero_DisconnectUserRequest() -> DisconnectUserRequest { DisconnectUserRequest(String.from(""), String.from(""), None) }
 
 /// A DisconnectUserResponse with its required members, the others unset.
-pub fn new_disconnect_user_response() -> DisconnectUserResponse { DisconnectUserResponse(false) }
+fn new_disconnect_user_response() -> DisconnectUserResponse { DisconnectUserResponse(false) }
 
-fn zero_DisconnectUserResponse() -> DisconnectUserResponse { DisconnectUserResponse(false) }
+private fn zero_DisconnectUserResponse() -> DisconnectUserResponse { DisconnectUserResponse(false) }
 
 /// A GetLoggingConfigurationRequest with its required members, the others unset.
-pub fn new_get_logging_configuration_request(identifier: String) -> GetLoggingConfigurationRequest { GetLoggingConfigurationRequest(identifier) }
+fn new_get_logging_configuration_request(identifier: String) -> GetLoggingConfigurationRequest { GetLoggingConfigurationRequest(identifier) }
 
-fn zero_GetLoggingConfigurationRequest() -> GetLoggingConfigurationRequest { GetLoggingConfigurationRequest(String.from("")) }
+private fn zero_GetLoggingConfigurationRequest() -> GetLoggingConfigurationRequest { GetLoggingConfigurationRequest(String.from("")) }
 
 /// A GetLoggingConfigurationResponse with its required members, the others unset.
-pub fn new_get_logging_configuration_response() -> GetLoggingConfigurationResponse { GetLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
+fn new_get_logging_configuration_response() -> GetLoggingConfigurationResponse { GetLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_GetLoggingConfigurationResponse() -> GetLoggingConfigurationResponse { GetLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
+private fn zero_GetLoggingConfigurationResponse() -> GetLoggingConfigurationResponse { GetLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
 
 /// A GetRoomRequest with its required members, the others unset.
-pub fn new_get_room_request(identifier: String) -> GetRoomRequest { GetRoomRequest(identifier) }
+fn new_get_room_request(identifier: String) -> GetRoomRequest { GetRoomRequest(identifier) }
 
-fn zero_GetRoomRequest() -> GetRoomRequest { GetRoomRequest(String.from("")) }
+private fn zero_GetRoomRequest() -> GetRoomRequest { GetRoomRequest(String.from("")) }
 
 /// A GetRoomResponse with its required members, the others unset.
-pub fn new_get_room_response() -> GetRoomResponse { GetRoomResponse(None, None, None, None, None, None, None, None, None, None) }
+fn new_get_room_response() -> GetRoomResponse { GetRoomResponse(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetRoomResponse() -> GetRoomResponse { GetRoomResponse(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetRoomResponse() -> GetRoomResponse { GetRoomResponse(None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListLoggingConfigurationsRequest with its required members, the others unset.
-pub fn new_list_logging_configurations_request() -> ListLoggingConfigurationsRequest { ListLoggingConfigurationsRequest(None, None) }
+fn new_list_logging_configurations_request() -> ListLoggingConfigurationsRequest { ListLoggingConfigurationsRequest(None, None) }
 
-fn zero_ListLoggingConfigurationsRequest() -> ListLoggingConfigurationsRequest { ListLoggingConfigurationsRequest(None, None) }
+private fn zero_ListLoggingConfigurationsRequest() -> ListLoggingConfigurationsRequest { ListLoggingConfigurationsRequest(None, None) }
 
 /// A LoggingConfigurationSummary with its required members, the others unset.
-pub fn new_logging_configuration_summary() -> LoggingConfigurationSummary { LoggingConfigurationSummary(None, None, None, None, None, None, None, None) }
+fn new_logging_configuration_summary() -> LoggingConfigurationSummary { LoggingConfigurationSummary(None, None, None, None, None, None, None, None) }
 
-fn zero_LoggingConfigurationSummary() -> LoggingConfigurationSummary { LoggingConfigurationSummary(None, None, None, None, None, None, None, None) }
+private fn zero_LoggingConfigurationSummary() -> LoggingConfigurationSummary { LoggingConfigurationSummary(None, None, None, None, None, None, None, None) }
 
 /// A ListLoggingConfigurationsResponse with its required members, the others unset.
-pub fn new_list_logging_configurations_response() -> ListLoggingConfigurationsResponse { ListLoggingConfigurationsResponse(List.new(), None) }
+fn new_list_logging_configurations_response() -> ListLoggingConfigurationsResponse { ListLoggingConfigurationsResponse(List.new(), None) }
 
-fn zero_ListLoggingConfigurationsResponse() -> ListLoggingConfigurationsResponse { ListLoggingConfigurationsResponse(List.new(), None) }
+private fn zero_ListLoggingConfigurationsResponse() -> ListLoggingConfigurationsResponse { ListLoggingConfigurationsResponse(List.new(), None) }
 
 /// A ListRoomsRequest with its required members, the others unset.
-pub fn new_list_rooms_request() -> ListRoomsRequest { ListRoomsRequest(None, None, None, None, None) }
+fn new_list_rooms_request() -> ListRoomsRequest { ListRoomsRequest(None, None, None, None, None) }
 
-fn zero_ListRoomsRequest() -> ListRoomsRequest { ListRoomsRequest(None, None, None, None, None) }
+private fn zero_ListRoomsRequest() -> ListRoomsRequest { ListRoomsRequest(None, None, None, None, None) }
 
 /// A RoomSummary with its required members, the others unset.
-pub fn new_room_summary() -> RoomSummary { RoomSummary(None, None, None, None, None, None, None, None) }
+fn new_room_summary() -> RoomSummary { RoomSummary(None, None, None, None, None, None, None, None) }
 
-fn zero_RoomSummary() -> RoomSummary { RoomSummary(None, None, None, None, None, None, None, None) }
+private fn zero_RoomSummary() -> RoomSummary { RoomSummary(None, None, None, None, None, None, None, None) }
 
 /// A ListRoomsResponse with its required members, the others unset.
-pub fn new_list_rooms_response() -> ListRoomsResponse { ListRoomsResponse(List.new(), None) }
+fn new_list_rooms_response() -> ListRoomsResponse { ListRoomsResponse(List.new(), None) }
 
-fn zero_ListRoomsResponse() -> ListRoomsResponse { ListRoomsResponse(List.new(), None) }
+private fn zero_ListRoomsResponse() -> ListRoomsResponse { ListRoomsResponse(List.new(), None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(Map.deterministic()) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(Map.deterministic()) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(Map.deterministic()) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(Map.deterministic()) }
 
 /// A SendEventRequest with its required members, the others unset.
-pub fn new_send_event_request(room_identifier: String, event_name: String) -> SendEventRequest { SendEventRequest(room_identifier, event_name, None) }
+fn new_send_event_request(room_identifier: String, event_name: String) -> SendEventRequest { SendEventRequest(room_identifier, event_name, None) }
 
-fn zero_SendEventRequest() -> SendEventRequest { SendEventRequest(String.from(""), String.from(""), None) }
+private fn zero_SendEventRequest() -> SendEventRequest { SendEventRequest(String.from(""), String.from(""), None) }
 
 /// A SendEventResponse with its required members, the others unset.
-pub fn new_send_event_response() -> SendEventResponse { SendEventResponse(None) }
+fn new_send_event_response() -> SendEventResponse { SendEventResponse(None) }
 
-fn zero_SendEventResponse() -> SendEventResponse { SendEventResponse(None) }
+private fn zero_SendEventResponse() -> SendEventResponse { SendEventResponse(None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateLoggingConfigurationRequest with its required members, the others unset.
-pub fn new_update_logging_configuration_request(identifier: String) -> UpdateLoggingConfigurationRequest { UpdateLoggingConfigurationRequest(identifier, None, None) }
+fn new_update_logging_configuration_request(identifier: String) -> UpdateLoggingConfigurationRequest { UpdateLoggingConfigurationRequest(identifier, None, None) }
 
-fn zero_UpdateLoggingConfigurationRequest() -> UpdateLoggingConfigurationRequest { UpdateLoggingConfigurationRequest(String.from(""), None, None) }
+private fn zero_UpdateLoggingConfigurationRequest() -> UpdateLoggingConfigurationRequest { UpdateLoggingConfigurationRequest(String.from(""), None, None) }
 
 /// A UpdateLoggingConfigurationResponse with its required members, the others unset.
-pub fn new_update_logging_configuration_response() -> UpdateLoggingConfigurationResponse { UpdateLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
+fn new_update_logging_configuration_response() -> UpdateLoggingConfigurationResponse { UpdateLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateLoggingConfigurationResponse() -> UpdateLoggingConfigurationResponse { UpdateLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
+private fn zero_UpdateLoggingConfigurationResponse() -> UpdateLoggingConfigurationResponse { UpdateLoggingConfigurationResponse(None, None, None, None, None, None, None, None) }
 
 /// A UpdateRoomRequest with its required members, the others unset.
-pub fn new_update_room_request(identifier: String) -> UpdateRoomRequest { UpdateRoomRequest(identifier, None, None, None, None, None) }
+fn new_update_room_request(identifier: String) -> UpdateRoomRequest { UpdateRoomRequest(identifier, None, None, None, None, None) }
 
-fn zero_UpdateRoomRequest() -> UpdateRoomRequest { UpdateRoomRequest(String.from(""), None, None, None, None, None) }
+private fn zero_UpdateRoomRequest() -> UpdateRoomRequest { UpdateRoomRequest(String.from(""), None, None, None, None, None) }
 
 /// A UpdateRoomResponse with its required members, the others unset.
-pub fn new_update_room_response() -> UpdateRoomResponse { UpdateRoomResponse(None, None, None, None, None, None, None, None, None, None) }
+fn new_update_room_response() -> UpdateRoomResponse { UpdateRoomResponse(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateRoomResponse() -> UpdateRoomResponse { UpdateRoomResponse(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateRoomResponse() -> UpdateRoomResponse { UpdateRoomResponse(None, None, None, None, None, None, None, None, None, None) }
 
-fn js_CChatTokenCapabilities(inout w: json.Writer, v: List[String]) {
+private fn js_CChatTokenCapabilities(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -306,7 +306,7 @@ fn js_CChatTokenCapabilities(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CChatTokenAttributes(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CChatTokenAttributes(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -315,7 +315,7 @@ fn js_CChatTokenAttributes(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn js_CreateChatTokenRequest(inout w: json.Writer, v: CreateChatTokenRequest) {
+private fn js_CreateChatTokenRequest(inout w: json.Writer, v: CreateChatTokenRequest) {
     w.begin_object()
     w.key(sys.lit("roomIdentifier"))
     w.string(v.room_identifier.bytes())
@@ -345,7 +345,7 @@ fn js_CreateChatTokenRequest(inout w: json.Writer, v: CreateChatTokenRequest) {
     w.end_object()
 }
 
-fn jd_CreateChatTokenResponse(d: json.Doc, id: u32) -> CreateChatTokenResponse {
+private fn jd_CreateChatTokenResponse(d: json.Doc, id: u32) -> CreateChatTokenResponse {
     CreateChatTokenResponse(
         match codec.member(d, id, "token") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "tokenExpirationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -353,46 +353,46 @@ fn jd_CreateChatTokenResponse(d: json.Doc, id: u32) -> CreateChatTokenResponse {
     )
 }
 
-fn js_S3DestinationConfiguration(inout w: json.Writer, v: S3DestinationConfiguration) {
+private fn js_S3DestinationConfiguration(inout w: json.Writer, v: S3DestinationConfiguration) {
     w.begin_object()
     w.key(sys.lit("bucketName"))
     w.string(v.bucket_name.bytes())
     w.end_object()
 }
 
-fn jd_S3DestinationConfiguration(d: json.Doc, id: u32) -> S3DestinationConfiguration {
+private fn jd_S3DestinationConfiguration(d: json.Doc, id: u32) -> S3DestinationConfiguration {
     S3DestinationConfiguration(
         match codec.member(d, id, "bucketName") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CloudWatchLogsDestinationConfiguration(inout w: json.Writer, v: CloudWatchLogsDestinationConfiguration) {
+private fn js_CloudWatchLogsDestinationConfiguration(inout w: json.Writer, v: CloudWatchLogsDestinationConfiguration) {
     w.begin_object()
     w.key(sys.lit("logGroupName"))
     w.string(v.log_group_name.bytes())
     w.end_object()
 }
 
-fn jd_CloudWatchLogsDestinationConfiguration(d: json.Doc, id: u32) -> CloudWatchLogsDestinationConfiguration {
+private fn jd_CloudWatchLogsDestinationConfiguration(d: json.Doc, id: u32) -> CloudWatchLogsDestinationConfiguration {
     CloudWatchLogsDestinationConfiguration(
         match codec.member(d, id, "logGroupName") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_FirehoseDestinationConfiguration(inout w: json.Writer, v: FirehoseDestinationConfiguration) {
+private fn js_FirehoseDestinationConfiguration(inout w: json.Writer, v: FirehoseDestinationConfiguration) {
     w.begin_object()
     w.key(sys.lit("deliveryStreamName"))
     w.string(v.delivery_stream_name.bytes())
     w.end_object()
 }
 
-fn jd_FirehoseDestinationConfiguration(d: json.Doc, id: u32) -> FirehoseDestinationConfiguration {
+private fn jd_FirehoseDestinationConfiguration(d: json.Doc, id: u32) -> FirehoseDestinationConfiguration {
     FirehoseDestinationConfiguration(
         match codec.member(d, id, "deliveryStreamName") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DestinationConfiguration(inout w: json.Writer, v: DestinationConfiguration) {
+private fn js_DestinationConfiguration(inout w: json.Writer, v: DestinationConfiguration) {
     w.begin_object()
     match v {
         DestinationConfiguration_s3(x) => {
@@ -412,7 +412,7 @@ fn js_DestinationConfiguration(inout w: json.Writer, v: DestinationConfiguration
     w.end_object()
 }
 
-fn jd_DestinationConfiguration(d: json.Doc, id: u32) -> DestinationConfiguration {
+private fn jd_DestinationConfiguration(d: json.Doc, id: u32) -> DestinationConfiguration {
     match codec.member(d, id, "s3") {
         Some(n) => return DestinationConfiguration_s3(jd_S3DestinationConfiguration(d, n))
         None => {}
@@ -434,7 +434,7 @@ fn jd_DestinationConfiguration(d: json.Doc, id: u32) -> DestinationConfiguration
     DestinationConfiguration_Unknown(String.from(""))
 }
 
-fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -443,7 +443,7 @@ fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -455,7 +455,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateLoggingConfigurationRequest(inout w: json.Writer, v: CreateLoggingConfigurationRequest) {
+private fn js_CreateLoggingConfigurationRequest(inout w: json.Writer, v: CreateLoggingConfigurationRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -476,7 +476,7 @@ fn js_CreateLoggingConfigurationRequest(inout w: json.Writer, v: CreateLoggingCo
     w.end_object()
 }
 
-fn jd_CreateLoggingConfigurationResponse(d: json.Doc, id: u32) -> CreateLoggingConfigurationResponse {
+private fn jd_CreateLoggingConfigurationResponse(d: json.Doc, id: u32) -> CreateLoggingConfigurationResponse {
     CreateLoggingConfigurationResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -489,7 +489,7 @@ fn jd_CreateLoggingConfigurationResponse(d: json.Doc, id: u32) -> CreateLoggingC
     )
 }
 
-fn js_MessageReviewHandler(inout w: json.Writer, v: MessageReviewHandler) {
+private fn js_MessageReviewHandler(inout w: json.Writer, v: MessageReviewHandler) {
     w.begin_object()
     match v.uri {
         Some(x) => {
@@ -508,14 +508,14 @@ fn js_MessageReviewHandler(inout w: json.Writer, v: MessageReviewHandler) {
     w.end_object()
 }
 
-fn jd_MessageReviewHandler(d: json.Doc, id: u32) -> MessageReviewHandler {
+private fn jd_MessageReviewHandler(d: json.Doc, id: u32) -> MessageReviewHandler {
     MessageReviewHandler(
         match codec.member(d, id, "uri") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "fallbackResult") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CLoggingConfigurationIdentifierList(inout w: json.Writer, v: List[String]) {
+private fn js_CLoggingConfigurationIdentifierList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -523,7 +523,7 @@ fn js_CLoggingConfigurationIdentifierList(inout w: json.Writer, v: List[String])
     w.end_array()
 }
 
-fn jd_CLoggingConfigurationIdentifierList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CLoggingConfigurationIdentifierList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -532,7 +532,7 @@ fn jd_CLoggingConfigurationIdentifierList(d: json.Doc, id: u32) -> List[String] 
     out
 }
 
-fn js_CreateRoomRequest(inout w: json.Writer, v: CreateRoomRequest) {
+private fn js_CreateRoomRequest(inout w: json.Writer, v: CreateRoomRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -579,7 +579,7 @@ fn js_CreateRoomRequest(inout w: json.Writer, v: CreateRoomRequest) {
     w.end_object()
 }
 
-fn jd_CreateRoomResponse(d: json.Doc, id: u32) -> CreateRoomResponse {
+private fn jd_CreateRoomResponse(d: json.Doc, id: u32) -> CreateRoomResponse {
     CreateRoomResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -594,14 +594,14 @@ fn jd_CreateRoomResponse(d: json.Doc, id: u32) -> CreateRoomResponse {
     )
 }
 
-fn js_DeleteLoggingConfigurationRequest(inout w: json.Writer, v: DeleteLoggingConfigurationRequest) {
+private fn js_DeleteLoggingConfigurationRequest(inout w: json.Writer, v: DeleteLoggingConfigurationRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn js_DeleteMessageRequest(inout w: json.Writer, v: DeleteMessageRequest) {
+private fn js_DeleteMessageRequest(inout w: json.Writer, v: DeleteMessageRequest) {
     w.begin_object()
     w.key(sys.lit("roomIdentifier"))
     w.string(v.room_identifier.bytes())
@@ -617,20 +617,20 @@ fn js_DeleteMessageRequest(inout w: json.Writer, v: DeleteMessageRequest) {
     w.end_object()
 }
 
-fn jd_DeleteMessageResponse(d: json.Doc, id: u32) -> DeleteMessageResponse {
+private fn jd_DeleteMessageResponse(d: json.Doc, id: u32) -> DeleteMessageResponse {
     DeleteMessageResponse(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteRoomRequest(inout w: json.Writer, v: DeleteRoomRequest) {
+private fn js_DeleteRoomRequest(inout w: json.Writer, v: DeleteRoomRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn js_DisconnectUserRequest(inout w: json.Writer, v: DisconnectUserRequest) {
+private fn js_DisconnectUserRequest(inout w: json.Writer, v: DisconnectUserRequest) {
     w.begin_object()
     w.key(sys.lit("roomIdentifier"))
     w.string(v.room_identifier.bytes())
@@ -646,20 +646,20 @@ fn js_DisconnectUserRequest(inout w: json.Writer, v: DisconnectUserRequest) {
     w.end_object()
 }
 
-fn jd_DisconnectUserResponse(d: json.Doc, id: u32) -> DisconnectUserResponse {
+private fn jd_DisconnectUserResponse(d: json.Doc, id: u32) -> DisconnectUserResponse {
     DisconnectUserResponse(
         false
     )
 }
 
-fn js_GetLoggingConfigurationRequest(inout w: json.Writer, v: GetLoggingConfigurationRequest) {
+private fn js_GetLoggingConfigurationRequest(inout w: json.Writer, v: GetLoggingConfigurationRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn jd_GetLoggingConfigurationResponse(d: json.Doc, id: u32) -> GetLoggingConfigurationResponse {
+private fn jd_GetLoggingConfigurationResponse(d: json.Doc, id: u32) -> GetLoggingConfigurationResponse {
     GetLoggingConfigurationResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -672,14 +672,14 @@ fn jd_GetLoggingConfigurationResponse(d: json.Doc, id: u32) -> GetLoggingConfigu
     )
 }
 
-fn js_GetRoomRequest(inout w: json.Writer, v: GetRoomRequest) {
+private fn js_GetRoomRequest(inout w: json.Writer, v: GetRoomRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
     w.end_object()
 }
 
-fn jd_GetRoomResponse(d: json.Doc, id: u32) -> GetRoomResponse {
+private fn jd_GetRoomResponse(d: json.Doc, id: u32) -> GetRoomResponse {
     GetRoomResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -694,7 +694,7 @@ fn jd_GetRoomResponse(d: json.Doc, id: u32) -> GetRoomResponse {
     )
 }
 
-fn js_ListLoggingConfigurationsRequest(inout w: json.Writer, v: ListLoggingConfigurationsRequest) {
+private fn js_ListLoggingConfigurationsRequest(inout w: json.Writer, v: ListLoggingConfigurationsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -713,7 +713,7 @@ fn js_ListLoggingConfigurationsRequest(inout w: json.Writer, v: ListLoggingConfi
     w.end_object()
 }
 
-fn jd_LoggingConfigurationSummary(d: json.Doc, id: u32) -> LoggingConfigurationSummary {
+private fn jd_LoggingConfigurationSummary(d: json.Doc, id: u32) -> LoggingConfigurationSummary {
     LoggingConfigurationSummary(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -726,7 +726,7 @@ fn jd_LoggingConfigurationSummary(d: json.Doc, id: u32) -> LoggingConfigurationS
     )
 }
 
-fn jd_CLoggingConfigurationList(d: json.Doc, id: u32) -> List[LoggingConfigurationSummary] {
+private fn jd_CLoggingConfigurationList(d: json.Doc, id: u32) -> List[LoggingConfigurationSummary] {
     let mut out: List[LoggingConfigurationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -735,14 +735,14 @@ fn jd_CLoggingConfigurationList(d: json.Doc, id: u32) -> List[LoggingConfigurati
     out
 }
 
-fn jd_ListLoggingConfigurationsResponse(d: json.Doc, id: u32) -> ListLoggingConfigurationsResponse {
+private fn jd_ListLoggingConfigurationsResponse(d: json.Doc, id: u32) -> ListLoggingConfigurationsResponse {
     ListLoggingConfigurationsResponse(
         match codec.member(d, id, "loggingConfigurations") { Some(n) => jd_CLoggingConfigurationList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListRoomsRequest(inout w: json.Writer, v: ListRoomsRequest) {
+private fn js_ListRoomsRequest(inout w: json.Writer, v: ListRoomsRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -782,7 +782,7 @@ fn js_ListRoomsRequest(inout w: json.Writer, v: ListRoomsRequest) {
     w.end_object()
 }
 
-fn jd_RoomSummary(d: json.Doc, id: u32) -> RoomSummary {
+private fn jd_RoomSummary(d: json.Doc, id: u32) -> RoomSummary {
     RoomSummary(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -795,7 +795,7 @@ fn jd_RoomSummary(d: json.Doc, id: u32) -> RoomSummary {
     )
 }
 
-fn jd_CRoomList(d: json.Doc, id: u32) -> List[RoomSummary] {
+private fn jd_CRoomList(d: json.Doc, id: u32) -> List[RoomSummary] {
     let mut out: List[RoomSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -804,25 +804,25 @@ fn jd_CRoomList(d: json.Doc, id: u32) -> List[RoomSummary] {
     out
 }
 
-fn jd_ListRoomsResponse(d: json.Doc, id: u32) -> ListRoomsResponse {
+private fn jd_ListRoomsResponse(d: json.Doc, id: u32) -> ListRoomsResponse {
     ListRoomsResponse(
         match codec.member(d, id, "rooms") { Some(n) => jd_CRoomList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => jd_CTags(d, n), None => Map.deterministic() }
     )
 }
 
-fn js_CEventAttributes(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CEventAttributes(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -831,7 +831,7 @@ fn js_CEventAttributes(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn js_SendEventRequest(inout w: json.Writer, v: SendEventRequest) {
+private fn js_SendEventRequest(inout w: json.Writer, v: SendEventRequest) {
     w.begin_object()
     w.key(sys.lit("roomIdentifier"))
     w.string(v.room_identifier.bytes())
@@ -847,26 +847,26 @@ fn js_SendEventRequest(inout w: json.Writer, v: SendEventRequest) {
     w.end_object()
 }
 
-fn jd_SendEventResponse(d: json.Doc, id: u32) -> SendEventResponse {
+private fn jd_SendEventResponse(d: json.Doc, id: u32) -> SendEventResponse {
     SendEventResponse(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTags(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -874,18 +874,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateLoggingConfigurationRequest(inout w: json.Writer, v: UpdateLoggingConfigurationRequest) {
+private fn js_UpdateLoggingConfigurationRequest(inout w: json.Writer, v: UpdateLoggingConfigurationRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
@@ -906,7 +906,7 @@ fn js_UpdateLoggingConfigurationRequest(inout w: json.Writer, v: UpdateLoggingCo
     w.end_object()
 }
 
-fn jd_UpdateLoggingConfigurationResponse(d: json.Doc, id: u32) -> UpdateLoggingConfigurationResponse {
+private fn jd_UpdateLoggingConfigurationResponse(d: json.Doc, id: u32) -> UpdateLoggingConfigurationResponse {
     UpdateLoggingConfigurationResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -919,7 +919,7 @@ fn jd_UpdateLoggingConfigurationResponse(d: json.Doc, id: u32) -> UpdateLoggingC
     )
 }
 
-fn js_UpdateRoomRequest(inout w: json.Writer, v: UpdateRoomRequest) {
+private fn js_UpdateRoomRequest(inout w: json.Writer, v: UpdateRoomRequest) {
     w.begin_object()
     w.key(sys.lit("identifier"))
     w.string(v.identifier.bytes())
@@ -961,7 +961,7 @@ fn js_UpdateRoomRequest(inout w: json.Writer, v: UpdateRoomRequest) {
     w.end_object()
 }
 
-fn jd_UpdateRoomResponse(d: json.Doc, id: u32) -> UpdateRoomResponse {
+private fn jd_UpdateRoomResponse(d: json.Doc, id: u32) -> UpdateRoomResponse {
     UpdateRoomResponse(
         match codec.member(d, id, "arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -977,7 +977,7 @@ fn jd_UpdateRoomResponse(d: json.Doc, id: u32) -> UpdateRoomResponse {
 }
 
 /// Creates an encrypted token that is used by a chat participant to establish an individual WebSocket chat connection to a room.
-pub fn create_chat_token(c: Client, input: CreateChatTokenRequest) -> Result[CreateChatTokenResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_chat_token(c: Client, input: CreateChatTokenRequest) -> Result[CreateChatTokenResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateChatToken")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -997,7 +997,7 @@ pub fn create_chat_token(c: Client, input: CreateChatTokenRequest) -> Result[Cre
 }
 
 /// Creates a logging configuration that allows clients to store and record sent messages.
-pub fn create_logging_configuration(c: Client, input: CreateLoggingConfigurationRequest) -> Result[CreateLoggingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_logging_configuration(c: Client, input: CreateLoggingConfigurationRequest) -> Result[CreateLoggingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateLoggingConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1017,7 +1017,7 @@ pub fn create_logging_configuration(c: Client, input: CreateLoggingConfiguration
 }
 
 /// Creates a room that allows clients to connect and pass messages.
-pub fn create_room(c: Client, input: CreateRoomRequest) -> Result[CreateRoomResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_room(c: Client, input: CreateRoomRequest) -> Result[CreateRoomResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateRoom")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1037,7 +1037,7 @@ pub fn create_room(c: Client, input: CreateRoomRequest) -> Result[CreateRoomResp
 }
 
 /// Deletes the specified logging configuration.
-pub fn delete_logging_configuration(c: Client, input: DeleteLoggingConfigurationRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_logging_configuration(c: Client, input: DeleteLoggingConfigurationRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteLoggingConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1053,7 +1053,7 @@ pub fn delete_logging_configuration(c: Client, input: DeleteLoggingConfiguration
 }
 
 /// Sends an event to a specific room which directs clients to delete a specific message; that is, unrender it from view and delete it from the client’s chat history.
-pub fn delete_message(c: Client, input: DeleteMessageRequest) -> Result[DeleteMessageResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_message(c: Client, input: DeleteMessageRequest) -> Result[DeleteMessageResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteMessage")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1073,7 +1073,7 @@ pub fn delete_message(c: Client, input: DeleteMessageRequest) -> Result[DeleteMe
 }
 
 /// Deletes the specified room.
-pub fn delete_room(c: Client, input: DeleteRoomRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_room(c: Client, input: DeleteRoomRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteRoom")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1089,7 +1089,7 @@ pub fn delete_room(c: Client, input: DeleteRoomRequest) -> Result[(), client.Err
 }
 
 /// Disconnects all connections using a specified user ID from a room.
-pub fn disconnect_user(c: Client, input: DisconnectUserRequest) -> Result[DisconnectUserResponse, client.Error] uses net, io, clock, threads, fs {
+fn disconnect_user(c: Client, input: DisconnectUserRequest) -> Result[DisconnectUserResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisconnectUser")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1105,7 +1105,7 @@ pub fn disconnect_user(c: Client, input: DisconnectUserRequest) -> Result[Discon
 }
 
 /// Gets the specified logging configuration.
-pub fn get_logging_configuration(c: Client, input: GetLoggingConfigurationRequest) -> Result[GetLoggingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_logging_configuration(c: Client, input: GetLoggingConfigurationRequest) -> Result[GetLoggingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetLoggingConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1125,7 +1125,7 @@ pub fn get_logging_configuration(c: Client, input: GetLoggingConfigurationReques
 }
 
 /// Gets the specified room.
-pub fn get_room(c: Client, input: GetRoomRequest) -> Result[GetRoomResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_room(c: Client, input: GetRoomRequest) -> Result[GetRoomResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRoom")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1145,7 +1145,7 @@ pub fn get_room(c: Client, input: GetRoomRequest) -> Result[GetRoomResponse, cli
 }
 
 /// Gets summary information about all your logging configurations in the AWS region where the API request is processed.
-pub fn list_logging_configurations(c: Client, input: ListLoggingConfigurationsRequest) -> Result[ListLoggingConfigurationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_logging_configurations(c: Client, input: ListLoggingConfigurationsRequest) -> Result[ListLoggingConfigurationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListLoggingConfigurations")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1165,7 +1165,7 @@ pub fn list_logging_configurations(c: Client, input: ListLoggingConfigurationsRe
 }
 
 /// Every page of `list_logging_configurations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_logging_configurations_pages(c: Client, input: ListLoggingConfigurationsRequest, max_pages: usize) -> Result[List[ListLoggingConfigurationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_logging_configurations_pages(c: Client, input: ListLoggingConfigurationsRequest, max_pages: usize) -> Result[List[ListLoggingConfigurationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListLoggingConfigurationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1188,7 +1188,7 @@ pub fn list_logging_configurations_pages(c: Client, input: ListLoggingConfigurat
 }
 
 /// Gets summary information about all your rooms in the AWS region where the API request is processed.
-pub fn list_rooms(c: Client, input: ListRoomsRequest) -> Result[ListRoomsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_rooms(c: Client, input: ListRoomsRequest) -> Result[ListRoomsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListRooms")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1208,7 +1208,7 @@ pub fn list_rooms(c: Client, input: ListRoomsRequest) -> Result[ListRoomsRespons
 }
 
 /// Every page of `list_rooms`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_rooms_pages(c: Client, input: ListRoomsRequest, max_pages: usize) -> Result[List[ListRoomsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_rooms_pages(c: Client, input: ListRoomsRequest, max_pages: usize) -> Result[List[ListRoomsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListRoomsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1231,7 +1231,7 @@ pub fn list_rooms_pages(c: Client, input: ListRoomsRequest, max_pages: usize) ->
 }
 
 /// Gets information about AWS tags for the specified ARN.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1248,7 +1248,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Sends an event to a room.
-pub fn send_event(c: Client, input: SendEventRequest) -> Result[SendEventResponse, client.Error] uses net, io, clock, threads, fs {
+fn send_event(c: Client, input: SendEventRequest) -> Result[SendEventResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SendEvent")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1268,7 +1268,7 @@ pub fn send_event(c: Client, input: SendEventRequest) -> Result[SendEventRespons
 }
 
 /// Adds or updates tags for the AWS resource with the specified ARN.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1285,7 +1285,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes tags from the resource with the specified ARN.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1301,7 +1301,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates a specified logging configuration.
-pub fn update_logging_configuration(c: Client, input: UpdateLoggingConfigurationRequest) -> Result[UpdateLoggingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_logging_configuration(c: Client, input: UpdateLoggingConfigurationRequest) -> Result[UpdateLoggingConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateLoggingConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1321,7 +1321,7 @@ pub fn update_logging_configuration(c: Client, input: UpdateLoggingConfiguration
 }
 
 /// Updates a room’s configuration.
-pub fn update_room(c: Client, input: UpdateRoomRequest) -> Result[UpdateRoomResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_room(c: Client, input: UpdateRoomRequest) -> Result[UpdateRoomResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateRoom")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1340,4 +1340,4 @@ pub fn update_room(c: Client, input: UpdateRoomRequest) -> Result[UpdateRoomResp
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ivschat-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ivschat-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ivschat.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ivschat.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ivschat-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ivschat-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ivschat.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ivschat.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

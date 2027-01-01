@@ -15,277 +15,277 @@ import aws.client as runtime
 import aws.partitions
 
 /// A ControlCatalog client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("ControlCatalog"), String.from("controlcatalog"), client.RestJson1, String.from("2018-05-10"), rules, String.from("ControlCatalog"), false)))
 }
 
-pub type GetControlRequest = { control_arn: String }
+type GetControlRequest = { control_arn: String }
 
 /// Returns information about the control, including the scope of the control, if enabled, and the Regions in which the control is available for deployment.
-pub type RegionConfiguration = { scope: String, deployable_regions: Option[List[String]] }
+type RegionConfiguration = { scope: String, deployable_regions: Option[List[String]] }
 
 /// An object that describes the implementation type for a control.
-pub type ImplementationDetails = { type_: String, identifier: Option[String] }
+type ImplementationDetails = { type_: String, identifier: Option[String] }
 
 /// Five types of control parameters are supported.
-pub type ControlParameter = { name: String, requirement: Option[String] }
+type ControlParameter = { name: String, requirement: Option[String] }
 
-pub type GetControlResponse = { arn: String, aliases: Option[List[String]], name: String, description: String, behavior: String, severity: Option[String], region_configuration: RegionConfiguration, implementation: Option[ImplementationDetails], parameter_requirement_summary: Option[String], parameters: Option[List[ControlParameter]], create_time: Option[time.Timestamp], governed_resources: Option[List[String]], governed_providers: Option[List[String]] }
+type GetControlResponse = { arn: String, aliases: Option[List[String]], name: String, description: String, behavior: String, severity: Option[String], region_configuration: RegionConfiguration, implementation: Option[ImplementationDetails], parameter_requirement_summary: Option[String], parameters: Option[List[ControlParameter]], create_time: Option[time.Timestamp], governed_resources: Option[List[String]], governed_providers: Option[List[String]] }
 
 /// The objective resource that's being used as a filter.
-pub type ObjectiveResourceFilter = { arn: Option[String] }
+type ObjectiveResourceFilter = { arn: Option[String] }
 
 /// An optional filter that narrows the results to a specific objective.
-pub type CommonControlFilter = { objectives: Option[List[ObjectiveResourceFilter]] }
+type CommonControlFilter = { objectives: Option[List[ObjectiveResourceFilter]] }
 
-pub type ListCommonControlsRequest = { max_results: Option[i32], next_token: Option[String], common_control_filter: Option[CommonControlFilter] }
+type ListCommonControlsRequest = { max_results: Option[i32], next_token: Option[String], common_control_filter: Option[CommonControlFilter] }
 
 /// A summary of the domain that a common control or an objective belongs to.
-pub type AssociatedDomainSummary = { arn: Option[String], name: Option[String] }
+type AssociatedDomainSummary = { arn: Option[String], name: Option[String] }
 
 /// A summary of the objective that a common control supports.
-pub type AssociatedObjectiveSummary = { arn: Option[String], name: Option[String] }
+type AssociatedObjectiveSummary = { arn: Option[String], name: Option[String] }
 
 /// A summary of metadata for a common control.
-pub type CommonControlSummary = { arn: String, name: String, description: String, domain: AssociatedDomainSummary, objective: AssociatedObjectiveSummary, create_time: time.Timestamp, last_update_time: time.Timestamp }
+type CommonControlSummary = { arn: String, name: String, description: String, domain: AssociatedDomainSummary, objective: AssociatedObjectiveSummary, create_time: time.Timestamp, last_update_time: time.Timestamp }
 
-pub type ListCommonControlsResponse = { common_controls: List[CommonControlSummary], next_token: Option[String] }
+type ListCommonControlsResponse = { common_controls: List[CommonControlSummary], next_token: Option[String] }
 
 /// A structure that defines filtering criteria for the ListControlMappings operation.
-pub type ControlMappingFilter = { control_arns: Option[List[String]], common_control_arns: Option[List[String]], mapping_types: Option[List[String]] }
+type ControlMappingFilter = { control_arns: Option[List[String]], common_control_arns: Option[List[String]], mapping_types: Option[List[String]] }
 
-pub type ListControlMappingsRequest = { next_token: Option[String], max_results: Option[i32], filter: Option[ControlMappingFilter] }
+type ListControlMappingsRequest = { next_token: Option[String], max_results: Option[i32], filter: Option[ControlMappingFilter] }
 
 /// A structure that contains details about a framework mapping, including the framework name and specific item within the framework that the control maps to.
-pub type FrameworkMappingDetails = { name: String, item: String }
+type FrameworkMappingDetails = { name: String, item: String }
 
 /// A structure that contains details about a common control mapping.
-pub type CommonControlMappingDetails = { common_control_arn: String }
+type CommonControlMappingDetails = { common_control_arn: String }
 
 /// A structure that describes a control's relationship status with other controls.
-pub type RelatedControlMappingDetails = { control_arn: Option[String], relation_type: String }
+type RelatedControlMappingDetails = { control_arn: Option[String], relation_type: String }
 
 /// A structure that contains the details of a mapping relationship, which can be either to a framework or to a common control.
-pub type Mapping = | Mapping_Framework(v: FrameworkMappingDetails) | Mapping_CommonControl(v: CommonControlMappingDetails) | Mapping_RelatedControl(v: RelatedControlMappingDetails) | Mapping_Unknown(name: String)
+type Mapping = | Mapping_Framework(v: FrameworkMappingDetails) | Mapping_CommonControl(v: CommonControlMappingDetails) | Mapping_RelatedControl(v: RelatedControlMappingDetails) | Mapping_Unknown(name: String)
 
 /// A structure that contains information about a control mapping, including the control ARN, mapping type, and mapping details.
-pub type ControlMapping = { control_arn: String, mapping_type: String, mapping: Mapping }
+type ControlMapping = { control_arn: String, mapping_type: String, mapping: Mapping }
 
-pub type ListControlMappingsResponse = { control_mappings: List[ControlMapping], next_token: Option[String] }
+type ListControlMappingsResponse = { control_mappings: List[ControlMapping], next_token: Option[String] }
 
 /// A structure that defines filtering criteria for control implementations.
-pub type ImplementationFilter = { types: Option[List[String]], identifiers: Option[List[String]] }
+type ImplementationFilter = { types: Option[List[String]], identifiers: Option[List[String]] }
 
 /// A structure that defines filtering criteria for the ListControls operation.
-pub type ControlFilter = { implementations: Option[ImplementationFilter], governed_providers: Option[List[String]] }
+type ControlFilter = { implementations: Option[ImplementationFilter], governed_providers: Option[List[String]] }
 
-pub type ListControlsRequest = { next_token: Option[String], max_results: Option[i32], filter: Option[ControlFilter] }
+type ListControlsRequest = { next_token: Option[String], max_results: Option[i32], filter: Option[ControlFilter] }
 
 /// A summary of how the control is implemented, including the Amazon Web Services service that enforces the control and its service-specific identifier.
-pub type ImplementationSummary = { type_: String, identifier: Option[String] }
+type ImplementationSummary = { type_: String, identifier: Option[String] }
 
 /// Overview of information about a control.
-pub type ControlSummary = { arn: String, aliases: Option[List[String]], name: String, description: String, behavior: Option[String], severity: Option[String], parameter_requirement_summary: Option[String], implementation: Option[ImplementationSummary], create_time: Option[time.Timestamp], governed_resources: Option[List[String]], governed_providers: Option[List[String]] }
+type ControlSummary = { arn: String, aliases: Option[List[String]], name: String, description: String, behavior: Option[String], severity: Option[String], parameter_requirement_summary: Option[String], implementation: Option[ImplementationSummary], create_time: Option[time.Timestamp], governed_resources: Option[List[String]], governed_providers: Option[List[String]] }
 
-pub type ListControlsResponse = { controls: List[ControlSummary], next_token: Option[String] }
+type ListControlsResponse = { controls: List[ControlSummary], next_token: Option[String] }
 
-pub type ListDomainsRequest = { max_results: Option[i32], next_token: Option[String] }
+type ListDomainsRequest = { max_results: Option[i32], next_token: Option[String] }
 
 /// A summary of metadata for a domain.
-pub type DomainSummary = { arn: String, name: String, description: String, create_time: time.Timestamp, last_update_time: time.Timestamp }
+type DomainSummary = { arn: String, name: String, description: String, create_time: time.Timestamp, last_update_time: time.Timestamp }
 
-pub type ListDomainsResponse = { domains: List[DomainSummary], next_token: Option[String] }
+type ListDomainsResponse = { domains: List[DomainSummary], next_token: Option[String] }
 
 /// The domain resource that's being used as a filter.
-pub type DomainResourceFilter = { arn: Option[String] }
+type DomainResourceFilter = { arn: Option[String] }
 
 /// An optional filter that narrows the list of objectives to a specific domain.
-pub type ObjectiveFilter = { domains: Option[List[DomainResourceFilter]] }
+type ObjectiveFilter = { domains: Option[List[DomainResourceFilter]] }
 
-pub type ListObjectivesRequest = { max_results: Option[i32], next_token: Option[String], objective_filter: Option[ObjectiveFilter] }
+type ListObjectivesRequest = { max_results: Option[i32], next_token: Option[String], objective_filter: Option[ObjectiveFilter] }
 
 /// A summary of metadata for an objective.
-pub type ObjectiveSummary = { arn: String, name: String, description: String, domain: AssociatedDomainSummary, create_time: time.Timestamp, last_update_time: time.Timestamp }
+type ObjectiveSummary = { arn: String, name: String, description: String, domain: AssociatedDomainSummary, create_time: time.Timestamp, last_update_time: time.Timestamp }
 
-pub type ListObjectivesResponse = { objectives: List[ObjectiveSummary], next_token: Option[String] }
+type ListObjectivesResponse = { objectives: List[ObjectiveSummary], next_token: Option[String] }
 
 /// A GetControlRequest with its required members, the others unset.
-pub fn new_get_control_request(control_arn: String) -> GetControlRequest { GetControlRequest(control_arn) }
+fn new_get_control_request(control_arn: String) -> GetControlRequest { GetControlRequest(control_arn) }
 
-fn zero_GetControlRequest() -> GetControlRequest { GetControlRequest(String.from("")) }
+private fn zero_GetControlRequest() -> GetControlRequest { GetControlRequest(String.from("")) }
 
 /// A RegionConfiguration with its required members, the others unset.
-pub fn new_region_configuration(scope: String) -> RegionConfiguration { RegionConfiguration(scope, None) }
+fn new_region_configuration(scope: String) -> RegionConfiguration { RegionConfiguration(scope, None) }
 
-fn zero_RegionConfiguration() -> RegionConfiguration { RegionConfiguration(String.from(""), None) }
+private fn zero_RegionConfiguration() -> RegionConfiguration { RegionConfiguration(String.from(""), None) }
 
 /// A ImplementationDetails with its required members, the others unset.
-pub fn new_implementation_details(type_: String) -> ImplementationDetails { ImplementationDetails(type_, None) }
+fn new_implementation_details(type_: String) -> ImplementationDetails { ImplementationDetails(type_, None) }
 
-fn zero_ImplementationDetails() -> ImplementationDetails { ImplementationDetails(String.from(""), None) }
+private fn zero_ImplementationDetails() -> ImplementationDetails { ImplementationDetails(String.from(""), None) }
 
 /// A ControlParameter with its required members, the others unset.
-pub fn new_control_parameter(name: String) -> ControlParameter { ControlParameter(name, None) }
+fn new_control_parameter(name: String) -> ControlParameter { ControlParameter(name, None) }
 
-fn zero_ControlParameter() -> ControlParameter { ControlParameter(String.from(""), None) }
+private fn zero_ControlParameter() -> ControlParameter { ControlParameter(String.from(""), None) }
 
 /// A GetControlResponse with its required members, the others unset.
-pub fn new_get_control_response(arn: String, name: String, description: String, behavior: String, region_configuration: RegionConfiguration) -> GetControlResponse { GetControlResponse(arn, None, name, description, behavior, None, region_configuration, None, None, None, None, None, None) }
+fn new_get_control_response(arn: String, name: String, description: String, behavior: String, region_configuration: RegionConfiguration) -> GetControlResponse { GetControlResponse(arn, None, name, description, behavior, None, region_configuration, None, None, None, None, None, None) }
 
-fn zero_GetControlResponse() -> GetControlResponse { GetControlResponse(String.from(""), None, String.from(""), String.from(""), String.from(""), None, zero_RegionConfiguration(), None, None, None, None, None, None) }
+private fn zero_GetControlResponse() -> GetControlResponse { GetControlResponse(String.from(""), None, String.from(""), String.from(""), String.from(""), None, zero_RegionConfiguration(), None, None, None, None, None, None) }
 
 /// A ObjectiveResourceFilter with its required members, the others unset.
-pub fn new_objective_resource_filter() -> ObjectiveResourceFilter { ObjectiveResourceFilter(None) }
+fn new_objective_resource_filter() -> ObjectiveResourceFilter { ObjectiveResourceFilter(None) }
 
-fn zero_ObjectiveResourceFilter() -> ObjectiveResourceFilter { ObjectiveResourceFilter(None) }
+private fn zero_ObjectiveResourceFilter() -> ObjectiveResourceFilter { ObjectiveResourceFilter(None) }
 
 /// A CommonControlFilter with its required members, the others unset.
-pub fn new_common_control_filter() -> CommonControlFilter { CommonControlFilter(None) }
+fn new_common_control_filter() -> CommonControlFilter { CommonControlFilter(None) }
 
-fn zero_CommonControlFilter() -> CommonControlFilter { CommonControlFilter(None) }
+private fn zero_CommonControlFilter() -> CommonControlFilter { CommonControlFilter(None) }
 
 /// A ListCommonControlsRequest with its required members, the others unset.
-pub fn new_list_common_controls_request() -> ListCommonControlsRequest { ListCommonControlsRequest(None, None, None) }
+fn new_list_common_controls_request() -> ListCommonControlsRequest { ListCommonControlsRequest(None, None, None) }
 
-fn zero_ListCommonControlsRequest() -> ListCommonControlsRequest { ListCommonControlsRequest(None, None, None) }
+private fn zero_ListCommonControlsRequest() -> ListCommonControlsRequest { ListCommonControlsRequest(None, None, None) }
 
 /// A AssociatedDomainSummary with its required members, the others unset.
-pub fn new_associated_domain_summary() -> AssociatedDomainSummary { AssociatedDomainSummary(None, None) }
+fn new_associated_domain_summary() -> AssociatedDomainSummary { AssociatedDomainSummary(None, None) }
 
-fn zero_AssociatedDomainSummary() -> AssociatedDomainSummary { AssociatedDomainSummary(None, None) }
+private fn zero_AssociatedDomainSummary() -> AssociatedDomainSummary { AssociatedDomainSummary(None, None) }
 
 /// A AssociatedObjectiveSummary with its required members, the others unset.
-pub fn new_associated_objective_summary() -> AssociatedObjectiveSummary { AssociatedObjectiveSummary(None, None) }
+fn new_associated_objective_summary() -> AssociatedObjectiveSummary { AssociatedObjectiveSummary(None, None) }
 
-fn zero_AssociatedObjectiveSummary() -> AssociatedObjectiveSummary { AssociatedObjectiveSummary(None, None) }
+private fn zero_AssociatedObjectiveSummary() -> AssociatedObjectiveSummary { AssociatedObjectiveSummary(None, None) }
 
 /// A CommonControlSummary with its required members, the others unset.
-pub fn new_common_control_summary(arn: String, name: String, description: String, domain: AssociatedDomainSummary, objective: AssociatedObjectiveSummary, create_time: time.Timestamp, last_update_time: time.Timestamp) -> CommonControlSummary { CommonControlSummary(arn, name, description, domain, objective, create_time, last_update_time) }
+fn new_common_control_summary(arn: String, name: String, description: String, domain: AssociatedDomainSummary, objective: AssociatedObjectiveSummary, create_time: time.Timestamp, last_update_time: time.Timestamp) -> CommonControlSummary { CommonControlSummary(arn, name, description, domain, objective, create_time, last_update_time) }
 
-fn zero_CommonControlSummary() -> CommonControlSummary { CommonControlSummary(String.from(""), String.from(""), String.from(""), zero_AssociatedDomainSummary(), zero_AssociatedObjectiveSummary(), time.unix(0), time.unix(0)) }
+private fn zero_CommonControlSummary() -> CommonControlSummary { CommonControlSummary(String.from(""), String.from(""), String.from(""), zero_AssociatedDomainSummary(), zero_AssociatedObjectiveSummary(), time.unix(0), time.unix(0)) }
 
 /// A ListCommonControlsResponse with its required members, the others unset.
-pub fn new_list_common_controls_response() -> ListCommonControlsResponse { ListCommonControlsResponse(List.new(), None) }
+fn new_list_common_controls_response() -> ListCommonControlsResponse { ListCommonControlsResponse(List.new(), None) }
 
-fn zero_ListCommonControlsResponse() -> ListCommonControlsResponse { ListCommonControlsResponse(List.new(), None) }
+private fn zero_ListCommonControlsResponse() -> ListCommonControlsResponse { ListCommonControlsResponse(List.new(), None) }
 
 /// A ControlMappingFilter with its required members, the others unset.
-pub fn new_control_mapping_filter() -> ControlMappingFilter { ControlMappingFilter(None, None, None) }
+fn new_control_mapping_filter() -> ControlMappingFilter { ControlMappingFilter(None, None, None) }
 
-fn zero_ControlMappingFilter() -> ControlMappingFilter { ControlMappingFilter(None, None, None) }
+private fn zero_ControlMappingFilter() -> ControlMappingFilter { ControlMappingFilter(None, None, None) }
 
 /// A ListControlMappingsRequest with its required members, the others unset.
-pub fn new_list_control_mappings_request() -> ListControlMappingsRequest { ListControlMappingsRequest(None, None, None) }
+fn new_list_control_mappings_request() -> ListControlMappingsRequest { ListControlMappingsRequest(None, None, None) }
 
-fn zero_ListControlMappingsRequest() -> ListControlMappingsRequest { ListControlMappingsRequest(None, None, None) }
+private fn zero_ListControlMappingsRequest() -> ListControlMappingsRequest { ListControlMappingsRequest(None, None, None) }
 
 /// A FrameworkMappingDetails with its required members, the others unset.
-pub fn new_framework_mapping_details(name: String, item: String) -> FrameworkMappingDetails { FrameworkMappingDetails(name, item) }
+fn new_framework_mapping_details(name: String, item: String) -> FrameworkMappingDetails { FrameworkMappingDetails(name, item) }
 
-fn zero_FrameworkMappingDetails() -> FrameworkMappingDetails { FrameworkMappingDetails(String.from(""), String.from("")) }
+private fn zero_FrameworkMappingDetails() -> FrameworkMappingDetails { FrameworkMappingDetails(String.from(""), String.from("")) }
 
 /// A CommonControlMappingDetails with its required members, the others unset.
-pub fn new_common_control_mapping_details(common_control_arn: String) -> CommonControlMappingDetails { CommonControlMappingDetails(common_control_arn) }
+fn new_common_control_mapping_details(common_control_arn: String) -> CommonControlMappingDetails { CommonControlMappingDetails(common_control_arn) }
 
-fn zero_CommonControlMappingDetails() -> CommonControlMappingDetails { CommonControlMappingDetails(String.from("")) }
+private fn zero_CommonControlMappingDetails() -> CommonControlMappingDetails { CommonControlMappingDetails(String.from("")) }
 
 /// A RelatedControlMappingDetails with its required members, the others unset.
-pub fn new_related_control_mapping_details(relation_type: String) -> RelatedControlMappingDetails { RelatedControlMappingDetails(None, relation_type) }
+fn new_related_control_mapping_details(relation_type: String) -> RelatedControlMappingDetails { RelatedControlMappingDetails(None, relation_type) }
 
-fn zero_RelatedControlMappingDetails() -> RelatedControlMappingDetails { RelatedControlMappingDetails(None, String.from("")) }
+private fn zero_RelatedControlMappingDetails() -> RelatedControlMappingDetails { RelatedControlMappingDetails(None, String.from("")) }
 
 /// A ControlMapping with its required members, the others unset.
-pub fn new_control_mapping(control_arn: String, mapping_type: String, mapping: Mapping) -> ControlMapping { ControlMapping(control_arn, mapping_type, mapping) }
+fn new_control_mapping(control_arn: String, mapping_type: String, mapping: Mapping) -> ControlMapping { ControlMapping(control_arn, mapping_type, mapping) }
 
-fn zero_ControlMapping() -> ControlMapping { ControlMapping(String.from(""), String.from(""), Mapping_Unknown(String.from(""))) }
+private fn zero_ControlMapping() -> ControlMapping { ControlMapping(String.from(""), String.from(""), Mapping_Unknown(String.from(""))) }
 
 /// A ListControlMappingsResponse with its required members, the others unset.
-pub fn new_list_control_mappings_response() -> ListControlMappingsResponse { ListControlMappingsResponse(List.new(), None) }
+fn new_list_control_mappings_response() -> ListControlMappingsResponse { ListControlMappingsResponse(List.new(), None) }
 
-fn zero_ListControlMappingsResponse() -> ListControlMappingsResponse { ListControlMappingsResponse(List.new(), None) }
+private fn zero_ListControlMappingsResponse() -> ListControlMappingsResponse { ListControlMappingsResponse(List.new(), None) }
 
 /// A ImplementationFilter with its required members, the others unset.
-pub fn new_implementation_filter() -> ImplementationFilter { ImplementationFilter(None, None) }
+fn new_implementation_filter() -> ImplementationFilter { ImplementationFilter(None, None) }
 
-fn zero_ImplementationFilter() -> ImplementationFilter { ImplementationFilter(None, None) }
+private fn zero_ImplementationFilter() -> ImplementationFilter { ImplementationFilter(None, None) }
 
 /// A ControlFilter with its required members, the others unset.
-pub fn new_control_filter() -> ControlFilter { ControlFilter(None, None) }
+fn new_control_filter() -> ControlFilter { ControlFilter(None, None) }
 
-fn zero_ControlFilter() -> ControlFilter { ControlFilter(None, None) }
+private fn zero_ControlFilter() -> ControlFilter { ControlFilter(None, None) }
 
 /// A ListControlsRequest with its required members, the others unset.
-pub fn new_list_controls_request() -> ListControlsRequest { ListControlsRequest(None, None, None) }
+fn new_list_controls_request() -> ListControlsRequest { ListControlsRequest(None, None, None) }
 
-fn zero_ListControlsRequest() -> ListControlsRequest { ListControlsRequest(None, None, None) }
+private fn zero_ListControlsRequest() -> ListControlsRequest { ListControlsRequest(None, None, None) }
 
 /// A ImplementationSummary with its required members, the others unset.
-pub fn new_implementation_summary(type_: String) -> ImplementationSummary { ImplementationSummary(type_, None) }
+fn new_implementation_summary(type_: String) -> ImplementationSummary { ImplementationSummary(type_, None) }
 
-fn zero_ImplementationSummary() -> ImplementationSummary { ImplementationSummary(String.from(""), None) }
+private fn zero_ImplementationSummary() -> ImplementationSummary { ImplementationSummary(String.from(""), None) }
 
 /// A ControlSummary with its required members, the others unset.
-pub fn new_control_summary(arn: String, name: String, description: String) -> ControlSummary { ControlSummary(arn, None, name, description, None, None, None, None, None, None, None) }
+fn new_control_summary(arn: String, name: String, description: String) -> ControlSummary { ControlSummary(arn, None, name, description, None, None, None, None, None, None, None) }
 
-fn zero_ControlSummary() -> ControlSummary { ControlSummary(String.from(""), None, String.from(""), String.from(""), None, None, None, None, None, None, None) }
+private fn zero_ControlSummary() -> ControlSummary { ControlSummary(String.from(""), None, String.from(""), String.from(""), None, None, None, None, None, None, None) }
 
 /// A ListControlsResponse with its required members, the others unset.
-pub fn new_list_controls_response() -> ListControlsResponse { ListControlsResponse(List.new(), None) }
+fn new_list_controls_response() -> ListControlsResponse { ListControlsResponse(List.new(), None) }
 
-fn zero_ListControlsResponse() -> ListControlsResponse { ListControlsResponse(List.new(), None) }
+private fn zero_ListControlsResponse() -> ListControlsResponse { ListControlsResponse(List.new(), None) }
 
 /// A ListDomainsRequest with its required members, the others unset.
-pub fn new_list_domains_request() -> ListDomainsRequest { ListDomainsRequest(None, None) }
+fn new_list_domains_request() -> ListDomainsRequest { ListDomainsRequest(None, None) }
 
-fn zero_ListDomainsRequest() -> ListDomainsRequest { ListDomainsRequest(None, None) }
+private fn zero_ListDomainsRequest() -> ListDomainsRequest { ListDomainsRequest(None, None) }
 
 /// A DomainSummary with its required members, the others unset.
-pub fn new_domain_summary(arn: String, name: String, description: String, create_time: time.Timestamp, last_update_time: time.Timestamp) -> DomainSummary { DomainSummary(arn, name, description, create_time, last_update_time) }
+fn new_domain_summary(arn: String, name: String, description: String, create_time: time.Timestamp, last_update_time: time.Timestamp) -> DomainSummary { DomainSummary(arn, name, description, create_time, last_update_time) }
 
-fn zero_DomainSummary() -> DomainSummary { DomainSummary(String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0)) }
+private fn zero_DomainSummary() -> DomainSummary { DomainSummary(String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0)) }
 
 /// A ListDomainsResponse with its required members, the others unset.
-pub fn new_list_domains_response() -> ListDomainsResponse { ListDomainsResponse(List.new(), None) }
+fn new_list_domains_response() -> ListDomainsResponse { ListDomainsResponse(List.new(), None) }
 
-fn zero_ListDomainsResponse() -> ListDomainsResponse { ListDomainsResponse(List.new(), None) }
+private fn zero_ListDomainsResponse() -> ListDomainsResponse { ListDomainsResponse(List.new(), None) }
 
 /// A DomainResourceFilter with its required members, the others unset.
-pub fn new_domain_resource_filter() -> DomainResourceFilter { DomainResourceFilter(None) }
+fn new_domain_resource_filter() -> DomainResourceFilter { DomainResourceFilter(None) }
 
-fn zero_DomainResourceFilter() -> DomainResourceFilter { DomainResourceFilter(None) }
+private fn zero_DomainResourceFilter() -> DomainResourceFilter { DomainResourceFilter(None) }
 
 /// A ObjectiveFilter with its required members, the others unset.
-pub fn new_objective_filter() -> ObjectiveFilter { ObjectiveFilter(None) }
+fn new_objective_filter() -> ObjectiveFilter { ObjectiveFilter(None) }
 
-fn zero_ObjectiveFilter() -> ObjectiveFilter { ObjectiveFilter(None) }
+private fn zero_ObjectiveFilter() -> ObjectiveFilter { ObjectiveFilter(None) }
 
 /// A ListObjectivesRequest with its required members, the others unset.
-pub fn new_list_objectives_request() -> ListObjectivesRequest { ListObjectivesRequest(None, None, None) }
+fn new_list_objectives_request() -> ListObjectivesRequest { ListObjectivesRequest(None, None, None) }
 
-fn zero_ListObjectivesRequest() -> ListObjectivesRequest { ListObjectivesRequest(None, None, None) }
+private fn zero_ListObjectivesRequest() -> ListObjectivesRequest { ListObjectivesRequest(None, None, None) }
 
 /// A ObjectiveSummary with its required members, the others unset.
-pub fn new_objective_summary(arn: String, name: String, description: String, domain: AssociatedDomainSummary, create_time: time.Timestamp, last_update_time: time.Timestamp) -> ObjectiveSummary { ObjectiveSummary(arn, name, description, domain, create_time, last_update_time) }
+fn new_objective_summary(arn: String, name: String, description: String, domain: AssociatedDomainSummary, create_time: time.Timestamp, last_update_time: time.Timestamp) -> ObjectiveSummary { ObjectiveSummary(arn, name, description, domain, create_time, last_update_time) }
 
-fn zero_ObjectiveSummary() -> ObjectiveSummary { ObjectiveSummary(String.from(""), String.from(""), String.from(""), zero_AssociatedDomainSummary(), time.unix(0), time.unix(0)) }
+private fn zero_ObjectiveSummary() -> ObjectiveSummary { ObjectiveSummary(String.from(""), String.from(""), String.from(""), zero_AssociatedDomainSummary(), time.unix(0), time.unix(0)) }
 
 /// A ListObjectivesResponse with its required members, the others unset.
-pub fn new_list_objectives_response() -> ListObjectivesResponse { ListObjectivesResponse(List.new(), None) }
+fn new_list_objectives_response() -> ListObjectivesResponse { ListObjectivesResponse(List.new(), None) }
 
-fn zero_ListObjectivesResponse() -> ListObjectivesResponse { ListObjectivesResponse(List.new(), None) }
+private fn zero_ListObjectivesResponse() -> ListObjectivesResponse { ListObjectivesResponse(List.new(), None) }
 
-fn js_GetControlRequest(inout w: json.Writer, v: GetControlRequest) {
+private fn js_GetControlRequest(inout w: json.Writer, v: GetControlRequest) {
     w.begin_object()
     w.key(sys.lit("ControlArn"))
     w.string(v.control_arn.bytes())
     w.end_object()
 }
 
-fn jd_CControlAliases(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CControlAliases(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -294,7 +294,7 @@ fn jd_CControlAliases(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CDeployableRegions(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CDeployableRegions(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -303,28 +303,28 @@ fn jd_CDeployableRegions(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_RegionConfiguration(d: json.Doc, id: u32) -> RegionConfiguration {
+private fn jd_RegionConfiguration(d: json.Doc, id: u32) -> RegionConfiguration {
     RegionConfiguration(
         match codec.member(d, id, "Scope") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "DeployableRegions") { Some(n) => Some(jd_CDeployableRegions(d, n)), None => None }
     )
 }
 
-fn jd_ImplementationDetails(d: json.Doc, id: u32) -> ImplementationDetails {
+private fn jd_ImplementationDetails(d: json.Doc, id: u32) -> ImplementationDetails {
     ImplementationDetails(
         match codec.member(d, id, "Type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ControlParameter(d: json.Doc, id: u32) -> ControlParameter {
+private fn jd_ControlParameter(d: json.Doc, id: u32) -> ControlParameter {
     ControlParameter(
         match codec.member(d, id, "Name") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Requirement") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CControlParameters(d: json.Doc, id: u32) -> List[ControlParameter] {
+private fn jd_CControlParameters(d: json.Doc, id: u32) -> List[ControlParameter] {
     let mut out: List[ControlParameter] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -333,7 +333,7 @@ fn jd_CControlParameters(d: json.Doc, id: u32) -> List[ControlParameter] {
     out
 }
 
-fn jd_CGovernedResources(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CGovernedResources(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -342,7 +342,7 @@ fn jd_CGovernedResources(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CGovernedProviders(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CGovernedProviders(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -351,7 +351,7 @@ fn jd_CGovernedProviders(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_GetControlResponse(d: json.Doc, id: u32) -> GetControlResponse {
+private fn jd_GetControlResponse(d: json.Doc, id: u32) -> GetControlResponse {
     GetControlResponse(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Aliases") { Some(n) => Some(jd_CControlAliases(d, n)), None => None },
@@ -369,7 +369,7 @@ fn jd_GetControlResponse(d: json.Doc, id: u32) -> GetControlResponse {
     )
 }
 
-fn js_ObjectiveResourceFilter(inout w: json.Writer, v: ObjectiveResourceFilter) {
+private fn js_ObjectiveResourceFilter(inout w: json.Writer, v: ObjectiveResourceFilter) {
     w.begin_object()
     match v.arn {
         Some(x) => {
@@ -381,7 +381,7 @@ fn js_ObjectiveResourceFilter(inout w: json.Writer, v: ObjectiveResourceFilter) 
     w.end_object()
 }
 
-fn js_CObjectiveResourceFilterList(inout w: json.Writer, v: List[ObjectiveResourceFilter]) {
+private fn js_CObjectiveResourceFilterList(inout w: json.Writer, v: List[ObjectiveResourceFilter]) {
     w.begin_array()
     for x in v {
         js_ObjectiveResourceFilter(inout w, x)
@@ -389,7 +389,7 @@ fn js_CObjectiveResourceFilterList(inout w: json.Writer, v: List[ObjectiveResour
     w.end_array()
 }
 
-fn js_CommonControlFilter(inout w: json.Writer, v: CommonControlFilter) {
+private fn js_CommonControlFilter(inout w: json.Writer, v: CommonControlFilter) {
     w.begin_object()
     match v.objectives {
         Some(x) => {
@@ -401,7 +401,7 @@ fn js_CommonControlFilter(inout w: json.Writer, v: CommonControlFilter) {
     w.end_object()
 }
 
-fn js_ListCommonControlsRequest(inout w: json.Writer, v: ListCommonControlsRequest) {
+private fn js_ListCommonControlsRequest(inout w: json.Writer, v: ListCommonControlsRequest) {
     w.begin_object()
     match v.common_control_filter {
         Some(x) => {
@@ -413,21 +413,21 @@ fn js_ListCommonControlsRequest(inout w: json.Writer, v: ListCommonControlsReque
     w.end_object()
 }
 
-fn jd_AssociatedDomainSummary(d: json.Doc, id: u32) -> AssociatedDomainSummary {
+private fn jd_AssociatedDomainSummary(d: json.Doc, id: u32) -> AssociatedDomainSummary {
     AssociatedDomainSummary(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_AssociatedObjectiveSummary(d: json.Doc, id: u32) -> AssociatedObjectiveSummary {
+private fn jd_AssociatedObjectiveSummary(d: json.Doc, id: u32) -> AssociatedObjectiveSummary {
     AssociatedObjectiveSummary(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CommonControlSummary(d: json.Doc, id: u32) -> CommonControlSummary {
+private fn jd_CommonControlSummary(d: json.Doc, id: u32) -> CommonControlSummary {
     CommonControlSummary(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -439,7 +439,7 @@ fn jd_CommonControlSummary(d: json.Doc, id: u32) -> CommonControlSummary {
     )
 }
 
-fn jd_CCommonControlSummaryList(d: json.Doc, id: u32) -> List[CommonControlSummary] {
+private fn jd_CCommonControlSummaryList(d: json.Doc, id: u32) -> List[CommonControlSummary] {
     let mut out: List[CommonControlSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -448,14 +448,14 @@ fn jd_CCommonControlSummaryList(d: json.Doc, id: u32) -> List[CommonControlSumma
     out
 }
 
-fn jd_ListCommonControlsResponse(d: json.Doc, id: u32) -> ListCommonControlsResponse {
+private fn jd_ListCommonControlsResponse(d: json.Doc, id: u32) -> ListCommonControlsResponse {
     ListCommonControlsResponse(
         match codec.member(d, id, "CommonControls") { Some(n) => jd_CCommonControlSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CControlArnFilterList(inout w: json.Writer, v: List[String]) {
+private fn js_CControlArnFilterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -463,7 +463,7 @@ fn js_CControlArnFilterList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CCommonControlArnFilterList(inout w: json.Writer, v: List[String]) {
+private fn js_CCommonControlArnFilterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -471,7 +471,7 @@ fn js_CCommonControlArnFilterList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CMappingTypeFilterList(inout w: json.Writer, v: List[String]) {
+private fn js_CMappingTypeFilterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -479,7 +479,7 @@ fn js_CMappingTypeFilterList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ControlMappingFilter(inout w: json.Writer, v: ControlMappingFilter) {
+private fn js_ControlMappingFilter(inout w: json.Writer, v: ControlMappingFilter) {
     w.begin_object()
     match v.control_arns {
         Some(x) => {
@@ -505,7 +505,7 @@ fn js_ControlMappingFilter(inout w: json.Writer, v: ControlMappingFilter) {
     w.end_object()
 }
 
-fn js_ListControlMappingsRequest(inout w: json.Writer, v: ListControlMappingsRequest) {
+private fn js_ListControlMappingsRequest(inout w: json.Writer, v: ListControlMappingsRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -517,27 +517,27 @@ fn js_ListControlMappingsRequest(inout w: json.Writer, v: ListControlMappingsReq
     w.end_object()
 }
 
-fn jd_FrameworkMappingDetails(d: json.Doc, id: u32) -> FrameworkMappingDetails {
+private fn jd_FrameworkMappingDetails(d: json.Doc, id: u32) -> FrameworkMappingDetails {
     FrameworkMappingDetails(
         match codec.member(d, id, "Name") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Item") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CommonControlMappingDetails(d: json.Doc, id: u32) -> CommonControlMappingDetails {
+private fn jd_CommonControlMappingDetails(d: json.Doc, id: u32) -> CommonControlMappingDetails {
     CommonControlMappingDetails(
         match codec.member(d, id, "CommonControlArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_RelatedControlMappingDetails(d: json.Doc, id: u32) -> RelatedControlMappingDetails {
+private fn jd_RelatedControlMappingDetails(d: json.Doc, id: u32) -> RelatedControlMappingDetails {
     RelatedControlMappingDetails(
         match codec.member(d, id, "ControlArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "RelationType") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_Mapping(d: json.Doc, id: u32) -> Mapping {
+private fn jd_Mapping(d: json.Doc, id: u32) -> Mapping {
     match codec.member(d, id, "Framework") {
         Some(n) => return Mapping_Framework(jd_FrameworkMappingDetails(d, n))
         None => {}
@@ -559,7 +559,7 @@ fn jd_Mapping(d: json.Doc, id: u32) -> Mapping {
     Mapping_Unknown(String.from(""))
 }
 
-fn jd_ControlMapping(d: json.Doc, id: u32) -> ControlMapping {
+private fn jd_ControlMapping(d: json.Doc, id: u32) -> ControlMapping {
     ControlMapping(
         match codec.member(d, id, "ControlArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MappingType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -567,7 +567,7 @@ fn jd_ControlMapping(d: json.Doc, id: u32) -> ControlMapping {
     )
 }
 
-fn jd_CControlMappings(d: json.Doc, id: u32) -> List[ControlMapping] {
+private fn jd_CControlMappings(d: json.Doc, id: u32) -> List[ControlMapping] {
     let mut out: List[ControlMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -576,14 +576,14 @@ fn jd_CControlMappings(d: json.Doc, id: u32) -> List[ControlMapping] {
     out
 }
 
-fn jd_ListControlMappingsResponse(d: json.Doc, id: u32) -> ListControlMappingsResponse {
+private fn jd_ListControlMappingsResponse(d: json.Doc, id: u32) -> ListControlMappingsResponse {
     ListControlMappingsResponse(
         match codec.member(d, id, "ControlMappings") { Some(n) => jd_CControlMappings(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CImplementationTypeFilterList(inout w: json.Writer, v: List[String]) {
+private fn js_CImplementationTypeFilterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -591,7 +591,7 @@ fn js_CImplementationTypeFilterList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CImplementationIdentifierFilterList(inout w: json.Writer, v: List[String]) {
+private fn js_CImplementationIdentifierFilterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -599,7 +599,7 @@ fn js_CImplementationIdentifierFilterList(inout w: json.Writer, v: List[String])
     w.end_array()
 }
 
-fn js_ImplementationFilter(inout w: json.Writer, v: ImplementationFilter) {
+private fn js_ImplementationFilter(inout w: json.Writer, v: ImplementationFilter) {
     w.begin_object()
     match v.types {
         Some(x) => {
@@ -618,7 +618,7 @@ fn js_ImplementationFilter(inout w: json.Writer, v: ImplementationFilter) {
     w.end_object()
 }
 
-fn js_CGovernedProviderFilterList(inout w: json.Writer, v: List[String]) {
+private fn js_CGovernedProviderFilterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -626,7 +626,7 @@ fn js_CGovernedProviderFilterList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ControlFilter(inout w: json.Writer, v: ControlFilter) {
+private fn js_ControlFilter(inout w: json.Writer, v: ControlFilter) {
     w.begin_object()
     match v.implementations {
         Some(x) => {
@@ -645,7 +645,7 @@ fn js_ControlFilter(inout w: json.Writer, v: ControlFilter) {
     w.end_object()
 }
 
-fn js_ListControlsRequest(inout w: json.Writer, v: ListControlsRequest) {
+private fn js_ListControlsRequest(inout w: json.Writer, v: ListControlsRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -657,14 +657,14 @@ fn js_ListControlsRequest(inout w: json.Writer, v: ListControlsRequest) {
     w.end_object()
 }
 
-fn jd_ImplementationSummary(d: json.Doc, id: u32) -> ImplementationSummary {
+private fn jd_ImplementationSummary(d: json.Doc, id: u32) -> ImplementationSummary {
     ImplementationSummary(
         match codec.member(d, id, "Type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ControlSummary(d: json.Doc, id: u32) -> ControlSummary {
+private fn jd_ControlSummary(d: json.Doc, id: u32) -> ControlSummary {
     ControlSummary(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Aliases") { Some(n) => Some(jd_CControlAliases(d, n)), None => None },
@@ -680,7 +680,7 @@ fn jd_ControlSummary(d: json.Doc, id: u32) -> ControlSummary {
     )
 }
 
-fn jd_CControls(d: json.Doc, id: u32) -> List[ControlSummary] {
+private fn jd_CControls(d: json.Doc, id: u32) -> List[ControlSummary] {
     let mut out: List[ControlSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -689,19 +689,19 @@ fn jd_CControls(d: json.Doc, id: u32) -> List[ControlSummary] {
     out
 }
 
-fn jd_ListControlsResponse(d: json.Doc, id: u32) -> ListControlsResponse {
+private fn jd_ListControlsResponse(d: json.Doc, id: u32) -> ListControlsResponse {
     ListControlsResponse(
         match codec.member(d, id, "Controls") { Some(n) => jd_CControls(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListDomainsRequest(inout w: json.Writer, v: ListDomainsRequest) {
+private fn js_ListDomainsRequest(inout w: json.Writer, v: ListDomainsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DomainSummary(d: json.Doc, id: u32) -> DomainSummary {
+private fn jd_DomainSummary(d: json.Doc, id: u32) -> DomainSummary {
     DomainSummary(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -711,7 +711,7 @@ fn jd_DomainSummary(d: json.Doc, id: u32) -> DomainSummary {
     )
 }
 
-fn jd_CDomainSummaryList(d: json.Doc, id: u32) -> List[DomainSummary] {
+private fn jd_CDomainSummaryList(d: json.Doc, id: u32) -> List[DomainSummary] {
     let mut out: List[DomainSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -720,14 +720,14 @@ fn jd_CDomainSummaryList(d: json.Doc, id: u32) -> List[DomainSummary] {
     out
 }
 
-fn jd_ListDomainsResponse(d: json.Doc, id: u32) -> ListDomainsResponse {
+private fn jd_ListDomainsResponse(d: json.Doc, id: u32) -> ListDomainsResponse {
     ListDomainsResponse(
         match codec.member(d, id, "Domains") { Some(n) => jd_CDomainSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DomainResourceFilter(inout w: json.Writer, v: DomainResourceFilter) {
+private fn js_DomainResourceFilter(inout w: json.Writer, v: DomainResourceFilter) {
     w.begin_object()
     match v.arn {
         Some(x) => {
@@ -739,7 +739,7 @@ fn js_DomainResourceFilter(inout w: json.Writer, v: DomainResourceFilter) {
     w.end_object()
 }
 
-fn js_CDomainResourceFilterList(inout w: json.Writer, v: List[DomainResourceFilter]) {
+private fn js_CDomainResourceFilterList(inout w: json.Writer, v: List[DomainResourceFilter]) {
     w.begin_array()
     for x in v {
         js_DomainResourceFilter(inout w, x)
@@ -747,7 +747,7 @@ fn js_CDomainResourceFilterList(inout w: json.Writer, v: List[DomainResourceFilt
     w.end_array()
 }
 
-fn js_ObjectiveFilter(inout w: json.Writer, v: ObjectiveFilter) {
+private fn js_ObjectiveFilter(inout w: json.Writer, v: ObjectiveFilter) {
     w.begin_object()
     match v.domains {
         Some(x) => {
@@ -759,7 +759,7 @@ fn js_ObjectiveFilter(inout w: json.Writer, v: ObjectiveFilter) {
     w.end_object()
 }
 
-fn js_ListObjectivesRequest(inout w: json.Writer, v: ListObjectivesRequest) {
+private fn js_ListObjectivesRequest(inout w: json.Writer, v: ListObjectivesRequest) {
     w.begin_object()
     match v.objective_filter {
         Some(x) => {
@@ -771,7 +771,7 @@ fn js_ListObjectivesRequest(inout w: json.Writer, v: ListObjectivesRequest) {
     w.end_object()
 }
 
-fn jd_ObjectiveSummary(d: json.Doc, id: u32) -> ObjectiveSummary {
+private fn jd_ObjectiveSummary(d: json.Doc, id: u32) -> ObjectiveSummary {
     ObjectiveSummary(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -782,7 +782,7 @@ fn jd_ObjectiveSummary(d: json.Doc, id: u32) -> ObjectiveSummary {
     )
 }
 
-fn jd_CObjectiveSummaryList(d: json.Doc, id: u32) -> List[ObjectiveSummary] {
+private fn jd_CObjectiveSummaryList(d: json.Doc, id: u32) -> List[ObjectiveSummary] {
     let mut out: List[ObjectiveSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -791,7 +791,7 @@ fn jd_CObjectiveSummaryList(d: json.Doc, id: u32) -> List[ObjectiveSummary] {
     out
 }
 
-fn jd_ListObjectivesResponse(d: json.Doc, id: u32) -> ListObjectivesResponse {
+private fn jd_ListObjectivesResponse(d: json.Doc, id: u32) -> ListObjectivesResponse {
     ListObjectivesResponse(
         match codec.member(d, id, "Objectives") { Some(n) => jd_CObjectiveSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
@@ -799,7 +799,7 @@ fn jd_ListObjectivesResponse(d: json.Doc, id: u32) -> ListObjectivesResponse {
 }
 
 /// Returns details about a specific control, most notably a list of Amazon Web Services Regions where this control is supported.
-pub fn get_control(c: Client, input: GetControlRequest) -> Result[GetControlResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_control(c: Client, input: GetControlRequest) -> Result[GetControlResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetControl")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -819,7 +819,7 @@ pub fn get_control(c: Client, input: GetControlRequest) -> Result[GetControlResp
 }
 
 /// Returns a paginated list of common controls from the Amazon Web Services Control Catalog.
-pub fn list_common_controls(c: Client, input: ListCommonControlsRequest) -> Result[ListCommonControlsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_common_controls(c: Client, input: ListCommonControlsRequest) -> Result[ListCommonControlsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCommonControls")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -847,7 +847,7 @@ pub fn list_common_controls(c: Client, input: ListCommonControlsRequest) -> Resu
 }
 
 /// Every page of `list_common_controls`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_common_controls_pages(c: Client, input: ListCommonControlsRequest, max_pages: usize) -> Result[List[ListCommonControlsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_common_controls_pages(c: Client, input: ListCommonControlsRequest, max_pages: usize) -> Result[List[ListCommonControlsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCommonControlsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -870,7 +870,7 @@ pub fn list_common_controls_pages(c: Client, input: ListCommonControlsRequest, m
 }
 
 /// Returns a paginated list of control mappings from the Control Catalog.
-pub fn list_control_mappings(c: Client, input: ListControlMappingsRequest) -> Result[ListControlMappingsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_control_mappings(c: Client, input: ListControlMappingsRequest) -> Result[ListControlMappingsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListControlMappings")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -898,7 +898,7 @@ pub fn list_control_mappings(c: Client, input: ListControlMappingsRequest) -> Re
 }
 
 /// Every page of `list_control_mappings`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_control_mappings_pages(c: Client, input: ListControlMappingsRequest, max_pages: usize) -> Result[List[ListControlMappingsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_control_mappings_pages(c: Client, input: ListControlMappingsRequest, max_pages: usize) -> Result[List[ListControlMappingsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListControlMappingsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -921,7 +921,7 @@ pub fn list_control_mappings_pages(c: Client, input: ListControlMappingsRequest,
 }
 
 /// Returns a paginated list of all available controls in the Control Catalog library.
-pub fn list_controls(c: Client, input: ListControlsRequest) -> Result[ListControlsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_controls(c: Client, input: ListControlsRequest) -> Result[ListControlsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListControls")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -949,7 +949,7 @@ pub fn list_controls(c: Client, input: ListControlsRequest) -> Result[ListContro
 }
 
 /// Every page of `list_controls`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_controls_pages(c: Client, input: ListControlsRequest, max_pages: usize) -> Result[List[ListControlsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_controls_pages(c: Client, input: ListControlsRequest, max_pages: usize) -> Result[List[ListControlsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListControlsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -972,7 +972,7 @@ pub fn list_controls_pages(c: Client, input: ListControlsRequest, max_pages: usi
 }
 
 /// Returns a paginated list of domains from the Control Catalog.
-pub fn list_domains(c: Client, input: ListDomainsRequest) -> Result[ListDomainsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_domains(c: Client, input: ListDomainsRequest) -> Result[ListDomainsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDomains")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -996,7 +996,7 @@ pub fn list_domains(c: Client, input: ListDomainsRequest) -> Result[ListDomainsR
 }
 
 /// Every page of `list_domains`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_domains_pages(c: Client, input: ListDomainsRequest, max_pages: usize) -> Result[List[ListDomainsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_domains_pages(c: Client, input: ListDomainsRequest, max_pages: usize) -> Result[List[ListDomainsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDomainsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1019,7 +1019,7 @@ pub fn list_domains_pages(c: Client, input: ListDomainsRequest, max_pages: usize
 }
 
 /// Returns a paginated list of objectives from the Control Catalog.
-pub fn list_objectives(c: Client, input: ListObjectivesRequest) -> Result[ListObjectivesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_objectives(c: Client, input: ListObjectivesRequest) -> Result[ListObjectivesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListObjectives")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1047,7 +1047,7 @@ pub fn list_objectives(c: Client, input: ListObjectivesRequest) -> Result[ListOb
 }
 
 /// Every page of `list_objectives`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_objectives_pages(c: Client, input: ListObjectivesRequest, max_pages: usize) -> Result[List[ListObjectivesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_objectives_pages(c: Client, input: ListObjectivesRequest, max_pages: usize) -> Result[List[ListObjectivesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListObjectivesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1069,4 +1069,4 @@ pub fn list_objectives_pages(c: Client, input: ListObjectivesRequest, max_pages:
     Ok(pages)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://controlcatalog-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://controlcatalog-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://controlcatalog.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://controlcatalog.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://controlcatalog-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://controlcatalog-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://controlcatalog.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://controlcatalog.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

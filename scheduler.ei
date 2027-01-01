@@ -15,351 +15,351 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Scheduler client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Scheduler"), String.from("scheduler"), client.RestJson1, String.from("2021-06-30"), rules, String.from("AWSChronosService"), false)))
 }
 
 /// An object that contains information about an Amazon SQS queue that EventBridge Scheduler uses as a dead-letter queue for your schedule.
-pub type DeadLetterConfig = { arn: Option[String] }
+type DeadLetterConfig = { arn: Option[String] }
 
 /// A RetryPolicy object that includes information about the retry policy settings, including the maximum age of an event, and the maximum number of times EventBridge Scheduler will try to deliver the...
-pub type RetryPolicy = { maximum_event_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32] }
+type RetryPolicy = { maximum_event_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32] }
 
 /// This structure specifies the VPC subnets and security groups for the task, and whether a public IP address is to be used.
-pub type AwsVpcConfiguration = { subnets: List[String], security_groups: Option[List[String]], assign_public_ip: Option[String] }
+type AwsVpcConfiguration = { subnets: List[String], security_groups: Option[List[String]], assign_public_ip: Option[String] }
 
 /// Specifies the network configuration for an ECS task.
-pub type NetworkConfiguration = { awsvpc_configuration: Option[AwsVpcConfiguration] }
+type NetworkConfiguration = { awsvpc_configuration: Option[AwsVpcConfiguration] }
 
 /// The details of a capacity provider strategy.
-pub type CapacityProviderStrategyItem = { capacity_provider: String, weight: i32, base: i32 }
+type CapacityProviderStrategyItem = { capacity_provider: String, weight: i32, base: i32 }
 
 /// An object representing a constraint on task placement.
-pub type PlacementConstraint = { type_: Option[String], expression: Option[String] }
+type PlacementConstraint = { type_: Option[String], expression: Option[String] }
 
 /// The task placement strategy for a task or service.
-pub type PlacementStrategy = { type_: Option[String], field: Option[String] }
+type PlacementStrategy = { type_: Option[String], field: Option[String] }
 
 /// The templated target type for the Amazon ECS RunTask API operation.
-pub type EcsParameters = { task_definition_arn: String, task_count: Option[i32], launch_type: Option[String], network_configuration: Option[NetworkConfiguration], platform_version: Option[String], group: Option[String], capacity_provider_strategy: Option[List[CapacityProviderStrategyItem]], enable_ecs_managed_tags: Option[bool], enable_execute_command: Option[bool], placement_constraints: Option[List[PlacementConstraint]], placement_strategy: Option[List[PlacementStrategy]], propagate_tags: Option[String], reference_id: Option[String], tags: Option[List[Map[String, String]]] }
+type EcsParameters = { task_definition_arn: String, task_count: Option[i32], launch_type: Option[String], network_configuration: Option[NetworkConfiguration], platform_version: Option[String], group: Option[String], capacity_provider_strategy: Option[List[CapacityProviderStrategyItem]], enable_ecs_managed_tags: Option[bool], enable_execute_command: Option[bool], placement_constraints: Option[List[PlacementConstraint]], placement_strategy: Option[List[PlacementStrategy]], propagate_tags: Option[String], reference_id: Option[String], tags: Option[List[Map[String, String]]] }
 
 /// The templated target type for the EventBridge PutEvents API operation.
-pub type EventBridgeParameters = { detail_type: String, source: String }
+type EventBridgeParameters = { detail_type: String, source: String }
 
 /// The templated target type for the EventBridge event bus v2 PutEvents API operation.
-pub type EventBridgePutEventsV2Parameters = { detail_type: String, source: String }
+type EventBridgePutEventsV2Parameters = { detail_type: String, source: String }
 
 /// The templated target type for the EventBridge event bus v2 PutRawEvents API operation.
-pub type EventBridgePutRawEventsParameters = { metadata: Option[Map[String, String]] }
+type EventBridgePutRawEventsParameters = { metadata: Option[Map[String, String]] }
 
 /// The templated target type for the Amazon Kinesis PutRecord API operation.
-pub type KinesisParameters = { partition_key: String }
+type KinesisParameters = { partition_key: String }
 
 /// The name and value pair of a parameter to use to start execution of a SageMaker Model Building Pipeline.
-pub type SageMakerPipelineParameter = { name: String, value: String }
+type SageMakerPipelineParameter = { name: String, value: String }
 
 /// The templated target type for the Amazon SageMaker StartPipelineExecution API operation.
-pub type SageMakerPipelineParameters = { pipeline_parameter_list: Option[List[SageMakerPipelineParameter]] }
+type SageMakerPipelineParameters = { pipeline_parameter_list: Option[List[SageMakerPipelineParameter]] }
 
 /// The templated target type for the Amazon SQS SendMessage API operation.
-pub type SqsParameters = { message_group_id: Option[String] }
+type SqsParameters = { message_group_id: Option[String] }
 
 /// The schedule's target.
-pub type Target = { arn: String, role_arn: String, dead_letter_config: Option[DeadLetterConfig], retry_policy: Option[RetryPolicy], input: Option[String], ecs_parameters: Option[EcsParameters], event_bridge_parameters: Option[EventBridgeParameters], event_bridge_put_events_v2_parameters: Option[EventBridgePutEventsV2Parameters], event_bridge_put_raw_events_parameters: Option[EventBridgePutRawEventsParameters], kinesis_parameters: Option[KinesisParameters], sage_maker_pipeline_parameters: Option[SageMakerPipelineParameters], sqs_parameters: Option[SqsParameters] }
+type Target = { arn: String, role_arn: String, dead_letter_config: Option[DeadLetterConfig], retry_policy: Option[RetryPolicy], input: Option[String], ecs_parameters: Option[EcsParameters], event_bridge_parameters: Option[EventBridgeParameters], event_bridge_put_events_v2_parameters: Option[EventBridgePutEventsV2Parameters], event_bridge_put_raw_events_parameters: Option[EventBridgePutRawEventsParameters], kinesis_parameters: Option[KinesisParameters], sage_maker_pipeline_parameters: Option[SageMakerPipelineParameters], sqs_parameters: Option[SqsParameters] }
 
 /// Allows you to configure a time window during which EventBridge Scheduler invokes the schedule.
-pub type FlexibleTimeWindow = { mode: String, maximum_window_in_minutes: Option[i32] }
+type FlexibleTimeWindow = { mode: String, maximum_window_in_minutes: Option[i32] }
 
-pub type CreateScheduleInput = { name: String, group_name: Option[String], schedule_expression: String, start_date: Option[time.Timestamp], end_date: Option[time.Timestamp], description: Option[String], schedule_expression_timezone: Option[String], state: Option[String], kms_key_arn: Option[String], target: Target, flexible_time_window: FlexibleTimeWindow, client_token: Option[String], action_after_completion: Option[String] }
+type CreateScheduleInput = { name: String, group_name: Option[String], schedule_expression: String, start_date: Option[time.Timestamp], end_date: Option[time.Timestamp], description: Option[String], schedule_expression_timezone: Option[String], state: Option[String], kms_key_arn: Option[String], target: Target, flexible_time_window: FlexibleTimeWindow, client_token: Option[String], action_after_completion: Option[String] }
 
-pub type CreateScheduleOutput = { schedule_arn: String }
+type CreateScheduleOutput = { schedule_arn: String }
 
 /// Tag to associate with a schedule group.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
-pub type CreateScheduleGroupInput = { name: String, tags: Option[List[Tag]], client_token: Option[String] }
+type CreateScheduleGroupInput = { name: String, tags: Option[List[Tag]], client_token: Option[String] }
 
-pub type CreateScheduleGroupOutput = { schedule_group_arn: String }
+type CreateScheduleGroupOutput = { schedule_group_arn: String }
 
-pub type DeleteScheduleInput = { name: String, group_name: Option[String], client_token: Option[String] }
+type DeleteScheduleInput = { name: String, group_name: Option[String], client_token: Option[String] }
 
-pub type DeleteScheduleOutput = { unused_: bool }
+type DeleteScheduleOutput = { unused_: bool }
 
-pub type DeleteScheduleGroupInput = { name: String, client_token: Option[String] }
+type DeleteScheduleGroupInput = { name: String, client_token: Option[String] }
 
-pub type DeleteScheduleGroupOutput = { unused_: bool }
+type DeleteScheduleGroupOutput = { unused_: bool }
 
-pub type GetScheduleInput = { name: String, group_name: Option[String] }
+type GetScheduleInput = { name: String, group_name: Option[String] }
 
-pub type GetScheduleOutput = { arn: Option[String], group_name: Option[String], name: Option[String], schedule_expression: Option[String], start_date: Option[time.Timestamp], end_date: Option[time.Timestamp], description: Option[String], schedule_expression_timezone: Option[String], state: Option[String], creation_date: Option[time.Timestamp], last_modification_date: Option[time.Timestamp], kms_key_arn: Option[String], target: Option[Target], flexible_time_window: Option[FlexibleTimeWindow], action_after_completion: Option[String] }
+type GetScheduleOutput = { arn: Option[String], group_name: Option[String], name: Option[String], schedule_expression: Option[String], start_date: Option[time.Timestamp], end_date: Option[time.Timestamp], description: Option[String], schedule_expression_timezone: Option[String], state: Option[String], creation_date: Option[time.Timestamp], last_modification_date: Option[time.Timestamp], kms_key_arn: Option[String], target: Option[Target], flexible_time_window: Option[FlexibleTimeWindow], action_after_completion: Option[String] }
 
-pub type GetScheduleGroupInput = { name: String }
+type GetScheduleGroupInput = { name: String }
 
-pub type GetScheduleGroupOutput = { arn: Option[String], name: Option[String], state: Option[String], creation_date: Option[time.Timestamp], last_modification_date: Option[time.Timestamp] }
+type GetScheduleGroupOutput = { arn: Option[String], name: Option[String], state: Option[String], creation_date: Option[time.Timestamp], last_modification_date: Option[time.Timestamp] }
 
-pub type ListScheduleGroupsInput = { name_prefix: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListScheduleGroupsInput = { name_prefix: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// The details of a schedule group.
-pub type ScheduleGroupSummary = { arn: Option[String], name: Option[String], state: Option[String], creation_date: Option[time.Timestamp], last_modification_date: Option[time.Timestamp] }
+type ScheduleGroupSummary = { arn: Option[String], name: Option[String], state: Option[String], creation_date: Option[time.Timestamp], last_modification_date: Option[time.Timestamp] }
 
-pub type ListScheduleGroupsOutput = { next_token: Option[String], schedule_groups: List[ScheduleGroupSummary] }
+type ListScheduleGroupsOutput = { next_token: Option[String], schedule_groups: List[ScheduleGroupSummary] }
 
-pub type ListSchedulesInput = { group_name: Option[String], name_prefix: Option[String], state: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListSchedulesInput = { group_name: Option[String], name_prefix: Option[String], state: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// The details of a target.
-pub type TargetSummary = { arn: String }
+type TargetSummary = { arn: String }
 
 /// The details of a schedule.
-pub type ScheduleSummary = { arn: Option[String], name: Option[String], group_name: Option[String], state: Option[String], creation_date: Option[time.Timestamp], last_modification_date: Option[time.Timestamp], target: Option[TargetSummary] }
+type ScheduleSummary = { arn: Option[String], name: Option[String], group_name: Option[String], state: Option[String], creation_date: Option[time.Timestamp], last_modification_date: Option[time.Timestamp], target: Option[TargetSummary] }
 
-pub type ListSchedulesOutput = { next_token: Option[String], schedules: List[ScheduleSummary] }
+type ListSchedulesOutput = { next_token: Option[String], schedules: List[ScheduleSummary] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Option[List[Tag]] }
+type ListTagsForResourceOutput = { tags: Option[List[Tag]] }
 
-pub type TagResourceInput = { resource_arn: String, tags: List[Tag] }
+type TagResourceInput = { resource_arn: String, tags: List[Tag] }
 
-pub type TagResourceOutput = { unused_: bool }
+type TagResourceOutput = { unused_: bool }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceOutput = { unused_: bool }
+type UntagResourceOutput = { unused_: bool }
 
-pub type UpdateScheduleInput = { name: String, group_name: Option[String], schedule_expression: String, start_date: Option[time.Timestamp], end_date: Option[time.Timestamp], description: Option[String], schedule_expression_timezone: Option[String], state: Option[String], kms_key_arn: Option[String], target: Target, flexible_time_window: FlexibleTimeWindow, client_token: Option[String], action_after_completion: Option[String] }
+type UpdateScheduleInput = { name: String, group_name: Option[String], schedule_expression: String, start_date: Option[time.Timestamp], end_date: Option[time.Timestamp], description: Option[String], schedule_expression_timezone: Option[String], state: Option[String], kms_key_arn: Option[String], target: Target, flexible_time_window: FlexibleTimeWindow, client_token: Option[String], action_after_completion: Option[String] }
 
-pub type UpdateScheduleOutput = { schedule_arn: String }
+type UpdateScheduleOutput = { schedule_arn: String }
 
 /// A DeadLetterConfig with its required members, the others unset.
-pub fn new_dead_letter_config() -> DeadLetterConfig { DeadLetterConfig(None) }
+fn new_dead_letter_config() -> DeadLetterConfig { DeadLetterConfig(None) }
 
-fn zero_DeadLetterConfig() -> DeadLetterConfig { DeadLetterConfig(None) }
+private fn zero_DeadLetterConfig() -> DeadLetterConfig { DeadLetterConfig(None) }
 
 /// A RetryPolicy with its required members, the others unset.
-pub fn new_retry_policy() -> RetryPolicy { RetryPolicy(None, None) }
+fn new_retry_policy() -> RetryPolicy { RetryPolicy(None, None) }
 
-fn zero_RetryPolicy() -> RetryPolicy { RetryPolicy(None, None) }
+private fn zero_RetryPolicy() -> RetryPolicy { RetryPolicy(None, None) }
 
 /// A AwsVpcConfiguration with its required members, the others unset.
-pub fn new_aws_vpc_configuration() -> AwsVpcConfiguration { AwsVpcConfiguration(List.new(), None, None) }
+fn new_aws_vpc_configuration() -> AwsVpcConfiguration { AwsVpcConfiguration(List.new(), None, None) }
 
-fn zero_AwsVpcConfiguration() -> AwsVpcConfiguration { AwsVpcConfiguration(List.new(), None, None) }
+private fn zero_AwsVpcConfiguration() -> AwsVpcConfiguration { AwsVpcConfiguration(List.new(), None, None) }
 
 /// A NetworkConfiguration with its required members, the others unset.
-pub fn new_network_configuration() -> NetworkConfiguration { NetworkConfiguration(None) }
+fn new_network_configuration() -> NetworkConfiguration { NetworkConfiguration(None) }
 
-fn zero_NetworkConfiguration() -> NetworkConfiguration { NetworkConfiguration(None) }
+private fn zero_NetworkConfiguration() -> NetworkConfiguration { NetworkConfiguration(None) }
 
 /// A CapacityProviderStrategyItem with its required members, the others unset.
-pub fn new_capacity_provider_strategy_item(capacity_provider: String) -> CapacityProviderStrategyItem { CapacityProviderStrategyItem(capacity_provider, 0, 0) }
+fn new_capacity_provider_strategy_item(capacity_provider: String) -> CapacityProviderStrategyItem { CapacityProviderStrategyItem(capacity_provider, 0, 0) }
 
-fn zero_CapacityProviderStrategyItem() -> CapacityProviderStrategyItem { CapacityProviderStrategyItem(String.from(""), 0, 0) }
+private fn zero_CapacityProviderStrategyItem() -> CapacityProviderStrategyItem { CapacityProviderStrategyItem(String.from(""), 0, 0) }
 
 /// A PlacementConstraint with its required members, the others unset.
-pub fn new_placement_constraint() -> PlacementConstraint { PlacementConstraint(None, None) }
+fn new_placement_constraint() -> PlacementConstraint { PlacementConstraint(None, None) }
 
-fn zero_PlacementConstraint() -> PlacementConstraint { PlacementConstraint(None, None) }
+private fn zero_PlacementConstraint() -> PlacementConstraint { PlacementConstraint(None, None) }
 
 /// A PlacementStrategy with its required members, the others unset.
-pub fn new_placement_strategy() -> PlacementStrategy { PlacementStrategy(None, None) }
+fn new_placement_strategy() -> PlacementStrategy { PlacementStrategy(None, None) }
 
-fn zero_PlacementStrategy() -> PlacementStrategy { PlacementStrategy(None, None) }
+private fn zero_PlacementStrategy() -> PlacementStrategy { PlacementStrategy(None, None) }
 
 /// A EcsParameters with its required members, the others unset.
-pub fn new_ecs_parameters(task_definition_arn: String) -> EcsParameters { EcsParameters(task_definition_arn, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_ecs_parameters(task_definition_arn: String) -> EcsParameters { EcsParameters(task_definition_arn, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_EcsParameters() -> EcsParameters { EcsParameters(String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_EcsParameters() -> EcsParameters { EcsParameters(String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A EventBridgeParameters with its required members, the others unset.
-pub fn new_event_bridge_parameters(detail_type: String, source: String) -> EventBridgeParameters { EventBridgeParameters(detail_type, source) }
+fn new_event_bridge_parameters(detail_type: String, source: String) -> EventBridgeParameters { EventBridgeParameters(detail_type, source) }
 
-fn zero_EventBridgeParameters() -> EventBridgeParameters { EventBridgeParameters(String.from(""), String.from("")) }
+private fn zero_EventBridgeParameters() -> EventBridgeParameters { EventBridgeParameters(String.from(""), String.from("")) }
 
 /// A EventBridgePutEventsV2Parameters with its required members, the others unset.
-pub fn new_event_bridge_put_events_v2_parameters(detail_type: String, source: String) -> EventBridgePutEventsV2Parameters { EventBridgePutEventsV2Parameters(detail_type, source) }
+fn new_event_bridge_put_events_v2_parameters(detail_type: String, source: String) -> EventBridgePutEventsV2Parameters { EventBridgePutEventsV2Parameters(detail_type, source) }
 
-fn zero_EventBridgePutEventsV2Parameters() -> EventBridgePutEventsV2Parameters { EventBridgePutEventsV2Parameters(String.from(""), String.from("")) }
+private fn zero_EventBridgePutEventsV2Parameters() -> EventBridgePutEventsV2Parameters { EventBridgePutEventsV2Parameters(String.from(""), String.from("")) }
 
 /// A EventBridgePutRawEventsParameters with its required members, the others unset.
-pub fn new_event_bridge_put_raw_events_parameters() -> EventBridgePutRawEventsParameters { EventBridgePutRawEventsParameters(None) }
+fn new_event_bridge_put_raw_events_parameters() -> EventBridgePutRawEventsParameters { EventBridgePutRawEventsParameters(None) }
 
-fn zero_EventBridgePutRawEventsParameters() -> EventBridgePutRawEventsParameters { EventBridgePutRawEventsParameters(None) }
+private fn zero_EventBridgePutRawEventsParameters() -> EventBridgePutRawEventsParameters { EventBridgePutRawEventsParameters(None) }
 
 /// A KinesisParameters with its required members, the others unset.
-pub fn new_kinesis_parameters(partition_key: String) -> KinesisParameters { KinesisParameters(partition_key) }
+fn new_kinesis_parameters(partition_key: String) -> KinesisParameters { KinesisParameters(partition_key) }
 
-fn zero_KinesisParameters() -> KinesisParameters { KinesisParameters(String.from("")) }
+private fn zero_KinesisParameters() -> KinesisParameters { KinesisParameters(String.from("")) }
 
 /// A SageMakerPipelineParameter with its required members, the others unset.
-pub fn new_sage_maker_pipeline_parameter(name: String, value: String) -> SageMakerPipelineParameter { SageMakerPipelineParameter(name, value) }
+fn new_sage_maker_pipeline_parameter(name: String, value: String) -> SageMakerPipelineParameter { SageMakerPipelineParameter(name, value) }
 
-fn zero_SageMakerPipelineParameter() -> SageMakerPipelineParameter { SageMakerPipelineParameter(String.from(""), String.from("")) }
+private fn zero_SageMakerPipelineParameter() -> SageMakerPipelineParameter { SageMakerPipelineParameter(String.from(""), String.from("")) }
 
 /// A SageMakerPipelineParameters with its required members, the others unset.
-pub fn new_sage_maker_pipeline_parameters() -> SageMakerPipelineParameters { SageMakerPipelineParameters(None) }
+fn new_sage_maker_pipeline_parameters() -> SageMakerPipelineParameters { SageMakerPipelineParameters(None) }
 
-fn zero_SageMakerPipelineParameters() -> SageMakerPipelineParameters { SageMakerPipelineParameters(None) }
+private fn zero_SageMakerPipelineParameters() -> SageMakerPipelineParameters { SageMakerPipelineParameters(None) }
 
 /// A SqsParameters with its required members, the others unset.
-pub fn new_sqs_parameters() -> SqsParameters { SqsParameters(None) }
+fn new_sqs_parameters() -> SqsParameters { SqsParameters(None) }
 
-fn zero_SqsParameters() -> SqsParameters { SqsParameters(None) }
+private fn zero_SqsParameters() -> SqsParameters { SqsParameters(None) }
 
 /// A Target with its required members, the others unset.
-pub fn new_target(arn: String, role_arn: String) -> Target { Target(arn, role_arn, None, None, None, None, None, None, None, None, None, None) }
+fn new_target(arn: String, role_arn: String) -> Target { Target(arn, role_arn, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Target() -> Target { Target(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Target() -> Target { Target(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A FlexibleTimeWindow with its required members, the others unset.
-pub fn new_flexible_time_window(mode: String) -> FlexibleTimeWindow { FlexibleTimeWindow(mode, None) }
+fn new_flexible_time_window(mode: String) -> FlexibleTimeWindow { FlexibleTimeWindow(mode, None) }
 
-fn zero_FlexibleTimeWindow() -> FlexibleTimeWindow { FlexibleTimeWindow(String.from(""), None) }
+private fn zero_FlexibleTimeWindow() -> FlexibleTimeWindow { FlexibleTimeWindow(String.from(""), None) }
 
 /// A CreateScheduleInput with its required members, the others unset.
-pub fn new_create_schedule_input(name: String, schedule_expression: String, target: Target, flexible_time_window: FlexibleTimeWindow) -> CreateScheduleInput { CreateScheduleInput(name, None, schedule_expression, None, None, None, None, None, None, target, flexible_time_window, None, None) }
+fn new_create_schedule_input(name: String, schedule_expression: String, target: Target, flexible_time_window: FlexibleTimeWindow) -> CreateScheduleInput { CreateScheduleInput(name, None, schedule_expression, None, None, None, None, None, None, target, flexible_time_window, None, None) }
 
-fn zero_CreateScheduleInput() -> CreateScheduleInput { CreateScheduleInput(String.from(""), None, String.from(""), None, None, None, None, None, None, zero_Target(), zero_FlexibleTimeWindow(), None, None) }
+private fn zero_CreateScheduleInput() -> CreateScheduleInput { CreateScheduleInput(String.from(""), None, String.from(""), None, None, None, None, None, None, zero_Target(), zero_FlexibleTimeWindow(), None, None) }
 
 /// A CreateScheduleOutput with its required members, the others unset.
-pub fn new_create_schedule_output(schedule_arn: String) -> CreateScheduleOutput { CreateScheduleOutput(schedule_arn) }
+fn new_create_schedule_output(schedule_arn: String) -> CreateScheduleOutput { CreateScheduleOutput(schedule_arn) }
 
-fn zero_CreateScheduleOutput() -> CreateScheduleOutput { CreateScheduleOutput(String.from("")) }
+private fn zero_CreateScheduleOutput() -> CreateScheduleOutput { CreateScheduleOutput(String.from("")) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A CreateScheduleGroupInput with its required members, the others unset.
-pub fn new_create_schedule_group_input(name: String) -> CreateScheduleGroupInput { CreateScheduleGroupInput(name, None, None) }
+fn new_create_schedule_group_input(name: String) -> CreateScheduleGroupInput { CreateScheduleGroupInput(name, None, None) }
 
-fn zero_CreateScheduleGroupInput() -> CreateScheduleGroupInput { CreateScheduleGroupInput(String.from(""), None, None) }
+private fn zero_CreateScheduleGroupInput() -> CreateScheduleGroupInput { CreateScheduleGroupInput(String.from(""), None, None) }
 
 /// A CreateScheduleGroupOutput with its required members, the others unset.
-pub fn new_create_schedule_group_output(schedule_group_arn: String) -> CreateScheduleGroupOutput { CreateScheduleGroupOutput(schedule_group_arn) }
+fn new_create_schedule_group_output(schedule_group_arn: String) -> CreateScheduleGroupOutput { CreateScheduleGroupOutput(schedule_group_arn) }
 
-fn zero_CreateScheduleGroupOutput() -> CreateScheduleGroupOutput { CreateScheduleGroupOutput(String.from("")) }
+private fn zero_CreateScheduleGroupOutput() -> CreateScheduleGroupOutput { CreateScheduleGroupOutput(String.from("")) }
 
 /// A DeleteScheduleInput with its required members, the others unset.
-pub fn new_delete_schedule_input(name: String) -> DeleteScheduleInput { DeleteScheduleInput(name, None, None) }
+fn new_delete_schedule_input(name: String) -> DeleteScheduleInput { DeleteScheduleInput(name, None, None) }
 
-fn zero_DeleteScheduleInput() -> DeleteScheduleInput { DeleteScheduleInput(String.from(""), None, None) }
+private fn zero_DeleteScheduleInput() -> DeleteScheduleInput { DeleteScheduleInput(String.from(""), None, None) }
 
 /// A DeleteScheduleOutput with its required members, the others unset.
-pub fn new_delete_schedule_output() -> DeleteScheduleOutput { DeleteScheduleOutput(false) }
+fn new_delete_schedule_output() -> DeleteScheduleOutput { DeleteScheduleOutput(false) }
 
-fn zero_DeleteScheduleOutput() -> DeleteScheduleOutput { DeleteScheduleOutput(false) }
+private fn zero_DeleteScheduleOutput() -> DeleteScheduleOutput { DeleteScheduleOutput(false) }
 
 /// A DeleteScheduleGroupInput with its required members, the others unset.
-pub fn new_delete_schedule_group_input(name: String) -> DeleteScheduleGroupInput { DeleteScheduleGroupInput(name, None) }
+fn new_delete_schedule_group_input(name: String) -> DeleteScheduleGroupInput { DeleteScheduleGroupInput(name, None) }
 
-fn zero_DeleteScheduleGroupInput() -> DeleteScheduleGroupInput { DeleteScheduleGroupInput(String.from(""), None) }
+private fn zero_DeleteScheduleGroupInput() -> DeleteScheduleGroupInput { DeleteScheduleGroupInput(String.from(""), None) }
 
 /// A DeleteScheduleGroupOutput with its required members, the others unset.
-pub fn new_delete_schedule_group_output() -> DeleteScheduleGroupOutput { DeleteScheduleGroupOutput(false) }
+fn new_delete_schedule_group_output() -> DeleteScheduleGroupOutput { DeleteScheduleGroupOutput(false) }
 
-fn zero_DeleteScheduleGroupOutput() -> DeleteScheduleGroupOutput { DeleteScheduleGroupOutput(false) }
+private fn zero_DeleteScheduleGroupOutput() -> DeleteScheduleGroupOutput { DeleteScheduleGroupOutput(false) }
 
 /// A GetScheduleInput with its required members, the others unset.
-pub fn new_get_schedule_input(name: String) -> GetScheduleInput { GetScheduleInput(name, None) }
+fn new_get_schedule_input(name: String) -> GetScheduleInput { GetScheduleInput(name, None) }
 
-fn zero_GetScheduleInput() -> GetScheduleInput { GetScheduleInput(String.from(""), None) }
+private fn zero_GetScheduleInput() -> GetScheduleInput { GetScheduleInput(String.from(""), None) }
 
 /// A GetScheduleOutput with its required members, the others unset.
-pub fn new_get_schedule_output() -> GetScheduleOutput { GetScheduleOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_schedule_output() -> GetScheduleOutput { GetScheduleOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetScheduleOutput() -> GetScheduleOutput { GetScheduleOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetScheduleOutput() -> GetScheduleOutput { GetScheduleOutput(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetScheduleGroupInput with its required members, the others unset.
-pub fn new_get_schedule_group_input(name: String) -> GetScheduleGroupInput { GetScheduleGroupInput(name) }
+fn new_get_schedule_group_input(name: String) -> GetScheduleGroupInput { GetScheduleGroupInput(name) }
 
-fn zero_GetScheduleGroupInput() -> GetScheduleGroupInput { GetScheduleGroupInput(String.from("")) }
+private fn zero_GetScheduleGroupInput() -> GetScheduleGroupInput { GetScheduleGroupInput(String.from("")) }
 
 /// A GetScheduleGroupOutput with its required members, the others unset.
-pub fn new_get_schedule_group_output() -> GetScheduleGroupOutput { GetScheduleGroupOutput(None, None, None, None, None) }
+fn new_get_schedule_group_output() -> GetScheduleGroupOutput { GetScheduleGroupOutput(None, None, None, None, None) }
 
-fn zero_GetScheduleGroupOutput() -> GetScheduleGroupOutput { GetScheduleGroupOutput(None, None, None, None, None) }
+private fn zero_GetScheduleGroupOutput() -> GetScheduleGroupOutput { GetScheduleGroupOutput(None, None, None, None, None) }
 
 /// A ListScheduleGroupsInput with its required members, the others unset.
-pub fn new_list_schedule_groups_input() -> ListScheduleGroupsInput { ListScheduleGroupsInput(None, None, None) }
+fn new_list_schedule_groups_input() -> ListScheduleGroupsInput { ListScheduleGroupsInput(None, None, None) }
 
-fn zero_ListScheduleGroupsInput() -> ListScheduleGroupsInput { ListScheduleGroupsInput(None, None, None) }
+private fn zero_ListScheduleGroupsInput() -> ListScheduleGroupsInput { ListScheduleGroupsInput(None, None, None) }
 
 /// A ScheduleGroupSummary with its required members, the others unset.
-pub fn new_schedule_group_summary() -> ScheduleGroupSummary { ScheduleGroupSummary(None, None, None, None, None) }
+fn new_schedule_group_summary() -> ScheduleGroupSummary { ScheduleGroupSummary(None, None, None, None, None) }
 
-fn zero_ScheduleGroupSummary() -> ScheduleGroupSummary { ScheduleGroupSummary(None, None, None, None, None) }
+private fn zero_ScheduleGroupSummary() -> ScheduleGroupSummary { ScheduleGroupSummary(None, None, None, None, None) }
 
 /// A ListScheduleGroupsOutput with its required members, the others unset.
-pub fn new_list_schedule_groups_output() -> ListScheduleGroupsOutput { ListScheduleGroupsOutput(None, List.new()) }
+fn new_list_schedule_groups_output() -> ListScheduleGroupsOutput { ListScheduleGroupsOutput(None, List.new()) }
 
-fn zero_ListScheduleGroupsOutput() -> ListScheduleGroupsOutput { ListScheduleGroupsOutput(None, List.new()) }
+private fn zero_ListScheduleGroupsOutput() -> ListScheduleGroupsOutput { ListScheduleGroupsOutput(None, List.new()) }
 
 /// A ListSchedulesInput with its required members, the others unset.
-pub fn new_list_schedules_input() -> ListSchedulesInput { ListSchedulesInput(None, None, None, None, None) }
+fn new_list_schedules_input() -> ListSchedulesInput { ListSchedulesInput(None, None, None, None, None) }
 
-fn zero_ListSchedulesInput() -> ListSchedulesInput { ListSchedulesInput(None, None, None, None, None) }
+private fn zero_ListSchedulesInput() -> ListSchedulesInput { ListSchedulesInput(None, None, None, None, None) }
 
 /// A TargetSummary with its required members, the others unset.
-pub fn new_target_summary(arn: String) -> TargetSummary { TargetSummary(arn) }
+fn new_target_summary(arn: String) -> TargetSummary { TargetSummary(arn) }
 
-fn zero_TargetSummary() -> TargetSummary { TargetSummary(String.from("")) }
+private fn zero_TargetSummary() -> TargetSummary { TargetSummary(String.from("")) }
 
 /// A ScheduleSummary with its required members, the others unset.
-pub fn new_schedule_summary() -> ScheduleSummary { ScheduleSummary(None, None, None, None, None, None, None) }
+fn new_schedule_summary() -> ScheduleSummary { ScheduleSummary(None, None, None, None, None, None, None) }
 
-fn zero_ScheduleSummary() -> ScheduleSummary { ScheduleSummary(None, None, None, None, None, None, None) }
+private fn zero_ScheduleSummary() -> ScheduleSummary { ScheduleSummary(None, None, None, None, None, None, None) }
 
 /// A ListSchedulesOutput with its required members, the others unset.
-pub fn new_list_schedules_output() -> ListSchedulesOutput { ListSchedulesOutput(None, List.new()) }
+fn new_list_schedules_output() -> ListSchedulesOutput { ListSchedulesOutput(None, List.new()) }
 
-fn zero_ListSchedulesOutput() -> ListSchedulesOutput { ListSchedulesOutput(None, List.new()) }
+private fn zero_ListSchedulesOutput() -> ListSchedulesOutput { ListSchedulesOutput(None, List.new()) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, List.new()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, List.new()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), List.new()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), List.new()) }
 
 /// A TagResourceOutput with its required members, the others unset.
-pub fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
+fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
 
-fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
+private fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UntagResourceOutput with its required members, the others unset.
-pub fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
+fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
 
-fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
+private fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
 
 /// A UpdateScheduleInput with its required members, the others unset.
-pub fn new_update_schedule_input(name: String, schedule_expression: String, target: Target, flexible_time_window: FlexibleTimeWindow) -> UpdateScheduleInput { UpdateScheduleInput(name, None, schedule_expression, None, None, None, None, None, None, target, flexible_time_window, None, None) }
+fn new_update_schedule_input(name: String, schedule_expression: String, target: Target, flexible_time_window: FlexibleTimeWindow) -> UpdateScheduleInput { UpdateScheduleInput(name, None, schedule_expression, None, None, None, None, None, None, target, flexible_time_window, None, None) }
 
-fn zero_UpdateScheduleInput() -> UpdateScheduleInput { UpdateScheduleInput(String.from(""), None, String.from(""), None, None, None, None, None, None, zero_Target(), zero_FlexibleTimeWindow(), None, None) }
+private fn zero_UpdateScheduleInput() -> UpdateScheduleInput { UpdateScheduleInput(String.from(""), None, String.from(""), None, None, None, None, None, None, zero_Target(), zero_FlexibleTimeWindow(), None, None) }
 
 /// A UpdateScheduleOutput with its required members, the others unset.
-pub fn new_update_schedule_output(schedule_arn: String) -> UpdateScheduleOutput { UpdateScheduleOutput(schedule_arn) }
+fn new_update_schedule_output(schedule_arn: String) -> UpdateScheduleOutput { UpdateScheduleOutput(schedule_arn) }
 
-fn zero_UpdateScheduleOutput() -> UpdateScheduleOutput { UpdateScheduleOutput(String.from("")) }
+private fn zero_UpdateScheduleOutput() -> UpdateScheduleOutput { UpdateScheduleOutput(String.from("")) }
 
-fn js_DeadLetterConfig(inout w: json.Writer, v: DeadLetterConfig) {
+private fn js_DeadLetterConfig(inout w: json.Writer, v: DeadLetterConfig) {
     w.begin_object()
     match v.arn {
         Some(x) => {
@@ -371,13 +371,13 @@ fn js_DeadLetterConfig(inout w: json.Writer, v: DeadLetterConfig) {
     w.end_object()
 }
 
-fn jd_DeadLetterConfig(d: json.Doc, id: u32) -> DeadLetterConfig {
+private fn jd_DeadLetterConfig(d: json.Doc, id: u32) -> DeadLetterConfig {
     DeadLetterConfig(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_RetryPolicy(inout w: json.Writer, v: RetryPolicy) {
+private fn js_RetryPolicy(inout w: json.Writer, v: RetryPolicy) {
     w.begin_object()
     match v.maximum_event_age_in_seconds {
         Some(x) => {
@@ -396,14 +396,14 @@ fn js_RetryPolicy(inout w: json.Writer, v: RetryPolicy) {
     w.end_object()
 }
 
-fn jd_RetryPolicy(d: json.Doc, id: u32) -> RetryPolicy {
+private fn jd_RetryPolicy(d: json.Doc, id: u32) -> RetryPolicy {
     RetryPolicy(
         match codec.member(d, id, "MaximumEventAgeInSeconds") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "MaximumRetryAttempts") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_CSubnets(inout w: json.Writer, v: List[String]) {
+private fn js_CSubnets(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -411,7 +411,7 @@ fn js_CSubnets(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSubnets(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSubnets(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -420,7 +420,7 @@ fn jd_CSubnets(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
+private fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -428,7 +428,7 @@ fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -437,7 +437,7 @@ fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_AwsVpcConfiguration(inout w: json.Writer, v: AwsVpcConfiguration) {
+private fn js_AwsVpcConfiguration(inout w: json.Writer, v: AwsVpcConfiguration) {
     w.begin_object()
     w.key(sys.lit("Subnets"))
     js_CSubnets(inout w, v.subnets)
@@ -458,7 +458,7 @@ fn js_AwsVpcConfiguration(inout w: json.Writer, v: AwsVpcConfiguration) {
     w.end_object()
 }
 
-fn jd_AwsVpcConfiguration(d: json.Doc, id: u32) -> AwsVpcConfiguration {
+private fn jd_AwsVpcConfiguration(d: json.Doc, id: u32) -> AwsVpcConfiguration {
     AwsVpcConfiguration(
         match codec.member(d, id, "Subnets") { Some(n) => jd_CSubnets(d, n), None => List.new() },
         match codec.member(d, id, "SecurityGroups") { Some(n) => Some(jd_CSecurityGroups(d, n)), None => None },
@@ -466,7 +466,7 @@ fn jd_AwsVpcConfiguration(d: json.Doc, id: u32) -> AwsVpcConfiguration {
     )
 }
 
-fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
+private fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
     w.begin_object()
     match v.awsvpc_configuration {
         Some(x) => {
@@ -478,13 +478,13 @@ fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
     w.end_object()
 }
 
-fn jd_NetworkConfiguration(d: json.Doc, id: u32) -> NetworkConfiguration {
+private fn jd_NetworkConfiguration(d: json.Doc, id: u32) -> NetworkConfiguration {
     NetworkConfiguration(
         match codec.member(d, id, "awsvpcConfiguration") { Some(n) => Some(jd_AwsVpcConfiguration(d, n)), None => None }
     )
 }
 
-fn js_CapacityProviderStrategyItem(inout w: json.Writer, v: CapacityProviderStrategyItem) {
+private fn js_CapacityProviderStrategyItem(inout w: json.Writer, v: CapacityProviderStrategyItem) {
     w.begin_object()
     w.key(sys.lit("capacityProvider"))
     w.string(v.capacity_provider.bytes())
@@ -495,7 +495,7 @@ fn js_CapacityProviderStrategyItem(inout w: json.Writer, v: CapacityProviderStra
     w.end_object()
 }
 
-fn jd_CapacityProviderStrategyItem(d: json.Doc, id: u32) -> CapacityProviderStrategyItem {
+private fn jd_CapacityProviderStrategyItem(d: json.Doc, id: u32) -> CapacityProviderStrategyItem {
     CapacityProviderStrategyItem(
         match codec.member(d, id, "capacityProvider") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "weight") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -503,7 +503,7 @@ fn jd_CapacityProviderStrategyItem(d: json.Doc, id: u32) -> CapacityProviderStra
     )
 }
 
-fn js_CCapacityProviderStrategy(inout w: json.Writer, v: List[CapacityProviderStrategyItem]) {
+private fn js_CCapacityProviderStrategy(inout w: json.Writer, v: List[CapacityProviderStrategyItem]) {
     w.begin_array()
     for x in v {
         js_CapacityProviderStrategyItem(inout w, x)
@@ -511,7 +511,7 @@ fn js_CCapacityProviderStrategy(inout w: json.Writer, v: List[CapacityProviderSt
     w.end_array()
 }
 
-fn jd_CCapacityProviderStrategy(d: json.Doc, id: u32) -> List[CapacityProviderStrategyItem] {
+private fn jd_CCapacityProviderStrategy(d: json.Doc, id: u32) -> List[CapacityProviderStrategyItem] {
     let mut out: List[CapacityProviderStrategyItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -520,7 +520,7 @@ fn jd_CCapacityProviderStrategy(d: json.Doc, id: u32) -> List[CapacityProviderSt
     out
 }
 
-fn js_PlacementConstraint(inout w: json.Writer, v: PlacementConstraint) {
+private fn js_PlacementConstraint(inout w: json.Writer, v: PlacementConstraint) {
     w.begin_object()
     match v.type_ {
         Some(x) => {
@@ -539,14 +539,14 @@ fn js_PlacementConstraint(inout w: json.Writer, v: PlacementConstraint) {
     w.end_object()
 }
 
-fn jd_PlacementConstraint(d: json.Doc, id: u32) -> PlacementConstraint {
+private fn jd_PlacementConstraint(d: json.Doc, id: u32) -> PlacementConstraint {
     PlacementConstraint(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "expression") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CPlacementConstraints(inout w: json.Writer, v: List[PlacementConstraint]) {
+private fn js_CPlacementConstraints(inout w: json.Writer, v: List[PlacementConstraint]) {
     w.begin_array()
     for x in v {
         js_PlacementConstraint(inout w, x)
@@ -554,7 +554,7 @@ fn js_CPlacementConstraints(inout w: json.Writer, v: List[PlacementConstraint]) 
     w.end_array()
 }
 
-fn jd_CPlacementConstraints(d: json.Doc, id: u32) -> List[PlacementConstraint] {
+private fn jd_CPlacementConstraints(d: json.Doc, id: u32) -> List[PlacementConstraint] {
     let mut out: List[PlacementConstraint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -563,7 +563,7 @@ fn jd_CPlacementConstraints(d: json.Doc, id: u32) -> List[PlacementConstraint] {
     out
 }
 
-fn js_PlacementStrategy(inout w: json.Writer, v: PlacementStrategy) {
+private fn js_PlacementStrategy(inout w: json.Writer, v: PlacementStrategy) {
     w.begin_object()
     match v.type_ {
         Some(x) => {
@@ -582,14 +582,14 @@ fn js_PlacementStrategy(inout w: json.Writer, v: PlacementStrategy) {
     w.end_object()
 }
 
-fn jd_PlacementStrategy(d: json.Doc, id: u32) -> PlacementStrategy {
+private fn jd_PlacementStrategy(d: json.Doc, id: u32) -> PlacementStrategy {
     PlacementStrategy(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "field") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CPlacementStrategies(inout w: json.Writer, v: List[PlacementStrategy]) {
+private fn js_CPlacementStrategies(inout w: json.Writer, v: List[PlacementStrategy]) {
     w.begin_array()
     for x in v {
         js_PlacementStrategy(inout w, x)
@@ -597,7 +597,7 @@ fn js_CPlacementStrategies(inout w: json.Writer, v: List[PlacementStrategy]) {
     w.end_array()
 }
 
-fn jd_CPlacementStrategies(d: json.Doc, id: u32) -> List[PlacementStrategy] {
+private fn jd_CPlacementStrategies(d: json.Doc, id: u32) -> List[PlacementStrategy] {
     let mut out: List[PlacementStrategy] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -606,7 +606,7 @@ fn jd_CPlacementStrategies(d: json.Doc, id: u32) -> List[PlacementStrategy] {
     out
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -615,7 +615,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -627,7 +627,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CTags(inout w: json.Writer, v: List[Map[String, String]]) {
+private fn js_CTags(inout w: json.Writer, v: List[Map[String, String]]) {
     w.begin_array()
     for x in v {
         js_CTagMap(inout w, x)
@@ -635,7 +635,7 @@ fn js_CTags(inout w: json.Writer, v: List[Map[String, String]]) {
     w.end_array()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> List[Map[String, String]] {
+private fn jd_CTags(d: json.Doc, id: u32) -> List[Map[String, String]] {
     let mut out: List[Map[String, String]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -644,7 +644,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> List[Map[String, String]] {
     out
 }
 
-fn js_EcsParameters(inout w: json.Writer, v: EcsParameters) {
+private fn js_EcsParameters(inout w: json.Writer, v: EcsParameters) {
     w.begin_object()
     w.key(sys.lit("TaskDefinitionArn"))
     w.string(v.task_definition_arn.bytes())
@@ -742,7 +742,7 @@ fn js_EcsParameters(inout w: json.Writer, v: EcsParameters) {
     w.end_object()
 }
 
-fn jd_EcsParameters(d: json.Doc, id: u32) -> EcsParameters {
+private fn jd_EcsParameters(d: json.Doc, id: u32) -> EcsParameters {
     EcsParameters(
         match codec.member(d, id, "TaskDefinitionArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "TaskCount") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -761,7 +761,7 @@ fn jd_EcsParameters(d: json.Doc, id: u32) -> EcsParameters {
     )
 }
 
-fn js_EventBridgeParameters(inout w: json.Writer, v: EventBridgeParameters) {
+private fn js_EventBridgeParameters(inout w: json.Writer, v: EventBridgeParameters) {
     w.begin_object()
     w.key(sys.lit("DetailType"))
     w.string(v.detail_type.bytes())
@@ -770,14 +770,14 @@ fn js_EventBridgeParameters(inout w: json.Writer, v: EventBridgeParameters) {
     w.end_object()
 }
 
-fn jd_EventBridgeParameters(d: json.Doc, id: u32) -> EventBridgeParameters {
+private fn jd_EventBridgeParameters(d: json.Doc, id: u32) -> EventBridgeParameters {
     EventBridgeParameters(
         match codec.member(d, id, "DetailType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Source") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_EventBridgePutEventsV2Parameters(inout w: json.Writer, v: EventBridgePutEventsV2Parameters) {
+private fn js_EventBridgePutEventsV2Parameters(inout w: json.Writer, v: EventBridgePutEventsV2Parameters) {
     w.begin_object()
     w.key(sys.lit("DetailType"))
     w.string(v.detail_type.bytes())
@@ -786,14 +786,14 @@ fn js_EventBridgePutEventsV2Parameters(inout w: json.Writer, v: EventBridgePutEv
     w.end_object()
 }
 
-fn jd_EventBridgePutEventsV2Parameters(d: json.Doc, id: u32) -> EventBridgePutEventsV2Parameters {
+private fn jd_EventBridgePutEventsV2Parameters(d: json.Doc, id: u32) -> EventBridgePutEventsV2Parameters {
     EventBridgePutEventsV2Parameters(
         match codec.member(d, id, "DetailType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Source") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CEventBridgeMetadataMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CEventBridgeMetadataMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -802,7 +802,7 @@ fn js_CEventBridgeMetadataMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CEventBridgeMetadataMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CEventBridgeMetadataMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -814,7 +814,7 @@ fn jd_CEventBridgeMetadataMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_EventBridgePutRawEventsParameters(inout w: json.Writer, v: EventBridgePutRawEventsParameters) {
+private fn js_EventBridgePutRawEventsParameters(inout w: json.Writer, v: EventBridgePutRawEventsParameters) {
     w.begin_object()
     match v.metadata {
         Some(x) => {
@@ -826,26 +826,26 @@ fn js_EventBridgePutRawEventsParameters(inout w: json.Writer, v: EventBridgePutR
     w.end_object()
 }
 
-fn jd_EventBridgePutRawEventsParameters(d: json.Doc, id: u32) -> EventBridgePutRawEventsParameters {
+private fn jd_EventBridgePutRawEventsParameters(d: json.Doc, id: u32) -> EventBridgePutRawEventsParameters {
     EventBridgePutRawEventsParameters(
         match codec.member(d, id, "Metadata") { Some(n) => Some(jd_CEventBridgeMetadataMap(d, n)), None => None }
     )
 }
 
-fn js_KinesisParameters(inout w: json.Writer, v: KinesisParameters) {
+private fn js_KinesisParameters(inout w: json.Writer, v: KinesisParameters) {
     w.begin_object()
     w.key(sys.lit("PartitionKey"))
     w.string(v.partition_key.bytes())
     w.end_object()
 }
 
-fn jd_KinesisParameters(d: json.Doc, id: u32) -> KinesisParameters {
+private fn jd_KinesisParameters(d: json.Doc, id: u32) -> KinesisParameters {
     KinesisParameters(
         match codec.member(d, id, "PartitionKey") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_SageMakerPipelineParameter(inout w: json.Writer, v: SageMakerPipelineParameter) {
+private fn js_SageMakerPipelineParameter(inout w: json.Writer, v: SageMakerPipelineParameter) {
     w.begin_object()
     w.key(sys.lit("Name"))
     w.string(v.name.bytes())
@@ -854,14 +854,14 @@ fn js_SageMakerPipelineParameter(inout w: json.Writer, v: SageMakerPipelineParam
     w.end_object()
 }
 
-fn jd_SageMakerPipelineParameter(d: json.Doc, id: u32) -> SageMakerPipelineParameter {
+private fn jd_SageMakerPipelineParameter(d: json.Doc, id: u32) -> SageMakerPipelineParameter {
     SageMakerPipelineParameter(
         match codec.member(d, id, "Name") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CSageMakerPipelineParameterList(inout w: json.Writer, v: List[SageMakerPipelineParameter]) {
+private fn js_CSageMakerPipelineParameterList(inout w: json.Writer, v: List[SageMakerPipelineParameter]) {
     w.begin_array()
     for x in v {
         js_SageMakerPipelineParameter(inout w, x)
@@ -869,7 +869,7 @@ fn js_CSageMakerPipelineParameterList(inout w: json.Writer, v: List[SageMakerPip
     w.end_array()
 }
 
-fn jd_CSageMakerPipelineParameterList(d: json.Doc, id: u32) -> List[SageMakerPipelineParameter] {
+private fn jd_CSageMakerPipelineParameterList(d: json.Doc, id: u32) -> List[SageMakerPipelineParameter] {
     let mut out: List[SageMakerPipelineParameter] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -878,7 +878,7 @@ fn jd_CSageMakerPipelineParameterList(d: json.Doc, id: u32) -> List[SageMakerPip
     out
 }
 
-fn js_SageMakerPipelineParameters(inout w: json.Writer, v: SageMakerPipelineParameters) {
+private fn js_SageMakerPipelineParameters(inout w: json.Writer, v: SageMakerPipelineParameters) {
     w.begin_object()
     match v.pipeline_parameter_list {
         Some(x) => {
@@ -890,13 +890,13 @@ fn js_SageMakerPipelineParameters(inout w: json.Writer, v: SageMakerPipelinePara
     w.end_object()
 }
 
-fn jd_SageMakerPipelineParameters(d: json.Doc, id: u32) -> SageMakerPipelineParameters {
+private fn jd_SageMakerPipelineParameters(d: json.Doc, id: u32) -> SageMakerPipelineParameters {
     SageMakerPipelineParameters(
         match codec.member(d, id, "PipelineParameterList") { Some(n) => Some(jd_CSageMakerPipelineParameterList(d, n)), None => None }
     )
 }
 
-fn js_SqsParameters(inout w: json.Writer, v: SqsParameters) {
+private fn js_SqsParameters(inout w: json.Writer, v: SqsParameters) {
     w.begin_object()
     match v.message_group_id {
         Some(x) => {
@@ -908,13 +908,13 @@ fn js_SqsParameters(inout w: json.Writer, v: SqsParameters) {
     w.end_object()
 }
 
-fn jd_SqsParameters(d: json.Doc, id: u32) -> SqsParameters {
+private fn jd_SqsParameters(d: json.Doc, id: u32) -> SqsParameters {
     SqsParameters(
         match codec.member(d, id, "MessageGroupId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_Target(inout w: json.Writer, v: Target) {
+private fn js_Target(inout w: json.Writer, v: Target) {
     w.begin_object()
     w.key(sys.lit("Arn"))
     w.string(v.arn.bytes())
@@ -993,7 +993,7 @@ fn js_Target(inout w: json.Writer, v: Target) {
     w.end_object()
 }
 
-fn jd_Target(d: json.Doc, id: u32) -> Target {
+private fn jd_Target(d: json.Doc, id: u32) -> Target {
     Target(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "RoleArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1010,7 +1010,7 @@ fn jd_Target(d: json.Doc, id: u32) -> Target {
     )
 }
 
-fn js_FlexibleTimeWindow(inout w: json.Writer, v: FlexibleTimeWindow) {
+private fn js_FlexibleTimeWindow(inout w: json.Writer, v: FlexibleTimeWindow) {
     w.begin_object()
     w.key(sys.lit("Mode"))
     w.string(v.mode.bytes())
@@ -1024,14 +1024,14 @@ fn js_FlexibleTimeWindow(inout w: json.Writer, v: FlexibleTimeWindow) {
     w.end_object()
 }
 
-fn jd_FlexibleTimeWindow(d: json.Doc, id: u32) -> FlexibleTimeWindow {
+private fn jd_FlexibleTimeWindow(d: json.Doc, id: u32) -> FlexibleTimeWindow {
     FlexibleTimeWindow(
         match codec.member(d, id, "Mode") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MaximumWindowInMinutes") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_CreateScheduleInput(inout w: json.Writer, v: CreateScheduleInput) {
+private fn js_CreateScheduleInput(inout w: json.Writer, v: CreateScheduleInput) {
     w.begin_object()
     match v.group_name {
         Some(x) => {
@@ -1105,13 +1105,13 @@ fn js_CreateScheduleInput(inout w: json.Writer, v: CreateScheduleInput) {
     w.end_object()
 }
 
-fn jd_CreateScheduleOutput(d: json.Doc, id: u32) -> CreateScheduleOutput {
+private fn jd_CreateScheduleOutput(d: json.Doc, id: u32) -> CreateScheduleOutput {
     CreateScheduleOutput(
         match codec.member(d, id, "ScheduleArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -1120,14 +1120,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -1135,7 +1135,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1144,7 +1144,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CreateScheduleGroupInput(inout w: json.Writer, v: CreateScheduleGroupInput) {
+private fn js_CreateScheduleGroupInput(inout w: json.Writer, v: CreateScheduleGroupInput) {
     w.begin_object()
     match v.tags {
         Some(x) => {
@@ -1163,40 +1163,40 @@ fn js_CreateScheduleGroupInput(inout w: json.Writer, v: CreateScheduleGroupInput
     w.end_object()
 }
 
-fn jd_CreateScheduleGroupOutput(d: json.Doc, id: u32) -> CreateScheduleGroupOutput {
+private fn jd_CreateScheduleGroupOutput(d: json.Doc, id: u32) -> CreateScheduleGroupOutput {
     CreateScheduleGroupOutput(
         match codec.member(d, id, "ScheduleGroupArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DeleteScheduleInput(inout w: json.Writer, v: DeleteScheduleInput) {
+private fn js_DeleteScheduleInput(inout w: json.Writer, v: DeleteScheduleInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteScheduleOutput(d: json.Doc, id: u32) -> DeleteScheduleOutput {
+private fn jd_DeleteScheduleOutput(d: json.Doc, id: u32) -> DeleteScheduleOutput {
     DeleteScheduleOutput(
         false
     )
 }
 
-fn js_DeleteScheduleGroupInput(inout w: json.Writer, v: DeleteScheduleGroupInput) {
+private fn js_DeleteScheduleGroupInput(inout w: json.Writer, v: DeleteScheduleGroupInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteScheduleGroupOutput(d: json.Doc, id: u32) -> DeleteScheduleGroupOutput {
+private fn jd_DeleteScheduleGroupOutput(d: json.Doc, id: u32) -> DeleteScheduleGroupOutput {
     DeleteScheduleGroupOutput(
         false
     )
 }
 
-fn js_GetScheduleInput(inout w: json.Writer, v: GetScheduleInput) {
+private fn js_GetScheduleInput(inout w: json.Writer, v: GetScheduleInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetScheduleOutput(d: json.Doc, id: u32) -> GetScheduleOutput {
+private fn jd_GetScheduleOutput(d: json.Doc, id: u32) -> GetScheduleOutput {
     GetScheduleOutput(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "GroupName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1216,12 +1216,12 @@ fn jd_GetScheduleOutput(d: json.Doc, id: u32) -> GetScheduleOutput {
     )
 }
 
-fn js_GetScheduleGroupInput(inout w: json.Writer, v: GetScheduleGroupInput) {
+private fn js_GetScheduleGroupInput(inout w: json.Writer, v: GetScheduleGroupInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetScheduleGroupOutput(d: json.Doc, id: u32) -> GetScheduleGroupOutput {
+private fn jd_GetScheduleGroupOutput(d: json.Doc, id: u32) -> GetScheduleGroupOutput {
     GetScheduleGroupOutput(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1231,12 +1231,12 @@ fn jd_GetScheduleGroupOutput(d: json.Doc, id: u32) -> GetScheduleGroupOutput {
     )
 }
 
-fn js_ListScheduleGroupsInput(inout w: json.Writer, v: ListScheduleGroupsInput) {
+private fn js_ListScheduleGroupsInput(inout w: json.Writer, v: ListScheduleGroupsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ScheduleGroupSummary(d: json.Doc, id: u32) -> ScheduleGroupSummary {
+private fn jd_ScheduleGroupSummary(d: json.Doc, id: u32) -> ScheduleGroupSummary {
     ScheduleGroupSummary(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1246,7 +1246,7 @@ fn jd_ScheduleGroupSummary(d: json.Doc, id: u32) -> ScheduleGroupSummary {
     )
 }
 
-fn jd_CScheduleGroupList(d: json.Doc, id: u32) -> List[ScheduleGroupSummary] {
+private fn jd_CScheduleGroupList(d: json.Doc, id: u32) -> List[ScheduleGroupSummary] {
     let mut out: List[ScheduleGroupSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1255,25 +1255,25 @@ fn jd_CScheduleGroupList(d: json.Doc, id: u32) -> List[ScheduleGroupSummary] {
     out
 }
 
-fn jd_ListScheduleGroupsOutput(d: json.Doc, id: u32) -> ListScheduleGroupsOutput {
+private fn jd_ListScheduleGroupsOutput(d: json.Doc, id: u32) -> ListScheduleGroupsOutput {
     ListScheduleGroupsOutput(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ScheduleGroups") { Some(n) => jd_CScheduleGroupList(d, n), None => List.new() }
     )
 }
 
-fn js_ListSchedulesInput(inout w: json.Writer, v: ListSchedulesInput) {
+private fn js_ListSchedulesInput(inout w: json.Writer, v: ListSchedulesInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_TargetSummary(d: json.Doc, id: u32) -> TargetSummary {
+private fn jd_TargetSummary(d: json.Doc, id: u32) -> TargetSummary {
     TargetSummary(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_ScheduleSummary(d: json.Doc, id: u32) -> ScheduleSummary {
+private fn jd_ScheduleSummary(d: json.Doc, id: u32) -> ScheduleSummary {
     ScheduleSummary(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1285,7 +1285,7 @@ fn jd_ScheduleSummary(d: json.Doc, id: u32) -> ScheduleSummary {
     )
 }
 
-fn jd_CScheduleList(d: json.Doc, id: u32) -> List[ScheduleSummary] {
+private fn jd_CScheduleList(d: json.Doc, id: u32) -> List[ScheduleSummary] {
     let mut out: List[ScheduleSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1294,38 +1294,38 @@ fn jd_CScheduleList(d: json.Doc, id: u32) -> List[ScheduleSummary] {
     out
 }
 
-fn jd_ListSchedulesOutput(d: json.Doc, id: u32) -> ListSchedulesOutput {
+private fn jd_ListSchedulesOutput(d: json.Doc, id: u32) -> ListSchedulesOutput {
     ListSchedulesOutput(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Schedules") { Some(n) => jd_CScheduleList(d, n), None => List.new() }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("Tags"))
     js_CTagList(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
+private fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
     TagResourceOutput(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1333,18 +1333,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
+private fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
     UntagResourceOutput(
         false
     )
 }
 
-fn js_UpdateScheduleInput(inout w: json.Writer, v: UpdateScheduleInput) {
+private fn js_UpdateScheduleInput(inout w: json.Writer, v: UpdateScheduleInput) {
     w.begin_object()
     match v.group_name {
         Some(x) => {
@@ -1418,14 +1418,14 @@ fn js_UpdateScheduleInput(inout w: json.Writer, v: UpdateScheduleInput) {
     w.end_object()
 }
 
-fn jd_UpdateScheduleOutput(d: json.Doc, id: u32) -> UpdateScheduleOutput {
+private fn jd_UpdateScheduleOutput(d: json.Doc, id: u32) -> UpdateScheduleOutput {
     UpdateScheduleOutput(
         match codec.member(d, id, "ScheduleArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
 /// Creates the specified schedule.
-pub fn create_schedule(c: Client, input: CreateScheduleInput) -> Result[CreateScheduleOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_schedule(c: Client, input: CreateScheduleInput) -> Result[CreateScheduleOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateSchedule")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1448,7 +1448,7 @@ pub fn create_schedule(c: Client, input: CreateScheduleInput) -> Result[CreateSc
 }
 
 /// Creates the specified schedule group.
-pub fn create_schedule_group(c: Client, input: CreateScheduleGroupInput) -> Result[CreateScheduleGroupOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_schedule_group(c: Client, input: CreateScheduleGroupInput) -> Result[CreateScheduleGroupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateScheduleGroup")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1471,7 +1471,7 @@ pub fn create_schedule_group(c: Client, input: CreateScheduleGroupInput) -> Resu
 }
 
 /// Deletes the specified schedule.
-pub fn delete_schedule(c: Client, input: DeleteScheduleInput) -> Result[DeleteScheduleOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_schedule(c: Client, input: DeleteScheduleInput) -> Result[DeleteScheduleOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteSchedule")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1494,7 +1494,7 @@ pub fn delete_schedule(c: Client, input: DeleteScheduleInput) -> Result[DeleteSc
 }
 
 /// Deletes the specified schedule group.
-pub fn delete_schedule_group(c: Client, input: DeleteScheduleGroupInput) -> Result[DeleteScheduleGroupOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_schedule_group(c: Client, input: DeleteScheduleGroupInput) -> Result[DeleteScheduleGroupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteScheduleGroup")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1513,7 +1513,7 @@ pub fn delete_schedule_group(c: Client, input: DeleteScheduleGroupInput) -> Resu
 }
 
 /// Retrieves the specified schedule.
-pub fn get_schedule(c: Client, input: GetScheduleInput) -> Result[GetScheduleOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_schedule(c: Client, input: GetScheduleInput) -> Result[GetScheduleOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetSchedule")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1534,7 +1534,7 @@ pub fn get_schedule(c: Client, input: GetScheduleInput) -> Result[GetScheduleOut
 }
 
 /// Retrieves the specified schedule group.
-pub fn get_schedule_group(c: Client, input: GetScheduleGroupInput) -> Result[GetScheduleGroupOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_schedule_group(c: Client, input: GetScheduleGroupInput) -> Result[GetScheduleGroupOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetScheduleGroup")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1551,7 +1551,7 @@ pub fn get_schedule_group(c: Client, input: GetScheduleGroupInput) -> Result[Get
 }
 
 /// Returns a paginated list of your schedule groups.
-pub fn list_schedule_groups(c: Client, input: ListScheduleGroupsInput) -> Result[ListScheduleGroupsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_schedule_groups(c: Client, input: ListScheduleGroupsInput) -> Result[ListScheduleGroupsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListScheduleGroups")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1579,7 +1579,7 @@ pub fn list_schedule_groups(c: Client, input: ListScheduleGroupsInput) -> Result
 }
 
 /// Every page of `list_schedule_groups`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_schedule_groups_pages(c: Client, input: ListScheduleGroupsInput, max_pages: usize) -> Result[List[ListScheduleGroupsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_schedule_groups_pages(c: Client, input: ListScheduleGroupsInput, max_pages: usize) -> Result[List[ListScheduleGroupsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListScheduleGroupsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1602,7 +1602,7 @@ pub fn list_schedule_groups_pages(c: Client, input: ListScheduleGroupsInput, max
 }
 
 /// Returns a paginated list of your EventBridge Scheduler schedules.
-pub fn list_schedules(c: Client, input: ListSchedulesInput) -> Result[ListSchedulesOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_schedules(c: Client, input: ListSchedulesInput) -> Result[ListSchedulesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSchedules")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1638,7 +1638,7 @@ pub fn list_schedules(c: Client, input: ListSchedulesInput) -> Result[ListSchedu
 }
 
 /// Every page of `list_schedules`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_schedules_pages(c: Client, input: ListSchedulesInput, max_pages: usize) -> Result[List[ListSchedulesOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_schedules_pages(c: Client, input: ListSchedulesInput, max_pages: usize) -> Result[List[ListSchedulesOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSchedulesOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1661,7 +1661,7 @@ pub fn list_schedules_pages(c: Client, input: ListSchedulesInput, max_pages: usi
 }
 
 /// Lists the tags associated with the Scheduler resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1678,7 +1678,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Assigns one or more tags (key-value pairs) to the specified EventBridge Scheduler resource.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1695,7 +1695,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOut
 }
 
 /// Removes one or more tags from the specified EventBridge Scheduler schedule group.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1711,7 +1711,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResou
 }
 
 /// Updates the specified schedule.
-pub fn update_schedule(c: Client, input: UpdateScheduleInput) -> Result[UpdateScheduleOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_schedule(c: Client, input: UpdateScheduleInput) -> Result[UpdateScheduleOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateSchedule")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1733,4 +1733,4 @@ pub fn update_schedule(c: Client, input: UpdateScheduleInput) -> Result[UpdateSc
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://scheduler-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://scheduler-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://scheduler.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://scheduler.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://scheduler-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://scheduler-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://scheduler.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://scheduler.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

@@ -15,203 +15,203 @@ import aws.client as runtime
 import aws.partitions
 
 /// A rbin client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("rbin"), String.from("rbin"), client.RestJson1, String.from("2021-06-15"), rules, String.from("AmazonRecycleBin"), false)))
 }
 
 /// Information about the retention period for which the retention rule is to retain resources.
-pub type RetentionPeriod = { retention_period_value: i32, retention_period_unit: String }
+type RetentionPeriod = { retention_period_value: i32, retention_period_unit: String }
 
 /// Information about the tags to assign to the retention rule.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
 /// [Tag-level retention rules only] Information about the resource tags used to identify resources that are retained by the retention rule.
-pub type ResourceTag = { resource_tag_key: String, resource_tag_value: Option[String] }
+type ResourceTag = { resource_tag_key: String, resource_tag_value: Option[String] }
 
 /// Information about the retention rule unlock delay.
-pub type UnlockDelay = { unlock_delay_value: i32, unlock_delay_unit: String }
+type UnlockDelay = { unlock_delay_value: i32, unlock_delay_unit: String }
 
 /// Information about a retention rule lock configuration.
-pub type LockConfiguration = { unlock_delay: UnlockDelay }
+type LockConfiguration = { unlock_delay: UnlockDelay }
 
-pub type CreateRuleRequest = { retention_period: RetentionPeriod, description: Option[String], tags: Option[List[Tag]], resource_type: String, resource_tags: Option[List[ResourceTag]], lock_configuration: Option[LockConfiguration], exclude_resource_tags: Option[List[ResourceTag]] }
+type CreateRuleRequest = { retention_period: RetentionPeriod, description: Option[String], tags: Option[List[Tag]], resource_type: String, resource_tags: Option[List[ResourceTag]], lock_configuration: Option[LockConfiguration], exclude_resource_tags: Option[List[ResourceTag]] }
 
-pub type CreateRuleResponse = { identifier: Option[String], retention_period: Option[RetentionPeriod], description: Option[String], tags: Option[List[Tag]], resource_type: Option[String], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_configuration: Option[LockConfiguration], lock_state: Option[String], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
+type CreateRuleResponse = { identifier: Option[String], retention_period: Option[RetentionPeriod], description: Option[String], tags: Option[List[Tag]], resource_type: Option[String], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_configuration: Option[LockConfiguration], lock_state: Option[String], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
 
-pub type DeleteRuleRequest = { identifier: String }
+type DeleteRuleRequest = { identifier: String }
 
-pub type DeleteRuleResponse = { unused_: bool }
+type DeleteRuleResponse = { unused_: bool }
 
-pub type GetRuleRequest = { identifier: String }
+type GetRuleRequest = { identifier: String }
 
-pub type GetRuleResponse = { identifier: Option[String], description: Option[String], resource_type: Option[String], retention_period: Option[RetentionPeriod], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_configuration: Option[LockConfiguration], lock_state: Option[String], lock_end_time: Option[time.Timestamp], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
+type GetRuleResponse = { identifier: Option[String], description: Option[String], resource_type: Option[String], retention_period: Option[RetentionPeriod], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_configuration: Option[LockConfiguration], lock_state: Option[String], lock_end_time: Option[time.Timestamp], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
 
-pub type ListRulesRequest = { max_results: Option[i32], next_token: Option[String], resource_type: String, resource_tags: Option[List[ResourceTag]], lock_state: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
+type ListRulesRequest = { max_results: Option[i32], next_token: Option[String], resource_type: String, resource_tags: Option[List[ResourceTag]], lock_state: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
 
 /// Information about a Recycle Bin retention rule.
-pub type RuleSummary = { identifier: Option[String], description: Option[String], retention_period: Option[RetentionPeriod], lock_state: Option[String], rule_arn: Option[String] }
+type RuleSummary = { identifier: Option[String], description: Option[String], retention_period: Option[RetentionPeriod], lock_state: Option[String], rule_arn: Option[String] }
 
-pub type ListRulesResponse = { rules: Option[List[RuleSummary]], next_token: Option[String] }
+type ListRulesResponse = { rules: Option[List[RuleSummary]], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
+type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
 
-pub type LockRuleRequest = { identifier: String, lock_configuration: LockConfiguration }
+type LockRuleRequest = { identifier: String, lock_configuration: LockConfiguration }
 
-pub type LockRuleResponse = { identifier: Option[String], description: Option[String], resource_type: Option[String], retention_period: Option[RetentionPeriod], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_configuration: Option[LockConfiguration], lock_state: Option[String], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
+type LockRuleResponse = { identifier: Option[String], description: Option[String], resource_type: Option[String], retention_period: Option[RetentionPeriod], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_configuration: Option[LockConfiguration], lock_state: Option[String], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
+type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UnlockRuleRequest = { identifier: String }
+type UnlockRuleRequest = { identifier: String }
 
-pub type UnlockRuleResponse = { identifier: Option[String], description: Option[String], resource_type: Option[String], retention_period: Option[RetentionPeriod], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_configuration: Option[LockConfiguration], lock_state: Option[String], lock_end_time: Option[time.Timestamp], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
+type UnlockRuleResponse = { identifier: Option[String], description: Option[String], resource_type: Option[String], retention_period: Option[RetentionPeriod], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_configuration: Option[LockConfiguration], lock_state: Option[String], lock_end_time: Option[time.Timestamp], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateRuleRequest = { identifier: String, retention_period: Option[RetentionPeriod], description: Option[String], resource_type: Option[String], resource_tags: Option[List[ResourceTag]], exclude_resource_tags: Option[List[ResourceTag]] }
+type UpdateRuleRequest = { identifier: String, retention_period: Option[RetentionPeriod], description: Option[String], resource_type: Option[String], resource_tags: Option[List[ResourceTag]], exclude_resource_tags: Option[List[ResourceTag]] }
 
-pub type UpdateRuleResponse = { identifier: Option[String], retention_period: Option[RetentionPeriod], description: Option[String], resource_type: Option[String], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_state: Option[String], lock_end_time: Option[time.Timestamp], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
+type UpdateRuleResponse = { identifier: Option[String], retention_period: Option[RetentionPeriod], description: Option[String], resource_type: Option[String], resource_tags: Option[List[ResourceTag]], status: Option[String], lock_state: Option[String], lock_end_time: Option[time.Timestamp], rule_arn: Option[String], exclude_resource_tags: Option[List[ResourceTag]] }
 
 /// A RetentionPeriod with its required members, the others unset.
-pub fn new_retention_period(retention_period_value: i32, retention_period_unit: String) -> RetentionPeriod { RetentionPeriod(retention_period_value, retention_period_unit) }
+fn new_retention_period(retention_period_value: i32, retention_period_unit: String) -> RetentionPeriod { RetentionPeriod(retention_period_value, retention_period_unit) }
 
-fn zero_RetentionPeriod() -> RetentionPeriod { RetentionPeriod(0, String.from("")) }
+private fn zero_RetentionPeriod() -> RetentionPeriod { RetentionPeriod(0, String.from("")) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A ResourceTag with its required members, the others unset.
-pub fn new_resource_tag(resource_tag_key: String) -> ResourceTag { ResourceTag(resource_tag_key, None) }
+fn new_resource_tag(resource_tag_key: String) -> ResourceTag { ResourceTag(resource_tag_key, None) }
 
-fn zero_ResourceTag() -> ResourceTag { ResourceTag(String.from(""), None) }
+private fn zero_ResourceTag() -> ResourceTag { ResourceTag(String.from(""), None) }
 
 /// A UnlockDelay with its required members, the others unset.
-pub fn new_unlock_delay(unlock_delay_value: i32, unlock_delay_unit: String) -> UnlockDelay { UnlockDelay(unlock_delay_value, unlock_delay_unit) }
+fn new_unlock_delay(unlock_delay_value: i32, unlock_delay_unit: String) -> UnlockDelay { UnlockDelay(unlock_delay_value, unlock_delay_unit) }
 
-fn zero_UnlockDelay() -> UnlockDelay { UnlockDelay(0, String.from("")) }
+private fn zero_UnlockDelay() -> UnlockDelay { UnlockDelay(0, String.from("")) }
 
 /// A LockConfiguration with its required members, the others unset.
-pub fn new_lock_configuration(unlock_delay: UnlockDelay) -> LockConfiguration { LockConfiguration(unlock_delay) }
+fn new_lock_configuration(unlock_delay: UnlockDelay) -> LockConfiguration { LockConfiguration(unlock_delay) }
 
-fn zero_LockConfiguration() -> LockConfiguration { LockConfiguration(zero_UnlockDelay()) }
+private fn zero_LockConfiguration() -> LockConfiguration { LockConfiguration(zero_UnlockDelay()) }
 
 /// A CreateRuleRequest with its required members, the others unset.
-pub fn new_create_rule_request(retention_period: RetentionPeriod, resource_type: String) -> CreateRuleRequest { CreateRuleRequest(retention_period, None, None, resource_type, None, None, None) }
+fn new_create_rule_request(retention_period: RetentionPeriod, resource_type: String) -> CreateRuleRequest { CreateRuleRequest(retention_period, None, None, resource_type, None, None, None) }
 
-fn zero_CreateRuleRequest() -> CreateRuleRequest { CreateRuleRequest(zero_RetentionPeriod(), None, None, String.from(""), None, None, None) }
+private fn zero_CreateRuleRequest() -> CreateRuleRequest { CreateRuleRequest(zero_RetentionPeriod(), None, None, String.from(""), None, None, None) }
 
 /// A CreateRuleResponse with its required members, the others unset.
-pub fn new_create_rule_response() -> CreateRuleResponse { CreateRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_create_rule_response() -> CreateRuleResponse { CreateRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateRuleResponse() -> CreateRuleResponse { CreateRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateRuleResponse() -> CreateRuleResponse { CreateRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DeleteRuleRequest with its required members, the others unset.
-pub fn new_delete_rule_request(identifier: String) -> DeleteRuleRequest { DeleteRuleRequest(identifier) }
+fn new_delete_rule_request(identifier: String) -> DeleteRuleRequest { DeleteRuleRequest(identifier) }
 
-fn zero_DeleteRuleRequest() -> DeleteRuleRequest { DeleteRuleRequest(String.from("")) }
+private fn zero_DeleteRuleRequest() -> DeleteRuleRequest { DeleteRuleRequest(String.from("")) }
 
 /// A DeleteRuleResponse with its required members, the others unset.
-pub fn new_delete_rule_response() -> DeleteRuleResponse { DeleteRuleResponse(false) }
+fn new_delete_rule_response() -> DeleteRuleResponse { DeleteRuleResponse(false) }
 
-fn zero_DeleteRuleResponse() -> DeleteRuleResponse { DeleteRuleResponse(false) }
+private fn zero_DeleteRuleResponse() -> DeleteRuleResponse { DeleteRuleResponse(false) }
 
 /// A GetRuleRequest with its required members, the others unset.
-pub fn new_get_rule_request(identifier: String) -> GetRuleRequest { GetRuleRequest(identifier) }
+fn new_get_rule_request(identifier: String) -> GetRuleRequest { GetRuleRequest(identifier) }
 
-fn zero_GetRuleRequest() -> GetRuleRequest { GetRuleRequest(String.from("")) }
+private fn zero_GetRuleRequest() -> GetRuleRequest { GetRuleRequest(String.from("")) }
 
 /// A GetRuleResponse with its required members, the others unset.
-pub fn new_get_rule_response() -> GetRuleResponse { GetRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_rule_response() -> GetRuleResponse { GetRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetRuleResponse() -> GetRuleResponse { GetRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetRuleResponse() -> GetRuleResponse { GetRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListRulesRequest with its required members, the others unset.
-pub fn new_list_rules_request(resource_type: String) -> ListRulesRequest { ListRulesRequest(None, None, resource_type, None, None, None) }
+fn new_list_rules_request(resource_type: String) -> ListRulesRequest { ListRulesRequest(None, None, resource_type, None, None, None) }
 
-fn zero_ListRulesRequest() -> ListRulesRequest { ListRulesRequest(None, None, String.from(""), None, None, None) }
+private fn zero_ListRulesRequest() -> ListRulesRequest { ListRulesRequest(None, None, String.from(""), None, None, None) }
 
 /// A RuleSummary with its required members, the others unset.
-pub fn new_rule_summary() -> RuleSummary { RuleSummary(None, None, None, None, None) }
+fn new_rule_summary() -> RuleSummary { RuleSummary(None, None, None, None, None) }
 
-fn zero_RuleSummary() -> RuleSummary { RuleSummary(None, None, None, None, None) }
+private fn zero_RuleSummary() -> RuleSummary { RuleSummary(None, None, None, None, None) }
 
 /// A ListRulesResponse with its required members, the others unset.
-pub fn new_list_rules_response() -> ListRulesResponse { ListRulesResponse(None, None) }
+fn new_list_rules_response() -> ListRulesResponse { ListRulesResponse(None, None) }
 
-fn zero_ListRulesResponse() -> ListRulesResponse { ListRulesResponse(None, None) }
+private fn zero_ListRulesResponse() -> ListRulesResponse { ListRulesResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A LockRuleRequest with its required members, the others unset.
-pub fn new_lock_rule_request(identifier: String, lock_configuration: LockConfiguration) -> LockRuleRequest { LockRuleRequest(identifier, lock_configuration) }
+fn new_lock_rule_request(identifier: String, lock_configuration: LockConfiguration) -> LockRuleRequest { LockRuleRequest(identifier, lock_configuration) }
 
-fn zero_LockRuleRequest() -> LockRuleRequest { LockRuleRequest(String.from(""), zero_LockConfiguration()) }
+private fn zero_LockRuleRequest() -> LockRuleRequest { LockRuleRequest(String.from(""), zero_LockConfiguration()) }
 
 /// A LockRuleResponse with its required members, the others unset.
-pub fn new_lock_rule_response() -> LockRuleResponse { LockRuleResponse(None, None, None, None, None, None, None, None, None, None) }
+fn new_lock_rule_response() -> LockRuleResponse { LockRuleResponse(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_LockRuleResponse() -> LockRuleResponse { LockRuleResponse(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_LockRuleResponse() -> LockRuleResponse { LockRuleResponse(None, None, None, None, None, None, None, None, None, None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UnlockRuleRequest with its required members, the others unset.
-pub fn new_unlock_rule_request(identifier: String) -> UnlockRuleRequest { UnlockRuleRequest(identifier) }
+fn new_unlock_rule_request(identifier: String) -> UnlockRuleRequest { UnlockRuleRequest(identifier) }
 
-fn zero_UnlockRuleRequest() -> UnlockRuleRequest { UnlockRuleRequest(String.from("")) }
+private fn zero_UnlockRuleRequest() -> UnlockRuleRequest { UnlockRuleRequest(String.from("")) }
 
 /// A UnlockRuleResponse with its required members, the others unset.
-pub fn new_unlock_rule_response() -> UnlockRuleResponse { UnlockRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_unlock_rule_response() -> UnlockRuleResponse { UnlockRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UnlockRuleResponse() -> UnlockRuleResponse { UnlockRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UnlockRuleResponse() -> UnlockRuleResponse { UnlockRuleResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateRuleRequest with its required members, the others unset.
-pub fn new_update_rule_request(identifier: String) -> UpdateRuleRequest { UpdateRuleRequest(identifier, None, None, None, None, None) }
+fn new_update_rule_request(identifier: String) -> UpdateRuleRequest { UpdateRuleRequest(identifier, None, None, None, None, None) }
 
-fn zero_UpdateRuleRequest() -> UpdateRuleRequest { UpdateRuleRequest(String.from(""), None, None, None, None, None) }
+private fn zero_UpdateRuleRequest() -> UpdateRuleRequest { UpdateRuleRequest(String.from(""), None, None, None, None, None) }
 
 /// A UpdateRuleResponse with its required members, the others unset.
-pub fn new_update_rule_response() -> UpdateRuleResponse { UpdateRuleResponse(None, None, None, None, None, None, None, None, None, None) }
+fn new_update_rule_response() -> UpdateRuleResponse { UpdateRuleResponse(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateRuleResponse() -> UpdateRuleResponse { UpdateRuleResponse(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateRuleResponse() -> UpdateRuleResponse { UpdateRuleResponse(None, None, None, None, None, None, None, None, None, None) }
 
-fn js_RetentionPeriod(inout w: json.Writer, v: RetentionPeriod) {
+private fn js_RetentionPeriod(inout w: json.Writer, v: RetentionPeriod) {
     w.begin_object()
     w.key(sys.lit("RetentionPeriodValue"))
     w.int(v.retention_period_value as i64)
@@ -220,14 +220,14 @@ fn js_RetentionPeriod(inout w: json.Writer, v: RetentionPeriod) {
     w.end_object()
 }
 
-fn jd_RetentionPeriod(d: json.Doc, id: u32) -> RetentionPeriod {
+private fn jd_RetentionPeriod(d: json.Doc, id: u32) -> RetentionPeriod {
     RetentionPeriod(
         match codec.member(d, id, "RetentionPeriodValue") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "RetentionPeriodUnit") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -236,14 +236,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -251,7 +251,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -260,7 +260,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_ResourceTag(inout w: json.Writer, v: ResourceTag) {
+private fn js_ResourceTag(inout w: json.Writer, v: ResourceTag) {
     w.begin_object()
     w.key(sys.lit("ResourceTagKey"))
     w.string(v.resource_tag_key.bytes())
@@ -274,14 +274,14 @@ fn js_ResourceTag(inout w: json.Writer, v: ResourceTag) {
     w.end_object()
 }
 
-fn jd_ResourceTag(d: json.Doc, id: u32) -> ResourceTag {
+private fn jd_ResourceTag(d: json.Doc, id: u32) -> ResourceTag {
     ResourceTag(
         match codec.member(d, id, "ResourceTagKey") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ResourceTagValue") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CResourceTags(inout w: json.Writer, v: List[ResourceTag]) {
+private fn js_CResourceTags(inout w: json.Writer, v: List[ResourceTag]) {
     w.begin_array()
     for x in v {
         js_ResourceTag(inout w, x)
@@ -289,7 +289,7 @@ fn js_CResourceTags(inout w: json.Writer, v: List[ResourceTag]) {
     w.end_array()
 }
 
-fn jd_CResourceTags(d: json.Doc, id: u32) -> List[ResourceTag] {
+private fn jd_CResourceTags(d: json.Doc, id: u32) -> List[ResourceTag] {
     let mut out: List[ResourceTag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -298,7 +298,7 @@ fn jd_CResourceTags(d: json.Doc, id: u32) -> List[ResourceTag] {
     out
 }
 
-fn js_UnlockDelay(inout w: json.Writer, v: UnlockDelay) {
+private fn js_UnlockDelay(inout w: json.Writer, v: UnlockDelay) {
     w.begin_object()
     w.key(sys.lit("UnlockDelayValue"))
     w.int(v.unlock_delay_value as i64)
@@ -307,27 +307,27 @@ fn js_UnlockDelay(inout w: json.Writer, v: UnlockDelay) {
     w.end_object()
 }
 
-fn jd_UnlockDelay(d: json.Doc, id: u32) -> UnlockDelay {
+private fn jd_UnlockDelay(d: json.Doc, id: u32) -> UnlockDelay {
     UnlockDelay(
         match codec.member(d, id, "UnlockDelayValue") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "UnlockDelayUnit") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_LockConfiguration(inout w: json.Writer, v: LockConfiguration) {
+private fn js_LockConfiguration(inout w: json.Writer, v: LockConfiguration) {
     w.begin_object()
     w.key(sys.lit("UnlockDelay"))
     js_UnlockDelay(inout w, v.unlock_delay)
     w.end_object()
 }
 
-fn jd_LockConfiguration(d: json.Doc, id: u32) -> LockConfiguration {
+private fn jd_LockConfiguration(d: json.Doc, id: u32) -> LockConfiguration {
     LockConfiguration(
         match codec.member(d, id, "UnlockDelay") { Some(n) => jd_UnlockDelay(d, n), None => zero_UnlockDelay() }
     )
 }
 
-fn js_CExcludeResourceTags(inout w: json.Writer, v: List[ResourceTag]) {
+private fn js_CExcludeResourceTags(inout w: json.Writer, v: List[ResourceTag]) {
     w.begin_array()
     for x in v {
         js_ResourceTag(inout w, x)
@@ -335,7 +335,7 @@ fn js_CExcludeResourceTags(inout w: json.Writer, v: List[ResourceTag]) {
     w.end_array()
 }
 
-fn jd_CExcludeResourceTags(d: json.Doc, id: u32) -> List[ResourceTag] {
+private fn jd_CExcludeResourceTags(d: json.Doc, id: u32) -> List[ResourceTag] {
     let mut out: List[ResourceTag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -344,7 +344,7 @@ fn jd_CExcludeResourceTags(d: json.Doc, id: u32) -> List[ResourceTag] {
     out
 }
 
-fn js_CreateRuleRequest(inout w: json.Writer, v: CreateRuleRequest) {
+private fn js_CreateRuleRequest(inout w: json.Writer, v: CreateRuleRequest) {
     w.begin_object()
     w.key(sys.lit("RetentionPeriod"))
     js_RetentionPeriod(inout w, v.retention_period)
@@ -388,7 +388,7 @@ fn js_CreateRuleRequest(inout w: json.Writer, v: CreateRuleRequest) {
     w.end_object()
 }
 
-fn jd_CreateRuleResponse(d: json.Doc, id: u32) -> CreateRuleResponse {
+private fn jd_CreateRuleResponse(d: json.Doc, id: u32) -> CreateRuleResponse {
     CreateRuleResponse(
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "RetentionPeriod") { Some(n) => Some(jd_RetentionPeriod(d, n)), None => None },
@@ -404,23 +404,23 @@ fn jd_CreateRuleResponse(d: json.Doc, id: u32) -> CreateRuleResponse {
     )
 }
 
-fn js_DeleteRuleRequest(inout w: json.Writer, v: DeleteRuleRequest) {
+private fn js_DeleteRuleRequest(inout w: json.Writer, v: DeleteRuleRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteRuleResponse(d: json.Doc, id: u32) -> DeleteRuleResponse {
+private fn jd_DeleteRuleResponse(d: json.Doc, id: u32) -> DeleteRuleResponse {
     DeleteRuleResponse(
         false
     )
 }
 
-fn js_GetRuleRequest(inout w: json.Writer, v: GetRuleRequest) {
+private fn js_GetRuleRequest(inout w: json.Writer, v: GetRuleRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetRuleResponse(d: json.Doc, id: u32) -> GetRuleResponse {
+private fn jd_GetRuleResponse(d: json.Doc, id: u32) -> GetRuleResponse {
     GetRuleResponse(
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -436,7 +436,7 @@ fn jd_GetRuleResponse(d: json.Doc, id: u32) -> GetRuleResponse {
     )
 }
 
-fn js_ListRulesRequest(inout w: json.Writer, v: ListRulesRequest) {
+private fn js_ListRulesRequest(inout w: json.Writer, v: ListRulesRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -478,7 +478,7 @@ fn js_ListRulesRequest(inout w: json.Writer, v: ListRulesRequest) {
     w.end_object()
 }
 
-fn jd_RuleSummary(d: json.Doc, id: u32) -> RuleSummary {
+private fn jd_RuleSummary(d: json.Doc, id: u32) -> RuleSummary {
     RuleSummary(
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -488,7 +488,7 @@ fn jd_RuleSummary(d: json.Doc, id: u32) -> RuleSummary {
     )
 }
 
-fn jd_CRuleSummaryList(d: json.Doc, id: u32) -> List[RuleSummary] {
+private fn jd_CRuleSummaryList(d: json.Doc, id: u32) -> List[RuleSummary] {
     let mut out: List[RuleSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -497,32 +497,32 @@ fn jd_CRuleSummaryList(d: json.Doc, id: u32) -> List[RuleSummary] {
     out
 }
 
-fn jd_ListRulesResponse(d: json.Doc, id: u32) -> ListRulesResponse {
+private fn jd_ListRulesResponse(d: json.Doc, id: u32) -> ListRulesResponse {
     ListRulesResponse(
         match codec.member(d, id, "Rules") { Some(n) => Some(jd_CRuleSummaryList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn js_LockRuleRequest(inout w: json.Writer, v: LockRuleRequest) {
+private fn js_LockRuleRequest(inout w: json.Writer, v: LockRuleRequest) {
     w.begin_object()
     w.key(sys.lit("LockConfiguration"))
     js_LockConfiguration(inout w, v.lock_configuration)
     w.end_object()
 }
 
-fn jd_LockRuleResponse(d: json.Doc, id: u32) -> LockRuleResponse {
+private fn jd_LockRuleResponse(d: json.Doc, id: u32) -> LockRuleResponse {
     LockRuleResponse(
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -537,25 +537,25 @@ fn jd_LockRuleResponse(d: json.Doc, id: u32) -> LockRuleResponse {
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("Tags"))
     js_CTagList(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_UnlockRuleRequest(inout w: json.Writer, v: UnlockRuleRequest) {
+private fn js_UnlockRuleRequest(inout w: json.Writer, v: UnlockRuleRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UnlockRuleResponse(d: json.Doc, id: u32) -> UnlockRuleResponse {
+private fn jd_UnlockRuleResponse(d: json.Doc, id: u32) -> UnlockRuleResponse {
     UnlockRuleResponse(
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -571,7 +571,7 @@ fn jd_UnlockRuleResponse(d: json.Doc, id: u32) -> UnlockRuleResponse {
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -579,18 +579,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateRuleRequest(inout w: json.Writer, v: UpdateRuleRequest) {
+private fn js_UpdateRuleRequest(inout w: json.Writer, v: UpdateRuleRequest) {
     w.begin_object()
     match v.retention_period {
         Some(x) => {
@@ -630,7 +630,7 @@ fn js_UpdateRuleRequest(inout w: json.Writer, v: UpdateRuleRequest) {
     w.end_object()
 }
 
-fn jd_UpdateRuleResponse(d: json.Doc, id: u32) -> UpdateRuleResponse {
+private fn jd_UpdateRuleResponse(d: json.Doc, id: u32) -> UpdateRuleResponse {
     UpdateRuleResponse(
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "RetentionPeriod") { Some(n) => Some(jd_RetentionPeriod(d, n)), None => None },
@@ -646,7 +646,7 @@ fn jd_UpdateRuleResponse(d: json.Doc, id: u32) -> UpdateRuleResponse {
 }
 
 /// Creates a Recycle Bin retention rule.
-pub fn create_rule(c: Client, input: CreateRuleRequest) -> Result[CreateRuleResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_rule(c: Client, input: CreateRuleRequest) -> Result[CreateRuleResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateRule")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -666,7 +666,7 @@ pub fn create_rule(c: Client, input: CreateRuleRequest) -> Result[CreateRuleResp
 }
 
 /// Deletes a Recycle Bin retention rule.
-pub fn delete_rule(c: Client, input: DeleteRuleRequest) -> Result[DeleteRuleResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_rule(c: Client, input: DeleteRuleRequest) -> Result[DeleteRuleResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteRule")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -679,7 +679,7 @@ pub fn delete_rule(c: Client, input: DeleteRuleRequest) -> Result[DeleteRuleResp
 }
 
 /// Gets information about a Recycle Bin retention rule.
-pub fn get_rule(c: Client, input: GetRuleRequest) -> Result[GetRuleResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_rule(c: Client, input: GetRuleRequest) -> Result[GetRuleResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRule")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -696,7 +696,7 @@ pub fn get_rule(c: Client, input: GetRuleRequest) -> Result[GetRuleResponse, cli
 }
 
 /// Lists the Recycle Bin retention rules in the Region.
-pub fn list_rules(c: Client, input: ListRulesRequest) -> Result[ListRulesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_rules(c: Client, input: ListRulesRequest) -> Result[ListRulesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListRules")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -716,7 +716,7 @@ pub fn list_rules(c: Client, input: ListRulesRequest) -> Result[ListRulesRespons
 }
 
 /// Every page of `list_rules`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_rules_pages(c: Client, input: ListRulesRequest, max_pages: usize) -> Result[List[ListRulesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_rules_pages(c: Client, input: ListRulesRequest, max_pages: usize) -> Result[List[ListRulesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListRulesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -739,7 +739,7 @@ pub fn list_rules_pages(c: Client, input: ListRulesRequest, max_pages: usize) ->
 }
 
 /// Lists the tags assigned to a retention rule.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -756,7 +756,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Locks a Region-level retention rule.
-pub fn lock_rule(c: Client, input: LockRuleRequest) -> Result[LockRuleResponse, client.Error] uses net, io, clock, threads, fs {
+fn lock_rule(c: Client, input: LockRuleRequest) -> Result[LockRuleResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("LockRule")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -778,7 +778,7 @@ pub fn lock_rule(c: Client, input: LockRuleRequest) -> Result[LockRuleResponse, 
 }
 
 /// Assigns tags to the specified retention rule.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -795,7 +795,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Unlocks a retention rule.
-pub fn unlock_rule(c: Client, input: UnlockRuleRequest) -> Result[UnlockRuleResponse, client.Error] uses net, io, clock, threads, fs {
+fn unlock_rule(c: Client, input: UnlockRuleRequest) -> Result[UnlockRuleResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UnlockRule")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -813,7 +813,7 @@ pub fn unlock_rule(c: Client, input: UnlockRuleRequest) -> Result[UnlockRuleResp
 }
 
 /// Unassigns a tag from a retention rule.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -829,7 +829,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates an existing Recycle Bin retention rule.
-pub fn update_rule(c: Client, input: UpdateRuleRequest) -> Result[UpdateRuleResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_rule(c: Client, input: UpdateRuleRequest) -> Result[UpdateRuleResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateRule")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -849,4 +849,4 @@ pub fn update_rule(c: Client, input: UpdateRuleRequest) -> Result[UpdateRuleResp
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rbin-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rbin-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rbin.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rbin.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rbin-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rbin-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rbin.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rbin.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

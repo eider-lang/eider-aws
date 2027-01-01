@@ -16,109 +16,109 @@ import aws.partitions
 import aws.streaming
 
 /// A MediaStore Data client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("MediaStore Data"), String.from("mediastore"), client.RestJson1, String.from("2017-09-01"), rules, String.from("MediaStoreObject_20170901"), false)))
 }
 
-pub type DeleteObjectRequest = { path: String }
+type DeleteObjectRequest = { path: String }
 
-pub type DeleteObjectResponse = { unused_: bool }
+type DeleteObjectResponse = { unused_: bool }
 
-pub type DescribeObjectRequest = { path: String }
+type DescribeObjectRequest = { path: String }
 
-pub type DescribeObjectResponse = { e_tag: Option[String], content_type: Option[String], content_length: Option[i64], cache_control: Option[String], last_modified: Option[time.Timestamp] }
+type DescribeObjectResponse = { e_tag: Option[String], content_type: Option[String], content_length: Option[i64], cache_control: Option[String], last_modified: Option[time.Timestamp] }
 
-pub type GetObjectRequest = { path: String, range: Option[String] }
+type GetObjectRequest = { path: String, range: Option[String] }
 
-pub type GetObjectResponse = { body: List[u8], cache_control: Option[String], content_range: Option[String], content_length: Option[i64], content_type: Option[String], e_tag: Option[String], last_modified: Option[time.Timestamp], status_code: i32 }
+type GetObjectResponse = { body: List[u8], cache_control: Option[String], content_range: Option[String], content_length: Option[i64], content_type: Option[String], e_tag: Option[String], last_modified: Option[time.Timestamp], status_code: i32 }
 
-pub type ListItemsRequest = { path: Option[String], max_results: Option[i32], next_token: Option[String] }
+type ListItemsRequest = { path: Option[String], max_results: Option[i32], next_token: Option[String] }
 
 /// A metadata entry for a folder or object.
-pub type Item = { name: Option[String], type_: Option[String], e_tag: Option[String], last_modified: Option[time.Timestamp], content_type: Option[String], content_length: Option[i64] }
+type Item = { name: Option[String], type_: Option[String], e_tag: Option[String], last_modified: Option[time.Timestamp], content_type: Option[String], content_length: Option[i64] }
 
-pub type ListItemsResponse = { items: Option[List[Item]], next_token: Option[String] }
+type ListItemsResponse = { items: Option[List[Item]], next_token: Option[String] }
 
-pub type PutObjectRequest = { body: List[u8], path: String, content_type: Option[String], cache_control: Option[String], storage_class: Option[String], upload_availability: Option[String] }
+type PutObjectRequest = { body: List[u8], path: String, content_type: Option[String], cache_control: Option[String], storage_class: Option[String], upload_availability: Option[String] }
 
-pub type PutObjectResponse = { content_sha256: Option[String], e_tag: Option[String], storage_class: Option[String] }
+type PutObjectResponse = { content_sha256: Option[String], e_tag: Option[String], storage_class: Option[String] }
 
 /// A DeleteObjectRequest with its required members, the others unset.
-pub fn new_delete_object_request(path: String) -> DeleteObjectRequest { DeleteObjectRequest(path) }
+fn new_delete_object_request(path: String) -> DeleteObjectRequest { DeleteObjectRequest(path) }
 
-fn zero_DeleteObjectRequest() -> DeleteObjectRequest { DeleteObjectRequest(String.from("")) }
+private fn zero_DeleteObjectRequest() -> DeleteObjectRequest { DeleteObjectRequest(String.from("")) }
 
 /// A DeleteObjectResponse with its required members, the others unset.
-pub fn new_delete_object_response() -> DeleteObjectResponse { DeleteObjectResponse(false) }
+fn new_delete_object_response() -> DeleteObjectResponse { DeleteObjectResponse(false) }
 
-fn zero_DeleteObjectResponse() -> DeleteObjectResponse { DeleteObjectResponse(false) }
+private fn zero_DeleteObjectResponse() -> DeleteObjectResponse { DeleteObjectResponse(false) }
 
 /// A DescribeObjectRequest with its required members, the others unset.
-pub fn new_describe_object_request(path: String) -> DescribeObjectRequest { DescribeObjectRequest(path) }
+fn new_describe_object_request(path: String) -> DescribeObjectRequest { DescribeObjectRequest(path) }
 
-fn zero_DescribeObjectRequest() -> DescribeObjectRequest { DescribeObjectRequest(String.from("")) }
+private fn zero_DescribeObjectRequest() -> DescribeObjectRequest { DescribeObjectRequest(String.from("")) }
 
 /// A DescribeObjectResponse with its required members, the others unset.
-pub fn new_describe_object_response() -> DescribeObjectResponse { DescribeObjectResponse(None, None, None, None, None) }
+fn new_describe_object_response() -> DescribeObjectResponse { DescribeObjectResponse(None, None, None, None, None) }
 
-fn zero_DescribeObjectResponse() -> DescribeObjectResponse { DescribeObjectResponse(None, None, None, None, None) }
+private fn zero_DescribeObjectResponse() -> DescribeObjectResponse { DescribeObjectResponse(None, None, None, None, None) }
 
 /// A GetObjectRequest with its required members, the others unset.
-pub fn new_get_object_request(path: String) -> GetObjectRequest { GetObjectRequest(path, None) }
+fn new_get_object_request(path: String) -> GetObjectRequest { GetObjectRequest(path, None) }
 
-fn zero_GetObjectRequest() -> GetObjectRequest { GetObjectRequest(String.from(""), None) }
+private fn zero_GetObjectRequest() -> GetObjectRequest { GetObjectRequest(String.from(""), None) }
 
 /// A GetObjectResponse with its required members, the others unset.
-pub fn new_get_object_response() -> GetObjectResponse { GetObjectResponse(codec.parse_blob(sys.lit("")), None, None, None, None, None, None, 0) }
+fn new_get_object_response() -> GetObjectResponse { GetObjectResponse(codec.parse_blob(sys.lit("")), None, None, None, None, None, None, 0) }
 
-fn zero_GetObjectResponse() -> GetObjectResponse { GetObjectResponse(codec.parse_blob(sys.lit("")), None, None, None, None, None, None, 0) }
+private fn zero_GetObjectResponse() -> GetObjectResponse { GetObjectResponse(codec.parse_blob(sys.lit("")), None, None, None, None, None, None, 0) }
 
 /// A ListItemsRequest with its required members, the others unset.
-pub fn new_list_items_request() -> ListItemsRequest { ListItemsRequest(None, None, None) }
+fn new_list_items_request() -> ListItemsRequest { ListItemsRequest(None, None, None) }
 
-fn zero_ListItemsRequest() -> ListItemsRequest { ListItemsRequest(None, None, None) }
+private fn zero_ListItemsRequest() -> ListItemsRequest { ListItemsRequest(None, None, None) }
 
 /// A Item with its required members, the others unset.
-pub fn new_item() -> Item { Item(None, None, None, None, None, None) }
+fn new_item() -> Item { Item(None, None, None, None, None, None) }
 
-fn zero_Item() -> Item { Item(None, None, None, None, None, None) }
+private fn zero_Item() -> Item { Item(None, None, None, None, None, None) }
 
 /// A ListItemsResponse with its required members, the others unset.
-pub fn new_list_items_response() -> ListItemsResponse { ListItemsResponse(None, None) }
+fn new_list_items_response() -> ListItemsResponse { ListItemsResponse(None, None) }
 
-fn zero_ListItemsResponse() -> ListItemsResponse { ListItemsResponse(None, None) }
+private fn zero_ListItemsResponse() -> ListItemsResponse { ListItemsResponse(None, None) }
 
 /// A PutObjectRequest with its required members, the others unset.
-pub fn new_put_object_request(body: List[u8], path: String) -> PutObjectRequest { PutObjectRequest(body, path, None, None, None, None) }
+fn new_put_object_request(body: List[u8], path: String) -> PutObjectRequest { PutObjectRequest(body, path, None, None, None, None) }
 
-fn zero_PutObjectRequest() -> PutObjectRequest { PutObjectRequest(List.new(), String.from(""), None, None, None, None) }
+private fn zero_PutObjectRequest() -> PutObjectRequest { PutObjectRequest(List.new(), String.from(""), None, None, None, None) }
 
 /// A PutObjectResponse with its required members, the others unset.
-pub fn new_put_object_response() -> PutObjectResponse { PutObjectResponse(None, None, None) }
+fn new_put_object_response() -> PutObjectResponse { PutObjectResponse(None, None, None) }
 
-fn zero_PutObjectResponse() -> PutObjectResponse { PutObjectResponse(None, None, None) }
+private fn zero_PutObjectResponse() -> PutObjectResponse { PutObjectResponse(None, None, None) }
 
-fn js_DeleteObjectRequest(inout w: json.Writer, v: DeleteObjectRequest) {
+private fn js_DeleteObjectRequest(inout w: json.Writer, v: DeleteObjectRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteObjectResponse(d: json.Doc, id: u32) -> DeleteObjectResponse {
+private fn jd_DeleteObjectResponse(d: json.Doc, id: u32) -> DeleteObjectResponse {
     DeleteObjectResponse(
         false
     )
 }
 
-fn js_DescribeObjectRequest(inout w: json.Writer, v: DescribeObjectRequest) {
+private fn js_DescribeObjectRequest(inout w: json.Writer, v: DescribeObjectRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeObjectResponse(d: json.Doc, id: u32) -> DescribeObjectResponse {
+private fn jd_DescribeObjectResponse(d: json.Doc, id: u32) -> DescribeObjectResponse {
     DescribeObjectResponse(
         match codec.member(d, id, "ETag") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ContentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -128,12 +128,12 @@ fn jd_DescribeObjectResponse(d: json.Doc, id: u32) -> DescribeObjectResponse {
     )
 }
 
-fn js_GetObjectRequest(inout w: json.Writer, v: GetObjectRequest) {
+private fn js_GetObjectRequest(inout w: json.Writer, v: GetObjectRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetObjectResponse(d: json.Doc, id: u32) -> GetObjectResponse {
+private fn jd_GetObjectResponse(d: json.Doc, id: u32) -> GetObjectResponse {
     GetObjectResponse(
         match codec.member(d, id, "Body") { Some(n) => codec.j_blob(d, n), None => codec.parse_blob(sys.lit("")) },
         match codec.member(d, id, "CacheControl") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -146,12 +146,12 @@ fn jd_GetObjectResponse(d: json.Doc, id: u32) -> GetObjectResponse {
     )
 }
 
-fn js_ListItemsRequest(inout w: json.Writer, v: ListItemsRequest) {
+private fn js_ListItemsRequest(inout w: json.Writer, v: ListItemsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Item(d: json.Doc, id: u32) -> Item {
+private fn jd_Item(d: json.Doc, id: u32) -> Item {
     Item(
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -162,7 +162,7 @@ fn jd_Item(d: json.Doc, id: u32) -> Item {
     )
 }
 
-fn jd_CItemList(d: json.Doc, id: u32) -> List[Item] {
+private fn jd_CItemList(d: json.Doc, id: u32) -> List[Item] {
     let mut out: List[Item] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -171,19 +171,19 @@ fn jd_CItemList(d: json.Doc, id: u32) -> List[Item] {
     out
 }
 
-fn jd_ListItemsResponse(d: json.Doc, id: u32) -> ListItemsResponse {
+private fn jd_ListItemsResponse(d: json.Doc, id: u32) -> ListItemsResponse {
     ListItemsResponse(
         match codec.member(d, id, "Items") { Some(n) => Some(jd_CItemList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PutObjectRequest(inout w: json.Writer, v: PutObjectRequest) {
+private fn js_PutObjectRequest(inout w: json.Writer, v: PutObjectRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PutObjectResponse(d: json.Doc, id: u32) -> PutObjectResponse {
+private fn jd_PutObjectResponse(d: json.Doc, id: u32) -> PutObjectResponse {
     PutObjectResponse(
         match codec.member(d, id, "ContentSHA256") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ETag") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -192,7 +192,7 @@ fn jd_PutObjectResponse(d: json.Doc, id: u32) -> PutObjectResponse {
 }
 
 /// Deletes an object at the specified path.
-pub fn delete_object(c: Client, input: DeleteObjectRequest) -> Result[DeleteObjectResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_object(c: Client, input: DeleteObjectRequest) -> Result[DeleteObjectResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteObject")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -205,7 +205,7 @@ pub fn delete_object(c: Client, input: DeleteObjectRequest) -> Result[DeleteObje
 }
 
 /// Gets the headers for an object at the specified path.
-pub fn describe_object(c: Client, input: DescribeObjectRequest) -> Result[DescribeObjectResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_object(c: Client, input: DescribeObjectRequest) -> Result[DescribeObjectResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeObject")
     req.method = String.from("HEAD")
     let mut path = String.from("")
@@ -237,7 +237,7 @@ pub fn describe_object(c: Client, input: DescribeObjectRequest) -> Result[Descri
     Ok(out)
 }
 
-fn rq_get_object(input: GetObjectRequest) -> client.Request uses io {
+private fn rq_get_object(input: GetObjectRequest) -> client.Request uses io {
     let mut req = client.request("GetObject")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -253,10 +253,10 @@ fn rq_get_object(input: GetObjectRequest) -> client.Request uses io {
 
 /// What `open_get_object` returns: the output with `body` empty, and in its place `body` to read
 /// (`aws.streaming`), to its end or until `close`.
-pub type GetObjectStream = { head: GetObjectResponse, body: streaming.Body }
+type GetObjectStream = { head: GetObjectResponse, body: streaming.Body }
 
 /// `get_object`, returning once the response's head is there, with `body` read as it arrives.
-pub fn open_get_object(c: Client, input: GetObjectRequest) -> Result[GetObjectStream, client.Error] uses net, io, clock, threads, fs {
+fn open_get_object(c: Client, input: GetObjectRequest) -> Result[GetObjectStream, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_object(input)
     let stop = streaming.canceller()
     let opened = runtime.open(c.cfg, c.svc, req, stop)?
@@ -292,7 +292,7 @@ pub fn open_get_object(c: Client, input: GetObjectRequest) -> Result[GetObjectSt
 }
 
 /// Downloads the object at the specified path.
-pub fn get_object(c: Client, input: GetObjectRequest) -> Result[GetObjectResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_object(c: Client, input: GetObjectRequest) -> Result[GetObjectResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_object(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_GetObjectResponse()
@@ -326,7 +326,7 @@ pub fn get_object(c: Client, input: GetObjectRequest) -> Result[GetObjectRespons
 }
 
 /// Provides a list of metadata entries about folders and objects in the specified folder.
-pub fn list_items(c: Client, input: ListItemsRequest) -> Result[ListItemsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_items(c: Client, input: ListItemsRequest) -> Result[ListItemsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListItems")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -354,7 +354,7 @@ pub fn list_items(c: Client, input: ListItemsRequest) -> Result[ListItemsRespons
 }
 
 /// Every page of `list_items`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_items_pages(c: Client, input: ListItemsRequest, max_pages: usize) -> Result[List[ListItemsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_items_pages(c: Client, input: ListItemsRequest, max_pages: usize) -> Result[List[ListItemsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListItemsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -376,7 +376,7 @@ pub fn list_items_pages(c: Client, input: ListItemsRequest, max_pages: usize) ->
     Ok(pages)
 }
 
-fn rq_put_object(input: PutObjectRequest) -> client.Request uses io {
+private fn rq_put_object(input: PutObjectRequest) -> client.Request uses io {
     let mut req = client.request("PutObject")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -407,7 +407,7 @@ fn rq_put_object(input: PutObjectRequest) -> client.Request uses io {
 
 /// `put_object` with `body` in place of the input's `body`, read while it is sent (`aws.streaming`'s
 /// `from_file`, `from_bytes`, `once`). The client's timeout is then for each piece, not the whole.
-pub fn put_object_from(c: Client, input: PutObjectRequest, body: streaming.Source) -> Result[PutObjectResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_object_from(c: Client, input: PutObjectRequest, body: streaming.Source) -> Result[PutObjectResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_put_object(input)
     let resp = runtime.invoke_from(c.cfg, c.svc, req, body, false)?
     let d = match codec.j_parse(resp.body.copy()) {
@@ -419,7 +419,7 @@ pub fn put_object_from(c: Client, input: PutObjectRequest, body: streaming.Sourc
 }
 
 /// Uploads an object to the specified path.
-pub fn put_object(c: Client, input: PutObjectRequest) -> Result[PutObjectResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_object(c: Client, input: PutObjectRequest) -> Result[PutObjectResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_put_object(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let d = match codec.j_parse(resp.body.copy()) {
@@ -430,4 +430,4 @@ pub fn put_object(c: Client, input: PutObjectRequest) -> Result[PutObjectRespons
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://data.mediastore-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://data.mediastore-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://data.mediastore.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://data.mediastore.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://data.mediastore-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://data.mediastore-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://data.mediastore.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://data.mediastore.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

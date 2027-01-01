@@ -26,14 +26,14 @@ import std.sort
 import std.time
 import crypto
 
-pub type Header = { name: List[u8], value: List[u8] }
+type Header = { name: List[u8], value: List[u8] }
 
 /// An HTTP request to sign. `path` and `query` are as sent (`query` without the `?`).
-pub type Request = { method: List[u8], path: List[u8], query: List[u8], headers: List[Header], body: List[u8] }
+type Request = { method: List[u8], path: List[u8], query: List[u8], headers: List[Header], body: List[u8] }
 
 /// What to sign with. `session_token` is empty for long-term credentials, and
 /// `payload_hash` empty to hash the body (or e.g. `UNSIGNED-PAYLOAD`, `STREAMING-...`).
-pub type Params = {
+type Params = {
     access_key_id: List[u8],
     secret_access_key: List[u8],
     session_token: List[u8],
@@ -49,34 +49,34 @@ pub type Params = {
 }
 
 /// The signed request, and the texts the signature was computed from.
-pub type Signed = { request: Request, canonical_request: List[u8], string_to_sign: List[u8], signature: List[u8] }
+type Signed = { request: Request, canonical_request: List[u8], string_to_sign: List[u8], signature: List[u8] }
 
-pub const ALGORITHM: str = "AWS4-HMAC-SHA256"
-pub const UNSIGNED_PAYLOAD: str = "UNSIGNED-PAYLOAD"
+const ALGORITHM: str = "AWS4-HMAC-SHA256"
+const UNSIGNED_PAYLOAD: str = "UNSIGNED-PAYLOAD"
 
 /// The payload hash of a request whose body goes out in signed chunks (`Chunks`).
-pub const STREAMING_PAYLOAD: str = "STREAMING-AWS4-HMAC-SHA256-PAYLOAD"
+const STREAMING_PAYLOAD: str = "STREAMING-AWS4-HMAC-SHA256-PAYLOAD"
 
 /// The same with a trailer after the last chunk (a checksum), signed too.
-pub const STREAMING_PAYLOAD_TRAILER: str = "STREAMING-AWS4-HMAC-SHA256-PAYLOAD-TRAILER"
+const STREAMING_PAYLOAD_TRAILER: str = "STREAMING-AWS4-HMAC-SHA256-PAYLOAD-TRAILER"
 
 /// `payload_hash` of a request whose body is a stream of signed events (`events`).
-pub const STREAMING_EVENTS: str = "STREAMING-AWS4-HMAC-SHA256-EVENTS"
+const STREAMING_EVENTS: str = "STREAMING-AWS4-HMAC-SHA256-EVENTS"
 
 /// A request with no headers or body.
-pub fn request(method: str, path: str, query: str) -> Request {
+fn request(method: str, path: str, query: str) -> Request {
     Request(sys.lit(method), sys.lit(path), sys.lit(query), List.new(), List.new())
 }
 
 /// Parameters for every service but S3: path normalized and double-encoded, the body hashed,
 /// presigned URLs valid for 15 minutes.
-pub fn params(access_key_id: List[u8], secret_access_key: List[u8], session_token: List[u8], region: List[u8], service: List[u8], at: time.Timestamp) -> Params {
+fn params(access_key_id: List[u8], secret_access_key: List[u8], session_token: List[u8], region: List[u8], service: List[u8], at: time.Timestamp) -> Params {
     Params(access_key_id, secret_access_key, session_token, region, service, at, true, true, List.new(), false, false, 900)
 }
 
 /// S3's rules: the path as sent (no normalization, no second encoding), and the payload hash
 /// in an `x-amz-content-sha256` header.
-pub fn for_s3(p: Params) -> Params {
+fn for_s3(p: Params) -> Params {
     let mut q = p.copy()
     q.normalize_path = false
     q.double_encode = false
@@ -86,16 +86,16 @@ pub fn for_s3(p: Params) -> Params {
 
 // ------------------------------------------------------------------ encoding
 
-fn is_unreserved(c: u8) -> bool { bytes.is_alpha(c) || bytes.is_digit(c) || c == 45 || c == 46 || c == 95 || c == 126 }
+private fn is_unreserved(c: u8) -> bool { bytes.is_alpha(c) || bytes.is_digit(c) || c == 45 || c == 46 || c == 95 || c == 126 }
 
-fn hex_upper_digit(n: u8) -> u8 {
+private fn hex_upper_digit(n: u8) -> u8 {
     if n < 10 { return 48 + n }
     55 + n
 }
 
 /// RFC 3986 percent-encoding of everything but the unreserved characters (and `/` with
 /// `keep_slash`), in upper-case hex, as SigV4 wants.
-pub fn uri_encode(s: List[u8], keep_slash: bool) -> List[u8] {
+fn uri_encode(s: List[u8], keep_slash: bool) -> List[u8] {
     let mut out: List[u8] = List.new()
     for c in s {
         if is_unreserved(c) || (keep_slash && c == 47) {
@@ -109,7 +109,7 @@ pub fn uri_encode(s: List[u8], keep_slash: bool) -> List[u8] {
     out
 }
 
-fn hex_val(c: u8) -> i32 {
+private fn hex_val(c: u8) -> i32 {
     if c >= 48 && c <= 57 { return (c - 48) as i32 }
     if c >= 97 && c <= 102 { return (c - 87) as i32 }
     if c >= 65 && c <= 70 { return (c - 55) as i32 }
@@ -117,7 +117,7 @@ fn hex_val(c: u8) -> i32 {
 }
 
 /// Percent-decoding; a `%` not followed by two hex digits stays as it is. `+` is not a space.
-pub fn uri_decode(s: List[u8]) -> List[u8] {
+fn uri_decode(s: List[u8]) -> List[u8] {
     let mut out: List[u8] = List.new()
     let mut i: usize = 0
     while i < s.len() {
@@ -133,7 +133,7 @@ pub fn uri_decode(s: List[u8]) -> List[u8] {
 }
 
 /// `.`, `..` and empty segments removed; it starts with `/`, and ends with one when `path` did.
-pub fn normalize_path(path: List[u8]) -> List[u8] {
+fn normalize_path(path: List[u8]) -> List[u8] {
     let mut kept: List[List[u8]] = List.new()
     for seg in bytes.split(path, 47) {
         if seg.len() == 0 || bytes.eq(seg, sys.lit(".")) { continue }
@@ -152,7 +152,7 @@ pub fn normalize_path(path: List[u8]) -> List[u8] {
     out
 }
 
-fn canonical_uri(path: List[u8], p: Params) -> List[u8] {
+private fn canonical_uri(path: List[u8], p: Params) -> List[u8] {
     let mut u = path.copy()
     if p.normalize_path { u = normalize_path(u) }
     if u.len() == 0 { u = sys.lit("/") }
@@ -160,9 +160,9 @@ fn canonical_uri(path: List[u8], p: Params) -> List[u8] {
     u
 }
 
-type Param = { key: List[u8], value: List[u8] }
+private type Param = { key: List[u8], value: List[u8] }
 
-fn order_params(a: Param, b: Param) -> Ordering {
+private fn order_params(a: Param, b: Param) -> Ordering {
     let k = bytes.compare(a.key, b.key)
     if k < 0 { return Less }
     if k > 0 { return Greater }
@@ -173,7 +173,7 @@ fn order_params(a: Param, b: Param) -> Ordering {
 }
 
 /// The query's parameters, decoded.
-fn query_params(query: List[u8]) -> List[Param] {
+private fn query_params(query: List[u8]) -> List[Param] {
     let mut out: List[Param] = List.new()
     if query.len() == 0 { return out }
     for part in bytes.split(query, 38) {
@@ -186,7 +186,7 @@ fn query_params(query: List[u8]) -> List[Param] {
     out
 }
 
-fn canonical_query(ps: List[Param]) -> List[u8] {
+private fn canonical_query(ps: List[Param]) -> List[u8] {
     let mut enc: List[Param] = List.new()
     for x in ps { enc.push(Param(uri_encode(x.key, false), uri_encode(x.value, false))) }
     let sorted = sort.sort_by(enc, order_params)
@@ -202,7 +202,7 @@ fn canonical_query(ps: List[Param]) -> List[u8] {
 
 // ------------------------------------------------------------------ headers
 
-fn lower(s: List[u8]) -> List[u8] {
+private fn lower(s: List[u8]) -> List[u8] {
     let mut out: List[u8] = List.new()
     for c in s {
         if c >= 65 && c <= 90 { out.push(c + 32) } else { out.push(c) }
@@ -210,10 +210,10 @@ fn lower(s: List[u8]) -> List[u8] {
     out
 }
 
-fn is_ws(c: u8) -> bool { c == 32 || c == 9 || c == 10 || c == 13 }
+private fn is_ws(c: u8) -> bool { c == 32 || c == 9 || c == 10 || c == 13 }
 
 /// Trimmed, with each inner run of white space folded to one space.
-fn header_value(v: List[u8]) -> List[u8] {
+private fn header_value(v: List[u8]) -> List[u8] {
     let mut out: List[u8] = List.new()
     let mut pending = false
     for c in v {
@@ -228,15 +228,15 @@ fn header_value(v: List[u8]) -> List[u8] {
     out
 }
 
-fn is_skipped(n: List[u8]) -> bool {
+private fn is_skipped(n: List[u8]) -> bool {
     bytes.eq(n, sys.lit("user-agent")) || bytes.eq(n, sys.lit("x-amzn-trace-id")) || bytes.eq(n, sys.lit("connection")) || bytes.eq(n, sys.lit("expect")) || bytes.eq(n, sys.lit("transfer-encoding")) || bytes.eq(n, sys.lit("upgrade")) || bytes.starts_with(n, sys.lit("sec-websocket-"))
 }
 
-fn is_replaced(n: List[u8]) -> bool {
+private fn is_replaced(n: List[u8]) -> bool {
     bytes.eq(n, sys.lit("authorization")) || bytes.eq(n, sys.lit("x-amz-date")) || bytes.eq(n, sys.lit("x-amz-security-token")) || bytes.eq(n, sys.lit("x-amz-content-sha256"))
 }
 
-fn order_headers(a: Header, b: Header) -> Ordering {
+private fn order_headers(a: Header, b: Header) -> Ordering {
     let k = bytes.compare(a.name, b.name)
     if k < 0 { return Less }
     if k > 0 { return Greater }
@@ -245,7 +245,7 @@ fn order_headers(a: Header, b: Header) -> Ordering {
 
 /// The canonical headers (lowercase names, sorted, repeated ones joined) and the signed
 /// headers list, from the request's headers plus `extra`.
-fn canonical_headers(hs: List[Header], extra: List[Header]) -> (List[u8], List[u8]) {
+private fn canonical_headers(hs: List[Header], extra: List[Header]) -> (List[u8], List[u8]) {
     let mut all: List[Header] = List.new()
     for h in hs {
         let n = lower(h.name)
@@ -279,13 +279,13 @@ fn canonical_headers(hs: List[Header], extra: List[Header]) -> (List[u8], List[u
 
 // ------------------------------------------------------------------ signing
 
-fn two(inout out: List[u8], n: i64) {
+private fn two(inout out: List[u8], n: i64) {
     out.push((48 + n / 10) as u8)
     out.push((48 + n % 10) as u8)
 }
 
 /// `YYYYMMDD'T'HHMMSS'Z'` in UTC.
-pub fn amz_date(t: time.Timestamp) -> List[u8] {
+fn amz_date(t: time.Timestamp) -> List[u8] {
     let d = t.utc()
     let mut out: List[u8] = List.new()
     two(inout out, d.year / 100)
@@ -300,7 +300,7 @@ pub fn amz_date(t: time.Timestamp) -> List[u8] {
     out
 }
 
-fn hmac(key: List[u8], msg: List[u8]) -> List[u8] {
+private fn hmac(key: List[u8], msg: List[u8]) -> List[u8] {
     match crypto.hmac(crypto.hmac_key(crypto.Sha256, key), msg) {
         Ok(t) => t.bytes
         Err(_) => panic("aws.sigv4: HMAC-SHA-256 failed")
@@ -308,7 +308,7 @@ fn hmac(key: List[u8], msg: List[u8]) -> List[u8] {
 }
 
 /// The signing key for a day, region and service (`date` is `YYYYMMDD`).
-pub fn signing_key(secret: List[u8], date: List[u8], region: List[u8], service: List[u8]) -> List[u8] {
+fn signing_key(secret: List[u8], date: List[u8], region: List[u8], service: List[u8]) -> List[u8] {
     let mut k = sys.lit("AWS4")
     bytes.append(inout k, secret)
     let k_date = hmac(k, date)
@@ -317,7 +317,7 @@ pub fn signing_key(secret: List[u8], date: List[u8], region: List[u8], service: 
     hmac(k_service, sys.lit("aws4_request"))
 }
 
-fn scope(p: Params, date: List[u8]) -> List[u8] {
+private fn scope(p: Params, date: List[u8]) -> List[u8] {
     let mut s = date.copy()
     s.push(47)
     bytes.append(inout s, p.region)
@@ -327,12 +327,12 @@ fn scope(p: Params, date: List[u8]) -> List[u8] {
     s
 }
 
-fn payload_hash(req: Request, p: Params) -> List[u8] {
+private fn payload_hash(req: Request, p: Params) -> List[u8] {
     if p.payload_hash.len() > 0 { return p.payload_hash.copy() }
     encoding.hex(crypto.sha256(req.body)).bytes()
 }
 
-fn canonical_request(req: Request, p: Params, query: List[u8], canon_headers: List[u8], signed_headers: List[u8], hash: List[u8]) -> List[u8] {
+private fn canonical_request(req: Request, p: Params, query: List[u8], canon_headers: List[u8], signed_headers: List[u8], hash: List[u8]) -> List[u8] {
     let mut c = req.method.copy()
     c.push(10)
     bytes.append(inout c, canonical_uri(req.path, p))
@@ -347,7 +347,7 @@ fn canonical_request(req: Request, p: Params, query: List[u8], canon_headers: Li
     c
 }
 
-fn string_to_sign(stamp: List[u8], sc: List[u8], canonical: List[u8]) -> List[u8] {
+private fn string_to_sign(stamp: List[u8], sc: List[u8], canonical: List[u8]) -> List[u8] {
     let mut s = sys.lit(ALGORITHM)
     s.push(10)
     bytes.append(inout s, stamp)
@@ -358,11 +358,11 @@ fn string_to_sign(stamp: List[u8], sc: List[u8], canonical: List[u8]) -> List[u8
     s
 }
 
-fn signature(p: Params, date: List[u8], sts: List[u8]) -> List[u8] {
+private fn signature(p: Params, date: List[u8], sts: List[u8]) -> List[u8] {
     encoding.hex(hmac(signing_key(p.secret_access_key, date, p.region, p.service), sts)).bytes()
 }
 
-fn without_replaced(hs: List[Header]) -> List[Header] {
+private fn without_replaced(hs: List[Header]) -> List[Header] {
     let mut out: List[Header] = List.new()
     for h in hs {
         if !is_replaced(lower(h.name)) { out.push(h.copy()) }
@@ -372,7 +372,7 @@ fn without_replaced(hs: List[Header]) -> List[Header] {
 
 /// Signs `req` in the header form: adds `X-Amz-Date`, `X-Amz-Security-Token` (with a session
 /// token), `x-amz-content-sha256` (with `content_sha256_header`) and `Authorization`.
-pub fn sign(req: Request, p: Params) -> Signed {
+fn sign(req: Request, p: Params) -> Signed {
     let stamp = amz_date(p.time)
     let date = bytes.slice(stamp, 0, 8)
     let hash = payload_hash(req, p)
@@ -404,7 +404,7 @@ pub fn sign(req: Request, p: Params) -> Signed {
     Signed(out, cr, sts, sig)
 }
 
-fn add_param(inout q: List[u8], k: str, v: List[u8]) {
+private fn add_param(inout q: List[u8], k: str, v: List[u8]) {
     if q.len() > 0 { q.push(38) }
     bytes.append(inout q, uri_encode(sys.lit(k), false))
     q.push(61)
@@ -414,7 +414,7 @@ fn add_param(inout q: List[u8], k: str, v: List[u8]) {
 /// Signs `req` in the query form (a presigned URL valid for `expires_secs`): adds the
 /// `X-Amz-*` parameters and `X-Amz-Signature` to its query. Only the headers on the request
 /// are signed (normally just `host`), and whoever uses the URL must send them.
-pub fn presign(req: Request, p: Params) -> Signed {
+fn presign(req: Request, p: Params) -> Signed {
     let stamp = amz_date(p.time)
     let date = bytes.slice(stamp, 0, 8)
     let hash = payload_hash(req, p)
@@ -455,10 +455,10 @@ pub fn presign(req: Request, p: Params) -> Signed {
 /// neither held nor hashed before it is sent. The request itself is signed first, with
 /// `STREAMING_PAYLOAD` (or `STREAMING_PAYLOAD_TRAILER`) as `payload_hash`; each chunk's signature then covers
 /// the one before it.
-pub type Chunks = { key: List[u8], stamp: List[u8], scope: List[u8], previous: List[u8] }
+type Chunks = { key: List[u8], stamp: List[u8], scope: List[u8], previous: List[u8] }
 
 /// The chunks of the request that `sign(_, p)` gave `signature` to.
-pub fn chunks(p: Params, signature: List[u8]) -> Chunks {
+fn chunks(p: Params, signature: List[u8]) -> Chunks {
     let stamp = amz_date(p.time)
     let date = bytes.slice(stamp, 0, 8)
     Chunks(signing_key(p.secret_access_key, date, p.region, p.service), stamp, scope(p, date), signature)
@@ -518,10 +518,10 @@ impl Chunks {
 
 /// Signs the messages of an event stream that a request sends. The request itself is signed first,
 /// with `STREAMING_EVENTS` as `payload_hash`; each message's signature covers the one before it.
-pub type EventSigner = { p: Params, previous: List[u8] }
+type EventSigner = { p: Params, previous: List[u8] }
 
 /// The signer of the events of the request that `sign(_, p)` gave `signature` to.
-pub fn events(p: Params, signature: List[u8]) -> EventSigner { EventSigner(p, signature) }
+fn events(p: Params, signature: List[u8]) -> EventSigner { EventSigner(p, signature) }
 
 impl EventSigner {
     /// The signature (raw, 32 bytes) of a message sent at `at`: `date` is its encoded `:date` header, `payload`
@@ -542,7 +542,7 @@ impl EventSigner {
 
 /// How long `size` bytes are as chunks of `step` with their end, `trailer` (a name and the
 /// length of its value) included.
-pub fn chunks_length(size: u64, step: u64, trailer: Option[(str, u64)]) -> u64 {
+fn chunks_length(size: u64, step: u64, trailer: Option[(str, u64)]) -> u64 {
     // size;chunk-signature=<64>CRLF data CRLF
     let whole = size / step
     let rest = size % step
@@ -556,7 +556,7 @@ pub fn chunks_length(size: u64, step: u64, trailer: Option[(str, u64)]) -> u64 {
     n
 }
 
-fn hex_size(n: u64) -> List[u8] {
+private fn hex_size(n: u64) -> List[u8] {
     let mut rev: List[u8] = List.new()
     let mut v = n
     while v > 0 || rev.len() == 0 {

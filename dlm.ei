@@ -15,343 +15,343 @@ import aws.client as runtime
 import aws.partitions
 
 /// A DLM client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("DLM"), String.from("dlm"), client.RestJson1, String.from("2018-01-12"), rules, String.from("dlm_20180112"), false)))
 }
 
 /// Specifies a tag for a resource.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
 /// [Custom snapshot policies that target instances only] Information about pre and/or post scripts for a snapshot lifecycle policy that targets instances.
-pub type Script = { stages: Option[List[String]], execution_handler_service: Option[String], execution_handler: String, execute_operation_on_script_failure: Option[bool], execution_timeout: Option[i32], maximum_retry_count: Option[i32] }
+type Script = { stages: Option[List[String]], execution_handler_service: Option[String], execution_handler: String, execute_operation_on_script_failure: Option[bool], execution_timeout: Option[i32], maximum_retry_count: Option[i32] }
 
 /// [Custom snapshot and AMI policies only] Specifies when the policy should create snapshots or AMIs.
-pub type CreateRule = { location: Option[String], interval: Option[i32], interval_unit: Option[String], times: Option[List[String]], cron_expression: Option[String], scripts: Option[List[Script]] }
+type CreateRule = { location: Option[String], interval: Option[i32], interval_unit: Option[String], times: Option[List[String]], cron_expression: Option[String], scripts: Option[List[Script]] }
 
 /// [Custom snapshot and AMI policies only] Specifies a retention rule for snapshots created by snapshot policies, or for AMIs created by AMI policies.
-pub type RetainRule = { count: Option[i32], interval: Option[i32], interval_unit: Option[String] }
+type RetainRule = { count: Option[i32], interval: Option[i32], interval_unit: Option[String] }
 
 /// [Custom snapshot policies only] Specifies a rule for enabling fast snapshot restore for snapshots created by snapshot policies.
-pub type FastRestoreRule = { count: Option[i32], interval: Option[i32], interval_unit: Option[String], availability_zones: Option[List[String]], availability_zone_ids: Option[List[String]] }
+type FastRestoreRule = { count: Option[i32], interval: Option[i32], interval_unit: Option[String], availability_zones: Option[List[String]], availability_zone_ids: Option[List[String]] }
 
 /// Specifies a retention rule for cross-Region snapshot copies created by snapshot or event-based policies, or cross-Region AMI copies created by AMI policies.
-pub type CrossRegionCopyRetainRule = { interval: Option[i32], interval_unit: Option[String] }
+type CrossRegionCopyRetainRule = { interval: Option[i32], interval_unit: Option[String] }
 
 /// [Custom AMI policies only] Specifies an AMI deprecation rule for cross-Region AMI copies created by an AMI policy.
-pub type CrossRegionCopyDeprecateRule = { interval: Option[i32], interval_unit: Option[String] }
+type CrossRegionCopyDeprecateRule = { interval: Option[i32], interval_unit: Option[String] }
 
 /// [Custom snapshot and AMI policies only] Specifies a cross-Region copy rule for a snapshot and AMI policies.
-pub type CrossRegionCopyRule = { target_region: Option[String], target: Option[String], encrypted: bool, cmk_arn: Option[String], copy_tags: Option[bool], retain_rule: Option[CrossRegionCopyRetainRule], deprecate_rule: Option[CrossRegionCopyDeprecateRule] }
+type CrossRegionCopyRule = { target_region: Option[String], target: Option[String], encrypted: bool, cmk_arn: Option[String], copy_tags: Option[bool], retain_rule: Option[CrossRegionCopyRetainRule], deprecate_rule: Option[CrossRegionCopyDeprecateRule] }
 
 /// [Custom snapshot policies only] Specifies a rule for sharing snapshots across Amazon Web Services accounts.
-pub type ShareRule = { target_accounts: List[String], unshare_interval: Option[i32], unshare_interval_unit: Option[String] }
+type ShareRule = { target_accounts: List[String], unshare_interval: Option[i32], unshare_interval_unit: Option[String] }
 
 /// [Custom AMI policies only] Specifies an AMI deprecation rule for AMIs created by an AMI lifecycle policy.
-pub type DeprecateRule = { count: Option[i32], interval: Option[i32], interval_unit: Option[String] }
+type DeprecateRule = { count: Option[i32], interval: Option[i32], interval_unit: Option[String] }
 
 /// [Custom snapshot policies only] Describes the retention rule for archived snapshots.
-pub type RetentionArchiveTier = { count: Option[i32], interval: Option[i32], interval_unit: Option[String] }
+type RetentionArchiveTier = { count: Option[i32], interval: Option[i32], interval_unit: Option[String] }
 
 /// [Custom snapshot policies only] Specifies information about the archive storage tier retention period.
-pub type ArchiveRetainRule = { retention_archive_tier: RetentionArchiveTier }
+type ArchiveRetainRule = { retention_archive_tier: RetentionArchiveTier }
 
 /// [Custom snapshot policies only] Specifies a snapshot archiving rule for a schedule.
-pub type ArchiveRule = { retain_rule: ArchiveRetainRule }
+type ArchiveRule = { retain_rule: ArchiveRetainRule }
 
 /// [Custom snapshot and AMI policies only] Specifies a schedule for a snapshot or AMI lifecycle policy.
-pub type Schedule = { name: Option[String], copy_tags: Option[bool], tags_to_add: Option[List[Tag]], variable_tags: Option[List[Tag]], create_rule: Option[CreateRule], retain_rule: Option[RetainRule], fast_restore_rule: Option[FastRestoreRule], cross_region_copy_rules: Option[List[CrossRegionCopyRule]], share_rules: Option[List[ShareRule]], deprecate_rule: Option[DeprecateRule], archive_rule: Option[ArchiveRule] }
+type Schedule = { name: Option[String], copy_tags: Option[bool], tags_to_add: Option[List[Tag]], variable_tags: Option[List[Tag]], create_rule: Option[CreateRule], retain_rule: Option[RetainRule], fast_restore_rule: Option[FastRestoreRule], cross_region_copy_rules: Option[List[CrossRegionCopyRule]], share_rules: Option[List[ShareRule]], deprecate_rule: Option[DeprecateRule], archive_rule: Option[ArchiveRule] }
 
 /// [Custom snapshot and AMI policies only] Specifies optional parameters for snapshot and AMI policies.
-pub type Parameters = { exclude_boot_volume: Option[bool], no_reboot: Option[bool], exclude_data_volume_tags: Option[List[Tag]] }
+type Parameters = { exclude_boot_volume: Option[bool], no_reboot: Option[bool], exclude_data_volume_tags: Option[List[Tag]] }
 
 /// [Event-based policies only] Specifies an event that activates an event-based policy.
-pub type EventParameters = { event_type: String, snapshot_owner: List[String], description_regex: String }
+type EventParameters = { event_type: String, snapshot_owner: List[String], description_regex: String }
 
 /// [Event-based policies only] Specifies an event that activates an event-based policy.
-pub type EventSource = { type_: String, parameters: Option[EventParameters] }
+type EventSource = { type_: String, parameters: Option[EventParameters] }
 
 /// [Event-based policies only] Specifies the encryption settings for cross-Region snapshot copies created by event-based policies.
-pub type EncryptionConfiguration = { encrypted: bool, cmk_arn: Option[String] }
+type EncryptionConfiguration = { encrypted: bool, cmk_arn: Option[String] }
 
 /// [Event-based policies only] Specifies a cross-Region copy action for event-based policies.
-pub type CrossRegionCopyAction = { target: String, encryption_configuration: EncryptionConfiguration, retain_rule: Option[CrossRegionCopyRetainRule] }
+type CrossRegionCopyAction = { target: String, encryption_configuration: EncryptionConfiguration, retain_rule: Option[CrossRegionCopyRetainRule] }
 
 /// [Event-based policies only] Specifies an action for an event-based policy.
-pub type Action = { name: String, cross_region_copy: List[CrossRegionCopyAction] }
+type Action = { name: String, cross_region_copy: List[CrossRegionCopyAction] }
 
 /// [Default and MultiAvailabilityZone policies only] Specifies a destination Region for cross-Region copy actions.
-pub type CrossRegionCopyTarget = { target_region: Option[String] }
+type CrossRegionCopyTarget = { target_region: Option[String] }
 
 /// [MultiAvailabilityZone policies only] Specifies the interval at which the policy copies snapshots to the destination Regions.
-pub type CopyInterval = { interval: i32, interval_unit: String }
+type CopyInterval = { interval: i32, interval_unit: String }
 
 /// [MultiAvailabilityZone policies only] Specifies the cross-Region copy settings for a MultiAvailabilityZone policy, including the copy interval and destination Regions.
-pub type CrossRegionCopyConfiguration = { copy_interval: Option[CopyInterval], destinations: Option[List[CrossRegionCopyTarget]] }
+type CrossRegionCopyConfiguration = { copy_interval: Option[CopyInterval], destinations: Option[List[CrossRegionCopyTarget]] }
 
 /// [Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs.
-pub type Exclusions = { exclude_boot_volumes: Option[bool], exclude_volume_types: Option[List[String]], exclude_tags: Option[List[Tag]] }
+type Exclusions = { exclude_boot_volumes: Option[bool], exclude_volume_types: Option[List[String]], exclude_tags: Option[List[Tag]] }
 
 /// Specifies the configuration of a lifecycle policy.
-pub type PolicyDetails = { policy_type: Option[String], resource_types: Option[List[String]], resource_locations: Option[List[String]], target_tags: Option[List[Tag]], schedules: Option[List[Schedule]], parameters: Option[Parameters], event_source: Option[EventSource], actions: Option[List[Action]], policy_language: Option[String], resource_type: Option[String], create_interval: Option[i32], retain_interval: Option[i32], copy_tags: Option[bool], cross_region_copy_targets: Option[List[CrossRegionCopyTarget]], cross_region_copy_configuration: Option[CrossRegionCopyConfiguration], extend_deletion: Option[bool], exclusions: Option[Exclusions] }
+type PolicyDetails = { policy_type: Option[String], resource_types: Option[List[String]], resource_locations: Option[List[String]], target_tags: Option[List[Tag]], schedules: Option[List[Schedule]], parameters: Option[Parameters], event_source: Option[EventSource], actions: Option[List[Action]], policy_language: Option[String], resource_type: Option[String], create_interval: Option[i32], retain_interval: Option[i32], copy_tags: Option[bool], cross_region_copy_targets: Option[List[CrossRegionCopyTarget]], cross_region_copy_configuration: Option[CrossRegionCopyConfiguration], extend_deletion: Option[bool], exclusions: Option[Exclusions] }
 
-pub type CreateLifecyclePolicyRequest = { execution_role_arn: String, description: String, state: String, policy_details: Option[PolicyDetails], tags: Option[Map[String, String]], default_policy: Option[String], policy_class: Option[String], create_interval: Option[i32], retain_interval: Option[i32], copy_tags: Option[bool], extend_deletion: Option[bool], cross_region_copy_targets: Option[List[CrossRegionCopyTarget]], cross_region_copy_configuration: Option[CrossRegionCopyConfiguration], exclusions: Option[Exclusions] }
+type CreateLifecyclePolicyRequest = { execution_role_arn: String, description: String, state: String, policy_details: Option[PolicyDetails], tags: Option[Map[String, String]], default_policy: Option[String], policy_class: Option[String], create_interval: Option[i32], retain_interval: Option[i32], copy_tags: Option[bool], extend_deletion: Option[bool], cross_region_copy_targets: Option[List[CrossRegionCopyTarget]], cross_region_copy_configuration: Option[CrossRegionCopyConfiguration], exclusions: Option[Exclusions] }
 
-pub type CreateLifecyclePolicyResponse = { policy_id: Option[String] }
+type CreateLifecyclePolicyResponse = { policy_id: Option[String] }
 
-pub type DeleteLifecyclePolicyRequest = { policy_id: String }
+type DeleteLifecyclePolicyRequest = { policy_id: String }
 
-pub type DeleteLifecyclePolicyResponse = { unused_: bool }
+type DeleteLifecyclePolicyResponse = { unused_: bool }
 
-pub type GetLifecyclePoliciesRequest = { policy_ids: Option[List[String]], state: Option[String], resource_types: Option[List[String]], target_tags: Option[List[String]], tags_to_add: Option[List[String]], default_policy_type: Option[String], policy_class: Option[String] }
+type GetLifecyclePoliciesRequest = { policy_ids: Option[List[String]], state: Option[String], resource_types: Option[List[String]], target_tags: Option[List[String]], tags_to_add: Option[List[String]], default_policy_type: Option[String], policy_class: Option[String] }
 
 /// Summary information about a lifecycle policy.
-pub type LifecyclePolicySummary = { policy_id: Option[String], description: Option[String], state: Option[String], tags: Option[Map[String, String]], policy_type: Option[String], default_policy: Option[bool], policy_class: Option[String] }
+type LifecyclePolicySummary = { policy_id: Option[String], description: Option[String], state: Option[String], tags: Option[Map[String, String]], policy_type: Option[String], default_policy: Option[bool], policy_class: Option[String] }
 
-pub type GetLifecyclePoliciesResponse = { policies: Option[List[LifecyclePolicySummary]] }
+type GetLifecyclePoliciesResponse = { policies: Option[List[LifecyclePolicySummary]] }
 
-pub type GetLifecyclePolicyRequest = { policy_id: String }
+type GetLifecyclePolicyRequest = { policy_id: String }
 
 /// Information about a lifecycle policy.
-pub type LifecyclePolicy = { policy_id: Option[String], description: Option[String], state: Option[String], status_message: Option[String], execution_role_arn: Option[String], date_created: Option[time.Timestamp], date_modified: Option[time.Timestamp], policy_details: Option[PolicyDetails], tags: Option[Map[String, String]], policy_arn: Option[String], default_policy: Option[bool], policy_class: Option[String] }
+type LifecyclePolicy = { policy_id: Option[String], description: Option[String], state: Option[String], status_message: Option[String], execution_role_arn: Option[String], date_created: Option[time.Timestamp], date_modified: Option[time.Timestamp], policy_details: Option[PolicyDetails], tags: Option[Map[String, String]], policy_arn: Option[String], default_policy: Option[bool], policy_class: Option[String] }
 
-pub type GetLifecyclePolicyResponse = { policy: Option[LifecyclePolicy] }
+type GetLifecyclePolicyResponse = { policy: Option[LifecyclePolicy] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateLifecyclePolicyRequest = { policy_id: String, execution_role_arn: Option[String], state: Option[String], description: Option[String], policy_details: Option[PolicyDetails], create_interval: Option[i32], retain_interval: Option[i32], copy_tags: Option[bool], extend_deletion: Option[bool], cross_region_copy_targets: Option[List[CrossRegionCopyTarget]], cross_region_copy_configuration: Option[CrossRegionCopyConfiguration], exclusions: Option[Exclusions] }
+type UpdateLifecyclePolicyRequest = { policy_id: String, execution_role_arn: Option[String], state: Option[String], description: Option[String], policy_details: Option[PolicyDetails], create_interval: Option[i32], retain_interval: Option[i32], copy_tags: Option[bool], extend_deletion: Option[bool], cross_region_copy_targets: Option[List[CrossRegionCopyTarget]], cross_region_copy_configuration: Option[CrossRegionCopyConfiguration], exclusions: Option[Exclusions] }
 
-pub type UpdateLifecyclePolicyResponse = { unused_: bool }
+type UpdateLifecyclePolicyResponse = { unused_: bool }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A Script with its required members, the others unset.
-pub fn new_script(execution_handler: String) -> Script { Script(None, None, execution_handler, None, None, None) }
+fn new_script(execution_handler: String) -> Script { Script(None, None, execution_handler, None, None, None) }
 
-fn zero_Script() -> Script { Script(None, None, String.from(""), None, None, None) }
+private fn zero_Script() -> Script { Script(None, None, String.from(""), None, None, None) }
 
 /// A CreateRule with its required members, the others unset.
-pub fn new_create_rule() -> CreateRule { CreateRule(None, None, None, None, None, None) }
+fn new_create_rule() -> CreateRule { CreateRule(None, None, None, None, None, None) }
 
-fn zero_CreateRule() -> CreateRule { CreateRule(None, None, None, None, None, None) }
+private fn zero_CreateRule() -> CreateRule { CreateRule(None, None, None, None, None, None) }
 
 /// A RetainRule with its required members, the others unset.
-pub fn new_retain_rule() -> RetainRule { RetainRule(None, None, None) }
+fn new_retain_rule() -> RetainRule { RetainRule(None, None, None) }
 
-fn zero_RetainRule() -> RetainRule { RetainRule(None, None, None) }
+private fn zero_RetainRule() -> RetainRule { RetainRule(None, None, None) }
 
 /// A FastRestoreRule with its required members, the others unset.
-pub fn new_fast_restore_rule() -> FastRestoreRule { FastRestoreRule(None, None, None, None, None) }
+fn new_fast_restore_rule() -> FastRestoreRule { FastRestoreRule(None, None, None, None, None) }
 
-fn zero_FastRestoreRule() -> FastRestoreRule { FastRestoreRule(None, None, None, None, None) }
+private fn zero_FastRestoreRule() -> FastRestoreRule { FastRestoreRule(None, None, None, None, None) }
 
 /// A CrossRegionCopyRetainRule with its required members, the others unset.
-pub fn new_cross_region_copy_retain_rule() -> CrossRegionCopyRetainRule { CrossRegionCopyRetainRule(None, None) }
+fn new_cross_region_copy_retain_rule() -> CrossRegionCopyRetainRule { CrossRegionCopyRetainRule(None, None) }
 
-fn zero_CrossRegionCopyRetainRule() -> CrossRegionCopyRetainRule { CrossRegionCopyRetainRule(None, None) }
+private fn zero_CrossRegionCopyRetainRule() -> CrossRegionCopyRetainRule { CrossRegionCopyRetainRule(None, None) }
 
 /// A CrossRegionCopyDeprecateRule with its required members, the others unset.
-pub fn new_cross_region_copy_deprecate_rule() -> CrossRegionCopyDeprecateRule { CrossRegionCopyDeprecateRule(None, None) }
+fn new_cross_region_copy_deprecate_rule() -> CrossRegionCopyDeprecateRule { CrossRegionCopyDeprecateRule(None, None) }
 
-fn zero_CrossRegionCopyDeprecateRule() -> CrossRegionCopyDeprecateRule { CrossRegionCopyDeprecateRule(None, None) }
+private fn zero_CrossRegionCopyDeprecateRule() -> CrossRegionCopyDeprecateRule { CrossRegionCopyDeprecateRule(None, None) }
 
 /// A CrossRegionCopyRule with its required members, the others unset.
-pub fn new_cross_region_copy_rule(encrypted: bool) -> CrossRegionCopyRule { CrossRegionCopyRule(None, None, encrypted, None, None, None, None) }
+fn new_cross_region_copy_rule(encrypted: bool) -> CrossRegionCopyRule { CrossRegionCopyRule(None, None, encrypted, None, None, None, None) }
 
-fn zero_CrossRegionCopyRule() -> CrossRegionCopyRule { CrossRegionCopyRule(None, None, false, None, None, None, None) }
+private fn zero_CrossRegionCopyRule() -> CrossRegionCopyRule { CrossRegionCopyRule(None, None, false, None, None, None, None) }
 
 /// A ShareRule with its required members, the others unset.
-pub fn new_share_rule() -> ShareRule { ShareRule(List.new(), None, None) }
+fn new_share_rule() -> ShareRule { ShareRule(List.new(), None, None) }
 
-fn zero_ShareRule() -> ShareRule { ShareRule(List.new(), None, None) }
+private fn zero_ShareRule() -> ShareRule { ShareRule(List.new(), None, None) }
 
 /// A DeprecateRule with its required members, the others unset.
-pub fn new_deprecate_rule() -> DeprecateRule { DeprecateRule(None, None, None) }
+fn new_deprecate_rule() -> DeprecateRule { DeprecateRule(None, None, None) }
 
-fn zero_DeprecateRule() -> DeprecateRule { DeprecateRule(None, None, None) }
+private fn zero_DeprecateRule() -> DeprecateRule { DeprecateRule(None, None, None) }
 
 /// A RetentionArchiveTier with its required members, the others unset.
-pub fn new_retention_archive_tier() -> RetentionArchiveTier { RetentionArchiveTier(None, None, None) }
+fn new_retention_archive_tier() -> RetentionArchiveTier { RetentionArchiveTier(None, None, None) }
 
-fn zero_RetentionArchiveTier() -> RetentionArchiveTier { RetentionArchiveTier(None, None, None) }
+private fn zero_RetentionArchiveTier() -> RetentionArchiveTier { RetentionArchiveTier(None, None, None) }
 
 /// A ArchiveRetainRule with its required members, the others unset.
-pub fn new_archive_retain_rule(retention_archive_tier: RetentionArchiveTier) -> ArchiveRetainRule { ArchiveRetainRule(retention_archive_tier) }
+fn new_archive_retain_rule(retention_archive_tier: RetentionArchiveTier) -> ArchiveRetainRule { ArchiveRetainRule(retention_archive_tier) }
 
-fn zero_ArchiveRetainRule() -> ArchiveRetainRule { ArchiveRetainRule(zero_RetentionArchiveTier()) }
+private fn zero_ArchiveRetainRule() -> ArchiveRetainRule { ArchiveRetainRule(zero_RetentionArchiveTier()) }
 
 /// A ArchiveRule with its required members, the others unset.
-pub fn new_archive_rule(retain_rule: ArchiveRetainRule) -> ArchiveRule { ArchiveRule(retain_rule) }
+fn new_archive_rule(retain_rule: ArchiveRetainRule) -> ArchiveRule { ArchiveRule(retain_rule) }
 
-fn zero_ArchiveRule() -> ArchiveRule { ArchiveRule(zero_ArchiveRetainRule()) }
+private fn zero_ArchiveRule() -> ArchiveRule { ArchiveRule(zero_ArchiveRetainRule()) }
 
 /// A Schedule with its required members, the others unset.
-pub fn new_schedule() -> Schedule { Schedule(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_schedule() -> Schedule { Schedule(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Schedule() -> Schedule { Schedule(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Schedule() -> Schedule { Schedule(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A Parameters with its required members, the others unset.
-pub fn new_parameters() -> Parameters { Parameters(None, None, None) }
+fn new_parameters() -> Parameters { Parameters(None, None, None) }
 
-fn zero_Parameters() -> Parameters { Parameters(None, None, None) }
+private fn zero_Parameters() -> Parameters { Parameters(None, None, None) }
 
 /// A EventParameters with its required members, the others unset.
-pub fn new_event_parameters(event_type: String, description_regex: String) -> EventParameters { EventParameters(event_type, List.new(), description_regex) }
+fn new_event_parameters(event_type: String, description_regex: String) -> EventParameters { EventParameters(event_type, List.new(), description_regex) }
 
-fn zero_EventParameters() -> EventParameters { EventParameters(String.from(""), List.new(), String.from("")) }
+private fn zero_EventParameters() -> EventParameters { EventParameters(String.from(""), List.new(), String.from("")) }
 
 /// A EventSource with its required members, the others unset.
-pub fn new_event_source(type_: String) -> EventSource { EventSource(type_, None) }
+fn new_event_source(type_: String) -> EventSource { EventSource(type_, None) }
 
-fn zero_EventSource() -> EventSource { EventSource(String.from(""), None) }
+private fn zero_EventSource() -> EventSource { EventSource(String.from(""), None) }
 
 /// A EncryptionConfiguration with its required members, the others unset.
-pub fn new_encryption_configuration(encrypted: bool) -> EncryptionConfiguration { EncryptionConfiguration(encrypted, None) }
+fn new_encryption_configuration(encrypted: bool) -> EncryptionConfiguration { EncryptionConfiguration(encrypted, None) }
 
-fn zero_EncryptionConfiguration() -> EncryptionConfiguration { EncryptionConfiguration(false, None) }
+private fn zero_EncryptionConfiguration() -> EncryptionConfiguration { EncryptionConfiguration(false, None) }
 
 /// A CrossRegionCopyAction with its required members, the others unset.
-pub fn new_cross_region_copy_action(target: String, encryption_configuration: EncryptionConfiguration) -> CrossRegionCopyAction { CrossRegionCopyAction(target, encryption_configuration, None) }
+fn new_cross_region_copy_action(target: String, encryption_configuration: EncryptionConfiguration) -> CrossRegionCopyAction { CrossRegionCopyAction(target, encryption_configuration, None) }
 
-fn zero_CrossRegionCopyAction() -> CrossRegionCopyAction { CrossRegionCopyAction(String.from(""), zero_EncryptionConfiguration(), None) }
+private fn zero_CrossRegionCopyAction() -> CrossRegionCopyAction { CrossRegionCopyAction(String.from(""), zero_EncryptionConfiguration(), None) }
 
 /// A Action with its required members, the others unset.
-pub fn new_action(name: String) -> Action { Action(name, List.new()) }
+fn new_action(name: String) -> Action { Action(name, List.new()) }
 
-fn zero_Action() -> Action { Action(String.from(""), List.new()) }
+private fn zero_Action() -> Action { Action(String.from(""), List.new()) }
 
 /// A CrossRegionCopyTarget with its required members, the others unset.
-pub fn new_cross_region_copy_target() -> CrossRegionCopyTarget { CrossRegionCopyTarget(None) }
+fn new_cross_region_copy_target() -> CrossRegionCopyTarget { CrossRegionCopyTarget(None) }
 
-fn zero_CrossRegionCopyTarget() -> CrossRegionCopyTarget { CrossRegionCopyTarget(None) }
+private fn zero_CrossRegionCopyTarget() -> CrossRegionCopyTarget { CrossRegionCopyTarget(None) }
 
 /// A CopyInterval with its required members, the others unset.
-pub fn new_copy_interval(interval: i32, interval_unit: String) -> CopyInterval { CopyInterval(interval, interval_unit) }
+fn new_copy_interval(interval: i32, interval_unit: String) -> CopyInterval { CopyInterval(interval, interval_unit) }
 
-fn zero_CopyInterval() -> CopyInterval { CopyInterval(0, String.from("")) }
+private fn zero_CopyInterval() -> CopyInterval { CopyInterval(0, String.from("")) }
 
 /// A CrossRegionCopyConfiguration with its required members, the others unset.
-pub fn new_cross_region_copy_configuration() -> CrossRegionCopyConfiguration { CrossRegionCopyConfiguration(None, None) }
+fn new_cross_region_copy_configuration() -> CrossRegionCopyConfiguration { CrossRegionCopyConfiguration(None, None) }
 
-fn zero_CrossRegionCopyConfiguration() -> CrossRegionCopyConfiguration { CrossRegionCopyConfiguration(None, None) }
+private fn zero_CrossRegionCopyConfiguration() -> CrossRegionCopyConfiguration { CrossRegionCopyConfiguration(None, None) }
 
 /// A Exclusions with its required members, the others unset.
-pub fn new_exclusions() -> Exclusions { Exclusions(None, None, None) }
+fn new_exclusions() -> Exclusions { Exclusions(None, None, None) }
 
-fn zero_Exclusions() -> Exclusions { Exclusions(None, None, None) }
+private fn zero_Exclusions() -> Exclusions { Exclusions(None, None, None) }
 
 /// A PolicyDetails with its required members, the others unset.
-pub fn new_policy_details() -> PolicyDetails { PolicyDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_policy_details() -> PolicyDetails { PolicyDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_PolicyDetails() -> PolicyDetails { PolicyDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_PolicyDetails() -> PolicyDetails { PolicyDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateLifecyclePolicyRequest with its required members, the others unset.
-pub fn new_create_lifecycle_policy_request(execution_role_arn: String, description: String, state: String) -> CreateLifecyclePolicyRequest { CreateLifecyclePolicyRequest(execution_role_arn, description, state, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_create_lifecycle_policy_request(execution_role_arn: String, description: String, state: String) -> CreateLifecyclePolicyRequest { CreateLifecyclePolicyRequest(execution_role_arn, description, state, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateLifecyclePolicyRequest() -> CreateLifecyclePolicyRequest { CreateLifecyclePolicyRequest(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateLifecyclePolicyRequest() -> CreateLifecyclePolicyRequest { CreateLifecyclePolicyRequest(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateLifecyclePolicyResponse with its required members, the others unset.
-pub fn new_create_lifecycle_policy_response() -> CreateLifecyclePolicyResponse { CreateLifecyclePolicyResponse(None) }
+fn new_create_lifecycle_policy_response() -> CreateLifecyclePolicyResponse { CreateLifecyclePolicyResponse(None) }
 
-fn zero_CreateLifecyclePolicyResponse() -> CreateLifecyclePolicyResponse { CreateLifecyclePolicyResponse(None) }
+private fn zero_CreateLifecyclePolicyResponse() -> CreateLifecyclePolicyResponse { CreateLifecyclePolicyResponse(None) }
 
 /// A DeleteLifecyclePolicyRequest with its required members, the others unset.
-pub fn new_delete_lifecycle_policy_request(policy_id: String) -> DeleteLifecyclePolicyRequest { DeleteLifecyclePolicyRequest(policy_id) }
+fn new_delete_lifecycle_policy_request(policy_id: String) -> DeleteLifecyclePolicyRequest { DeleteLifecyclePolicyRequest(policy_id) }
 
-fn zero_DeleteLifecyclePolicyRequest() -> DeleteLifecyclePolicyRequest { DeleteLifecyclePolicyRequest(String.from("")) }
+private fn zero_DeleteLifecyclePolicyRequest() -> DeleteLifecyclePolicyRequest { DeleteLifecyclePolicyRequest(String.from("")) }
 
 /// A DeleteLifecyclePolicyResponse with its required members, the others unset.
-pub fn new_delete_lifecycle_policy_response() -> DeleteLifecyclePolicyResponse { DeleteLifecyclePolicyResponse(false) }
+fn new_delete_lifecycle_policy_response() -> DeleteLifecyclePolicyResponse { DeleteLifecyclePolicyResponse(false) }
 
-fn zero_DeleteLifecyclePolicyResponse() -> DeleteLifecyclePolicyResponse { DeleteLifecyclePolicyResponse(false) }
+private fn zero_DeleteLifecyclePolicyResponse() -> DeleteLifecyclePolicyResponse { DeleteLifecyclePolicyResponse(false) }
 
 /// A GetLifecyclePoliciesRequest with its required members, the others unset.
-pub fn new_get_lifecycle_policies_request() -> GetLifecyclePoliciesRequest { GetLifecyclePoliciesRequest(None, None, None, None, None, None, None) }
+fn new_get_lifecycle_policies_request() -> GetLifecyclePoliciesRequest { GetLifecyclePoliciesRequest(None, None, None, None, None, None, None) }
 
-fn zero_GetLifecyclePoliciesRequest() -> GetLifecyclePoliciesRequest { GetLifecyclePoliciesRequest(None, None, None, None, None, None, None) }
+private fn zero_GetLifecyclePoliciesRequest() -> GetLifecyclePoliciesRequest { GetLifecyclePoliciesRequest(None, None, None, None, None, None, None) }
 
 /// A LifecyclePolicySummary with its required members, the others unset.
-pub fn new_lifecycle_policy_summary() -> LifecyclePolicySummary { LifecyclePolicySummary(None, None, None, None, None, None, None) }
+fn new_lifecycle_policy_summary() -> LifecyclePolicySummary { LifecyclePolicySummary(None, None, None, None, None, None, None) }
 
-fn zero_LifecyclePolicySummary() -> LifecyclePolicySummary { LifecyclePolicySummary(None, None, None, None, None, None, None) }
+private fn zero_LifecyclePolicySummary() -> LifecyclePolicySummary { LifecyclePolicySummary(None, None, None, None, None, None, None) }
 
 /// A GetLifecyclePoliciesResponse with its required members, the others unset.
-pub fn new_get_lifecycle_policies_response() -> GetLifecyclePoliciesResponse { GetLifecyclePoliciesResponse(None) }
+fn new_get_lifecycle_policies_response() -> GetLifecyclePoliciesResponse { GetLifecyclePoliciesResponse(None) }
 
-fn zero_GetLifecyclePoliciesResponse() -> GetLifecyclePoliciesResponse { GetLifecyclePoliciesResponse(None) }
+private fn zero_GetLifecyclePoliciesResponse() -> GetLifecyclePoliciesResponse { GetLifecyclePoliciesResponse(None) }
 
 /// A GetLifecyclePolicyRequest with its required members, the others unset.
-pub fn new_get_lifecycle_policy_request(policy_id: String) -> GetLifecyclePolicyRequest { GetLifecyclePolicyRequest(policy_id) }
+fn new_get_lifecycle_policy_request(policy_id: String) -> GetLifecyclePolicyRequest { GetLifecyclePolicyRequest(policy_id) }
 
-fn zero_GetLifecyclePolicyRequest() -> GetLifecyclePolicyRequest { GetLifecyclePolicyRequest(String.from("")) }
+private fn zero_GetLifecyclePolicyRequest() -> GetLifecyclePolicyRequest { GetLifecyclePolicyRequest(String.from("")) }
 
 /// A LifecyclePolicy with its required members, the others unset.
-pub fn new_lifecycle_policy() -> LifecyclePolicy { LifecyclePolicy(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_lifecycle_policy() -> LifecyclePolicy { LifecyclePolicy(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_LifecyclePolicy() -> LifecyclePolicy { LifecyclePolicy(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_LifecyclePolicy() -> LifecyclePolicy { LifecyclePolicy(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetLifecyclePolicyResponse with its required members, the others unset.
-pub fn new_get_lifecycle_policy_response() -> GetLifecyclePolicyResponse { GetLifecyclePolicyResponse(None) }
+fn new_get_lifecycle_policy_response() -> GetLifecyclePolicyResponse { GetLifecyclePolicyResponse(None) }
 
-fn zero_GetLifecyclePolicyResponse() -> GetLifecyclePolicyResponse { GetLifecyclePolicyResponse(None) }
+private fn zero_GetLifecyclePolicyResponse() -> GetLifecyclePolicyResponse { GetLifecyclePolicyResponse(None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateLifecyclePolicyRequest with its required members, the others unset.
-pub fn new_update_lifecycle_policy_request(policy_id: String) -> UpdateLifecyclePolicyRequest { UpdateLifecyclePolicyRequest(policy_id, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_update_lifecycle_policy_request(policy_id: String) -> UpdateLifecyclePolicyRequest { UpdateLifecyclePolicyRequest(policy_id, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateLifecyclePolicyRequest() -> UpdateLifecyclePolicyRequest { UpdateLifecyclePolicyRequest(String.from(""), None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateLifecyclePolicyRequest() -> UpdateLifecyclePolicyRequest { UpdateLifecyclePolicyRequest(String.from(""), None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A UpdateLifecyclePolicyResponse with its required members, the others unset.
-pub fn new_update_lifecycle_policy_response() -> UpdateLifecyclePolicyResponse { UpdateLifecyclePolicyResponse(false) }
+fn new_update_lifecycle_policy_response() -> UpdateLifecyclePolicyResponse { UpdateLifecyclePolicyResponse(false) }
 
-fn zero_UpdateLifecyclePolicyResponse() -> UpdateLifecyclePolicyResponse { UpdateLifecyclePolicyResponse(false) }
+private fn zero_UpdateLifecyclePolicyResponse() -> UpdateLifecyclePolicyResponse { UpdateLifecyclePolicyResponse(false) }
 
-fn js_CResourceTypeValuesList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceTypeValuesList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -359,7 +359,7 @@ fn js_CResourceTypeValuesList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CResourceTypeValuesList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CResourceTypeValuesList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -368,7 +368,7 @@ fn jd_CResourceTypeValuesList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CResourceLocationList(inout w: json.Writer, v: List[String]) {
+private fn js_CResourceLocationList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -376,7 +376,7 @@ fn js_CResourceLocationList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CResourceLocationList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CResourceLocationList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -385,7 +385,7 @@ fn jd_CResourceLocationList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -394,14 +394,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTargetTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTargetTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -409,7 +409,7 @@ fn js_CTargetTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTargetTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTargetTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -418,7 +418,7 @@ fn jd_CTargetTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CTagsToAddList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagsToAddList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -426,7 +426,7 @@ fn js_CTagsToAddList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagsToAddList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagsToAddList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -435,7 +435,7 @@ fn jd_CTagsToAddList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CVariableTagsList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CVariableTagsList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -443,7 +443,7 @@ fn js_CVariableTagsList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CVariableTagsList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CVariableTagsList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -452,7 +452,7 @@ fn jd_CVariableTagsList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CTimesList(inout w: json.Writer, v: List[String]) {
+private fn js_CTimesList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -460,7 +460,7 @@ fn js_CTimesList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CTimesList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CTimesList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -469,7 +469,7 @@ fn jd_CTimesList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CStagesList(inout w: json.Writer, v: List[String]) {
+private fn js_CStagesList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -477,7 +477,7 @@ fn js_CStagesList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CStagesList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CStagesList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -486,7 +486,7 @@ fn jd_CStagesList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_Script(inout w: json.Writer, v: Script) {
+private fn js_Script(inout w: json.Writer, v: Script) {
     w.begin_object()
     match v.stages {
         Some(x) => {
@@ -528,7 +528,7 @@ fn js_Script(inout w: json.Writer, v: Script) {
     w.end_object()
 }
 
-fn jd_Script(d: json.Doc, id: u32) -> Script {
+private fn jd_Script(d: json.Doc, id: u32) -> Script {
     Script(
         match codec.member(d, id, "Stages") { Some(n) => Some(jd_CStagesList(d, n)), None => None },
         match codec.member(d, id, "ExecutionHandlerService") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -539,7 +539,7 @@ fn jd_Script(d: json.Doc, id: u32) -> Script {
     )
 }
 
-fn js_CScriptsList(inout w: json.Writer, v: List[Script]) {
+private fn js_CScriptsList(inout w: json.Writer, v: List[Script]) {
     w.begin_array()
     for x in v {
         js_Script(inout w, x)
@@ -547,7 +547,7 @@ fn js_CScriptsList(inout w: json.Writer, v: List[Script]) {
     w.end_array()
 }
 
-fn jd_CScriptsList(d: json.Doc, id: u32) -> List[Script] {
+private fn jd_CScriptsList(d: json.Doc, id: u32) -> List[Script] {
     let mut out: List[Script] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -556,7 +556,7 @@ fn jd_CScriptsList(d: json.Doc, id: u32) -> List[Script] {
     out
 }
 
-fn js_CreateRule(inout w: json.Writer, v: CreateRule) {
+private fn js_CreateRule(inout w: json.Writer, v: CreateRule) {
     w.begin_object()
     match v.location {
         Some(x) => {
@@ -603,7 +603,7 @@ fn js_CreateRule(inout w: json.Writer, v: CreateRule) {
     w.end_object()
 }
 
-fn jd_CreateRule(d: json.Doc, id: u32) -> CreateRule {
+private fn jd_CreateRule(d: json.Doc, id: u32) -> CreateRule {
     CreateRule(
         match codec.member(d, id, "Location") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Interval") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -614,7 +614,7 @@ fn jd_CreateRule(d: json.Doc, id: u32) -> CreateRule {
     )
 }
 
-fn js_RetainRule(inout w: json.Writer, v: RetainRule) {
+private fn js_RetainRule(inout w: json.Writer, v: RetainRule) {
     w.begin_object()
     match v.count {
         Some(x) => {
@@ -640,7 +640,7 @@ fn js_RetainRule(inout w: json.Writer, v: RetainRule) {
     w.end_object()
 }
 
-fn jd_RetainRule(d: json.Doc, id: u32) -> RetainRule {
+private fn jd_RetainRule(d: json.Doc, id: u32) -> RetainRule {
     RetainRule(
         match codec.member(d, id, "Count") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "Interval") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -648,7 +648,7 @@ fn jd_RetainRule(d: json.Doc, id: u32) -> RetainRule {
     )
 }
 
-fn js_CAvailabilityZoneList(inout w: json.Writer, v: List[String]) {
+private fn js_CAvailabilityZoneList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -656,7 +656,7 @@ fn js_CAvailabilityZoneList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CAvailabilityZoneList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CAvailabilityZoneList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -665,7 +665,7 @@ fn jd_CAvailabilityZoneList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CAvailabilityZoneIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CAvailabilityZoneIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -673,7 +673,7 @@ fn js_CAvailabilityZoneIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CAvailabilityZoneIdList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CAvailabilityZoneIdList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -682,7 +682,7 @@ fn jd_CAvailabilityZoneIdList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_FastRestoreRule(inout w: json.Writer, v: FastRestoreRule) {
+private fn js_FastRestoreRule(inout w: json.Writer, v: FastRestoreRule) {
     w.begin_object()
     match v.count {
         Some(x) => {
@@ -722,7 +722,7 @@ fn js_FastRestoreRule(inout w: json.Writer, v: FastRestoreRule) {
     w.end_object()
 }
 
-fn jd_FastRestoreRule(d: json.Doc, id: u32) -> FastRestoreRule {
+private fn jd_FastRestoreRule(d: json.Doc, id: u32) -> FastRestoreRule {
     FastRestoreRule(
         match codec.member(d, id, "Count") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "Interval") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -732,7 +732,7 @@ fn jd_FastRestoreRule(d: json.Doc, id: u32) -> FastRestoreRule {
     )
 }
 
-fn js_CrossRegionCopyRetainRule(inout w: json.Writer, v: CrossRegionCopyRetainRule) {
+private fn js_CrossRegionCopyRetainRule(inout w: json.Writer, v: CrossRegionCopyRetainRule) {
     w.begin_object()
     match v.interval {
         Some(x) => {
@@ -751,14 +751,14 @@ fn js_CrossRegionCopyRetainRule(inout w: json.Writer, v: CrossRegionCopyRetainRu
     w.end_object()
 }
 
-fn jd_CrossRegionCopyRetainRule(d: json.Doc, id: u32) -> CrossRegionCopyRetainRule {
+private fn jd_CrossRegionCopyRetainRule(d: json.Doc, id: u32) -> CrossRegionCopyRetainRule {
     CrossRegionCopyRetainRule(
         match codec.member(d, id, "Interval") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "IntervalUnit") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CrossRegionCopyDeprecateRule(inout w: json.Writer, v: CrossRegionCopyDeprecateRule) {
+private fn js_CrossRegionCopyDeprecateRule(inout w: json.Writer, v: CrossRegionCopyDeprecateRule) {
     w.begin_object()
     match v.interval {
         Some(x) => {
@@ -777,14 +777,14 @@ fn js_CrossRegionCopyDeprecateRule(inout w: json.Writer, v: CrossRegionCopyDepre
     w.end_object()
 }
 
-fn jd_CrossRegionCopyDeprecateRule(d: json.Doc, id: u32) -> CrossRegionCopyDeprecateRule {
+private fn jd_CrossRegionCopyDeprecateRule(d: json.Doc, id: u32) -> CrossRegionCopyDeprecateRule {
     CrossRegionCopyDeprecateRule(
         match codec.member(d, id, "Interval") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "IntervalUnit") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CrossRegionCopyRule(inout w: json.Writer, v: CrossRegionCopyRule) {
+private fn js_CrossRegionCopyRule(inout w: json.Writer, v: CrossRegionCopyRule) {
     w.begin_object()
     match v.target_region {
         Some(x) => {
@@ -833,7 +833,7 @@ fn js_CrossRegionCopyRule(inout w: json.Writer, v: CrossRegionCopyRule) {
     w.end_object()
 }
 
-fn jd_CrossRegionCopyRule(d: json.Doc, id: u32) -> CrossRegionCopyRule {
+private fn jd_CrossRegionCopyRule(d: json.Doc, id: u32) -> CrossRegionCopyRule {
     CrossRegionCopyRule(
         match codec.member(d, id, "TargetRegion") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Target") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -845,7 +845,7 @@ fn jd_CrossRegionCopyRule(d: json.Doc, id: u32) -> CrossRegionCopyRule {
     )
 }
 
-fn js_CCrossRegionCopyRules(inout w: json.Writer, v: List[CrossRegionCopyRule]) {
+private fn js_CCrossRegionCopyRules(inout w: json.Writer, v: List[CrossRegionCopyRule]) {
     w.begin_array()
     for x in v {
         js_CrossRegionCopyRule(inout w, x)
@@ -853,7 +853,7 @@ fn js_CCrossRegionCopyRules(inout w: json.Writer, v: List[CrossRegionCopyRule]) 
     w.end_array()
 }
 
-fn jd_CCrossRegionCopyRules(d: json.Doc, id: u32) -> List[CrossRegionCopyRule] {
+private fn jd_CCrossRegionCopyRules(d: json.Doc, id: u32) -> List[CrossRegionCopyRule] {
     let mut out: List[CrossRegionCopyRule] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -862,7 +862,7 @@ fn jd_CCrossRegionCopyRules(d: json.Doc, id: u32) -> List[CrossRegionCopyRule] {
     out
 }
 
-fn js_CShareTargetAccountList(inout w: json.Writer, v: List[String]) {
+private fn js_CShareTargetAccountList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -870,7 +870,7 @@ fn js_CShareTargetAccountList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CShareTargetAccountList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CShareTargetAccountList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -879,7 +879,7 @@ fn jd_CShareTargetAccountList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_ShareRule(inout w: json.Writer, v: ShareRule) {
+private fn js_ShareRule(inout w: json.Writer, v: ShareRule) {
     w.begin_object()
     w.key(sys.lit("TargetAccounts"))
     js_CShareTargetAccountList(inout w, v.target_accounts)
@@ -900,7 +900,7 @@ fn js_ShareRule(inout w: json.Writer, v: ShareRule) {
     w.end_object()
 }
 
-fn jd_ShareRule(d: json.Doc, id: u32) -> ShareRule {
+private fn jd_ShareRule(d: json.Doc, id: u32) -> ShareRule {
     ShareRule(
         match codec.member(d, id, "TargetAccounts") { Some(n) => jd_CShareTargetAccountList(d, n), None => List.new() },
         match codec.member(d, id, "UnshareInterval") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -908,7 +908,7 @@ fn jd_ShareRule(d: json.Doc, id: u32) -> ShareRule {
     )
 }
 
-fn js_CShareRules(inout w: json.Writer, v: List[ShareRule]) {
+private fn js_CShareRules(inout w: json.Writer, v: List[ShareRule]) {
     w.begin_array()
     for x in v {
         js_ShareRule(inout w, x)
@@ -916,7 +916,7 @@ fn js_CShareRules(inout w: json.Writer, v: List[ShareRule]) {
     w.end_array()
 }
 
-fn jd_CShareRules(d: json.Doc, id: u32) -> List[ShareRule] {
+private fn jd_CShareRules(d: json.Doc, id: u32) -> List[ShareRule] {
     let mut out: List[ShareRule] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -925,7 +925,7 @@ fn jd_CShareRules(d: json.Doc, id: u32) -> List[ShareRule] {
     out
 }
 
-fn js_DeprecateRule(inout w: json.Writer, v: DeprecateRule) {
+private fn js_DeprecateRule(inout w: json.Writer, v: DeprecateRule) {
     w.begin_object()
     match v.count {
         Some(x) => {
@@ -951,7 +951,7 @@ fn js_DeprecateRule(inout w: json.Writer, v: DeprecateRule) {
     w.end_object()
 }
 
-fn jd_DeprecateRule(d: json.Doc, id: u32) -> DeprecateRule {
+private fn jd_DeprecateRule(d: json.Doc, id: u32) -> DeprecateRule {
     DeprecateRule(
         match codec.member(d, id, "Count") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "Interval") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -959,7 +959,7 @@ fn jd_DeprecateRule(d: json.Doc, id: u32) -> DeprecateRule {
     )
 }
 
-fn js_RetentionArchiveTier(inout w: json.Writer, v: RetentionArchiveTier) {
+private fn js_RetentionArchiveTier(inout w: json.Writer, v: RetentionArchiveTier) {
     w.begin_object()
     match v.count {
         Some(x) => {
@@ -985,7 +985,7 @@ fn js_RetentionArchiveTier(inout w: json.Writer, v: RetentionArchiveTier) {
     w.end_object()
 }
 
-fn jd_RetentionArchiveTier(d: json.Doc, id: u32) -> RetentionArchiveTier {
+private fn jd_RetentionArchiveTier(d: json.Doc, id: u32) -> RetentionArchiveTier {
     RetentionArchiveTier(
         match codec.member(d, id, "Count") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "Interval") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -993,33 +993,33 @@ fn jd_RetentionArchiveTier(d: json.Doc, id: u32) -> RetentionArchiveTier {
     )
 }
 
-fn js_ArchiveRetainRule(inout w: json.Writer, v: ArchiveRetainRule) {
+private fn js_ArchiveRetainRule(inout w: json.Writer, v: ArchiveRetainRule) {
     w.begin_object()
     w.key(sys.lit("RetentionArchiveTier"))
     js_RetentionArchiveTier(inout w, v.retention_archive_tier)
     w.end_object()
 }
 
-fn jd_ArchiveRetainRule(d: json.Doc, id: u32) -> ArchiveRetainRule {
+private fn jd_ArchiveRetainRule(d: json.Doc, id: u32) -> ArchiveRetainRule {
     ArchiveRetainRule(
         match codec.member(d, id, "RetentionArchiveTier") { Some(n) => jd_RetentionArchiveTier(d, n), None => zero_RetentionArchiveTier() }
     )
 }
 
-fn js_ArchiveRule(inout w: json.Writer, v: ArchiveRule) {
+private fn js_ArchiveRule(inout w: json.Writer, v: ArchiveRule) {
     w.begin_object()
     w.key(sys.lit("RetainRule"))
     js_ArchiveRetainRule(inout w, v.retain_rule)
     w.end_object()
 }
 
-fn jd_ArchiveRule(d: json.Doc, id: u32) -> ArchiveRule {
+private fn jd_ArchiveRule(d: json.Doc, id: u32) -> ArchiveRule {
     ArchiveRule(
         match codec.member(d, id, "RetainRule") { Some(n) => jd_ArchiveRetainRule(d, n), None => zero_ArchiveRetainRule() }
     )
 }
 
-fn js_Schedule(inout w: json.Writer, v: Schedule) {
+private fn js_Schedule(inout w: json.Writer, v: Schedule) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1101,7 +1101,7 @@ fn js_Schedule(inout w: json.Writer, v: Schedule) {
     w.end_object()
 }
 
-fn jd_Schedule(d: json.Doc, id: u32) -> Schedule {
+private fn jd_Schedule(d: json.Doc, id: u32) -> Schedule {
     Schedule(
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CopyTags") { Some(n) => Some(codec.j_bool(d, n)), None => None },
@@ -1117,7 +1117,7 @@ fn jd_Schedule(d: json.Doc, id: u32) -> Schedule {
     )
 }
 
-fn js_CScheduleList(inout w: json.Writer, v: List[Schedule]) {
+private fn js_CScheduleList(inout w: json.Writer, v: List[Schedule]) {
     w.begin_array()
     for x in v {
         js_Schedule(inout w, x)
@@ -1125,7 +1125,7 @@ fn js_CScheduleList(inout w: json.Writer, v: List[Schedule]) {
     w.end_array()
 }
 
-fn jd_CScheduleList(d: json.Doc, id: u32) -> List[Schedule] {
+private fn jd_CScheduleList(d: json.Doc, id: u32) -> List[Schedule] {
     let mut out: List[Schedule] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1134,7 +1134,7 @@ fn jd_CScheduleList(d: json.Doc, id: u32) -> List[Schedule] {
     out
 }
 
-fn js_CExcludeDataVolumeTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CExcludeDataVolumeTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -1142,7 +1142,7 @@ fn js_CExcludeDataVolumeTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CExcludeDataVolumeTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CExcludeDataVolumeTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1151,7 +1151,7 @@ fn jd_CExcludeDataVolumeTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_Parameters(inout w: json.Writer, v: Parameters) {
+private fn js_Parameters(inout w: json.Writer, v: Parameters) {
     w.begin_object()
     match v.exclude_boot_volume {
         Some(x) => {
@@ -1177,7 +1177,7 @@ fn js_Parameters(inout w: json.Writer, v: Parameters) {
     w.end_object()
 }
 
-fn jd_Parameters(d: json.Doc, id: u32) -> Parameters {
+private fn jd_Parameters(d: json.Doc, id: u32) -> Parameters {
     Parameters(
         match codec.member(d, id, "ExcludeBootVolume") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "NoReboot") { Some(n) => Some(codec.j_bool(d, n)), None => None },
@@ -1185,7 +1185,7 @@ fn jd_Parameters(d: json.Doc, id: u32) -> Parameters {
     )
 }
 
-fn js_CSnapshotOwnerList(inout w: json.Writer, v: List[String]) {
+private fn js_CSnapshotOwnerList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1193,7 +1193,7 @@ fn js_CSnapshotOwnerList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSnapshotOwnerList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSnapshotOwnerList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1202,7 +1202,7 @@ fn jd_CSnapshotOwnerList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_EventParameters(inout w: json.Writer, v: EventParameters) {
+private fn js_EventParameters(inout w: json.Writer, v: EventParameters) {
     w.begin_object()
     w.key(sys.lit("EventType"))
     w.string(v.event_type.bytes())
@@ -1213,7 +1213,7 @@ fn js_EventParameters(inout w: json.Writer, v: EventParameters) {
     w.end_object()
 }
 
-fn jd_EventParameters(d: json.Doc, id: u32) -> EventParameters {
+private fn jd_EventParameters(d: json.Doc, id: u32) -> EventParameters {
     EventParameters(
         match codec.member(d, id, "EventType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "SnapshotOwner") { Some(n) => jd_CSnapshotOwnerList(d, n), None => List.new() },
@@ -1221,7 +1221,7 @@ fn jd_EventParameters(d: json.Doc, id: u32) -> EventParameters {
     )
 }
 
-fn js_EventSource(inout w: json.Writer, v: EventSource) {
+private fn js_EventSource(inout w: json.Writer, v: EventSource) {
     w.begin_object()
     w.key(sys.lit("Type"))
     w.string(v.type_.bytes())
@@ -1235,14 +1235,14 @@ fn js_EventSource(inout w: json.Writer, v: EventSource) {
     w.end_object()
 }
 
-fn jd_EventSource(d: json.Doc, id: u32) -> EventSource {
+private fn jd_EventSource(d: json.Doc, id: u32) -> EventSource {
     EventSource(
         match codec.member(d, id, "Type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Parameters") { Some(n) => Some(jd_EventParameters(d, n)), None => None }
     )
 }
 
-fn js_EncryptionConfiguration(inout w: json.Writer, v: EncryptionConfiguration) {
+private fn js_EncryptionConfiguration(inout w: json.Writer, v: EncryptionConfiguration) {
     w.begin_object()
     w.key(sys.lit("Encrypted"))
     w.bool(v.encrypted)
@@ -1256,14 +1256,14 @@ fn js_EncryptionConfiguration(inout w: json.Writer, v: EncryptionConfiguration) 
     w.end_object()
 }
 
-fn jd_EncryptionConfiguration(d: json.Doc, id: u32) -> EncryptionConfiguration {
+private fn jd_EncryptionConfiguration(d: json.Doc, id: u32) -> EncryptionConfiguration {
     EncryptionConfiguration(
         match codec.member(d, id, "Encrypted") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "CmkArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CrossRegionCopyAction(inout w: json.Writer, v: CrossRegionCopyAction) {
+private fn js_CrossRegionCopyAction(inout w: json.Writer, v: CrossRegionCopyAction) {
     w.begin_object()
     w.key(sys.lit("Target"))
     w.string(v.target.bytes())
@@ -1279,7 +1279,7 @@ fn js_CrossRegionCopyAction(inout w: json.Writer, v: CrossRegionCopyAction) {
     w.end_object()
 }
 
-fn jd_CrossRegionCopyAction(d: json.Doc, id: u32) -> CrossRegionCopyAction {
+private fn jd_CrossRegionCopyAction(d: json.Doc, id: u32) -> CrossRegionCopyAction {
     CrossRegionCopyAction(
         match codec.member(d, id, "Target") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "EncryptionConfiguration") { Some(n) => jd_EncryptionConfiguration(d, n), None => zero_EncryptionConfiguration() },
@@ -1287,7 +1287,7 @@ fn jd_CrossRegionCopyAction(d: json.Doc, id: u32) -> CrossRegionCopyAction {
     )
 }
 
-fn js_CCrossRegionCopyActionList(inout w: json.Writer, v: List[CrossRegionCopyAction]) {
+private fn js_CCrossRegionCopyActionList(inout w: json.Writer, v: List[CrossRegionCopyAction]) {
     w.begin_array()
     for x in v {
         js_CrossRegionCopyAction(inout w, x)
@@ -1295,7 +1295,7 @@ fn js_CCrossRegionCopyActionList(inout w: json.Writer, v: List[CrossRegionCopyAc
     w.end_array()
 }
 
-fn jd_CCrossRegionCopyActionList(d: json.Doc, id: u32) -> List[CrossRegionCopyAction] {
+private fn jd_CCrossRegionCopyActionList(d: json.Doc, id: u32) -> List[CrossRegionCopyAction] {
     let mut out: List[CrossRegionCopyAction] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1304,7 +1304,7 @@ fn jd_CCrossRegionCopyActionList(d: json.Doc, id: u32) -> List[CrossRegionCopyAc
     out
 }
 
-fn js_Action(inout w: json.Writer, v: Action) {
+private fn js_Action(inout w: json.Writer, v: Action) {
     w.begin_object()
     w.key(sys.lit("Name"))
     w.string(v.name.bytes())
@@ -1313,14 +1313,14 @@ fn js_Action(inout w: json.Writer, v: Action) {
     w.end_object()
 }
 
-fn jd_Action(d: json.Doc, id: u32) -> Action {
+private fn jd_Action(d: json.Doc, id: u32) -> Action {
     Action(
         match codec.member(d, id, "Name") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "CrossRegionCopy") { Some(n) => jd_CCrossRegionCopyActionList(d, n), None => List.new() }
     )
 }
 
-fn js_CActionList(inout w: json.Writer, v: List[Action]) {
+private fn js_CActionList(inout w: json.Writer, v: List[Action]) {
     w.begin_array()
     for x in v {
         js_Action(inout w, x)
@@ -1328,7 +1328,7 @@ fn js_CActionList(inout w: json.Writer, v: List[Action]) {
     w.end_array()
 }
 
-fn jd_CActionList(d: json.Doc, id: u32) -> List[Action] {
+private fn jd_CActionList(d: json.Doc, id: u32) -> List[Action] {
     let mut out: List[Action] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1337,7 +1337,7 @@ fn jd_CActionList(d: json.Doc, id: u32) -> List[Action] {
     out
 }
 
-fn js_CrossRegionCopyTarget(inout w: json.Writer, v: CrossRegionCopyTarget) {
+private fn js_CrossRegionCopyTarget(inout w: json.Writer, v: CrossRegionCopyTarget) {
     w.begin_object()
     match v.target_region {
         Some(x) => {
@@ -1349,13 +1349,13 @@ fn js_CrossRegionCopyTarget(inout w: json.Writer, v: CrossRegionCopyTarget) {
     w.end_object()
 }
 
-fn jd_CrossRegionCopyTarget(d: json.Doc, id: u32) -> CrossRegionCopyTarget {
+private fn jd_CrossRegionCopyTarget(d: json.Doc, id: u32) -> CrossRegionCopyTarget {
     CrossRegionCopyTarget(
         match codec.member(d, id, "TargetRegion") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CCrossRegionCopyTargetList(inout w: json.Writer, v: List[CrossRegionCopyTarget]) {
+private fn js_CCrossRegionCopyTargetList(inout w: json.Writer, v: List[CrossRegionCopyTarget]) {
     w.begin_array()
     for x in v {
         js_CrossRegionCopyTarget(inout w, x)
@@ -1363,7 +1363,7 @@ fn js_CCrossRegionCopyTargetList(inout w: json.Writer, v: List[CrossRegionCopyTa
     w.end_array()
 }
 
-fn jd_CCrossRegionCopyTargetList(d: json.Doc, id: u32) -> List[CrossRegionCopyTarget] {
+private fn jd_CCrossRegionCopyTargetList(d: json.Doc, id: u32) -> List[CrossRegionCopyTarget] {
     let mut out: List[CrossRegionCopyTarget] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1372,7 +1372,7 @@ fn jd_CCrossRegionCopyTargetList(d: json.Doc, id: u32) -> List[CrossRegionCopyTa
     out
 }
 
-fn js_CopyInterval(inout w: json.Writer, v: CopyInterval) {
+private fn js_CopyInterval(inout w: json.Writer, v: CopyInterval) {
     w.begin_object()
     w.key(sys.lit("Interval"))
     w.int(v.interval as i64)
@@ -1381,14 +1381,14 @@ fn js_CopyInterval(inout w: json.Writer, v: CopyInterval) {
     w.end_object()
 }
 
-fn jd_CopyInterval(d: json.Doc, id: u32) -> CopyInterval {
+private fn jd_CopyInterval(d: json.Doc, id: u32) -> CopyInterval {
     CopyInterval(
         match codec.member(d, id, "Interval") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "IntervalUnit") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CCrossRegionCopyDestinationList(inout w: json.Writer, v: List[CrossRegionCopyTarget]) {
+private fn js_CCrossRegionCopyDestinationList(inout w: json.Writer, v: List[CrossRegionCopyTarget]) {
     w.begin_array()
     for x in v {
         js_CrossRegionCopyTarget(inout w, x)
@@ -1396,7 +1396,7 @@ fn js_CCrossRegionCopyDestinationList(inout w: json.Writer, v: List[CrossRegionC
     w.end_array()
 }
 
-fn jd_CCrossRegionCopyDestinationList(d: json.Doc, id: u32) -> List[CrossRegionCopyTarget] {
+private fn jd_CCrossRegionCopyDestinationList(d: json.Doc, id: u32) -> List[CrossRegionCopyTarget] {
     let mut out: List[CrossRegionCopyTarget] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1405,7 +1405,7 @@ fn jd_CCrossRegionCopyDestinationList(d: json.Doc, id: u32) -> List[CrossRegionC
     out
 }
 
-fn js_CrossRegionCopyConfiguration(inout w: json.Writer, v: CrossRegionCopyConfiguration) {
+private fn js_CrossRegionCopyConfiguration(inout w: json.Writer, v: CrossRegionCopyConfiguration) {
     w.begin_object()
     match v.copy_interval {
         Some(x) => {
@@ -1424,14 +1424,14 @@ fn js_CrossRegionCopyConfiguration(inout w: json.Writer, v: CrossRegionCopyConfi
     w.end_object()
 }
 
-fn jd_CrossRegionCopyConfiguration(d: json.Doc, id: u32) -> CrossRegionCopyConfiguration {
+private fn jd_CrossRegionCopyConfiguration(d: json.Doc, id: u32) -> CrossRegionCopyConfiguration {
     CrossRegionCopyConfiguration(
         match codec.member(d, id, "CopyInterval") { Some(n) => Some(jd_CopyInterval(d, n)), None => None },
         match codec.member(d, id, "Destinations") { Some(n) => Some(jd_CCrossRegionCopyDestinationList(d, n)), None => None }
     )
 }
 
-fn js_CExcludeVolumeTypesList(inout w: json.Writer, v: List[String]) {
+private fn js_CExcludeVolumeTypesList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1439,7 +1439,7 @@ fn js_CExcludeVolumeTypesList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CExcludeVolumeTypesList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CExcludeVolumeTypesList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1448,7 +1448,7 @@ fn jd_CExcludeVolumeTypesList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CExcludeTagsList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CExcludeTagsList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -1456,7 +1456,7 @@ fn js_CExcludeTagsList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CExcludeTagsList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CExcludeTagsList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1465,7 +1465,7 @@ fn jd_CExcludeTagsList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_Exclusions(inout w: json.Writer, v: Exclusions) {
+private fn js_Exclusions(inout w: json.Writer, v: Exclusions) {
     w.begin_object()
     match v.exclude_boot_volumes {
         Some(x) => {
@@ -1491,7 +1491,7 @@ fn js_Exclusions(inout w: json.Writer, v: Exclusions) {
     w.end_object()
 }
 
-fn jd_Exclusions(d: json.Doc, id: u32) -> Exclusions {
+private fn jd_Exclusions(d: json.Doc, id: u32) -> Exclusions {
     Exclusions(
         match codec.member(d, id, "ExcludeBootVolumes") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "ExcludeVolumeTypes") { Some(n) => Some(jd_CExcludeVolumeTypesList(d, n)), None => None },
@@ -1499,7 +1499,7 @@ fn jd_Exclusions(d: json.Doc, id: u32) -> Exclusions {
     )
 }
 
-fn js_PolicyDetails(inout w: json.Writer, v: PolicyDetails) {
+private fn js_PolicyDetails(inout w: json.Writer, v: PolicyDetails) {
     w.begin_object()
     match v.policy_type {
         Some(x) => {
@@ -1623,7 +1623,7 @@ fn js_PolicyDetails(inout w: json.Writer, v: PolicyDetails) {
     w.end_object()
 }
 
-fn jd_PolicyDetails(d: json.Doc, id: u32) -> PolicyDetails {
+private fn jd_PolicyDetails(d: json.Doc, id: u32) -> PolicyDetails {
     PolicyDetails(
         match codec.member(d, id, "PolicyType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ResourceTypes") { Some(n) => Some(jd_CResourceTypeValuesList(d, n)), None => None },
@@ -1645,7 +1645,7 @@ fn jd_PolicyDetails(d: json.Doc, id: u32) -> PolicyDetails {
     )
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1654,7 +1654,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1666,7 +1666,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateLifecyclePolicyRequest(inout w: json.Writer, v: CreateLifecyclePolicyRequest) {
+private fn js_CreateLifecyclePolicyRequest(inout w: json.Writer, v: CreateLifecyclePolicyRequest) {
     w.begin_object()
     w.key(sys.lit("ExecutionRoleArn"))
     w.string(v.execution_role_arn.bytes())
@@ -1754,24 +1754,24 @@ fn js_CreateLifecyclePolicyRequest(inout w: json.Writer, v: CreateLifecyclePolic
     w.end_object()
 }
 
-fn jd_CreateLifecyclePolicyResponse(d: json.Doc, id: u32) -> CreateLifecyclePolicyResponse {
+private fn jd_CreateLifecyclePolicyResponse(d: json.Doc, id: u32) -> CreateLifecyclePolicyResponse {
     CreateLifecyclePolicyResponse(
         match codec.member(d, id, "PolicyId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteLifecyclePolicyRequest(inout w: json.Writer, v: DeleteLifecyclePolicyRequest) {
+private fn js_DeleteLifecyclePolicyRequest(inout w: json.Writer, v: DeleteLifecyclePolicyRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteLifecyclePolicyResponse(d: json.Doc, id: u32) -> DeleteLifecyclePolicyResponse {
+private fn jd_DeleteLifecyclePolicyResponse(d: json.Doc, id: u32) -> DeleteLifecyclePolicyResponse {
     DeleteLifecyclePolicyResponse(
         false
     )
 }
 
-fn js_CPolicyIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CPolicyIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1779,7 +1779,7 @@ fn js_CPolicyIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CTargetTagsFilterList(inout w: json.Writer, v: List[String]) {
+private fn js_CTargetTagsFilterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1787,7 +1787,7 @@ fn js_CTargetTagsFilterList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CTagsToAddFilterList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagsToAddFilterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1795,12 +1795,12 @@ fn js_CTagsToAddFilterList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_GetLifecyclePoliciesRequest(inout w: json.Writer, v: GetLifecyclePoliciesRequest) {
+private fn js_GetLifecyclePoliciesRequest(inout w: json.Writer, v: GetLifecyclePoliciesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_LifecyclePolicySummary(d: json.Doc, id: u32) -> LifecyclePolicySummary {
+private fn jd_LifecyclePolicySummary(d: json.Doc, id: u32) -> LifecyclePolicySummary {
     LifecyclePolicySummary(
         match codec.member(d, id, "PolicyId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1812,7 +1812,7 @@ fn jd_LifecyclePolicySummary(d: json.Doc, id: u32) -> LifecyclePolicySummary {
     )
 }
 
-fn jd_CLifecyclePolicySummaryList(d: json.Doc, id: u32) -> List[LifecyclePolicySummary] {
+private fn jd_CLifecyclePolicySummaryList(d: json.Doc, id: u32) -> List[LifecyclePolicySummary] {
     let mut out: List[LifecyclePolicySummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1821,18 +1821,18 @@ fn jd_CLifecyclePolicySummaryList(d: json.Doc, id: u32) -> List[LifecyclePolicyS
     out
 }
 
-fn jd_GetLifecyclePoliciesResponse(d: json.Doc, id: u32) -> GetLifecyclePoliciesResponse {
+private fn jd_GetLifecyclePoliciesResponse(d: json.Doc, id: u32) -> GetLifecyclePoliciesResponse {
     GetLifecyclePoliciesResponse(
         match codec.member(d, id, "Policies") { Some(n) => Some(jd_CLifecyclePolicySummaryList(d, n)), None => None }
     )
 }
 
-fn js_GetLifecyclePolicyRequest(inout w: json.Writer, v: GetLifecyclePolicyRequest) {
+private fn js_GetLifecyclePolicyRequest(inout w: json.Writer, v: GetLifecyclePolicyRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_LifecyclePolicy(d: json.Doc, id: u32) -> LifecyclePolicy {
+private fn jd_LifecyclePolicy(d: json.Doc, id: u32) -> LifecyclePolicy {
     LifecyclePolicy(
         match codec.member(d, id, "PolicyId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1849,37 +1849,37 @@ fn jd_LifecyclePolicy(d: json.Doc, id: u32) -> LifecyclePolicy {
     )
 }
 
-fn jd_GetLifecyclePolicyResponse(d: json.Doc, id: u32) -> GetLifecyclePolicyResponse {
+private fn jd_GetLifecyclePolicyResponse(d: json.Doc, id: u32) -> GetLifecyclePolicyResponse {
     GetLifecyclePolicyResponse(
         match codec.member(d, id, "Policy") { Some(n) => Some(jd_LifecyclePolicy(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("Tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1887,18 +1887,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateLifecyclePolicyRequest(inout w: json.Writer, v: UpdateLifecyclePolicyRequest) {
+private fn js_UpdateLifecyclePolicyRequest(inout w: json.Writer, v: UpdateLifecyclePolicyRequest) {
     w.begin_object()
     match v.execution_role_arn {
         Some(x) => {
@@ -1980,14 +1980,14 @@ fn js_UpdateLifecyclePolicyRequest(inout w: json.Writer, v: UpdateLifecyclePolic
     w.end_object()
 }
 
-fn jd_UpdateLifecyclePolicyResponse(d: json.Doc, id: u32) -> UpdateLifecyclePolicyResponse {
+private fn jd_UpdateLifecyclePolicyResponse(d: json.Doc, id: u32) -> UpdateLifecyclePolicyResponse {
     UpdateLifecyclePolicyResponse(
         false
     )
 }
 
 /// Creates an Amazon Data Lifecycle Manager lifecycle policy.
-pub fn create_lifecycle_policy(c: Client, input: CreateLifecyclePolicyRequest) -> Result[CreateLifecyclePolicyResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_lifecycle_policy(c: Client, input: CreateLifecyclePolicyRequest) -> Result[CreateLifecyclePolicyResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateLifecyclePolicy")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2007,7 +2007,7 @@ pub fn create_lifecycle_policy(c: Client, input: CreateLifecyclePolicyRequest) -
 }
 
 /// Deletes the specified lifecycle policy and halts the automated operations that the policy specified.
-pub fn delete_lifecycle_policy(c: Client, input: DeleteLifecyclePolicyRequest) -> Result[DeleteLifecyclePolicyResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_lifecycle_policy(c: Client, input: DeleteLifecyclePolicyRequest) -> Result[DeleteLifecyclePolicyResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteLifecyclePolicy")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2020,7 +2020,7 @@ pub fn delete_lifecycle_policy(c: Client, input: DeleteLifecyclePolicyRequest) -
 }
 
 /// Gets summary information about all or the specified data lifecycle policies.
-pub fn get_lifecycle_policies(c: Client, input: GetLifecyclePoliciesRequest) -> Result[GetLifecyclePoliciesResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_lifecycle_policies(c: Client, input: GetLifecyclePoliciesRequest) -> Result[GetLifecyclePoliciesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetLifecyclePolicies")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2080,7 +2080,7 @@ pub fn get_lifecycle_policies(c: Client, input: GetLifecyclePoliciesRequest) -> 
 }
 
 /// Gets detailed information about the specified lifecycle policy.
-pub fn get_lifecycle_policy(c: Client, input: GetLifecyclePolicyRequest) -> Result[GetLifecyclePolicyResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_lifecycle_policy(c: Client, input: GetLifecyclePolicyRequest) -> Result[GetLifecyclePolicyResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetLifecyclePolicy")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2097,7 +2097,7 @@ pub fn get_lifecycle_policy(c: Client, input: GetLifecyclePolicyRequest) -> Resu
 }
 
 /// Lists the tags for the specified resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2114,7 +2114,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Adds the specified tags to the specified resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2131,7 +2131,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes the specified tags from the specified resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2147,7 +2147,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates the specified lifecycle policy.
-pub fn update_lifecycle_policy(c: Client, input: UpdateLifecyclePolicyRequest) -> Result[UpdateLifecyclePolicyResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_lifecycle_policy(c: Client, input: UpdateLifecyclePolicyRequest) -> Result[UpdateLifecyclePolicyResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateLifecyclePolicy")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -2163,4 +2163,4 @@ pub fn update_lifecycle_policy(c: Client, input: UpdateLifecyclePolicyRequest) -
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dlm-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://dlm.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dlm-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dlm.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dlm.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dlm-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://dlm.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dlm-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dlm.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://dlm.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

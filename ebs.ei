@@ -16,139 +16,139 @@ import aws.partitions
 import aws.streaming
 
 /// A EBS client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("EBS"), String.from("ebs"), client.RestJson1, String.from("2019-11-02"), rules, String.from("Ebs"), false)))
 }
 
-pub type CompleteSnapshotRequest = { snapshot_id: String, changed_blocks_count: i32, checksum: Option[String], checksum_algorithm: Option[String], checksum_aggregation_method: Option[String] }
+type CompleteSnapshotRequest = { snapshot_id: String, changed_blocks_count: i32, checksum: Option[String], checksum_algorithm: Option[String], checksum_aggregation_method: Option[String] }
 
-pub type CompleteSnapshotResponse = { status: Option[String] }
+type CompleteSnapshotResponse = { status: Option[String] }
 
-pub type GetSnapshotBlockRequest = { snapshot_id: String, block_index: i32, block_token: String }
+type GetSnapshotBlockRequest = { snapshot_id: String, block_index: i32, block_token: String }
 
-pub type GetSnapshotBlockResponse = { data_length: Option[i32], block_data: List[u8], checksum: Option[String], checksum_algorithm: Option[String] }
+type GetSnapshotBlockResponse = { data_length: Option[i32], block_data: List[u8], checksum: Option[String], checksum_algorithm: Option[String] }
 
-pub type ListChangedBlocksRequest = { first_snapshot_id: Option[String], second_snapshot_id: String, next_token: Option[String], max_results: Option[i32], starting_block_index: Option[i32] }
+type ListChangedBlocksRequest = { first_snapshot_id: Option[String], second_snapshot_id: String, next_token: Option[String], max_results: Option[i32], starting_block_index: Option[i32] }
 
 /// A block of data in an Amazon Elastic Block Store snapshot that is different from another snapshot of the same volume/snapshot lineage.
-pub type ChangedBlock = { block_index: Option[i32], first_block_token: Option[String], second_block_token: Option[String] }
+type ChangedBlock = { block_index: Option[i32], first_block_token: Option[String], second_block_token: Option[String] }
 
-pub type ListChangedBlocksResponse = { changed_blocks: Option[List[ChangedBlock]], expiry_time: Option[time.Timestamp], volume_size: Option[i64], block_size: Option[i32], next_token: Option[String] }
+type ListChangedBlocksResponse = { changed_blocks: Option[List[ChangedBlock]], expiry_time: Option[time.Timestamp], volume_size: Option[i64], block_size: Option[i32], next_token: Option[String] }
 
-pub type ListSnapshotBlocksRequest = { snapshot_id: String, next_token: Option[String], max_results: Option[i32], starting_block_index: Option[i32] }
+type ListSnapshotBlocksRequest = { snapshot_id: String, next_token: Option[String], max_results: Option[i32], starting_block_index: Option[i32] }
 
 /// A block of data in an Amazon Elastic Block Store snapshot.
-pub type Block = { block_index: Option[i32], block_token: Option[String] }
+type Block = { block_index: Option[i32], block_token: Option[String] }
 
-pub type ListSnapshotBlocksResponse = { blocks: Option[List[Block]], expiry_time: Option[time.Timestamp], volume_size: Option[i64], block_size: Option[i32], next_token: Option[String] }
+type ListSnapshotBlocksResponse = { blocks: Option[List[Block]], expiry_time: Option[time.Timestamp], volume_size: Option[i64], block_size: Option[i32], next_token: Option[String] }
 
-pub type PutSnapshotBlockRequest = { snapshot_id: String, block_index: i32, block_data: List[u8], data_length: i32, progress: Option[i32], checksum: String, checksum_algorithm: String }
+type PutSnapshotBlockRequest = { snapshot_id: String, block_index: i32, block_data: List[u8], data_length: i32, progress: Option[i32], checksum: String, checksum_algorithm: String }
 
-pub type PutSnapshotBlockResponse = { checksum: Option[String], checksum_algorithm: Option[String] }
+type PutSnapshotBlockResponse = { checksum: Option[String], checksum_algorithm: Option[String] }
 
 /// Describes a tag.
-pub type Tag = { key: Option[String], value: Option[String] }
+type Tag = { key: Option[String], value: Option[String] }
 
-pub type StartSnapshotRequest = { volume_size: i64, parent_snapshot_id: Option[String], tags: Option[List[Tag]], description: Option[String], client_token: Option[String], encrypted: Option[bool], kms_key_arn: Option[String], timeout: Option[i32] }
+type StartSnapshotRequest = { volume_size: i64, parent_snapshot_id: Option[String], tags: Option[List[Tag]], description: Option[String], client_token: Option[String], encrypted: Option[bool], kms_key_arn: Option[String], timeout: Option[i32] }
 
-pub type StartSnapshotResponse = { description: Option[String], snapshot_id: Option[String], owner_id: Option[String], status: Option[String], start_time: Option[time.Timestamp], volume_size: Option[i64], block_size: Option[i32], tags: Option[List[Tag]], parent_snapshot_id: Option[String], kms_key_arn: Option[String], sse_type: Option[String] }
+type StartSnapshotResponse = { description: Option[String], snapshot_id: Option[String], owner_id: Option[String], status: Option[String], start_time: Option[time.Timestamp], volume_size: Option[i64], block_size: Option[i32], tags: Option[List[Tag]], parent_snapshot_id: Option[String], kms_key_arn: Option[String], sse_type: Option[String] }
 
 /// A CompleteSnapshotRequest with its required members, the others unset.
-pub fn new_complete_snapshot_request(snapshot_id: String, changed_blocks_count: i32) -> CompleteSnapshotRequest { CompleteSnapshotRequest(snapshot_id, changed_blocks_count, None, None, None) }
+fn new_complete_snapshot_request(snapshot_id: String, changed_blocks_count: i32) -> CompleteSnapshotRequest { CompleteSnapshotRequest(snapshot_id, changed_blocks_count, None, None, None) }
 
-fn zero_CompleteSnapshotRequest() -> CompleteSnapshotRequest { CompleteSnapshotRequest(String.from(""), 0, None, None, None) }
+private fn zero_CompleteSnapshotRequest() -> CompleteSnapshotRequest { CompleteSnapshotRequest(String.from(""), 0, None, None, None) }
 
 /// A CompleteSnapshotResponse with its required members, the others unset.
-pub fn new_complete_snapshot_response() -> CompleteSnapshotResponse { CompleteSnapshotResponse(None) }
+fn new_complete_snapshot_response() -> CompleteSnapshotResponse { CompleteSnapshotResponse(None) }
 
-fn zero_CompleteSnapshotResponse() -> CompleteSnapshotResponse { CompleteSnapshotResponse(None) }
+private fn zero_CompleteSnapshotResponse() -> CompleteSnapshotResponse { CompleteSnapshotResponse(None) }
 
 /// A GetSnapshotBlockRequest with its required members, the others unset.
-pub fn new_get_snapshot_block_request(snapshot_id: String, block_index: i32, block_token: String) -> GetSnapshotBlockRequest { GetSnapshotBlockRequest(snapshot_id, block_index, block_token) }
+fn new_get_snapshot_block_request(snapshot_id: String, block_index: i32, block_token: String) -> GetSnapshotBlockRequest { GetSnapshotBlockRequest(snapshot_id, block_index, block_token) }
 
-fn zero_GetSnapshotBlockRequest() -> GetSnapshotBlockRequest { GetSnapshotBlockRequest(String.from(""), 0, String.from("")) }
+private fn zero_GetSnapshotBlockRequest() -> GetSnapshotBlockRequest { GetSnapshotBlockRequest(String.from(""), 0, String.from("")) }
 
 /// A GetSnapshotBlockResponse with its required members, the others unset.
-pub fn new_get_snapshot_block_response() -> GetSnapshotBlockResponse { GetSnapshotBlockResponse(None, codec.parse_blob(sys.lit("")), None, None) }
+fn new_get_snapshot_block_response() -> GetSnapshotBlockResponse { GetSnapshotBlockResponse(None, codec.parse_blob(sys.lit("")), None, None) }
 
-fn zero_GetSnapshotBlockResponse() -> GetSnapshotBlockResponse { GetSnapshotBlockResponse(None, codec.parse_blob(sys.lit("")), None, None) }
+private fn zero_GetSnapshotBlockResponse() -> GetSnapshotBlockResponse { GetSnapshotBlockResponse(None, codec.parse_blob(sys.lit("")), None, None) }
 
 /// A ListChangedBlocksRequest with its required members, the others unset.
-pub fn new_list_changed_blocks_request(second_snapshot_id: String) -> ListChangedBlocksRequest { ListChangedBlocksRequest(None, second_snapshot_id, None, None, None) }
+fn new_list_changed_blocks_request(second_snapshot_id: String) -> ListChangedBlocksRequest { ListChangedBlocksRequest(None, second_snapshot_id, None, None, None) }
 
-fn zero_ListChangedBlocksRequest() -> ListChangedBlocksRequest { ListChangedBlocksRequest(None, String.from(""), None, None, None) }
+private fn zero_ListChangedBlocksRequest() -> ListChangedBlocksRequest { ListChangedBlocksRequest(None, String.from(""), None, None, None) }
 
 /// A ChangedBlock with its required members, the others unset.
-pub fn new_changed_block() -> ChangedBlock { ChangedBlock(None, None, None) }
+fn new_changed_block() -> ChangedBlock { ChangedBlock(None, None, None) }
 
-fn zero_ChangedBlock() -> ChangedBlock { ChangedBlock(None, None, None) }
+private fn zero_ChangedBlock() -> ChangedBlock { ChangedBlock(None, None, None) }
 
 /// A ListChangedBlocksResponse with its required members, the others unset.
-pub fn new_list_changed_blocks_response() -> ListChangedBlocksResponse { ListChangedBlocksResponse(None, None, None, None, None) }
+fn new_list_changed_blocks_response() -> ListChangedBlocksResponse { ListChangedBlocksResponse(None, None, None, None, None) }
 
-fn zero_ListChangedBlocksResponse() -> ListChangedBlocksResponse { ListChangedBlocksResponse(None, None, None, None, None) }
+private fn zero_ListChangedBlocksResponse() -> ListChangedBlocksResponse { ListChangedBlocksResponse(None, None, None, None, None) }
 
 /// A ListSnapshotBlocksRequest with its required members, the others unset.
-pub fn new_list_snapshot_blocks_request(snapshot_id: String) -> ListSnapshotBlocksRequest { ListSnapshotBlocksRequest(snapshot_id, None, None, None) }
+fn new_list_snapshot_blocks_request(snapshot_id: String) -> ListSnapshotBlocksRequest { ListSnapshotBlocksRequest(snapshot_id, None, None, None) }
 
-fn zero_ListSnapshotBlocksRequest() -> ListSnapshotBlocksRequest { ListSnapshotBlocksRequest(String.from(""), None, None, None) }
+private fn zero_ListSnapshotBlocksRequest() -> ListSnapshotBlocksRequest { ListSnapshotBlocksRequest(String.from(""), None, None, None) }
 
 /// A Block with its required members, the others unset.
-pub fn new_block() -> Block { Block(None, None) }
+fn new_block() -> Block { Block(None, None) }
 
-fn zero_Block() -> Block { Block(None, None) }
+private fn zero_Block() -> Block { Block(None, None) }
 
 /// A ListSnapshotBlocksResponse with its required members, the others unset.
-pub fn new_list_snapshot_blocks_response() -> ListSnapshotBlocksResponse { ListSnapshotBlocksResponse(None, None, None, None, None) }
+fn new_list_snapshot_blocks_response() -> ListSnapshotBlocksResponse { ListSnapshotBlocksResponse(None, None, None, None, None) }
 
-fn zero_ListSnapshotBlocksResponse() -> ListSnapshotBlocksResponse { ListSnapshotBlocksResponse(None, None, None, None, None) }
+private fn zero_ListSnapshotBlocksResponse() -> ListSnapshotBlocksResponse { ListSnapshotBlocksResponse(None, None, None, None, None) }
 
 /// A PutSnapshotBlockRequest with its required members, the others unset.
-pub fn new_put_snapshot_block_request(snapshot_id: String, block_index: i32, block_data: List[u8], data_length: i32, checksum: String, checksum_algorithm: String) -> PutSnapshotBlockRequest { PutSnapshotBlockRequest(snapshot_id, block_index, block_data, data_length, None, checksum, checksum_algorithm) }
+fn new_put_snapshot_block_request(snapshot_id: String, block_index: i32, block_data: List[u8], data_length: i32, checksum: String, checksum_algorithm: String) -> PutSnapshotBlockRequest { PutSnapshotBlockRequest(snapshot_id, block_index, block_data, data_length, None, checksum, checksum_algorithm) }
 
-fn zero_PutSnapshotBlockRequest() -> PutSnapshotBlockRequest { PutSnapshotBlockRequest(String.from(""), 0, List.new(), 0, None, String.from(""), String.from("")) }
+private fn zero_PutSnapshotBlockRequest() -> PutSnapshotBlockRequest { PutSnapshotBlockRequest(String.from(""), 0, List.new(), 0, None, String.from(""), String.from("")) }
 
 /// A PutSnapshotBlockResponse with its required members, the others unset.
-pub fn new_put_snapshot_block_response() -> PutSnapshotBlockResponse { PutSnapshotBlockResponse(None, None) }
+fn new_put_snapshot_block_response() -> PutSnapshotBlockResponse { PutSnapshotBlockResponse(None, None) }
 
-fn zero_PutSnapshotBlockResponse() -> PutSnapshotBlockResponse { PutSnapshotBlockResponse(None, None) }
+private fn zero_PutSnapshotBlockResponse() -> PutSnapshotBlockResponse { PutSnapshotBlockResponse(None, None) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag() -> Tag { Tag(None, None) }
+fn new_tag() -> Tag { Tag(None, None) }
 
-fn zero_Tag() -> Tag { Tag(None, None) }
+private fn zero_Tag() -> Tag { Tag(None, None) }
 
 /// A StartSnapshotRequest with its required members, the others unset.
-pub fn new_start_snapshot_request(volume_size: i64) -> StartSnapshotRequest { StartSnapshotRequest(volume_size, None, None, None, None, None, None, None) }
+fn new_start_snapshot_request(volume_size: i64) -> StartSnapshotRequest { StartSnapshotRequest(volume_size, None, None, None, None, None, None, None) }
 
-fn zero_StartSnapshotRequest() -> StartSnapshotRequest { StartSnapshotRequest(0, None, None, None, None, None, None, None) }
+private fn zero_StartSnapshotRequest() -> StartSnapshotRequest { StartSnapshotRequest(0, None, None, None, None, None, None, None) }
 
 /// A StartSnapshotResponse with its required members, the others unset.
-pub fn new_start_snapshot_response() -> StartSnapshotResponse { StartSnapshotResponse(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_start_snapshot_response() -> StartSnapshotResponse { StartSnapshotResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_StartSnapshotResponse() -> StartSnapshotResponse { StartSnapshotResponse(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_StartSnapshotResponse() -> StartSnapshotResponse { StartSnapshotResponse(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn js_CompleteSnapshotRequest(inout w: json.Writer, v: CompleteSnapshotRequest) {
+private fn js_CompleteSnapshotRequest(inout w: json.Writer, v: CompleteSnapshotRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CompleteSnapshotResponse(d: json.Doc, id: u32) -> CompleteSnapshotResponse {
+private fn jd_CompleteSnapshotResponse(d: json.Doc, id: u32) -> CompleteSnapshotResponse {
     CompleteSnapshotResponse(
         match codec.member(d, id, "Status") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetSnapshotBlockRequest(inout w: json.Writer, v: GetSnapshotBlockRequest) {
+private fn js_GetSnapshotBlockRequest(inout w: json.Writer, v: GetSnapshotBlockRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetSnapshotBlockResponse(d: json.Doc, id: u32) -> GetSnapshotBlockResponse {
+private fn jd_GetSnapshotBlockResponse(d: json.Doc, id: u32) -> GetSnapshotBlockResponse {
     GetSnapshotBlockResponse(
         match codec.member(d, id, "DataLength") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "BlockData") { Some(n) => codec.j_blob(d, n), None => codec.parse_blob(sys.lit("")) },
@@ -157,12 +157,12 @@ fn jd_GetSnapshotBlockResponse(d: json.Doc, id: u32) -> GetSnapshotBlockResponse
     )
 }
 
-fn js_ListChangedBlocksRequest(inout w: json.Writer, v: ListChangedBlocksRequest) {
+private fn js_ListChangedBlocksRequest(inout w: json.Writer, v: ListChangedBlocksRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ChangedBlock(d: json.Doc, id: u32) -> ChangedBlock {
+private fn jd_ChangedBlock(d: json.Doc, id: u32) -> ChangedBlock {
     ChangedBlock(
         match codec.member(d, id, "BlockIndex") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "FirstBlockToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -170,7 +170,7 @@ fn jd_ChangedBlock(d: json.Doc, id: u32) -> ChangedBlock {
     )
 }
 
-fn jd_CChangedBlocks(d: json.Doc, id: u32) -> List[ChangedBlock] {
+private fn jd_CChangedBlocks(d: json.Doc, id: u32) -> List[ChangedBlock] {
     let mut out: List[ChangedBlock] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -179,7 +179,7 @@ fn jd_CChangedBlocks(d: json.Doc, id: u32) -> List[ChangedBlock] {
     out
 }
 
-fn jd_ListChangedBlocksResponse(d: json.Doc, id: u32) -> ListChangedBlocksResponse {
+private fn jd_ListChangedBlocksResponse(d: json.Doc, id: u32) -> ListChangedBlocksResponse {
     ListChangedBlocksResponse(
         match codec.member(d, id, "ChangedBlocks") { Some(n) => Some(jd_CChangedBlocks(d, n)), None => None },
         match codec.member(d, id, "ExpiryTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -189,19 +189,19 @@ fn jd_ListChangedBlocksResponse(d: json.Doc, id: u32) -> ListChangedBlocksRespon
     )
 }
 
-fn js_ListSnapshotBlocksRequest(inout w: json.Writer, v: ListSnapshotBlocksRequest) {
+private fn js_ListSnapshotBlocksRequest(inout w: json.Writer, v: ListSnapshotBlocksRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Block(d: json.Doc, id: u32) -> Block {
+private fn jd_Block(d: json.Doc, id: u32) -> Block {
     Block(
         match codec.member(d, id, "BlockIndex") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "BlockToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CBlocks(d: json.Doc, id: u32) -> List[Block] {
+private fn jd_CBlocks(d: json.Doc, id: u32) -> List[Block] {
     let mut out: List[Block] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -210,7 +210,7 @@ fn jd_CBlocks(d: json.Doc, id: u32) -> List[Block] {
     out
 }
 
-fn jd_ListSnapshotBlocksResponse(d: json.Doc, id: u32) -> ListSnapshotBlocksResponse {
+private fn jd_ListSnapshotBlocksResponse(d: json.Doc, id: u32) -> ListSnapshotBlocksResponse {
     ListSnapshotBlocksResponse(
         match codec.member(d, id, "Blocks") { Some(n) => Some(jd_CBlocks(d, n)), None => None },
         match codec.member(d, id, "ExpiryTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -220,19 +220,19 @@ fn jd_ListSnapshotBlocksResponse(d: json.Doc, id: u32) -> ListSnapshotBlocksResp
     )
 }
 
-fn js_PutSnapshotBlockRequest(inout w: json.Writer, v: PutSnapshotBlockRequest) {
+private fn js_PutSnapshotBlockRequest(inout w: json.Writer, v: PutSnapshotBlockRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PutSnapshotBlockResponse(d: json.Doc, id: u32) -> PutSnapshotBlockResponse {
+private fn jd_PutSnapshotBlockResponse(d: json.Doc, id: u32) -> PutSnapshotBlockResponse {
     PutSnapshotBlockResponse(
         match codec.member(d, id, "Checksum") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ChecksumAlgorithm") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     match v.key {
         Some(x) => {
@@ -251,14 +251,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Value") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CTags(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTags(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -266,7 +266,7 @@ fn js_CTags(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -275,7 +275,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_StartSnapshotRequest(inout w: json.Writer, v: StartSnapshotRequest) {
+private fn js_StartSnapshotRequest(inout w: json.Writer, v: StartSnapshotRequest) {
     w.begin_object()
     w.key(sys.lit("VolumeSize"))
     w.int(v.volume_size)
@@ -331,7 +331,7 @@ fn js_StartSnapshotRequest(inout w: json.Writer, v: StartSnapshotRequest) {
     w.end_object()
 }
 
-fn jd_StartSnapshotResponse(d: json.Doc, id: u32) -> StartSnapshotResponse {
+private fn jd_StartSnapshotResponse(d: json.Doc, id: u32) -> StartSnapshotResponse {
     StartSnapshotResponse(
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "SnapshotId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -348,7 +348,7 @@ fn jd_StartSnapshotResponse(d: json.Doc, id: u32) -> StartSnapshotResponse {
 }
 
 /// Seals and completes the snapshot after all of the required blocks of data have been written to it.
-pub fn complete_snapshot(c: Client, input: CompleteSnapshotRequest) -> Result[CompleteSnapshotResponse, client.Error] uses net, io, clock, threads, fs {
+fn complete_snapshot(c: Client, input: CompleteSnapshotRequest) -> Result[CompleteSnapshotResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CompleteSnapshot")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -377,7 +377,7 @@ pub fn complete_snapshot(c: Client, input: CompleteSnapshotRequest) -> Result[Co
     Ok(out)
 }
 
-fn rq_get_snapshot_block(input: GetSnapshotBlockRequest) -> client.Request uses io {
+private fn rq_get_snapshot_block(input: GetSnapshotBlockRequest) -> client.Request uses io {
     let mut req = client.request("GetSnapshotBlock")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -392,10 +392,10 @@ fn rq_get_snapshot_block(input: GetSnapshotBlockRequest) -> client.Request uses 
 
 /// What `open_get_snapshot_block` returns: the output with `block_data` empty, and in its place `body` to read
 /// (`aws.streaming`), to its end or until `close`.
-pub type GetSnapshotBlockStream = { head: GetSnapshotBlockResponse, body: streaming.Body }
+type GetSnapshotBlockStream = { head: GetSnapshotBlockResponse, body: streaming.Body }
 
 /// `get_snapshot_block`, returning once the response's head is there, with `block_data` read as it arrives.
-pub fn open_get_snapshot_block(c: Client, input: GetSnapshotBlockRequest) -> Result[GetSnapshotBlockStream, client.Error] uses net, io, clock, threads, fs {
+fn open_get_snapshot_block(c: Client, input: GetSnapshotBlockRequest) -> Result[GetSnapshotBlockStream, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_snapshot_block(input)
     let stop = streaming.canceller()
     let opened = runtime.open(c.cfg, c.svc, req, stop)?
@@ -418,7 +418,7 @@ pub fn open_get_snapshot_block(c: Client, input: GetSnapshotBlockRequest) -> Res
 }
 
 /// Returns the data in a block in an Amazon Elastic Block Store snapshot.
-pub fn get_snapshot_block(c: Client, input: GetSnapshotBlockRequest) -> Result[GetSnapshotBlockResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_snapshot_block(c: Client, input: GetSnapshotBlockRequest) -> Result[GetSnapshotBlockResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_get_snapshot_block(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_GetSnapshotBlockResponse()
@@ -439,7 +439,7 @@ pub fn get_snapshot_block(c: Client, input: GetSnapshotBlockRequest) -> Result[G
 }
 
 /// Returns information about the blocks that are different between two Amazon Elastic Block Store snapshots of the same volume/snapshot lineage.
-pub fn list_changed_blocks(c: Client, input: ListChangedBlocksRequest) -> Result[ListChangedBlocksResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_changed_blocks(c: Client, input: ListChangedBlocksRequest) -> Result[ListChangedBlocksResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListChangedBlocks")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -473,7 +473,7 @@ pub fn list_changed_blocks(c: Client, input: ListChangedBlocksRequest) -> Result
 }
 
 /// Every page of `list_changed_blocks`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_changed_blocks_pages(c: Client, input: ListChangedBlocksRequest, max_pages: usize) -> Result[List[ListChangedBlocksResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_changed_blocks_pages(c: Client, input: ListChangedBlocksRequest, max_pages: usize) -> Result[List[ListChangedBlocksResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListChangedBlocksResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -496,7 +496,7 @@ pub fn list_changed_blocks_pages(c: Client, input: ListChangedBlocksRequest, max
 }
 
 /// Returns information about the blocks in an Amazon Elastic Block Store snapshot.
-pub fn list_snapshot_blocks(c: Client, input: ListSnapshotBlocksRequest) -> Result[ListSnapshotBlocksResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_snapshot_blocks(c: Client, input: ListSnapshotBlocksRequest) -> Result[ListSnapshotBlocksResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSnapshotBlocks")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -526,7 +526,7 @@ pub fn list_snapshot_blocks(c: Client, input: ListSnapshotBlocksRequest) -> Resu
 }
 
 /// Every page of `list_snapshot_blocks`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_snapshot_blocks_pages(c: Client, input: ListSnapshotBlocksRequest, max_pages: usize) -> Result[List[ListSnapshotBlocksResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_snapshot_blocks_pages(c: Client, input: ListSnapshotBlocksRequest, max_pages: usize) -> Result[List[ListSnapshotBlocksResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSnapshotBlocksResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -548,7 +548,7 @@ pub fn list_snapshot_blocks_pages(c: Client, input: ListSnapshotBlocksRequest, m
     Ok(pages)
 }
 
-fn rq_put_snapshot_block(input: PutSnapshotBlockRequest) -> client.Request uses io {
+private fn rq_put_snapshot_block(input: PutSnapshotBlockRequest) -> client.Request uses io {
     let mut req = client.request("PutSnapshotBlock")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -572,7 +572,7 @@ fn rq_put_snapshot_block(input: PutSnapshotBlockRequest) -> client.Request uses 
 
 /// `put_snapshot_block` with `body` in place of the input's `block_data`, read while it is sent (`aws.streaming`'s
 /// `from_file`, `from_bytes`, `once`). The client's timeout is then for each piece, not the whole.
-pub fn put_snapshot_block_from(c: Client, input: PutSnapshotBlockRequest, body: streaming.Source) -> Result[PutSnapshotBlockResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_snapshot_block_from(c: Client, input: PutSnapshotBlockRequest, body: streaming.Source) -> Result[PutSnapshotBlockResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_put_snapshot_block(input)
     let resp = runtime.invoke_from(c.cfg, c.svc, req, body, false)?
     let mut out = zero_PutSnapshotBlockResponse()
@@ -588,7 +588,7 @@ pub fn put_snapshot_block_from(c: Client, input: PutSnapshotBlockRequest, body: 
 }
 
 /// Writes a block of data to a snapshot.
-pub fn put_snapshot_block(c: Client, input: PutSnapshotBlockRequest) -> Result[PutSnapshotBlockResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_snapshot_block(c: Client, input: PutSnapshotBlockRequest) -> Result[PutSnapshotBlockResponse, client.Error] uses net, io, clock, threads, fs {
     let req = rq_put_snapshot_block(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_PutSnapshotBlockResponse()
@@ -604,7 +604,7 @@ pub fn put_snapshot_block(c: Client, input: PutSnapshotBlockRequest) -> Result[P
 }
 
 /// Creates a new Amazon EBS snapshot.
-pub fn start_snapshot(c: Client, input: StartSnapshotRequest) -> Result[StartSnapshotResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_snapshot(c: Client, input: StartSnapshotRequest) -> Result[StartSnapshotResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartSnapshot")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -625,4 +625,4 @@ pub fn start_snapshot(c: Client, input: StartSnapshotRequest) -> Result[StartSna
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ebs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ebs-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ebs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ebs.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ebs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ebs-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ebs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ebs.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

@@ -15,504 +15,504 @@ import aws.client as runtime
 import aws.partitions
 
 /// A MPA client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("MPA"), String.from("mpa"), client.RestJson1, String.from("2022-07-26"), rules, String.from("AWSFluffyCoreService"), false)))
 }
 
-pub type CancelSessionRequest = { session_arn: String }
+type CancelSessionRequest = { session_arn: String }
 
-pub type CancelSessionResponse = { unused_: bool }
-
-/// Strategy for how an approval team grants approval.
-pub type MofNApprovalStrategy = { min_approvals_required: i32 }
+type CancelSessionResponse = { unused_: bool }
 
 /// Strategy for how an approval team grants approval.
-pub type ApprovalStrategy = | ApprovalStrategy_MofN(v: MofNApprovalStrategy) | ApprovalStrategy_Unknown(name: String)
+type MofNApprovalStrategy = { min_approvals_required: i32 }
+
+/// Strategy for how an approval team grants approval.
+type ApprovalStrategy = | ApprovalStrategy_MofN(v: MofNApprovalStrategy) | ApprovalStrategy_Unknown(name: String)
 
 /// Contains details for an approver.
-pub type ApprovalTeamRequestApprover = { primary_identity_id: String, primary_identity_source_arn: String }
+type ApprovalTeamRequestApprover = { primary_identity_id: String, primary_identity_source_arn: String }
 
 /// Contains the Amazon Resource Name (ARN) for a policy.
-pub type PolicyReference = { policy_arn: String }
+type PolicyReference = { policy_arn: String }
 
-pub type CreateApprovalTeamRequest = { client_token: Option[String], approval_strategy: ApprovalStrategy, approvers: List[ApprovalTeamRequestApprover], description: String, policies: List[PolicyReference], name: String, tags: Option[Map[String, String]] }
+type CreateApprovalTeamRequest = { client_token: Option[String], approval_strategy: ApprovalStrategy, approvers: List[ApprovalTeamRequestApprover], description: String, policies: List[PolicyReference], name: String, tags: Option[Map[String, String]] }
 
-pub type CreateApprovalTeamResponse = { creation_time: Option[time.Timestamp], arn: Option[String], name: Option[String], version_id: Option[String] }
+type CreateApprovalTeamResponse = { creation_time: Option[time.Timestamp], arn: Option[String], name: Option[String], version_id: Option[String] }
 
 /// IAM Identity Center credentials.
-pub type IamIdentityCenter = { instance_arn: String, region: String }
+type IamIdentityCenter = { instance_arn: String, region: String }
 
 /// Contains details for the resource that provides identities to the identity source.
-pub type IdentitySourceParameters = { iam_identity_center: Option[IamIdentityCenter] }
+type IdentitySourceParameters = { iam_identity_center: Option[IamIdentityCenter] }
 
-pub type CreateIdentitySourceRequest = { identity_source_parameters: IdentitySourceParameters, client_token: Option[String], tags: Option[Map[String, String]] }
+type CreateIdentitySourceRequest = { identity_source_parameters: IdentitySourceParameters, client_token: Option[String], tags: Option[Map[String, String]] }
 
-pub type CreateIdentitySourceResponse = { identity_source_type: Option[String], identity_source_arn: Option[String], creation_time: Option[time.Timestamp] }
+type CreateIdentitySourceResponse = { identity_source_type: Option[String], identity_source_arn: Option[String], creation_time: Option[time.Timestamp] }
 
-pub type DeleteIdentitySourceRequest = { identity_source_arn: String }
+type DeleteIdentitySourceRequest = { identity_source_arn: String }
 
-pub type DeleteInactiveApprovalTeamVersionRequest = { arn: String, version_id: String }
+type DeleteInactiveApprovalTeamVersionRequest = { arn: String, version_id: String }
 
-pub type DeleteInactiveApprovalTeamVersionResponse = { unused_: bool }
+type DeleteInactiveApprovalTeamVersionResponse = { unused_: bool }
 
-pub type GetApprovalTeamRequest = { arn: String }
+type GetApprovalTeamRequest = { arn: String }
 
 /// Contains details for how an approval team grants approval.
-pub type ApprovalStrategyResponse = | ApprovalStrategyResponse_MofN(v: MofNApprovalStrategy) | ApprovalStrategyResponse_Unknown(name: String)
+type ApprovalStrategyResponse = | ApprovalStrategyResponse_MofN(v: MofNApprovalStrategy) | ApprovalStrategyResponse_Unknown(name: String)
 
 /// MFA configuration and sycnronization status for an approver
-pub type MfaMethod = { type_: String, sync_status: String }
+type MfaMethod = { type_: String, sync_status: String }
 
 /// Contains details for an approver.
-pub type GetApprovalTeamResponseApprover = { approver_id: Option[String], response_time: Option[time.Timestamp], primary_identity_id: Option[String], primary_identity_source_arn: Option[String], primary_identity_status: Option[String], last_activity: Option[String], last_activity_time: Option[time.Timestamp], pending_baseline_session_arn: Option[String], mfa_methods: Option[List[MfaMethod]] }
+type GetApprovalTeamResponseApprover = { approver_id: Option[String], response_time: Option[time.Timestamp], primary_identity_id: Option[String], primary_identity_source_arn: Option[String], primary_identity_status: Option[String], last_activity: Option[String], last_activity_time: Option[time.Timestamp], pending_baseline_session_arn: Option[String], mfa_methods: Option[List[MfaMethod]] }
 
 /// Contains details for the pending updates for an approval team, if applicable.
-pub type PendingUpdate = { version_id: Option[String], description: Option[String], approval_strategy: Option[ApprovalStrategyResponse], number_of_approvers: Option[i32], status: Option[String], status_code: Option[String], status_message: Option[String], approvers: Option[List[GetApprovalTeamResponseApprover]], update_initiation_time: Option[time.Timestamp] }
+type PendingUpdate = { version_id: Option[String], description: Option[String], approval_strategy: Option[ApprovalStrategyResponse], number_of_approvers: Option[i32], status: Option[String], status_code: Option[String], status_message: Option[String], approvers: Option[List[GetApprovalTeamResponseApprover]], update_initiation_time: Option[time.Timestamp] }
 
-pub type GetApprovalTeamResponse = { creation_time: Option[time.Timestamp], approval_strategy: Option[ApprovalStrategyResponse], number_of_approvers: Option[i32], approvers: Option[List[GetApprovalTeamResponseApprover]], arn: Option[String], description: Option[String], name: Option[String], status: Option[String], status_code: Option[String], status_message: Option[String], update_session_arn: Option[String], version_id: Option[String], policies: Option[List[PolicyReference]], last_update_time: Option[time.Timestamp], pending_update: Option[PendingUpdate] }
+type GetApprovalTeamResponse = { creation_time: Option[time.Timestamp], approval_strategy: Option[ApprovalStrategyResponse], number_of_approvers: Option[i32], approvers: Option[List[GetApprovalTeamResponseApprover]], arn: Option[String], description: Option[String], name: Option[String], status: Option[String], status_code: Option[String], status_message: Option[String], update_session_arn: Option[String], version_id: Option[String], policies: Option[List[PolicyReference]], last_update_time: Option[time.Timestamp], pending_update: Option[PendingUpdate] }
 
-pub type GetIdentitySourceRequest = { identity_source_arn: String }
+type GetIdentitySourceRequest = { identity_source_arn: String }
 
 /// IAM Identity Center credentials.
-pub type IamIdentityCenterForGet = { instance_arn: Option[String], approval_portal_url: Option[String], region: Option[String] }
+type IamIdentityCenterForGet = { instance_arn: Option[String], approval_portal_url: Option[String], region: Option[String] }
 
 /// Contains details for the resource that provides identities to the identity source.
-pub type IdentitySourceParametersForGet = | IdentitySourceParametersForGet_IamIdentityCenter(v: IamIdentityCenterForGet) | IdentitySourceParametersForGet_Unknown(name: String)
+type IdentitySourceParametersForGet = | IdentitySourceParametersForGet_IamIdentityCenter(v: IamIdentityCenterForGet) | IdentitySourceParametersForGet_Unknown(name: String)
 
-pub type GetIdentitySourceResponse = { identity_source_type: Option[String], identity_source_parameters: Option[IdentitySourceParametersForGet], identity_source_arn: Option[String], creation_time: Option[time.Timestamp], status: Option[String], status_code: Option[String], status_message: Option[String] }
+type GetIdentitySourceResponse = { identity_source_type: Option[String], identity_source_parameters: Option[IdentitySourceParametersForGet], identity_source_arn: Option[String], creation_time: Option[time.Timestamp], status: Option[String], status_code: Option[String], status_message: Option[String] }
 
-pub type GetPolicyVersionRequest = { policy_version_arn: String }
+type GetPolicyVersionRequest = { policy_version_arn: String }
 
 /// Contains details for the version of a policy.
-pub type PolicyVersion = { arn: String, policy_arn: String, version_id: i32, policy_type: String, is_default: bool, name: String, status: String, creation_time: time.Timestamp, last_updated_time: time.Timestamp, document: String }
+type PolicyVersion = { arn: String, policy_arn: String, version_id: i32, policy_type: String, is_default: bool, name: String, status: String, creation_time: time.Timestamp, last_updated_time: time.Timestamp, document: String }
 
-pub type GetPolicyVersionResponse = { policy_version: PolicyVersion }
+type GetPolicyVersionResponse = { policy_version: PolicyVersion }
 
-pub type GetResourcePolicyRequest = { resource_arn: String, policy_name: String, policy_type: String }
+type GetResourcePolicyRequest = { resource_arn: String, policy_name: String, policy_type: String }
 
-pub type GetResourcePolicyResponse = { resource_arn: String, policy_type: String, policy_version_arn: Option[String], policy_name: String, policy_document: String }
+type GetResourcePolicyResponse = { resource_arn: String, policy_type: String, policy_version_arn: Option[String], policy_name: String, policy_document: String }
 
-pub type GetSessionRequest = { session_arn: String }
+type GetSessionRequest = { session_arn: String }
 
 /// Contains details for an approver response in an approval session.
-pub type GetSessionResponseApproverResponse = { approver_id: Option[String], identity_source_arn: Option[String], identity_id: Option[String], response: Option[String], response_time: Option[time.Timestamp] }
+type GetSessionResponseApproverResponse = { approver_id: Option[String], identity_source_arn: Option[String], identity_id: Option[String], response: Option[String], response_time: Option[time.Timestamp] }
 
-pub type GetSessionResponse = { session_arn: Option[String], approval_team_arn: Option[String], approval_team_name: Option[String], protected_resource_arn: Option[String], approval_strategy: Option[ApprovalStrategyResponse], number_of_approvers: Option[i32], initiation_time: Option[time.Timestamp], expiration_time: Option[time.Timestamp], completion_time: Option[time.Timestamp], description: Option[String], metadata: Option[Map[String, String]], status: Option[String], status_code: Option[String], status_message: Option[String], execution_status: Option[String], action_name: Option[String], requester_service_principal: Option[String], requester_principal_arn: Option[String], requester_account_id: Option[String], requester_region: Option[String], requester_comment: Option[String], action_completion_strategy: Option[String], approver_responses: Option[List[GetSessionResponseApproverResponse]], additional_security_requirements: Option[List[String]] }
+type GetSessionResponse = { session_arn: Option[String], approval_team_arn: Option[String], approval_team_name: Option[String], protected_resource_arn: Option[String], approval_strategy: Option[ApprovalStrategyResponse], number_of_approvers: Option[i32], initiation_time: Option[time.Timestamp], expiration_time: Option[time.Timestamp], completion_time: Option[time.Timestamp], description: Option[String], metadata: Option[Map[String, String]], status: Option[String], status_code: Option[String], status_message: Option[String], execution_status: Option[String], action_name: Option[String], requester_service_principal: Option[String], requester_principal_arn: Option[String], requester_account_id: Option[String], requester_region: Option[String], requester_comment: Option[String], action_completion_strategy: Option[String], approver_responses: Option[List[GetSessionResponseApproverResponse]], additional_security_requirements: Option[List[String]] }
 
-pub type ListApprovalTeamsRequest = { max_results: Option[i32], next_token: Option[String] }
+type ListApprovalTeamsRequest = { max_results: Option[i32], next_token: Option[String] }
 
 /// Contains details for an approval team
-pub type ListApprovalTeamsResponseApprovalTeam = { creation_time: Option[time.Timestamp], approval_strategy: Option[ApprovalStrategyResponse], number_of_approvers: Option[i32], arn: Option[String], name: Option[String], description: Option[String], status: Option[String], status_code: Option[String], status_message: Option[String] }
+type ListApprovalTeamsResponseApprovalTeam = { creation_time: Option[time.Timestamp], approval_strategy: Option[ApprovalStrategyResponse], number_of_approvers: Option[i32], arn: Option[String], name: Option[String], description: Option[String], status: Option[String], status_code: Option[String], status_message: Option[String] }
 
-pub type ListApprovalTeamsResponse = { next_token: Option[String], approval_teams: Option[List[ListApprovalTeamsResponseApprovalTeam]] }
+type ListApprovalTeamsResponse = { next_token: Option[String], approval_teams: Option[List[ListApprovalTeamsResponseApprovalTeam]] }
 
-pub type ListIdentitySourcesRequest = { max_results: Option[i32], next_token: Option[String] }
+type ListIdentitySourcesRequest = { max_results: Option[i32], next_token: Option[String] }
 
 /// IAM Identity Center credentials.
-pub type IamIdentityCenterForList = { instance_arn: Option[String], approval_portal_url: Option[String], region: Option[String] }
+type IamIdentityCenterForList = { instance_arn: Option[String], approval_portal_url: Option[String], region: Option[String] }
 
 /// Contains details for the resource that provides identities to the identity source.
-pub type IdentitySourceParametersForList = | IdentitySourceParametersForList_IamIdentityCenter(v: IamIdentityCenterForList) | IdentitySourceParametersForList_Unknown(name: String)
+type IdentitySourceParametersForList = | IdentitySourceParametersForList_IamIdentityCenter(v: IamIdentityCenterForList) | IdentitySourceParametersForList_Unknown(name: String)
 
 /// Contains details for an identity source.
-pub type IdentitySourceForList = { identity_source_type: Option[String], identity_source_parameters: Option[IdentitySourceParametersForList], identity_source_arn: Option[String], creation_time: Option[time.Timestamp], status: Option[String], status_code: Option[String], status_message: Option[String] }
+type IdentitySourceForList = { identity_source_type: Option[String], identity_source_parameters: Option[IdentitySourceParametersForList], identity_source_arn: Option[String], creation_time: Option[time.Timestamp], status: Option[String], status_code: Option[String], status_message: Option[String] }
 
-pub type ListIdentitySourcesResponse = { next_token: Option[String], identity_sources: Option[List[IdentitySourceForList]] }
+type ListIdentitySourcesResponse = { next_token: Option[String], identity_sources: Option[List[IdentitySourceForList]] }
 
-pub type ListPoliciesRequest = { max_results: Option[i32], next_token: Option[String] }
+type ListPoliciesRequest = { max_results: Option[i32], next_token: Option[String] }
 
 /// Contains details for a policy.
-pub type Policy = { arn: String, default_version: i32, policy_type: String, name: String }
+type Policy = { arn: String, default_version: i32, policy_type: String, name: String }
 
-pub type ListPoliciesResponse = { next_token: Option[String], policies: Option[List[Policy]] }
+type ListPoliciesResponse = { next_token: Option[String], policies: Option[List[Policy]] }
 
-pub type ListPolicyVersionsRequest = { max_results: Option[i32], next_token: Option[String], policy_arn: String }
+type ListPolicyVersionsRequest = { max_results: Option[i32], next_token: Option[String], policy_arn: String }
 
 /// Contains details for the version of a policy.
-pub type PolicyVersionSummary = { arn: String, policy_arn: String, version_id: i32, policy_type: String, is_default: bool, name: String, status: String, creation_time: time.Timestamp, last_updated_time: time.Timestamp }
+type PolicyVersionSummary = { arn: String, policy_arn: String, version_id: i32, policy_type: String, is_default: bool, name: String, status: String, creation_time: time.Timestamp, last_updated_time: time.Timestamp }
 
-pub type ListPolicyVersionsResponse = { next_token: Option[String], policy_versions: Option[List[PolicyVersionSummary]] }
+type ListPolicyVersionsResponse = { next_token: Option[String], policy_versions: Option[List[PolicyVersionSummary]] }
 
-pub type ListResourcePoliciesRequest = { resource_arn: String, max_results: Option[i32], next_token: Option[String] }
+type ListResourcePoliciesRequest = { resource_arn: String, max_results: Option[i32], next_token: Option[String] }
 
 /// Contains details about a policy for a resource.
-pub type ListResourcePoliciesResponseResourcePolicy = { policy_arn: Option[String], policy_type: Option[String], policy_name: Option[String] }
+type ListResourcePoliciesResponseResourcePolicy = { policy_arn: Option[String], policy_type: Option[String], policy_name: Option[String] }
 
-pub type ListResourcePoliciesResponse = { next_token: Option[String], resource_policies: Option[List[ListResourcePoliciesResponseResourcePolicy]] }
+type ListResourcePoliciesResponse = { next_token: Option[String], resource_policies: Option[List[ListResourcePoliciesResponseResourcePolicy]] }
 
 /// Contains the filter to apply to requests.
-pub type Filter = { field_name: Option[String], operator: Option[String], value: Option[String] }
+type Filter = { field_name: Option[String], operator: Option[String], value: Option[String] }
 
-pub type ListSessionsRequest = { approval_team_arn: String, max_results: Option[i32], next_token: Option[String], filters: Option[List[Filter]] }
+type ListSessionsRequest = { approval_team_arn: String, max_results: Option[i32], next_token: Option[String], filters: Option[List[Filter]] }
 
 /// Contains details for an approval session.
-pub type ListSessionsResponseSession = { session_arn: Option[String], approval_team_name: Option[String], approval_team_arn: Option[String], initiation_time: Option[time.Timestamp], expiration_time: Option[time.Timestamp], completion_time: Option[time.Timestamp], description: Option[String], action_name: Option[String], protected_resource_arn: Option[String], requester_service_principal: Option[String], requester_principal_arn: Option[String], requester_region: Option[String], requester_account_id: Option[String], status: Option[String], status_code: Option[String], status_message: Option[String], action_completion_strategy: Option[String], additional_security_requirements: Option[List[String]] }
+type ListSessionsResponseSession = { session_arn: Option[String], approval_team_name: Option[String], approval_team_arn: Option[String], initiation_time: Option[time.Timestamp], expiration_time: Option[time.Timestamp], completion_time: Option[time.Timestamp], description: Option[String], action_name: Option[String], protected_resource_arn: Option[String], requester_service_principal: Option[String], requester_principal_arn: Option[String], requester_region: Option[String], requester_account_id: Option[String], status: Option[String], status_code: Option[String], status_message: Option[String], action_completion_strategy: Option[String], additional_security_requirements: Option[List[String]] }
 
-pub type ListSessionsResponse = { next_token: Option[String], sessions: Option[List[ListSessionsResponseSession]] }
+type ListSessionsResponse = { next_token: Option[String], sessions: Option[List[ListSessionsResponseSession]] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type StartActiveApprovalTeamDeletionRequest = { pending_window_days: Option[i32], arn: String }
+type StartActiveApprovalTeamDeletionRequest = { pending_window_days: Option[i32], arn: String }
 
-pub type StartActiveApprovalTeamDeletionResponse = { deletion_completion_time: Option[time.Timestamp], deletion_start_time: Option[time.Timestamp] }
+type StartActiveApprovalTeamDeletionResponse = { deletion_completion_time: Option[time.Timestamp], deletion_start_time: Option[time.Timestamp] }
 
-pub type StartApprovalTeamBaselineRequest = { arn: String, approver_ids: Option[List[String]] }
+type StartApprovalTeamBaselineRequest = { arn: String, approver_ids: Option[List[String]] }
 
-pub type StartApprovalTeamBaselineResponse = { baseline_session_arn: Option[String] }
+type StartApprovalTeamBaselineResponse = { baseline_session_arn: Option[String] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateApprovalTeamRequest = { approval_strategy: Option[ApprovalStrategy], approvers: Option[List[ApprovalTeamRequestApprover]], description: Option[String], arn: String, update_actions: Option[List[String]] }
+type UpdateApprovalTeamRequest = { approval_strategy: Option[ApprovalStrategy], approvers: Option[List[ApprovalTeamRequestApprover]], description: Option[String], arn: String, update_actions: Option[List[String]] }
 
-pub type UpdateApprovalTeamResponse = { version_id: Option[String] }
+type UpdateApprovalTeamResponse = { version_id: Option[String] }
 
 /// A CancelSessionRequest with its required members, the others unset.
-pub fn new_cancel_session_request(session_arn: String) -> CancelSessionRequest { CancelSessionRequest(session_arn) }
+fn new_cancel_session_request(session_arn: String) -> CancelSessionRequest { CancelSessionRequest(session_arn) }
 
-fn zero_CancelSessionRequest() -> CancelSessionRequest { CancelSessionRequest(String.from("")) }
+private fn zero_CancelSessionRequest() -> CancelSessionRequest { CancelSessionRequest(String.from("")) }
 
 /// A CancelSessionResponse with its required members, the others unset.
-pub fn new_cancel_session_response() -> CancelSessionResponse { CancelSessionResponse(false) }
+fn new_cancel_session_response() -> CancelSessionResponse { CancelSessionResponse(false) }
 
-fn zero_CancelSessionResponse() -> CancelSessionResponse { CancelSessionResponse(false) }
+private fn zero_CancelSessionResponse() -> CancelSessionResponse { CancelSessionResponse(false) }
 
 /// A MofNApprovalStrategy with its required members, the others unset.
-pub fn new_mof_n_approval_strategy(min_approvals_required: i32) -> MofNApprovalStrategy { MofNApprovalStrategy(min_approvals_required) }
+fn new_mof_n_approval_strategy(min_approvals_required: i32) -> MofNApprovalStrategy { MofNApprovalStrategy(min_approvals_required) }
 
-fn zero_MofNApprovalStrategy() -> MofNApprovalStrategy { MofNApprovalStrategy(0) }
+private fn zero_MofNApprovalStrategy() -> MofNApprovalStrategy { MofNApprovalStrategy(0) }
 
 /// A ApprovalTeamRequestApprover with its required members, the others unset.
-pub fn new_approval_team_request_approver(primary_identity_id: String, primary_identity_source_arn: String) -> ApprovalTeamRequestApprover { ApprovalTeamRequestApprover(primary_identity_id, primary_identity_source_arn) }
+fn new_approval_team_request_approver(primary_identity_id: String, primary_identity_source_arn: String) -> ApprovalTeamRequestApprover { ApprovalTeamRequestApprover(primary_identity_id, primary_identity_source_arn) }
 
-fn zero_ApprovalTeamRequestApprover() -> ApprovalTeamRequestApprover { ApprovalTeamRequestApprover(String.from(""), String.from("")) }
+private fn zero_ApprovalTeamRequestApprover() -> ApprovalTeamRequestApprover { ApprovalTeamRequestApprover(String.from(""), String.from("")) }
 
 /// A PolicyReference with its required members, the others unset.
-pub fn new_policy_reference(policy_arn: String) -> PolicyReference { PolicyReference(policy_arn) }
+fn new_policy_reference(policy_arn: String) -> PolicyReference { PolicyReference(policy_arn) }
 
-fn zero_PolicyReference() -> PolicyReference { PolicyReference(String.from("")) }
+private fn zero_PolicyReference() -> PolicyReference { PolicyReference(String.from("")) }
 
 /// A CreateApprovalTeamRequest with its required members, the others unset.
-pub fn new_create_approval_team_request(approval_strategy: ApprovalStrategy, description: String, name: String) -> CreateApprovalTeamRequest { CreateApprovalTeamRequest(None, approval_strategy, List.new(), description, List.new(), name, None) }
+fn new_create_approval_team_request(approval_strategy: ApprovalStrategy, description: String, name: String) -> CreateApprovalTeamRequest { CreateApprovalTeamRequest(None, approval_strategy, List.new(), description, List.new(), name, None) }
 
-fn zero_CreateApprovalTeamRequest() -> CreateApprovalTeamRequest { CreateApprovalTeamRequest(None, ApprovalStrategy_Unknown(String.from("")), List.new(), String.from(""), List.new(), String.from(""), None) }
+private fn zero_CreateApprovalTeamRequest() -> CreateApprovalTeamRequest { CreateApprovalTeamRequest(None, ApprovalStrategy_Unknown(String.from("")), List.new(), String.from(""), List.new(), String.from(""), None) }
 
 /// A CreateApprovalTeamResponse with its required members, the others unset.
-pub fn new_create_approval_team_response() -> CreateApprovalTeamResponse { CreateApprovalTeamResponse(None, None, None, None) }
+fn new_create_approval_team_response() -> CreateApprovalTeamResponse { CreateApprovalTeamResponse(None, None, None, None) }
 
-fn zero_CreateApprovalTeamResponse() -> CreateApprovalTeamResponse { CreateApprovalTeamResponse(None, None, None, None) }
+private fn zero_CreateApprovalTeamResponse() -> CreateApprovalTeamResponse { CreateApprovalTeamResponse(None, None, None, None) }
 
 /// A IamIdentityCenter with its required members, the others unset.
-pub fn new_iam_identity_center(instance_arn: String, region: String) -> IamIdentityCenter { IamIdentityCenter(instance_arn, region) }
+fn new_iam_identity_center(instance_arn: String, region: String) -> IamIdentityCenter { IamIdentityCenter(instance_arn, region) }
 
-fn zero_IamIdentityCenter() -> IamIdentityCenter { IamIdentityCenter(String.from(""), String.from("")) }
+private fn zero_IamIdentityCenter() -> IamIdentityCenter { IamIdentityCenter(String.from(""), String.from("")) }
 
 /// A IdentitySourceParameters with its required members, the others unset.
-pub fn new_identity_source_parameters() -> IdentitySourceParameters { IdentitySourceParameters(None) }
+fn new_identity_source_parameters() -> IdentitySourceParameters { IdentitySourceParameters(None) }
 
-fn zero_IdentitySourceParameters() -> IdentitySourceParameters { IdentitySourceParameters(None) }
+private fn zero_IdentitySourceParameters() -> IdentitySourceParameters { IdentitySourceParameters(None) }
 
 /// A CreateIdentitySourceRequest with its required members, the others unset.
-pub fn new_create_identity_source_request(identity_source_parameters: IdentitySourceParameters) -> CreateIdentitySourceRequest { CreateIdentitySourceRequest(identity_source_parameters, None, None) }
+fn new_create_identity_source_request(identity_source_parameters: IdentitySourceParameters) -> CreateIdentitySourceRequest { CreateIdentitySourceRequest(identity_source_parameters, None, None) }
 
-fn zero_CreateIdentitySourceRequest() -> CreateIdentitySourceRequest { CreateIdentitySourceRequest(zero_IdentitySourceParameters(), None, None) }
+private fn zero_CreateIdentitySourceRequest() -> CreateIdentitySourceRequest { CreateIdentitySourceRequest(zero_IdentitySourceParameters(), None, None) }
 
 /// A CreateIdentitySourceResponse with its required members, the others unset.
-pub fn new_create_identity_source_response() -> CreateIdentitySourceResponse { CreateIdentitySourceResponse(None, None, None) }
+fn new_create_identity_source_response() -> CreateIdentitySourceResponse { CreateIdentitySourceResponse(None, None, None) }
 
-fn zero_CreateIdentitySourceResponse() -> CreateIdentitySourceResponse { CreateIdentitySourceResponse(None, None, None) }
+private fn zero_CreateIdentitySourceResponse() -> CreateIdentitySourceResponse { CreateIdentitySourceResponse(None, None, None) }
 
 /// A DeleteIdentitySourceRequest with its required members, the others unset.
-pub fn new_delete_identity_source_request(identity_source_arn: String) -> DeleteIdentitySourceRequest { DeleteIdentitySourceRequest(identity_source_arn) }
+fn new_delete_identity_source_request(identity_source_arn: String) -> DeleteIdentitySourceRequest { DeleteIdentitySourceRequest(identity_source_arn) }
 
-fn zero_DeleteIdentitySourceRequest() -> DeleteIdentitySourceRequest { DeleteIdentitySourceRequest(String.from("")) }
+private fn zero_DeleteIdentitySourceRequest() -> DeleteIdentitySourceRequest { DeleteIdentitySourceRequest(String.from("")) }
 
 /// A DeleteInactiveApprovalTeamVersionRequest with its required members, the others unset.
-pub fn new_delete_inactive_approval_team_version_request(arn: String, version_id: String) -> DeleteInactiveApprovalTeamVersionRequest { DeleteInactiveApprovalTeamVersionRequest(arn, version_id) }
+fn new_delete_inactive_approval_team_version_request(arn: String, version_id: String) -> DeleteInactiveApprovalTeamVersionRequest { DeleteInactiveApprovalTeamVersionRequest(arn, version_id) }
 
-fn zero_DeleteInactiveApprovalTeamVersionRequest() -> DeleteInactiveApprovalTeamVersionRequest { DeleteInactiveApprovalTeamVersionRequest(String.from(""), String.from("")) }
+private fn zero_DeleteInactiveApprovalTeamVersionRequest() -> DeleteInactiveApprovalTeamVersionRequest { DeleteInactiveApprovalTeamVersionRequest(String.from(""), String.from("")) }
 
 /// A DeleteInactiveApprovalTeamVersionResponse with its required members, the others unset.
-pub fn new_delete_inactive_approval_team_version_response() -> DeleteInactiveApprovalTeamVersionResponse { DeleteInactiveApprovalTeamVersionResponse(false) }
+fn new_delete_inactive_approval_team_version_response() -> DeleteInactiveApprovalTeamVersionResponse { DeleteInactiveApprovalTeamVersionResponse(false) }
 
-fn zero_DeleteInactiveApprovalTeamVersionResponse() -> DeleteInactiveApprovalTeamVersionResponse { DeleteInactiveApprovalTeamVersionResponse(false) }
+private fn zero_DeleteInactiveApprovalTeamVersionResponse() -> DeleteInactiveApprovalTeamVersionResponse { DeleteInactiveApprovalTeamVersionResponse(false) }
 
 /// A GetApprovalTeamRequest with its required members, the others unset.
-pub fn new_get_approval_team_request(arn: String) -> GetApprovalTeamRequest { GetApprovalTeamRequest(arn) }
+fn new_get_approval_team_request(arn: String) -> GetApprovalTeamRequest { GetApprovalTeamRequest(arn) }
 
-fn zero_GetApprovalTeamRequest() -> GetApprovalTeamRequest { GetApprovalTeamRequest(String.from("")) }
+private fn zero_GetApprovalTeamRequest() -> GetApprovalTeamRequest { GetApprovalTeamRequest(String.from("")) }
 
 /// A MfaMethod with its required members, the others unset.
-pub fn new_mfa_method(type_: String, sync_status: String) -> MfaMethod { MfaMethod(type_, sync_status) }
+fn new_mfa_method(type_: String, sync_status: String) -> MfaMethod { MfaMethod(type_, sync_status) }
 
-fn zero_MfaMethod() -> MfaMethod { MfaMethod(String.from(""), String.from("")) }
+private fn zero_MfaMethod() -> MfaMethod { MfaMethod(String.from(""), String.from("")) }
 
 /// A GetApprovalTeamResponseApprover with its required members, the others unset.
-pub fn new_get_approval_team_response_approver() -> GetApprovalTeamResponseApprover { GetApprovalTeamResponseApprover(None, None, None, None, None, None, None, None, None) }
+fn new_get_approval_team_response_approver() -> GetApprovalTeamResponseApprover { GetApprovalTeamResponseApprover(None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetApprovalTeamResponseApprover() -> GetApprovalTeamResponseApprover { GetApprovalTeamResponseApprover(None, None, None, None, None, None, None, None, None) }
+private fn zero_GetApprovalTeamResponseApprover() -> GetApprovalTeamResponseApprover { GetApprovalTeamResponseApprover(None, None, None, None, None, None, None, None, None) }
 
 /// A PendingUpdate with its required members, the others unset.
-pub fn new_pending_update() -> PendingUpdate { PendingUpdate(None, None, None, None, None, None, None, None, None) }
+fn new_pending_update() -> PendingUpdate { PendingUpdate(None, None, None, None, None, None, None, None, None) }
 
-fn zero_PendingUpdate() -> PendingUpdate { PendingUpdate(None, None, None, None, None, None, None, None, None) }
+private fn zero_PendingUpdate() -> PendingUpdate { PendingUpdate(None, None, None, None, None, None, None, None, None) }
 
 /// A GetApprovalTeamResponse with its required members, the others unset.
-pub fn new_get_approval_team_response() -> GetApprovalTeamResponse { GetApprovalTeamResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_approval_team_response() -> GetApprovalTeamResponse { GetApprovalTeamResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetApprovalTeamResponse() -> GetApprovalTeamResponse { GetApprovalTeamResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetApprovalTeamResponse() -> GetApprovalTeamResponse { GetApprovalTeamResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetIdentitySourceRequest with its required members, the others unset.
-pub fn new_get_identity_source_request(identity_source_arn: String) -> GetIdentitySourceRequest { GetIdentitySourceRequest(identity_source_arn) }
+fn new_get_identity_source_request(identity_source_arn: String) -> GetIdentitySourceRequest { GetIdentitySourceRequest(identity_source_arn) }
 
-fn zero_GetIdentitySourceRequest() -> GetIdentitySourceRequest { GetIdentitySourceRequest(String.from("")) }
+private fn zero_GetIdentitySourceRequest() -> GetIdentitySourceRequest { GetIdentitySourceRequest(String.from("")) }
 
 /// A IamIdentityCenterForGet with its required members, the others unset.
-pub fn new_iam_identity_center_for_get() -> IamIdentityCenterForGet { IamIdentityCenterForGet(None, None, None) }
+fn new_iam_identity_center_for_get() -> IamIdentityCenterForGet { IamIdentityCenterForGet(None, None, None) }
 
-fn zero_IamIdentityCenterForGet() -> IamIdentityCenterForGet { IamIdentityCenterForGet(None, None, None) }
+private fn zero_IamIdentityCenterForGet() -> IamIdentityCenterForGet { IamIdentityCenterForGet(None, None, None) }
 
 /// A GetIdentitySourceResponse with its required members, the others unset.
-pub fn new_get_identity_source_response() -> GetIdentitySourceResponse { GetIdentitySourceResponse(None, None, None, None, None, None, None) }
+fn new_get_identity_source_response() -> GetIdentitySourceResponse { GetIdentitySourceResponse(None, None, None, None, None, None, None) }
 
-fn zero_GetIdentitySourceResponse() -> GetIdentitySourceResponse { GetIdentitySourceResponse(None, None, None, None, None, None, None) }
+private fn zero_GetIdentitySourceResponse() -> GetIdentitySourceResponse { GetIdentitySourceResponse(None, None, None, None, None, None, None) }
 
 /// A GetPolicyVersionRequest with its required members, the others unset.
-pub fn new_get_policy_version_request(policy_version_arn: String) -> GetPolicyVersionRequest { GetPolicyVersionRequest(policy_version_arn) }
+fn new_get_policy_version_request(policy_version_arn: String) -> GetPolicyVersionRequest { GetPolicyVersionRequest(policy_version_arn) }
 
-fn zero_GetPolicyVersionRequest() -> GetPolicyVersionRequest { GetPolicyVersionRequest(String.from("")) }
+private fn zero_GetPolicyVersionRequest() -> GetPolicyVersionRequest { GetPolicyVersionRequest(String.from("")) }
 
 /// A PolicyVersion with its required members, the others unset.
-pub fn new_policy_version(arn: String, policy_arn: String, version_id: i32, policy_type: String, is_default: bool, name: String, status: String, creation_time: time.Timestamp, last_updated_time: time.Timestamp, document: String) -> PolicyVersion { PolicyVersion(arn, policy_arn, version_id, policy_type, is_default, name, status, creation_time, last_updated_time, document) }
+fn new_policy_version(arn: String, policy_arn: String, version_id: i32, policy_type: String, is_default: bool, name: String, status: String, creation_time: time.Timestamp, last_updated_time: time.Timestamp, document: String) -> PolicyVersion { PolicyVersion(arn, policy_arn, version_id, policy_type, is_default, name, status, creation_time, last_updated_time, document) }
 
-fn zero_PolicyVersion() -> PolicyVersion { PolicyVersion(String.from(""), String.from(""), 0, String.from(""), false, String.from(""), String.from(""), time.unix(0), time.unix(0), String.from("")) }
+private fn zero_PolicyVersion() -> PolicyVersion { PolicyVersion(String.from(""), String.from(""), 0, String.from(""), false, String.from(""), String.from(""), time.unix(0), time.unix(0), String.from("")) }
 
 /// A GetPolicyVersionResponse with its required members, the others unset.
-pub fn new_get_policy_version_response(policy_version: PolicyVersion) -> GetPolicyVersionResponse { GetPolicyVersionResponse(policy_version) }
+fn new_get_policy_version_response(policy_version: PolicyVersion) -> GetPolicyVersionResponse { GetPolicyVersionResponse(policy_version) }
 
-fn zero_GetPolicyVersionResponse() -> GetPolicyVersionResponse { GetPolicyVersionResponse(zero_PolicyVersion()) }
+private fn zero_GetPolicyVersionResponse() -> GetPolicyVersionResponse { GetPolicyVersionResponse(zero_PolicyVersion()) }
 
 /// A GetResourcePolicyRequest with its required members, the others unset.
-pub fn new_get_resource_policy_request(resource_arn: String, policy_name: String, policy_type: String) -> GetResourcePolicyRequest { GetResourcePolicyRequest(resource_arn, policy_name, policy_type) }
+fn new_get_resource_policy_request(resource_arn: String, policy_name: String, policy_type: String) -> GetResourcePolicyRequest { GetResourcePolicyRequest(resource_arn, policy_name, policy_type) }
 
-fn zero_GetResourcePolicyRequest() -> GetResourcePolicyRequest { GetResourcePolicyRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_GetResourcePolicyRequest() -> GetResourcePolicyRequest { GetResourcePolicyRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A GetResourcePolicyResponse with its required members, the others unset.
-pub fn new_get_resource_policy_response(resource_arn: String, policy_type: String, policy_name: String, policy_document: String) -> GetResourcePolicyResponse { GetResourcePolicyResponse(resource_arn, policy_type, None, policy_name, policy_document) }
+fn new_get_resource_policy_response(resource_arn: String, policy_type: String, policy_name: String, policy_document: String) -> GetResourcePolicyResponse { GetResourcePolicyResponse(resource_arn, policy_type, None, policy_name, policy_document) }
 
-fn zero_GetResourcePolicyResponse() -> GetResourcePolicyResponse { GetResourcePolicyResponse(String.from(""), String.from(""), None, String.from(""), String.from("")) }
+private fn zero_GetResourcePolicyResponse() -> GetResourcePolicyResponse { GetResourcePolicyResponse(String.from(""), String.from(""), None, String.from(""), String.from("")) }
 
 /// A GetSessionRequest with its required members, the others unset.
-pub fn new_get_session_request(session_arn: String) -> GetSessionRequest { GetSessionRequest(session_arn) }
+fn new_get_session_request(session_arn: String) -> GetSessionRequest { GetSessionRequest(session_arn) }
 
-fn zero_GetSessionRequest() -> GetSessionRequest { GetSessionRequest(String.from("")) }
+private fn zero_GetSessionRequest() -> GetSessionRequest { GetSessionRequest(String.from("")) }
 
 /// A GetSessionResponseApproverResponse with its required members, the others unset.
-pub fn new_get_session_response_approver_response() -> GetSessionResponseApproverResponse { GetSessionResponseApproverResponse(None, None, None, None, None) }
+fn new_get_session_response_approver_response() -> GetSessionResponseApproverResponse { GetSessionResponseApproverResponse(None, None, None, None, None) }
 
-fn zero_GetSessionResponseApproverResponse() -> GetSessionResponseApproverResponse { GetSessionResponseApproverResponse(None, None, None, None, None) }
+private fn zero_GetSessionResponseApproverResponse() -> GetSessionResponseApproverResponse { GetSessionResponseApproverResponse(None, None, None, None, None) }
 
 /// A GetSessionResponse with its required members, the others unset.
-pub fn new_get_session_response() -> GetSessionResponse { GetSessionResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_session_response() -> GetSessionResponse { GetSessionResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetSessionResponse() -> GetSessionResponse { GetSessionResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetSessionResponse() -> GetSessionResponse { GetSessionResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListApprovalTeamsRequest with its required members, the others unset.
-pub fn new_list_approval_teams_request() -> ListApprovalTeamsRequest { ListApprovalTeamsRequest(None, None) }
+fn new_list_approval_teams_request() -> ListApprovalTeamsRequest { ListApprovalTeamsRequest(None, None) }
 
-fn zero_ListApprovalTeamsRequest() -> ListApprovalTeamsRequest { ListApprovalTeamsRequest(None, None) }
+private fn zero_ListApprovalTeamsRequest() -> ListApprovalTeamsRequest { ListApprovalTeamsRequest(None, None) }
 
 /// A ListApprovalTeamsResponseApprovalTeam with its required members, the others unset.
-pub fn new_list_approval_teams_response_approval_team() -> ListApprovalTeamsResponseApprovalTeam { ListApprovalTeamsResponseApprovalTeam(None, None, None, None, None, None, None, None, None) }
+fn new_list_approval_teams_response_approval_team() -> ListApprovalTeamsResponseApprovalTeam { ListApprovalTeamsResponseApprovalTeam(None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListApprovalTeamsResponseApprovalTeam() -> ListApprovalTeamsResponseApprovalTeam { ListApprovalTeamsResponseApprovalTeam(None, None, None, None, None, None, None, None, None) }
+private fn zero_ListApprovalTeamsResponseApprovalTeam() -> ListApprovalTeamsResponseApprovalTeam { ListApprovalTeamsResponseApprovalTeam(None, None, None, None, None, None, None, None, None) }
 
 /// A ListApprovalTeamsResponse with its required members, the others unset.
-pub fn new_list_approval_teams_response() -> ListApprovalTeamsResponse { ListApprovalTeamsResponse(None, None) }
+fn new_list_approval_teams_response() -> ListApprovalTeamsResponse { ListApprovalTeamsResponse(None, None) }
 
-fn zero_ListApprovalTeamsResponse() -> ListApprovalTeamsResponse { ListApprovalTeamsResponse(None, None) }
+private fn zero_ListApprovalTeamsResponse() -> ListApprovalTeamsResponse { ListApprovalTeamsResponse(None, None) }
 
 /// A ListIdentitySourcesRequest with its required members, the others unset.
-pub fn new_list_identity_sources_request() -> ListIdentitySourcesRequest { ListIdentitySourcesRequest(None, None) }
+fn new_list_identity_sources_request() -> ListIdentitySourcesRequest { ListIdentitySourcesRequest(None, None) }
 
-fn zero_ListIdentitySourcesRequest() -> ListIdentitySourcesRequest { ListIdentitySourcesRequest(None, None) }
+private fn zero_ListIdentitySourcesRequest() -> ListIdentitySourcesRequest { ListIdentitySourcesRequest(None, None) }
 
 /// A IamIdentityCenterForList with its required members, the others unset.
-pub fn new_iam_identity_center_for_list() -> IamIdentityCenterForList { IamIdentityCenterForList(None, None, None) }
+fn new_iam_identity_center_for_list() -> IamIdentityCenterForList { IamIdentityCenterForList(None, None, None) }
 
-fn zero_IamIdentityCenterForList() -> IamIdentityCenterForList { IamIdentityCenterForList(None, None, None) }
+private fn zero_IamIdentityCenterForList() -> IamIdentityCenterForList { IamIdentityCenterForList(None, None, None) }
 
 /// A IdentitySourceForList with its required members, the others unset.
-pub fn new_identity_source_for_list() -> IdentitySourceForList { IdentitySourceForList(None, None, None, None, None, None, None) }
+fn new_identity_source_for_list() -> IdentitySourceForList { IdentitySourceForList(None, None, None, None, None, None, None) }
 
-fn zero_IdentitySourceForList() -> IdentitySourceForList { IdentitySourceForList(None, None, None, None, None, None, None) }
+private fn zero_IdentitySourceForList() -> IdentitySourceForList { IdentitySourceForList(None, None, None, None, None, None, None) }
 
 /// A ListIdentitySourcesResponse with its required members, the others unset.
-pub fn new_list_identity_sources_response() -> ListIdentitySourcesResponse { ListIdentitySourcesResponse(None, None) }
+fn new_list_identity_sources_response() -> ListIdentitySourcesResponse { ListIdentitySourcesResponse(None, None) }
 
-fn zero_ListIdentitySourcesResponse() -> ListIdentitySourcesResponse { ListIdentitySourcesResponse(None, None) }
+private fn zero_ListIdentitySourcesResponse() -> ListIdentitySourcesResponse { ListIdentitySourcesResponse(None, None) }
 
 /// A ListPoliciesRequest with its required members, the others unset.
-pub fn new_list_policies_request() -> ListPoliciesRequest { ListPoliciesRequest(None, None) }
+fn new_list_policies_request() -> ListPoliciesRequest { ListPoliciesRequest(None, None) }
 
-fn zero_ListPoliciesRequest() -> ListPoliciesRequest { ListPoliciesRequest(None, None) }
+private fn zero_ListPoliciesRequest() -> ListPoliciesRequest { ListPoliciesRequest(None, None) }
 
 /// A Policy with its required members, the others unset.
-pub fn new_policy(arn: String, default_version: i32, policy_type: String, name: String) -> Policy { Policy(arn, default_version, policy_type, name) }
+fn new_policy(arn: String, default_version: i32, policy_type: String, name: String) -> Policy { Policy(arn, default_version, policy_type, name) }
 
-fn zero_Policy() -> Policy { Policy(String.from(""), 0, String.from(""), String.from("")) }
+private fn zero_Policy() -> Policy { Policy(String.from(""), 0, String.from(""), String.from("")) }
 
 /// A ListPoliciesResponse with its required members, the others unset.
-pub fn new_list_policies_response() -> ListPoliciesResponse { ListPoliciesResponse(None, None) }
+fn new_list_policies_response() -> ListPoliciesResponse { ListPoliciesResponse(None, None) }
 
-fn zero_ListPoliciesResponse() -> ListPoliciesResponse { ListPoliciesResponse(None, None) }
+private fn zero_ListPoliciesResponse() -> ListPoliciesResponse { ListPoliciesResponse(None, None) }
 
 /// A ListPolicyVersionsRequest with its required members, the others unset.
-pub fn new_list_policy_versions_request(policy_arn: String) -> ListPolicyVersionsRequest { ListPolicyVersionsRequest(None, None, policy_arn) }
+fn new_list_policy_versions_request(policy_arn: String) -> ListPolicyVersionsRequest { ListPolicyVersionsRequest(None, None, policy_arn) }
 
-fn zero_ListPolicyVersionsRequest() -> ListPolicyVersionsRequest { ListPolicyVersionsRequest(None, None, String.from("")) }
+private fn zero_ListPolicyVersionsRequest() -> ListPolicyVersionsRequest { ListPolicyVersionsRequest(None, None, String.from("")) }
 
 /// A PolicyVersionSummary with its required members, the others unset.
-pub fn new_policy_version_summary(arn: String, policy_arn: String, version_id: i32, policy_type: String, is_default: bool, name: String, status: String, creation_time: time.Timestamp, last_updated_time: time.Timestamp) -> PolicyVersionSummary { PolicyVersionSummary(arn, policy_arn, version_id, policy_type, is_default, name, status, creation_time, last_updated_time) }
+fn new_policy_version_summary(arn: String, policy_arn: String, version_id: i32, policy_type: String, is_default: bool, name: String, status: String, creation_time: time.Timestamp, last_updated_time: time.Timestamp) -> PolicyVersionSummary { PolicyVersionSummary(arn, policy_arn, version_id, policy_type, is_default, name, status, creation_time, last_updated_time) }
 
-fn zero_PolicyVersionSummary() -> PolicyVersionSummary { PolicyVersionSummary(String.from(""), String.from(""), 0, String.from(""), false, String.from(""), String.from(""), time.unix(0), time.unix(0)) }
+private fn zero_PolicyVersionSummary() -> PolicyVersionSummary { PolicyVersionSummary(String.from(""), String.from(""), 0, String.from(""), false, String.from(""), String.from(""), time.unix(0), time.unix(0)) }
 
 /// A ListPolicyVersionsResponse with its required members, the others unset.
-pub fn new_list_policy_versions_response() -> ListPolicyVersionsResponse { ListPolicyVersionsResponse(None, None) }
+fn new_list_policy_versions_response() -> ListPolicyVersionsResponse { ListPolicyVersionsResponse(None, None) }
 
-fn zero_ListPolicyVersionsResponse() -> ListPolicyVersionsResponse { ListPolicyVersionsResponse(None, None) }
+private fn zero_ListPolicyVersionsResponse() -> ListPolicyVersionsResponse { ListPolicyVersionsResponse(None, None) }
 
 /// A ListResourcePoliciesRequest with its required members, the others unset.
-pub fn new_list_resource_policies_request(resource_arn: String) -> ListResourcePoliciesRequest { ListResourcePoliciesRequest(resource_arn, None, None) }
+fn new_list_resource_policies_request(resource_arn: String) -> ListResourcePoliciesRequest { ListResourcePoliciesRequest(resource_arn, None, None) }
 
-fn zero_ListResourcePoliciesRequest() -> ListResourcePoliciesRequest { ListResourcePoliciesRequest(String.from(""), None, None) }
+private fn zero_ListResourcePoliciesRequest() -> ListResourcePoliciesRequest { ListResourcePoliciesRequest(String.from(""), None, None) }
 
 /// A ListResourcePoliciesResponseResourcePolicy with its required members, the others unset.
-pub fn new_list_resource_policies_response_resource_policy() -> ListResourcePoliciesResponseResourcePolicy { ListResourcePoliciesResponseResourcePolicy(None, None, None) }
+fn new_list_resource_policies_response_resource_policy() -> ListResourcePoliciesResponseResourcePolicy { ListResourcePoliciesResponseResourcePolicy(None, None, None) }
 
-fn zero_ListResourcePoliciesResponseResourcePolicy() -> ListResourcePoliciesResponseResourcePolicy { ListResourcePoliciesResponseResourcePolicy(None, None, None) }
+private fn zero_ListResourcePoliciesResponseResourcePolicy() -> ListResourcePoliciesResponseResourcePolicy { ListResourcePoliciesResponseResourcePolicy(None, None, None) }
 
 /// A ListResourcePoliciesResponse with its required members, the others unset.
-pub fn new_list_resource_policies_response() -> ListResourcePoliciesResponse { ListResourcePoliciesResponse(None, None) }
+fn new_list_resource_policies_response() -> ListResourcePoliciesResponse { ListResourcePoliciesResponse(None, None) }
 
-fn zero_ListResourcePoliciesResponse() -> ListResourcePoliciesResponse { ListResourcePoliciesResponse(None, None) }
+private fn zero_ListResourcePoliciesResponse() -> ListResourcePoliciesResponse { ListResourcePoliciesResponse(None, None) }
 
 /// A Filter with its required members, the others unset.
-pub fn new_filter() -> Filter { Filter(None, None, None) }
+fn new_filter() -> Filter { Filter(None, None, None) }
 
-fn zero_Filter() -> Filter { Filter(None, None, None) }
+private fn zero_Filter() -> Filter { Filter(None, None, None) }
 
 /// A ListSessionsRequest with its required members, the others unset.
-pub fn new_list_sessions_request(approval_team_arn: String) -> ListSessionsRequest { ListSessionsRequest(approval_team_arn, None, None, None) }
+fn new_list_sessions_request(approval_team_arn: String) -> ListSessionsRequest { ListSessionsRequest(approval_team_arn, None, None, None) }
 
-fn zero_ListSessionsRequest() -> ListSessionsRequest { ListSessionsRequest(String.from(""), None, None, None) }
+private fn zero_ListSessionsRequest() -> ListSessionsRequest { ListSessionsRequest(String.from(""), None, None, None) }
 
 /// A ListSessionsResponseSession with its required members, the others unset.
-pub fn new_list_sessions_response_session() -> ListSessionsResponseSession { ListSessionsResponseSession(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_list_sessions_response_session() -> ListSessionsResponseSession { ListSessionsResponseSession(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListSessionsResponseSession() -> ListSessionsResponseSession { ListSessionsResponseSession(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ListSessionsResponseSession() -> ListSessionsResponseSession { ListSessionsResponseSession(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListSessionsResponse with its required members, the others unset.
-pub fn new_list_sessions_response() -> ListSessionsResponse { ListSessionsResponse(None, None) }
+fn new_list_sessions_response() -> ListSessionsResponse { ListSessionsResponse(None, None) }
 
-fn zero_ListSessionsResponse() -> ListSessionsResponse { ListSessionsResponse(None, None) }
+private fn zero_ListSessionsResponse() -> ListSessionsResponse { ListSessionsResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A StartActiveApprovalTeamDeletionRequest with its required members, the others unset.
-pub fn new_start_active_approval_team_deletion_request(arn: String) -> StartActiveApprovalTeamDeletionRequest { StartActiveApprovalTeamDeletionRequest(None, arn) }
+fn new_start_active_approval_team_deletion_request(arn: String) -> StartActiveApprovalTeamDeletionRequest { StartActiveApprovalTeamDeletionRequest(None, arn) }
 
-fn zero_StartActiveApprovalTeamDeletionRequest() -> StartActiveApprovalTeamDeletionRequest { StartActiveApprovalTeamDeletionRequest(None, String.from("")) }
+private fn zero_StartActiveApprovalTeamDeletionRequest() -> StartActiveApprovalTeamDeletionRequest { StartActiveApprovalTeamDeletionRequest(None, String.from("")) }
 
 /// A StartActiveApprovalTeamDeletionResponse with its required members, the others unset.
-pub fn new_start_active_approval_team_deletion_response() -> StartActiveApprovalTeamDeletionResponse { StartActiveApprovalTeamDeletionResponse(None, None) }
+fn new_start_active_approval_team_deletion_response() -> StartActiveApprovalTeamDeletionResponse { StartActiveApprovalTeamDeletionResponse(None, None) }
 
-fn zero_StartActiveApprovalTeamDeletionResponse() -> StartActiveApprovalTeamDeletionResponse { StartActiveApprovalTeamDeletionResponse(None, None) }
+private fn zero_StartActiveApprovalTeamDeletionResponse() -> StartActiveApprovalTeamDeletionResponse { StartActiveApprovalTeamDeletionResponse(None, None) }
 
 /// A StartApprovalTeamBaselineRequest with its required members, the others unset.
-pub fn new_start_approval_team_baseline_request(arn: String) -> StartApprovalTeamBaselineRequest { StartApprovalTeamBaselineRequest(arn, None) }
+fn new_start_approval_team_baseline_request(arn: String) -> StartApprovalTeamBaselineRequest { StartApprovalTeamBaselineRequest(arn, None) }
 
-fn zero_StartApprovalTeamBaselineRequest() -> StartApprovalTeamBaselineRequest { StartApprovalTeamBaselineRequest(String.from(""), None) }
+private fn zero_StartApprovalTeamBaselineRequest() -> StartApprovalTeamBaselineRequest { StartApprovalTeamBaselineRequest(String.from(""), None) }
 
 /// A StartApprovalTeamBaselineResponse with its required members, the others unset.
-pub fn new_start_approval_team_baseline_response() -> StartApprovalTeamBaselineResponse { StartApprovalTeamBaselineResponse(None) }
+fn new_start_approval_team_baseline_response() -> StartApprovalTeamBaselineResponse { StartApprovalTeamBaselineResponse(None) }
 
-fn zero_StartApprovalTeamBaselineResponse() -> StartApprovalTeamBaselineResponse { StartApprovalTeamBaselineResponse(None) }
+private fn zero_StartApprovalTeamBaselineResponse() -> StartApprovalTeamBaselineResponse { StartApprovalTeamBaselineResponse(None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateApprovalTeamRequest with its required members, the others unset.
-pub fn new_update_approval_team_request(arn: String) -> UpdateApprovalTeamRequest { UpdateApprovalTeamRequest(None, None, None, arn, None) }
+fn new_update_approval_team_request(arn: String) -> UpdateApprovalTeamRequest { UpdateApprovalTeamRequest(None, None, None, arn, None) }
 
-fn zero_UpdateApprovalTeamRequest() -> UpdateApprovalTeamRequest { UpdateApprovalTeamRequest(None, None, None, String.from(""), None) }
+private fn zero_UpdateApprovalTeamRequest() -> UpdateApprovalTeamRequest { UpdateApprovalTeamRequest(None, None, None, String.from(""), None) }
 
 /// A UpdateApprovalTeamResponse with its required members, the others unset.
-pub fn new_update_approval_team_response() -> UpdateApprovalTeamResponse { UpdateApprovalTeamResponse(None) }
+fn new_update_approval_team_response() -> UpdateApprovalTeamResponse { UpdateApprovalTeamResponse(None) }
 
-fn zero_UpdateApprovalTeamResponse() -> UpdateApprovalTeamResponse { UpdateApprovalTeamResponse(None) }
+private fn zero_UpdateApprovalTeamResponse() -> UpdateApprovalTeamResponse { UpdateApprovalTeamResponse(None) }
 
-fn js_CancelSessionRequest(inout w: json.Writer, v: CancelSessionRequest) {
+private fn js_CancelSessionRequest(inout w: json.Writer, v: CancelSessionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CancelSessionResponse(d: json.Doc, id: u32) -> CancelSessionResponse {
+private fn jd_CancelSessionResponse(d: json.Doc, id: u32) -> CancelSessionResponse {
     CancelSessionResponse(
         false
     )
 }
 
-fn js_MofNApprovalStrategy(inout w: json.Writer, v: MofNApprovalStrategy) {
+private fn js_MofNApprovalStrategy(inout w: json.Writer, v: MofNApprovalStrategy) {
     w.begin_object()
     w.key(sys.lit("MinApprovalsRequired"))
     w.int(v.min_approvals_required as i64)
     w.end_object()
 }
 
-fn jd_MofNApprovalStrategy(d: json.Doc, id: u32) -> MofNApprovalStrategy {
+private fn jd_MofNApprovalStrategy(d: json.Doc, id: u32) -> MofNApprovalStrategy {
     MofNApprovalStrategy(
         match codec.member(d, id, "MinApprovalsRequired") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn js_ApprovalStrategy(inout w: json.Writer, v: ApprovalStrategy) {
+private fn js_ApprovalStrategy(inout w: json.Writer, v: ApprovalStrategy) {
     w.begin_object()
     match v {
         ApprovalStrategy_MofN(x) => {
@@ -524,7 +524,7 @@ fn js_ApprovalStrategy(inout w: json.Writer, v: ApprovalStrategy) {
     w.end_object()
 }
 
-fn js_ApprovalTeamRequestApprover(inout w: json.Writer, v: ApprovalTeamRequestApprover) {
+private fn js_ApprovalTeamRequestApprover(inout w: json.Writer, v: ApprovalTeamRequestApprover) {
     w.begin_object()
     w.key(sys.lit("PrimaryIdentityId"))
     w.string(v.primary_identity_id.bytes())
@@ -533,7 +533,7 @@ fn js_ApprovalTeamRequestApprover(inout w: json.Writer, v: ApprovalTeamRequestAp
     w.end_object()
 }
 
-fn js_CApprovalTeamRequestApprovers(inout w: json.Writer, v: List[ApprovalTeamRequestApprover]) {
+private fn js_CApprovalTeamRequestApprovers(inout w: json.Writer, v: List[ApprovalTeamRequestApprover]) {
     w.begin_array()
     for x in v {
         js_ApprovalTeamRequestApprover(inout w, x)
@@ -541,20 +541,20 @@ fn js_CApprovalTeamRequestApprovers(inout w: json.Writer, v: List[ApprovalTeamRe
     w.end_array()
 }
 
-fn js_PolicyReference(inout w: json.Writer, v: PolicyReference) {
+private fn js_PolicyReference(inout w: json.Writer, v: PolicyReference) {
     w.begin_object()
     w.key(sys.lit("PolicyArn"))
     w.string(v.policy_arn.bytes())
     w.end_object()
 }
 
-fn jd_PolicyReference(d: json.Doc, id: u32) -> PolicyReference {
+private fn jd_PolicyReference(d: json.Doc, id: u32) -> PolicyReference {
     PolicyReference(
         match codec.member(d, id, "PolicyArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CPoliciesReferences(inout w: json.Writer, v: List[PolicyReference]) {
+private fn js_CPoliciesReferences(inout w: json.Writer, v: List[PolicyReference]) {
     w.begin_array()
     for x in v {
         js_PolicyReference(inout w, x)
@@ -562,7 +562,7 @@ fn js_CPoliciesReferences(inout w: json.Writer, v: List[PolicyReference]) {
     w.end_array()
 }
 
-fn jd_CPoliciesReferences(d: json.Doc, id: u32) -> List[PolicyReference] {
+private fn jd_CPoliciesReferences(d: json.Doc, id: u32) -> List[PolicyReference] {
     let mut out: List[PolicyReference] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -571,7 +571,7 @@ fn jd_CPoliciesReferences(d: json.Doc, id: u32) -> List[PolicyReference] {
     out
 }
 
-fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -580,7 +580,7 @@ fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -592,7 +592,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateApprovalTeamRequest(inout w: json.Writer, v: CreateApprovalTeamRequest) {
+private fn js_CreateApprovalTeamRequest(inout w: json.Writer, v: CreateApprovalTeamRequest) {
     w.begin_object()
     match v.client_token {
         Some(x) => {
@@ -621,7 +621,7 @@ fn js_CreateApprovalTeamRequest(inout w: json.Writer, v: CreateApprovalTeamReque
     w.end_object()
 }
 
-fn jd_CreateApprovalTeamResponse(d: json.Doc, id: u32) -> CreateApprovalTeamResponse {
+private fn jd_CreateApprovalTeamResponse(d: json.Doc, id: u32) -> CreateApprovalTeamResponse {
     CreateApprovalTeamResponse(
         match codec.member(d, id, "CreationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -630,7 +630,7 @@ fn jd_CreateApprovalTeamResponse(d: json.Doc, id: u32) -> CreateApprovalTeamResp
     )
 }
 
-fn js_IamIdentityCenter(inout w: json.Writer, v: IamIdentityCenter) {
+private fn js_IamIdentityCenter(inout w: json.Writer, v: IamIdentityCenter) {
     w.begin_object()
     w.key(sys.lit("InstanceArn"))
     w.string(v.instance_arn.bytes())
@@ -639,7 +639,7 @@ fn js_IamIdentityCenter(inout w: json.Writer, v: IamIdentityCenter) {
     w.end_object()
 }
 
-fn js_IdentitySourceParameters(inout w: json.Writer, v: IdentitySourceParameters) {
+private fn js_IdentitySourceParameters(inout w: json.Writer, v: IdentitySourceParameters) {
     w.begin_object()
     match v.iam_identity_center {
         Some(x) => {
@@ -651,7 +651,7 @@ fn js_IdentitySourceParameters(inout w: json.Writer, v: IdentitySourceParameters
     w.end_object()
 }
 
-fn js_CreateIdentitySourceRequest(inout w: json.Writer, v: CreateIdentitySourceRequest) {
+private fn js_CreateIdentitySourceRequest(inout w: json.Writer, v: CreateIdentitySourceRequest) {
     w.begin_object()
     w.key(sys.lit("IdentitySourceParameters"))
     js_IdentitySourceParameters(inout w, v.identity_source_parameters)
@@ -672,7 +672,7 @@ fn js_CreateIdentitySourceRequest(inout w: json.Writer, v: CreateIdentitySourceR
     w.end_object()
 }
 
-fn jd_CreateIdentitySourceResponse(d: json.Doc, id: u32) -> CreateIdentitySourceResponse {
+private fn jd_CreateIdentitySourceResponse(d: json.Doc, id: u32) -> CreateIdentitySourceResponse {
     CreateIdentitySourceResponse(
         match codec.member(d, id, "IdentitySourceType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "IdentitySourceArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -680,28 +680,28 @@ fn jd_CreateIdentitySourceResponse(d: json.Doc, id: u32) -> CreateIdentitySource
     )
 }
 
-fn js_DeleteIdentitySourceRequest(inout w: json.Writer, v: DeleteIdentitySourceRequest) {
+private fn js_DeleteIdentitySourceRequest(inout w: json.Writer, v: DeleteIdentitySourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteInactiveApprovalTeamVersionRequest(inout w: json.Writer, v: DeleteInactiveApprovalTeamVersionRequest) {
+private fn js_DeleteInactiveApprovalTeamVersionRequest(inout w: json.Writer, v: DeleteInactiveApprovalTeamVersionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteInactiveApprovalTeamVersionResponse(d: json.Doc, id: u32) -> DeleteInactiveApprovalTeamVersionResponse {
+private fn jd_DeleteInactiveApprovalTeamVersionResponse(d: json.Doc, id: u32) -> DeleteInactiveApprovalTeamVersionResponse {
     DeleteInactiveApprovalTeamVersionResponse(
         false
     )
 }
 
-fn js_GetApprovalTeamRequest(inout w: json.Writer, v: GetApprovalTeamRequest) {
+private fn js_GetApprovalTeamRequest(inout w: json.Writer, v: GetApprovalTeamRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ApprovalStrategyResponse(d: json.Doc, id: u32) -> ApprovalStrategyResponse {
+private fn jd_ApprovalStrategyResponse(d: json.Doc, id: u32) -> ApprovalStrategyResponse {
     match codec.member(d, id, "MofN") {
         Some(n) => return ApprovalStrategyResponse_MofN(jd_MofNApprovalStrategy(d, n))
         None => {}
@@ -715,14 +715,14 @@ fn jd_ApprovalStrategyResponse(d: json.Doc, id: u32) -> ApprovalStrategyResponse
     ApprovalStrategyResponse_Unknown(String.from(""))
 }
 
-fn jd_MfaMethod(d: json.Doc, id: u32) -> MfaMethod {
+private fn jd_MfaMethod(d: json.Doc, id: u32) -> MfaMethod {
     MfaMethod(
         match codec.member(d, id, "Type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "SyncStatus") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CMfaMethods(d: json.Doc, id: u32) -> List[MfaMethod] {
+private fn jd_CMfaMethods(d: json.Doc, id: u32) -> List[MfaMethod] {
     let mut out: List[MfaMethod] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -731,7 +731,7 @@ fn jd_CMfaMethods(d: json.Doc, id: u32) -> List[MfaMethod] {
     out
 }
 
-fn jd_GetApprovalTeamResponseApprover(d: json.Doc, id: u32) -> GetApprovalTeamResponseApprover {
+private fn jd_GetApprovalTeamResponseApprover(d: json.Doc, id: u32) -> GetApprovalTeamResponseApprover {
     GetApprovalTeamResponseApprover(
         match codec.member(d, id, "ApproverId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ResponseTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -745,7 +745,7 @@ fn jd_GetApprovalTeamResponseApprover(d: json.Doc, id: u32) -> GetApprovalTeamRe
     )
 }
 
-fn jd_CGetApprovalTeamResponseApprovers(d: json.Doc, id: u32) -> List[GetApprovalTeamResponseApprover] {
+private fn jd_CGetApprovalTeamResponseApprovers(d: json.Doc, id: u32) -> List[GetApprovalTeamResponseApprover] {
     let mut out: List[GetApprovalTeamResponseApprover] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -754,7 +754,7 @@ fn jd_CGetApprovalTeamResponseApprovers(d: json.Doc, id: u32) -> List[GetApprova
     out
 }
 
-fn jd_PendingUpdate(d: json.Doc, id: u32) -> PendingUpdate {
+private fn jd_PendingUpdate(d: json.Doc, id: u32) -> PendingUpdate {
     PendingUpdate(
         match codec.member(d, id, "VersionId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -768,7 +768,7 @@ fn jd_PendingUpdate(d: json.Doc, id: u32) -> PendingUpdate {
     )
 }
 
-fn jd_GetApprovalTeamResponse(d: json.Doc, id: u32) -> GetApprovalTeamResponse {
+private fn jd_GetApprovalTeamResponse(d: json.Doc, id: u32) -> GetApprovalTeamResponse {
     GetApprovalTeamResponse(
         match codec.member(d, id, "CreationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "ApprovalStrategy") { Some(n) => Some(jd_ApprovalStrategyResponse(d, n)), None => None },
@@ -788,12 +788,12 @@ fn jd_GetApprovalTeamResponse(d: json.Doc, id: u32) -> GetApprovalTeamResponse {
     )
 }
 
-fn js_GetIdentitySourceRequest(inout w: json.Writer, v: GetIdentitySourceRequest) {
+private fn js_GetIdentitySourceRequest(inout w: json.Writer, v: GetIdentitySourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_IamIdentityCenterForGet(d: json.Doc, id: u32) -> IamIdentityCenterForGet {
+private fn jd_IamIdentityCenterForGet(d: json.Doc, id: u32) -> IamIdentityCenterForGet {
     IamIdentityCenterForGet(
         match codec.member(d, id, "InstanceArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ApprovalPortalUrl") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -801,7 +801,7 @@ fn jd_IamIdentityCenterForGet(d: json.Doc, id: u32) -> IamIdentityCenterForGet {
     )
 }
 
-fn jd_IdentitySourceParametersForGet(d: json.Doc, id: u32) -> IdentitySourceParametersForGet {
+private fn jd_IdentitySourceParametersForGet(d: json.Doc, id: u32) -> IdentitySourceParametersForGet {
     match codec.member(d, id, "IamIdentityCenter") {
         Some(n) => return IdentitySourceParametersForGet_IamIdentityCenter(jd_IamIdentityCenterForGet(d, n))
         None => {}
@@ -815,7 +815,7 @@ fn jd_IdentitySourceParametersForGet(d: json.Doc, id: u32) -> IdentitySourcePara
     IdentitySourceParametersForGet_Unknown(String.from(""))
 }
 
-fn jd_GetIdentitySourceResponse(d: json.Doc, id: u32) -> GetIdentitySourceResponse {
+private fn jd_GetIdentitySourceResponse(d: json.Doc, id: u32) -> GetIdentitySourceResponse {
     GetIdentitySourceResponse(
         match codec.member(d, id, "IdentitySourceType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "IdentitySourceParameters") { Some(n) => Some(jd_IdentitySourceParametersForGet(d, n)), None => None },
@@ -827,12 +827,12 @@ fn jd_GetIdentitySourceResponse(d: json.Doc, id: u32) -> GetIdentitySourceRespon
     )
 }
 
-fn js_GetPolicyVersionRequest(inout w: json.Writer, v: GetPolicyVersionRequest) {
+private fn js_GetPolicyVersionRequest(inout w: json.Writer, v: GetPolicyVersionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PolicyVersion(d: json.Doc, id: u32) -> PolicyVersion {
+private fn jd_PolicyVersion(d: json.Doc, id: u32) -> PolicyVersion {
     PolicyVersion(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "PolicyArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -847,13 +847,13 @@ fn jd_PolicyVersion(d: json.Doc, id: u32) -> PolicyVersion {
     )
 }
 
-fn jd_GetPolicyVersionResponse(d: json.Doc, id: u32) -> GetPolicyVersionResponse {
+private fn jd_GetPolicyVersionResponse(d: json.Doc, id: u32) -> GetPolicyVersionResponse {
     GetPolicyVersionResponse(
         match codec.member(d, id, "PolicyVersion") { Some(n) => jd_PolicyVersion(d, n), None => zero_PolicyVersion() }
     )
 }
 
-fn js_GetResourcePolicyRequest(inout w: json.Writer, v: GetResourcePolicyRequest) {
+private fn js_GetResourcePolicyRequest(inout w: json.Writer, v: GetResourcePolicyRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceArn"))
     w.string(v.resource_arn.bytes())
@@ -864,7 +864,7 @@ fn js_GetResourcePolicyRequest(inout w: json.Writer, v: GetResourcePolicyRequest
     w.end_object()
 }
 
-fn jd_GetResourcePolicyResponse(d: json.Doc, id: u32) -> GetResourcePolicyResponse {
+private fn jd_GetResourcePolicyResponse(d: json.Doc, id: u32) -> GetResourcePolicyResponse {
     GetResourcePolicyResponse(
         match codec.member(d, id, "ResourceArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "PolicyType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -874,12 +874,12 @@ fn jd_GetResourcePolicyResponse(d: json.Doc, id: u32) -> GetResourcePolicyRespon
     )
 }
 
-fn js_GetSessionRequest(inout w: json.Writer, v: GetSessionRequest) {
+private fn js_GetSessionRequest(inout w: json.Writer, v: GetSessionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CSessionMetadata(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CSessionMetadata(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -891,7 +891,7 @@ fn jd_CSessionMetadata(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_GetSessionResponseApproverResponse(d: json.Doc, id: u32) -> GetSessionResponseApproverResponse {
+private fn jd_GetSessionResponseApproverResponse(d: json.Doc, id: u32) -> GetSessionResponseApproverResponse {
     GetSessionResponseApproverResponse(
         match codec.member(d, id, "ApproverId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "IdentitySourceArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -901,7 +901,7 @@ fn jd_GetSessionResponseApproverResponse(d: json.Doc, id: u32) -> GetSessionResp
     )
 }
 
-fn jd_CGetSessionResponseApproverResponses(d: json.Doc, id: u32) -> List[GetSessionResponseApproverResponse] {
+private fn jd_CGetSessionResponseApproverResponses(d: json.Doc, id: u32) -> List[GetSessionResponseApproverResponse] {
     let mut out: List[GetSessionResponseApproverResponse] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -910,7 +910,7 @@ fn jd_CGetSessionResponseApproverResponses(d: json.Doc, id: u32) -> List[GetSess
     out
 }
 
-fn jd_CAdditionalSecurityRequirements(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CAdditionalSecurityRequirements(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -919,7 +919,7 @@ fn jd_CAdditionalSecurityRequirements(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_GetSessionResponse(d: json.Doc, id: u32) -> GetSessionResponse {
+private fn jd_GetSessionResponse(d: json.Doc, id: u32) -> GetSessionResponse {
     GetSessionResponse(
         match codec.member(d, id, "SessionArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ApprovalTeamArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -948,12 +948,12 @@ fn jd_GetSessionResponse(d: json.Doc, id: u32) -> GetSessionResponse {
     )
 }
 
-fn js_ListApprovalTeamsRequest(inout w: json.Writer, v: ListApprovalTeamsRequest) {
+private fn js_ListApprovalTeamsRequest(inout w: json.Writer, v: ListApprovalTeamsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListApprovalTeamsResponseApprovalTeam(d: json.Doc, id: u32) -> ListApprovalTeamsResponseApprovalTeam {
+private fn jd_ListApprovalTeamsResponseApprovalTeam(d: json.Doc, id: u32) -> ListApprovalTeamsResponseApprovalTeam {
     ListApprovalTeamsResponseApprovalTeam(
         match codec.member(d, id, "CreationTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "ApprovalStrategy") { Some(n) => Some(jd_ApprovalStrategyResponse(d, n)), None => None },
@@ -967,7 +967,7 @@ fn jd_ListApprovalTeamsResponseApprovalTeam(d: json.Doc, id: u32) -> ListApprova
     )
 }
 
-fn jd_CListApprovalTeamsResponseApprovalTeams(d: json.Doc, id: u32) -> List[ListApprovalTeamsResponseApprovalTeam] {
+private fn jd_CListApprovalTeamsResponseApprovalTeams(d: json.Doc, id: u32) -> List[ListApprovalTeamsResponseApprovalTeam] {
     let mut out: List[ListApprovalTeamsResponseApprovalTeam] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -976,19 +976,19 @@ fn jd_CListApprovalTeamsResponseApprovalTeams(d: json.Doc, id: u32) -> List[List
     out
 }
 
-fn jd_ListApprovalTeamsResponse(d: json.Doc, id: u32) -> ListApprovalTeamsResponse {
+private fn jd_ListApprovalTeamsResponse(d: json.Doc, id: u32) -> ListApprovalTeamsResponse {
     ListApprovalTeamsResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ApprovalTeams") { Some(n) => Some(jd_CListApprovalTeamsResponseApprovalTeams(d, n)), None => None }
     )
 }
 
-fn js_ListIdentitySourcesRequest(inout w: json.Writer, v: ListIdentitySourcesRequest) {
+private fn js_ListIdentitySourcesRequest(inout w: json.Writer, v: ListIdentitySourcesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_IamIdentityCenterForList(d: json.Doc, id: u32) -> IamIdentityCenterForList {
+private fn jd_IamIdentityCenterForList(d: json.Doc, id: u32) -> IamIdentityCenterForList {
     IamIdentityCenterForList(
         match codec.member(d, id, "InstanceArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ApprovalPortalUrl") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -996,7 +996,7 @@ fn jd_IamIdentityCenterForList(d: json.Doc, id: u32) -> IamIdentityCenterForList
     )
 }
 
-fn jd_IdentitySourceParametersForList(d: json.Doc, id: u32) -> IdentitySourceParametersForList {
+private fn jd_IdentitySourceParametersForList(d: json.Doc, id: u32) -> IdentitySourceParametersForList {
     match codec.member(d, id, "IamIdentityCenter") {
         Some(n) => return IdentitySourceParametersForList_IamIdentityCenter(jd_IamIdentityCenterForList(d, n))
         None => {}
@@ -1010,7 +1010,7 @@ fn jd_IdentitySourceParametersForList(d: json.Doc, id: u32) -> IdentitySourcePar
     IdentitySourceParametersForList_Unknown(String.from(""))
 }
 
-fn jd_IdentitySourceForList(d: json.Doc, id: u32) -> IdentitySourceForList {
+private fn jd_IdentitySourceForList(d: json.Doc, id: u32) -> IdentitySourceForList {
     IdentitySourceForList(
         match codec.member(d, id, "IdentitySourceType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "IdentitySourceParameters") { Some(n) => Some(jd_IdentitySourceParametersForList(d, n)), None => None },
@@ -1022,7 +1022,7 @@ fn jd_IdentitySourceForList(d: json.Doc, id: u32) -> IdentitySourceForList {
     )
 }
 
-fn jd_CIdentitySources(d: json.Doc, id: u32) -> List[IdentitySourceForList] {
+private fn jd_CIdentitySources(d: json.Doc, id: u32) -> List[IdentitySourceForList] {
     let mut out: List[IdentitySourceForList] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1031,19 +1031,19 @@ fn jd_CIdentitySources(d: json.Doc, id: u32) -> List[IdentitySourceForList] {
     out
 }
 
-fn jd_ListIdentitySourcesResponse(d: json.Doc, id: u32) -> ListIdentitySourcesResponse {
+private fn jd_ListIdentitySourcesResponse(d: json.Doc, id: u32) -> ListIdentitySourcesResponse {
     ListIdentitySourcesResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "IdentitySources") { Some(n) => Some(jd_CIdentitySources(d, n)), None => None }
     )
 }
 
-fn js_ListPoliciesRequest(inout w: json.Writer, v: ListPoliciesRequest) {
+private fn js_ListPoliciesRequest(inout w: json.Writer, v: ListPoliciesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Policy(d: json.Doc, id: u32) -> Policy {
+private fn jd_Policy(d: json.Doc, id: u32) -> Policy {
     Policy(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "DefaultVersion") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1052,7 +1052,7 @@ fn jd_Policy(d: json.Doc, id: u32) -> Policy {
     )
 }
 
-fn jd_CPolicies(d: json.Doc, id: u32) -> List[Policy] {
+private fn jd_CPolicies(d: json.Doc, id: u32) -> List[Policy] {
     let mut out: List[Policy] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1061,19 +1061,19 @@ fn jd_CPolicies(d: json.Doc, id: u32) -> List[Policy] {
     out
 }
 
-fn jd_ListPoliciesResponse(d: json.Doc, id: u32) -> ListPoliciesResponse {
+private fn jd_ListPoliciesResponse(d: json.Doc, id: u32) -> ListPoliciesResponse {
     ListPoliciesResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Policies") { Some(n) => Some(jd_CPolicies(d, n)), None => None }
     )
 }
 
-fn js_ListPolicyVersionsRequest(inout w: json.Writer, v: ListPolicyVersionsRequest) {
+private fn js_ListPolicyVersionsRequest(inout w: json.Writer, v: ListPolicyVersionsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PolicyVersionSummary(d: json.Doc, id: u32) -> PolicyVersionSummary {
+private fn jd_PolicyVersionSummary(d: json.Doc, id: u32) -> PolicyVersionSummary {
     PolicyVersionSummary(
         match codec.member(d, id, "Arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "PolicyArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1087,7 +1087,7 @@ fn jd_PolicyVersionSummary(d: json.Doc, id: u32) -> PolicyVersionSummary {
     )
 }
 
-fn jd_CPolicyVersions(d: json.Doc, id: u32) -> List[PolicyVersionSummary] {
+private fn jd_CPolicyVersions(d: json.Doc, id: u32) -> List[PolicyVersionSummary] {
     let mut out: List[PolicyVersionSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1096,19 +1096,19 @@ fn jd_CPolicyVersions(d: json.Doc, id: u32) -> List[PolicyVersionSummary] {
     out
 }
 
-fn jd_ListPolicyVersionsResponse(d: json.Doc, id: u32) -> ListPolicyVersionsResponse {
+private fn jd_ListPolicyVersionsResponse(d: json.Doc, id: u32) -> ListPolicyVersionsResponse {
     ListPolicyVersionsResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "PolicyVersions") { Some(n) => Some(jd_CPolicyVersions(d, n)), None => None }
     )
 }
 
-fn js_ListResourcePoliciesRequest(inout w: json.Writer, v: ListResourcePoliciesRequest) {
+private fn js_ListResourcePoliciesRequest(inout w: json.Writer, v: ListResourcePoliciesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListResourcePoliciesResponseResourcePolicy(d: json.Doc, id: u32) -> ListResourcePoliciesResponseResourcePolicy {
+private fn jd_ListResourcePoliciesResponseResourcePolicy(d: json.Doc, id: u32) -> ListResourcePoliciesResponseResourcePolicy {
     ListResourcePoliciesResponseResourcePolicy(
         match codec.member(d, id, "PolicyArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "PolicyType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1116,7 +1116,7 @@ fn jd_ListResourcePoliciesResponseResourcePolicy(d: json.Doc, id: u32) -> ListRe
     )
 }
 
-fn jd_CListResourcePoliciesResponseResourcePolicies(d: json.Doc, id: u32) -> List[ListResourcePoliciesResponseResourcePolicy] {
+private fn jd_CListResourcePoliciesResponseResourcePolicies(d: json.Doc, id: u32) -> List[ListResourcePoliciesResponseResourcePolicy] {
     let mut out: List[ListResourcePoliciesResponseResourcePolicy] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1125,14 +1125,14 @@ fn jd_CListResourcePoliciesResponseResourcePolicies(d: json.Doc, id: u32) -> Lis
     out
 }
 
-fn jd_ListResourcePoliciesResponse(d: json.Doc, id: u32) -> ListResourcePoliciesResponse {
+private fn jd_ListResourcePoliciesResponse(d: json.Doc, id: u32) -> ListResourcePoliciesResponse {
     ListResourcePoliciesResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ResourcePolicies") { Some(n) => Some(jd_CListResourcePoliciesResponseResourcePolicies(d, n)), None => None }
     )
 }
 
-fn js_Filter(inout w: json.Writer, v: Filter) {
+private fn js_Filter(inout w: json.Writer, v: Filter) {
     w.begin_object()
     match v.field_name {
         Some(x) => {
@@ -1158,7 +1158,7 @@ fn js_Filter(inout w: json.Writer, v: Filter) {
     w.end_object()
 }
 
-fn js_CFilters(inout w: json.Writer, v: List[Filter]) {
+private fn js_CFilters(inout w: json.Writer, v: List[Filter]) {
     w.begin_array()
     for x in v {
         js_Filter(inout w, x)
@@ -1166,7 +1166,7 @@ fn js_CFilters(inout w: json.Writer, v: List[Filter]) {
     w.end_array()
 }
 
-fn js_ListSessionsRequest(inout w: json.Writer, v: ListSessionsRequest) {
+private fn js_ListSessionsRequest(inout w: json.Writer, v: ListSessionsRequest) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -1192,7 +1192,7 @@ fn js_ListSessionsRequest(inout w: json.Writer, v: ListSessionsRequest) {
     w.end_object()
 }
 
-fn jd_ListSessionsResponseSession(d: json.Doc, id: u32) -> ListSessionsResponseSession {
+private fn jd_ListSessionsResponseSession(d: json.Doc, id: u32) -> ListSessionsResponseSession {
     ListSessionsResponseSession(
         match codec.member(d, id, "SessionArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ApprovalTeamName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1215,7 +1215,7 @@ fn jd_ListSessionsResponseSession(d: json.Doc, id: u32) -> ListSessionsResponseS
     )
 }
 
-fn jd_CListSessionsResponseSessions(d: json.Doc, id: u32) -> List[ListSessionsResponseSession] {
+private fn jd_CListSessionsResponseSessions(d: json.Doc, id: u32) -> List[ListSessionsResponseSession] {
     let mut out: List[ListSessionsResponseSession] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1224,25 +1224,25 @@ fn jd_CListSessionsResponseSessions(d: json.Doc, id: u32) -> List[ListSessionsRe
     out
 }
 
-fn jd_ListSessionsResponse(d: json.Doc, id: u32) -> ListSessionsResponse {
+private fn jd_ListSessionsResponse(d: json.Doc, id: u32) -> ListSessionsResponse {
     ListSessionsResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Sessions") { Some(n) => Some(jd_CListSessionsResponseSessions(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTags(d, n)), None => None }
     )
 }
 
-fn js_StartActiveApprovalTeamDeletionRequest(inout w: json.Writer, v: StartActiveApprovalTeamDeletionRequest) {
+private fn js_StartActiveApprovalTeamDeletionRequest(inout w: json.Writer, v: StartActiveApprovalTeamDeletionRequest) {
     w.begin_object()
     match v.pending_window_days {
         Some(x) => {
@@ -1254,14 +1254,14 @@ fn js_StartActiveApprovalTeamDeletionRequest(inout w: json.Writer, v: StartActiv
     w.end_object()
 }
 
-fn jd_StartActiveApprovalTeamDeletionResponse(d: json.Doc, id: u32) -> StartActiveApprovalTeamDeletionResponse {
+private fn jd_StartActiveApprovalTeamDeletionResponse(d: json.Doc, id: u32) -> StartActiveApprovalTeamDeletionResponse {
     StartActiveApprovalTeamDeletionResponse(
         match codec.member(d, id, "DeletionCompletionTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "DeletionStartTime") { Some(n) => Some(codec.j_ts(d, n)), None => None }
     )
 }
 
-fn js_CStartApprovalTeamBaselineApproverIds(inout w: json.Writer, v: List[String]) {
+private fn js_CStartApprovalTeamBaselineApproverIds(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1269,7 +1269,7 @@ fn js_CStartApprovalTeamBaselineApproverIds(inout w: json.Writer, v: List[String
     w.end_array()
 }
 
-fn js_StartApprovalTeamBaselineRequest(inout w: json.Writer, v: StartApprovalTeamBaselineRequest) {
+private fn js_StartApprovalTeamBaselineRequest(inout w: json.Writer, v: StartApprovalTeamBaselineRequest) {
     w.begin_object()
     match v.approver_ids {
         Some(x) => {
@@ -1281,26 +1281,26 @@ fn js_StartApprovalTeamBaselineRequest(inout w: json.Writer, v: StartApprovalTea
     w.end_object()
 }
 
-fn jd_StartApprovalTeamBaselineResponse(d: json.Doc, id: u32) -> StartApprovalTeamBaselineResponse {
+private fn jd_StartApprovalTeamBaselineResponse(d: json.Doc, id: u32) -> StartApprovalTeamBaselineResponse {
     StartApprovalTeamBaselineResponse(
         match codec.member(d, id, "BaselineSessionArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("Tags"))
     js_CTags(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1308,20 +1308,20 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("TagKeys"))
     js_CTagKeyList(inout w, v.tag_keys)
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_CUpdateActions(inout w: json.Writer, v: List[String]) {
+private fn js_CUpdateActions(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1329,7 +1329,7 @@ fn js_CUpdateActions(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UpdateApprovalTeamRequest(inout w: json.Writer, v: UpdateApprovalTeamRequest) {
+private fn js_UpdateApprovalTeamRequest(inout w: json.Writer, v: UpdateApprovalTeamRequest) {
     w.begin_object()
     match v.approval_strategy {
         Some(x) => {
@@ -1362,14 +1362,14 @@ fn js_UpdateApprovalTeamRequest(inout w: json.Writer, v: UpdateApprovalTeamReque
     w.end_object()
 }
 
-fn jd_UpdateApprovalTeamResponse(d: json.Doc, id: u32) -> UpdateApprovalTeamResponse {
+private fn jd_UpdateApprovalTeamResponse(d: json.Doc, id: u32) -> UpdateApprovalTeamResponse {
     UpdateApprovalTeamResponse(
         match codec.member(d, id, "VersionId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
 /// Cancels an approval session.
-pub fn cancel_session(c: Client, input: CancelSessionRequest) -> Result[CancelSessionResponse, client.Error] uses net, io, clock, threads, fs {
+fn cancel_session(c: Client, input: CancelSessionRequest) -> Result[CancelSessionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CancelSession")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1382,7 +1382,7 @@ pub fn cancel_session(c: Client, input: CancelSessionRequest) -> Result[CancelSe
 }
 
 /// Creates a new approval team.
-pub fn create_approval_team(c: Client, input: CreateApprovalTeamRequest) -> Result[CreateApprovalTeamResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_approval_team(c: Client, input: CreateApprovalTeamRequest) -> Result[CreateApprovalTeamResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateApprovalTeam")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1404,7 +1404,7 @@ pub fn create_approval_team(c: Client, input: CreateApprovalTeamRequest) -> Resu
 }
 
 /// Creates a new identity source.
-pub fn create_identity_source(c: Client, input: CreateIdentitySourceRequest) -> Result[CreateIdentitySourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_identity_source(c: Client, input: CreateIdentitySourceRequest) -> Result[CreateIdentitySourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateIdentitySource")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1426,7 +1426,7 @@ pub fn create_identity_source(c: Client, input: CreateIdentitySourceRequest) -> 
 }
 
 /// Deletes an identity source.
-pub fn delete_identity_source(c: Client, input: DeleteIdentitySourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_identity_source(c: Client, input: DeleteIdentitySourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteIdentitySource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1439,7 +1439,7 @@ pub fn delete_identity_source(c: Client, input: DeleteIdentitySourceRequest) -> 
 }
 
 /// Deletes an inactive approval team.
-pub fn delete_inactive_approval_team_version(c: Client, input: DeleteInactiveApprovalTeamVersionRequest) -> Result[DeleteInactiveApprovalTeamVersionResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_inactive_approval_team_version(c: Client, input: DeleteInactiveApprovalTeamVersionRequest) -> Result[DeleteInactiveApprovalTeamVersionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteInactiveApprovalTeamVersion")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1454,7 +1454,7 @@ pub fn delete_inactive_approval_team_version(c: Client, input: DeleteInactiveApp
 }
 
 /// Returns details for an approval team.
-pub fn get_approval_team(c: Client, input: GetApprovalTeamRequest) -> Result[GetApprovalTeamResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_approval_team(c: Client, input: GetApprovalTeamRequest) -> Result[GetApprovalTeamResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetApprovalTeam")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1471,7 +1471,7 @@ pub fn get_approval_team(c: Client, input: GetApprovalTeamRequest) -> Result[Get
 }
 
 /// Returns details for an identity source.
-pub fn get_identity_source(c: Client, input: GetIdentitySourceRequest) -> Result[GetIdentitySourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_identity_source(c: Client, input: GetIdentitySourceRequest) -> Result[GetIdentitySourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetIdentitySource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1488,7 +1488,7 @@ pub fn get_identity_source(c: Client, input: GetIdentitySourceRequest) -> Result
 }
 
 /// Returns details for the version of a policy.
-pub fn get_policy_version(c: Client, input: GetPolicyVersionRequest) -> Result[GetPolicyVersionResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_policy_version(c: Client, input: GetPolicyVersionRequest) -> Result[GetPolicyVersionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPolicyVersion")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1505,7 +1505,7 @@ pub fn get_policy_version(c: Client, input: GetPolicyVersionRequest) -> Result[G
 }
 
 /// Returns details about a policy for a resource.
-pub fn get_resource_policy(c: Client, input: GetResourcePolicyRequest) -> Result[GetResourcePolicyResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resource_policy(c: Client, input: GetResourcePolicyRequest) -> Result[GetResourcePolicyResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResourcePolicy")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1525,7 +1525,7 @@ pub fn get_resource_policy(c: Client, input: GetResourcePolicyRequest) -> Result
 }
 
 /// Returns details for an approval session.
-pub fn get_session(c: Client, input: GetSessionRequest) -> Result[GetSessionResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_session(c: Client, input: GetSessionRequest) -> Result[GetSessionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetSession")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1542,7 +1542,7 @@ pub fn get_session(c: Client, input: GetSessionRequest) -> Result[GetSessionResp
 }
 
 /// Returns a list of approval teams.
-pub fn list_approval_teams(c: Client, input: ListApprovalTeamsRequest) -> Result[ListApprovalTeamsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_approval_teams(c: Client, input: ListApprovalTeamsRequest) -> Result[ListApprovalTeamsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListApprovalTeams")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1567,7 +1567,7 @@ pub fn list_approval_teams(c: Client, input: ListApprovalTeamsRequest) -> Result
 }
 
 /// Every page of `list_approval_teams`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_approval_teams_pages(c: Client, input: ListApprovalTeamsRequest, max_pages: usize) -> Result[List[ListApprovalTeamsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_approval_teams_pages(c: Client, input: ListApprovalTeamsRequest, max_pages: usize) -> Result[List[ListApprovalTeamsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListApprovalTeamsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1590,7 +1590,7 @@ pub fn list_approval_teams_pages(c: Client, input: ListApprovalTeamsRequest, max
 }
 
 /// Returns a list of identity sources.
-pub fn list_identity_sources(c: Client, input: ListIdentitySourcesRequest) -> Result[ListIdentitySourcesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_identity_sources(c: Client, input: ListIdentitySourcesRequest) -> Result[ListIdentitySourcesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListIdentitySources")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1615,7 +1615,7 @@ pub fn list_identity_sources(c: Client, input: ListIdentitySourcesRequest) -> Re
 }
 
 /// Every page of `list_identity_sources`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_identity_sources_pages(c: Client, input: ListIdentitySourcesRequest, max_pages: usize) -> Result[List[ListIdentitySourcesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_identity_sources_pages(c: Client, input: ListIdentitySourcesRequest, max_pages: usize) -> Result[List[ListIdentitySourcesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListIdentitySourcesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1638,7 +1638,7 @@ pub fn list_identity_sources_pages(c: Client, input: ListIdentitySourcesRequest,
 }
 
 /// Returns a list of policies.
-pub fn list_policies(c: Client, input: ListPoliciesRequest) -> Result[ListPoliciesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_policies(c: Client, input: ListPoliciesRequest) -> Result[ListPoliciesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPolicies")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1663,7 +1663,7 @@ pub fn list_policies(c: Client, input: ListPoliciesRequest) -> Result[ListPolici
 }
 
 /// Every page of `list_policies`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_policies_pages(c: Client, input: ListPoliciesRequest, max_pages: usize) -> Result[List[ListPoliciesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_policies_pages(c: Client, input: ListPoliciesRequest, max_pages: usize) -> Result[List[ListPoliciesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPoliciesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1686,7 +1686,7 @@ pub fn list_policies_pages(c: Client, input: ListPoliciesRequest, max_pages: usi
 }
 
 /// Returns a list of the versions for policies.
-pub fn list_policy_versions(c: Client, input: ListPolicyVersionsRequest) -> Result[ListPolicyVersionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_policy_versions(c: Client, input: ListPolicyVersionsRequest) -> Result[ListPolicyVersionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPolicyVersions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1713,7 +1713,7 @@ pub fn list_policy_versions(c: Client, input: ListPolicyVersionsRequest) -> Resu
 }
 
 /// Every page of `list_policy_versions`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_policy_versions_pages(c: Client, input: ListPolicyVersionsRequest, max_pages: usize) -> Result[List[ListPolicyVersionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_policy_versions_pages(c: Client, input: ListPolicyVersionsRequest, max_pages: usize) -> Result[List[ListPolicyVersionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPolicyVersionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1736,7 +1736,7 @@ pub fn list_policy_versions_pages(c: Client, input: ListPolicyVersionsRequest, m
 }
 
 /// Returns a list of policies for a resource.
-pub fn list_resource_policies(c: Client, input: ListResourcePoliciesRequest) -> Result[ListResourcePoliciesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_resource_policies(c: Client, input: ListResourcePoliciesRequest) -> Result[ListResourcePoliciesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListResourcePolicies")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1763,7 +1763,7 @@ pub fn list_resource_policies(c: Client, input: ListResourcePoliciesRequest) -> 
 }
 
 /// Every page of `list_resource_policies`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_resource_policies_pages(c: Client, input: ListResourcePoliciesRequest, max_pages: usize) -> Result[List[ListResourcePoliciesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_resource_policies_pages(c: Client, input: ListResourcePoliciesRequest, max_pages: usize) -> Result[List[ListResourcePoliciesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListResourcePoliciesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1786,7 +1786,7 @@ pub fn list_resource_policies_pages(c: Client, input: ListResourcePoliciesReques
 }
 
 /// Returns a list of approval sessions.
-pub fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSessions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1809,7 +1809,7 @@ pub fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessio
 }
 
 /// Every page of `list_sessions`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usize) -> Result[List[ListSessionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usize) -> Result[List[ListSessionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSessionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1832,7 +1832,7 @@ pub fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usi
 }
 
 /// Returns a list of the tags for a resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1849,7 +1849,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Starts the deletion process for an active approval team.
-pub fn start_active_approval_team_deletion(c: Client, input: StartActiveApprovalTeamDeletionRequest) -> Result[StartActiveApprovalTeamDeletionResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_active_approval_team_deletion(c: Client, input: StartActiveApprovalTeamDeletionRequest) -> Result[StartActiveApprovalTeamDeletionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartActiveApprovalTeamDeletion")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1871,7 +1871,7 @@ pub fn start_active_approval_team_deletion(c: Client, input: StartActiveApproval
 }
 
 /// Starts a baseline session for specified approvers on an ACTIVE approval team.
-pub fn start_approval_team_baseline(c: Client, input: StartApprovalTeamBaselineRequest) -> Result[StartApprovalTeamBaselineResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_approval_team_baseline(c: Client, input: StartApprovalTeamBaselineRequest) -> Result[StartApprovalTeamBaselineResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartApprovalTeamBaseline")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1893,7 +1893,7 @@ pub fn start_approval_team_baseline(c: Client, input: StartApprovalTeamBaselineR
 }
 
 /// Creates or updates a resource tag.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1910,7 +1910,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes a resource tag.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1927,7 +1927,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates an approval team.
-pub fn update_approval_team(c: Client, input: UpdateApprovalTeamRequest) -> Result[UpdateApprovalTeamResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_approval_team(c: Client, input: UpdateApprovalTeamRequest) -> Result[UpdateApprovalTeamResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateApprovalTeam")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1947,4 +1947,4 @@ pub fn update_approval_team(c: Client, input: UpdateApprovalTeamRequest) -> Resu
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://mpa-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mpa.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://mpa-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://mpa.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

@@ -15,79 +15,79 @@ import aws.client as runtime
 import aws.partitions
 
 /// A SSO OIDC client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("SSO OIDC"), String.from("sso-oauth"), client.RestJson1, String.from("2019-06-10"), rules, String.from("AWSSSOOIDCService"), false)))
 }
 
-pub type CreateTokenRequest = { client_id: String, client_secret: String, grant_type: String, device_code: Option[String], code: Option[String], refresh_token: Option[String], scope: Option[List[String]], redirect_uri: Option[String], code_verifier: Option[String] }
+type CreateTokenRequest = { client_id: String, client_secret: String, grant_type: String, device_code: Option[String], code: Option[String], refresh_token: Option[String], scope: Option[List[String]], redirect_uri: Option[String], code_verifier: Option[String] }
 
-pub type CreateTokenResponse = { access_token: Option[String], token_type: Option[String], expires_in: i32, refresh_token: Option[String], id_token: Option[String] }
+type CreateTokenResponse = { access_token: Option[String], token_type: Option[String], expires_in: i32, refresh_token: Option[String], id_token: Option[String] }
 
-pub type CreateTokenWithIAMRequest = { client_id: String, grant_type: String, code: Option[String], refresh_token: Option[String], assertion: Option[String], scope: Option[List[String]], redirect_uri: Option[String], subject_token: Option[String], subject_token_type: Option[String], requested_token_type: Option[String], code_verifier: Option[String] }
+type CreateTokenWithIAMRequest = { client_id: String, grant_type: String, code: Option[String], refresh_token: Option[String], assertion: Option[String], scope: Option[List[String]], redirect_uri: Option[String], subject_token: Option[String], subject_token_type: Option[String], requested_token_type: Option[String], code_verifier: Option[String] }
 
 /// This structure contains Amazon Web Services-specific parameter extensions and the identity context.
-pub type AwsAdditionalDetails = { identity_context: Option[String] }
+type AwsAdditionalDetails = { identity_context: Option[String] }
 
-pub type CreateTokenWithIAMResponse = { access_token: Option[String], token_type: Option[String], expires_in: i32, refresh_token: Option[String], id_token: Option[String], issued_token_type: Option[String], scope: Option[List[String]], aws_additional_details: Option[AwsAdditionalDetails] }
+type CreateTokenWithIAMResponse = { access_token: Option[String], token_type: Option[String], expires_in: i32, refresh_token: Option[String], id_token: Option[String], issued_token_type: Option[String], scope: Option[List[String]], aws_additional_details: Option[AwsAdditionalDetails] }
 
-pub type RegisterClientRequest = { client_name: String, client_type: String, scopes: Option[List[String]], redirect_uris: Option[List[String]], grant_types: Option[List[String]], issuer_url: Option[String], entitled_application_arn: Option[String] }
+type RegisterClientRequest = { client_name: String, client_type: String, scopes: Option[List[String]], redirect_uris: Option[List[String]], grant_types: Option[List[String]], issuer_url: Option[String], entitled_application_arn: Option[String] }
 
-pub type RegisterClientResponse = { client_id: Option[String], client_secret: Option[String], client_id_issued_at: i64, client_secret_expires_at: i64, authorization_endpoint: Option[String], token_endpoint: Option[String] }
+type RegisterClientResponse = { client_id: Option[String], client_secret: Option[String], client_id_issued_at: i64, client_secret_expires_at: i64, authorization_endpoint: Option[String], token_endpoint: Option[String] }
 
-pub type StartDeviceAuthorizationRequest = { client_id: String, client_secret: String, start_url: String }
+type StartDeviceAuthorizationRequest = { client_id: String, client_secret: String, start_url: String }
 
-pub type StartDeviceAuthorizationResponse = { device_code: Option[String], user_code: Option[String], verification_uri: Option[String], verification_uri_complete: Option[String], expires_in: i32, interval: i32 }
+type StartDeviceAuthorizationResponse = { device_code: Option[String], user_code: Option[String], verification_uri: Option[String], verification_uri_complete: Option[String], expires_in: i32, interval: i32 }
 
 /// A CreateTokenRequest with its required members, the others unset.
-pub fn new_create_token_request(client_id: String, client_secret: String, grant_type: String) -> CreateTokenRequest { CreateTokenRequest(client_id, client_secret, grant_type, None, None, None, None, None, None) }
+fn new_create_token_request(client_id: String, client_secret: String, grant_type: String) -> CreateTokenRequest { CreateTokenRequest(client_id, client_secret, grant_type, None, None, None, None, None, None) }
 
-fn zero_CreateTokenRequest() -> CreateTokenRequest { CreateTokenRequest(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None) }
+private fn zero_CreateTokenRequest() -> CreateTokenRequest { CreateTokenRequest(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None) }
 
 /// A CreateTokenResponse with its required members, the others unset.
-pub fn new_create_token_response() -> CreateTokenResponse { CreateTokenResponse(None, None, 0, None, None) }
+fn new_create_token_response() -> CreateTokenResponse { CreateTokenResponse(None, None, 0, None, None) }
 
-fn zero_CreateTokenResponse() -> CreateTokenResponse { CreateTokenResponse(None, None, 0, None, None) }
+private fn zero_CreateTokenResponse() -> CreateTokenResponse { CreateTokenResponse(None, None, 0, None, None) }
 
 /// A CreateTokenWithIAMRequest with its required members, the others unset.
-pub fn new_create_token_with_iam_request(client_id: String, grant_type: String) -> CreateTokenWithIAMRequest { CreateTokenWithIAMRequest(client_id, grant_type, None, None, None, None, None, None, None, None, None) }
+fn new_create_token_with_iam_request(client_id: String, grant_type: String) -> CreateTokenWithIAMRequest { CreateTokenWithIAMRequest(client_id, grant_type, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateTokenWithIAMRequest() -> CreateTokenWithIAMRequest { CreateTokenWithIAMRequest(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateTokenWithIAMRequest() -> CreateTokenWithIAMRequest { CreateTokenWithIAMRequest(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None) }
 
 /// A AwsAdditionalDetails with its required members, the others unset.
-pub fn new_aws_additional_details() -> AwsAdditionalDetails { AwsAdditionalDetails(None) }
+fn new_aws_additional_details() -> AwsAdditionalDetails { AwsAdditionalDetails(None) }
 
-fn zero_AwsAdditionalDetails() -> AwsAdditionalDetails { AwsAdditionalDetails(None) }
+private fn zero_AwsAdditionalDetails() -> AwsAdditionalDetails { AwsAdditionalDetails(None) }
 
 /// A CreateTokenWithIAMResponse with its required members, the others unset.
-pub fn new_create_token_with_iam_response() -> CreateTokenWithIAMResponse { CreateTokenWithIAMResponse(None, None, 0, None, None, None, None, None) }
+fn new_create_token_with_iam_response() -> CreateTokenWithIAMResponse { CreateTokenWithIAMResponse(None, None, 0, None, None, None, None, None) }
 
-fn zero_CreateTokenWithIAMResponse() -> CreateTokenWithIAMResponse { CreateTokenWithIAMResponse(None, None, 0, None, None, None, None, None) }
+private fn zero_CreateTokenWithIAMResponse() -> CreateTokenWithIAMResponse { CreateTokenWithIAMResponse(None, None, 0, None, None, None, None, None) }
 
 /// A RegisterClientRequest with its required members, the others unset.
-pub fn new_register_client_request(client_name: String, client_type: String) -> RegisterClientRequest { RegisterClientRequest(client_name, client_type, None, None, None, None, None) }
+fn new_register_client_request(client_name: String, client_type: String) -> RegisterClientRequest { RegisterClientRequest(client_name, client_type, None, None, None, None, None) }
 
-fn zero_RegisterClientRequest() -> RegisterClientRequest { RegisterClientRequest(String.from(""), String.from(""), None, None, None, None, None) }
+private fn zero_RegisterClientRequest() -> RegisterClientRequest { RegisterClientRequest(String.from(""), String.from(""), None, None, None, None, None) }
 
 /// A RegisterClientResponse with its required members, the others unset.
-pub fn new_register_client_response() -> RegisterClientResponse { RegisterClientResponse(None, None, 0, 0, None, None) }
+fn new_register_client_response() -> RegisterClientResponse { RegisterClientResponse(None, None, 0, 0, None, None) }
 
-fn zero_RegisterClientResponse() -> RegisterClientResponse { RegisterClientResponse(None, None, 0, 0, None, None) }
+private fn zero_RegisterClientResponse() -> RegisterClientResponse { RegisterClientResponse(None, None, 0, 0, None, None) }
 
 /// A StartDeviceAuthorizationRequest with its required members, the others unset.
-pub fn new_start_device_authorization_request(client_id: String, client_secret: String, start_url: String) -> StartDeviceAuthorizationRequest { StartDeviceAuthorizationRequest(client_id, client_secret, start_url) }
+fn new_start_device_authorization_request(client_id: String, client_secret: String, start_url: String) -> StartDeviceAuthorizationRequest { StartDeviceAuthorizationRequest(client_id, client_secret, start_url) }
 
-fn zero_StartDeviceAuthorizationRequest() -> StartDeviceAuthorizationRequest { StartDeviceAuthorizationRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_StartDeviceAuthorizationRequest() -> StartDeviceAuthorizationRequest { StartDeviceAuthorizationRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A StartDeviceAuthorizationResponse with its required members, the others unset.
-pub fn new_start_device_authorization_response() -> StartDeviceAuthorizationResponse { StartDeviceAuthorizationResponse(None, None, None, None, 0, 0) }
+fn new_start_device_authorization_response() -> StartDeviceAuthorizationResponse { StartDeviceAuthorizationResponse(None, None, None, None, 0, 0) }
 
-fn zero_StartDeviceAuthorizationResponse() -> StartDeviceAuthorizationResponse { StartDeviceAuthorizationResponse(None, None, None, None, 0, 0) }
+private fn zero_StartDeviceAuthorizationResponse() -> StartDeviceAuthorizationResponse { StartDeviceAuthorizationResponse(None, None, None, None, 0, 0) }
 
-fn js_CScopes(inout w: json.Writer, v: List[String]) {
+private fn js_CScopes(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -95,7 +95,7 @@ fn js_CScopes(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CScopes(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CScopes(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -104,7 +104,7 @@ fn jd_CScopes(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CreateTokenRequest(inout w: json.Writer, v: CreateTokenRequest) {
+private fn js_CreateTokenRequest(inout w: json.Writer, v: CreateTokenRequest) {
     w.begin_object()
     w.key(sys.lit("clientId"))
     w.string(v.client_id.bytes())
@@ -157,7 +157,7 @@ fn js_CreateTokenRequest(inout w: json.Writer, v: CreateTokenRequest) {
     w.end_object()
 }
 
-fn jd_CreateTokenResponse(d: json.Doc, id: u32) -> CreateTokenResponse {
+private fn jd_CreateTokenResponse(d: json.Doc, id: u32) -> CreateTokenResponse {
     CreateTokenResponse(
         match codec.member(d, id, "accessToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "tokenType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -167,7 +167,7 @@ fn jd_CreateTokenResponse(d: json.Doc, id: u32) -> CreateTokenResponse {
     )
 }
 
-fn js_CreateTokenWithIAMRequest(inout w: json.Writer, v: CreateTokenWithIAMRequest) {
+private fn js_CreateTokenWithIAMRequest(inout w: json.Writer, v: CreateTokenWithIAMRequest) {
     w.begin_object()
     w.key(sys.lit("clientId"))
     w.string(v.client_id.bytes())
@@ -239,13 +239,13 @@ fn js_CreateTokenWithIAMRequest(inout w: json.Writer, v: CreateTokenWithIAMReque
     w.end_object()
 }
 
-fn jd_AwsAdditionalDetails(d: json.Doc, id: u32) -> AwsAdditionalDetails {
+private fn jd_AwsAdditionalDetails(d: json.Doc, id: u32) -> AwsAdditionalDetails {
     AwsAdditionalDetails(
         match codec.member(d, id, "identityContext") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CreateTokenWithIAMResponse(d: json.Doc, id: u32) -> CreateTokenWithIAMResponse {
+private fn jd_CreateTokenWithIAMResponse(d: json.Doc, id: u32) -> CreateTokenWithIAMResponse {
     CreateTokenWithIAMResponse(
         match codec.member(d, id, "accessToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "tokenType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -258,7 +258,7 @@ fn jd_CreateTokenWithIAMResponse(d: json.Doc, id: u32) -> CreateTokenWithIAMResp
     )
 }
 
-fn js_CRedirectUris(inout w: json.Writer, v: List[String]) {
+private fn js_CRedirectUris(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -266,7 +266,7 @@ fn js_CRedirectUris(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CGrantTypes(inout w: json.Writer, v: List[String]) {
+private fn js_CGrantTypes(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -274,7 +274,7 @@ fn js_CGrantTypes(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_RegisterClientRequest(inout w: json.Writer, v: RegisterClientRequest) {
+private fn js_RegisterClientRequest(inout w: json.Writer, v: RegisterClientRequest) {
     w.begin_object()
     w.key(sys.lit("clientName"))
     w.string(v.client_name.bytes())
@@ -318,7 +318,7 @@ fn js_RegisterClientRequest(inout w: json.Writer, v: RegisterClientRequest) {
     w.end_object()
 }
 
-fn jd_RegisterClientResponse(d: json.Doc, id: u32) -> RegisterClientResponse {
+private fn jd_RegisterClientResponse(d: json.Doc, id: u32) -> RegisterClientResponse {
     RegisterClientResponse(
         match codec.member(d, id, "clientId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "clientSecret") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -329,7 +329,7 @@ fn jd_RegisterClientResponse(d: json.Doc, id: u32) -> RegisterClientResponse {
     )
 }
 
-fn js_StartDeviceAuthorizationRequest(inout w: json.Writer, v: StartDeviceAuthorizationRequest) {
+private fn js_StartDeviceAuthorizationRequest(inout w: json.Writer, v: StartDeviceAuthorizationRequest) {
     w.begin_object()
     w.key(sys.lit("clientId"))
     w.string(v.client_id.bytes())
@@ -340,7 +340,7 @@ fn js_StartDeviceAuthorizationRequest(inout w: json.Writer, v: StartDeviceAuthor
     w.end_object()
 }
 
-fn jd_StartDeviceAuthorizationResponse(d: json.Doc, id: u32) -> StartDeviceAuthorizationResponse {
+private fn jd_StartDeviceAuthorizationResponse(d: json.Doc, id: u32) -> StartDeviceAuthorizationResponse {
     StartDeviceAuthorizationResponse(
         match codec.member(d, id, "deviceCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "userCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -352,7 +352,7 @@ fn jd_StartDeviceAuthorizationResponse(d: json.Doc, id: u32) -> StartDeviceAutho
 }
 
 /// Creates and returns access and refresh tokens for clients that are authenticated using client secrets.
-pub fn create_token(c: Client, input: CreateTokenRequest) -> Result[CreateTokenResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_token(c: Client, input: CreateTokenRequest) -> Result[CreateTokenResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateToken")
     req.proof = client.NoProof
     req.method = String.from("POST")
@@ -373,7 +373,7 @@ pub fn create_token(c: Client, input: CreateTokenRequest) -> Result[CreateTokenR
 }
 
 /// Creates and returns access and refresh tokens for authorized client applications that are authenticated using any IAM entity, such as a service role or user.
-pub fn create_token_with_iam(c: Client, input: CreateTokenWithIAMRequest) -> Result[CreateTokenWithIAMResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_token_with_iam(c: Client, input: CreateTokenWithIAMRequest) -> Result[CreateTokenWithIAMResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateTokenWithIAM")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -394,7 +394,7 @@ pub fn create_token_with_iam(c: Client, input: CreateTokenWithIAMRequest) -> Res
 }
 
 /// Registers a public client with IAM Identity Center.
-pub fn register_client(c: Client, input: RegisterClientRequest) -> Result[RegisterClientResponse, client.Error] uses net, io, clock, threads, fs {
+fn register_client(c: Client, input: RegisterClientRequest) -> Result[RegisterClientResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RegisterClient")
     req.proof = client.NoProof
     req.method = String.from("POST")
@@ -415,7 +415,7 @@ pub fn register_client(c: Client, input: RegisterClientRequest) -> Result[Regist
 }
 
 /// Initiates device authorization by requesting a pair of verification codes from the authorization service.
-pub fn start_device_authorization(c: Client, input: StartDeviceAuthorizationRequest) -> Result[StartDeviceAuthorizationResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_device_authorization(c: Client, input: StartDeviceAuthorizationRequest) -> Result[StartDeviceAuthorizationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartDeviceAuthorization")
     req.proof = client.NoProof
     req.method = String.from("POST")
@@ -435,4 +435,4 @@ pub fn start_device_authorization(c: Client, input: StartDeviceAuthorizationRequ
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://oidc-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://oidc.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://oidc-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://oidc.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://oidc.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://oidc-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://oidc.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://oidc-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://oidc.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://oidc.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

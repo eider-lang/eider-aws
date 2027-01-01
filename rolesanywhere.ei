@@ -15,369 +15,369 @@ import aws.client as runtime
 import aws.partitions
 
 /// A RolesAnywhere client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("RolesAnywhere"), String.from("rolesanywhere"), client.RestJson1, String.from("2018-05-10"), rules, String.from("RolesAnywhere"), false)))
 }
 
 /// A label that consists of a key and value you define.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
 /// The trusted identity propagation (TIP) settings of a profile.
-pub type TipConfiguration = { status: String, subject_type: Option[String], subject_source: Option[String] }
+type TipConfiguration = { status: String, subject_type: Option[String], subject_source: Option[String] }
 
-pub type CreateProfileRequest = { name: String, require_instance_properties: Option[bool], session_policy: Option[String], role_arns: List[String], managed_policy_arns: Option[List[String]], duration_seconds: Option[i32], enabled: Option[bool], tags: Option[List[Tag]], accept_role_session_name: Option[bool], alias_name: Option[String], tip_configuration: Option[TipConfiguration] }
+type CreateProfileRequest = { name: String, require_instance_properties: Option[bool], session_policy: Option[String], role_arns: List[String], managed_policy_arns: Option[List[String]], duration_seconds: Option[i32], enabled: Option[bool], tags: Option[List[Tag]], accept_role_session_name: Option[bool], alias_name: Option[String], tip_configuration: Option[TipConfiguration] }
 
 /// A single mapping entry for each supported specifier or sub-field.
-pub type MappingRule = { specifier: String }
+type MappingRule = { specifier: String }
 
 /// A mapping applied to the authenticating end-entity certificate.
-pub type AttributeMapping = { certificate_field: Option[String], mapping_rules: Option[List[MappingRule]] }
+type AttributeMapping = { certificate_field: Option[String], mapping_rules: Option[List[MappingRule]] }
 
 /// The state of the profile after a read or write operation.
-pub type ProfileDetail = { profile_id: Option[String], profile_arn: Option[String], name: Option[String], require_instance_properties: Option[bool], enabled: Option[bool], created_by: Option[String], session_policy: Option[String], role_arns: Option[List[String]], managed_policy_arns: Option[List[String]], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], duration_seconds: Option[i32], accept_role_session_name: Option[bool], attribute_mappings: Option[List[AttributeMapping]], alias_name: Option[String], alias_arn: Option[String], tip_configuration: Option[TipConfiguration], previous_alias_name: Option[String] }
+type ProfileDetail = { profile_id: Option[String], profile_arn: Option[String], name: Option[String], require_instance_properties: Option[bool], enabled: Option[bool], created_by: Option[String], session_policy: Option[String], role_arns: Option[List[String]], managed_policy_arns: Option[List[String]], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], duration_seconds: Option[i32], accept_role_session_name: Option[bool], attribute_mappings: Option[List[AttributeMapping]], alias_name: Option[String], alias_arn: Option[String], tip_configuration: Option[TipConfiguration], previous_alias_name: Option[String] }
 
-pub type ProfileDetailResponse = { profile: Option[ProfileDetail] }
+type ProfileDetailResponse = { profile: Option[ProfileDetail] }
 
 /// The data field of the trust anchor depending on its type.
-pub type SourceData = | SourceData_x509CertificateData(v: String) | SourceData_acmPcaArn(v: String) | SourceData_Unknown(name: String)
+type SourceData = | SourceData_x509CertificateData(v: String) | SourceData_acmPcaArn(v: String) | SourceData_Unknown(name: String)
 
 /// The trust anchor type and its related certificate data.
-pub type Source = { source_type: Option[String], source_data: Option[SourceData] }
+type Source = { source_type: Option[String], source_data: Option[SourceData] }
 
 /// Customizable notification settings that will be applied to notification events.
-pub type NotificationSetting = { enabled: bool, event: String, threshold: Option[i32], channel: Option[String] }
+type NotificationSetting = { enabled: bool, event: String, threshold: Option[i32], channel: Option[String] }
 
-pub type CreateTrustAnchorRequest = { name: String, source: Source, enabled: Option[bool], crl_dp_revocation_enabled: Option[bool], tags: Option[List[Tag]], notification_settings: Option[List[NotificationSetting]], alias_name: Option[String] }
+type CreateTrustAnchorRequest = { name: String, source: Source, enabled: Option[bool], crl_dp_revocation_enabled: Option[bool], tags: Option[List[Tag]], notification_settings: Option[List[NotificationSetting]], alias_name: Option[String] }
 
 /// The state of a notification setting.
-pub type NotificationSettingDetail = { enabled: bool, event: String, threshold: Option[i32], channel: Option[String], configured_by: Option[String] }
+type NotificationSettingDetail = { enabled: bool, event: String, threshold: Option[i32], channel: Option[String], configured_by: Option[String] }
 
 /// The state of the trust anchor after a read or write operation.
-pub type TrustAnchorDetail = { trust_anchor_id: Option[String], trust_anchor_arn: Option[String], name: Option[String], source: Option[Source], enabled: Option[bool], crl_dp_revocation_enabled: Option[bool], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], notification_settings: Option[List[NotificationSettingDetail]], alias_name: Option[String], alias_arn: Option[String], previous_alias_name: Option[String] }
+type TrustAnchorDetail = { trust_anchor_id: Option[String], trust_anchor_arn: Option[String], name: Option[String], source: Option[Source], enabled: Option[bool], crl_dp_revocation_enabled: Option[bool], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], notification_settings: Option[List[NotificationSettingDetail]], alias_name: Option[String], alias_arn: Option[String], previous_alias_name: Option[String] }
 
-pub type TrustAnchorDetailResponse = { trust_anchor: TrustAnchorDetail }
+type TrustAnchorDetailResponse = { trust_anchor: TrustAnchorDetail }
 
-pub type DeleteAttributeMappingRequest = { profile_id: String, certificate_field: String, specifiers: Option[List[String]] }
+type DeleteAttributeMappingRequest = { profile_id: String, certificate_field: String, specifiers: Option[List[String]] }
 
-pub type DeleteAttributeMappingResponse = { profile: ProfileDetail }
+type DeleteAttributeMappingResponse = { profile: ProfileDetail }
 
-pub type ScalarCrlRequest = { crl_id: String }
+type ScalarCrlRequest = { crl_id: String }
 
 /// The state of the certificate revocation list (CRL) after a read or write operation.
-pub type CrlDetail = { crl_id: Option[String], crl_arn: Option[String], name: Option[String], enabled: Option[bool], crl_data: Option[List[u8]], trust_anchor_arn: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], alias_name: Option[String], alias_arn: Option[String], previous_alias_name: Option[String] }
+type CrlDetail = { crl_id: Option[String], crl_arn: Option[String], name: Option[String], enabled: Option[bool], crl_data: Option[List[u8]], trust_anchor_arn: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], alias_name: Option[String], alias_arn: Option[String], previous_alias_name: Option[String] }
 
-pub type CrlDetailResponse = { crl: CrlDetail }
+type CrlDetailResponse = { crl: CrlDetail }
 
-pub type ScalarProfileRequest = { profile_id: String }
+type ScalarProfileRequest = { profile_id: String }
 
-pub type ScalarTrustAnchorRequest = { trust_anchor_id: String }
+type ScalarTrustAnchorRequest = { trust_anchor_id: String }
 
-pub type ScalarSubjectRequest = { subject_id: String }
+type ScalarSubjectRequest = { subject_id: String }
 
 /// A record of a presented X509 credential from a temporary credential request.
-pub type CredentialSummary = { seen_at: Option[time.Timestamp], serial_number: Option[String], issuer: Option[String], enabled: Option[bool], x509_certificate_data: Option[String], failed: Option[bool] }
+type CredentialSummary = { seen_at: Option[time.Timestamp], serial_number: Option[String], issuer: Option[String], enabled: Option[bool], x509_certificate_data: Option[String], failed: Option[bool] }
 
 /// A key-value pair you set that identifies a property of the authenticating instance.
-pub type InstanceProperty = { seen_at: Option[time.Timestamp], properties: Option[Map[String, String]], failed: Option[bool] }
+type InstanceProperty = { seen_at: Option[time.Timestamp], properties: Option[Map[String, String]], failed: Option[bool] }
 
 /// The state of the subject after a read or write operation.
-pub type SubjectDetail = { subject_arn: Option[String], subject_id: Option[String], enabled: Option[bool], x509_subject: Option[String], last_seen_at: Option[time.Timestamp], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], credentials: Option[List[CredentialSummary]], instance_properties: Option[List[InstanceProperty]] }
+type SubjectDetail = { subject_arn: Option[String], subject_id: Option[String], enabled: Option[bool], x509_subject: Option[String], last_seen_at: Option[time.Timestamp], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], credentials: Option[List[CredentialSummary]], instance_properties: Option[List[InstanceProperty]] }
 
-pub type SubjectDetailResponse = { subject: Option[SubjectDetail] }
+type SubjectDetailResponse = { subject: Option[SubjectDetail] }
 
-pub type ImportCrlRequest = { name: String, crl_data: List[u8], enabled: Option[bool], tags: Option[List[Tag]], trust_anchor_arn: String, alias_name: Option[String] }
+type ImportCrlRequest = { name: String, crl_data: List[u8], enabled: Option[bool], tags: Option[List[Tag]], trust_anchor_arn: String, alias_name: Option[String] }
 
-pub type ListRequest = { next_token: Option[String], page_size: Option[i32] }
+type ListRequest = { next_token: Option[String], page_size: Option[i32] }
 
-pub type ListCrlsResponse = { next_token: Option[String], crls: Option[List[CrlDetail]] }
+type ListCrlsResponse = { next_token: Option[String], crls: Option[List[CrlDetail]] }
 
-pub type ListProfilesResponse = { next_token: Option[String], profiles: Option[List[ProfileDetail]] }
+type ListProfilesResponse = { next_token: Option[String], profiles: Option[List[ProfileDetail]] }
 
 /// A summary representation of subjects.
-pub type SubjectSummary = { subject_arn: Option[String], subject_id: Option[String], enabled: Option[bool], x509_subject: Option[String], last_seen_at: Option[time.Timestamp], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp] }
+type SubjectSummary = { subject_arn: Option[String], subject_id: Option[String], enabled: Option[bool], x509_subject: Option[String], last_seen_at: Option[time.Timestamp], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp] }
 
-pub type ListSubjectsResponse = { subjects: Option[List[SubjectSummary]], next_token: Option[String] }
+type ListSubjectsResponse = { subjects: Option[List[SubjectSummary]], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
+type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
 
-pub type ListTrustAnchorsResponse = { next_token: Option[String], trust_anchors: Option[List[TrustAnchorDetail]] }
+type ListTrustAnchorsResponse = { next_token: Option[String], trust_anchors: Option[List[TrustAnchorDetail]] }
 
-pub type PutAttributeMappingRequest = { profile_id: String, certificate_field: String, mapping_rules: List[MappingRule] }
+type PutAttributeMappingRequest = { profile_id: String, certificate_field: String, mapping_rules: List[MappingRule] }
 
-pub type PutAttributeMappingResponse = { profile: ProfileDetail }
+type PutAttributeMappingResponse = { profile: ProfileDetail }
 
-pub type PutNotificationSettingsRequest = { trust_anchor_id: String, notification_settings: List[NotificationSetting] }
+type PutNotificationSettingsRequest = { trust_anchor_id: String, notification_settings: List[NotificationSetting] }
 
-pub type PutNotificationSettingsResponse = { trust_anchor: TrustAnchorDetail }
+type PutNotificationSettingsResponse = { trust_anchor: TrustAnchorDetail }
 
 /// A notification setting key to reset.
-pub type NotificationSettingKey = { event: String, channel: Option[String] }
+type NotificationSettingKey = { event: String, channel: Option[String] }
 
-pub type ResetNotificationSettingsRequest = { trust_anchor_id: String, notification_setting_keys: List[NotificationSettingKey] }
+type ResetNotificationSettingsRequest = { trust_anchor_id: String, notification_setting_keys: List[NotificationSettingKey] }
 
-pub type ResetNotificationSettingsResponse = { trust_anchor: TrustAnchorDetail }
+type ResetNotificationSettingsResponse = { trust_anchor: TrustAnchorDetail }
 
-pub type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
+type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateCrlRequest = { crl_id: String, name: Option[String], crl_data: Option[List[u8]], alias_name: Option[String] }
+type UpdateCrlRequest = { crl_id: String, name: Option[String], crl_data: Option[List[u8]], alias_name: Option[String] }
 
-pub type UpdateProfileRequest = { profile_id: String, name: Option[String], session_policy: Option[String], role_arns: Option[List[String]], managed_policy_arns: Option[List[String]], duration_seconds: Option[i32], accept_role_session_name: Option[bool], alias_name: Option[String], tip_configuration: Option[TipConfiguration] }
+type UpdateProfileRequest = { profile_id: String, name: Option[String], session_policy: Option[String], role_arns: Option[List[String]], managed_policy_arns: Option[List[String]], duration_seconds: Option[i32], accept_role_session_name: Option[bool], alias_name: Option[String], tip_configuration: Option[TipConfiguration] }
 
-pub type UpdateTrustAnchorRequest = { trust_anchor_id: String, name: Option[String], source: Option[Source], crl_dp_revocation_enabled: Option[bool], alias_name: Option[String] }
+type UpdateTrustAnchorRequest = { trust_anchor_id: String, name: Option[String], source: Option[Source], crl_dp_revocation_enabled: Option[bool], alias_name: Option[String] }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A TipConfiguration with its required members, the others unset.
-pub fn new_tip_configuration(status: String) -> TipConfiguration { TipConfiguration(status, None, None) }
+fn new_tip_configuration(status: String) -> TipConfiguration { TipConfiguration(status, None, None) }
 
-fn zero_TipConfiguration() -> TipConfiguration { TipConfiguration(String.from(""), None, None) }
+private fn zero_TipConfiguration() -> TipConfiguration { TipConfiguration(String.from(""), None, None) }
 
 /// A CreateProfileRequest with its required members, the others unset.
-pub fn new_create_profile_request(name: String) -> CreateProfileRequest { CreateProfileRequest(name, None, None, List.new(), None, None, None, None, None, None, None) }
+fn new_create_profile_request(name: String) -> CreateProfileRequest { CreateProfileRequest(name, None, None, List.new(), None, None, None, None, None, None, None) }
 
-fn zero_CreateProfileRequest() -> CreateProfileRequest { CreateProfileRequest(String.from(""), None, None, List.new(), None, None, None, None, None, None, None) }
+private fn zero_CreateProfileRequest() -> CreateProfileRequest { CreateProfileRequest(String.from(""), None, None, List.new(), None, None, None, None, None, None, None) }
 
 /// A MappingRule with its required members, the others unset.
-pub fn new_mapping_rule(specifier: String) -> MappingRule { MappingRule(specifier) }
+fn new_mapping_rule(specifier: String) -> MappingRule { MappingRule(specifier) }
 
-fn zero_MappingRule() -> MappingRule { MappingRule(String.from("")) }
+private fn zero_MappingRule() -> MappingRule { MappingRule(String.from("")) }
 
 /// A AttributeMapping with its required members, the others unset.
-pub fn new_attribute_mapping() -> AttributeMapping { AttributeMapping(None, None) }
+fn new_attribute_mapping() -> AttributeMapping { AttributeMapping(None, None) }
 
-fn zero_AttributeMapping() -> AttributeMapping { AttributeMapping(None, None) }
+private fn zero_AttributeMapping() -> AttributeMapping { AttributeMapping(None, None) }
 
 /// A ProfileDetail with its required members, the others unset.
-pub fn new_profile_detail() -> ProfileDetail { ProfileDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_profile_detail() -> ProfileDetail { ProfileDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ProfileDetail() -> ProfileDetail { ProfileDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ProfileDetail() -> ProfileDetail { ProfileDetail(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ProfileDetailResponse with its required members, the others unset.
-pub fn new_profile_detail_response() -> ProfileDetailResponse { ProfileDetailResponse(None) }
+fn new_profile_detail_response() -> ProfileDetailResponse { ProfileDetailResponse(None) }
 
-fn zero_ProfileDetailResponse() -> ProfileDetailResponse { ProfileDetailResponse(None) }
+private fn zero_ProfileDetailResponse() -> ProfileDetailResponse { ProfileDetailResponse(None) }
 
 /// A Source with its required members, the others unset.
-pub fn new_source() -> Source { Source(None, None) }
+fn new_source() -> Source { Source(None, None) }
 
-fn zero_Source() -> Source { Source(None, None) }
+private fn zero_Source() -> Source { Source(None, None) }
 
 /// A NotificationSetting with its required members, the others unset.
-pub fn new_notification_setting(enabled: bool, event: String) -> NotificationSetting { NotificationSetting(enabled, event, None, None) }
+fn new_notification_setting(enabled: bool, event: String) -> NotificationSetting { NotificationSetting(enabled, event, None, None) }
 
-fn zero_NotificationSetting() -> NotificationSetting { NotificationSetting(false, String.from(""), None, None) }
+private fn zero_NotificationSetting() -> NotificationSetting { NotificationSetting(false, String.from(""), None, None) }
 
 /// A CreateTrustAnchorRequest with its required members, the others unset.
-pub fn new_create_trust_anchor_request(name: String, source: Source) -> CreateTrustAnchorRequest { CreateTrustAnchorRequest(name, source, None, None, None, None, None) }
+fn new_create_trust_anchor_request(name: String, source: Source) -> CreateTrustAnchorRequest { CreateTrustAnchorRequest(name, source, None, None, None, None, None) }
 
-fn zero_CreateTrustAnchorRequest() -> CreateTrustAnchorRequest { CreateTrustAnchorRequest(String.from(""), zero_Source(), None, None, None, None, None) }
+private fn zero_CreateTrustAnchorRequest() -> CreateTrustAnchorRequest { CreateTrustAnchorRequest(String.from(""), zero_Source(), None, None, None, None, None) }
 
 /// A NotificationSettingDetail with its required members, the others unset.
-pub fn new_notification_setting_detail(enabled: bool, event: String) -> NotificationSettingDetail { NotificationSettingDetail(enabled, event, None, None, None) }
+fn new_notification_setting_detail(enabled: bool, event: String) -> NotificationSettingDetail { NotificationSettingDetail(enabled, event, None, None, None) }
 
-fn zero_NotificationSettingDetail() -> NotificationSettingDetail { NotificationSettingDetail(false, String.from(""), None, None, None) }
+private fn zero_NotificationSettingDetail() -> NotificationSettingDetail { NotificationSettingDetail(false, String.from(""), None, None, None) }
 
 /// A TrustAnchorDetail with its required members, the others unset.
-pub fn new_trust_anchor_detail() -> TrustAnchorDetail { TrustAnchorDetail(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_trust_anchor_detail() -> TrustAnchorDetail { TrustAnchorDetail(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_TrustAnchorDetail() -> TrustAnchorDetail { TrustAnchorDetail(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_TrustAnchorDetail() -> TrustAnchorDetail { TrustAnchorDetail(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A TrustAnchorDetailResponse with its required members, the others unset.
-pub fn new_trust_anchor_detail_response(trust_anchor: TrustAnchorDetail) -> TrustAnchorDetailResponse { TrustAnchorDetailResponse(trust_anchor) }
+fn new_trust_anchor_detail_response(trust_anchor: TrustAnchorDetail) -> TrustAnchorDetailResponse { TrustAnchorDetailResponse(trust_anchor) }
 
-fn zero_TrustAnchorDetailResponse() -> TrustAnchorDetailResponse { TrustAnchorDetailResponse(zero_TrustAnchorDetail()) }
+private fn zero_TrustAnchorDetailResponse() -> TrustAnchorDetailResponse { TrustAnchorDetailResponse(zero_TrustAnchorDetail()) }
 
 /// A DeleteAttributeMappingRequest with its required members, the others unset.
-pub fn new_delete_attribute_mapping_request(profile_id: String, certificate_field: String) -> DeleteAttributeMappingRequest { DeleteAttributeMappingRequest(profile_id, certificate_field, None) }
+fn new_delete_attribute_mapping_request(profile_id: String, certificate_field: String) -> DeleteAttributeMappingRequest { DeleteAttributeMappingRequest(profile_id, certificate_field, None) }
 
-fn zero_DeleteAttributeMappingRequest() -> DeleteAttributeMappingRequest { DeleteAttributeMappingRequest(String.from(""), String.from(""), None) }
+private fn zero_DeleteAttributeMappingRequest() -> DeleteAttributeMappingRequest { DeleteAttributeMappingRequest(String.from(""), String.from(""), None) }
 
 /// A DeleteAttributeMappingResponse with its required members, the others unset.
-pub fn new_delete_attribute_mapping_response(profile: ProfileDetail) -> DeleteAttributeMappingResponse { DeleteAttributeMappingResponse(profile) }
+fn new_delete_attribute_mapping_response(profile: ProfileDetail) -> DeleteAttributeMappingResponse { DeleteAttributeMappingResponse(profile) }
 
-fn zero_DeleteAttributeMappingResponse() -> DeleteAttributeMappingResponse { DeleteAttributeMappingResponse(zero_ProfileDetail()) }
+private fn zero_DeleteAttributeMappingResponse() -> DeleteAttributeMappingResponse { DeleteAttributeMappingResponse(zero_ProfileDetail()) }
 
 /// A ScalarCrlRequest with its required members, the others unset.
-pub fn new_scalar_crl_request(crl_id: String) -> ScalarCrlRequest { ScalarCrlRequest(crl_id) }
+fn new_scalar_crl_request(crl_id: String) -> ScalarCrlRequest { ScalarCrlRequest(crl_id) }
 
-fn zero_ScalarCrlRequest() -> ScalarCrlRequest { ScalarCrlRequest(String.from("")) }
+private fn zero_ScalarCrlRequest() -> ScalarCrlRequest { ScalarCrlRequest(String.from("")) }
 
 /// A CrlDetail with its required members, the others unset.
-pub fn new_crl_detail() -> CrlDetail { CrlDetail(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_crl_detail() -> CrlDetail { CrlDetail(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CrlDetail() -> CrlDetail { CrlDetail(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CrlDetail() -> CrlDetail { CrlDetail(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CrlDetailResponse with its required members, the others unset.
-pub fn new_crl_detail_response(crl: CrlDetail) -> CrlDetailResponse { CrlDetailResponse(crl) }
+fn new_crl_detail_response(crl: CrlDetail) -> CrlDetailResponse { CrlDetailResponse(crl) }
 
-fn zero_CrlDetailResponse() -> CrlDetailResponse { CrlDetailResponse(zero_CrlDetail()) }
+private fn zero_CrlDetailResponse() -> CrlDetailResponse { CrlDetailResponse(zero_CrlDetail()) }
 
 /// A ScalarProfileRequest with its required members, the others unset.
-pub fn new_scalar_profile_request(profile_id: String) -> ScalarProfileRequest { ScalarProfileRequest(profile_id) }
+fn new_scalar_profile_request(profile_id: String) -> ScalarProfileRequest { ScalarProfileRequest(profile_id) }
 
-fn zero_ScalarProfileRequest() -> ScalarProfileRequest { ScalarProfileRequest(String.from("")) }
+private fn zero_ScalarProfileRequest() -> ScalarProfileRequest { ScalarProfileRequest(String.from("")) }
 
 /// A ScalarTrustAnchorRequest with its required members, the others unset.
-pub fn new_scalar_trust_anchor_request(trust_anchor_id: String) -> ScalarTrustAnchorRequest { ScalarTrustAnchorRequest(trust_anchor_id) }
+fn new_scalar_trust_anchor_request(trust_anchor_id: String) -> ScalarTrustAnchorRequest { ScalarTrustAnchorRequest(trust_anchor_id) }
 
-fn zero_ScalarTrustAnchorRequest() -> ScalarTrustAnchorRequest { ScalarTrustAnchorRequest(String.from("")) }
+private fn zero_ScalarTrustAnchorRequest() -> ScalarTrustAnchorRequest { ScalarTrustAnchorRequest(String.from("")) }
 
 /// A ScalarSubjectRequest with its required members, the others unset.
-pub fn new_scalar_subject_request(subject_id: String) -> ScalarSubjectRequest { ScalarSubjectRequest(subject_id) }
+fn new_scalar_subject_request(subject_id: String) -> ScalarSubjectRequest { ScalarSubjectRequest(subject_id) }
 
-fn zero_ScalarSubjectRequest() -> ScalarSubjectRequest { ScalarSubjectRequest(String.from("")) }
+private fn zero_ScalarSubjectRequest() -> ScalarSubjectRequest { ScalarSubjectRequest(String.from("")) }
 
 /// A CredentialSummary with its required members, the others unset.
-pub fn new_credential_summary() -> CredentialSummary { CredentialSummary(None, None, None, None, None, None) }
+fn new_credential_summary() -> CredentialSummary { CredentialSummary(None, None, None, None, None, None) }
 
-fn zero_CredentialSummary() -> CredentialSummary { CredentialSummary(None, None, None, None, None, None) }
+private fn zero_CredentialSummary() -> CredentialSummary { CredentialSummary(None, None, None, None, None, None) }
 
 /// A InstanceProperty with its required members, the others unset.
-pub fn new_instance_property() -> InstanceProperty { InstanceProperty(None, None, None) }
+fn new_instance_property() -> InstanceProperty { InstanceProperty(None, None, None) }
 
-fn zero_InstanceProperty() -> InstanceProperty { InstanceProperty(None, None, None) }
+private fn zero_InstanceProperty() -> InstanceProperty { InstanceProperty(None, None, None) }
 
 /// A SubjectDetail with its required members, the others unset.
-pub fn new_subject_detail() -> SubjectDetail { SubjectDetail(None, None, None, None, None, None, None, None, None) }
+fn new_subject_detail() -> SubjectDetail { SubjectDetail(None, None, None, None, None, None, None, None, None) }
 
-fn zero_SubjectDetail() -> SubjectDetail { SubjectDetail(None, None, None, None, None, None, None, None, None) }
+private fn zero_SubjectDetail() -> SubjectDetail { SubjectDetail(None, None, None, None, None, None, None, None, None) }
 
 /// A SubjectDetailResponse with its required members, the others unset.
-pub fn new_subject_detail_response() -> SubjectDetailResponse { SubjectDetailResponse(None) }
+fn new_subject_detail_response() -> SubjectDetailResponse { SubjectDetailResponse(None) }
 
-fn zero_SubjectDetailResponse() -> SubjectDetailResponse { SubjectDetailResponse(None) }
+private fn zero_SubjectDetailResponse() -> SubjectDetailResponse { SubjectDetailResponse(None) }
 
 /// A ImportCrlRequest with its required members, the others unset.
-pub fn new_import_crl_request(name: String, crl_data: List[u8], trust_anchor_arn: String) -> ImportCrlRequest { ImportCrlRequest(name, crl_data, None, None, trust_anchor_arn, None) }
+fn new_import_crl_request(name: String, crl_data: List[u8], trust_anchor_arn: String) -> ImportCrlRequest { ImportCrlRequest(name, crl_data, None, None, trust_anchor_arn, None) }
 
-fn zero_ImportCrlRequest() -> ImportCrlRequest { ImportCrlRequest(String.from(""), List.new(), None, None, String.from(""), None) }
+private fn zero_ImportCrlRequest() -> ImportCrlRequest { ImportCrlRequest(String.from(""), List.new(), None, None, String.from(""), None) }
 
 /// A ListRequest with its required members, the others unset.
-pub fn new_list_request() -> ListRequest { ListRequest(None, None) }
+fn new_list_request() -> ListRequest { ListRequest(None, None) }
 
-fn zero_ListRequest() -> ListRequest { ListRequest(None, None) }
+private fn zero_ListRequest() -> ListRequest { ListRequest(None, None) }
 
 /// A ListCrlsResponse with its required members, the others unset.
-pub fn new_list_crls_response() -> ListCrlsResponse { ListCrlsResponse(None, None) }
+fn new_list_crls_response() -> ListCrlsResponse { ListCrlsResponse(None, None) }
 
-fn zero_ListCrlsResponse() -> ListCrlsResponse { ListCrlsResponse(None, None) }
+private fn zero_ListCrlsResponse() -> ListCrlsResponse { ListCrlsResponse(None, None) }
 
 /// A ListProfilesResponse with its required members, the others unset.
-pub fn new_list_profiles_response() -> ListProfilesResponse { ListProfilesResponse(None, None) }
+fn new_list_profiles_response() -> ListProfilesResponse { ListProfilesResponse(None, None) }
 
-fn zero_ListProfilesResponse() -> ListProfilesResponse { ListProfilesResponse(None, None) }
+private fn zero_ListProfilesResponse() -> ListProfilesResponse { ListProfilesResponse(None, None) }
 
 /// A SubjectSummary with its required members, the others unset.
-pub fn new_subject_summary() -> SubjectSummary { SubjectSummary(None, None, None, None, None, None, None) }
+fn new_subject_summary() -> SubjectSummary { SubjectSummary(None, None, None, None, None, None, None) }
 
-fn zero_SubjectSummary() -> SubjectSummary { SubjectSummary(None, None, None, None, None, None, None) }
+private fn zero_SubjectSummary() -> SubjectSummary { SubjectSummary(None, None, None, None, None, None, None) }
 
 /// A ListSubjectsResponse with its required members, the others unset.
-pub fn new_list_subjects_response() -> ListSubjectsResponse { ListSubjectsResponse(None, None) }
+fn new_list_subjects_response() -> ListSubjectsResponse { ListSubjectsResponse(None, None) }
 
-fn zero_ListSubjectsResponse() -> ListSubjectsResponse { ListSubjectsResponse(None, None) }
+private fn zero_ListSubjectsResponse() -> ListSubjectsResponse { ListSubjectsResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A ListTrustAnchorsResponse with its required members, the others unset.
-pub fn new_list_trust_anchors_response() -> ListTrustAnchorsResponse { ListTrustAnchorsResponse(None, None) }
+fn new_list_trust_anchors_response() -> ListTrustAnchorsResponse { ListTrustAnchorsResponse(None, None) }
 
-fn zero_ListTrustAnchorsResponse() -> ListTrustAnchorsResponse { ListTrustAnchorsResponse(None, None) }
+private fn zero_ListTrustAnchorsResponse() -> ListTrustAnchorsResponse { ListTrustAnchorsResponse(None, None) }
 
 /// A PutAttributeMappingRequest with its required members, the others unset.
-pub fn new_put_attribute_mapping_request(profile_id: String, certificate_field: String) -> PutAttributeMappingRequest { PutAttributeMappingRequest(profile_id, certificate_field, List.new()) }
+fn new_put_attribute_mapping_request(profile_id: String, certificate_field: String) -> PutAttributeMappingRequest { PutAttributeMappingRequest(profile_id, certificate_field, List.new()) }
 
-fn zero_PutAttributeMappingRequest() -> PutAttributeMappingRequest { PutAttributeMappingRequest(String.from(""), String.from(""), List.new()) }
+private fn zero_PutAttributeMappingRequest() -> PutAttributeMappingRequest { PutAttributeMappingRequest(String.from(""), String.from(""), List.new()) }
 
 /// A PutAttributeMappingResponse with its required members, the others unset.
-pub fn new_put_attribute_mapping_response(profile: ProfileDetail) -> PutAttributeMappingResponse { PutAttributeMappingResponse(profile) }
+fn new_put_attribute_mapping_response(profile: ProfileDetail) -> PutAttributeMappingResponse { PutAttributeMappingResponse(profile) }
 
-fn zero_PutAttributeMappingResponse() -> PutAttributeMappingResponse { PutAttributeMappingResponse(zero_ProfileDetail()) }
+private fn zero_PutAttributeMappingResponse() -> PutAttributeMappingResponse { PutAttributeMappingResponse(zero_ProfileDetail()) }
 
 /// A PutNotificationSettingsRequest with its required members, the others unset.
-pub fn new_put_notification_settings_request(trust_anchor_id: String) -> PutNotificationSettingsRequest { PutNotificationSettingsRequest(trust_anchor_id, List.new()) }
+fn new_put_notification_settings_request(trust_anchor_id: String) -> PutNotificationSettingsRequest { PutNotificationSettingsRequest(trust_anchor_id, List.new()) }
 
-fn zero_PutNotificationSettingsRequest() -> PutNotificationSettingsRequest { PutNotificationSettingsRequest(String.from(""), List.new()) }
+private fn zero_PutNotificationSettingsRequest() -> PutNotificationSettingsRequest { PutNotificationSettingsRequest(String.from(""), List.new()) }
 
 /// A PutNotificationSettingsResponse with its required members, the others unset.
-pub fn new_put_notification_settings_response(trust_anchor: TrustAnchorDetail) -> PutNotificationSettingsResponse { PutNotificationSettingsResponse(trust_anchor) }
+fn new_put_notification_settings_response(trust_anchor: TrustAnchorDetail) -> PutNotificationSettingsResponse { PutNotificationSettingsResponse(trust_anchor) }
 
-fn zero_PutNotificationSettingsResponse() -> PutNotificationSettingsResponse { PutNotificationSettingsResponse(zero_TrustAnchorDetail()) }
+private fn zero_PutNotificationSettingsResponse() -> PutNotificationSettingsResponse { PutNotificationSettingsResponse(zero_TrustAnchorDetail()) }
 
 /// A NotificationSettingKey with its required members, the others unset.
-pub fn new_notification_setting_key(event: String) -> NotificationSettingKey { NotificationSettingKey(event, None) }
+fn new_notification_setting_key(event: String) -> NotificationSettingKey { NotificationSettingKey(event, None) }
 
-fn zero_NotificationSettingKey() -> NotificationSettingKey { NotificationSettingKey(String.from(""), None) }
+private fn zero_NotificationSettingKey() -> NotificationSettingKey { NotificationSettingKey(String.from(""), None) }
 
 /// A ResetNotificationSettingsRequest with its required members, the others unset.
-pub fn new_reset_notification_settings_request(trust_anchor_id: String) -> ResetNotificationSettingsRequest { ResetNotificationSettingsRequest(trust_anchor_id, List.new()) }
+fn new_reset_notification_settings_request(trust_anchor_id: String) -> ResetNotificationSettingsRequest { ResetNotificationSettingsRequest(trust_anchor_id, List.new()) }
 
-fn zero_ResetNotificationSettingsRequest() -> ResetNotificationSettingsRequest { ResetNotificationSettingsRequest(String.from(""), List.new()) }
+private fn zero_ResetNotificationSettingsRequest() -> ResetNotificationSettingsRequest { ResetNotificationSettingsRequest(String.from(""), List.new()) }
 
 /// A ResetNotificationSettingsResponse with its required members, the others unset.
-pub fn new_reset_notification_settings_response(trust_anchor: TrustAnchorDetail) -> ResetNotificationSettingsResponse { ResetNotificationSettingsResponse(trust_anchor) }
+fn new_reset_notification_settings_response(trust_anchor: TrustAnchorDetail) -> ResetNotificationSettingsResponse { ResetNotificationSettingsResponse(trust_anchor) }
 
-fn zero_ResetNotificationSettingsResponse() -> ResetNotificationSettingsResponse { ResetNotificationSettingsResponse(zero_TrustAnchorDetail()) }
+private fn zero_ResetNotificationSettingsResponse() -> ResetNotificationSettingsResponse { ResetNotificationSettingsResponse(zero_TrustAnchorDetail()) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateCrlRequest with its required members, the others unset.
-pub fn new_update_crl_request(crl_id: String) -> UpdateCrlRequest { UpdateCrlRequest(crl_id, None, None, None) }
+fn new_update_crl_request(crl_id: String) -> UpdateCrlRequest { UpdateCrlRequest(crl_id, None, None, None) }
 
-fn zero_UpdateCrlRequest() -> UpdateCrlRequest { UpdateCrlRequest(String.from(""), None, None, None) }
+private fn zero_UpdateCrlRequest() -> UpdateCrlRequest { UpdateCrlRequest(String.from(""), None, None, None) }
 
 /// A UpdateProfileRequest with its required members, the others unset.
-pub fn new_update_profile_request(profile_id: String) -> UpdateProfileRequest { UpdateProfileRequest(profile_id, None, None, None, None, None, None, None, None) }
+fn new_update_profile_request(profile_id: String) -> UpdateProfileRequest { UpdateProfileRequest(profile_id, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateProfileRequest() -> UpdateProfileRequest { UpdateProfileRequest(String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_UpdateProfileRequest() -> UpdateProfileRequest { UpdateProfileRequest(String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A UpdateTrustAnchorRequest with its required members, the others unset.
-pub fn new_update_trust_anchor_request(trust_anchor_id: String) -> UpdateTrustAnchorRequest { UpdateTrustAnchorRequest(trust_anchor_id, None, None, None, None) }
+fn new_update_trust_anchor_request(trust_anchor_id: String) -> UpdateTrustAnchorRequest { UpdateTrustAnchorRequest(trust_anchor_id, None, None, None, None) }
 
-fn zero_UpdateTrustAnchorRequest() -> UpdateTrustAnchorRequest { UpdateTrustAnchorRequest(String.from(""), None, None, None, None) }
+private fn zero_UpdateTrustAnchorRequest() -> UpdateTrustAnchorRequest { UpdateTrustAnchorRequest(String.from(""), None, None, None, None) }
 
-fn js_CRoleArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CRoleArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -385,7 +385,7 @@ fn js_CRoleArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CRoleArnList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CRoleArnList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -394,7 +394,7 @@ fn jd_CRoleArnList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CManagedPolicyList(inout w: json.Writer, v: List[String]) {
+private fn js_CManagedPolicyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -402,7 +402,7 @@ fn js_CManagedPolicyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CManagedPolicyList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CManagedPolicyList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -411,7 +411,7 @@ fn jd_CManagedPolicyList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("key"))
     w.string(v.key.bytes())
@@ -420,14 +420,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -435,7 +435,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -444,7 +444,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_TipConfiguration(inout w: json.Writer, v: TipConfiguration) {
+private fn js_TipConfiguration(inout w: json.Writer, v: TipConfiguration) {
     w.begin_object()
     w.key(sys.lit("status"))
     w.string(v.status.bytes())
@@ -465,7 +465,7 @@ fn js_TipConfiguration(inout w: json.Writer, v: TipConfiguration) {
     w.end_object()
 }
 
-fn jd_TipConfiguration(d: json.Doc, id: u32) -> TipConfiguration {
+private fn jd_TipConfiguration(d: json.Doc, id: u32) -> TipConfiguration {
     TipConfiguration(
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "subjectType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -473,7 +473,7 @@ fn jd_TipConfiguration(d: json.Doc, id: u32) -> TipConfiguration {
     )
 }
 
-fn js_CreateProfileRequest(inout w: json.Writer, v: CreateProfileRequest) {
+private fn js_CreateProfileRequest(inout w: json.Writer, v: CreateProfileRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -545,20 +545,20 @@ fn js_CreateProfileRequest(inout w: json.Writer, v: CreateProfileRequest) {
     w.end_object()
 }
 
-fn js_MappingRule(inout w: json.Writer, v: MappingRule) {
+private fn js_MappingRule(inout w: json.Writer, v: MappingRule) {
     w.begin_object()
     w.key(sys.lit("specifier"))
     w.string(v.specifier.bytes())
     w.end_object()
 }
 
-fn jd_MappingRule(d: json.Doc, id: u32) -> MappingRule {
+private fn jd_MappingRule(d: json.Doc, id: u32) -> MappingRule {
     MappingRule(
         match codec.member(d, id, "specifier") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CMappingRules(inout w: json.Writer, v: List[MappingRule]) {
+private fn js_CMappingRules(inout w: json.Writer, v: List[MappingRule]) {
     w.begin_array()
     for x in v {
         js_MappingRule(inout w, x)
@@ -566,7 +566,7 @@ fn js_CMappingRules(inout w: json.Writer, v: List[MappingRule]) {
     w.end_array()
 }
 
-fn jd_CMappingRules(d: json.Doc, id: u32) -> List[MappingRule] {
+private fn jd_CMappingRules(d: json.Doc, id: u32) -> List[MappingRule] {
     let mut out: List[MappingRule] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -575,14 +575,14 @@ fn jd_CMappingRules(d: json.Doc, id: u32) -> List[MappingRule] {
     out
 }
 
-fn jd_AttributeMapping(d: json.Doc, id: u32) -> AttributeMapping {
+private fn jd_AttributeMapping(d: json.Doc, id: u32) -> AttributeMapping {
     AttributeMapping(
         match codec.member(d, id, "certificateField") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "mappingRules") { Some(n) => Some(jd_CMappingRules(d, n)), None => None }
     )
 }
 
-fn jd_CAttributeMappings(d: json.Doc, id: u32) -> List[AttributeMapping] {
+private fn jd_CAttributeMappings(d: json.Doc, id: u32) -> List[AttributeMapping] {
     let mut out: List[AttributeMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -591,7 +591,7 @@ fn jd_CAttributeMappings(d: json.Doc, id: u32) -> List[AttributeMapping] {
     out
 }
 
-fn jd_ProfileDetail(d: json.Doc, id: u32) -> ProfileDetail {
+private fn jd_ProfileDetail(d: json.Doc, id: u32) -> ProfileDetail {
     ProfileDetail(
         match codec.member(d, id, "profileId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "profileArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -614,13 +614,13 @@ fn jd_ProfileDetail(d: json.Doc, id: u32) -> ProfileDetail {
     )
 }
 
-fn jd_ProfileDetailResponse(d: json.Doc, id: u32) -> ProfileDetailResponse {
+private fn jd_ProfileDetailResponse(d: json.Doc, id: u32) -> ProfileDetailResponse {
     ProfileDetailResponse(
         match codec.member(d, id, "profile") { Some(n) => Some(jd_ProfileDetail(d, n)), None => None }
     )
 }
 
-fn js_SourceData(inout w: json.Writer, v: SourceData) {
+private fn js_SourceData(inout w: json.Writer, v: SourceData) {
     w.begin_object()
     match v {
         SourceData_x509CertificateData(x) => {
@@ -636,7 +636,7 @@ fn js_SourceData(inout w: json.Writer, v: SourceData) {
     w.end_object()
 }
 
-fn jd_SourceData(d: json.Doc, id: u32) -> SourceData {
+private fn jd_SourceData(d: json.Doc, id: u32) -> SourceData {
     match codec.member(d, id, "x509CertificateData") {
         Some(n) => return SourceData_x509CertificateData(codec.j_string(d, n))
         None => {}
@@ -654,7 +654,7 @@ fn jd_SourceData(d: json.Doc, id: u32) -> SourceData {
     SourceData_Unknown(String.from(""))
 }
 
-fn js_Source(inout w: json.Writer, v: Source) {
+private fn js_Source(inout w: json.Writer, v: Source) {
     w.begin_object()
     match v.source_type {
         Some(x) => {
@@ -673,14 +673,14 @@ fn js_Source(inout w: json.Writer, v: Source) {
     w.end_object()
 }
 
-fn jd_Source(d: json.Doc, id: u32) -> Source {
+private fn jd_Source(d: json.Doc, id: u32) -> Source {
     Source(
         match codec.member(d, id, "sourceType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "sourceData") { Some(n) => Some(jd_SourceData(d, n)), None => None }
     )
 }
 
-fn js_NotificationSetting(inout w: json.Writer, v: NotificationSetting) {
+private fn js_NotificationSetting(inout w: json.Writer, v: NotificationSetting) {
     w.begin_object()
     w.key(sys.lit("enabled"))
     w.bool(v.enabled)
@@ -703,7 +703,7 @@ fn js_NotificationSetting(inout w: json.Writer, v: NotificationSetting) {
     w.end_object()
 }
 
-fn js_CNotificationSettings(inout w: json.Writer, v: List[NotificationSetting]) {
+private fn js_CNotificationSettings(inout w: json.Writer, v: List[NotificationSetting]) {
     w.begin_array()
     for x in v {
         js_NotificationSetting(inout w, x)
@@ -711,7 +711,7 @@ fn js_CNotificationSettings(inout w: json.Writer, v: List[NotificationSetting]) 
     w.end_array()
 }
 
-fn js_CreateTrustAnchorRequest(inout w: json.Writer, v: CreateTrustAnchorRequest) {
+private fn js_CreateTrustAnchorRequest(inout w: json.Writer, v: CreateTrustAnchorRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -755,7 +755,7 @@ fn js_CreateTrustAnchorRequest(inout w: json.Writer, v: CreateTrustAnchorRequest
     w.end_object()
 }
 
-fn jd_NotificationSettingDetail(d: json.Doc, id: u32) -> NotificationSettingDetail {
+private fn jd_NotificationSettingDetail(d: json.Doc, id: u32) -> NotificationSettingDetail {
     NotificationSettingDetail(
         match codec.member(d, id, "enabled") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "event") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -765,7 +765,7 @@ fn jd_NotificationSettingDetail(d: json.Doc, id: u32) -> NotificationSettingDeta
     )
 }
 
-fn jd_CNotificationSettingDetails(d: json.Doc, id: u32) -> List[NotificationSettingDetail] {
+private fn jd_CNotificationSettingDetails(d: json.Doc, id: u32) -> List[NotificationSettingDetail] {
     let mut out: List[NotificationSettingDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -774,7 +774,7 @@ fn jd_CNotificationSettingDetails(d: json.Doc, id: u32) -> List[NotificationSett
     out
 }
 
-fn jd_TrustAnchorDetail(d: json.Doc, id: u32) -> TrustAnchorDetail {
+private fn jd_TrustAnchorDetail(d: json.Doc, id: u32) -> TrustAnchorDetail {
     TrustAnchorDetail(
         match codec.member(d, id, "trustAnchorId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "trustAnchorArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -791,13 +791,13 @@ fn jd_TrustAnchorDetail(d: json.Doc, id: u32) -> TrustAnchorDetail {
     )
 }
 
-fn jd_TrustAnchorDetailResponse(d: json.Doc, id: u32) -> TrustAnchorDetailResponse {
+private fn jd_TrustAnchorDetailResponse(d: json.Doc, id: u32) -> TrustAnchorDetailResponse {
     TrustAnchorDetailResponse(
         match codec.member(d, id, "trustAnchor") { Some(n) => jd_TrustAnchorDetail(d, n), None => zero_TrustAnchorDetail() }
     )
 }
 
-fn js_CSpecifierList(inout w: json.Writer, v: List[String]) {
+private fn js_CSpecifierList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -805,23 +805,23 @@ fn js_CSpecifierList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DeleteAttributeMappingRequest(inout w: json.Writer, v: DeleteAttributeMappingRequest) {
+private fn js_DeleteAttributeMappingRequest(inout w: json.Writer, v: DeleteAttributeMappingRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteAttributeMappingResponse(d: json.Doc, id: u32) -> DeleteAttributeMappingResponse {
+private fn jd_DeleteAttributeMappingResponse(d: json.Doc, id: u32) -> DeleteAttributeMappingResponse {
     DeleteAttributeMappingResponse(
         match codec.member(d, id, "profile") { Some(n) => jd_ProfileDetail(d, n), None => zero_ProfileDetail() }
     )
 }
 
-fn js_ScalarCrlRequest(inout w: json.Writer, v: ScalarCrlRequest) {
+private fn js_ScalarCrlRequest(inout w: json.Writer, v: ScalarCrlRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CrlDetail(d: json.Doc, id: u32) -> CrlDetail {
+private fn jd_CrlDetail(d: json.Doc, id: u32) -> CrlDetail {
     CrlDetail(
         match codec.member(d, id, "crlId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "crlArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -837,28 +837,28 @@ fn jd_CrlDetail(d: json.Doc, id: u32) -> CrlDetail {
     )
 }
 
-fn jd_CrlDetailResponse(d: json.Doc, id: u32) -> CrlDetailResponse {
+private fn jd_CrlDetailResponse(d: json.Doc, id: u32) -> CrlDetailResponse {
     CrlDetailResponse(
         match codec.member(d, id, "crl") { Some(n) => jd_CrlDetail(d, n), None => zero_CrlDetail() }
     )
 }
 
-fn js_ScalarProfileRequest(inout w: json.Writer, v: ScalarProfileRequest) {
+private fn js_ScalarProfileRequest(inout w: json.Writer, v: ScalarProfileRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_ScalarTrustAnchorRequest(inout w: json.Writer, v: ScalarTrustAnchorRequest) {
+private fn js_ScalarTrustAnchorRequest(inout w: json.Writer, v: ScalarTrustAnchorRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_ScalarSubjectRequest(inout w: json.Writer, v: ScalarSubjectRequest) {
+private fn js_ScalarSubjectRequest(inout w: json.Writer, v: ScalarSubjectRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CredentialSummary(d: json.Doc, id: u32) -> CredentialSummary {
+private fn jd_CredentialSummary(d: json.Doc, id: u32) -> CredentialSummary {
     CredentialSummary(
         match codec.member(d, id, "seenAt") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "serialNumber") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -869,7 +869,7 @@ fn jd_CredentialSummary(d: json.Doc, id: u32) -> CredentialSummary {
     )
 }
 
-fn jd_CCredentialSummaries(d: json.Doc, id: u32) -> List[CredentialSummary] {
+private fn jd_CCredentialSummaries(d: json.Doc, id: u32) -> List[CredentialSummary] {
     let mut out: List[CredentialSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -878,7 +878,7 @@ fn jd_CCredentialSummaries(d: json.Doc, id: u32) -> List[CredentialSummary] {
     out
 }
 
-fn jd_CInstancePropertyMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CInstancePropertyMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -890,7 +890,7 @@ fn jd_CInstancePropertyMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_InstanceProperty(d: json.Doc, id: u32) -> InstanceProperty {
+private fn jd_InstanceProperty(d: json.Doc, id: u32) -> InstanceProperty {
     InstanceProperty(
         match codec.member(d, id, "seenAt") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "properties") { Some(n) => Some(jd_CInstancePropertyMap(d, n)), None => None },
@@ -898,7 +898,7 @@ fn jd_InstanceProperty(d: json.Doc, id: u32) -> InstanceProperty {
     )
 }
 
-fn jd_CInstanceProperties(d: json.Doc, id: u32) -> List[InstanceProperty] {
+private fn jd_CInstanceProperties(d: json.Doc, id: u32) -> List[InstanceProperty] {
     let mut out: List[InstanceProperty] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -907,7 +907,7 @@ fn jd_CInstanceProperties(d: json.Doc, id: u32) -> List[InstanceProperty] {
     out
 }
 
-fn jd_SubjectDetail(d: json.Doc, id: u32) -> SubjectDetail {
+private fn jd_SubjectDetail(d: json.Doc, id: u32) -> SubjectDetail {
     SubjectDetail(
         match codec.member(d, id, "subjectArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "subjectId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -921,13 +921,13 @@ fn jd_SubjectDetail(d: json.Doc, id: u32) -> SubjectDetail {
     )
 }
 
-fn jd_SubjectDetailResponse(d: json.Doc, id: u32) -> SubjectDetailResponse {
+private fn jd_SubjectDetailResponse(d: json.Doc, id: u32) -> SubjectDetailResponse {
     SubjectDetailResponse(
         match codec.member(d, id, "subject") { Some(n) => Some(jd_SubjectDetail(d, n)), None => None }
     )
 }
 
-fn js_ImportCrlRequest(inout w: json.Writer, v: ImportCrlRequest) {
+private fn js_ImportCrlRequest(inout w: json.Writer, v: ImportCrlRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -959,12 +959,12 @@ fn js_ImportCrlRequest(inout w: json.Writer, v: ImportCrlRequest) {
     w.end_object()
 }
 
-fn js_ListRequest(inout w: json.Writer, v: ListRequest) {
+private fn js_ListRequest(inout w: json.Writer, v: ListRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CCrlDetails(d: json.Doc, id: u32) -> List[CrlDetail] {
+private fn jd_CCrlDetails(d: json.Doc, id: u32) -> List[CrlDetail] {
     let mut out: List[CrlDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -973,14 +973,14 @@ fn jd_CCrlDetails(d: json.Doc, id: u32) -> List[CrlDetail] {
     out
 }
 
-fn jd_ListCrlsResponse(d: json.Doc, id: u32) -> ListCrlsResponse {
+private fn jd_ListCrlsResponse(d: json.Doc, id: u32) -> ListCrlsResponse {
     ListCrlsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "crls") { Some(n) => Some(jd_CCrlDetails(d, n)), None => None }
     )
 }
 
-fn jd_CProfileDetails(d: json.Doc, id: u32) -> List[ProfileDetail] {
+private fn jd_CProfileDetails(d: json.Doc, id: u32) -> List[ProfileDetail] {
     let mut out: List[ProfileDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -989,14 +989,14 @@ fn jd_CProfileDetails(d: json.Doc, id: u32) -> List[ProfileDetail] {
     out
 }
 
-fn jd_ListProfilesResponse(d: json.Doc, id: u32) -> ListProfilesResponse {
+private fn jd_ListProfilesResponse(d: json.Doc, id: u32) -> ListProfilesResponse {
     ListProfilesResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "profiles") { Some(n) => Some(jd_CProfileDetails(d, n)), None => None }
     )
 }
 
-fn jd_SubjectSummary(d: json.Doc, id: u32) -> SubjectSummary {
+private fn jd_SubjectSummary(d: json.Doc, id: u32) -> SubjectSummary {
     SubjectSummary(
         match codec.member(d, id, "subjectArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "subjectId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1008,7 +1008,7 @@ fn jd_SubjectSummary(d: json.Doc, id: u32) -> SubjectSummary {
     )
 }
 
-fn jd_CSubjectSummaries(d: json.Doc, id: u32) -> List[SubjectSummary] {
+private fn jd_CSubjectSummaries(d: json.Doc, id: u32) -> List[SubjectSummary] {
     let mut out: List[SubjectSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1017,25 +1017,25 @@ fn jd_CSubjectSummaries(d: json.Doc, id: u32) -> List[SubjectSummary] {
     out
 }
 
-fn jd_ListSubjectsResponse(d: json.Doc, id: u32) -> ListSubjectsResponse {
+private fn jd_ListSubjectsResponse(d: json.Doc, id: u32) -> ListSubjectsResponse {
     ListSubjectsResponse(
         match codec.member(d, id, "subjects") { Some(n) => Some(jd_CSubjectSummaries(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn jd_CTrustAnchorDetails(d: json.Doc, id: u32) -> List[TrustAnchorDetail] {
+private fn jd_CTrustAnchorDetails(d: json.Doc, id: u32) -> List[TrustAnchorDetail] {
     let mut out: List[TrustAnchorDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1044,14 +1044,14 @@ fn jd_CTrustAnchorDetails(d: json.Doc, id: u32) -> List[TrustAnchorDetail] {
     out
 }
 
-fn jd_ListTrustAnchorsResponse(d: json.Doc, id: u32) -> ListTrustAnchorsResponse {
+private fn jd_ListTrustAnchorsResponse(d: json.Doc, id: u32) -> ListTrustAnchorsResponse {
     ListTrustAnchorsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "trustAnchors") { Some(n) => Some(jd_CTrustAnchorDetails(d, n)), None => None }
     )
 }
 
-fn js_PutAttributeMappingRequest(inout w: json.Writer, v: PutAttributeMappingRequest) {
+private fn js_PutAttributeMappingRequest(inout w: json.Writer, v: PutAttributeMappingRequest) {
     w.begin_object()
     w.key(sys.lit("certificateField"))
     w.string(v.certificate_field.bytes())
@@ -1060,13 +1060,13 @@ fn js_PutAttributeMappingRequest(inout w: json.Writer, v: PutAttributeMappingReq
     w.end_object()
 }
 
-fn jd_PutAttributeMappingResponse(d: json.Doc, id: u32) -> PutAttributeMappingResponse {
+private fn jd_PutAttributeMappingResponse(d: json.Doc, id: u32) -> PutAttributeMappingResponse {
     PutAttributeMappingResponse(
         match codec.member(d, id, "profile") { Some(n) => jd_ProfileDetail(d, n), None => zero_ProfileDetail() }
     )
 }
 
-fn js_PutNotificationSettingsRequest(inout w: json.Writer, v: PutNotificationSettingsRequest) {
+private fn js_PutNotificationSettingsRequest(inout w: json.Writer, v: PutNotificationSettingsRequest) {
     w.begin_object()
     w.key(sys.lit("trustAnchorId"))
     w.string(v.trust_anchor_id.bytes())
@@ -1075,13 +1075,13 @@ fn js_PutNotificationSettingsRequest(inout w: json.Writer, v: PutNotificationSet
     w.end_object()
 }
 
-fn jd_PutNotificationSettingsResponse(d: json.Doc, id: u32) -> PutNotificationSettingsResponse {
+private fn jd_PutNotificationSettingsResponse(d: json.Doc, id: u32) -> PutNotificationSettingsResponse {
     PutNotificationSettingsResponse(
         match codec.member(d, id, "trustAnchor") { Some(n) => jd_TrustAnchorDetail(d, n), None => zero_TrustAnchorDetail() }
     )
 }
 
-fn js_NotificationSettingKey(inout w: json.Writer, v: NotificationSettingKey) {
+private fn js_NotificationSettingKey(inout w: json.Writer, v: NotificationSettingKey) {
     w.begin_object()
     w.key(sys.lit("event"))
     w.string(v.event.bytes())
@@ -1095,7 +1095,7 @@ fn js_NotificationSettingKey(inout w: json.Writer, v: NotificationSettingKey) {
     w.end_object()
 }
 
-fn js_CNotificationSettingKeys(inout w: json.Writer, v: List[NotificationSettingKey]) {
+private fn js_CNotificationSettingKeys(inout w: json.Writer, v: List[NotificationSettingKey]) {
     w.begin_array()
     for x in v {
         js_NotificationSettingKey(inout w, x)
@@ -1103,7 +1103,7 @@ fn js_CNotificationSettingKeys(inout w: json.Writer, v: List[NotificationSetting
     w.end_array()
 }
 
-fn js_ResetNotificationSettingsRequest(inout w: json.Writer, v: ResetNotificationSettingsRequest) {
+private fn js_ResetNotificationSettingsRequest(inout w: json.Writer, v: ResetNotificationSettingsRequest) {
     w.begin_object()
     w.key(sys.lit("trustAnchorId"))
     w.string(v.trust_anchor_id.bytes())
@@ -1112,13 +1112,13 @@ fn js_ResetNotificationSettingsRequest(inout w: json.Writer, v: ResetNotificatio
     w.end_object()
 }
 
-fn jd_ResetNotificationSettingsResponse(d: json.Doc, id: u32) -> ResetNotificationSettingsResponse {
+private fn jd_ResetNotificationSettingsResponse(d: json.Doc, id: u32) -> ResetNotificationSettingsResponse {
     ResetNotificationSettingsResponse(
         match codec.member(d, id, "trustAnchor") { Some(n) => jd_TrustAnchorDetail(d, n), None => zero_TrustAnchorDetail() }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1127,13 +1127,13 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1141,7 +1141,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -1150,13 +1150,13 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateCrlRequest(inout w: json.Writer, v: UpdateCrlRequest) {
+private fn js_UpdateCrlRequest(inout w: json.Writer, v: UpdateCrlRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1182,7 +1182,7 @@ fn js_UpdateCrlRequest(inout w: json.Writer, v: UpdateCrlRequest) {
     w.end_object()
 }
 
-fn js_UpdateProfileRequest(inout w: json.Writer, v: UpdateProfileRequest) {
+private fn js_UpdateProfileRequest(inout w: json.Writer, v: UpdateProfileRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1243,7 +1243,7 @@ fn js_UpdateProfileRequest(inout w: json.Writer, v: UpdateProfileRequest) {
     w.end_object()
 }
 
-fn js_UpdateTrustAnchorRequest(inout w: json.Writer, v: UpdateTrustAnchorRequest) {
+private fn js_UpdateTrustAnchorRequest(inout w: json.Writer, v: UpdateTrustAnchorRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1277,7 +1277,7 @@ fn js_UpdateTrustAnchorRequest(inout w: json.Writer, v: UpdateTrustAnchorRequest
 }
 
 /// Creates a profile, a list of the roles that Roles Anywhere service is trusted to assume.
-pub fn create_profile(c: Client, input: CreateProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_profile(c: Client, input: CreateProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateProfile")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1297,7 +1297,7 @@ pub fn create_profile(c: Client, input: CreateProfileRequest) -> Result[ProfileD
 }
 
 /// Creates a trust anchor to establish trust between IAM Roles Anywhere and your certificate authority (CA).
-pub fn create_trust_anchor(c: Client, input: CreateTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_trust_anchor(c: Client, input: CreateTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateTrustAnchor")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1317,7 +1317,7 @@ pub fn create_trust_anchor(c: Client, input: CreateTrustAnchorRequest) -> Result
 }
 
 /// Delete an entry from the attribute mapping rules enforced by a given profile.
-pub fn delete_attribute_mapping(c: Client, input: DeleteAttributeMappingRequest) -> Result[DeleteAttributeMappingResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_attribute_mapping(c: Client, input: DeleteAttributeMappingRequest) -> Result[DeleteAttributeMappingResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteAttributeMapping")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1344,7 +1344,7 @@ pub fn delete_attribute_mapping(c: Client, input: DeleteAttributeMappingRequest)
 }
 
 /// Deletes a certificate revocation list (CRL).
-pub fn delete_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteCrl")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1361,7 +1361,7 @@ pub fn delete_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailRespons
 }
 
 /// Deletes a profile.
-pub fn delete_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteProfile")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1378,7 +1378,7 @@ pub fn delete_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileD
 }
 
 /// Deletes a trust anchor.
-pub fn delete_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteTrustAnchor")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1395,7 +1395,7 @@ pub fn delete_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result
 }
 
 /// Disables a certificate revocation list (CRL).
-pub fn disable_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn disable_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisableCrl")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1413,7 +1413,7 @@ pub fn disable_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailRespon
 }
 
 /// Disables a profile.
-pub fn disable_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn disable_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisableProfile")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1431,7 +1431,7 @@ pub fn disable_profile(c: Client, input: ScalarProfileRequest) -> Result[Profile
 }
 
 /// Disables a trust anchor.
-pub fn disable_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn disable_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DisableTrustAnchor")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1449,7 +1449,7 @@ pub fn disable_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Resul
 }
 
 /// Enables a certificate revocation list (CRL).
-pub fn enable_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn enable_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("EnableCrl")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1467,7 +1467,7 @@ pub fn enable_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailRespons
 }
 
 /// Enables temporary credential requests for a profile.
-pub fn enable_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn enable_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("EnableProfile")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1485,7 +1485,7 @@ pub fn enable_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileD
 }
 
 /// Enables a trust anchor.
-pub fn enable_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn enable_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("EnableTrustAnchor")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1503,7 +1503,7 @@ pub fn enable_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result
 }
 
 /// Gets a certificate revocation list (CRL).
-pub fn get_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCrl")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1520,7 +1520,7 @@ pub fn get_crl(c: Client, input: ScalarCrlRequest) -> Result[CrlDetailResponse, 
 }
 
 /// Gets a profile.
-pub fn get_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetProfile")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1537,7 +1537,7 @@ pub fn get_profile(c: Client, input: ScalarProfileRequest) -> Result[ProfileDeta
 }
 
 /// Gets a subject, which associates a certificate identity with authentication attempts.
-pub fn get_subject(c: Client, input: ScalarSubjectRequest) -> Result[SubjectDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_subject(c: Client, input: ScalarSubjectRequest) -> Result[SubjectDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetSubject")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1554,7 +1554,7 @@ pub fn get_subject(c: Client, input: ScalarSubjectRequest) -> Result[SubjectDeta
 }
 
 /// Gets a trust anchor.
-pub fn get_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetTrustAnchor")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1571,7 +1571,7 @@ pub fn get_trust_anchor(c: Client, input: ScalarTrustAnchorRequest) -> Result[Tr
 }
 
 /// Imports the certificate revocation list (CRL).
-pub fn import_crl(c: Client, input: ImportCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn import_crl(c: Client, input: ImportCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ImportCrl")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1591,7 +1591,7 @@ pub fn import_crl(c: Client, input: ImportCrlRequest) -> Result[CrlDetailRespons
 }
 
 /// Lists all certificate revocation lists (CRL) in the authenticated account and Amazon Web Services Region.
-pub fn list_crls(c: Client, input: ListRequest) -> Result[ListCrlsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_crls(c: Client, input: ListRequest) -> Result[ListCrlsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCrls")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1615,7 +1615,7 @@ pub fn list_crls(c: Client, input: ListRequest) -> Result[ListCrlsResponse, clie
 }
 
 /// Every page of `list_crls`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_crls_pages(c: Client, input: ListRequest, max_pages: usize) -> Result[List[ListCrlsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_crls_pages(c: Client, input: ListRequest, max_pages: usize) -> Result[List[ListCrlsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCrlsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1638,7 +1638,7 @@ pub fn list_crls_pages(c: Client, input: ListRequest, max_pages: usize) -> Resul
 }
 
 /// Lists all profiles in the authenticated account and Amazon Web Services Region.
-pub fn list_profiles(c: Client, input: ListRequest) -> Result[ListProfilesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_profiles(c: Client, input: ListRequest) -> Result[ListProfilesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListProfiles")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1662,7 +1662,7 @@ pub fn list_profiles(c: Client, input: ListRequest) -> Result[ListProfilesRespon
 }
 
 /// Every page of `list_profiles`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_profiles_pages(c: Client, input: ListRequest, max_pages: usize) -> Result[List[ListProfilesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_profiles_pages(c: Client, input: ListRequest, max_pages: usize) -> Result[List[ListProfilesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListProfilesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1685,7 +1685,7 @@ pub fn list_profiles_pages(c: Client, input: ListRequest, max_pages: usize) -> R
 }
 
 /// Lists the subjects in the authenticated account and Amazon Web Services Region.
-pub fn list_subjects(c: Client, input: ListRequest) -> Result[ListSubjectsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_subjects(c: Client, input: ListRequest) -> Result[ListSubjectsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSubjects")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1709,7 +1709,7 @@ pub fn list_subjects(c: Client, input: ListRequest) -> Result[ListSubjectsRespon
 }
 
 /// Every page of `list_subjects`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_subjects_pages(c: Client, input: ListRequest, max_pages: usize) -> Result[List[ListSubjectsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_subjects_pages(c: Client, input: ListRequest, max_pages: usize) -> Result[List[ListSubjectsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSubjectsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1732,7 +1732,7 @@ pub fn list_subjects_pages(c: Client, input: ListRequest, max_pages: usize) -> R
 }
 
 /// Lists the tags attached to the resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1749,7 +1749,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Lists the trust anchors in the authenticated account and Amazon Web Services Region.
-pub fn list_trust_anchors(c: Client, input: ListRequest) -> Result[ListTrustAnchorsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_trust_anchors(c: Client, input: ListRequest) -> Result[ListTrustAnchorsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTrustAnchors")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1773,7 +1773,7 @@ pub fn list_trust_anchors(c: Client, input: ListRequest) -> Result[ListTrustAnch
 }
 
 /// Every page of `list_trust_anchors`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_trust_anchors_pages(c: Client, input: ListRequest, max_pages: usize) -> Result[List[ListTrustAnchorsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_trust_anchors_pages(c: Client, input: ListRequest, max_pages: usize) -> Result[List[ListTrustAnchorsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTrustAnchorsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1796,7 +1796,7 @@ pub fn list_trust_anchors_pages(c: Client, input: ListRequest, max_pages: usize)
 }
 
 /// Put an entry in the attribute mapping rules that will be enforced by a given profile.
-pub fn put_attribute_mapping(c: Client, input: PutAttributeMappingRequest) -> Result[PutAttributeMappingResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_attribute_mapping(c: Client, input: PutAttributeMappingRequest) -> Result[PutAttributeMappingResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutAttributeMapping")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1818,7 +1818,7 @@ pub fn put_attribute_mapping(c: Client, input: PutAttributeMappingRequest) -> Re
 }
 
 /// Attaches a list of notification settings to a trust anchor.
-pub fn put_notification_settings(c: Client, input: PutNotificationSettingsRequest) -> Result[PutNotificationSettingsResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_notification_settings(c: Client, input: PutNotificationSettingsRequest) -> Result[PutNotificationSettingsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutNotificationSettings")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1838,7 +1838,7 @@ pub fn put_notification_settings(c: Client, input: PutNotificationSettingsReques
 }
 
 /// Resets the custom notification setting to IAM Roles Anywhere default setting.
-pub fn reset_notification_settings(c: Client, input: ResetNotificationSettingsRequest) -> Result[ResetNotificationSettingsResponse, client.Error] uses net, io, clock, threads, fs {
+fn reset_notification_settings(c: Client, input: ResetNotificationSettingsRequest) -> Result[ResetNotificationSettingsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ResetNotificationSettings")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1858,7 +1858,7 @@ pub fn reset_notification_settings(c: Client, input: ResetNotificationSettingsRe
 }
 
 /// Attaches tags to a resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1874,7 +1874,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes tags from the resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1890,7 +1890,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates the certificate revocation list (CRL).
-pub fn update_crl(c: Client, input: UpdateCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_crl(c: Client, input: UpdateCrlRequest) -> Result[CrlDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateCrl")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1911,7 +1911,7 @@ pub fn update_crl(c: Client, input: UpdateCrlRequest) -> Result[CrlDetailRespons
 }
 
 /// Updates a profile, a list of the roles that IAM Roles Anywhere service is trusted to assume.
-pub fn update_profile(c: Client, input: UpdateProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_profile(c: Client, input: UpdateProfileRequest) -> Result[ProfileDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateProfile")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1932,7 +1932,7 @@ pub fn update_profile(c: Client, input: UpdateProfileRequest) -> Result[ProfileD
 }
 
 /// Updates a trust anchor.
-pub fn update_trust_anchor(c: Client, input: UpdateTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_trust_anchor(c: Client, input: UpdateTrustAnchorRequest) -> Result[TrustAnchorDetailResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateTrustAnchor")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -1952,4 +1952,4 @@ pub fn update_trust_anchor(c: Client, input: UpdateTrustAnchorRequest) -> Result
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rolesanywhere-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rolesanywhere-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rolesanywhere.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rolesanywhere.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rolesanywhere-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rolesanywhere-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rolesanywhere.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rolesanywhere.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

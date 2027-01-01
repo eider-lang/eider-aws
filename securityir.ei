@@ -15,491 +15,491 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Security IR client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Security IR"), String.from("security-ir"), client.RestJson1, String.from("2018-05-10"), rules, String.from("SecurityIncidentResponse"), false)))
 }
 
-pub type BatchGetMemberAccountDetailsRequest = { membership_id: String, account_ids: List[String] }
+type BatchGetMemberAccountDetailsRequest = { membership_id: String, account_ids: List[String] }
 
-pub type GetMembershipAccountDetailItem = { account_id: Option[String], relationship_status: Option[String], relationship_type: Option[String] }
+type GetMembershipAccountDetailItem = { account_id: Option[String], relationship_status: Option[String], relationship_type: Option[String] }
 
-pub type GetMembershipAccountDetailError = { account_id: String, error: String, message: String }
+type GetMembershipAccountDetailError = { account_id: String, error: String, message: String }
 
-pub type BatchGetMemberAccountDetailsResponse = { items: Option[List[GetMembershipAccountDetailItem]], errors: Option[List[GetMembershipAccountDetailError]] }
+type BatchGetMemberAccountDetailsResponse = { items: Option[List[GetMembershipAccountDetailItem]], errors: Option[List[GetMembershipAccountDetailError]] }
 
-pub type CancelMembershipRequest = { membership_id: String }
+type CancelMembershipRequest = { membership_id: String }
 
-pub type CancelMembershipResponse = { membership_id: String }
+type CancelMembershipResponse = { membership_id: String }
 
-pub type CloseCaseRequest = { case_id: String }
+type CloseCaseRequest = { case_id: String }
 
-pub type CloseCaseResponse = { case_status: Option[String], closed_date: Option[time.Timestamp] }
+type CloseCaseResponse = { case_status: Option[String], closed_date: Option[time.Timestamp] }
 
-pub type Watcher = { email: String, name: Option[String], job_title: Option[String] }
+type Watcher = { email: String, name: Option[String], job_title: Option[String] }
 
-pub type ThreatActorIp = { ip_address: String, user_agent: Option[String] }
+type ThreatActorIp = { ip_address: String, user_agent: Option[String] }
 
-pub type ImpactedAwsRegion = { region: String }
+type ImpactedAwsRegion = { region: String }
 
-pub type CreateCaseRequest = { client_token: Option[String], resolver_type: String, title: String, description: String, engagement_type: String, reported_incident_start_date: time.Timestamp, impacted_accounts: List[String], watchers: List[Watcher], threat_actor_ip_addresses: Option[List[ThreatActorIp]], impacted_services: Option[List[String]], impacted_aws_regions: Option[List[ImpactedAwsRegion]], tags: Option[Map[String, String]] }
+type CreateCaseRequest = { client_token: Option[String], resolver_type: String, title: String, description: String, engagement_type: String, reported_incident_start_date: time.Timestamp, impacted_accounts: List[String], watchers: List[Watcher], threat_actor_ip_addresses: Option[List[ThreatActorIp]], impacted_services: Option[List[String]], impacted_aws_regions: Option[List[ImpactedAwsRegion]], tags: Option[Map[String, String]] }
 
-pub type CreateCaseResponse = { case_id: String }
+type CreateCaseResponse = { case_id: String }
 
-pub type CreateCaseCommentRequest = { case_id: String, client_token: Option[String], body: String }
+type CreateCaseCommentRequest = { case_id: String, client_token: Option[String], body: String }
 
-pub type CreateCaseCommentResponse = { comment_id: String }
+type CreateCaseCommentResponse = { comment_id: String }
 
-pub type IncidentResponder = { name: String, job_title: String, email: String, communication_preferences: Option[List[String]] }
+type IncidentResponder = { name: String, job_title: String, email: String, communication_preferences: Option[List[String]] }
 
-pub type OptInFeature = { feature_name: String, is_enabled: bool }
+type OptInFeature = { feature_name: String, is_enabled: bool }
 
-pub type CreateMembershipRequest = { client_token: Option[String], membership_name: String, incident_response_team: List[IncidentResponder], opt_in_features: Option[List[OptInFeature]], tags: Option[Map[String, String]], cover_entire_organization: Option[bool] }
+type CreateMembershipRequest = { client_token: Option[String], membership_name: String, incident_response_team: List[IncidentResponder], opt_in_features: Option[List[OptInFeature]], tags: Option[Map[String, String]], cover_entire_organization: Option[bool] }
 
-pub type CreateMembershipResponse = { membership_id: String }
+type CreateMembershipResponse = { membership_id: String }
 
-pub type GetCaseRequest = { case_id: String }
+type GetCaseRequest = { case_id: String }
 
-pub type CaseAttachmentAttributes = { attachment_id: String, file_name: String, attachment_status: String, creator: String, created_date: time.Timestamp }
+type CaseAttachmentAttributes = { attachment_id: String, file_name: String, attachment_status: String, creator: String, created_date: time.Timestamp }
 
 /// Represents a single metadata entry associated with a case.
-pub type CaseMetadataEntry = { key: String, value: String }
+type CaseMetadataEntry = { key: String, value: String }
 
-pub type GetCaseResponse = { title: Option[String], case_arn: Option[String], description: Option[String], case_status: Option[String], engagement_type: Option[String], reported_incident_start_date: Option[time.Timestamp], actual_incident_start_date: Option[time.Timestamp], impacted_aws_regions: Option[List[ImpactedAwsRegion]], threat_actor_ip_addresses: Option[List[ThreatActorIp]], pending_action: Option[String], impacted_accounts: Option[List[String]], watchers: Option[List[Watcher]], created_date: Option[time.Timestamp], last_updated_date: Option[time.Timestamp], closure_code: Option[String], resolver_type: Option[String], impacted_services: Option[List[String]], case_attachments: Option[List[CaseAttachmentAttributes]], closed_date: Option[time.Timestamp], case_metadata: Option[List[CaseMetadataEntry]] }
+type GetCaseResponse = { title: Option[String], case_arn: Option[String], description: Option[String], case_status: Option[String], engagement_type: Option[String], reported_incident_start_date: Option[time.Timestamp], actual_incident_start_date: Option[time.Timestamp], impacted_aws_regions: Option[List[ImpactedAwsRegion]], threat_actor_ip_addresses: Option[List[ThreatActorIp]], pending_action: Option[String], impacted_accounts: Option[List[String]], watchers: Option[List[Watcher]], created_date: Option[time.Timestamp], last_updated_date: Option[time.Timestamp], closure_code: Option[String], resolver_type: Option[String], impacted_services: Option[List[String]], case_attachments: Option[List[CaseAttachmentAttributes]], closed_date: Option[time.Timestamp], case_metadata: Option[List[CaseMetadataEntry]] }
 
-pub type GetCaseAttachmentDownloadUrlRequest = { case_id: String, attachment_id: String }
+type GetCaseAttachmentDownloadUrlRequest = { case_id: String, attachment_id: String }
 
-pub type GetCaseAttachmentDownloadUrlResponse = { attachment_presigned_url: String }
+type GetCaseAttachmentDownloadUrlResponse = { attachment_presigned_url: String }
 
-pub type GetCaseAttachmentUploadUrlRequest = { case_id: String, file_name: String, content_length: i64, client_token: Option[String] }
+type GetCaseAttachmentUploadUrlRequest = { case_id: String, file_name: String, content_length: i64, client_token: Option[String] }
 
-pub type GetCaseAttachmentUploadUrlResponse = { attachment_presigned_url: String }
+type GetCaseAttachmentUploadUrlResponse = { attachment_presigned_url: String }
 
-pub type GetFindingMetricsRequest = { membership_id: String, start_date: time.Timestamp, end_date: time.Timestamp }
+type GetFindingMetricsRequest = { membership_id: String, start_date: time.Timestamp, end_date: time.Timestamp }
 
 /// Finding-lifecycle metrics for a membership over the requested date range.
-pub type GetFindingMetricsResponse = { findings_ingested_security_hub: i64, findings_ingested_guard_duty: i64, findings_triaged: i64, findings_triaged_false_positive: i64, total_findings_investigated: Option[i64], findings_investigated: i64, findings_investigated_false_positive: i64, findings_escalated: i64, findings_escalated_false_positive: i64, findings_true_positive: i64, findings_triaged_in_progress: Option[i64], findings_investigated_in_progress: i64, findings_escalated_in_progress: i64, posture_findings: Option[i64] }
+type GetFindingMetricsResponse = { findings_ingested_security_hub: i64, findings_ingested_guard_duty: i64, findings_triaged: i64, findings_triaged_false_positive: i64, total_findings_investigated: Option[i64], findings_investigated: i64, findings_investigated_false_positive: i64, findings_escalated: i64, findings_escalated_false_positive: i64, findings_true_positive: i64, findings_triaged_in_progress: Option[i64], findings_investigated_in_progress: i64, findings_escalated_in_progress: i64, posture_findings: Option[i64] }
 
-pub type GetMembershipRequest = { membership_id: String }
+type GetMembershipRequest = { membership_id: String }
 
 /// The MembershipAccountsConfigurations structure defines the configuration settings for managing membership accounts withinAmazon Web Services.
-pub type MembershipAccountsConfigurations = { cover_entire_organization: Option[bool], organizational_units: Option[List[String]] }
+type MembershipAccountsConfigurations = { cover_entire_organization: Option[bool], organizational_units: Option[List[String]] }
 
-pub type GetMembershipResponse = { membership_id: String, account_id: Option[String], region: Option[String], membership_name: Option[String], membership_arn: Option[String], membership_status: Option[String], membership_activation_timestamp: Option[time.Timestamp], membership_deactivation_timestamp: Option[time.Timestamp], customer_type: Option[String], number_of_accounts_covered: Option[i64], incident_response_team: Option[List[IncidentResponder]], opt_in_features: Option[List[OptInFeature]], membership_accounts_configurations: Option[MembershipAccountsConfigurations] }
+type GetMembershipResponse = { membership_id: String, account_id: Option[String], region: Option[String], membership_name: Option[String], membership_arn: Option[String], membership_status: Option[String], membership_activation_timestamp: Option[time.Timestamp], membership_deactivation_timestamp: Option[time.Timestamp], customer_type: Option[String], number_of_accounts_covered: Option[i64], incident_response_team: Option[List[IncidentResponder]], opt_in_features: Option[List[OptInFeature]], membership_accounts_configurations: Option[MembershipAccountsConfigurations] }
 
-pub type ListCaseEditsRequest = { next_token: Option[String], max_results: Option[i32], case_id: String }
+type ListCaseEditsRequest = { next_token: Option[String], max_results: Option[i32], case_id: String }
 
-pub type CaseEditItem = { event_timestamp: Option[time.Timestamp], principal: Option[String], action: Option[String], message: Option[String] }
+type CaseEditItem = { event_timestamp: Option[time.Timestamp], principal: Option[String], action: Option[String], message: Option[String] }
 
-pub type ListCaseEditsResponse = { next_token: Option[String], items: Option[List[CaseEditItem]], total: Option[i32] }
+type ListCaseEditsResponse = { next_token: Option[String], items: Option[List[CaseEditItem]], total: Option[i32] }
 
-pub type ListCasesRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListCasesRequest = { next_token: Option[String], max_results: Option[i32] }
 
-pub type ListCasesItem = { case_id: String, last_updated_date: Option[time.Timestamp], title: Option[String], case_arn: Option[String], engagement_type: Option[String], case_status: Option[String], created_date: Option[time.Timestamp], closed_date: Option[time.Timestamp], resolver_type: Option[String], pending_action: Option[String] }
+type ListCasesItem = { case_id: String, last_updated_date: Option[time.Timestamp], title: Option[String], case_arn: Option[String], engagement_type: Option[String], case_status: Option[String], created_date: Option[time.Timestamp], closed_date: Option[time.Timestamp], resolver_type: Option[String], pending_action: Option[String] }
 
-pub type ListCasesResponse = { next_token: Option[String], items: Option[List[ListCasesItem]], total: Option[i64] }
+type ListCasesResponse = { next_token: Option[String], items: Option[List[ListCasesItem]], total: Option[i64] }
 
-pub type ListCommentsRequest = { next_token: Option[String], max_results: Option[i32], case_id: String }
+type ListCommentsRequest = { next_token: Option[String], max_results: Option[i32], case_id: String }
 
-pub type ListCommentsItem = { comment_id: String, created_date: Option[time.Timestamp], last_updated_date: Option[time.Timestamp], creator: Option[String], last_updated_by: Option[String], body: Option[String] }
+type ListCommentsItem = { comment_id: String, created_date: Option[time.Timestamp], last_updated_date: Option[time.Timestamp], creator: Option[String], last_updated_by: Option[String], body: Option[String] }
 
-pub type ListCommentsResponse = { next_token: Option[String], items: Option[List[ListCommentsItem]], total: Option[i32] }
+type ListCommentsResponse = { next_token: Option[String], items: Option[List[ListCommentsItem]], total: Option[i32] }
 
-pub type ListInvestigationsRequest = { next_token: Option[String], max_results: Option[i32], case_id: String }
+type ListInvestigationsRequest = { next_token: Option[String], max_results: Option[i32], case_id: String }
 
 /// Contains user feedback about an investigation action, including ratings and comments to help improve investigation quality.
-pub type InvestigationFeedback = { usefulness: Option[String], comment: Option[String], submitted_at: Option[time.Timestamp] }
+type InvestigationFeedback = { usefulness: Option[String], comment: Option[String], submitted_at: Option[time.Timestamp] }
 
 /// Represents a specific action or recommendation generated during a security investigation.
-pub type InvestigationAction = { investigation_id: String, action_type: String, title: String, content: String, status: String, last_updated: time.Timestamp, feedback: Option[InvestigationFeedback] }
+type InvestigationAction = { investigation_id: String, action_type: String, title: String, content: String, status: String, last_updated: time.Timestamp, feedback: Option[InvestigationFeedback] }
 
-pub type ListInvestigationsResponse = { next_token: Option[String], investigation_actions: List[InvestigationAction] }
+type ListInvestigationsResponse = { next_token: Option[String], investigation_actions: List[InvestigationAction] }
 
-pub type ListMembershipsRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListMembershipsRequest = { next_token: Option[String], max_results: Option[i32] }
 
-pub type ListMembershipItem = { membership_id: String, account_id: Option[String], region: Option[String], membership_arn: Option[String], membership_status: Option[String] }
+type ListMembershipItem = { membership_id: String, account_id: Option[String], region: Option[String], membership_arn: Option[String], membership_status: Option[String] }
 
-pub type ListMembershipsResponse = { next_token: Option[String], items: Option[List[ListMembershipItem]] }
+type ListMembershipsResponse = { next_token: Option[String], items: Option[List[ListMembershipItem]] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Map[String, String] }
+type ListTagsForResourceOutput = { tags: Map[String, String] }
 
-pub type SendFeedbackRequest = { case_id: String, result_id: String, usefulness: String, comment: Option[String] }
+type SendFeedbackRequest = { case_id: String, result_id: String, usefulness: String, comment: Option[String] }
 
 /// The response from the SendFeedback operation.
-pub type SendFeedbackResponse = { unused_: bool }
+type SendFeedbackResponse = { unused_: bool }
 
-pub type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
+type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceOutput = { unused_: bool }
+type TagResourceOutput = { unused_: bool }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceOutput = { unused_: bool }
+type UntagResourceOutput = { unused_: bool }
 
-pub type UpdateCaseRequest = { case_id: String, title: Option[String], description: Option[String], reported_incident_start_date: Option[time.Timestamp], actual_incident_start_date: Option[time.Timestamp], engagement_type: Option[String], watchers_to_add: Option[List[Watcher]], watchers_to_delete: Option[List[Watcher]], threat_actor_ip_addresses_to_add: Option[List[ThreatActorIp]], threat_actor_ip_addresses_to_delete: Option[List[ThreatActorIp]], impacted_services_to_add: Option[List[String]], impacted_services_to_delete: Option[List[String]], impacted_aws_regions_to_add: Option[List[ImpactedAwsRegion]], impacted_aws_regions_to_delete: Option[List[ImpactedAwsRegion]], impacted_accounts_to_add: Option[List[String]], impacted_accounts_to_delete: Option[List[String]], case_metadata: Option[List[CaseMetadataEntry]] }
+type UpdateCaseRequest = { case_id: String, title: Option[String], description: Option[String], reported_incident_start_date: Option[time.Timestamp], actual_incident_start_date: Option[time.Timestamp], engagement_type: Option[String], watchers_to_add: Option[List[Watcher]], watchers_to_delete: Option[List[Watcher]], threat_actor_ip_addresses_to_add: Option[List[ThreatActorIp]], threat_actor_ip_addresses_to_delete: Option[List[ThreatActorIp]], impacted_services_to_add: Option[List[String]], impacted_services_to_delete: Option[List[String]], impacted_aws_regions_to_add: Option[List[ImpactedAwsRegion]], impacted_aws_regions_to_delete: Option[List[ImpactedAwsRegion]], impacted_accounts_to_add: Option[List[String]], impacted_accounts_to_delete: Option[List[String]], case_metadata: Option[List[CaseMetadataEntry]] }
 
-pub type UpdateCaseResponse = { unused_: bool }
+type UpdateCaseResponse = { unused_: bool }
 
-pub type UpdateCaseCommentRequest = { case_id: String, comment_id: String, body: String }
+type UpdateCaseCommentRequest = { case_id: String, comment_id: String, body: String }
 
-pub type UpdateCaseCommentResponse = { comment_id: String, body: Option[String] }
+type UpdateCaseCommentResponse = { comment_id: String, body: Option[String] }
 
-pub type UpdateCaseStatusRequest = { case_id: String, case_status: String }
+type UpdateCaseStatusRequest = { case_id: String, case_status: String }
 
-pub type UpdateCaseStatusResponse = { case_status: Option[String] }
+type UpdateCaseStatusResponse = { case_status: Option[String] }
 
 /// The MembershipAccountsConfigurationsUpdatestructure represents the configuration updates for member accounts within an Amazon Web Services organization.
-pub type MembershipAccountsConfigurationsUpdate = { cover_entire_organization: Option[bool], organizational_units_to_add: Option[List[String]], organizational_units_to_remove: Option[List[String]] }
+type MembershipAccountsConfigurationsUpdate = { cover_entire_organization: Option[bool], organizational_units_to_add: Option[List[String]], organizational_units_to_remove: Option[List[String]] }
 
-pub type UpdateMembershipRequest = { membership_id: String, membership_name: Option[String], incident_response_team: Option[List[IncidentResponder]], opt_in_features: Option[List[OptInFeature]], membership_accounts_configurations_update: Option[MembershipAccountsConfigurationsUpdate], undo_membership_cancellation: Option[bool] }
+type UpdateMembershipRequest = { membership_id: String, membership_name: Option[String], incident_response_team: Option[List[IncidentResponder]], opt_in_features: Option[List[OptInFeature]], membership_accounts_configurations_update: Option[MembershipAccountsConfigurationsUpdate], undo_membership_cancellation: Option[bool] }
 
-pub type UpdateMembershipResponse = { unused_: bool }
+type UpdateMembershipResponse = { unused_: bool }
 
-pub type UpdateResolverTypeRequest = { case_id: String, resolver_type: String }
+type UpdateResolverTypeRequest = { case_id: String, resolver_type: String }
 
-pub type UpdateResolverTypeResponse = { case_id: String, case_status: Option[String], resolver_type: Option[String] }
+type UpdateResolverTypeResponse = { case_id: String, case_status: Option[String], resolver_type: Option[String] }
 
 /// A BatchGetMemberAccountDetailsRequest with its required members, the others unset.
-pub fn new_batch_get_member_account_details_request(membership_id: String) -> BatchGetMemberAccountDetailsRequest { BatchGetMemberAccountDetailsRequest(membership_id, List.new()) }
+fn new_batch_get_member_account_details_request(membership_id: String) -> BatchGetMemberAccountDetailsRequest { BatchGetMemberAccountDetailsRequest(membership_id, List.new()) }
 
-fn zero_BatchGetMemberAccountDetailsRequest() -> BatchGetMemberAccountDetailsRequest { BatchGetMemberAccountDetailsRequest(String.from(""), List.new()) }
+private fn zero_BatchGetMemberAccountDetailsRequest() -> BatchGetMemberAccountDetailsRequest { BatchGetMemberAccountDetailsRequest(String.from(""), List.new()) }
 
 /// A GetMembershipAccountDetailItem with its required members, the others unset.
-pub fn new_get_membership_account_detail_item() -> GetMembershipAccountDetailItem { GetMembershipAccountDetailItem(None, None, None) }
+fn new_get_membership_account_detail_item() -> GetMembershipAccountDetailItem { GetMembershipAccountDetailItem(None, None, None) }
 
-fn zero_GetMembershipAccountDetailItem() -> GetMembershipAccountDetailItem { GetMembershipAccountDetailItem(None, None, None) }
+private fn zero_GetMembershipAccountDetailItem() -> GetMembershipAccountDetailItem { GetMembershipAccountDetailItem(None, None, None) }
 
 /// A GetMembershipAccountDetailError with its required members, the others unset.
-pub fn new_get_membership_account_detail_error(account_id: String, error: String, message: String) -> GetMembershipAccountDetailError { GetMembershipAccountDetailError(account_id, error, message) }
+fn new_get_membership_account_detail_error(account_id: String, error: String, message: String) -> GetMembershipAccountDetailError { GetMembershipAccountDetailError(account_id, error, message) }
 
-fn zero_GetMembershipAccountDetailError() -> GetMembershipAccountDetailError { GetMembershipAccountDetailError(String.from(""), String.from(""), String.from("")) }
+private fn zero_GetMembershipAccountDetailError() -> GetMembershipAccountDetailError { GetMembershipAccountDetailError(String.from(""), String.from(""), String.from("")) }
 
 /// A BatchGetMemberAccountDetailsResponse with its required members, the others unset.
-pub fn new_batch_get_member_account_details_response() -> BatchGetMemberAccountDetailsResponse { BatchGetMemberAccountDetailsResponse(None, None) }
+fn new_batch_get_member_account_details_response() -> BatchGetMemberAccountDetailsResponse { BatchGetMemberAccountDetailsResponse(None, None) }
 
-fn zero_BatchGetMemberAccountDetailsResponse() -> BatchGetMemberAccountDetailsResponse { BatchGetMemberAccountDetailsResponse(None, None) }
+private fn zero_BatchGetMemberAccountDetailsResponse() -> BatchGetMemberAccountDetailsResponse { BatchGetMemberAccountDetailsResponse(None, None) }
 
 /// A CancelMembershipRequest with its required members, the others unset.
-pub fn new_cancel_membership_request(membership_id: String) -> CancelMembershipRequest { CancelMembershipRequest(membership_id) }
+fn new_cancel_membership_request(membership_id: String) -> CancelMembershipRequest { CancelMembershipRequest(membership_id) }
 
-fn zero_CancelMembershipRequest() -> CancelMembershipRequest { CancelMembershipRequest(String.from("")) }
+private fn zero_CancelMembershipRequest() -> CancelMembershipRequest { CancelMembershipRequest(String.from("")) }
 
 /// A CancelMembershipResponse with its required members, the others unset.
-pub fn new_cancel_membership_response(membership_id: String) -> CancelMembershipResponse { CancelMembershipResponse(membership_id) }
+fn new_cancel_membership_response(membership_id: String) -> CancelMembershipResponse { CancelMembershipResponse(membership_id) }
 
-fn zero_CancelMembershipResponse() -> CancelMembershipResponse { CancelMembershipResponse(String.from("")) }
+private fn zero_CancelMembershipResponse() -> CancelMembershipResponse { CancelMembershipResponse(String.from("")) }
 
 /// A CloseCaseRequest with its required members, the others unset.
-pub fn new_close_case_request(case_id: String) -> CloseCaseRequest { CloseCaseRequest(case_id) }
+fn new_close_case_request(case_id: String) -> CloseCaseRequest { CloseCaseRequest(case_id) }
 
-fn zero_CloseCaseRequest() -> CloseCaseRequest { CloseCaseRequest(String.from("")) }
+private fn zero_CloseCaseRequest() -> CloseCaseRequest { CloseCaseRequest(String.from("")) }
 
 /// A CloseCaseResponse with its required members, the others unset.
-pub fn new_close_case_response() -> CloseCaseResponse { CloseCaseResponse(None, None) }
+fn new_close_case_response() -> CloseCaseResponse { CloseCaseResponse(None, None) }
 
-fn zero_CloseCaseResponse() -> CloseCaseResponse { CloseCaseResponse(None, None) }
+private fn zero_CloseCaseResponse() -> CloseCaseResponse { CloseCaseResponse(None, None) }
 
 /// A Watcher with its required members, the others unset.
-pub fn new_watcher(email: String) -> Watcher { Watcher(email, None, None) }
+fn new_watcher(email: String) -> Watcher { Watcher(email, None, None) }
 
-fn zero_Watcher() -> Watcher { Watcher(String.from(""), None, None) }
+private fn zero_Watcher() -> Watcher { Watcher(String.from(""), None, None) }
 
 /// A ThreatActorIp with its required members, the others unset.
-pub fn new_threat_actor_ip(ip_address: String) -> ThreatActorIp { ThreatActorIp(ip_address, None) }
+fn new_threat_actor_ip(ip_address: String) -> ThreatActorIp { ThreatActorIp(ip_address, None) }
 
-fn zero_ThreatActorIp() -> ThreatActorIp { ThreatActorIp(String.from(""), None) }
+private fn zero_ThreatActorIp() -> ThreatActorIp { ThreatActorIp(String.from(""), None) }
 
 /// A ImpactedAwsRegion with its required members, the others unset.
-pub fn new_impacted_aws_region(region: String) -> ImpactedAwsRegion { ImpactedAwsRegion(region) }
+fn new_impacted_aws_region(region: String) -> ImpactedAwsRegion { ImpactedAwsRegion(region) }
 
-fn zero_ImpactedAwsRegion() -> ImpactedAwsRegion { ImpactedAwsRegion(String.from("")) }
+private fn zero_ImpactedAwsRegion() -> ImpactedAwsRegion { ImpactedAwsRegion(String.from("")) }
 
 /// A CreateCaseRequest with its required members, the others unset.
-pub fn new_create_case_request(resolver_type: String, title: String, description: String, engagement_type: String, reported_incident_start_date: time.Timestamp) -> CreateCaseRequest { CreateCaseRequest(None, resolver_type, title, description, engagement_type, reported_incident_start_date, List.new(), List.new(), None, None, None, None) }
+fn new_create_case_request(resolver_type: String, title: String, description: String, engagement_type: String, reported_incident_start_date: time.Timestamp) -> CreateCaseRequest { CreateCaseRequest(None, resolver_type, title, description, engagement_type, reported_incident_start_date, List.new(), List.new(), None, None, None, None) }
 
-fn zero_CreateCaseRequest() -> CreateCaseRequest { CreateCaseRequest(None, String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), List.new(), List.new(), None, None, None, None) }
+private fn zero_CreateCaseRequest() -> CreateCaseRequest { CreateCaseRequest(None, String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), List.new(), List.new(), None, None, None, None) }
 
 /// A CreateCaseResponse with its required members, the others unset.
-pub fn new_create_case_response(case_id: String) -> CreateCaseResponse { CreateCaseResponse(case_id) }
+fn new_create_case_response(case_id: String) -> CreateCaseResponse { CreateCaseResponse(case_id) }
 
-fn zero_CreateCaseResponse() -> CreateCaseResponse { CreateCaseResponse(String.from("")) }
+private fn zero_CreateCaseResponse() -> CreateCaseResponse { CreateCaseResponse(String.from("")) }
 
 /// A CreateCaseCommentRequest with its required members, the others unset.
-pub fn new_create_case_comment_request(case_id: String, body: String) -> CreateCaseCommentRequest { CreateCaseCommentRequest(case_id, None, body) }
+fn new_create_case_comment_request(case_id: String, body: String) -> CreateCaseCommentRequest { CreateCaseCommentRequest(case_id, None, body) }
 
-fn zero_CreateCaseCommentRequest() -> CreateCaseCommentRequest { CreateCaseCommentRequest(String.from(""), None, String.from("")) }
+private fn zero_CreateCaseCommentRequest() -> CreateCaseCommentRequest { CreateCaseCommentRequest(String.from(""), None, String.from("")) }
 
 /// A CreateCaseCommentResponse with its required members, the others unset.
-pub fn new_create_case_comment_response(comment_id: String) -> CreateCaseCommentResponse { CreateCaseCommentResponse(comment_id) }
+fn new_create_case_comment_response(comment_id: String) -> CreateCaseCommentResponse { CreateCaseCommentResponse(comment_id) }
 
-fn zero_CreateCaseCommentResponse() -> CreateCaseCommentResponse { CreateCaseCommentResponse(String.from("")) }
+private fn zero_CreateCaseCommentResponse() -> CreateCaseCommentResponse { CreateCaseCommentResponse(String.from("")) }
 
 /// A IncidentResponder with its required members, the others unset.
-pub fn new_incident_responder(name: String, job_title: String, email: String) -> IncidentResponder { IncidentResponder(name, job_title, email, None) }
+fn new_incident_responder(name: String, job_title: String, email: String) -> IncidentResponder { IncidentResponder(name, job_title, email, None) }
 
-fn zero_IncidentResponder() -> IncidentResponder { IncidentResponder(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_IncidentResponder() -> IncidentResponder { IncidentResponder(String.from(""), String.from(""), String.from(""), None) }
 
 /// A OptInFeature with its required members, the others unset.
-pub fn new_opt_in_feature(feature_name: String, is_enabled: bool) -> OptInFeature { OptInFeature(feature_name, is_enabled) }
+fn new_opt_in_feature(feature_name: String, is_enabled: bool) -> OptInFeature { OptInFeature(feature_name, is_enabled) }
 
-fn zero_OptInFeature() -> OptInFeature { OptInFeature(String.from(""), false) }
+private fn zero_OptInFeature() -> OptInFeature { OptInFeature(String.from(""), false) }
 
 /// A CreateMembershipRequest with its required members, the others unset.
-pub fn new_create_membership_request(membership_name: String) -> CreateMembershipRequest { CreateMembershipRequest(None, membership_name, List.new(), None, None, None) }
+fn new_create_membership_request(membership_name: String) -> CreateMembershipRequest { CreateMembershipRequest(None, membership_name, List.new(), None, None, None) }
 
-fn zero_CreateMembershipRequest() -> CreateMembershipRequest { CreateMembershipRequest(None, String.from(""), List.new(), None, None, None) }
+private fn zero_CreateMembershipRequest() -> CreateMembershipRequest { CreateMembershipRequest(None, String.from(""), List.new(), None, None, None) }
 
 /// A CreateMembershipResponse with its required members, the others unset.
-pub fn new_create_membership_response(membership_id: String) -> CreateMembershipResponse { CreateMembershipResponse(membership_id) }
+fn new_create_membership_response(membership_id: String) -> CreateMembershipResponse { CreateMembershipResponse(membership_id) }
 
-fn zero_CreateMembershipResponse() -> CreateMembershipResponse { CreateMembershipResponse(String.from("")) }
+private fn zero_CreateMembershipResponse() -> CreateMembershipResponse { CreateMembershipResponse(String.from("")) }
 
 /// A GetCaseRequest with its required members, the others unset.
-pub fn new_get_case_request(case_id: String) -> GetCaseRequest { GetCaseRequest(case_id) }
+fn new_get_case_request(case_id: String) -> GetCaseRequest { GetCaseRequest(case_id) }
 
-fn zero_GetCaseRequest() -> GetCaseRequest { GetCaseRequest(String.from("")) }
+private fn zero_GetCaseRequest() -> GetCaseRequest { GetCaseRequest(String.from("")) }
 
 /// A CaseAttachmentAttributes with its required members, the others unset.
-pub fn new_case_attachment_attributes(attachment_id: String, file_name: String, attachment_status: String, creator: String, created_date: time.Timestamp) -> CaseAttachmentAttributes { CaseAttachmentAttributes(attachment_id, file_name, attachment_status, creator, created_date) }
+fn new_case_attachment_attributes(attachment_id: String, file_name: String, attachment_status: String, creator: String, created_date: time.Timestamp) -> CaseAttachmentAttributes { CaseAttachmentAttributes(attachment_id, file_name, attachment_status, creator, created_date) }
 
-fn zero_CaseAttachmentAttributes() -> CaseAttachmentAttributes { CaseAttachmentAttributes(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_CaseAttachmentAttributes() -> CaseAttachmentAttributes { CaseAttachmentAttributes(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
 /// A CaseMetadataEntry with its required members, the others unset.
-pub fn new_case_metadata_entry(key: String, value: String) -> CaseMetadataEntry { CaseMetadataEntry(key, value) }
+fn new_case_metadata_entry(key: String, value: String) -> CaseMetadataEntry { CaseMetadataEntry(key, value) }
 
-fn zero_CaseMetadataEntry() -> CaseMetadataEntry { CaseMetadataEntry(String.from(""), String.from("")) }
+private fn zero_CaseMetadataEntry() -> CaseMetadataEntry { CaseMetadataEntry(String.from(""), String.from("")) }
 
 /// A GetCaseResponse with its required members, the others unset.
-pub fn new_get_case_response() -> GetCaseResponse { GetCaseResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_case_response() -> GetCaseResponse { GetCaseResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetCaseResponse() -> GetCaseResponse { GetCaseResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetCaseResponse() -> GetCaseResponse { GetCaseResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetCaseAttachmentDownloadUrlRequest with its required members, the others unset.
-pub fn new_get_case_attachment_download_url_request(case_id: String, attachment_id: String) -> GetCaseAttachmentDownloadUrlRequest { GetCaseAttachmentDownloadUrlRequest(case_id, attachment_id) }
+fn new_get_case_attachment_download_url_request(case_id: String, attachment_id: String) -> GetCaseAttachmentDownloadUrlRequest { GetCaseAttachmentDownloadUrlRequest(case_id, attachment_id) }
 
-fn zero_GetCaseAttachmentDownloadUrlRequest() -> GetCaseAttachmentDownloadUrlRequest { GetCaseAttachmentDownloadUrlRequest(String.from(""), String.from("")) }
+private fn zero_GetCaseAttachmentDownloadUrlRequest() -> GetCaseAttachmentDownloadUrlRequest { GetCaseAttachmentDownloadUrlRequest(String.from(""), String.from("")) }
 
 /// A GetCaseAttachmentDownloadUrlResponse with its required members, the others unset.
-pub fn new_get_case_attachment_download_url_response(attachment_presigned_url: String) -> GetCaseAttachmentDownloadUrlResponse { GetCaseAttachmentDownloadUrlResponse(attachment_presigned_url) }
+fn new_get_case_attachment_download_url_response(attachment_presigned_url: String) -> GetCaseAttachmentDownloadUrlResponse { GetCaseAttachmentDownloadUrlResponse(attachment_presigned_url) }
 
-fn zero_GetCaseAttachmentDownloadUrlResponse() -> GetCaseAttachmentDownloadUrlResponse { GetCaseAttachmentDownloadUrlResponse(String.from("")) }
+private fn zero_GetCaseAttachmentDownloadUrlResponse() -> GetCaseAttachmentDownloadUrlResponse { GetCaseAttachmentDownloadUrlResponse(String.from("")) }
 
 /// A GetCaseAttachmentUploadUrlRequest with its required members, the others unset.
-pub fn new_get_case_attachment_upload_url_request(case_id: String, file_name: String, content_length: i64) -> GetCaseAttachmentUploadUrlRequest { GetCaseAttachmentUploadUrlRequest(case_id, file_name, content_length, None) }
+fn new_get_case_attachment_upload_url_request(case_id: String, file_name: String, content_length: i64) -> GetCaseAttachmentUploadUrlRequest { GetCaseAttachmentUploadUrlRequest(case_id, file_name, content_length, None) }
 
-fn zero_GetCaseAttachmentUploadUrlRequest() -> GetCaseAttachmentUploadUrlRequest { GetCaseAttachmentUploadUrlRequest(String.from(""), String.from(""), 0, None) }
+private fn zero_GetCaseAttachmentUploadUrlRequest() -> GetCaseAttachmentUploadUrlRequest { GetCaseAttachmentUploadUrlRequest(String.from(""), String.from(""), 0, None) }
 
 /// A GetCaseAttachmentUploadUrlResponse with its required members, the others unset.
-pub fn new_get_case_attachment_upload_url_response(attachment_presigned_url: String) -> GetCaseAttachmentUploadUrlResponse { GetCaseAttachmentUploadUrlResponse(attachment_presigned_url) }
+fn new_get_case_attachment_upload_url_response(attachment_presigned_url: String) -> GetCaseAttachmentUploadUrlResponse { GetCaseAttachmentUploadUrlResponse(attachment_presigned_url) }
 
-fn zero_GetCaseAttachmentUploadUrlResponse() -> GetCaseAttachmentUploadUrlResponse { GetCaseAttachmentUploadUrlResponse(String.from("")) }
+private fn zero_GetCaseAttachmentUploadUrlResponse() -> GetCaseAttachmentUploadUrlResponse { GetCaseAttachmentUploadUrlResponse(String.from("")) }
 
 /// A GetFindingMetricsRequest with its required members, the others unset.
-pub fn new_get_finding_metrics_request(membership_id: String, start_date: time.Timestamp, end_date: time.Timestamp) -> GetFindingMetricsRequest { GetFindingMetricsRequest(membership_id, start_date, end_date) }
+fn new_get_finding_metrics_request(membership_id: String, start_date: time.Timestamp, end_date: time.Timestamp) -> GetFindingMetricsRequest { GetFindingMetricsRequest(membership_id, start_date, end_date) }
 
-fn zero_GetFindingMetricsRequest() -> GetFindingMetricsRequest { GetFindingMetricsRequest(String.from(""), time.unix(0), time.unix(0)) }
+private fn zero_GetFindingMetricsRequest() -> GetFindingMetricsRequest { GetFindingMetricsRequest(String.from(""), time.unix(0), time.unix(0)) }
 
 /// A GetFindingMetricsResponse with its required members, the others unset.
-pub fn new_get_finding_metrics_response(findings_ingested_security_hub: i64, findings_ingested_guard_duty: i64, findings_triaged: i64, findings_triaged_false_positive: i64, findings_investigated: i64, findings_investigated_false_positive: i64, findings_escalated: i64, findings_escalated_false_positive: i64, findings_true_positive: i64, findings_investigated_in_progress: i64, findings_escalated_in_progress: i64) -> GetFindingMetricsResponse { GetFindingMetricsResponse(findings_ingested_security_hub, findings_ingested_guard_duty, findings_triaged, findings_triaged_false_positive, None, findings_investigated, findings_investigated_false_positive, findings_escalated, findings_escalated_false_positive, findings_true_positive, None, findings_investigated_in_progress, findings_escalated_in_progress, None) }
+fn new_get_finding_metrics_response(findings_ingested_security_hub: i64, findings_ingested_guard_duty: i64, findings_triaged: i64, findings_triaged_false_positive: i64, findings_investigated: i64, findings_investigated_false_positive: i64, findings_escalated: i64, findings_escalated_false_positive: i64, findings_true_positive: i64, findings_investigated_in_progress: i64, findings_escalated_in_progress: i64) -> GetFindingMetricsResponse { GetFindingMetricsResponse(findings_ingested_security_hub, findings_ingested_guard_duty, findings_triaged, findings_triaged_false_positive, None, findings_investigated, findings_investigated_false_positive, findings_escalated, findings_escalated_false_positive, findings_true_positive, None, findings_investigated_in_progress, findings_escalated_in_progress, None) }
 
-fn zero_GetFindingMetricsResponse() -> GetFindingMetricsResponse { GetFindingMetricsResponse(0, 0, 0, 0, None, 0, 0, 0, 0, 0, None, 0, 0, None) }
+private fn zero_GetFindingMetricsResponse() -> GetFindingMetricsResponse { GetFindingMetricsResponse(0, 0, 0, 0, None, 0, 0, 0, 0, 0, None, 0, 0, None) }
 
 /// A GetMembershipRequest with its required members, the others unset.
-pub fn new_get_membership_request(membership_id: String) -> GetMembershipRequest { GetMembershipRequest(membership_id) }
+fn new_get_membership_request(membership_id: String) -> GetMembershipRequest { GetMembershipRequest(membership_id) }
 
-fn zero_GetMembershipRequest() -> GetMembershipRequest { GetMembershipRequest(String.from("")) }
+private fn zero_GetMembershipRequest() -> GetMembershipRequest { GetMembershipRequest(String.from("")) }
 
 /// A MembershipAccountsConfigurations with its required members, the others unset.
-pub fn new_membership_accounts_configurations() -> MembershipAccountsConfigurations { MembershipAccountsConfigurations(None, None) }
+fn new_membership_accounts_configurations() -> MembershipAccountsConfigurations { MembershipAccountsConfigurations(None, None) }
 
-fn zero_MembershipAccountsConfigurations() -> MembershipAccountsConfigurations { MembershipAccountsConfigurations(None, None) }
+private fn zero_MembershipAccountsConfigurations() -> MembershipAccountsConfigurations { MembershipAccountsConfigurations(None, None) }
 
 /// A GetMembershipResponse with its required members, the others unset.
-pub fn new_get_membership_response(membership_id: String) -> GetMembershipResponse { GetMembershipResponse(membership_id, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_membership_response(membership_id: String) -> GetMembershipResponse { GetMembershipResponse(membership_id, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetMembershipResponse() -> GetMembershipResponse { GetMembershipResponse(String.from(""), None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetMembershipResponse() -> GetMembershipResponse { GetMembershipResponse(String.from(""), None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListCaseEditsRequest with its required members, the others unset.
-pub fn new_list_case_edits_request(case_id: String) -> ListCaseEditsRequest { ListCaseEditsRequest(None, None, case_id) }
+fn new_list_case_edits_request(case_id: String) -> ListCaseEditsRequest { ListCaseEditsRequest(None, None, case_id) }
 
-fn zero_ListCaseEditsRequest() -> ListCaseEditsRequest { ListCaseEditsRequest(None, None, String.from("")) }
+private fn zero_ListCaseEditsRequest() -> ListCaseEditsRequest { ListCaseEditsRequest(None, None, String.from("")) }
 
 /// A CaseEditItem with its required members, the others unset.
-pub fn new_case_edit_item() -> CaseEditItem { CaseEditItem(None, None, None, None) }
+fn new_case_edit_item() -> CaseEditItem { CaseEditItem(None, None, None, None) }
 
-fn zero_CaseEditItem() -> CaseEditItem { CaseEditItem(None, None, None, None) }
+private fn zero_CaseEditItem() -> CaseEditItem { CaseEditItem(None, None, None, None) }
 
 /// A ListCaseEditsResponse with its required members, the others unset.
-pub fn new_list_case_edits_response() -> ListCaseEditsResponse { ListCaseEditsResponse(None, None, None) }
+fn new_list_case_edits_response() -> ListCaseEditsResponse { ListCaseEditsResponse(None, None, None) }
 
-fn zero_ListCaseEditsResponse() -> ListCaseEditsResponse { ListCaseEditsResponse(None, None, None) }
+private fn zero_ListCaseEditsResponse() -> ListCaseEditsResponse { ListCaseEditsResponse(None, None, None) }
 
 /// A ListCasesRequest with its required members, the others unset.
-pub fn new_list_cases_request() -> ListCasesRequest { ListCasesRequest(None, None) }
+fn new_list_cases_request() -> ListCasesRequest { ListCasesRequest(None, None) }
 
-fn zero_ListCasesRequest() -> ListCasesRequest { ListCasesRequest(None, None) }
+private fn zero_ListCasesRequest() -> ListCasesRequest { ListCasesRequest(None, None) }
 
 /// A ListCasesItem with its required members, the others unset.
-pub fn new_list_cases_item(case_id: String) -> ListCasesItem { ListCasesItem(case_id, None, None, None, None, None, None, None, None, None) }
+fn new_list_cases_item(case_id: String) -> ListCasesItem { ListCasesItem(case_id, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ListCasesItem() -> ListCasesItem { ListCasesItem(String.from(""), None, None, None, None, None, None, None, None, None) }
+private fn zero_ListCasesItem() -> ListCasesItem { ListCasesItem(String.from(""), None, None, None, None, None, None, None, None, None) }
 
 /// A ListCasesResponse with its required members, the others unset.
-pub fn new_list_cases_response() -> ListCasesResponse { ListCasesResponse(None, None, None) }
+fn new_list_cases_response() -> ListCasesResponse { ListCasesResponse(None, None, None) }
 
-fn zero_ListCasesResponse() -> ListCasesResponse { ListCasesResponse(None, None, None) }
+private fn zero_ListCasesResponse() -> ListCasesResponse { ListCasesResponse(None, None, None) }
 
 /// A ListCommentsRequest with its required members, the others unset.
-pub fn new_list_comments_request(case_id: String) -> ListCommentsRequest { ListCommentsRequest(None, None, case_id) }
+fn new_list_comments_request(case_id: String) -> ListCommentsRequest { ListCommentsRequest(None, None, case_id) }
 
-fn zero_ListCommentsRequest() -> ListCommentsRequest { ListCommentsRequest(None, None, String.from("")) }
+private fn zero_ListCommentsRequest() -> ListCommentsRequest { ListCommentsRequest(None, None, String.from("")) }
 
 /// A ListCommentsItem with its required members, the others unset.
-pub fn new_list_comments_item(comment_id: String) -> ListCommentsItem { ListCommentsItem(comment_id, None, None, None, None, None) }
+fn new_list_comments_item(comment_id: String) -> ListCommentsItem { ListCommentsItem(comment_id, None, None, None, None, None) }
 
-fn zero_ListCommentsItem() -> ListCommentsItem { ListCommentsItem(String.from(""), None, None, None, None, None) }
+private fn zero_ListCommentsItem() -> ListCommentsItem { ListCommentsItem(String.from(""), None, None, None, None, None) }
 
 /// A ListCommentsResponse with its required members, the others unset.
-pub fn new_list_comments_response() -> ListCommentsResponse { ListCommentsResponse(None, None, None) }
+fn new_list_comments_response() -> ListCommentsResponse { ListCommentsResponse(None, None, None) }
 
-fn zero_ListCommentsResponse() -> ListCommentsResponse { ListCommentsResponse(None, None, None) }
+private fn zero_ListCommentsResponse() -> ListCommentsResponse { ListCommentsResponse(None, None, None) }
 
 /// A ListInvestigationsRequest with its required members, the others unset.
-pub fn new_list_investigations_request(case_id: String) -> ListInvestigationsRequest { ListInvestigationsRequest(None, None, case_id) }
+fn new_list_investigations_request(case_id: String) -> ListInvestigationsRequest { ListInvestigationsRequest(None, None, case_id) }
 
-fn zero_ListInvestigationsRequest() -> ListInvestigationsRequest { ListInvestigationsRequest(None, None, String.from("")) }
+private fn zero_ListInvestigationsRequest() -> ListInvestigationsRequest { ListInvestigationsRequest(None, None, String.from("")) }
 
 /// A InvestigationFeedback with its required members, the others unset.
-pub fn new_investigation_feedback() -> InvestigationFeedback { InvestigationFeedback(None, None, None) }
+fn new_investigation_feedback() -> InvestigationFeedback { InvestigationFeedback(None, None, None) }
 
-fn zero_InvestigationFeedback() -> InvestigationFeedback { InvestigationFeedback(None, None, None) }
+private fn zero_InvestigationFeedback() -> InvestigationFeedback { InvestigationFeedback(None, None, None) }
 
 /// A InvestigationAction with its required members, the others unset.
-pub fn new_investigation_action(investigation_id: String, action_type: String, title: String, content: String, status: String, last_updated: time.Timestamp) -> InvestigationAction { InvestigationAction(investigation_id, action_type, title, content, status, last_updated, None) }
+fn new_investigation_action(investigation_id: String, action_type: String, title: String, content: String, status: String, last_updated: time.Timestamp) -> InvestigationAction { InvestigationAction(investigation_id, action_type, title, content, status, last_updated, None) }
 
-fn zero_InvestigationAction() -> InvestigationAction { InvestigationAction(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), None) }
+private fn zero_InvestigationAction() -> InvestigationAction { InvestigationAction(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), None) }
 
 /// A ListInvestigationsResponse with its required members, the others unset.
-pub fn new_list_investigations_response() -> ListInvestigationsResponse { ListInvestigationsResponse(None, List.new()) }
+fn new_list_investigations_response() -> ListInvestigationsResponse { ListInvestigationsResponse(None, List.new()) }
 
-fn zero_ListInvestigationsResponse() -> ListInvestigationsResponse { ListInvestigationsResponse(None, List.new()) }
+private fn zero_ListInvestigationsResponse() -> ListInvestigationsResponse { ListInvestigationsResponse(None, List.new()) }
 
 /// A ListMembershipsRequest with its required members, the others unset.
-pub fn new_list_memberships_request() -> ListMembershipsRequest { ListMembershipsRequest(None, None) }
+fn new_list_memberships_request() -> ListMembershipsRequest { ListMembershipsRequest(None, None) }
 
-fn zero_ListMembershipsRequest() -> ListMembershipsRequest { ListMembershipsRequest(None, None) }
+private fn zero_ListMembershipsRequest() -> ListMembershipsRequest { ListMembershipsRequest(None, None) }
 
 /// A ListMembershipItem with its required members, the others unset.
-pub fn new_list_membership_item(membership_id: String) -> ListMembershipItem { ListMembershipItem(membership_id, None, None, None, None) }
+fn new_list_membership_item(membership_id: String) -> ListMembershipItem { ListMembershipItem(membership_id, None, None, None, None) }
 
-fn zero_ListMembershipItem() -> ListMembershipItem { ListMembershipItem(String.from(""), None, None, None, None) }
+private fn zero_ListMembershipItem() -> ListMembershipItem { ListMembershipItem(String.from(""), None, None, None, None) }
 
 /// A ListMembershipsResponse with its required members, the others unset.
-pub fn new_list_memberships_response() -> ListMembershipsResponse { ListMembershipsResponse(None, None) }
+fn new_list_memberships_response() -> ListMembershipsResponse { ListMembershipsResponse(None, None) }
 
-fn zero_ListMembershipsResponse() -> ListMembershipsResponse { ListMembershipsResponse(None, None) }
+private fn zero_ListMembershipsResponse() -> ListMembershipsResponse { ListMembershipsResponse(None, None) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(Map.deterministic()) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(Map.deterministic()) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(Map.deterministic()) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(Map.deterministic()) }
 
 /// A SendFeedbackRequest with its required members, the others unset.
-pub fn new_send_feedback_request(case_id: String, result_id: String, usefulness: String) -> SendFeedbackRequest { SendFeedbackRequest(case_id, result_id, usefulness, None) }
+fn new_send_feedback_request(case_id: String, result_id: String, usefulness: String) -> SendFeedbackRequest { SendFeedbackRequest(case_id, result_id, usefulness, None) }
 
-fn zero_SendFeedbackRequest() -> SendFeedbackRequest { SendFeedbackRequest(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_SendFeedbackRequest() -> SendFeedbackRequest { SendFeedbackRequest(String.from(""), String.from(""), String.from(""), None) }
 
 /// A SendFeedbackResponse with its required members, the others unset.
-pub fn new_send_feedback_response() -> SendFeedbackResponse { SendFeedbackResponse(false) }
+fn new_send_feedback_response() -> SendFeedbackResponse { SendFeedbackResponse(false) }
 
-fn zero_SendFeedbackResponse() -> SendFeedbackResponse { SendFeedbackResponse(false) }
+private fn zero_SendFeedbackResponse() -> SendFeedbackResponse { SendFeedbackResponse(false) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
 
 /// A TagResourceOutput with its required members, the others unset.
-pub fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
+fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
 
-fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
+private fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UntagResourceOutput with its required members, the others unset.
-pub fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
+fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
 
-fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
+private fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
 
 /// A UpdateCaseRequest with its required members, the others unset.
-pub fn new_update_case_request(case_id: String) -> UpdateCaseRequest { UpdateCaseRequest(case_id, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_update_case_request(case_id: String) -> UpdateCaseRequest { UpdateCaseRequest(case_id, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateCaseRequest() -> UpdateCaseRequest { UpdateCaseRequest(String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateCaseRequest() -> UpdateCaseRequest { UpdateCaseRequest(String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A UpdateCaseResponse with its required members, the others unset.
-pub fn new_update_case_response() -> UpdateCaseResponse { UpdateCaseResponse(false) }
+fn new_update_case_response() -> UpdateCaseResponse { UpdateCaseResponse(false) }
 
-fn zero_UpdateCaseResponse() -> UpdateCaseResponse { UpdateCaseResponse(false) }
+private fn zero_UpdateCaseResponse() -> UpdateCaseResponse { UpdateCaseResponse(false) }
 
 /// A UpdateCaseCommentRequest with its required members, the others unset.
-pub fn new_update_case_comment_request(case_id: String, comment_id: String, body: String) -> UpdateCaseCommentRequest { UpdateCaseCommentRequest(case_id, comment_id, body) }
+fn new_update_case_comment_request(case_id: String, comment_id: String, body: String) -> UpdateCaseCommentRequest { UpdateCaseCommentRequest(case_id, comment_id, body) }
 
-fn zero_UpdateCaseCommentRequest() -> UpdateCaseCommentRequest { UpdateCaseCommentRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_UpdateCaseCommentRequest() -> UpdateCaseCommentRequest { UpdateCaseCommentRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A UpdateCaseCommentResponse with its required members, the others unset.
-pub fn new_update_case_comment_response(comment_id: String) -> UpdateCaseCommentResponse { UpdateCaseCommentResponse(comment_id, None) }
+fn new_update_case_comment_response(comment_id: String) -> UpdateCaseCommentResponse { UpdateCaseCommentResponse(comment_id, None) }
 
-fn zero_UpdateCaseCommentResponse() -> UpdateCaseCommentResponse { UpdateCaseCommentResponse(String.from(""), None) }
+private fn zero_UpdateCaseCommentResponse() -> UpdateCaseCommentResponse { UpdateCaseCommentResponse(String.from(""), None) }
 
 /// A UpdateCaseStatusRequest with its required members, the others unset.
-pub fn new_update_case_status_request(case_id: String, case_status: String) -> UpdateCaseStatusRequest { UpdateCaseStatusRequest(case_id, case_status) }
+fn new_update_case_status_request(case_id: String, case_status: String) -> UpdateCaseStatusRequest { UpdateCaseStatusRequest(case_id, case_status) }
 
-fn zero_UpdateCaseStatusRequest() -> UpdateCaseStatusRequest { UpdateCaseStatusRequest(String.from(""), String.from("")) }
+private fn zero_UpdateCaseStatusRequest() -> UpdateCaseStatusRequest { UpdateCaseStatusRequest(String.from(""), String.from("")) }
 
 /// A UpdateCaseStatusResponse with its required members, the others unset.
-pub fn new_update_case_status_response() -> UpdateCaseStatusResponse { UpdateCaseStatusResponse(None) }
+fn new_update_case_status_response() -> UpdateCaseStatusResponse { UpdateCaseStatusResponse(None) }
 
-fn zero_UpdateCaseStatusResponse() -> UpdateCaseStatusResponse { UpdateCaseStatusResponse(None) }
+private fn zero_UpdateCaseStatusResponse() -> UpdateCaseStatusResponse { UpdateCaseStatusResponse(None) }
 
 /// A MembershipAccountsConfigurationsUpdate with its required members, the others unset.
-pub fn new_membership_accounts_configurations_update() -> MembershipAccountsConfigurationsUpdate { MembershipAccountsConfigurationsUpdate(None, None, None) }
+fn new_membership_accounts_configurations_update() -> MembershipAccountsConfigurationsUpdate { MembershipAccountsConfigurationsUpdate(None, None, None) }
 
-fn zero_MembershipAccountsConfigurationsUpdate() -> MembershipAccountsConfigurationsUpdate { MembershipAccountsConfigurationsUpdate(None, None, None) }
+private fn zero_MembershipAccountsConfigurationsUpdate() -> MembershipAccountsConfigurationsUpdate { MembershipAccountsConfigurationsUpdate(None, None, None) }
 
 /// A UpdateMembershipRequest with its required members, the others unset.
-pub fn new_update_membership_request(membership_id: String) -> UpdateMembershipRequest { UpdateMembershipRequest(membership_id, None, None, None, None, None) }
+fn new_update_membership_request(membership_id: String) -> UpdateMembershipRequest { UpdateMembershipRequest(membership_id, None, None, None, None, None) }
 
-fn zero_UpdateMembershipRequest() -> UpdateMembershipRequest { UpdateMembershipRequest(String.from(""), None, None, None, None, None) }
+private fn zero_UpdateMembershipRequest() -> UpdateMembershipRequest { UpdateMembershipRequest(String.from(""), None, None, None, None, None) }
 
 /// A UpdateMembershipResponse with its required members, the others unset.
-pub fn new_update_membership_response() -> UpdateMembershipResponse { UpdateMembershipResponse(false) }
+fn new_update_membership_response() -> UpdateMembershipResponse { UpdateMembershipResponse(false) }
 
-fn zero_UpdateMembershipResponse() -> UpdateMembershipResponse { UpdateMembershipResponse(false) }
+private fn zero_UpdateMembershipResponse() -> UpdateMembershipResponse { UpdateMembershipResponse(false) }
 
 /// A UpdateResolverTypeRequest with its required members, the others unset.
-pub fn new_update_resolver_type_request(case_id: String, resolver_type: String) -> UpdateResolverTypeRequest { UpdateResolverTypeRequest(case_id, resolver_type) }
+fn new_update_resolver_type_request(case_id: String, resolver_type: String) -> UpdateResolverTypeRequest { UpdateResolverTypeRequest(case_id, resolver_type) }
 
-fn zero_UpdateResolverTypeRequest() -> UpdateResolverTypeRequest { UpdateResolverTypeRequest(String.from(""), String.from("")) }
+private fn zero_UpdateResolverTypeRequest() -> UpdateResolverTypeRequest { UpdateResolverTypeRequest(String.from(""), String.from("")) }
 
 /// A UpdateResolverTypeResponse with its required members, the others unset.
-pub fn new_update_resolver_type_response(case_id: String) -> UpdateResolverTypeResponse { UpdateResolverTypeResponse(case_id, None, None) }
+fn new_update_resolver_type_response(case_id: String) -> UpdateResolverTypeResponse { UpdateResolverTypeResponse(case_id, None, None) }
 
-fn zero_UpdateResolverTypeResponse() -> UpdateResolverTypeResponse { UpdateResolverTypeResponse(String.from(""), None, None) }
+private fn zero_UpdateResolverTypeResponse() -> UpdateResolverTypeResponse { UpdateResolverTypeResponse(String.from(""), None, None) }
 
-fn js_CAWSAccountIds(inout w: json.Writer, v: List[String]) {
+private fn js_CAWSAccountIds(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -507,14 +507,14 @@ fn js_CAWSAccountIds(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_BatchGetMemberAccountDetailsRequest(inout w: json.Writer, v: BatchGetMemberAccountDetailsRequest) {
+private fn js_BatchGetMemberAccountDetailsRequest(inout w: json.Writer, v: BatchGetMemberAccountDetailsRequest) {
     w.begin_object()
     w.key(sys.lit("accountIds"))
     js_CAWSAccountIds(inout w, v.account_ids)
     w.end_object()
 }
 
-fn jd_GetMembershipAccountDetailItem(d: json.Doc, id: u32) -> GetMembershipAccountDetailItem {
+private fn jd_GetMembershipAccountDetailItem(d: json.Doc, id: u32) -> GetMembershipAccountDetailItem {
     GetMembershipAccountDetailItem(
         match codec.member(d, id, "accountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "relationshipStatus") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -522,7 +522,7 @@ fn jd_GetMembershipAccountDetailItem(d: json.Doc, id: u32) -> GetMembershipAccou
     )
 }
 
-fn jd_CGetMembershipAccountDetailItems(d: json.Doc, id: u32) -> List[GetMembershipAccountDetailItem] {
+private fn jd_CGetMembershipAccountDetailItems(d: json.Doc, id: u32) -> List[GetMembershipAccountDetailItem] {
     let mut out: List[GetMembershipAccountDetailItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -531,7 +531,7 @@ fn jd_CGetMembershipAccountDetailItems(d: json.Doc, id: u32) -> List[GetMembersh
     out
 }
 
-fn jd_GetMembershipAccountDetailError(d: json.Doc, id: u32) -> GetMembershipAccountDetailError {
+private fn jd_GetMembershipAccountDetailError(d: json.Doc, id: u32) -> GetMembershipAccountDetailError {
     GetMembershipAccountDetailError(
         match codec.member(d, id, "accountId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "error") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -539,7 +539,7 @@ fn jd_GetMembershipAccountDetailError(d: json.Doc, id: u32) -> GetMembershipAcco
     )
 }
 
-fn jd_CGetMembershipAccountDetailErrors(d: json.Doc, id: u32) -> List[GetMembershipAccountDetailError] {
+private fn jd_CGetMembershipAccountDetailErrors(d: json.Doc, id: u32) -> List[GetMembershipAccountDetailError] {
     let mut out: List[GetMembershipAccountDetailError] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -548,37 +548,37 @@ fn jd_CGetMembershipAccountDetailErrors(d: json.Doc, id: u32) -> List[GetMembers
     out
 }
 
-fn jd_BatchGetMemberAccountDetailsResponse(d: json.Doc, id: u32) -> BatchGetMemberAccountDetailsResponse {
+private fn jd_BatchGetMemberAccountDetailsResponse(d: json.Doc, id: u32) -> BatchGetMemberAccountDetailsResponse {
     BatchGetMemberAccountDetailsResponse(
         match codec.member(d, id, "items") { Some(n) => Some(jd_CGetMembershipAccountDetailItems(d, n)), None => None },
         match codec.member(d, id, "errors") { Some(n) => Some(jd_CGetMembershipAccountDetailErrors(d, n)), None => None }
     )
 }
 
-fn js_CancelMembershipRequest(inout w: json.Writer, v: CancelMembershipRequest) {
+private fn js_CancelMembershipRequest(inout w: json.Writer, v: CancelMembershipRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CancelMembershipResponse(d: json.Doc, id: u32) -> CancelMembershipResponse {
+private fn jd_CancelMembershipResponse(d: json.Doc, id: u32) -> CancelMembershipResponse {
     CancelMembershipResponse(
         match codec.member(d, id, "membershipId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CloseCaseRequest(inout w: json.Writer, v: CloseCaseRequest) {
+private fn js_CloseCaseRequest(inout w: json.Writer, v: CloseCaseRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CloseCaseResponse(d: json.Doc, id: u32) -> CloseCaseResponse {
+private fn jd_CloseCaseResponse(d: json.Doc, id: u32) -> CloseCaseResponse {
     CloseCaseResponse(
         match codec.member(d, id, "caseStatus") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "closedDate") { Some(n) => Some(codec.j_ts(d, n)), None => None }
     )
 }
 
-fn js_CImpactedAccounts(inout w: json.Writer, v: List[String]) {
+private fn js_CImpactedAccounts(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -586,7 +586,7 @@ fn js_CImpactedAccounts(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CImpactedAccounts(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CImpactedAccounts(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -595,7 +595,7 @@ fn jd_CImpactedAccounts(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_Watcher(inout w: json.Writer, v: Watcher) {
+private fn js_Watcher(inout w: json.Writer, v: Watcher) {
     w.begin_object()
     w.key(sys.lit("email"))
     w.string(v.email.bytes())
@@ -616,7 +616,7 @@ fn js_Watcher(inout w: json.Writer, v: Watcher) {
     w.end_object()
 }
 
-fn jd_Watcher(d: json.Doc, id: u32) -> Watcher {
+private fn jd_Watcher(d: json.Doc, id: u32) -> Watcher {
     Watcher(
         match codec.member(d, id, "email") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -624,7 +624,7 @@ fn jd_Watcher(d: json.Doc, id: u32) -> Watcher {
     )
 }
 
-fn js_CWatchers(inout w: json.Writer, v: List[Watcher]) {
+private fn js_CWatchers(inout w: json.Writer, v: List[Watcher]) {
     w.begin_array()
     for x in v {
         js_Watcher(inout w, x)
@@ -632,7 +632,7 @@ fn js_CWatchers(inout w: json.Writer, v: List[Watcher]) {
     w.end_array()
 }
 
-fn jd_CWatchers(d: json.Doc, id: u32) -> List[Watcher] {
+private fn jd_CWatchers(d: json.Doc, id: u32) -> List[Watcher] {
     let mut out: List[Watcher] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -641,7 +641,7 @@ fn jd_CWatchers(d: json.Doc, id: u32) -> List[Watcher] {
     out
 }
 
-fn js_ThreatActorIp(inout w: json.Writer, v: ThreatActorIp) {
+private fn js_ThreatActorIp(inout w: json.Writer, v: ThreatActorIp) {
     w.begin_object()
     w.key(sys.lit("ipAddress"))
     w.string(v.ip_address.bytes())
@@ -655,14 +655,14 @@ fn js_ThreatActorIp(inout w: json.Writer, v: ThreatActorIp) {
     w.end_object()
 }
 
-fn jd_ThreatActorIp(d: json.Doc, id: u32) -> ThreatActorIp {
+private fn jd_ThreatActorIp(d: json.Doc, id: u32) -> ThreatActorIp {
     ThreatActorIp(
         match codec.member(d, id, "ipAddress") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "userAgent") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CThreatActorIpList(inout w: json.Writer, v: List[ThreatActorIp]) {
+private fn js_CThreatActorIpList(inout w: json.Writer, v: List[ThreatActorIp]) {
     w.begin_array()
     for x in v {
         js_ThreatActorIp(inout w, x)
@@ -670,7 +670,7 @@ fn js_CThreatActorIpList(inout w: json.Writer, v: List[ThreatActorIp]) {
     w.end_array()
 }
 
-fn jd_CThreatActorIpList(d: json.Doc, id: u32) -> List[ThreatActorIp] {
+private fn jd_CThreatActorIpList(d: json.Doc, id: u32) -> List[ThreatActorIp] {
     let mut out: List[ThreatActorIp] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -679,7 +679,7 @@ fn jd_CThreatActorIpList(d: json.Doc, id: u32) -> List[ThreatActorIp] {
     out
 }
 
-fn js_CImpactedServicesList(inout w: json.Writer, v: List[String]) {
+private fn js_CImpactedServicesList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -687,7 +687,7 @@ fn js_CImpactedServicesList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CImpactedServicesList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CImpactedServicesList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -696,20 +696,20 @@ fn jd_CImpactedServicesList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_ImpactedAwsRegion(inout w: json.Writer, v: ImpactedAwsRegion) {
+private fn js_ImpactedAwsRegion(inout w: json.Writer, v: ImpactedAwsRegion) {
     w.begin_object()
     w.key(sys.lit("region"))
     w.string(v.region.bytes())
     w.end_object()
 }
 
-fn jd_ImpactedAwsRegion(d: json.Doc, id: u32) -> ImpactedAwsRegion {
+private fn jd_ImpactedAwsRegion(d: json.Doc, id: u32) -> ImpactedAwsRegion {
     ImpactedAwsRegion(
         match codec.member(d, id, "region") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CImpactedAwsRegionList(inout w: json.Writer, v: List[ImpactedAwsRegion]) {
+private fn js_CImpactedAwsRegionList(inout w: json.Writer, v: List[ImpactedAwsRegion]) {
     w.begin_array()
     for x in v {
         js_ImpactedAwsRegion(inout w, x)
@@ -717,7 +717,7 @@ fn js_CImpactedAwsRegionList(inout w: json.Writer, v: List[ImpactedAwsRegion]) {
     w.end_array()
 }
 
-fn jd_CImpactedAwsRegionList(d: json.Doc, id: u32) -> List[ImpactedAwsRegion] {
+private fn jd_CImpactedAwsRegionList(d: json.Doc, id: u32) -> List[ImpactedAwsRegion] {
     let mut out: List[ImpactedAwsRegion] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -726,7 +726,7 @@ fn jd_CImpactedAwsRegionList(d: json.Doc, id: u32) -> List[ImpactedAwsRegion] {
     out
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -735,7 +735,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -747,7 +747,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateCaseRequest(inout w: json.Writer, v: CreateCaseRequest) {
+private fn js_CreateCaseRequest(inout w: json.Writer, v: CreateCaseRequest) {
     w.begin_object()
     match v.client_token {
         Some(x) => {
@@ -801,13 +801,13 @@ fn js_CreateCaseRequest(inout w: json.Writer, v: CreateCaseRequest) {
     w.end_object()
 }
 
-fn jd_CreateCaseResponse(d: json.Doc, id: u32) -> CreateCaseResponse {
+private fn jd_CreateCaseResponse(d: json.Doc, id: u32) -> CreateCaseResponse {
     CreateCaseResponse(
         match codec.member(d, id, "caseId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CreateCaseCommentRequest(inout w: json.Writer, v: CreateCaseCommentRequest) {
+private fn js_CreateCaseCommentRequest(inout w: json.Writer, v: CreateCaseCommentRequest) {
     w.begin_object()
     match v.client_token {
         Some(x) => {
@@ -821,13 +821,13 @@ fn js_CreateCaseCommentRequest(inout w: json.Writer, v: CreateCaseCommentRequest
     w.end_object()
 }
 
-fn jd_CreateCaseCommentResponse(d: json.Doc, id: u32) -> CreateCaseCommentResponse {
+private fn jd_CreateCaseCommentResponse(d: json.Doc, id: u32) -> CreateCaseCommentResponse {
     CreateCaseCommentResponse(
         match codec.member(d, id, "commentId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CCommunicationPreferences(inout w: json.Writer, v: List[String]) {
+private fn js_CCommunicationPreferences(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -835,7 +835,7 @@ fn js_CCommunicationPreferences(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CCommunicationPreferences(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CCommunicationPreferences(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -844,7 +844,7 @@ fn jd_CCommunicationPreferences(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_IncidentResponder(inout w: json.Writer, v: IncidentResponder) {
+private fn js_IncidentResponder(inout w: json.Writer, v: IncidentResponder) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -862,7 +862,7 @@ fn js_IncidentResponder(inout w: json.Writer, v: IncidentResponder) {
     w.end_object()
 }
 
-fn jd_IncidentResponder(d: json.Doc, id: u32) -> IncidentResponder {
+private fn jd_IncidentResponder(d: json.Doc, id: u32) -> IncidentResponder {
     IncidentResponder(
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobTitle") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -871,7 +871,7 @@ fn jd_IncidentResponder(d: json.Doc, id: u32) -> IncidentResponder {
     )
 }
 
-fn js_CIncidentResponseTeam(inout w: json.Writer, v: List[IncidentResponder]) {
+private fn js_CIncidentResponseTeam(inout w: json.Writer, v: List[IncidentResponder]) {
     w.begin_array()
     for x in v {
         js_IncidentResponder(inout w, x)
@@ -879,7 +879,7 @@ fn js_CIncidentResponseTeam(inout w: json.Writer, v: List[IncidentResponder]) {
     w.end_array()
 }
 
-fn jd_CIncidentResponseTeam(d: json.Doc, id: u32) -> List[IncidentResponder] {
+private fn jd_CIncidentResponseTeam(d: json.Doc, id: u32) -> List[IncidentResponder] {
     let mut out: List[IncidentResponder] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -888,7 +888,7 @@ fn jd_CIncidentResponseTeam(d: json.Doc, id: u32) -> List[IncidentResponder] {
     out
 }
 
-fn js_OptInFeature(inout w: json.Writer, v: OptInFeature) {
+private fn js_OptInFeature(inout w: json.Writer, v: OptInFeature) {
     w.begin_object()
     w.key(sys.lit("featureName"))
     w.string(v.feature_name.bytes())
@@ -897,14 +897,14 @@ fn js_OptInFeature(inout w: json.Writer, v: OptInFeature) {
     w.end_object()
 }
 
-fn jd_OptInFeature(d: json.Doc, id: u32) -> OptInFeature {
+private fn jd_OptInFeature(d: json.Doc, id: u32) -> OptInFeature {
     OptInFeature(
         match codec.member(d, id, "featureName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "isEnabled") { Some(n) => codec.j_bool(d, n), None => false }
     )
 }
 
-fn js_COptInFeatures(inout w: json.Writer, v: List[OptInFeature]) {
+private fn js_COptInFeatures(inout w: json.Writer, v: List[OptInFeature]) {
     w.begin_array()
     for x in v {
         js_OptInFeature(inout w, x)
@@ -912,7 +912,7 @@ fn js_COptInFeatures(inout w: json.Writer, v: List[OptInFeature]) {
     w.end_array()
 }
 
-fn jd_COptInFeatures(d: json.Doc, id: u32) -> List[OptInFeature] {
+private fn jd_COptInFeatures(d: json.Doc, id: u32) -> List[OptInFeature] {
     let mut out: List[OptInFeature] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -921,7 +921,7 @@ fn jd_COptInFeatures(d: json.Doc, id: u32) -> List[OptInFeature] {
     out
 }
 
-fn js_CreateMembershipRequest(inout w: json.Writer, v: CreateMembershipRequest) {
+private fn js_CreateMembershipRequest(inout w: json.Writer, v: CreateMembershipRequest) {
     w.begin_object()
     match v.client_token {
         Some(x) => {
@@ -958,18 +958,18 @@ fn js_CreateMembershipRequest(inout w: json.Writer, v: CreateMembershipRequest) 
     w.end_object()
 }
 
-fn jd_CreateMembershipResponse(d: json.Doc, id: u32) -> CreateMembershipResponse {
+private fn jd_CreateMembershipResponse(d: json.Doc, id: u32) -> CreateMembershipResponse {
     CreateMembershipResponse(
         match codec.member(d, id, "membershipId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_GetCaseRequest(inout w: json.Writer, v: GetCaseRequest) {
+private fn js_GetCaseRequest(inout w: json.Writer, v: GetCaseRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CaseAttachmentAttributes(d: json.Doc, id: u32) -> CaseAttachmentAttributes {
+private fn jd_CaseAttachmentAttributes(d: json.Doc, id: u32) -> CaseAttachmentAttributes {
     CaseAttachmentAttributes(
         match codec.member(d, id, "attachmentId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "fileName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -979,7 +979,7 @@ fn jd_CaseAttachmentAttributes(d: json.Doc, id: u32) -> CaseAttachmentAttributes
     )
 }
 
-fn jd_CCaseAttachmentsList(d: json.Doc, id: u32) -> List[CaseAttachmentAttributes] {
+private fn jd_CCaseAttachmentsList(d: json.Doc, id: u32) -> List[CaseAttachmentAttributes] {
     let mut out: List[CaseAttachmentAttributes] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -988,7 +988,7 @@ fn jd_CCaseAttachmentsList(d: json.Doc, id: u32) -> List[CaseAttachmentAttribute
     out
 }
 
-fn js_CaseMetadataEntry(inout w: json.Writer, v: CaseMetadataEntry) {
+private fn js_CaseMetadataEntry(inout w: json.Writer, v: CaseMetadataEntry) {
     w.begin_object()
     w.key(sys.lit("key"))
     w.string(v.key.bytes())
@@ -997,14 +997,14 @@ fn js_CaseMetadataEntry(inout w: json.Writer, v: CaseMetadataEntry) {
     w.end_object()
 }
 
-fn jd_CaseMetadataEntry(d: json.Doc, id: u32) -> CaseMetadataEntry {
+private fn jd_CaseMetadataEntry(d: json.Doc, id: u32) -> CaseMetadataEntry {
     CaseMetadataEntry(
         match codec.member(d, id, "key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CCaseMetadata(inout w: json.Writer, v: List[CaseMetadataEntry]) {
+private fn js_CCaseMetadata(inout w: json.Writer, v: List[CaseMetadataEntry]) {
     w.begin_array()
     for x in v {
         js_CaseMetadataEntry(inout w, x)
@@ -1012,7 +1012,7 @@ fn js_CCaseMetadata(inout w: json.Writer, v: List[CaseMetadataEntry]) {
     w.end_array()
 }
 
-fn jd_CCaseMetadata(d: json.Doc, id: u32) -> List[CaseMetadataEntry] {
+private fn jd_CCaseMetadata(d: json.Doc, id: u32) -> List[CaseMetadataEntry] {
     let mut out: List[CaseMetadataEntry] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1021,7 +1021,7 @@ fn jd_CCaseMetadata(d: json.Doc, id: u32) -> List[CaseMetadataEntry] {
     out
 }
 
-fn jd_GetCaseResponse(d: json.Doc, id: u32) -> GetCaseResponse {
+private fn jd_GetCaseResponse(d: json.Doc, id: u32) -> GetCaseResponse {
     GetCaseResponse(
         match codec.member(d, id, "title") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "caseArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1046,18 +1046,18 @@ fn jd_GetCaseResponse(d: json.Doc, id: u32) -> GetCaseResponse {
     )
 }
 
-fn js_GetCaseAttachmentDownloadUrlRequest(inout w: json.Writer, v: GetCaseAttachmentDownloadUrlRequest) {
+private fn js_GetCaseAttachmentDownloadUrlRequest(inout w: json.Writer, v: GetCaseAttachmentDownloadUrlRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetCaseAttachmentDownloadUrlResponse(d: json.Doc, id: u32) -> GetCaseAttachmentDownloadUrlResponse {
+private fn jd_GetCaseAttachmentDownloadUrlResponse(d: json.Doc, id: u32) -> GetCaseAttachmentDownloadUrlResponse {
     GetCaseAttachmentDownloadUrlResponse(
         match codec.member(d, id, "attachmentPresignedUrl") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_GetCaseAttachmentUploadUrlRequest(inout w: json.Writer, v: GetCaseAttachmentUploadUrlRequest) {
+private fn js_GetCaseAttachmentUploadUrlRequest(inout w: json.Writer, v: GetCaseAttachmentUploadUrlRequest) {
     w.begin_object()
     w.key(sys.lit("fileName"))
     w.string(v.file_name.bytes())
@@ -1073,18 +1073,18 @@ fn js_GetCaseAttachmentUploadUrlRequest(inout w: json.Writer, v: GetCaseAttachme
     w.end_object()
 }
 
-fn jd_GetCaseAttachmentUploadUrlResponse(d: json.Doc, id: u32) -> GetCaseAttachmentUploadUrlResponse {
+private fn jd_GetCaseAttachmentUploadUrlResponse(d: json.Doc, id: u32) -> GetCaseAttachmentUploadUrlResponse {
     GetCaseAttachmentUploadUrlResponse(
         match codec.member(d, id, "attachmentPresignedUrl") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_GetFindingMetricsRequest(inout w: json.Writer, v: GetFindingMetricsRequest) {
+private fn js_GetFindingMetricsRequest(inout w: json.Writer, v: GetFindingMetricsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetFindingMetricsResponse(d: json.Doc, id: u32) -> GetFindingMetricsResponse {
+private fn jd_GetFindingMetricsResponse(d: json.Doc, id: u32) -> GetFindingMetricsResponse {
     GetFindingMetricsResponse(
         match codec.member(d, id, "findingsIngestedSecurityHub") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "findingsIngestedGuardDuty") { Some(n) => codec.j_i64(d, n), None => 0 },
@@ -1103,12 +1103,12 @@ fn jd_GetFindingMetricsResponse(d: json.Doc, id: u32) -> GetFindingMetricsRespon
     )
 }
 
-fn js_GetMembershipRequest(inout w: json.Writer, v: GetMembershipRequest) {
+private fn js_GetMembershipRequest(inout w: json.Writer, v: GetMembershipRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_COrganizationalUnits(inout w: json.Writer, v: List[String]) {
+private fn js_COrganizationalUnits(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1116,7 +1116,7 @@ fn js_COrganizationalUnits(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_COrganizationalUnits(d: json.Doc, id: u32) -> List[String] {
+private fn jd_COrganizationalUnits(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1125,14 +1125,14 @@ fn jd_COrganizationalUnits(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_MembershipAccountsConfigurations(d: json.Doc, id: u32) -> MembershipAccountsConfigurations {
+private fn jd_MembershipAccountsConfigurations(d: json.Doc, id: u32) -> MembershipAccountsConfigurations {
     MembershipAccountsConfigurations(
         match codec.member(d, id, "coverEntireOrganization") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "organizationalUnits") { Some(n) => Some(jd_COrganizationalUnits(d, n)), None => None }
     )
 }
 
-fn jd_GetMembershipResponse(d: json.Doc, id: u32) -> GetMembershipResponse {
+private fn jd_GetMembershipResponse(d: json.Doc, id: u32) -> GetMembershipResponse {
     GetMembershipResponse(
         match codec.member(d, id, "membershipId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "accountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1150,7 +1150,7 @@ fn jd_GetMembershipResponse(d: json.Doc, id: u32) -> GetMembershipResponse {
     )
 }
 
-fn js_ListCaseEditsRequest(inout w: json.Writer, v: ListCaseEditsRequest) {
+private fn js_ListCaseEditsRequest(inout w: json.Writer, v: ListCaseEditsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1169,7 +1169,7 @@ fn js_ListCaseEditsRequest(inout w: json.Writer, v: ListCaseEditsRequest) {
     w.end_object()
 }
 
-fn jd_CaseEditItem(d: json.Doc, id: u32) -> CaseEditItem {
+private fn jd_CaseEditItem(d: json.Doc, id: u32) -> CaseEditItem {
     CaseEditItem(
         match codec.member(d, id, "eventTimestamp") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "principal") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1178,7 +1178,7 @@ fn jd_CaseEditItem(d: json.Doc, id: u32) -> CaseEditItem {
     )
 }
 
-fn jd_CCaseEditItems(d: json.Doc, id: u32) -> List[CaseEditItem] {
+private fn jd_CCaseEditItems(d: json.Doc, id: u32) -> List[CaseEditItem] {
     let mut out: List[CaseEditItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1187,7 +1187,7 @@ fn jd_CCaseEditItems(d: json.Doc, id: u32) -> List[CaseEditItem] {
     out
 }
 
-fn jd_ListCaseEditsResponse(d: json.Doc, id: u32) -> ListCaseEditsResponse {
+private fn jd_ListCaseEditsResponse(d: json.Doc, id: u32) -> ListCaseEditsResponse {
     ListCaseEditsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "items") { Some(n) => Some(jd_CCaseEditItems(d, n)), None => None },
@@ -1195,7 +1195,7 @@ fn jd_ListCaseEditsResponse(d: json.Doc, id: u32) -> ListCaseEditsResponse {
     )
 }
 
-fn js_ListCasesRequest(inout w: json.Writer, v: ListCasesRequest) {
+private fn js_ListCasesRequest(inout w: json.Writer, v: ListCasesRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1214,7 +1214,7 @@ fn js_ListCasesRequest(inout w: json.Writer, v: ListCasesRequest) {
     w.end_object()
 }
 
-fn jd_ListCasesItem(d: json.Doc, id: u32) -> ListCasesItem {
+private fn jd_ListCasesItem(d: json.Doc, id: u32) -> ListCasesItem {
     ListCasesItem(
         match codec.member(d, id, "caseId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "lastUpdatedDate") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1229,7 +1229,7 @@ fn jd_ListCasesItem(d: json.Doc, id: u32) -> ListCasesItem {
     )
 }
 
-fn jd_CListCasesItems(d: json.Doc, id: u32) -> List[ListCasesItem] {
+private fn jd_CListCasesItems(d: json.Doc, id: u32) -> List[ListCasesItem] {
     let mut out: List[ListCasesItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1238,7 +1238,7 @@ fn jd_CListCasesItems(d: json.Doc, id: u32) -> List[ListCasesItem] {
     out
 }
 
-fn jd_ListCasesResponse(d: json.Doc, id: u32) -> ListCasesResponse {
+private fn jd_ListCasesResponse(d: json.Doc, id: u32) -> ListCasesResponse {
     ListCasesResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "items") { Some(n) => Some(jd_CListCasesItems(d, n)), None => None },
@@ -1246,7 +1246,7 @@ fn jd_ListCasesResponse(d: json.Doc, id: u32) -> ListCasesResponse {
     )
 }
 
-fn js_ListCommentsRequest(inout w: json.Writer, v: ListCommentsRequest) {
+private fn js_ListCommentsRequest(inout w: json.Writer, v: ListCommentsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1265,7 +1265,7 @@ fn js_ListCommentsRequest(inout w: json.Writer, v: ListCommentsRequest) {
     w.end_object()
 }
 
-fn jd_ListCommentsItem(d: json.Doc, id: u32) -> ListCommentsItem {
+private fn jd_ListCommentsItem(d: json.Doc, id: u32) -> ListCommentsItem {
     ListCommentsItem(
         match codec.member(d, id, "commentId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "createdDate") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1276,7 +1276,7 @@ fn jd_ListCommentsItem(d: json.Doc, id: u32) -> ListCommentsItem {
     )
 }
 
-fn jd_CListCommentsItems(d: json.Doc, id: u32) -> List[ListCommentsItem] {
+private fn jd_CListCommentsItems(d: json.Doc, id: u32) -> List[ListCommentsItem] {
     let mut out: List[ListCommentsItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1285,7 +1285,7 @@ fn jd_CListCommentsItems(d: json.Doc, id: u32) -> List[ListCommentsItem] {
     out
 }
 
-fn jd_ListCommentsResponse(d: json.Doc, id: u32) -> ListCommentsResponse {
+private fn jd_ListCommentsResponse(d: json.Doc, id: u32) -> ListCommentsResponse {
     ListCommentsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "items") { Some(n) => Some(jd_CListCommentsItems(d, n)), None => None },
@@ -1293,12 +1293,12 @@ fn jd_ListCommentsResponse(d: json.Doc, id: u32) -> ListCommentsResponse {
     )
 }
 
-fn js_ListInvestigationsRequest(inout w: json.Writer, v: ListInvestigationsRequest) {
+private fn js_ListInvestigationsRequest(inout w: json.Writer, v: ListInvestigationsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_InvestigationFeedback(d: json.Doc, id: u32) -> InvestigationFeedback {
+private fn jd_InvestigationFeedback(d: json.Doc, id: u32) -> InvestigationFeedback {
     InvestigationFeedback(
         match codec.member(d, id, "usefulness") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "comment") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1306,7 +1306,7 @@ fn jd_InvestigationFeedback(d: json.Doc, id: u32) -> InvestigationFeedback {
     )
 }
 
-fn jd_InvestigationAction(d: json.Doc, id: u32) -> InvestigationAction {
+private fn jd_InvestigationAction(d: json.Doc, id: u32) -> InvestigationAction {
     InvestigationAction(
         match codec.member(d, id, "investigationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "actionType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1318,7 +1318,7 @@ fn jd_InvestigationAction(d: json.Doc, id: u32) -> InvestigationAction {
     )
 }
 
-fn jd_CInvestigationActionList(d: json.Doc, id: u32) -> List[InvestigationAction] {
+private fn jd_CInvestigationActionList(d: json.Doc, id: u32) -> List[InvestigationAction] {
     let mut out: List[InvestigationAction] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1327,14 +1327,14 @@ fn jd_CInvestigationActionList(d: json.Doc, id: u32) -> List[InvestigationAction
     out
 }
 
-fn jd_ListInvestigationsResponse(d: json.Doc, id: u32) -> ListInvestigationsResponse {
+private fn jd_ListInvestigationsResponse(d: json.Doc, id: u32) -> ListInvestigationsResponse {
     ListInvestigationsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "investigationActions") { Some(n) => jd_CInvestigationActionList(d, n), None => List.new() }
     )
 }
 
-fn js_ListMembershipsRequest(inout w: json.Writer, v: ListMembershipsRequest) {
+private fn js_ListMembershipsRequest(inout w: json.Writer, v: ListMembershipsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1353,7 +1353,7 @@ fn js_ListMembershipsRequest(inout w: json.Writer, v: ListMembershipsRequest) {
     w.end_object()
 }
 
-fn jd_ListMembershipItem(d: json.Doc, id: u32) -> ListMembershipItem {
+private fn jd_ListMembershipItem(d: json.Doc, id: u32) -> ListMembershipItem {
     ListMembershipItem(
         match codec.member(d, id, "membershipId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "accountId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1363,7 +1363,7 @@ fn jd_ListMembershipItem(d: json.Doc, id: u32) -> ListMembershipItem {
     )
 }
 
-fn jd_CListMembershipItems(d: json.Doc, id: u32) -> List[ListMembershipItem] {
+private fn jd_CListMembershipItems(d: json.Doc, id: u32) -> List[ListMembershipItem] {
     let mut out: List[ListMembershipItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1372,25 +1372,25 @@ fn jd_CListMembershipItems(d: json.Doc, id: u32) -> List[ListMembershipItem] {
     out
 }
 
-fn jd_ListMembershipsResponse(d: json.Doc, id: u32) -> ListMembershipsResponse {
+private fn jd_ListMembershipsResponse(d: json.Doc, id: u32) -> ListMembershipsResponse {
     ListMembershipsResponse(
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "items") { Some(n) => Some(jd_CListMembershipItems(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "tags") { Some(n) => jd_CTagMap(d, n), None => Map.deterministic() }
     )
 }
 
-fn js_SendFeedbackRequest(inout w: json.Writer, v: SendFeedbackRequest) {
+private fn js_SendFeedbackRequest(inout w: json.Writer, v: SendFeedbackRequest) {
     w.begin_object()
     w.key(sys.lit("usefulness"))
     w.string(v.usefulness.bytes())
@@ -1404,26 +1404,26 @@ fn js_SendFeedbackRequest(inout w: json.Writer, v: SendFeedbackRequest) {
     w.end_object()
 }
 
-fn jd_SendFeedbackResponse(d: json.Doc, id: u32) -> SendFeedbackResponse {
+private fn jd_SendFeedbackResponse(d: json.Doc, id: u32) -> SendFeedbackResponse {
     SendFeedbackResponse(
         false
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
+private fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
     TagResourceOutput(
         false
     )
 }
 
-fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1431,18 +1431,18 @@ fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
+private fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
     UntagResourceOutput(
         false
     )
 }
 
-fn js_UpdateCaseRequest(inout w: json.Writer, v: UpdateCaseRequest) {
+private fn js_UpdateCaseRequest(inout w: json.Writer, v: UpdateCaseRequest) {
     w.begin_object()
     match v.title {
         Some(x) => {
@@ -1559,40 +1559,40 @@ fn js_UpdateCaseRequest(inout w: json.Writer, v: UpdateCaseRequest) {
     w.end_object()
 }
 
-fn jd_UpdateCaseResponse(d: json.Doc, id: u32) -> UpdateCaseResponse {
+private fn jd_UpdateCaseResponse(d: json.Doc, id: u32) -> UpdateCaseResponse {
     UpdateCaseResponse(
         false
     )
 }
 
-fn js_UpdateCaseCommentRequest(inout w: json.Writer, v: UpdateCaseCommentRequest) {
+private fn js_UpdateCaseCommentRequest(inout w: json.Writer, v: UpdateCaseCommentRequest) {
     w.begin_object()
     w.key(sys.lit("body"))
     w.string(v.body.bytes())
     w.end_object()
 }
 
-fn jd_UpdateCaseCommentResponse(d: json.Doc, id: u32) -> UpdateCaseCommentResponse {
+private fn jd_UpdateCaseCommentResponse(d: json.Doc, id: u32) -> UpdateCaseCommentResponse {
     UpdateCaseCommentResponse(
         match codec.member(d, id, "commentId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "body") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_UpdateCaseStatusRequest(inout w: json.Writer, v: UpdateCaseStatusRequest) {
+private fn js_UpdateCaseStatusRequest(inout w: json.Writer, v: UpdateCaseStatusRequest) {
     w.begin_object()
     w.key(sys.lit("caseStatus"))
     w.string(v.case_status.bytes())
     w.end_object()
 }
 
-fn jd_UpdateCaseStatusResponse(d: json.Doc, id: u32) -> UpdateCaseStatusResponse {
+private fn jd_UpdateCaseStatusResponse(d: json.Doc, id: u32) -> UpdateCaseStatusResponse {
     UpdateCaseStatusResponse(
         match codec.member(d, id, "caseStatus") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_MembershipAccountsConfigurationsUpdate(inout w: json.Writer, v: MembershipAccountsConfigurationsUpdate) {
+private fn js_MembershipAccountsConfigurationsUpdate(inout w: json.Writer, v: MembershipAccountsConfigurationsUpdate) {
     w.begin_object()
     match v.cover_entire_organization {
         Some(x) => {
@@ -1618,7 +1618,7 @@ fn js_MembershipAccountsConfigurationsUpdate(inout w: json.Writer, v: Membership
     w.end_object()
 }
 
-fn js_UpdateMembershipRequest(inout w: json.Writer, v: UpdateMembershipRequest) {
+private fn js_UpdateMembershipRequest(inout w: json.Writer, v: UpdateMembershipRequest) {
     w.begin_object()
     match v.membership_name {
         Some(x) => {
@@ -1658,20 +1658,20 @@ fn js_UpdateMembershipRequest(inout w: json.Writer, v: UpdateMembershipRequest) 
     w.end_object()
 }
 
-fn jd_UpdateMembershipResponse(d: json.Doc, id: u32) -> UpdateMembershipResponse {
+private fn jd_UpdateMembershipResponse(d: json.Doc, id: u32) -> UpdateMembershipResponse {
     UpdateMembershipResponse(
         false
     )
 }
 
-fn js_UpdateResolverTypeRequest(inout w: json.Writer, v: UpdateResolverTypeRequest) {
+private fn js_UpdateResolverTypeRequest(inout w: json.Writer, v: UpdateResolverTypeRequest) {
     w.begin_object()
     w.key(sys.lit("resolverType"))
     w.string(v.resolver_type.bytes())
     w.end_object()
 }
 
-fn jd_UpdateResolverTypeResponse(d: json.Doc, id: u32) -> UpdateResolverTypeResponse {
+private fn jd_UpdateResolverTypeResponse(d: json.Doc, id: u32) -> UpdateResolverTypeResponse {
     UpdateResolverTypeResponse(
         match codec.member(d, id, "caseId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "caseStatus") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1680,7 +1680,7 @@ fn jd_UpdateResolverTypeResponse(d: json.Doc, id: u32) -> UpdateResolverTypeResp
 }
 
 /// Provides information on whether the supplied account IDs are associated with a membership.
-pub fn batch_get_member_account_details(c: Client, input: BatchGetMemberAccountDetailsRequest) -> Result[BatchGetMemberAccountDetailsResponse, client.Error] uses net, io, clock, threads, fs {
+fn batch_get_member_account_details(c: Client, input: BatchGetMemberAccountDetailsRequest) -> Result[BatchGetMemberAccountDetailsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BatchGetMemberAccountDetails")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1702,7 +1702,7 @@ pub fn batch_get_member_account_details(c: Client, input: BatchGetMemberAccountD
 }
 
 /// Cancels an existing membership.
-pub fn cancel_membership(c: Client, input: CancelMembershipRequest) -> Result[CancelMembershipResponse, client.Error] uses net, io, clock, threads, fs {
+fn cancel_membership(c: Client, input: CancelMembershipRequest) -> Result[CancelMembershipResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CancelMembership")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1719,7 +1719,7 @@ pub fn cancel_membership(c: Client, input: CancelMembershipRequest) -> Result[Ca
 }
 
 /// Closes an existing case.
-pub fn close_case(c: Client, input: CloseCaseRequest) -> Result[CloseCaseResponse, client.Error] uses net, io, clock, threads, fs {
+fn close_case(c: Client, input: CloseCaseRequest) -> Result[CloseCaseResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CloseCase")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1737,7 +1737,7 @@ pub fn close_case(c: Client, input: CloseCaseRequest) -> Result[CloseCaseRespons
 }
 
 /// Creates a new case.
-pub fn create_case(c: Client, input: CreateCaseRequest) -> Result[CreateCaseResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_case(c: Client, input: CreateCaseRequest) -> Result[CreateCaseResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCase")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1759,7 +1759,7 @@ pub fn create_case(c: Client, input: CreateCaseRequest) -> Result[CreateCaseResp
 }
 
 /// Adds a comment to an existing case.
-pub fn create_case_comment(c: Client, input: CreateCaseCommentRequest) -> Result[CreateCaseCommentResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_case_comment(c: Client, input: CreateCaseCommentRequest) -> Result[CreateCaseCommentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCaseComment")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1783,7 +1783,7 @@ pub fn create_case_comment(c: Client, input: CreateCaseCommentRequest) -> Result
 }
 
 /// Creates a new membership.
-pub fn create_membership(c: Client, input: CreateMembershipRequest) -> Result[CreateMembershipResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_membership(c: Client, input: CreateMembershipRequest) -> Result[CreateMembershipResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateMembership")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1805,7 +1805,7 @@ pub fn create_membership(c: Client, input: CreateMembershipRequest) -> Result[Cr
 }
 
 /// Returns the attributes of a case.
-pub fn get_case(c: Client, input: GetCaseRequest) -> Result[GetCaseResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_case(c: Client, input: GetCaseRequest) -> Result[GetCaseResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCase")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1823,7 +1823,7 @@ pub fn get_case(c: Client, input: GetCaseRequest) -> Result[GetCaseResponse, cli
 }
 
 /// Returns a Pre-Signed URL for uploading attachments into a case.
-pub fn get_case_attachment_download_url(c: Client, input: GetCaseAttachmentDownloadUrlRequest) -> Result[GetCaseAttachmentDownloadUrlResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_case_attachment_download_url(c: Client, input: GetCaseAttachmentDownloadUrlRequest) -> Result[GetCaseAttachmentDownloadUrlResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCaseAttachmentDownloadUrl")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1842,7 +1842,7 @@ pub fn get_case_attachment_download_url(c: Client, input: GetCaseAttachmentDownl
 }
 
 /// Uploads an attachment to a case.
-pub fn get_case_attachment_upload_url(c: Client, input: GetCaseAttachmentUploadUrlRequest) -> Result[GetCaseAttachmentUploadUrlResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_case_attachment_upload_url(c: Client, input: GetCaseAttachmentUploadUrlRequest) -> Result[GetCaseAttachmentUploadUrlResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCaseAttachmentUploadUrl")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1866,7 +1866,7 @@ pub fn get_case_attachment_upload_url(c: Client, input: GetCaseAttachmentUploadU
 }
 
 /// Returns finding-lifecycle metrics for a membership over a specified date range.
-pub fn get_finding_metrics(c: Client, input: GetFindingMetricsRequest) -> Result[GetFindingMetricsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_finding_metrics(c: Client, input: GetFindingMetricsRequest) -> Result[GetFindingMetricsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetFindingMetrics")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1886,7 +1886,7 @@ pub fn get_finding_metrics(c: Client, input: GetFindingMetricsRequest) -> Result
 }
 
 /// Returns the attributes of a membership.
-pub fn get_membership(c: Client, input: GetMembershipRequest) -> Result[GetMembershipResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_membership(c: Client, input: GetMembershipRequest) -> Result[GetMembershipResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetMembership")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1903,7 +1903,7 @@ pub fn get_membership(c: Client, input: GetMembershipRequest) -> Result[GetMembe
 }
 
 /// Views the case history for edits made to a designated case.
-pub fn list_case_edits(c: Client, input: ListCaseEditsRequest) -> Result[ListCaseEditsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_case_edits(c: Client, input: ListCaseEditsRequest) -> Result[ListCaseEditsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCaseEdits")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1925,7 +1925,7 @@ pub fn list_case_edits(c: Client, input: ListCaseEditsRequest) -> Result[ListCas
 }
 
 /// Every page of `list_case_edits`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_case_edits_pages(c: Client, input: ListCaseEditsRequest, max_pages: usize) -> Result[List[ListCaseEditsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_case_edits_pages(c: Client, input: ListCaseEditsRequest, max_pages: usize) -> Result[List[ListCaseEditsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCaseEditsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1948,7 +1948,7 @@ pub fn list_case_edits_pages(c: Client, input: ListCaseEditsRequest, max_pages: 
 }
 
 /// Lists all cases the requester has access to.
-pub fn list_cases(c: Client, input: ListCasesRequest) -> Result[ListCasesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_cases(c: Client, input: ListCasesRequest) -> Result[ListCasesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCases")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1968,7 +1968,7 @@ pub fn list_cases(c: Client, input: ListCasesRequest) -> Result[ListCasesRespons
 }
 
 /// Every page of `list_cases`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_cases_pages(c: Client, input: ListCasesRequest, max_pages: usize) -> Result[List[ListCasesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_cases_pages(c: Client, input: ListCasesRequest, max_pages: usize) -> Result[List[ListCasesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCasesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1991,7 +1991,7 @@ pub fn list_cases_pages(c: Client, input: ListCasesRequest, max_pages: usize) ->
 }
 
 /// Returns comments for a designated case.
-pub fn list_comments(c: Client, input: ListCommentsRequest) -> Result[ListCommentsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_comments(c: Client, input: ListCommentsRequest) -> Result[ListCommentsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListComments")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2013,7 +2013,7 @@ pub fn list_comments(c: Client, input: ListCommentsRequest) -> Result[ListCommen
 }
 
 /// Every page of `list_comments`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_comments_pages(c: Client, input: ListCommentsRequest, max_pages: usize) -> Result[List[ListCommentsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_comments_pages(c: Client, input: ListCommentsRequest, max_pages: usize) -> Result[List[ListCommentsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCommentsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2036,7 +2036,7 @@ pub fn list_comments_pages(c: Client, input: ListCommentsRequest, max_pages: usi
 }
 
 /// Lists all investigations associated with cases that the requester has access to.
-pub fn list_investigations(c: Client, input: ListInvestigationsRequest) -> Result[ListInvestigationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_investigations(c: Client, input: ListInvestigationsRequest) -> Result[ListInvestigationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListInvestigations")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2062,7 +2062,7 @@ pub fn list_investigations(c: Client, input: ListInvestigationsRequest) -> Resul
 }
 
 /// Every page of `list_investigations`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_investigations_pages(c: Client, input: ListInvestigationsRequest, max_pages: usize) -> Result[List[ListInvestigationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_investigations_pages(c: Client, input: ListInvestigationsRequest, max_pages: usize) -> Result[List[ListInvestigationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListInvestigationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2085,7 +2085,7 @@ pub fn list_investigations_pages(c: Client, input: ListInvestigationsRequest, ma
 }
 
 /// Returns the memberships that the calling principal can access.
-pub fn list_memberships(c: Client, input: ListMembershipsRequest) -> Result[ListMembershipsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_memberships(c: Client, input: ListMembershipsRequest) -> Result[ListMembershipsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListMemberships")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2105,7 +2105,7 @@ pub fn list_memberships(c: Client, input: ListMembershipsRequest) -> Result[List
 }
 
 /// Every page of `list_memberships`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_memberships_pages(c: Client, input: ListMembershipsRequest, max_pages: usize) -> Result[List[ListMembershipsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_memberships_pages(c: Client, input: ListMembershipsRequest, max_pages: usize) -> Result[List[ListMembershipsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListMembershipsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2128,7 +2128,7 @@ pub fn list_memberships_pages(c: Client, input: ListMembershipsRequest, max_page
 }
 
 /// Returns currently configured tags on a resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2145,7 +2145,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Submits feedback about an investigation action or result.
-pub fn send_feedback(c: Client, input: SendFeedbackRequest) -> Result[SendFeedbackResponse, client.Error] uses net, io, clock, threads, fs {
+fn send_feedback(c: Client, input: SendFeedbackRequest) -> Result[SendFeedbackResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SendFeedback")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2165,7 +2165,7 @@ pub fn send_feedback(c: Client, input: SendFeedbackRequest) -> Result[SendFeedba
 }
 
 /// Adds a tag(s) to a designated resource.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2182,7 +2182,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOut
 }
 
 /// Removes a tag(s) from a designate resource.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2198,7 +2198,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResou
 }
 
 /// Updates an existing case.
-pub fn update_case(c: Client, input: UpdateCaseRequest) -> Result[UpdateCaseResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_case(c: Client, input: UpdateCaseRequest) -> Result[UpdateCaseResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateCase")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2216,7 +2216,7 @@ pub fn update_case(c: Client, input: UpdateCaseRequest) -> Result[UpdateCaseResp
 }
 
 /// Updates an existing case comment.
-pub fn update_case_comment(c: Client, input: UpdateCaseCommentRequest) -> Result[UpdateCaseCommentResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_case_comment(c: Client, input: UpdateCaseCommentRequest) -> Result[UpdateCaseCommentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateCaseComment")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2239,7 +2239,7 @@ pub fn update_case_comment(c: Client, input: UpdateCaseCommentRequest) -> Result
 }
 
 /// Updates the state transitions for a designated cases.
-pub fn update_case_status(c: Client, input: UpdateCaseStatusRequest) -> Result[UpdateCaseStatusResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_case_status(c: Client, input: UpdateCaseStatusRequest) -> Result[UpdateCaseStatusResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateCaseStatus")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2261,7 +2261,7 @@ pub fn update_case_status(c: Client, input: UpdateCaseStatusRequest) -> Result[U
 }
 
 /// Updates membership configuration.
-pub fn update_membership(c: Client, input: UpdateMembershipRequest) -> Result[UpdateMembershipResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_membership(c: Client, input: UpdateMembershipRequest) -> Result[UpdateMembershipResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateMembership")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2279,7 +2279,7 @@ pub fn update_membership(c: Client, input: UpdateMembershipRequest) -> Result[Up
 }
 
 /// Updates the resolver type for a case.
-pub fn update_resolver_type(c: Client, input: UpdateResolverTypeRequest) -> Result[UpdateResolverTypeResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_resolver_type(c: Client, input: UpdateResolverTypeRequest) -> Result[UpdateResolverTypeResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateResolverType")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2300,4 +2300,4 @@ pub fn update_resolver_type(c: Client, input: UpdateResolverTypeRequest) -> Resu
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://security-ir-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://security-ir.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://security-ir-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://security-ir.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

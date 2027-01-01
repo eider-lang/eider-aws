@@ -15,491 +15,491 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Timestream Write client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Timestream Write"), String.from("timestream"), client.AwsJson1_0, String.from("2018-11-01"), rules, String.from("Timestream_20181101"), false)))
 }
 
-pub type DimensionMapping = { source_column: Option[String], destination_column: Option[String] }
+type DimensionMapping = { source_column: Option[String], destination_column: Option[String] }
 
-pub type MultiMeasureAttributeMapping = { source_column: String, target_multi_measure_attribute_name: Option[String], measure_value_type: Option[String] }
+type MultiMeasureAttributeMapping = { source_column: String, target_multi_measure_attribute_name: Option[String], measure_value_type: Option[String] }
 
-pub type MultiMeasureMappings = { target_multi_measure_name: Option[String], multi_measure_attribute_mappings: List[MultiMeasureAttributeMapping] }
+type MultiMeasureMappings = { target_multi_measure_name: Option[String], multi_measure_attribute_mappings: List[MultiMeasureAttributeMapping] }
 
-pub type MixedMeasureMapping = { measure_name: Option[String], source_column: Option[String], target_measure_name: Option[String], measure_value_type: String, multi_measure_attribute_mappings: Option[List[MultiMeasureAttributeMapping]] }
+type MixedMeasureMapping = { measure_name: Option[String], source_column: Option[String], target_measure_name: Option[String], measure_value_type: String, multi_measure_attribute_mappings: Option[List[MultiMeasureAttributeMapping]] }
 
 /// Data model for a batch load task.
-pub type DataModel = { time_column: Option[String], time_unit: Option[String], dimension_mappings: List[DimensionMapping], multi_measure_mappings: Option[MultiMeasureMappings], mixed_measure_mappings: Option[List[MixedMeasureMapping]], measure_name_column: Option[String] }
+type DataModel = { time_column: Option[String], time_unit: Option[String], dimension_mappings: List[DimensionMapping], multi_measure_mappings: Option[MultiMeasureMappings], mixed_measure_mappings: Option[List[MixedMeasureMapping]], measure_name_column: Option[String] }
 
-pub type DataModelS3Configuration = { bucket_name: Option[String], object_key: Option[String] }
+type DataModelS3Configuration = { bucket_name: Option[String], object_key: Option[String] }
 
-pub type DataModelConfiguration = { data_model: Option[DataModel], data_model_s3_configuration: Option[DataModelS3Configuration] }
+type DataModelConfiguration = { data_model: Option[DataModel], data_model_s3_configuration: Option[DataModelS3Configuration] }
 
-pub type DataSourceS3Configuration = { bucket_name: String, object_key_prefix: Option[String] }
+type DataSourceS3Configuration = { bucket_name: String, object_key_prefix: Option[String] }
 
 /// A delimited data format where the column separator can be a comma and the record separator is a newline character.
-pub type CsvConfiguration = { column_separator: Option[String], escape_char: Option[String], quote_char: Option[String], null_value: Option[String], trim_white_space: Option[bool] }
+type CsvConfiguration = { column_separator: Option[String], escape_char: Option[String], quote_char: Option[String], null_value: Option[String], trim_white_space: Option[bool] }
 
 /// Defines configuration details about the data source.
-pub type DataSourceConfiguration = { data_source_s3_configuration: DataSourceS3Configuration, csv_configuration: Option[CsvConfiguration], data_format: String }
+type DataSourceConfiguration = { data_source_s3_configuration: DataSourceS3Configuration, csv_configuration: Option[CsvConfiguration], data_format: String }
 
-pub type ReportS3Configuration = { bucket_name: String, object_key_prefix: Option[String], encryption_option: Option[String], kms_key_id: Option[String] }
+type ReportS3Configuration = { bucket_name: String, object_key_prefix: Option[String], encryption_option: Option[String], kms_key_id: Option[String] }
 
 /// Report configuration for a batch load task.
-pub type ReportConfiguration = { report_s3_configuration: Option[ReportS3Configuration] }
+type ReportConfiguration = { report_s3_configuration: Option[ReportS3Configuration] }
 
-pub type CreateBatchLoadTaskRequest = { client_token: Option[String], data_model_configuration: Option[DataModelConfiguration], data_source_configuration: DataSourceConfiguration, report_configuration: ReportConfiguration, target_database_name: String, target_table_name: String, record_version: Option[i64] }
+type CreateBatchLoadTaskRequest = { client_token: Option[String], data_model_configuration: Option[DataModelConfiguration], data_source_configuration: DataSourceConfiguration, report_configuration: ReportConfiguration, target_database_name: String, target_table_name: String, record_version: Option[i64] }
 
-pub type CreateBatchLoadTaskResponse = { task_id: String }
+type CreateBatchLoadTaskResponse = { task_id: String }
 
 /// A tag is a label that you assign to a Timestream database and/or table.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
-pub type CreateDatabaseRequest = { database_name: String, kms_key_id: Option[String], tags: Option[List[Tag]] }
+type CreateDatabaseRequest = { database_name: String, kms_key_id: Option[String], tags: Option[List[Tag]] }
 
 /// A top-level container for a table.
-pub type Database = { arn: Option[String], database_name: Option[String], table_count: i64, kms_key_id: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp] }
+type Database = { arn: Option[String], database_name: Option[String], table_count: i64, kms_key_id: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp] }
 
-pub type CreateDatabaseResponse = { database: Option[Database] }
+type CreateDatabaseResponse = { database: Option[Database] }
 
 /// Retention properties contain the duration for which your time-series data must be stored in the magnetic store and the memory store.
-pub type RetentionProperties = { memory_store_retention_period_in_hours: i64, magnetic_store_retention_period_in_days: i64 }
+type RetentionProperties = { memory_store_retention_period_in_hours: i64, magnetic_store_retention_period_in_days: i64 }
 
 /// The configuration that specifies an S3 location.
-pub type S3Configuration = { bucket_name: Option[String], object_key_prefix: Option[String], encryption_option: Option[String], kms_key_id: Option[String] }
+type S3Configuration = { bucket_name: Option[String], object_key_prefix: Option[String], encryption_option: Option[String], kms_key_id: Option[String] }
 
 /// The location to write error reports for records rejected, asynchronously, during magnetic store writes.
-pub type MagneticStoreRejectedDataLocation = { s3_configuration: Option[S3Configuration] }
+type MagneticStoreRejectedDataLocation = { s3_configuration: Option[S3Configuration] }
 
 /// The set of properties on a table for configuring magnetic store writes.
-pub type MagneticStoreWriteProperties = { enable_magnetic_store_writes: bool, magnetic_store_rejected_data_location: Option[MagneticStoreRejectedDataLocation] }
+type MagneticStoreWriteProperties = { enable_magnetic_store_writes: bool, magnetic_store_rejected_data_location: Option[MagneticStoreRejectedDataLocation] }
 
 /// An attribute used in partitioning data in a table.
-pub type PartitionKey = { type_: String, name: Option[String], enforcement_in_record: Option[String] }
+type PartitionKey = { type_: String, name: Option[String], enforcement_in_record: Option[String] }
 
 /// A Schema specifies the expected data model of the table.
-pub type Schema = { composite_partition_key: Option[List[PartitionKey]] }
+type Schema = { composite_partition_key: Option[List[PartitionKey]] }
 
-pub type CreateTableRequest = { database_name: String, table_name: String, retention_properties: Option[RetentionProperties], tags: Option[List[Tag]], magnetic_store_write_properties: Option[MagneticStoreWriteProperties], schema: Option[Schema] }
+type CreateTableRequest = { database_name: String, table_name: String, retention_properties: Option[RetentionProperties], tags: Option[List[Tag]], magnetic_store_write_properties: Option[MagneticStoreWriteProperties], schema: Option[Schema] }
 
 /// Represents a database table in Timestream.
-pub type Table = { arn: Option[String], table_name: Option[String], database_name: Option[String], table_status: Option[String], retention_properties: Option[RetentionProperties], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], magnetic_store_write_properties: Option[MagneticStoreWriteProperties], schema: Option[Schema] }
+type Table = { arn: Option[String], table_name: Option[String], database_name: Option[String], table_status: Option[String], retention_properties: Option[RetentionProperties], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], magnetic_store_write_properties: Option[MagneticStoreWriteProperties], schema: Option[Schema] }
 
-pub type CreateTableResponse = { table: Option[Table] }
+type CreateTableResponse = { table: Option[Table] }
 
-pub type DeleteDatabaseRequest = { database_name: String }
+type DeleteDatabaseRequest = { database_name: String }
 
-pub type DeleteTableRequest = { database_name: String, table_name: String }
+type DeleteTableRequest = { database_name: String, table_name: String }
 
-pub type DescribeBatchLoadTaskRequest = { task_id: String }
+type DescribeBatchLoadTaskRequest = { task_id: String }
 
 /// Details about the progress of a batch load task.
-pub type BatchLoadProgressReport = { records_processed: i64, records_ingested: i64, parse_failures: i64, record_ingestion_failures: i64, file_failures: i64, bytes_metered: i64 }
+type BatchLoadProgressReport = { records_processed: i64, records_ingested: i64, parse_failures: i64, record_ingestion_failures: i64, file_failures: i64, bytes_metered: i64 }
 
 /// Details about a batch load task.
-pub type BatchLoadTaskDescription = { task_id: Option[String], error_message: Option[String], data_source_configuration: Option[DataSourceConfiguration], progress_report: Option[BatchLoadProgressReport], report_configuration: Option[ReportConfiguration], data_model_configuration: Option[DataModelConfiguration], target_database_name: Option[String], target_table_name: Option[String], task_status: Option[String], record_version: i64, creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], resumable_until: Option[time.Timestamp] }
+type BatchLoadTaskDescription = { task_id: Option[String], error_message: Option[String], data_source_configuration: Option[DataSourceConfiguration], progress_report: Option[BatchLoadProgressReport], report_configuration: Option[ReportConfiguration], data_model_configuration: Option[DataModelConfiguration], target_database_name: Option[String], target_table_name: Option[String], task_status: Option[String], record_version: i64, creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], resumable_until: Option[time.Timestamp] }
 
-pub type DescribeBatchLoadTaskResponse = { batch_load_task_description: BatchLoadTaskDescription }
+type DescribeBatchLoadTaskResponse = { batch_load_task_description: BatchLoadTaskDescription }
 
-pub type DescribeDatabaseRequest = { database_name: String }
+type DescribeDatabaseRequest = { database_name: String }
 
-pub type DescribeDatabaseResponse = { database: Option[Database] }
+type DescribeDatabaseResponse = { database: Option[Database] }
 
-pub type DescribeEndpointsRequest = { unused_: bool }
+type DescribeEndpointsRequest = { unused_: bool }
 
 /// Represents an available endpoint against which to make API calls against, as well as the TTL for that endpoint.
-pub type Endpoint = { address: String, cache_period_in_minutes: i64 }
+type Endpoint = { address: String, cache_period_in_minutes: i64 }
 
-pub type DescribeEndpointsResponse = { endpoints: List[Endpoint] }
+type DescribeEndpointsResponse = { endpoints: List[Endpoint] }
 
-pub type DescribeTableRequest = { database_name: String, table_name: String }
+type DescribeTableRequest = { database_name: String, table_name: String }
 
-pub type DescribeTableResponse = { table: Option[Table] }
+type DescribeTableResponse = { table: Option[Table] }
 
-pub type ListBatchLoadTasksRequest = { next_token: Option[String], max_results: Option[i32], task_status: Option[String] }
+type ListBatchLoadTasksRequest = { next_token: Option[String], max_results: Option[i32], task_status: Option[String] }
 
 /// Details about a batch load task.
-pub type BatchLoadTask = { task_id: Option[String], task_status: Option[String], database_name: Option[String], table_name: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], resumable_until: Option[time.Timestamp] }
+type BatchLoadTask = { task_id: Option[String], task_status: Option[String], database_name: Option[String], table_name: Option[String], creation_time: Option[time.Timestamp], last_updated_time: Option[time.Timestamp], resumable_until: Option[time.Timestamp] }
 
-pub type ListBatchLoadTasksResponse = { next_token: Option[String], batch_load_tasks: Option[List[BatchLoadTask]] }
+type ListBatchLoadTasksResponse = { next_token: Option[String], batch_load_tasks: Option[List[BatchLoadTask]] }
 
-pub type ListDatabasesRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListDatabasesRequest = { next_token: Option[String], max_results: Option[i32] }
 
-pub type ListDatabasesResponse = { databases: Option[List[Database]], next_token: Option[String] }
+type ListDatabasesResponse = { databases: Option[List[Database]], next_token: Option[String] }
 
-pub type ListTablesRequest = { database_name: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListTablesRequest = { database_name: Option[String], next_token: Option[String], max_results: Option[i32] }
 
-pub type ListTablesResponse = { tables: Option[List[Table]], next_token: Option[String] }
+type ListTablesResponse = { tables: Option[List[Table]], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
+type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
 
-pub type ResumeBatchLoadTaskRequest = { task_id: String }
+type ResumeBatchLoadTaskRequest = { task_id: String }
 
-pub type ResumeBatchLoadTaskResponse = { unused_: bool }
+type ResumeBatchLoadTaskResponse = { unused_: bool }
 
-pub type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
+type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateDatabaseRequest = { database_name: String, kms_key_id: String }
+type UpdateDatabaseRequest = { database_name: String, kms_key_id: String }
 
-pub type UpdateDatabaseResponse = { database: Option[Database] }
+type UpdateDatabaseResponse = { database: Option[Database] }
 
-pub type UpdateTableRequest = { database_name: String, table_name: String, retention_properties: Option[RetentionProperties], magnetic_store_write_properties: Option[MagneticStoreWriteProperties], schema: Option[Schema] }
+type UpdateTableRequest = { database_name: String, table_name: String, retention_properties: Option[RetentionProperties], magnetic_store_write_properties: Option[MagneticStoreWriteProperties], schema: Option[Schema] }
 
-pub type UpdateTableResponse = { table: Option[Table] }
+type UpdateTableResponse = { table: Option[Table] }
 
 /// Represents the metadata attributes of the time series.
-pub type Dimension = { name: String, value: String, dimension_value_type: Option[String] }
+type Dimension = { name: String, value: String, dimension_value_type: Option[String] }
 
 /// Represents the data attribute of the time series.
-pub type MeasureValue = { name: String, value: String, type_: String }
+type MeasureValue = { name: String, value: String, type_: String }
 
 /// Represents a time-series data point being written into Timestream.
-pub type Record = { dimensions: Option[List[Dimension]], measure_name: Option[String], measure_value: Option[String], measure_value_type: Option[String], time: Option[String], time_unit: Option[String], version: Option[i64], measure_values: Option[List[MeasureValue]] }
+type Record = { dimensions: Option[List[Dimension]], measure_name: Option[String], measure_value: Option[String], measure_value_type: Option[String], time: Option[String], time_unit: Option[String], version: Option[i64], measure_values: Option[List[MeasureValue]] }
 
-pub type WriteRecordsRequest = { database_name: String, table_name: String, common_attributes: Option[Record], records: List[Record] }
+type WriteRecordsRequest = { database_name: String, table_name: String, common_attributes: Option[Record], records: List[Record] }
 
 /// Information on the records ingested by this request.
-pub type RecordsIngested = { total: i32, memory_store: i32, magnetic_store: i32 }
+type RecordsIngested = { total: i32, memory_store: i32, magnetic_store: i32 }
 
-pub type WriteRecordsResponse = { records_ingested: Option[RecordsIngested] }
+type WriteRecordsResponse = { records_ingested: Option[RecordsIngested] }
 
 /// A DimensionMapping with its required members, the others unset.
-pub fn new_dimension_mapping() -> DimensionMapping { DimensionMapping(None, None) }
+fn new_dimension_mapping() -> DimensionMapping { DimensionMapping(None, None) }
 
-fn zero_DimensionMapping() -> DimensionMapping { DimensionMapping(None, None) }
+private fn zero_DimensionMapping() -> DimensionMapping { DimensionMapping(None, None) }
 
 /// A MultiMeasureAttributeMapping with its required members, the others unset.
-pub fn new_multi_measure_attribute_mapping(source_column: String) -> MultiMeasureAttributeMapping { MultiMeasureAttributeMapping(source_column, None, None) }
+fn new_multi_measure_attribute_mapping(source_column: String) -> MultiMeasureAttributeMapping { MultiMeasureAttributeMapping(source_column, None, None) }
 
-fn zero_MultiMeasureAttributeMapping() -> MultiMeasureAttributeMapping { MultiMeasureAttributeMapping(String.from(""), None, None) }
+private fn zero_MultiMeasureAttributeMapping() -> MultiMeasureAttributeMapping { MultiMeasureAttributeMapping(String.from(""), None, None) }
 
 /// A MultiMeasureMappings with its required members, the others unset.
-pub fn new_multi_measure_mappings() -> MultiMeasureMappings { MultiMeasureMappings(None, List.new()) }
+fn new_multi_measure_mappings() -> MultiMeasureMappings { MultiMeasureMappings(None, List.new()) }
 
-fn zero_MultiMeasureMappings() -> MultiMeasureMappings { MultiMeasureMappings(None, List.new()) }
+private fn zero_MultiMeasureMappings() -> MultiMeasureMappings { MultiMeasureMappings(None, List.new()) }
 
 /// A MixedMeasureMapping with its required members, the others unset.
-pub fn new_mixed_measure_mapping(measure_value_type: String) -> MixedMeasureMapping { MixedMeasureMapping(None, None, None, measure_value_type, None) }
+fn new_mixed_measure_mapping(measure_value_type: String) -> MixedMeasureMapping { MixedMeasureMapping(None, None, None, measure_value_type, None) }
 
-fn zero_MixedMeasureMapping() -> MixedMeasureMapping { MixedMeasureMapping(None, None, None, String.from(""), None) }
+private fn zero_MixedMeasureMapping() -> MixedMeasureMapping { MixedMeasureMapping(None, None, None, String.from(""), None) }
 
 /// A DataModel with its required members, the others unset.
-pub fn new_data_model() -> DataModel { DataModel(None, None, List.new(), None, None, None) }
+fn new_data_model() -> DataModel { DataModel(None, None, List.new(), None, None, None) }
 
-fn zero_DataModel() -> DataModel { DataModel(None, None, List.new(), None, None, None) }
+private fn zero_DataModel() -> DataModel { DataModel(None, None, List.new(), None, None, None) }
 
 /// A DataModelS3Configuration with its required members, the others unset.
-pub fn new_data_model_s3_configuration() -> DataModelS3Configuration { DataModelS3Configuration(None, None) }
+fn new_data_model_s3_configuration() -> DataModelS3Configuration { DataModelS3Configuration(None, None) }
 
-fn zero_DataModelS3Configuration() -> DataModelS3Configuration { DataModelS3Configuration(None, None) }
+private fn zero_DataModelS3Configuration() -> DataModelS3Configuration { DataModelS3Configuration(None, None) }
 
 /// A DataModelConfiguration with its required members, the others unset.
-pub fn new_data_model_configuration() -> DataModelConfiguration { DataModelConfiguration(None, None) }
+fn new_data_model_configuration() -> DataModelConfiguration { DataModelConfiguration(None, None) }
 
-fn zero_DataModelConfiguration() -> DataModelConfiguration { DataModelConfiguration(None, None) }
+private fn zero_DataModelConfiguration() -> DataModelConfiguration { DataModelConfiguration(None, None) }
 
 /// A DataSourceS3Configuration with its required members, the others unset.
-pub fn new_data_source_s3_configuration(bucket_name: String) -> DataSourceS3Configuration { DataSourceS3Configuration(bucket_name, None) }
+fn new_data_source_s3_configuration(bucket_name: String) -> DataSourceS3Configuration { DataSourceS3Configuration(bucket_name, None) }
 
-fn zero_DataSourceS3Configuration() -> DataSourceS3Configuration { DataSourceS3Configuration(String.from(""), None) }
+private fn zero_DataSourceS3Configuration() -> DataSourceS3Configuration { DataSourceS3Configuration(String.from(""), None) }
 
 /// A CsvConfiguration with its required members, the others unset.
-pub fn new_csv_configuration() -> CsvConfiguration { CsvConfiguration(None, None, None, None, None) }
+fn new_csv_configuration() -> CsvConfiguration { CsvConfiguration(None, None, None, None, None) }
 
-fn zero_CsvConfiguration() -> CsvConfiguration { CsvConfiguration(None, None, None, None, None) }
+private fn zero_CsvConfiguration() -> CsvConfiguration { CsvConfiguration(None, None, None, None, None) }
 
 /// A DataSourceConfiguration with its required members, the others unset.
-pub fn new_data_source_configuration(data_source_s3_configuration: DataSourceS3Configuration, data_format: String) -> DataSourceConfiguration { DataSourceConfiguration(data_source_s3_configuration, None, data_format) }
+fn new_data_source_configuration(data_source_s3_configuration: DataSourceS3Configuration, data_format: String) -> DataSourceConfiguration { DataSourceConfiguration(data_source_s3_configuration, None, data_format) }
 
-fn zero_DataSourceConfiguration() -> DataSourceConfiguration { DataSourceConfiguration(zero_DataSourceS3Configuration(), None, String.from("")) }
+private fn zero_DataSourceConfiguration() -> DataSourceConfiguration { DataSourceConfiguration(zero_DataSourceS3Configuration(), None, String.from("")) }
 
 /// A ReportS3Configuration with its required members, the others unset.
-pub fn new_report_s3_configuration(bucket_name: String) -> ReportS3Configuration { ReportS3Configuration(bucket_name, None, None, None) }
+fn new_report_s3_configuration(bucket_name: String) -> ReportS3Configuration { ReportS3Configuration(bucket_name, None, None, None) }
 
-fn zero_ReportS3Configuration() -> ReportS3Configuration { ReportS3Configuration(String.from(""), None, None, None) }
+private fn zero_ReportS3Configuration() -> ReportS3Configuration { ReportS3Configuration(String.from(""), None, None, None) }
 
 /// A ReportConfiguration with its required members, the others unset.
-pub fn new_report_configuration() -> ReportConfiguration { ReportConfiguration(None) }
+fn new_report_configuration() -> ReportConfiguration { ReportConfiguration(None) }
 
-fn zero_ReportConfiguration() -> ReportConfiguration { ReportConfiguration(None) }
+private fn zero_ReportConfiguration() -> ReportConfiguration { ReportConfiguration(None) }
 
 /// A CreateBatchLoadTaskRequest with its required members, the others unset.
-pub fn new_create_batch_load_task_request(data_source_configuration: DataSourceConfiguration, report_configuration: ReportConfiguration, target_database_name: String, target_table_name: String) -> CreateBatchLoadTaskRequest { CreateBatchLoadTaskRequest(None, None, data_source_configuration, report_configuration, target_database_name, target_table_name, None) }
+fn new_create_batch_load_task_request(data_source_configuration: DataSourceConfiguration, report_configuration: ReportConfiguration, target_database_name: String, target_table_name: String) -> CreateBatchLoadTaskRequest { CreateBatchLoadTaskRequest(None, None, data_source_configuration, report_configuration, target_database_name, target_table_name, None) }
 
-fn zero_CreateBatchLoadTaskRequest() -> CreateBatchLoadTaskRequest { CreateBatchLoadTaskRequest(None, None, zero_DataSourceConfiguration(), zero_ReportConfiguration(), String.from(""), String.from(""), None) }
+private fn zero_CreateBatchLoadTaskRequest() -> CreateBatchLoadTaskRequest { CreateBatchLoadTaskRequest(None, None, zero_DataSourceConfiguration(), zero_ReportConfiguration(), String.from(""), String.from(""), None) }
 
 /// A CreateBatchLoadTaskResponse with its required members, the others unset.
-pub fn new_create_batch_load_task_response(task_id: String) -> CreateBatchLoadTaskResponse { CreateBatchLoadTaskResponse(task_id) }
+fn new_create_batch_load_task_response(task_id: String) -> CreateBatchLoadTaskResponse { CreateBatchLoadTaskResponse(task_id) }
 
-fn zero_CreateBatchLoadTaskResponse() -> CreateBatchLoadTaskResponse { CreateBatchLoadTaskResponse(String.from("")) }
+private fn zero_CreateBatchLoadTaskResponse() -> CreateBatchLoadTaskResponse { CreateBatchLoadTaskResponse(String.from("")) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A CreateDatabaseRequest with its required members, the others unset.
-pub fn new_create_database_request(database_name: String) -> CreateDatabaseRequest { CreateDatabaseRequest(database_name, None, None) }
+fn new_create_database_request(database_name: String) -> CreateDatabaseRequest { CreateDatabaseRequest(database_name, None, None) }
 
-fn zero_CreateDatabaseRequest() -> CreateDatabaseRequest { CreateDatabaseRequest(String.from(""), None, None) }
+private fn zero_CreateDatabaseRequest() -> CreateDatabaseRequest { CreateDatabaseRequest(String.from(""), None, None) }
 
 /// A Database with its required members, the others unset.
-pub fn new_database() -> Database { Database(None, None, 0, None, None, None) }
+fn new_database() -> Database { Database(None, None, 0, None, None, None) }
 
-fn zero_Database() -> Database { Database(None, None, 0, None, None, None) }
+private fn zero_Database() -> Database { Database(None, None, 0, None, None, None) }
 
 /// A CreateDatabaseResponse with its required members, the others unset.
-pub fn new_create_database_response() -> CreateDatabaseResponse { CreateDatabaseResponse(None) }
+fn new_create_database_response() -> CreateDatabaseResponse { CreateDatabaseResponse(None) }
 
-fn zero_CreateDatabaseResponse() -> CreateDatabaseResponse { CreateDatabaseResponse(None) }
+private fn zero_CreateDatabaseResponse() -> CreateDatabaseResponse { CreateDatabaseResponse(None) }
 
 /// A RetentionProperties with its required members, the others unset.
-pub fn new_retention_properties(memory_store_retention_period_in_hours: i64, magnetic_store_retention_period_in_days: i64) -> RetentionProperties { RetentionProperties(memory_store_retention_period_in_hours, magnetic_store_retention_period_in_days) }
+fn new_retention_properties(memory_store_retention_period_in_hours: i64, magnetic_store_retention_period_in_days: i64) -> RetentionProperties { RetentionProperties(memory_store_retention_period_in_hours, magnetic_store_retention_period_in_days) }
 
-fn zero_RetentionProperties() -> RetentionProperties { RetentionProperties(0, 0) }
+private fn zero_RetentionProperties() -> RetentionProperties { RetentionProperties(0, 0) }
 
 /// A S3Configuration with its required members, the others unset.
-pub fn new_s3_configuration() -> S3Configuration { S3Configuration(None, None, None, None) }
+fn new_s3_configuration() -> S3Configuration { S3Configuration(None, None, None, None) }
 
-fn zero_S3Configuration() -> S3Configuration { S3Configuration(None, None, None, None) }
+private fn zero_S3Configuration() -> S3Configuration { S3Configuration(None, None, None, None) }
 
 /// A MagneticStoreRejectedDataLocation with its required members, the others unset.
-pub fn new_magnetic_store_rejected_data_location() -> MagneticStoreRejectedDataLocation { MagneticStoreRejectedDataLocation(None) }
+fn new_magnetic_store_rejected_data_location() -> MagneticStoreRejectedDataLocation { MagneticStoreRejectedDataLocation(None) }
 
-fn zero_MagneticStoreRejectedDataLocation() -> MagneticStoreRejectedDataLocation { MagneticStoreRejectedDataLocation(None) }
+private fn zero_MagneticStoreRejectedDataLocation() -> MagneticStoreRejectedDataLocation { MagneticStoreRejectedDataLocation(None) }
 
 /// A MagneticStoreWriteProperties with its required members, the others unset.
-pub fn new_magnetic_store_write_properties(enable_magnetic_store_writes: bool) -> MagneticStoreWriteProperties { MagneticStoreWriteProperties(enable_magnetic_store_writes, None) }
+fn new_magnetic_store_write_properties(enable_magnetic_store_writes: bool) -> MagneticStoreWriteProperties { MagneticStoreWriteProperties(enable_magnetic_store_writes, None) }
 
-fn zero_MagneticStoreWriteProperties() -> MagneticStoreWriteProperties { MagneticStoreWriteProperties(false, None) }
+private fn zero_MagneticStoreWriteProperties() -> MagneticStoreWriteProperties { MagneticStoreWriteProperties(false, None) }
 
 /// A PartitionKey with its required members, the others unset.
-pub fn new_partition_key(type_: String) -> PartitionKey { PartitionKey(type_, None, None) }
+fn new_partition_key(type_: String) -> PartitionKey { PartitionKey(type_, None, None) }
 
-fn zero_PartitionKey() -> PartitionKey { PartitionKey(String.from(""), None, None) }
+private fn zero_PartitionKey() -> PartitionKey { PartitionKey(String.from(""), None, None) }
 
 /// A Schema with its required members, the others unset.
-pub fn new_schema() -> Schema { Schema(None) }
+fn new_schema() -> Schema { Schema(None) }
 
-fn zero_Schema() -> Schema { Schema(None) }
+private fn zero_Schema() -> Schema { Schema(None) }
 
 /// A CreateTableRequest with its required members, the others unset.
-pub fn new_create_table_request(database_name: String, table_name: String) -> CreateTableRequest { CreateTableRequest(database_name, table_name, None, None, None, None) }
+fn new_create_table_request(database_name: String, table_name: String) -> CreateTableRequest { CreateTableRequest(database_name, table_name, None, None, None, None) }
 
-fn zero_CreateTableRequest() -> CreateTableRequest { CreateTableRequest(String.from(""), String.from(""), None, None, None, None) }
+private fn zero_CreateTableRequest() -> CreateTableRequest { CreateTableRequest(String.from(""), String.from(""), None, None, None, None) }
 
 /// A Table with its required members, the others unset.
-pub fn new_table() -> Table { Table(None, None, None, None, None, None, None, None, None) }
+fn new_table() -> Table { Table(None, None, None, None, None, None, None, None, None) }
 
-fn zero_Table() -> Table { Table(None, None, None, None, None, None, None, None, None) }
+private fn zero_Table() -> Table { Table(None, None, None, None, None, None, None, None, None) }
 
 /// A CreateTableResponse with its required members, the others unset.
-pub fn new_create_table_response() -> CreateTableResponse { CreateTableResponse(None) }
+fn new_create_table_response() -> CreateTableResponse { CreateTableResponse(None) }
 
-fn zero_CreateTableResponse() -> CreateTableResponse { CreateTableResponse(None) }
+private fn zero_CreateTableResponse() -> CreateTableResponse { CreateTableResponse(None) }
 
 /// A DeleteDatabaseRequest with its required members, the others unset.
-pub fn new_delete_database_request(database_name: String) -> DeleteDatabaseRequest { DeleteDatabaseRequest(database_name) }
+fn new_delete_database_request(database_name: String) -> DeleteDatabaseRequest { DeleteDatabaseRequest(database_name) }
 
-fn zero_DeleteDatabaseRequest() -> DeleteDatabaseRequest { DeleteDatabaseRequest(String.from("")) }
+private fn zero_DeleteDatabaseRequest() -> DeleteDatabaseRequest { DeleteDatabaseRequest(String.from("")) }
 
 /// A DeleteTableRequest with its required members, the others unset.
-pub fn new_delete_table_request(database_name: String, table_name: String) -> DeleteTableRequest { DeleteTableRequest(database_name, table_name) }
+fn new_delete_table_request(database_name: String, table_name: String) -> DeleteTableRequest { DeleteTableRequest(database_name, table_name) }
 
-fn zero_DeleteTableRequest() -> DeleteTableRequest { DeleteTableRequest(String.from(""), String.from("")) }
+private fn zero_DeleteTableRequest() -> DeleteTableRequest { DeleteTableRequest(String.from(""), String.from("")) }
 
 /// A DescribeBatchLoadTaskRequest with its required members, the others unset.
-pub fn new_describe_batch_load_task_request(task_id: String) -> DescribeBatchLoadTaskRequest { DescribeBatchLoadTaskRequest(task_id) }
+fn new_describe_batch_load_task_request(task_id: String) -> DescribeBatchLoadTaskRequest { DescribeBatchLoadTaskRequest(task_id) }
 
-fn zero_DescribeBatchLoadTaskRequest() -> DescribeBatchLoadTaskRequest { DescribeBatchLoadTaskRequest(String.from("")) }
+private fn zero_DescribeBatchLoadTaskRequest() -> DescribeBatchLoadTaskRequest { DescribeBatchLoadTaskRequest(String.from("")) }
 
 /// A BatchLoadProgressReport with its required members, the others unset.
-pub fn new_batch_load_progress_report() -> BatchLoadProgressReport { BatchLoadProgressReport(0, 0, 0, 0, 0, 0) }
+fn new_batch_load_progress_report() -> BatchLoadProgressReport { BatchLoadProgressReport(0, 0, 0, 0, 0, 0) }
 
-fn zero_BatchLoadProgressReport() -> BatchLoadProgressReport { BatchLoadProgressReport(0, 0, 0, 0, 0, 0) }
+private fn zero_BatchLoadProgressReport() -> BatchLoadProgressReport { BatchLoadProgressReport(0, 0, 0, 0, 0, 0) }
 
 /// A BatchLoadTaskDescription with its required members, the others unset.
-pub fn new_batch_load_task_description() -> BatchLoadTaskDescription { BatchLoadTaskDescription(None, None, None, None, None, None, None, None, None, 0, None, None, None) }
+fn new_batch_load_task_description() -> BatchLoadTaskDescription { BatchLoadTaskDescription(None, None, None, None, None, None, None, None, None, 0, None, None, None) }
 
-fn zero_BatchLoadTaskDescription() -> BatchLoadTaskDescription { BatchLoadTaskDescription(None, None, None, None, None, None, None, None, None, 0, None, None, None) }
+private fn zero_BatchLoadTaskDescription() -> BatchLoadTaskDescription { BatchLoadTaskDescription(None, None, None, None, None, None, None, None, None, 0, None, None, None) }
 
 /// A DescribeBatchLoadTaskResponse with its required members, the others unset.
-pub fn new_describe_batch_load_task_response(batch_load_task_description: BatchLoadTaskDescription) -> DescribeBatchLoadTaskResponse { DescribeBatchLoadTaskResponse(batch_load_task_description) }
+fn new_describe_batch_load_task_response(batch_load_task_description: BatchLoadTaskDescription) -> DescribeBatchLoadTaskResponse { DescribeBatchLoadTaskResponse(batch_load_task_description) }
 
-fn zero_DescribeBatchLoadTaskResponse() -> DescribeBatchLoadTaskResponse { DescribeBatchLoadTaskResponse(zero_BatchLoadTaskDescription()) }
+private fn zero_DescribeBatchLoadTaskResponse() -> DescribeBatchLoadTaskResponse { DescribeBatchLoadTaskResponse(zero_BatchLoadTaskDescription()) }
 
 /// A DescribeDatabaseRequest with its required members, the others unset.
-pub fn new_describe_database_request(database_name: String) -> DescribeDatabaseRequest { DescribeDatabaseRequest(database_name) }
+fn new_describe_database_request(database_name: String) -> DescribeDatabaseRequest { DescribeDatabaseRequest(database_name) }
 
-fn zero_DescribeDatabaseRequest() -> DescribeDatabaseRequest { DescribeDatabaseRequest(String.from("")) }
+private fn zero_DescribeDatabaseRequest() -> DescribeDatabaseRequest { DescribeDatabaseRequest(String.from("")) }
 
 /// A DescribeDatabaseResponse with its required members, the others unset.
-pub fn new_describe_database_response() -> DescribeDatabaseResponse { DescribeDatabaseResponse(None) }
+fn new_describe_database_response() -> DescribeDatabaseResponse { DescribeDatabaseResponse(None) }
 
-fn zero_DescribeDatabaseResponse() -> DescribeDatabaseResponse { DescribeDatabaseResponse(None) }
+private fn zero_DescribeDatabaseResponse() -> DescribeDatabaseResponse { DescribeDatabaseResponse(None) }
 
 /// A DescribeEndpointsRequest with its required members, the others unset.
-pub fn new_describe_endpoints_request() -> DescribeEndpointsRequest { DescribeEndpointsRequest(false) }
+fn new_describe_endpoints_request() -> DescribeEndpointsRequest { DescribeEndpointsRequest(false) }
 
-fn zero_DescribeEndpointsRequest() -> DescribeEndpointsRequest { DescribeEndpointsRequest(false) }
+private fn zero_DescribeEndpointsRequest() -> DescribeEndpointsRequest { DescribeEndpointsRequest(false) }
 
 /// A Endpoint with its required members, the others unset.
-pub fn new_endpoint(address: String) -> Endpoint { Endpoint(address, 0) }
+fn new_endpoint(address: String) -> Endpoint { Endpoint(address, 0) }
 
-fn zero_Endpoint() -> Endpoint { Endpoint(String.from(""), 0) }
+private fn zero_Endpoint() -> Endpoint { Endpoint(String.from(""), 0) }
 
 /// A DescribeEndpointsResponse with its required members, the others unset.
-pub fn new_describe_endpoints_response() -> DescribeEndpointsResponse { DescribeEndpointsResponse(List.new()) }
+fn new_describe_endpoints_response() -> DescribeEndpointsResponse { DescribeEndpointsResponse(List.new()) }
 
-fn zero_DescribeEndpointsResponse() -> DescribeEndpointsResponse { DescribeEndpointsResponse(List.new()) }
+private fn zero_DescribeEndpointsResponse() -> DescribeEndpointsResponse { DescribeEndpointsResponse(List.new()) }
 
 /// A DescribeTableRequest with its required members, the others unset.
-pub fn new_describe_table_request(database_name: String, table_name: String) -> DescribeTableRequest { DescribeTableRequest(database_name, table_name) }
+fn new_describe_table_request(database_name: String, table_name: String) -> DescribeTableRequest { DescribeTableRequest(database_name, table_name) }
 
-fn zero_DescribeTableRequest() -> DescribeTableRequest { DescribeTableRequest(String.from(""), String.from("")) }
+private fn zero_DescribeTableRequest() -> DescribeTableRequest { DescribeTableRequest(String.from(""), String.from("")) }
 
 /// A DescribeTableResponse with its required members, the others unset.
-pub fn new_describe_table_response() -> DescribeTableResponse { DescribeTableResponse(None) }
+fn new_describe_table_response() -> DescribeTableResponse { DescribeTableResponse(None) }
 
-fn zero_DescribeTableResponse() -> DescribeTableResponse { DescribeTableResponse(None) }
+private fn zero_DescribeTableResponse() -> DescribeTableResponse { DescribeTableResponse(None) }
 
 /// A ListBatchLoadTasksRequest with its required members, the others unset.
-pub fn new_list_batch_load_tasks_request() -> ListBatchLoadTasksRequest { ListBatchLoadTasksRequest(None, None, None) }
+fn new_list_batch_load_tasks_request() -> ListBatchLoadTasksRequest { ListBatchLoadTasksRequest(None, None, None) }
 
-fn zero_ListBatchLoadTasksRequest() -> ListBatchLoadTasksRequest { ListBatchLoadTasksRequest(None, None, None) }
+private fn zero_ListBatchLoadTasksRequest() -> ListBatchLoadTasksRequest { ListBatchLoadTasksRequest(None, None, None) }
 
 /// A BatchLoadTask with its required members, the others unset.
-pub fn new_batch_load_task() -> BatchLoadTask { BatchLoadTask(None, None, None, None, None, None, None) }
+fn new_batch_load_task() -> BatchLoadTask { BatchLoadTask(None, None, None, None, None, None, None) }
 
-fn zero_BatchLoadTask() -> BatchLoadTask { BatchLoadTask(None, None, None, None, None, None, None) }
+private fn zero_BatchLoadTask() -> BatchLoadTask { BatchLoadTask(None, None, None, None, None, None, None) }
 
 /// A ListBatchLoadTasksResponse with its required members, the others unset.
-pub fn new_list_batch_load_tasks_response() -> ListBatchLoadTasksResponse { ListBatchLoadTasksResponse(None, None) }
+fn new_list_batch_load_tasks_response() -> ListBatchLoadTasksResponse { ListBatchLoadTasksResponse(None, None) }
 
-fn zero_ListBatchLoadTasksResponse() -> ListBatchLoadTasksResponse { ListBatchLoadTasksResponse(None, None) }
+private fn zero_ListBatchLoadTasksResponse() -> ListBatchLoadTasksResponse { ListBatchLoadTasksResponse(None, None) }
 
 /// A ListDatabasesRequest with its required members, the others unset.
-pub fn new_list_databases_request() -> ListDatabasesRequest { ListDatabasesRequest(None, None) }
+fn new_list_databases_request() -> ListDatabasesRequest { ListDatabasesRequest(None, None) }
 
-fn zero_ListDatabasesRequest() -> ListDatabasesRequest { ListDatabasesRequest(None, None) }
+private fn zero_ListDatabasesRequest() -> ListDatabasesRequest { ListDatabasesRequest(None, None) }
 
 /// A ListDatabasesResponse with its required members, the others unset.
-pub fn new_list_databases_response() -> ListDatabasesResponse { ListDatabasesResponse(None, None) }
+fn new_list_databases_response() -> ListDatabasesResponse { ListDatabasesResponse(None, None) }
 
-fn zero_ListDatabasesResponse() -> ListDatabasesResponse { ListDatabasesResponse(None, None) }
+private fn zero_ListDatabasesResponse() -> ListDatabasesResponse { ListDatabasesResponse(None, None) }
 
 /// A ListTablesRequest with its required members, the others unset.
-pub fn new_list_tables_request() -> ListTablesRequest { ListTablesRequest(None, None, None) }
+fn new_list_tables_request() -> ListTablesRequest { ListTablesRequest(None, None, None) }
 
-fn zero_ListTablesRequest() -> ListTablesRequest { ListTablesRequest(None, None, None) }
+private fn zero_ListTablesRequest() -> ListTablesRequest { ListTablesRequest(None, None, None) }
 
 /// A ListTablesResponse with its required members, the others unset.
-pub fn new_list_tables_response() -> ListTablesResponse { ListTablesResponse(None, None) }
+fn new_list_tables_response() -> ListTablesResponse { ListTablesResponse(None, None) }
 
-fn zero_ListTablesResponse() -> ListTablesResponse { ListTablesResponse(None, None) }
+private fn zero_ListTablesResponse() -> ListTablesResponse { ListTablesResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A ResumeBatchLoadTaskRequest with its required members, the others unset.
-pub fn new_resume_batch_load_task_request(task_id: String) -> ResumeBatchLoadTaskRequest { ResumeBatchLoadTaskRequest(task_id) }
+fn new_resume_batch_load_task_request(task_id: String) -> ResumeBatchLoadTaskRequest { ResumeBatchLoadTaskRequest(task_id) }
 
-fn zero_ResumeBatchLoadTaskRequest() -> ResumeBatchLoadTaskRequest { ResumeBatchLoadTaskRequest(String.from("")) }
+private fn zero_ResumeBatchLoadTaskRequest() -> ResumeBatchLoadTaskRequest { ResumeBatchLoadTaskRequest(String.from("")) }
 
 /// A ResumeBatchLoadTaskResponse with its required members, the others unset.
-pub fn new_resume_batch_load_task_response() -> ResumeBatchLoadTaskResponse { ResumeBatchLoadTaskResponse(false) }
+fn new_resume_batch_load_task_response() -> ResumeBatchLoadTaskResponse { ResumeBatchLoadTaskResponse(false) }
 
-fn zero_ResumeBatchLoadTaskResponse() -> ResumeBatchLoadTaskResponse { ResumeBatchLoadTaskResponse(false) }
+private fn zero_ResumeBatchLoadTaskResponse() -> ResumeBatchLoadTaskResponse { ResumeBatchLoadTaskResponse(false) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateDatabaseRequest with its required members, the others unset.
-pub fn new_update_database_request(database_name: String, kms_key_id: String) -> UpdateDatabaseRequest { UpdateDatabaseRequest(database_name, kms_key_id) }
+fn new_update_database_request(database_name: String, kms_key_id: String) -> UpdateDatabaseRequest { UpdateDatabaseRequest(database_name, kms_key_id) }
 
-fn zero_UpdateDatabaseRequest() -> UpdateDatabaseRequest { UpdateDatabaseRequest(String.from(""), String.from("")) }
+private fn zero_UpdateDatabaseRequest() -> UpdateDatabaseRequest { UpdateDatabaseRequest(String.from(""), String.from("")) }
 
 /// A UpdateDatabaseResponse with its required members, the others unset.
-pub fn new_update_database_response() -> UpdateDatabaseResponse { UpdateDatabaseResponse(None) }
+fn new_update_database_response() -> UpdateDatabaseResponse { UpdateDatabaseResponse(None) }
 
-fn zero_UpdateDatabaseResponse() -> UpdateDatabaseResponse { UpdateDatabaseResponse(None) }
+private fn zero_UpdateDatabaseResponse() -> UpdateDatabaseResponse { UpdateDatabaseResponse(None) }
 
 /// A UpdateTableRequest with its required members, the others unset.
-pub fn new_update_table_request(database_name: String, table_name: String) -> UpdateTableRequest { UpdateTableRequest(database_name, table_name, None, None, None) }
+fn new_update_table_request(database_name: String, table_name: String) -> UpdateTableRequest { UpdateTableRequest(database_name, table_name, None, None, None) }
 
-fn zero_UpdateTableRequest() -> UpdateTableRequest { UpdateTableRequest(String.from(""), String.from(""), None, None, None) }
+private fn zero_UpdateTableRequest() -> UpdateTableRequest { UpdateTableRequest(String.from(""), String.from(""), None, None, None) }
 
 /// A UpdateTableResponse with its required members, the others unset.
-pub fn new_update_table_response() -> UpdateTableResponse { UpdateTableResponse(None) }
+fn new_update_table_response() -> UpdateTableResponse { UpdateTableResponse(None) }
 
-fn zero_UpdateTableResponse() -> UpdateTableResponse { UpdateTableResponse(None) }
+private fn zero_UpdateTableResponse() -> UpdateTableResponse { UpdateTableResponse(None) }
 
 /// A Dimension with its required members, the others unset.
-pub fn new_dimension(name: String, value: String) -> Dimension { Dimension(name, value, None) }
+fn new_dimension(name: String, value: String) -> Dimension { Dimension(name, value, None) }
 
-fn zero_Dimension() -> Dimension { Dimension(String.from(""), String.from(""), None) }
+private fn zero_Dimension() -> Dimension { Dimension(String.from(""), String.from(""), None) }
 
 /// A MeasureValue with its required members, the others unset.
-pub fn new_measure_value(name: String, value: String, type_: String) -> MeasureValue { MeasureValue(name, value, type_) }
+fn new_measure_value(name: String, value: String, type_: String) -> MeasureValue { MeasureValue(name, value, type_) }
 
-fn zero_MeasureValue() -> MeasureValue { MeasureValue(String.from(""), String.from(""), String.from("")) }
+private fn zero_MeasureValue() -> MeasureValue { MeasureValue(String.from(""), String.from(""), String.from("")) }
 
 /// A Record with its required members, the others unset.
-pub fn new_record() -> Record { Record(None, None, None, None, None, None, None, None) }
+fn new_record() -> Record { Record(None, None, None, None, None, None, None, None) }
 
-fn zero_Record() -> Record { Record(None, None, None, None, None, None, None, None) }
+private fn zero_Record() -> Record { Record(None, None, None, None, None, None, None, None) }
 
 /// A WriteRecordsRequest with its required members, the others unset.
-pub fn new_write_records_request(database_name: String, table_name: String) -> WriteRecordsRequest { WriteRecordsRequest(database_name, table_name, None, List.new()) }
+fn new_write_records_request(database_name: String, table_name: String) -> WriteRecordsRequest { WriteRecordsRequest(database_name, table_name, None, List.new()) }
 
-fn zero_WriteRecordsRequest() -> WriteRecordsRequest { WriteRecordsRequest(String.from(""), String.from(""), None, List.new()) }
+private fn zero_WriteRecordsRequest() -> WriteRecordsRequest { WriteRecordsRequest(String.from(""), String.from(""), None, List.new()) }
 
 /// A RecordsIngested with its required members, the others unset.
-pub fn new_records_ingested() -> RecordsIngested { RecordsIngested(0, 0, 0) }
+fn new_records_ingested() -> RecordsIngested { RecordsIngested(0, 0, 0) }
 
-fn zero_RecordsIngested() -> RecordsIngested { RecordsIngested(0, 0, 0) }
+private fn zero_RecordsIngested() -> RecordsIngested { RecordsIngested(0, 0, 0) }
 
 /// A WriteRecordsResponse with its required members, the others unset.
-pub fn new_write_records_response() -> WriteRecordsResponse { WriteRecordsResponse(None) }
+fn new_write_records_response() -> WriteRecordsResponse { WriteRecordsResponse(None) }
 
-fn zero_WriteRecordsResponse() -> WriteRecordsResponse { WriteRecordsResponse(None) }
+private fn zero_WriteRecordsResponse() -> WriteRecordsResponse { WriteRecordsResponse(None) }
 
-fn js_DimensionMapping(inout w: json.Writer, v: DimensionMapping) {
+private fn js_DimensionMapping(inout w: json.Writer, v: DimensionMapping) {
     w.begin_object()
     match v.source_column {
         Some(x) => {
@@ -518,14 +518,14 @@ fn js_DimensionMapping(inout w: json.Writer, v: DimensionMapping) {
     w.end_object()
 }
 
-fn jd_DimensionMapping(d: json.Doc, id: u32) -> DimensionMapping {
+private fn jd_DimensionMapping(d: json.Doc, id: u32) -> DimensionMapping {
     DimensionMapping(
         match codec.member(d, id, "SourceColumn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "DestinationColumn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CDimensionMappings(inout w: json.Writer, v: List[DimensionMapping]) {
+private fn js_CDimensionMappings(inout w: json.Writer, v: List[DimensionMapping]) {
     w.begin_array()
     for x in v {
         js_DimensionMapping(inout w, x)
@@ -533,7 +533,7 @@ fn js_CDimensionMappings(inout w: json.Writer, v: List[DimensionMapping]) {
     w.end_array()
 }
 
-fn jd_CDimensionMappings(d: json.Doc, id: u32) -> List[DimensionMapping] {
+private fn jd_CDimensionMappings(d: json.Doc, id: u32) -> List[DimensionMapping] {
     let mut out: List[DimensionMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -542,7 +542,7 @@ fn jd_CDimensionMappings(d: json.Doc, id: u32) -> List[DimensionMapping] {
     out
 }
 
-fn js_MultiMeasureAttributeMapping(inout w: json.Writer, v: MultiMeasureAttributeMapping) {
+private fn js_MultiMeasureAttributeMapping(inout w: json.Writer, v: MultiMeasureAttributeMapping) {
     w.begin_object()
     w.key(sys.lit("SourceColumn"))
     w.string(v.source_column.bytes())
@@ -563,7 +563,7 @@ fn js_MultiMeasureAttributeMapping(inout w: json.Writer, v: MultiMeasureAttribut
     w.end_object()
 }
 
-fn jd_MultiMeasureAttributeMapping(d: json.Doc, id: u32) -> MultiMeasureAttributeMapping {
+private fn jd_MultiMeasureAttributeMapping(d: json.Doc, id: u32) -> MultiMeasureAttributeMapping {
     MultiMeasureAttributeMapping(
         match codec.member(d, id, "SourceColumn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "TargetMultiMeasureAttributeName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -571,7 +571,7 @@ fn jd_MultiMeasureAttributeMapping(d: json.Doc, id: u32) -> MultiMeasureAttribut
     )
 }
 
-fn js_CMultiMeasureAttributeMappingList(inout w: json.Writer, v: List[MultiMeasureAttributeMapping]) {
+private fn js_CMultiMeasureAttributeMappingList(inout w: json.Writer, v: List[MultiMeasureAttributeMapping]) {
     w.begin_array()
     for x in v {
         js_MultiMeasureAttributeMapping(inout w, x)
@@ -579,7 +579,7 @@ fn js_CMultiMeasureAttributeMappingList(inout w: json.Writer, v: List[MultiMeasu
     w.end_array()
 }
 
-fn jd_CMultiMeasureAttributeMappingList(d: json.Doc, id: u32) -> List[MultiMeasureAttributeMapping] {
+private fn jd_CMultiMeasureAttributeMappingList(d: json.Doc, id: u32) -> List[MultiMeasureAttributeMapping] {
     let mut out: List[MultiMeasureAttributeMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -588,7 +588,7 @@ fn jd_CMultiMeasureAttributeMappingList(d: json.Doc, id: u32) -> List[MultiMeasu
     out
 }
 
-fn js_MultiMeasureMappings(inout w: json.Writer, v: MultiMeasureMappings) {
+private fn js_MultiMeasureMappings(inout w: json.Writer, v: MultiMeasureMappings) {
     w.begin_object()
     match v.target_multi_measure_name {
         Some(x) => {
@@ -602,14 +602,14 @@ fn js_MultiMeasureMappings(inout w: json.Writer, v: MultiMeasureMappings) {
     w.end_object()
 }
 
-fn jd_MultiMeasureMappings(d: json.Doc, id: u32) -> MultiMeasureMappings {
+private fn jd_MultiMeasureMappings(d: json.Doc, id: u32) -> MultiMeasureMappings {
     MultiMeasureMappings(
         match codec.member(d, id, "TargetMultiMeasureName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "MultiMeasureAttributeMappings") { Some(n) => jd_CMultiMeasureAttributeMappingList(d, n), None => List.new() }
     )
 }
 
-fn js_MixedMeasureMapping(inout w: json.Writer, v: MixedMeasureMapping) {
+private fn js_MixedMeasureMapping(inout w: json.Writer, v: MixedMeasureMapping) {
     w.begin_object()
     match v.measure_name {
         Some(x) => {
@@ -644,7 +644,7 @@ fn js_MixedMeasureMapping(inout w: json.Writer, v: MixedMeasureMapping) {
     w.end_object()
 }
 
-fn jd_MixedMeasureMapping(d: json.Doc, id: u32) -> MixedMeasureMapping {
+private fn jd_MixedMeasureMapping(d: json.Doc, id: u32) -> MixedMeasureMapping {
     MixedMeasureMapping(
         match codec.member(d, id, "MeasureName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "SourceColumn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -654,7 +654,7 @@ fn jd_MixedMeasureMapping(d: json.Doc, id: u32) -> MixedMeasureMapping {
     )
 }
 
-fn js_CMixedMeasureMappingList(inout w: json.Writer, v: List[MixedMeasureMapping]) {
+private fn js_CMixedMeasureMappingList(inout w: json.Writer, v: List[MixedMeasureMapping]) {
     w.begin_array()
     for x in v {
         js_MixedMeasureMapping(inout w, x)
@@ -662,7 +662,7 @@ fn js_CMixedMeasureMappingList(inout w: json.Writer, v: List[MixedMeasureMapping
     w.end_array()
 }
 
-fn jd_CMixedMeasureMappingList(d: json.Doc, id: u32) -> List[MixedMeasureMapping] {
+private fn jd_CMixedMeasureMappingList(d: json.Doc, id: u32) -> List[MixedMeasureMapping] {
     let mut out: List[MixedMeasureMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -671,7 +671,7 @@ fn jd_CMixedMeasureMappingList(d: json.Doc, id: u32) -> List[MixedMeasureMapping
     out
 }
 
-fn js_DataModel(inout w: json.Writer, v: DataModel) {
+private fn js_DataModel(inout w: json.Writer, v: DataModel) {
     w.begin_object()
     match v.time_column {
         Some(x) => {
@@ -713,7 +713,7 @@ fn js_DataModel(inout w: json.Writer, v: DataModel) {
     w.end_object()
 }
 
-fn jd_DataModel(d: json.Doc, id: u32) -> DataModel {
+private fn jd_DataModel(d: json.Doc, id: u32) -> DataModel {
     DataModel(
         match codec.member(d, id, "TimeColumn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TimeUnit") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -724,7 +724,7 @@ fn jd_DataModel(d: json.Doc, id: u32) -> DataModel {
     )
 }
 
-fn js_DataModelS3Configuration(inout w: json.Writer, v: DataModelS3Configuration) {
+private fn js_DataModelS3Configuration(inout w: json.Writer, v: DataModelS3Configuration) {
     w.begin_object()
     match v.bucket_name {
         Some(x) => {
@@ -743,14 +743,14 @@ fn js_DataModelS3Configuration(inout w: json.Writer, v: DataModelS3Configuration
     w.end_object()
 }
 
-fn jd_DataModelS3Configuration(d: json.Doc, id: u32) -> DataModelS3Configuration {
+private fn jd_DataModelS3Configuration(d: json.Doc, id: u32) -> DataModelS3Configuration {
     DataModelS3Configuration(
         match codec.member(d, id, "BucketName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ObjectKey") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DataModelConfiguration(inout w: json.Writer, v: DataModelConfiguration) {
+private fn js_DataModelConfiguration(inout w: json.Writer, v: DataModelConfiguration) {
     w.begin_object()
     match v.data_model {
         Some(x) => {
@@ -769,14 +769,14 @@ fn js_DataModelConfiguration(inout w: json.Writer, v: DataModelConfiguration) {
     w.end_object()
 }
 
-fn jd_DataModelConfiguration(d: json.Doc, id: u32) -> DataModelConfiguration {
+private fn jd_DataModelConfiguration(d: json.Doc, id: u32) -> DataModelConfiguration {
     DataModelConfiguration(
         match codec.member(d, id, "DataModel") { Some(n) => Some(jd_DataModel(d, n)), None => None },
         match codec.member(d, id, "DataModelS3Configuration") { Some(n) => Some(jd_DataModelS3Configuration(d, n)), None => None }
     )
 }
 
-fn js_DataSourceS3Configuration(inout w: json.Writer, v: DataSourceS3Configuration) {
+private fn js_DataSourceS3Configuration(inout w: json.Writer, v: DataSourceS3Configuration) {
     w.begin_object()
     w.key(sys.lit("BucketName"))
     w.string(v.bucket_name.bytes())
@@ -790,14 +790,14 @@ fn js_DataSourceS3Configuration(inout w: json.Writer, v: DataSourceS3Configurati
     w.end_object()
 }
 
-fn jd_DataSourceS3Configuration(d: json.Doc, id: u32) -> DataSourceS3Configuration {
+private fn jd_DataSourceS3Configuration(d: json.Doc, id: u32) -> DataSourceS3Configuration {
     DataSourceS3Configuration(
         match codec.member(d, id, "BucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ObjectKeyPrefix") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CsvConfiguration(inout w: json.Writer, v: CsvConfiguration) {
+private fn js_CsvConfiguration(inout w: json.Writer, v: CsvConfiguration) {
     w.begin_object()
     match v.column_separator {
         Some(x) => {
@@ -837,7 +837,7 @@ fn js_CsvConfiguration(inout w: json.Writer, v: CsvConfiguration) {
     w.end_object()
 }
 
-fn jd_CsvConfiguration(d: json.Doc, id: u32) -> CsvConfiguration {
+private fn jd_CsvConfiguration(d: json.Doc, id: u32) -> CsvConfiguration {
     CsvConfiguration(
         match codec.member(d, id, "ColumnSeparator") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "EscapeChar") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -847,7 +847,7 @@ fn jd_CsvConfiguration(d: json.Doc, id: u32) -> CsvConfiguration {
     )
 }
 
-fn js_DataSourceConfiguration(inout w: json.Writer, v: DataSourceConfiguration) {
+private fn js_DataSourceConfiguration(inout w: json.Writer, v: DataSourceConfiguration) {
     w.begin_object()
     w.key(sys.lit("DataSourceS3Configuration"))
     js_DataSourceS3Configuration(inout w, v.data_source_s3_configuration)
@@ -863,7 +863,7 @@ fn js_DataSourceConfiguration(inout w: json.Writer, v: DataSourceConfiguration) 
     w.end_object()
 }
 
-fn jd_DataSourceConfiguration(d: json.Doc, id: u32) -> DataSourceConfiguration {
+private fn jd_DataSourceConfiguration(d: json.Doc, id: u32) -> DataSourceConfiguration {
     DataSourceConfiguration(
         match codec.member(d, id, "DataSourceS3Configuration") { Some(n) => jd_DataSourceS3Configuration(d, n), None => zero_DataSourceS3Configuration() },
         match codec.member(d, id, "CsvConfiguration") { Some(n) => Some(jd_CsvConfiguration(d, n)), None => None },
@@ -871,7 +871,7 @@ fn jd_DataSourceConfiguration(d: json.Doc, id: u32) -> DataSourceConfiguration {
     )
 }
 
-fn js_ReportS3Configuration(inout w: json.Writer, v: ReportS3Configuration) {
+private fn js_ReportS3Configuration(inout w: json.Writer, v: ReportS3Configuration) {
     w.begin_object()
     w.key(sys.lit("BucketName"))
     w.string(v.bucket_name.bytes())
@@ -899,7 +899,7 @@ fn js_ReportS3Configuration(inout w: json.Writer, v: ReportS3Configuration) {
     w.end_object()
 }
 
-fn jd_ReportS3Configuration(d: json.Doc, id: u32) -> ReportS3Configuration {
+private fn jd_ReportS3Configuration(d: json.Doc, id: u32) -> ReportS3Configuration {
     ReportS3Configuration(
         match codec.member(d, id, "BucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ObjectKeyPrefix") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -908,7 +908,7 @@ fn jd_ReportS3Configuration(d: json.Doc, id: u32) -> ReportS3Configuration {
     )
 }
 
-fn js_ReportConfiguration(inout w: json.Writer, v: ReportConfiguration) {
+private fn js_ReportConfiguration(inout w: json.Writer, v: ReportConfiguration) {
     w.begin_object()
     match v.report_s3_configuration {
         Some(x) => {
@@ -920,13 +920,13 @@ fn js_ReportConfiguration(inout w: json.Writer, v: ReportConfiguration) {
     w.end_object()
 }
 
-fn jd_ReportConfiguration(d: json.Doc, id: u32) -> ReportConfiguration {
+private fn jd_ReportConfiguration(d: json.Doc, id: u32) -> ReportConfiguration {
     ReportConfiguration(
         match codec.member(d, id, "ReportS3Configuration") { Some(n) => Some(jd_ReportS3Configuration(d, n)), None => None }
     )
 }
 
-fn js_CreateBatchLoadTaskRequest(inout w: json.Writer, v: CreateBatchLoadTaskRequest) {
+private fn js_CreateBatchLoadTaskRequest(inout w: json.Writer, v: CreateBatchLoadTaskRequest) {
     w.begin_object()
     match v.client_token {
         Some(x) => {
@@ -960,13 +960,13 @@ fn js_CreateBatchLoadTaskRequest(inout w: json.Writer, v: CreateBatchLoadTaskReq
     w.end_object()
 }
 
-fn jd_CreateBatchLoadTaskResponse(d: json.Doc, id: u32) -> CreateBatchLoadTaskResponse {
+private fn jd_CreateBatchLoadTaskResponse(d: json.Doc, id: u32) -> CreateBatchLoadTaskResponse {
     CreateBatchLoadTaskResponse(
         match codec.member(d, id, "TaskId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -975,14 +975,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -990,7 +990,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -999,7 +999,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CreateDatabaseRequest(inout w: json.Writer, v: CreateDatabaseRequest) {
+private fn js_CreateDatabaseRequest(inout w: json.Writer, v: CreateDatabaseRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
@@ -1020,7 +1020,7 @@ fn js_CreateDatabaseRequest(inout w: json.Writer, v: CreateDatabaseRequest) {
     w.end_object()
 }
 
-fn jd_Database(d: json.Doc, id: u32) -> Database {
+private fn jd_Database(d: json.Doc, id: u32) -> Database {
     Database(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "DatabaseName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1031,13 +1031,13 @@ fn jd_Database(d: json.Doc, id: u32) -> Database {
     )
 }
 
-fn jd_CreateDatabaseResponse(d: json.Doc, id: u32) -> CreateDatabaseResponse {
+private fn jd_CreateDatabaseResponse(d: json.Doc, id: u32) -> CreateDatabaseResponse {
     CreateDatabaseResponse(
         match codec.member(d, id, "Database") { Some(n) => Some(jd_Database(d, n)), None => None }
     )
 }
 
-fn js_RetentionProperties(inout w: json.Writer, v: RetentionProperties) {
+private fn js_RetentionProperties(inout w: json.Writer, v: RetentionProperties) {
     w.begin_object()
     w.key(sys.lit("MemoryStoreRetentionPeriodInHours"))
     w.int(v.memory_store_retention_period_in_hours)
@@ -1046,14 +1046,14 @@ fn js_RetentionProperties(inout w: json.Writer, v: RetentionProperties) {
     w.end_object()
 }
 
-fn jd_RetentionProperties(d: json.Doc, id: u32) -> RetentionProperties {
+private fn jd_RetentionProperties(d: json.Doc, id: u32) -> RetentionProperties {
     RetentionProperties(
         match codec.member(d, id, "MemoryStoreRetentionPeriodInHours") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "MagneticStoreRetentionPeriodInDays") { Some(n) => codec.j_i64(d, n), None => 0 }
     )
 }
 
-fn js_S3Configuration(inout w: json.Writer, v: S3Configuration) {
+private fn js_S3Configuration(inout w: json.Writer, v: S3Configuration) {
     w.begin_object()
     match v.bucket_name {
         Some(x) => {
@@ -1086,7 +1086,7 @@ fn js_S3Configuration(inout w: json.Writer, v: S3Configuration) {
     w.end_object()
 }
 
-fn jd_S3Configuration(d: json.Doc, id: u32) -> S3Configuration {
+private fn jd_S3Configuration(d: json.Doc, id: u32) -> S3Configuration {
     S3Configuration(
         match codec.member(d, id, "BucketName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ObjectKeyPrefix") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1095,7 +1095,7 @@ fn jd_S3Configuration(d: json.Doc, id: u32) -> S3Configuration {
     )
 }
 
-fn js_MagneticStoreRejectedDataLocation(inout w: json.Writer, v: MagneticStoreRejectedDataLocation) {
+private fn js_MagneticStoreRejectedDataLocation(inout w: json.Writer, v: MagneticStoreRejectedDataLocation) {
     w.begin_object()
     match v.s3_configuration {
         Some(x) => {
@@ -1107,13 +1107,13 @@ fn js_MagneticStoreRejectedDataLocation(inout w: json.Writer, v: MagneticStoreRe
     w.end_object()
 }
 
-fn jd_MagneticStoreRejectedDataLocation(d: json.Doc, id: u32) -> MagneticStoreRejectedDataLocation {
+private fn jd_MagneticStoreRejectedDataLocation(d: json.Doc, id: u32) -> MagneticStoreRejectedDataLocation {
     MagneticStoreRejectedDataLocation(
         match codec.member(d, id, "S3Configuration") { Some(n) => Some(jd_S3Configuration(d, n)), None => None }
     )
 }
 
-fn js_MagneticStoreWriteProperties(inout w: json.Writer, v: MagneticStoreWriteProperties) {
+private fn js_MagneticStoreWriteProperties(inout w: json.Writer, v: MagneticStoreWriteProperties) {
     w.begin_object()
     w.key(sys.lit("EnableMagneticStoreWrites"))
     w.bool(v.enable_magnetic_store_writes)
@@ -1127,14 +1127,14 @@ fn js_MagneticStoreWriteProperties(inout w: json.Writer, v: MagneticStoreWritePr
     w.end_object()
 }
 
-fn jd_MagneticStoreWriteProperties(d: json.Doc, id: u32) -> MagneticStoreWriteProperties {
+private fn jd_MagneticStoreWriteProperties(d: json.Doc, id: u32) -> MagneticStoreWriteProperties {
     MagneticStoreWriteProperties(
         match codec.member(d, id, "EnableMagneticStoreWrites") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "MagneticStoreRejectedDataLocation") { Some(n) => Some(jd_MagneticStoreRejectedDataLocation(d, n)), None => None }
     )
 }
 
-fn js_PartitionKey(inout w: json.Writer, v: PartitionKey) {
+private fn js_PartitionKey(inout w: json.Writer, v: PartitionKey) {
     w.begin_object()
     w.key(sys.lit("Type"))
     w.string(v.type_.bytes())
@@ -1155,7 +1155,7 @@ fn js_PartitionKey(inout w: json.Writer, v: PartitionKey) {
     w.end_object()
 }
 
-fn jd_PartitionKey(d: json.Doc, id: u32) -> PartitionKey {
+private fn jd_PartitionKey(d: json.Doc, id: u32) -> PartitionKey {
     PartitionKey(
         match codec.member(d, id, "Type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1163,7 +1163,7 @@ fn jd_PartitionKey(d: json.Doc, id: u32) -> PartitionKey {
     )
 }
 
-fn js_CPartitionKeyList(inout w: json.Writer, v: List[PartitionKey]) {
+private fn js_CPartitionKeyList(inout w: json.Writer, v: List[PartitionKey]) {
     w.begin_array()
     for x in v {
         js_PartitionKey(inout w, x)
@@ -1171,7 +1171,7 @@ fn js_CPartitionKeyList(inout w: json.Writer, v: List[PartitionKey]) {
     w.end_array()
 }
 
-fn jd_CPartitionKeyList(d: json.Doc, id: u32) -> List[PartitionKey] {
+private fn jd_CPartitionKeyList(d: json.Doc, id: u32) -> List[PartitionKey] {
     let mut out: List[PartitionKey] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1180,7 +1180,7 @@ fn jd_CPartitionKeyList(d: json.Doc, id: u32) -> List[PartitionKey] {
     out
 }
 
-fn js_Schema(inout w: json.Writer, v: Schema) {
+private fn js_Schema(inout w: json.Writer, v: Schema) {
     w.begin_object()
     match v.composite_partition_key {
         Some(x) => {
@@ -1192,13 +1192,13 @@ fn js_Schema(inout w: json.Writer, v: Schema) {
     w.end_object()
 }
 
-fn jd_Schema(d: json.Doc, id: u32) -> Schema {
+private fn jd_Schema(d: json.Doc, id: u32) -> Schema {
     Schema(
         match codec.member(d, id, "CompositePartitionKey") { Some(n) => Some(jd_CPartitionKeyList(d, n)), None => None }
     )
 }
 
-fn js_CreateTableRequest(inout w: json.Writer, v: CreateTableRequest) {
+private fn js_CreateTableRequest(inout w: json.Writer, v: CreateTableRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
@@ -1235,7 +1235,7 @@ fn js_CreateTableRequest(inout w: json.Writer, v: CreateTableRequest) {
     w.end_object()
 }
 
-fn jd_Table(d: json.Doc, id: u32) -> Table {
+private fn jd_Table(d: json.Doc, id: u32) -> Table {
     Table(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TableName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1249,20 +1249,20 @@ fn jd_Table(d: json.Doc, id: u32) -> Table {
     )
 }
 
-fn jd_CreateTableResponse(d: json.Doc, id: u32) -> CreateTableResponse {
+private fn jd_CreateTableResponse(d: json.Doc, id: u32) -> CreateTableResponse {
     CreateTableResponse(
         match codec.member(d, id, "Table") { Some(n) => Some(jd_Table(d, n)), None => None }
     )
 }
 
-fn js_DeleteDatabaseRequest(inout w: json.Writer, v: DeleteDatabaseRequest) {
+private fn js_DeleteDatabaseRequest(inout w: json.Writer, v: DeleteDatabaseRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
     w.end_object()
 }
 
-fn js_DeleteTableRequest(inout w: json.Writer, v: DeleteTableRequest) {
+private fn js_DeleteTableRequest(inout w: json.Writer, v: DeleteTableRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
@@ -1271,14 +1271,14 @@ fn js_DeleteTableRequest(inout w: json.Writer, v: DeleteTableRequest) {
     w.end_object()
 }
 
-fn js_DescribeBatchLoadTaskRequest(inout w: json.Writer, v: DescribeBatchLoadTaskRequest) {
+private fn js_DescribeBatchLoadTaskRequest(inout w: json.Writer, v: DescribeBatchLoadTaskRequest) {
     w.begin_object()
     w.key(sys.lit("TaskId"))
     w.string(v.task_id.bytes())
     w.end_object()
 }
 
-fn jd_BatchLoadProgressReport(d: json.Doc, id: u32) -> BatchLoadProgressReport {
+private fn jd_BatchLoadProgressReport(d: json.Doc, id: u32) -> BatchLoadProgressReport {
     BatchLoadProgressReport(
         match codec.member(d, id, "RecordsProcessed") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "RecordsIngested") { Some(n) => codec.j_i64(d, n), None => 0 },
@@ -1289,7 +1289,7 @@ fn jd_BatchLoadProgressReport(d: json.Doc, id: u32) -> BatchLoadProgressReport {
     )
 }
 
-fn jd_BatchLoadTaskDescription(d: json.Doc, id: u32) -> BatchLoadTaskDescription {
+private fn jd_BatchLoadTaskDescription(d: json.Doc, id: u32) -> BatchLoadTaskDescription {
     BatchLoadTaskDescription(
         match codec.member(d, id, "TaskId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ErrorMessage") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1307,38 +1307,38 @@ fn jd_BatchLoadTaskDescription(d: json.Doc, id: u32) -> BatchLoadTaskDescription
     )
 }
 
-fn jd_DescribeBatchLoadTaskResponse(d: json.Doc, id: u32) -> DescribeBatchLoadTaskResponse {
+private fn jd_DescribeBatchLoadTaskResponse(d: json.Doc, id: u32) -> DescribeBatchLoadTaskResponse {
     DescribeBatchLoadTaskResponse(
         match codec.member(d, id, "BatchLoadTaskDescription") { Some(n) => jd_BatchLoadTaskDescription(d, n), None => zero_BatchLoadTaskDescription() }
     )
 }
 
-fn js_DescribeDatabaseRequest(inout w: json.Writer, v: DescribeDatabaseRequest) {
+private fn js_DescribeDatabaseRequest(inout w: json.Writer, v: DescribeDatabaseRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
     w.end_object()
 }
 
-fn jd_DescribeDatabaseResponse(d: json.Doc, id: u32) -> DescribeDatabaseResponse {
+private fn jd_DescribeDatabaseResponse(d: json.Doc, id: u32) -> DescribeDatabaseResponse {
     DescribeDatabaseResponse(
         match codec.member(d, id, "Database") { Some(n) => Some(jd_Database(d, n)), None => None }
     )
 }
 
-fn js_DescribeEndpointsRequest(inout w: json.Writer, v: DescribeEndpointsRequest) {
+private fn js_DescribeEndpointsRequest(inout w: json.Writer, v: DescribeEndpointsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Endpoint(d: json.Doc, id: u32) -> Endpoint {
+private fn jd_Endpoint(d: json.Doc, id: u32) -> Endpoint {
     Endpoint(
         match codec.member(d, id, "Address") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "CachePeriodInMinutes") { Some(n) => codec.j_i64(d, n), None => 0 }
     )
 }
 
-fn jd_CEndpoints(d: json.Doc, id: u32) -> List[Endpoint] {
+private fn jd_CEndpoints(d: json.Doc, id: u32) -> List[Endpoint] {
     let mut out: List[Endpoint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1347,13 +1347,13 @@ fn jd_CEndpoints(d: json.Doc, id: u32) -> List[Endpoint] {
     out
 }
 
-fn jd_DescribeEndpointsResponse(d: json.Doc, id: u32) -> DescribeEndpointsResponse {
+private fn jd_DescribeEndpointsResponse(d: json.Doc, id: u32) -> DescribeEndpointsResponse {
     DescribeEndpointsResponse(
         match codec.member(d, id, "Endpoints") { Some(n) => jd_CEndpoints(d, n), None => List.new() }
     )
 }
 
-fn js_DescribeTableRequest(inout w: json.Writer, v: DescribeTableRequest) {
+private fn js_DescribeTableRequest(inout w: json.Writer, v: DescribeTableRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
@@ -1362,13 +1362,13 @@ fn js_DescribeTableRequest(inout w: json.Writer, v: DescribeTableRequest) {
     w.end_object()
 }
 
-fn jd_DescribeTableResponse(d: json.Doc, id: u32) -> DescribeTableResponse {
+private fn jd_DescribeTableResponse(d: json.Doc, id: u32) -> DescribeTableResponse {
     DescribeTableResponse(
         match codec.member(d, id, "Table") { Some(n) => Some(jd_Table(d, n)), None => None }
     )
 }
 
-fn js_ListBatchLoadTasksRequest(inout w: json.Writer, v: ListBatchLoadTasksRequest) {
+private fn js_ListBatchLoadTasksRequest(inout w: json.Writer, v: ListBatchLoadTasksRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1394,7 +1394,7 @@ fn js_ListBatchLoadTasksRequest(inout w: json.Writer, v: ListBatchLoadTasksReque
     w.end_object()
 }
 
-fn jd_BatchLoadTask(d: json.Doc, id: u32) -> BatchLoadTask {
+private fn jd_BatchLoadTask(d: json.Doc, id: u32) -> BatchLoadTask {
     BatchLoadTask(
         match codec.member(d, id, "TaskId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TaskStatus") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1406,7 +1406,7 @@ fn jd_BatchLoadTask(d: json.Doc, id: u32) -> BatchLoadTask {
     )
 }
 
-fn jd_CBatchLoadTaskList(d: json.Doc, id: u32) -> List[BatchLoadTask] {
+private fn jd_CBatchLoadTaskList(d: json.Doc, id: u32) -> List[BatchLoadTask] {
     let mut out: List[BatchLoadTask] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1415,14 +1415,14 @@ fn jd_CBatchLoadTaskList(d: json.Doc, id: u32) -> List[BatchLoadTask] {
     out
 }
 
-fn jd_ListBatchLoadTasksResponse(d: json.Doc, id: u32) -> ListBatchLoadTasksResponse {
+private fn jd_ListBatchLoadTasksResponse(d: json.Doc, id: u32) -> ListBatchLoadTasksResponse {
     ListBatchLoadTasksResponse(
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "BatchLoadTasks") { Some(n) => Some(jd_CBatchLoadTaskList(d, n)), None => None }
     )
 }
 
-fn js_ListDatabasesRequest(inout w: json.Writer, v: ListDatabasesRequest) {
+private fn js_ListDatabasesRequest(inout w: json.Writer, v: ListDatabasesRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1441,7 +1441,7 @@ fn js_ListDatabasesRequest(inout w: json.Writer, v: ListDatabasesRequest) {
     w.end_object()
 }
 
-fn jd_CDatabaseList(d: json.Doc, id: u32) -> List[Database] {
+private fn jd_CDatabaseList(d: json.Doc, id: u32) -> List[Database] {
     let mut out: List[Database] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1450,14 +1450,14 @@ fn jd_CDatabaseList(d: json.Doc, id: u32) -> List[Database] {
     out
 }
 
-fn jd_ListDatabasesResponse(d: json.Doc, id: u32) -> ListDatabasesResponse {
+private fn jd_ListDatabasesResponse(d: json.Doc, id: u32) -> ListDatabasesResponse {
     ListDatabasesResponse(
         match codec.member(d, id, "Databases") { Some(n) => Some(jd_CDatabaseList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTablesRequest(inout w: json.Writer, v: ListTablesRequest) {
+private fn js_ListTablesRequest(inout w: json.Writer, v: ListTablesRequest) {
     w.begin_object()
     match v.database_name {
         Some(x) => {
@@ -1483,7 +1483,7 @@ fn js_ListTablesRequest(inout w: json.Writer, v: ListTablesRequest) {
     w.end_object()
 }
 
-fn jd_CTableList(d: json.Doc, id: u32) -> List[Table] {
+private fn jd_CTableList(d: json.Doc, id: u32) -> List[Table] {
     let mut out: List[Table] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1492,40 +1492,40 @@ fn jd_CTableList(d: json.Doc, id: u32) -> List[Table] {
     out
 }
 
-fn jd_ListTablesResponse(d: json.Doc, id: u32) -> ListTablesResponse {
+private fn jd_ListTablesResponse(d: json.Doc, id: u32) -> ListTablesResponse {
     ListTablesResponse(
         match codec.member(d, id, "Tables") { Some(n) => Some(jd_CTableList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn js_ResumeBatchLoadTaskRequest(inout w: json.Writer, v: ResumeBatchLoadTaskRequest) {
+private fn js_ResumeBatchLoadTaskRequest(inout w: json.Writer, v: ResumeBatchLoadTaskRequest) {
     w.begin_object()
     w.key(sys.lit("TaskId"))
     w.string(v.task_id.bytes())
     w.end_object()
 }
 
-fn jd_ResumeBatchLoadTaskResponse(d: json.Doc, id: u32) -> ResumeBatchLoadTaskResponse {
+private fn jd_ResumeBatchLoadTaskResponse(d: json.Doc, id: u32) -> ResumeBatchLoadTaskResponse {
     ResumeBatchLoadTaskResponse(
         false
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
@@ -1534,13 +1534,13 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1548,7 +1548,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
@@ -1557,13 +1557,13 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateDatabaseRequest(inout w: json.Writer, v: UpdateDatabaseRequest) {
+private fn js_UpdateDatabaseRequest(inout w: json.Writer, v: UpdateDatabaseRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
@@ -1572,13 +1572,13 @@ fn js_UpdateDatabaseRequest(inout w: json.Writer, v: UpdateDatabaseRequest) {
     w.end_object()
 }
 
-fn jd_UpdateDatabaseResponse(d: json.Doc, id: u32) -> UpdateDatabaseResponse {
+private fn jd_UpdateDatabaseResponse(d: json.Doc, id: u32) -> UpdateDatabaseResponse {
     UpdateDatabaseResponse(
         match codec.member(d, id, "Database") { Some(n) => Some(jd_Database(d, n)), None => None }
     )
 }
 
-fn js_UpdateTableRequest(inout w: json.Writer, v: UpdateTableRequest) {
+private fn js_UpdateTableRequest(inout w: json.Writer, v: UpdateTableRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
@@ -1608,13 +1608,13 @@ fn js_UpdateTableRequest(inout w: json.Writer, v: UpdateTableRequest) {
     w.end_object()
 }
 
-fn jd_UpdateTableResponse(d: json.Doc, id: u32) -> UpdateTableResponse {
+private fn jd_UpdateTableResponse(d: json.Doc, id: u32) -> UpdateTableResponse {
     UpdateTableResponse(
         match codec.member(d, id, "Table") { Some(n) => Some(jd_Table(d, n)), None => None }
     )
 }
 
-fn js_Dimension(inout w: json.Writer, v: Dimension) {
+private fn js_Dimension(inout w: json.Writer, v: Dimension) {
     w.begin_object()
     w.key(sys.lit("Name"))
     w.string(v.name.bytes())
@@ -1630,7 +1630,7 @@ fn js_Dimension(inout w: json.Writer, v: Dimension) {
     w.end_object()
 }
 
-fn js_CDimensions(inout w: json.Writer, v: List[Dimension]) {
+private fn js_CDimensions(inout w: json.Writer, v: List[Dimension]) {
     w.begin_array()
     for x in v {
         js_Dimension(inout w, x)
@@ -1638,7 +1638,7 @@ fn js_CDimensions(inout w: json.Writer, v: List[Dimension]) {
     w.end_array()
 }
 
-fn js_MeasureValue(inout w: json.Writer, v: MeasureValue) {
+private fn js_MeasureValue(inout w: json.Writer, v: MeasureValue) {
     w.begin_object()
     w.key(sys.lit("Name"))
     w.string(v.name.bytes())
@@ -1649,7 +1649,7 @@ fn js_MeasureValue(inout w: json.Writer, v: MeasureValue) {
     w.end_object()
 }
 
-fn js_CMeasureValues(inout w: json.Writer, v: List[MeasureValue]) {
+private fn js_CMeasureValues(inout w: json.Writer, v: List[MeasureValue]) {
     w.begin_array()
     for x in v {
         js_MeasureValue(inout w, x)
@@ -1657,7 +1657,7 @@ fn js_CMeasureValues(inout w: json.Writer, v: List[MeasureValue]) {
     w.end_array()
 }
 
-fn js_Record(inout w: json.Writer, v: Record) {
+private fn js_Record(inout w: json.Writer, v: Record) {
     w.begin_object()
     match v.dimensions {
         Some(x) => {
@@ -1718,7 +1718,7 @@ fn js_Record(inout w: json.Writer, v: Record) {
     w.end_object()
 }
 
-fn js_CRecords(inout w: json.Writer, v: List[Record]) {
+private fn js_CRecords(inout w: json.Writer, v: List[Record]) {
     w.begin_array()
     for x in v {
         js_Record(inout w, x)
@@ -1726,7 +1726,7 @@ fn js_CRecords(inout w: json.Writer, v: List[Record]) {
     w.end_array()
 }
 
-fn js_WriteRecordsRequest(inout w: json.Writer, v: WriteRecordsRequest) {
+private fn js_WriteRecordsRequest(inout w: json.Writer, v: WriteRecordsRequest) {
     w.begin_object()
     w.key(sys.lit("DatabaseName"))
     w.string(v.database_name.bytes())
@@ -1744,7 +1744,7 @@ fn js_WriteRecordsRequest(inout w: json.Writer, v: WriteRecordsRequest) {
     w.end_object()
 }
 
-fn jd_RecordsIngested(d: json.Doc, id: u32) -> RecordsIngested {
+private fn jd_RecordsIngested(d: json.Doc, id: u32) -> RecordsIngested {
     RecordsIngested(
         match codec.member(d, id, "Total") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "MemoryStore") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1752,14 +1752,14 @@ fn jd_RecordsIngested(d: json.Doc, id: u32) -> RecordsIngested {
     )
 }
 
-fn jd_WriteRecordsResponse(d: json.Doc, id: u32) -> WriteRecordsResponse {
+private fn jd_WriteRecordsResponse(d: json.Doc, id: u32) -> WriteRecordsResponse {
     WriteRecordsResponse(
         match codec.member(d, id, "RecordsIngested") { Some(n) => Some(jd_RecordsIngested(d, n)), None => None }
     )
 }
 
 /// Creates a new Timestream batch load task.
-pub fn create_batch_load_task(c: Client, input: CreateBatchLoadTaskRequest) -> Result[CreateBatchLoadTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_batch_load_task(c: Client, input: CreateBatchLoadTaskRequest) -> Result[CreateBatchLoadTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateBatchLoadTask")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1777,7 +1777,7 @@ pub fn create_batch_load_task(c: Client, input: CreateBatchLoadTaskRequest) -> R
 }
 
 /// Creates a new Timestream database.
-pub fn create_database(c: Client, input: CreateDatabaseRequest) -> Result[CreateDatabaseResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_database(c: Client, input: CreateDatabaseRequest) -> Result[CreateDatabaseResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDatabase")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.CreateDatabase"))
@@ -1793,7 +1793,7 @@ pub fn create_database(c: Client, input: CreateDatabaseRequest) -> Result[Create
 }
 
 /// Adds a new table to an existing database in your account.
-pub fn create_table(c: Client, input: CreateTableRequest) -> Result[CreateTableResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_table(c: Client, input: CreateTableRequest) -> Result[CreateTableResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateTable")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.CreateTable"))
@@ -1809,7 +1809,7 @@ pub fn create_table(c: Client, input: CreateTableRequest) -> Result[CreateTableR
 }
 
 /// Deletes a given Timestream database.
-pub fn delete_database(c: Client, input: DeleteDatabaseRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_database(c: Client, input: DeleteDatabaseRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDatabase")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.DeleteDatabase"))
@@ -1822,7 +1822,7 @@ pub fn delete_database(c: Client, input: DeleteDatabaseRequest) -> Result[(), cl
 }
 
 /// Deletes a given Timestream table.
-pub fn delete_table(c: Client, input: DeleteTableRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_table(c: Client, input: DeleteTableRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteTable")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.DeleteTable"))
@@ -1835,7 +1835,7 @@ pub fn delete_table(c: Client, input: DeleteTableRequest) -> Result[(), client.E
 }
 
 /// Returns information about the batch load task, including configurations, mappings, progress, and other details.
-pub fn describe_batch_load_task(c: Client, input: DescribeBatchLoadTaskRequest) -> Result[DescribeBatchLoadTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_batch_load_task(c: Client, input: DescribeBatchLoadTaskRequest) -> Result[DescribeBatchLoadTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeBatchLoadTask")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.DescribeBatchLoadTask"))
@@ -1851,7 +1851,7 @@ pub fn describe_batch_load_task(c: Client, input: DescribeBatchLoadTaskRequest) 
 }
 
 /// Returns information about the database, including the database name, time that the database was created, and the total number of tables found within the database.
-pub fn describe_database(c: Client, input: DescribeDatabaseRequest) -> Result[DescribeDatabaseResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_database(c: Client, input: DescribeDatabaseRequest) -> Result[DescribeDatabaseResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeDatabase")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.DescribeDatabase"))
@@ -1867,7 +1867,7 @@ pub fn describe_database(c: Client, input: DescribeDatabaseRequest) -> Result[De
 }
 
 /// Returns a list of available endpoints to make Timestream API calls against.
-pub fn describe_endpoints(c: Client, input: DescribeEndpointsRequest) -> Result[DescribeEndpointsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_endpoints(c: Client, input: DescribeEndpointsRequest) -> Result[DescribeEndpointsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeEndpoints")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.DescribeEndpoints"))
@@ -1883,7 +1883,7 @@ pub fn describe_endpoints(c: Client, input: DescribeEndpointsRequest) -> Result[
 }
 
 /// Returns information about the table, including the table name, database name, retention duration of the memory store and the magnetic store.
-pub fn describe_table(c: Client, input: DescribeTableRequest) -> Result[DescribeTableResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_table(c: Client, input: DescribeTableRequest) -> Result[DescribeTableResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTable")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.DescribeTable"))
@@ -1899,7 +1899,7 @@ pub fn describe_table(c: Client, input: DescribeTableRequest) -> Result[Describe
 }
 
 /// Provides a list of batch load tasks, along with the name, status, when the task is resumable until, and other details.
-pub fn list_batch_load_tasks(c: Client, input: ListBatchLoadTasksRequest) -> Result[ListBatchLoadTasksResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_batch_load_tasks(c: Client, input: ListBatchLoadTasksRequest) -> Result[ListBatchLoadTasksResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListBatchLoadTasks")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.ListBatchLoadTasks"))
@@ -1915,7 +1915,7 @@ pub fn list_batch_load_tasks(c: Client, input: ListBatchLoadTasksRequest) -> Res
 }
 
 /// Every page of `list_batch_load_tasks`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_batch_load_tasks_pages(c: Client, input: ListBatchLoadTasksRequest, max_pages: usize) -> Result[List[ListBatchLoadTasksResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_batch_load_tasks_pages(c: Client, input: ListBatchLoadTasksRequest, max_pages: usize) -> Result[List[ListBatchLoadTasksResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListBatchLoadTasksResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1938,7 +1938,7 @@ pub fn list_batch_load_tasks_pages(c: Client, input: ListBatchLoadTasksRequest, 
 }
 
 /// Returns a list of your Timestream databases.
-pub fn list_databases(c: Client, input: ListDatabasesRequest) -> Result[ListDatabasesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_databases(c: Client, input: ListDatabasesRequest) -> Result[ListDatabasesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDatabases")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.ListDatabases"))
@@ -1954,7 +1954,7 @@ pub fn list_databases(c: Client, input: ListDatabasesRequest) -> Result[ListData
 }
 
 /// Every page of `list_databases`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_databases_pages(c: Client, input: ListDatabasesRequest, max_pages: usize) -> Result[List[ListDatabasesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_databases_pages(c: Client, input: ListDatabasesRequest, max_pages: usize) -> Result[List[ListDatabasesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDatabasesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1977,7 +1977,7 @@ pub fn list_databases_pages(c: Client, input: ListDatabasesRequest, max_pages: u
 }
 
 /// Provides a list of tables, along with the name, status, and retention properties of each table.
-pub fn list_tables(c: Client, input: ListTablesRequest) -> Result[ListTablesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tables(c: Client, input: ListTablesRequest) -> Result[ListTablesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTables")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.ListTables"))
@@ -1993,7 +1993,7 @@ pub fn list_tables(c: Client, input: ListTablesRequest) -> Result[ListTablesResp
 }
 
 /// Every page of `list_tables`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_tables_pages(c: Client, input: ListTablesRequest, max_pages: usize) -> Result[List[ListTablesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_tables_pages(c: Client, input: ListTablesRequest, max_pages: usize) -> Result[List[ListTablesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTablesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2016,7 +2016,7 @@ pub fn list_tables_pages(c: Client, input: ListTablesRequest, max_pages: usize) 
 }
 
 /// Lists all tags on a Timestream resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.ListTagsForResource"))
@@ -2031,7 +2031,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
     Ok(jd_ListTagsForResourceResponse(d, d.root))
 }
 
-pub fn resume_batch_load_task(c: Client, input: ResumeBatchLoadTaskRequest) -> Result[ResumeBatchLoadTaskResponse, client.Error] uses net, io, clock, threads, fs {
+fn resume_batch_load_task(c: Client, input: ResumeBatchLoadTaskRequest) -> Result[ResumeBatchLoadTaskResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ResumeBatchLoadTask")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.ResumeBatchLoadTask"))
@@ -2047,7 +2047,7 @@ pub fn resume_batch_load_task(c: Client, input: ResumeBatchLoadTaskRequest) -> R
 }
 
 /// Associates a set of tags with a Timestream resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.TagResource"))
@@ -2063,7 +2063,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes the association of tags from a Timestream resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.UntagResource"))
@@ -2079,7 +2079,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Modifies the KMS key for an existing database.
-pub fn update_database(c: Client, input: UpdateDatabaseRequest) -> Result[UpdateDatabaseResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_database(c: Client, input: UpdateDatabaseRequest) -> Result[UpdateDatabaseResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateDatabase")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.UpdateDatabase"))
@@ -2095,7 +2095,7 @@ pub fn update_database(c: Client, input: UpdateDatabaseRequest) -> Result[Update
 }
 
 /// Modifies the retention duration of the memory store and magnetic store for your Timestream table.
-pub fn update_table(c: Client, input: UpdateTableRequest) -> Result[UpdateTableResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_table(c: Client, input: UpdateTableRequest) -> Result[UpdateTableResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateTable")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.UpdateTable"))
@@ -2111,7 +2111,7 @@ pub fn update_table(c: Client, input: UpdateTableRequest) -> Result[UpdateTableR
 }
 
 /// Enables you to write your time-series data into Timestream.
-pub fn write_records(c: Client, input: WriteRecordsRequest) -> Result[WriteRecordsResponse, client.Error] uses net, io, clock, threads, fs {
+fn write_records(c: Client, input: WriteRecordsRequest) -> Result[WriteRecordsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("WriteRecords")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("Timestream_20181101.WriteRecords"))
@@ -2126,4 +2126,4 @@ pub fn write_records(c: Client, input: WriteRecordsRequest) -> Result[WriteRecor
     Ok(jd_WriteRecordsResponse(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[\"aws\",{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}}]}}],\"endpoint\":{{\"url\":\"https://timestream-ingest-fips.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[\"aws-us-gov\",{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}}]}}],\"endpoint\":{{\"url\":\"https://timestream-ingest.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ingest.timestream-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://ingest.timestream.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ingest.timestream-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[\"aws\",{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}}]}}],\"endpoint\":{{\"url\":\"https://timestream-ingest.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[\"aws-us-gov\",{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}}]}}],\"endpoint\":{{\"url\":\"https://timestream-ingest.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ingest.timestream.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ingest.timestream.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[\"aws\",{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}}]}}],\"endpoint\":{{\"url\":\"https://timestream-ingest-fips.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[\"aws-us-gov\",{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}}]}}],\"endpoint\":{{\"url\":\"https://timestream-ingest.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ingest.timestream-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://ingest.timestream.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ingest.timestream-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[\"aws\",{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}}]}}],\"endpoint\":{{\"url\":\"https://timestream-ingest.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[\"aws-us-gov\",{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}}]}}],\"endpoint\":{{\"url\":\"https://timestream-ingest.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ingest.timestream.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ingest.timestream.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

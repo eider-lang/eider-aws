@@ -79,13 +79,13 @@ for f in sorted(glob.glob(root+'/*.ei')):
     if not hdr.search(t[:600]) or m in skip: continue
     if reads:
         if READS.get(m):
-            n,*args=READS[m]; ty=re.search(rf'^pub fn {n}\(c: Client, input: (\w+)\)',t,re.M)[1]
-            z=re.search(rf'^pub fn (new_\w+)\([^)]*\) -> {ty} ',t,re.M)[1]
+            n,*args=READS[m]; ty=re.search(rf'^fn {n}\(c: Client, input: (\w+)\)',t,re.M)[1]
+            z=re.search(rf'^fn (new_\w+)\([^)]*\) -> {ty} ',t,re.M)[1]
             picks.append((m,n,z+'('+', '.join(f'arg("{a}")' for a in args)+')'))
         continue
-    zero=dict(re.findall(r'^pub fn (new_\w+)\(\) -> (\w+) ',t,re.M))
+    zero=dict(re.findall(r'^fn (new_\w+)\(\) -> (\w+) ',t,re.M))
     bytype={v:k for k,v in zero.items()}
-    c=[(n,ty) for n,ty in re.findall(r'^pub fn (list_\w+)\(c: Client, input: (\w+)\)',t,re.M) if not n.endswith('_pages') and ty in bytype]
+    c=[(n,ty) for n,ty in re.findall(r'^fn (list_\w+)\(c: Client, input: (\w+)\)',t,re.M) if not n.endswith('_pages') and ty in bytype]
     if not c: none.append(m); continue
     n,ty=min(c,key=lambda x:(len(x[0]),x[0]))
     picks.append((m,n,bytype[ty]+'()'))

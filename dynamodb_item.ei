@@ -26,18 +26,18 @@ import smithy.codec
 import aws.dynamodb
 
 /// An item: its attributes by name.
-pub type Item = Map[String, dynamodb.AttributeValue]
+type Item = Map[String, dynamodb.AttributeValue]
 
 /// A DynamoDB set of strings, numbers or bytes. DynamoDB has no empty sets: one is left out, and
 /// a missing one read as empty. In any other format a `Set` is a list.
-pub type Set[T] = { items: List[T] }
+type Set[T] = { items: List[T] }
 
-pub fn set[T](items: List[T]) -> Set[T] { Set(items) }
+fn set[T](items: List[T]) -> Set[T] { Set(items) }
 
-const FORMAT: str = "dynamodb"
+private const FORMAT: str = "dynamodb"
 
 /// The variant name a `Set` goes through the data model as (no field of a record has it).
-const SET: str = "\u{e000}set"
+private const SET: str = "\u{e000}set"
 
 impl[T: serialization.Serialize] serialization.Serialize for Set[T] {
     fn serialize[S: serialization.Serializer](self, inout s: S) -> Result[(), serialization.Error] {
@@ -59,17 +59,17 @@ impl[T: serialization.Deserialize] serialization.Deserialize for Set[T] {
     fn missing() -> Option[Set[T]] { Some(Set(List.new())) }
 }
 
-fn why(e: serialization.Error) -> String {
+private fn why(e: serialization.Error) -> String {
     let t = txt(serialization.error_text(e))
     "DynamoDB item: {t}"
 }
 
-fn wrong(e: serialization.Error) -> client.Error { client.Invalid(why(e)) }
+private fn wrong(e: serialization.Error) -> client.Error { client.Invalid(why(e)) }
 
 // ------------------------------------------------------------------ to an item
 
 /// `x`, a record or a map, as an item.
-pub fn to_item[T: serialization.Serialize](x: T) -> Result[Item, client.Error] {
+fn to_item[T: serialization.Serialize](x: T) -> Result[Item, client.Error] {
     match to_attribute(x)? {
         dynamodb.AttributeValue_M(m) => Ok(m)
         _ => Err(client.Invalid(String.from("DynamoDB item: only a record or a map can be an item")))
@@ -77,7 +77,7 @@ pub fn to_item[T: serialization.Serialize](x: T) -> Result[Item, client.Error] {
 }
 
 /// `x` as one attribute value (a key, a value of an expression).
-pub fn to_attribute[T: serialization.Serialize](x: T) -> Result[dynamodb.AttributeValue, client.Error] {
+fn to_attribute[T: serialization.Serialize](x: T) -> Result[dynamodb.AttributeValue, client.Error] {
     let mut w = Writer(serialization.ValueSerializer(List.new(), None, false))
     match x.serialize(inout w) {
         Ok(_) => {}
@@ -94,7 +94,7 @@ pub fn to_attribute[T: serialization.Serialize](x: T) -> Result[dynamodb.Attribu
 }
 
 /// `serialization.ValueSerializer` under this format's name.
-type Writer = { to: serialization.ValueSerializer }
+private type Writer = { to: serialization.ValueSerializer }
 
 impl serialization.Serializer for Writer {
     fn format(self) -> str { FORMAT }
@@ -119,10 +119,10 @@ impl serialization.Serializer for Writer {
     fn merge_next(inout self) -> Result[(), serialization.Error] { self.to.merge_next() }
 }
 
-fn txt(b: List[u8]) -> String { String.from_bytes(b).unwrap_or(String.from("")) }
+private fn txt(b: List[u8]) -> String { String.from_bytes(b).unwrap_or(String.from("")) }
 
 /// None: nothing to store (an empty set).
-fn attribute(v: serialization.Value, path: List[u8]) -> Result[Option[dynamodb.AttributeValue], serialization.Error] {
+private fn attribute(v: serialization.Value, path: List[u8]) -> Result[Option[dynamodb.AttributeValue], serialization.Error] {
     match v {
         serialization.VNull => Ok(Some(dynamodb.AttributeValue_NULL(true)))
         serialization.VBool(b) => Ok(Some(dynamodb.AttributeValue_BOOL(b)))
@@ -164,7 +164,7 @@ fn attribute(v: serialization.Value, path: List[u8]) -> Result[Option[dynamodb.A
     }
 }
 
-fn set_of(v: serialization.Value, path: List[u8]) -> Result[Option[dynamodb.AttributeValue], serialization.Error] {
+private fn set_of(v: serialization.Value, path: List[u8]) -> Result[Option[dynamodb.AttributeValue], serialization.Error] {
     let xs = match serialization.member(v, "items") {
         Some(serialization.VList(xs)) => xs
         _ => List.new()
@@ -190,10 +190,10 @@ fn set_of(v: serialization.Value, path: List[u8]) -> Result[Option[dynamodb.Attr
 // ------------------------------------------------------------------ from an item
 
 /// The item as a `T`. Attributes `T` has no field for are ignored.
-pub fn from_item[T: serialization.Deserialize](item: Item) -> Result[T, client.Error] { from_attribute(dynamodb.AttributeValue_M(item)) }
+fn from_item[T: serialization.Deserialize](item: Item) -> Result[T, client.Error] { from_attribute(dynamodb.AttributeValue_M(item)) }
 
 /// One attribute value as a `T`.
-pub fn from_attribute[T: serialization.Deserialize](v: dynamodb.AttributeValue) -> Result[T, client.Error] {
+fn from_attribute[T: serialization.Deserialize](v: dynamodb.AttributeValue) -> Result[T, client.Error] {
     match T.deserialize(Reader(v, List.new())) {
         Ok(x) => Ok(x)
         Err(e) => Err(client.Decode(why(e)))
@@ -201,9 +201,9 @@ pub fn from_attribute[T: serialization.Deserialize](v: dynamodb.AttributeValue) 
 }
 
 /// A cursor on an attribute value.
-type Reader = { v: dynamodb.AttributeValue, path: List[u8] }
+private type Reader = { v: dynamodb.AttributeValue, path: List[u8] }
 
-fn whole(n: String) -> bool {
+private fn whole(n: String) -> bool {
     for c in n.bytes() { if c == 46 || c == 69 || c == 101 { return false } }
     true
 }
@@ -337,7 +337,7 @@ impl serialization.Deserializer for Reader {
 
 /// An item in DynamoDB's JSON (`{"id": {"S": "1"}}`), as Lambda gets it in a stream's event and an
 /// error or an export carries it. None: not an object of attribute values.
-pub fn item_of_json(d: json.Doc, id: u32) -> Option[Item] {
+fn item_of_json(d: json.Doc, id: u32) -> Option[Item] {
     if json.kind(d, id) != json.OBJECT { return None }
     let mut out: Item = Map.deterministic()
     for i in 0..json.len(d, id) {
@@ -350,7 +350,7 @@ pub fn item_of_json(d: json.Doc, id: u32) -> Option[Item] {
 }
 
 /// One attribute value in DynamoDB's JSON (`{"N": "5"}`).
-pub fn attribute_of_json(d: json.Doc, id: u32) -> Option[dynamodb.AttributeValue] {
+fn attribute_of_json(d: json.Doc, id: u32) -> Option[dynamodb.AttributeValue] {
     if json.kind(d, id) != json.OBJECT || json.len(d, id) != 1 { return None }
     let k = txt(json.as_str(d, json.key_at(d, id, 0)?)?)
     let v = json.val_at(d, id, 0)?

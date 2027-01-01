@@ -15,192 +15,192 @@ import aws.client as runtime
 import aws.partitions
 
 /// A RDS Data client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("RDS Data"), String.from("rds-data"), client.RestJson1, String.from("2018-08-01"), rules, String.from("RdsDataService"), false)))
 }
 
 /// Contains an array.
-pub type ArrayValue = | ArrayValue_booleanValues(v: List[Option[bool]]) | ArrayValue_longValues(v: List[Option[i64]]) | ArrayValue_doubleValues(v: List[Option[f64]]) | ArrayValue_stringValues(v: List[Option[String]]) | ArrayValue_arrayValues(v: List[Option[ArrayValue]]) | ArrayValue_Unknown(name: String)
+type ArrayValue = | ArrayValue_booleanValues(v: List[Option[bool]]) | ArrayValue_longValues(v: List[Option[i64]]) | ArrayValue_doubleValues(v: List[Option[f64]]) | ArrayValue_stringValues(v: List[Option[String]]) | ArrayValue_arrayValues(v: List[Option[ArrayValue]]) | ArrayValue_Unknown(name: String)
 
 /// Contains a value.
-pub type Field = | Field_isNull(v: bool) | Field_booleanValue(v: bool) | Field_longValue(v: i64) | Field_doubleValue(v: f64) | Field_stringValue(v: String) | Field_blobValue(v: List[u8]) | Field_arrayValue(v: ArrayValue) | Field_Unknown(name: String)
+type Field = | Field_isNull(v: bool) | Field_booleanValue(v: bool) | Field_longValue(v: i64) | Field_doubleValue(v: f64) | Field_stringValue(v: String) | Field_blobValue(v: List[u8]) | Field_arrayValue(v: ArrayValue) | Field_Unknown(name: String)
 
 /// A parameter used in a SQL statement.
-pub type SqlParameter = { name: Option[String], value: Option[Field], type_hint: Option[String] }
+type SqlParameter = { name: Option[String], value: Option[Field], type_hint: Option[String] }
 
 /// The request parameters represent the input of a SQL statement over an array of data.
-pub type BatchExecuteStatementRequest = { resource_arn: String, secret_arn: String, sql: String, database: Option[String], schema: Option[String], parameter_sets: Option[List[List[SqlParameter]]], transaction_id: Option[String] }
+type BatchExecuteStatementRequest = { resource_arn: String, secret_arn: String, sql: String, database: Option[String], schema: Option[String], parameter_sets: Option[List[List[SqlParameter]]], transaction_id: Option[String] }
 
 /// The response elements represent the results of an update.
-pub type UpdateResult = { generated_fields: Option[List[Field]] }
+type UpdateResult = { generated_fields: Option[List[Field]] }
 
 /// The response elements represent the output of a SQL statement over an array of data.
-pub type BatchExecuteStatementResponse = { update_results: Option[List[UpdateResult]] }
+type BatchExecuteStatementResponse = { update_results: Option[List[UpdateResult]] }
 
 /// The request parameters represent the input of a request to start a SQL transaction.
-pub type BeginTransactionRequest = { resource_arn: String, secret_arn: String, database: Option[String], schema: Option[String] }
+type BeginTransactionRequest = { resource_arn: String, secret_arn: String, database: Option[String], schema: Option[String] }
 
 /// The response elements represent the output of a request to start a SQL transaction.
-pub type BeginTransactionResponse = { transaction_id: Option[String] }
+type BeginTransactionResponse = { transaction_id: Option[String] }
 
 /// The request parameters represent the input of a commit transaction request.
-pub type CommitTransactionRequest = { resource_arn: String, secret_arn: String, transaction_id: String }
+type CommitTransactionRequest = { resource_arn: String, secret_arn: String, transaction_id: String }
 
 /// The response elements represent the output of a commit transaction request.
-pub type CommitTransactionResponse = { transaction_status: Option[String] }
+type CommitTransactionResponse = { transaction_status: Option[String] }
 
 /// The request parameters represent the input of a request to run one or more SQL statements.
-pub type ExecuteSqlRequest = { db_cluster_or_instance_arn: String, aws_secret_store_arn: String, sql_statements: String, database: Option[String], schema: Option[String] }
+type ExecuteSqlRequest = { db_cluster_or_instance_arn: String, aws_secret_store_arn: String, sql_statements: String, database: Option[String], schema: Option[String] }
 
 /// Contains the metadata for a column.
-pub type ColumnMetadata = { name: Option[String], type_: i32, type_name: Option[String], label: Option[String], schema_name: Option[String], table_name: Option[String], is_auto_increment: bool, is_signed: bool, is_currency: bool, is_case_sensitive: bool, nullable: i32, precision: i32, scale: i32, array_base_column_type: i32 }
+type ColumnMetadata = { name: Option[String], type_: i32, type_name: Option[String], label: Option[String], schema_name: Option[String], table_name: Option[String], is_auto_increment: bool, is_signed: bool, is_currency: bool, is_case_sensitive: bool, nullable: i32, precision: i32, scale: i32, array_base_column_type: i32 }
 
 /// The metadata of the result set returned by a SQL statement.
-pub type ResultSetMetadata = { column_count: i64, column_metadata: Option[List[ColumnMetadata]] }
+type ResultSetMetadata = { column_count: i64, column_metadata: Option[List[ColumnMetadata]] }
 
 /// A structure value returned by a call.
-pub type StructValue = { attributes: Option[List[ValueShape]] }
+type StructValue = { attributes: Option[List[ValueShape]] }
 
 /// Contains the value of a column.
-pub type ValueShape = | ValueShape_isNull(v: bool) | ValueShape_bitValue(v: bool) | ValueShape_bigIntValue(v: i64) | ValueShape_intValue(v: i32) | ValueShape_doubleValue(v: f64) | ValueShape_realValue(v: f64) | ValueShape_stringValue(v: String) | ValueShape_blobValue(v: List[u8]) | ValueShape_arrayValues(v: List[ValueShape]) | ValueShape_structValue(v: StructValue) | ValueShape_Unknown(name: String)
+type ValueShape = | ValueShape_isNull(v: bool) | ValueShape_bitValue(v: bool) | ValueShape_bigIntValue(v: i64) | ValueShape_intValue(v: i32) | ValueShape_doubleValue(v: f64) | ValueShape_realValue(v: f64) | ValueShape_stringValue(v: String) | ValueShape_blobValue(v: List[u8]) | ValueShape_arrayValues(v: List[ValueShape]) | ValueShape_structValue(v: StructValue) | ValueShape_Unknown(name: String)
 
 /// A record returned by a call.
-pub type Record = { values: Option[List[ValueShape]] }
+type Record = { values: Option[List[ValueShape]] }
 
 /// The result set returned by a SQL statement.
-pub type ResultFrame = { result_set_metadata: Option[ResultSetMetadata], records: Option[List[Record]] }
+type ResultFrame = { result_set_metadata: Option[ResultSetMetadata], records: Option[List[Record]] }
 
 /// The result of a SQL statement.
-pub type SqlStatementResult = { result_frame: Option[ResultFrame], number_of_records_updated: i64 }
+type SqlStatementResult = { result_frame: Option[ResultFrame], number_of_records_updated: i64 }
 
 /// The response elements represent the output of a request to run one or more SQL statements.
-pub type ExecuteSqlResponse = { sql_statement_results: Option[List[SqlStatementResult]] }
+type ExecuteSqlResponse = { sql_statement_results: Option[List[SqlStatementResult]] }
 
 /// Options that control how the result set is returned.
-pub type ResultSetOptions = { decimal_return_type: Option[String], long_return_type: Option[String] }
+type ResultSetOptions = { decimal_return_type: Option[String], long_return_type: Option[String] }
 
 /// The request parameters represent the input of a request to run a SQL statement against a database.
-pub type ExecuteStatementRequest = { resource_arn: String, secret_arn: String, sql: String, database: Option[String], schema: Option[String], parameters: Option[List[SqlParameter]], transaction_id: Option[String], include_result_metadata: bool, continue_after_timeout: bool, result_set_options: Option[ResultSetOptions], format_records_as: Option[String] }
+type ExecuteStatementRequest = { resource_arn: String, secret_arn: String, sql: String, database: Option[String], schema: Option[String], parameters: Option[List[SqlParameter]], transaction_id: Option[String], include_result_metadata: bool, continue_after_timeout: bool, result_set_options: Option[ResultSetOptions], format_records_as: Option[String] }
 
 /// The response elements represent the output of a request to run a SQL statement against a database.
-pub type ExecuteStatementResponse = { records: Option[List[List[Field]]], column_metadata: Option[List[ColumnMetadata]], number_of_records_updated: i64, generated_fields: Option[List[Field]], formatted_records: Option[String] }
+type ExecuteStatementResponse = { records: Option[List[List[Field]]], column_metadata: Option[List[ColumnMetadata]], number_of_records_updated: i64, generated_fields: Option[List[Field]], formatted_records: Option[String] }
 
 /// The request parameters represent the input of a request to perform a rollback of a transaction.
-pub type RollbackTransactionRequest = { resource_arn: String, secret_arn: String, transaction_id: String }
+type RollbackTransactionRequest = { resource_arn: String, secret_arn: String, transaction_id: String }
 
 /// The response elements represent the output of a request to perform a rollback of a transaction.
-pub type RollbackTransactionResponse = { transaction_status: Option[String] }
+type RollbackTransactionResponse = { transaction_status: Option[String] }
 
 /// A SqlParameter with its required members, the others unset.
-pub fn new_sql_parameter() -> SqlParameter { SqlParameter(None, None, None) }
+fn new_sql_parameter() -> SqlParameter { SqlParameter(None, None, None) }
 
-fn zero_SqlParameter() -> SqlParameter { SqlParameter(None, None, None) }
+private fn zero_SqlParameter() -> SqlParameter { SqlParameter(None, None, None) }
 
 /// A BatchExecuteStatementRequest with its required members, the others unset.
-pub fn new_batch_execute_statement_request(resource_arn: String, secret_arn: String, sql: String) -> BatchExecuteStatementRequest { BatchExecuteStatementRequest(resource_arn, secret_arn, sql, None, None, None, None) }
+fn new_batch_execute_statement_request(resource_arn: String, secret_arn: String, sql: String) -> BatchExecuteStatementRequest { BatchExecuteStatementRequest(resource_arn, secret_arn, sql, None, None, None, None) }
 
-fn zero_BatchExecuteStatementRequest() -> BatchExecuteStatementRequest { BatchExecuteStatementRequest(String.from(""), String.from(""), String.from(""), None, None, None, None) }
+private fn zero_BatchExecuteStatementRequest() -> BatchExecuteStatementRequest { BatchExecuteStatementRequest(String.from(""), String.from(""), String.from(""), None, None, None, None) }
 
 /// A UpdateResult with its required members, the others unset.
-pub fn new_update_result() -> UpdateResult { UpdateResult(None) }
+fn new_update_result() -> UpdateResult { UpdateResult(None) }
 
-fn zero_UpdateResult() -> UpdateResult { UpdateResult(None) }
+private fn zero_UpdateResult() -> UpdateResult { UpdateResult(None) }
 
 /// A BatchExecuteStatementResponse with its required members, the others unset.
-pub fn new_batch_execute_statement_response() -> BatchExecuteStatementResponse { BatchExecuteStatementResponse(None) }
+fn new_batch_execute_statement_response() -> BatchExecuteStatementResponse { BatchExecuteStatementResponse(None) }
 
-fn zero_BatchExecuteStatementResponse() -> BatchExecuteStatementResponse { BatchExecuteStatementResponse(None) }
+private fn zero_BatchExecuteStatementResponse() -> BatchExecuteStatementResponse { BatchExecuteStatementResponse(None) }
 
 /// A BeginTransactionRequest with its required members, the others unset.
-pub fn new_begin_transaction_request(resource_arn: String, secret_arn: String) -> BeginTransactionRequest { BeginTransactionRequest(resource_arn, secret_arn, None, None) }
+fn new_begin_transaction_request(resource_arn: String, secret_arn: String) -> BeginTransactionRequest { BeginTransactionRequest(resource_arn, secret_arn, None, None) }
 
-fn zero_BeginTransactionRequest() -> BeginTransactionRequest { BeginTransactionRequest(String.from(""), String.from(""), None, None) }
+private fn zero_BeginTransactionRequest() -> BeginTransactionRequest { BeginTransactionRequest(String.from(""), String.from(""), None, None) }
 
 /// A BeginTransactionResponse with its required members, the others unset.
-pub fn new_begin_transaction_response() -> BeginTransactionResponse { BeginTransactionResponse(None) }
+fn new_begin_transaction_response() -> BeginTransactionResponse { BeginTransactionResponse(None) }
 
-fn zero_BeginTransactionResponse() -> BeginTransactionResponse { BeginTransactionResponse(None) }
+private fn zero_BeginTransactionResponse() -> BeginTransactionResponse { BeginTransactionResponse(None) }
 
 /// A CommitTransactionRequest with its required members, the others unset.
-pub fn new_commit_transaction_request(resource_arn: String, secret_arn: String, transaction_id: String) -> CommitTransactionRequest { CommitTransactionRequest(resource_arn, secret_arn, transaction_id) }
+fn new_commit_transaction_request(resource_arn: String, secret_arn: String, transaction_id: String) -> CommitTransactionRequest { CommitTransactionRequest(resource_arn, secret_arn, transaction_id) }
 
-fn zero_CommitTransactionRequest() -> CommitTransactionRequest { CommitTransactionRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_CommitTransactionRequest() -> CommitTransactionRequest { CommitTransactionRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A CommitTransactionResponse with its required members, the others unset.
-pub fn new_commit_transaction_response() -> CommitTransactionResponse { CommitTransactionResponse(None) }
+fn new_commit_transaction_response() -> CommitTransactionResponse { CommitTransactionResponse(None) }
 
-fn zero_CommitTransactionResponse() -> CommitTransactionResponse { CommitTransactionResponse(None) }
+private fn zero_CommitTransactionResponse() -> CommitTransactionResponse { CommitTransactionResponse(None) }
 
 /// A ExecuteSqlRequest with its required members, the others unset.
-pub fn new_execute_sql_request(db_cluster_or_instance_arn: String, aws_secret_store_arn: String, sql_statements: String) -> ExecuteSqlRequest { ExecuteSqlRequest(db_cluster_or_instance_arn, aws_secret_store_arn, sql_statements, None, None) }
+fn new_execute_sql_request(db_cluster_or_instance_arn: String, aws_secret_store_arn: String, sql_statements: String) -> ExecuteSqlRequest { ExecuteSqlRequest(db_cluster_or_instance_arn, aws_secret_store_arn, sql_statements, None, None) }
 
-fn zero_ExecuteSqlRequest() -> ExecuteSqlRequest { ExecuteSqlRequest(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_ExecuteSqlRequest() -> ExecuteSqlRequest { ExecuteSqlRequest(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A ColumnMetadata with its required members, the others unset.
-pub fn new_column_metadata() -> ColumnMetadata { ColumnMetadata(None, 0, None, None, None, None, false, false, false, false, 0, 0, 0, 0) }
+fn new_column_metadata() -> ColumnMetadata { ColumnMetadata(None, 0, None, None, None, None, false, false, false, false, 0, 0, 0, 0) }
 
-fn zero_ColumnMetadata() -> ColumnMetadata { ColumnMetadata(None, 0, None, None, None, None, false, false, false, false, 0, 0, 0, 0) }
+private fn zero_ColumnMetadata() -> ColumnMetadata { ColumnMetadata(None, 0, None, None, None, None, false, false, false, false, 0, 0, 0, 0) }
 
 /// A ResultSetMetadata with its required members, the others unset.
-pub fn new_result_set_metadata() -> ResultSetMetadata { ResultSetMetadata(0, None) }
+fn new_result_set_metadata() -> ResultSetMetadata { ResultSetMetadata(0, None) }
 
-fn zero_ResultSetMetadata() -> ResultSetMetadata { ResultSetMetadata(0, None) }
+private fn zero_ResultSetMetadata() -> ResultSetMetadata { ResultSetMetadata(0, None) }
 
 /// A StructValue with its required members, the others unset.
-pub fn new_struct_value() -> StructValue { StructValue(None) }
+fn new_struct_value() -> StructValue { StructValue(None) }
 
-fn zero_StructValue() -> StructValue { StructValue(None) }
+private fn zero_StructValue() -> StructValue { StructValue(None) }
 
 /// A Record with its required members, the others unset.
-pub fn new_record() -> Record { Record(None) }
+fn new_record() -> Record { Record(None) }
 
-fn zero_Record() -> Record { Record(None) }
+private fn zero_Record() -> Record { Record(None) }
 
 /// A ResultFrame with its required members, the others unset.
-pub fn new_result_frame() -> ResultFrame { ResultFrame(None, None) }
+fn new_result_frame() -> ResultFrame { ResultFrame(None, None) }
 
-fn zero_ResultFrame() -> ResultFrame { ResultFrame(None, None) }
+private fn zero_ResultFrame() -> ResultFrame { ResultFrame(None, None) }
 
 /// A SqlStatementResult with its required members, the others unset.
-pub fn new_sql_statement_result() -> SqlStatementResult { SqlStatementResult(None, 0) }
+fn new_sql_statement_result() -> SqlStatementResult { SqlStatementResult(None, 0) }
 
-fn zero_SqlStatementResult() -> SqlStatementResult { SqlStatementResult(None, 0) }
+private fn zero_SqlStatementResult() -> SqlStatementResult { SqlStatementResult(None, 0) }
 
 /// A ExecuteSqlResponse with its required members, the others unset.
-pub fn new_execute_sql_response() -> ExecuteSqlResponse { ExecuteSqlResponse(None) }
+fn new_execute_sql_response() -> ExecuteSqlResponse { ExecuteSqlResponse(None) }
 
-fn zero_ExecuteSqlResponse() -> ExecuteSqlResponse { ExecuteSqlResponse(None) }
+private fn zero_ExecuteSqlResponse() -> ExecuteSqlResponse { ExecuteSqlResponse(None) }
 
 /// A ResultSetOptions with its required members, the others unset.
-pub fn new_result_set_options() -> ResultSetOptions { ResultSetOptions(None, None) }
+fn new_result_set_options() -> ResultSetOptions { ResultSetOptions(None, None) }
 
-fn zero_ResultSetOptions() -> ResultSetOptions { ResultSetOptions(None, None) }
+private fn zero_ResultSetOptions() -> ResultSetOptions { ResultSetOptions(None, None) }
 
 /// A ExecuteStatementRequest with its required members, the others unset.
-pub fn new_execute_statement_request(resource_arn: String, secret_arn: String, sql: String) -> ExecuteStatementRequest { ExecuteStatementRequest(resource_arn, secret_arn, sql, None, None, None, None, false, false, None, None) }
+fn new_execute_statement_request(resource_arn: String, secret_arn: String, sql: String) -> ExecuteStatementRequest { ExecuteStatementRequest(resource_arn, secret_arn, sql, None, None, None, None, false, false, None, None) }
 
-fn zero_ExecuteStatementRequest() -> ExecuteStatementRequest { ExecuteStatementRequest(String.from(""), String.from(""), String.from(""), None, None, None, None, false, false, None, None) }
+private fn zero_ExecuteStatementRequest() -> ExecuteStatementRequest { ExecuteStatementRequest(String.from(""), String.from(""), String.from(""), None, None, None, None, false, false, None, None) }
 
 /// A ExecuteStatementResponse with its required members, the others unset.
-pub fn new_execute_statement_response() -> ExecuteStatementResponse { ExecuteStatementResponse(None, None, 0, None, None) }
+fn new_execute_statement_response() -> ExecuteStatementResponse { ExecuteStatementResponse(None, None, 0, None, None) }
 
-fn zero_ExecuteStatementResponse() -> ExecuteStatementResponse { ExecuteStatementResponse(None, None, 0, None, None) }
+private fn zero_ExecuteStatementResponse() -> ExecuteStatementResponse { ExecuteStatementResponse(None, None, 0, None, None) }
 
 /// A RollbackTransactionRequest with its required members, the others unset.
-pub fn new_rollback_transaction_request(resource_arn: String, secret_arn: String, transaction_id: String) -> RollbackTransactionRequest { RollbackTransactionRequest(resource_arn, secret_arn, transaction_id) }
+fn new_rollback_transaction_request(resource_arn: String, secret_arn: String, transaction_id: String) -> RollbackTransactionRequest { RollbackTransactionRequest(resource_arn, secret_arn, transaction_id) }
 
-fn zero_RollbackTransactionRequest() -> RollbackTransactionRequest { RollbackTransactionRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_RollbackTransactionRequest() -> RollbackTransactionRequest { RollbackTransactionRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A RollbackTransactionResponse with its required members, the others unset.
-pub fn new_rollback_transaction_response() -> RollbackTransactionResponse { RollbackTransactionResponse(None) }
+fn new_rollback_transaction_response() -> RollbackTransactionResponse { RollbackTransactionResponse(None) }
 
-fn zero_RollbackTransactionResponse() -> RollbackTransactionResponse { RollbackTransactionResponse(None) }
+private fn zero_RollbackTransactionResponse() -> RollbackTransactionResponse { RollbackTransactionResponse(None) }
 
-fn js_CBooleanArray(inout w: json.Writer, v: List[Option[bool]]) {
+private fn js_CBooleanArray(inout w: json.Writer, v: List[Option[bool]]) {
     w.begin_array()
     for x in v {
         match x {
@@ -213,7 +213,7 @@ fn js_CBooleanArray(inout w: json.Writer, v: List[Option[bool]]) {
     w.end_array()
 }
 
-fn jd_CBooleanArray(d: json.Doc, id: u32) -> List[Option[bool]] {
+private fn jd_CBooleanArray(d: json.Doc, id: u32) -> List[Option[bool]] {
     let mut out: List[Option[bool]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -222,7 +222,7 @@ fn jd_CBooleanArray(d: json.Doc, id: u32) -> List[Option[bool]] {
     out
 }
 
-fn js_CLongArray(inout w: json.Writer, v: List[Option[i64]]) {
+private fn js_CLongArray(inout w: json.Writer, v: List[Option[i64]]) {
     w.begin_array()
     for x in v {
         match x {
@@ -235,7 +235,7 @@ fn js_CLongArray(inout w: json.Writer, v: List[Option[i64]]) {
     w.end_array()
 }
 
-fn jd_CLongArray(d: json.Doc, id: u32) -> List[Option[i64]] {
+private fn jd_CLongArray(d: json.Doc, id: u32) -> List[Option[i64]] {
     let mut out: List[Option[i64]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -244,7 +244,7 @@ fn jd_CLongArray(d: json.Doc, id: u32) -> List[Option[i64]] {
     out
 }
 
-fn js_CDoubleArray(inout w: json.Writer, v: List[Option[f64]]) {
+private fn js_CDoubleArray(inout w: json.Writer, v: List[Option[f64]]) {
     w.begin_array()
     for x in v {
         match x {
@@ -257,7 +257,7 @@ fn js_CDoubleArray(inout w: json.Writer, v: List[Option[f64]]) {
     w.end_array()
 }
 
-fn jd_CDoubleArray(d: json.Doc, id: u32) -> List[Option[f64]] {
+private fn jd_CDoubleArray(d: json.Doc, id: u32) -> List[Option[f64]] {
     let mut out: List[Option[f64]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -266,7 +266,7 @@ fn jd_CDoubleArray(d: json.Doc, id: u32) -> List[Option[f64]] {
     out
 }
 
-fn js_CStringArray(inout w: json.Writer, v: List[Option[String]]) {
+private fn js_CStringArray(inout w: json.Writer, v: List[Option[String]]) {
     w.begin_array()
     for x in v {
         match x {
@@ -279,7 +279,7 @@ fn js_CStringArray(inout w: json.Writer, v: List[Option[String]]) {
     w.end_array()
 }
 
-fn jd_CStringArray(d: json.Doc, id: u32) -> List[Option[String]] {
+private fn jd_CStringArray(d: json.Doc, id: u32) -> List[Option[String]] {
     let mut out: List[Option[String]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -288,7 +288,7 @@ fn jd_CStringArray(d: json.Doc, id: u32) -> List[Option[String]] {
     out
 }
 
-fn js_CArrayOfArray(inout w: json.Writer, v: List[Option[ArrayValue]]) {
+private fn js_CArrayOfArray(inout w: json.Writer, v: List[Option[ArrayValue]]) {
     w.begin_array()
     for x in v {
         match x {
@@ -301,7 +301,7 @@ fn js_CArrayOfArray(inout w: json.Writer, v: List[Option[ArrayValue]]) {
     w.end_array()
 }
 
-fn jd_CArrayOfArray(d: json.Doc, id: u32) -> List[Option[ArrayValue]] {
+private fn jd_CArrayOfArray(d: json.Doc, id: u32) -> List[Option[ArrayValue]] {
     let mut out: List[Option[ArrayValue]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -310,7 +310,7 @@ fn jd_CArrayOfArray(d: json.Doc, id: u32) -> List[Option[ArrayValue]] {
     out
 }
 
-fn js_ArrayValue(inout w: json.Writer, v: ArrayValue) {
+private fn js_ArrayValue(inout w: json.Writer, v: ArrayValue) {
     w.begin_object()
     match v {
         ArrayValue_booleanValues(x) => {
@@ -338,7 +338,7 @@ fn js_ArrayValue(inout w: json.Writer, v: ArrayValue) {
     w.end_object()
 }
 
-fn jd_ArrayValue(d: json.Doc, id: u32) -> ArrayValue {
+private fn jd_ArrayValue(d: json.Doc, id: u32) -> ArrayValue {
     match codec.member(d, id, "booleanValues") {
         Some(n) => return ArrayValue_booleanValues(jd_CBooleanArray(d, n))
         None => {}
@@ -368,7 +368,7 @@ fn jd_ArrayValue(d: json.Doc, id: u32) -> ArrayValue {
     ArrayValue_Unknown(String.from(""))
 }
 
-fn js_Field(inout w: json.Writer, v: Field) {
+private fn js_Field(inout w: json.Writer, v: Field) {
     w.begin_object()
     match v {
         Field_isNull(x) => {
@@ -404,7 +404,7 @@ fn js_Field(inout w: json.Writer, v: Field) {
     w.end_object()
 }
 
-fn jd_Field(d: json.Doc, id: u32) -> Field {
+private fn jd_Field(d: json.Doc, id: u32) -> Field {
     match codec.member(d, id, "isNull") {
         Some(n) => return Field_isNull(codec.j_bool(d, n))
         None => {}
@@ -442,7 +442,7 @@ fn jd_Field(d: json.Doc, id: u32) -> Field {
     Field_Unknown(String.from(""))
 }
 
-fn js_SqlParameter(inout w: json.Writer, v: SqlParameter) {
+private fn js_SqlParameter(inout w: json.Writer, v: SqlParameter) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -468,7 +468,7 @@ fn js_SqlParameter(inout w: json.Writer, v: SqlParameter) {
     w.end_object()
 }
 
-fn js_CSqlParametersList(inout w: json.Writer, v: List[SqlParameter]) {
+private fn js_CSqlParametersList(inout w: json.Writer, v: List[SqlParameter]) {
     w.begin_array()
     for x in v {
         js_SqlParameter(inout w, x)
@@ -476,7 +476,7 @@ fn js_CSqlParametersList(inout w: json.Writer, v: List[SqlParameter]) {
     w.end_array()
 }
 
-fn js_CSqlParameterSets(inout w: json.Writer, v: List[List[SqlParameter]]) {
+private fn js_CSqlParameterSets(inout w: json.Writer, v: List[List[SqlParameter]]) {
     w.begin_array()
     for x in v {
         js_CSqlParametersList(inout w, x)
@@ -484,7 +484,7 @@ fn js_CSqlParameterSets(inout w: json.Writer, v: List[List[SqlParameter]]) {
     w.end_array()
 }
 
-fn js_BatchExecuteStatementRequest(inout w: json.Writer, v: BatchExecuteStatementRequest) {
+private fn js_BatchExecuteStatementRequest(inout w: json.Writer, v: BatchExecuteStatementRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -523,7 +523,7 @@ fn js_BatchExecuteStatementRequest(inout w: json.Writer, v: BatchExecuteStatemen
     w.end_object()
 }
 
-fn jd_CFieldList(d: json.Doc, id: u32) -> List[Field] {
+private fn jd_CFieldList(d: json.Doc, id: u32) -> List[Field] {
     let mut out: List[Field] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -532,13 +532,13 @@ fn jd_CFieldList(d: json.Doc, id: u32) -> List[Field] {
     out
 }
 
-fn jd_UpdateResult(d: json.Doc, id: u32) -> UpdateResult {
+private fn jd_UpdateResult(d: json.Doc, id: u32) -> UpdateResult {
     UpdateResult(
         match codec.member(d, id, "generatedFields") { Some(n) => Some(jd_CFieldList(d, n)), None => None }
     )
 }
 
-fn jd_CUpdateResults(d: json.Doc, id: u32) -> List[UpdateResult] {
+private fn jd_CUpdateResults(d: json.Doc, id: u32) -> List[UpdateResult] {
     let mut out: List[UpdateResult] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -547,13 +547,13 @@ fn jd_CUpdateResults(d: json.Doc, id: u32) -> List[UpdateResult] {
     out
 }
 
-fn jd_BatchExecuteStatementResponse(d: json.Doc, id: u32) -> BatchExecuteStatementResponse {
+private fn jd_BatchExecuteStatementResponse(d: json.Doc, id: u32) -> BatchExecuteStatementResponse {
     BatchExecuteStatementResponse(
         match codec.member(d, id, "updateResults") { Some(n) => Some(jd_CUpdateResults(d, n)), None => None }
     )
 }
 
-fn js_BeginTransactionRequest(inout w: json.Writer, v: BeginTransactionRequest) {
+private fn js_BeginTransactionRequest(inout w: json.Writer, v: BeginTransactionRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -576,13 +576,13 @@ fn js_BeginTransactionRequest(inout w: json.Writer, v: BeginTransactionRequest) 
     w.end_object()
 }
 
-fn jd_BeginTransactionResponse(d: json.Doc, id: u32) -> BeginTransactionResponse {
+private fn jd_BeginTransactionResponse(d: json.Doc, id: u32) -> BeginTransactionResponse {
     BeginTransactionResponse(
         match codec.member(d, id, "transactionId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CommitTransactionRequest(inout w: json.Writer, v: CommitTransactionRequest) {
+private fn js_CommitTransactionRequest(inout w: json.Writer, v: CommitTransactionRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -593,13 +593,13 @@ fn js_CommitTransactionRequest(inout w: json.Writer, v: CommitTransactionRequest
     w.end_object()
 }
 
-fn jd_CommitTransactionResponse(d: json.Doc, id: u32) -> CommitTransactionResponse {
+private fn jd_CommitTransactionResponse(d: json.Doc, id: u32) -> CommitTransactionResponse {
     CommitTransactionResponse(
         match codec.member(d, id, "transactionStatus") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ExecuteSqlRequest(inout w: json.Writer, v: ExecuteSqlRequest) {
+private fn js_ExecuteSqlRequest(inout w: json.Writer, v: ExecuteSqlRequest) {
     w.begin_object()
     w.key(sys.lit("dbClusterOrInstanceArn"))
     w.string(v.db_cluster_or_instance_arn.bytes())
@@ -624,7 +624,7 @@ fn js_ExecuteSqlRequest(inout w: json.Writer, v: ExecuteSqlRequest) {
     w.end_object()
 }
 
-fn jd_ColumnMetadata(d: json.Doc, id: u32) -> ColumnMetadata {
+private fn jd_ColumnMetadata(d: json.Doc, id: u32) -> ColumnMetadata {
     ColumnMetadata(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "type") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -643,7 +643,7 @@ fn jd_ColumnMetadata(d: json.Doc, id: u32) -> ColumnMetadata {
     )
 }
 
-fn jd_CMetadata(d: json.Doc, id: u32) -> List[ColumnMetadata] {
+private fn jd_CMetadata(d: json.Doc, id: u32) -> List[ColumnMetadata] {
     let mut out: List[ColumnMetadata] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -652,14 +652,14 @@ fn jd_CMetadata(d: json.Doc, id: u32) -> List[ColumnMetadata] {
     out
 }
 
-fn jd_ResultSetMetadata(d: json.Doc, id: u32) -> ResultSetMetadata {
+private fn jd_ResultSetMetadata(d: json.Doc, id: u32) -> ResultSetMetadata {
     ResultSetMetadata(
         match codec.member(d, id, "columnCount") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "columnMetadata") { Some(n) => Some(jd_CMetadata(d, n)), None => None }
     )
 }
 
-fn jd_CArrayValueList(d: json.Doc, id: u32) -> List[ValueShape] {
+private fn jd_CArrayValueList(d: json.Doc, id: u32) -> List[ValueShape] {
     let mut out: List[ValueShape] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -668,13 +668,13 @@ fn jd_CArrayValueList(d: json.Doc, id: u32) -> List[ValueShape] {
     out
 }
 
-fn jd_StructValue(d: json.Doc, id: u32) -> StructValue {
+private fn jd_StructValue(d: json.Doc, id: u32) -> StructValue {
     StructValue(
         match codec.member(d, id, "attributes") { Some(n) => Some(jd_CArrayValueList(d, n)), None => None }
     )
 }
 
-fn jd_ValueShape(d: json.Doc, id: u32) -> ValueShape {
+private fn jd_ValueShape(d: json.Doc, id: u32) -> ValueShape {
     match codec.member(d, id, "isNull") {
         Some(n) => return ValueShape_isNull(codec.j_bool(d, n))
         None => {}
@@ -724,7 +724,7 @@ fn jd_ValueShape(d: json.Doc, id: u32) -> ValueShape {
     ValueShape_Unknown(String.from(""))
 }
 
-fn jd_CRow(d: json.Doc, id: u32) -> List[ValueShape] {
+private fn jd_CRow(d: json.Doc, id: u32) -> List[ValueShape] {
     let mut out: List[ValueShape] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -733,13 +733,13 @@ fn jd_CRow(d: json.Doc, id: u32) -> List[ValueShape] {
     out
 }
 
-fn jd_Record(d: json.Doc, id: u32) -> Record {
+private fn jd_Record(d: json.Doc, id: u32) -> Record {
     Record(
         match codec.member(d, id, "values") { Some(n) => Some(jd_CRow(d, n)), None => None }
     )
 }
 
-fn jd_CRecords(d: json.Doc, id: u32) -> List[Record] {
+private fn jd_CRecords(d: json.Doc, id: u32) -> List[Record] {
     let mut out: List[Record] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -748,21 +748,21 @@ fn jd_CRecords(d: json.Doc, id: u32) -> List[Record] {
     out
 }
 
-fn jd_ResultFrame(d: json.Doc, id: u32) -> ResultFrame {
+private fn jd_ResultFrame(d: json.Doc, id: u32) -> ResultFrame {
     ResultFrame(
         match codec.member(d, id, "resultSetMetadata") { Some(n) => Some(jd_ResultSetMetadata(d, n)), None => None },
         match codec.member(d, id, "records") { Some(n) => Some(jd_CRecords(d, n)), None => None }
     )
 }
 
-fn jd_SqlStatementResult(d: json.Doc, id: u32) -> SqlStatementResult {
+private fn jd_SqlStatementResult(d: json.Doc, id: u32) -> SqlStatementResult {
     SqlStatementResult(
         match codec.member(d, id, "resultFrame") { Some(n) => Some(jd_ResultFrame(d, n)), None => None },
         match codec.member(d, id, "numberOfRecordsUpdated") { Some(n) => codec.j_i64(d, n), None => 0 }
     )
 }
 
-fn jd_CSqlStatementResults(d: json.Doc, id: u32) -> List[SqlStatementResult] {
+private fn jd_CSqlStatementResults(d: json.Doc, id: u32) -> List[SqlStatementResult] {
     let mut out: List[SqlStatementResult] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -771,13 +771,13 @@ fn jd_CSqlStatementResults(d: json.Doc, id: u32) -> List[SqlStatementResult] {
     out
 }
 
-fn jd_ExecuteSqlResponse(d: json.Doc, id: u32) -> ExecuteSqlResponse {
+private fn jd_ExecuteSqlResponse(d: json.Doc, id: u32) -> ExecuteSqlResponse {
     ExecuteSqlResponse(
         match codec.member(d, id, "sqlStatementResults") { Some(n) => Some(jd_CSqlStatementResults(d, n)), None => None }
     )
 }
 
-fn js_ResultSetOptions(inout w: json.Writer, v: ResultSetOptions) {
+private fn js_ResultSetOptions(inout w: json.Writer, v: ResultSetOptions) {
     w.begin_object()
     match v.decimal_return_type {
         Some(x) => {
@@ -796,7 +796,7 @@ fn js_ResultSetOptions(inout w: json.Writer, v: ResultSetOptions) {
     w.end_object()
 }
 
-fn js_ExecuteStatementRequest(inout w: json.Writer, v: ExecuteStatementRequest) {
+private fn js_ExecuteStatementRequest(inout w: json.Writer, v: ExecuteStatementRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -853,7 +853,7 @@ fn js_ExecuteStatementRequest(inout w: json.Writer, v: ExecuteStatementRequest) 
     w.end_object()
 }
 
-fn jd_CSqlRecords(d: json.Doc, id: u32) -> List[List[Field]] {
+private fn jd_CSqlRecords(d: json.Doc, id: u32) -> List[List[Field]] {
     let mut out: List[List[Field]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -862,7 +862,7 @@ fn jd_CSqlRecords(d: json.Doc, id: u32) -> List[List[Field]] {
     out
 }
 
-fn jd_ExecuteStatementResponse(d: json.Doc, id: u32) -> ExecuteStatementResponse {
+private fn jd_ExecuteStatementResponse(d: json.Doc, id: u32) -> ExecuteStatementResponse {
     ExecuteStatementResponse(
         match codec.member(d, id, "records") { Some(n) => Some(jd_CSqlRecords(d, n)), None => None },
         match codec.member(d, id, "columnMetadata") { Some(n) => Some(jd_CMetadata(d, n)), None => None },
@@ -872,7 +872,7 @@ fn jd_ExecuteStatementResponse(d: json.Doc, id: u32) -> ExecuteStatementResponse
     )
 }
 
-fn js_RollbackTransactionRequest(inout w: json.Writer, v: RollbackTransactionRequest) {
+private fn js_RollbackTransactionRequest(inout w: json.Writer, v: RollbackTransactionRequest) {
     w.begin_object()
     w.key(sys.lit("resourceArn"))
     w.string(v.resource_arn.bytes())
@@ -883,14 +883,14 @@ fn js_RollbackTransactionRequest(inout w: json.Writer, v: RollbackTransactionReq
     w.end_object()
 }
 
-fn jd_RollbackTransactionResponse(d: json.Doc, id: u32) -> RollbackTransactionResponse {
+private fn jd_RollbackTransactionResponse(d: json.Doc, id: u32) -> RollbackTransactionResponse {
     RollbackTransactionResponse(
         match codec.member(d, id, "transactionStatus") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
 /// Runs a batch SQL statement over an array of data.
-pub fn batch_execute_statement(c: Client, input: BatchExecuteStatementRequest) -> Result[BatchExecuteStatementResponse, client.Error] uses net, io, clock, threads, fs {
+fn batch_execute_statement(c: Client, input: BatchExecuteStatementRequest) -> Result[BatchExecuteStatementResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BatchExecuteStatement")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -910,7 +910,7 @@ pub fn batch_execute_statement(c: Client, input: BatchExecuteStatementRequest) -
 }
 
 /// Starts a SQL transaction.
-pub fn begin_transaction(c: Client, input: BeginTransactionRequest) -> Result[BeginTransactionResponse, client.Error] uses net, io, clock, threads, fs {
+fn begin_transaction(c: Client, input: BeginTransactionRequest) -> Result[BeginTransactionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BeginTransaction")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -930,7 +930,7 @@ pub fn begin_transaction(c: Client, input: BeginTransactionRequest) -> Result[Be
 }
 
 /// Ends a SQL transaction started with the BeginTransaction operation and commits the changes.
-pub fn commit_transaction(c: Client, input: CommitTransactionRequest) -> Result[CommitTransactionResponse, client.Error] uses net, io, clock, threads, fs {
+fn commit_transaction(c: Client, input: CommitTransactionRequest) -> Result[CommitTransactionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CommitTransaction")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -950,7 +950,7 @@ pub fn commit_transaction(c: Client, input: CommitTransactionRequest) -> Result[
 }
 
 /// Runs one or more SQL statements.
-pub fn execute_sql(c: Client, input: ExecuteSqlRequest) -> Result[ExecuteSqlResponse, client.Error] uses net, io, clock, threads, fs {
+fn execute_sql(c: Client, input: ExecuteSqlRequest) -> Result[ExecuteSqlResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ExecuteSql")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -970,7 +970,7 @@ pub fn execute_sql(c: Client, input: ExecuteSqlRequest) -> Result[ExecuteSqlResp
 }
 
 /// Runs a SQL statement against a database.
-pub fn execute_statement(c: Client, input: ExecuteStatementRequest) -> Result[ExecuteStatementResponse, client.Error] uses net, io, clock, threads, fs {
+fn execute_statement(c: Client, input: ExecuteStatementRequest) -> Result[ExecuteStatementResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ExecuteStatement")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -990,7 +990,7 @@ pub fn execute_statement(c: Client, input: ExecuteStatementRequest) -> Result[Ex
 }
 
 /// Performs a rollback of a transaction.
-pub fn rollback_transaction(c: Client, input: RollbackTransactionRequest) -> Result[RollbackTransactionResponse, client.Error] uses net, io, clock, threads, fs {
+fn rollback_transaction(c: Client, input: RollbackTransactionRequest) -> Result[RollbackTransactionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RollbackTransaction")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1009,4 +1009,4 @@ pub fn rollback_transaction(c: Client, input: RollbackTransactionRequest) -> Res
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rds-data-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rds-data-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rds-data.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rds-data.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rds-data-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rds-data-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rds-data.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://rds-data.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

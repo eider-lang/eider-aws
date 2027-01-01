@@ -15,642 +15,642 @@ import aws.client as runtime
 import aws.partitions
 
 /// A EMR Serverless client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("EMR Serverless"), String.from("emr-serverless"), client.RestJson1, String.from("2021-07-13"), rules, String.from("AwsToledoWebService"), false)))
 }
 
-pub type CancelJobRunRequest = { application_id: String, job_run_id: String, shutdown_grace_period_in_seconds: Option[i32] }
+type CancelJobRunRequest = { application_id: String, job_run_id: String, shutdown_grace_period_in_seconds: Option[i32] }
 
-pub type CancelJobRunResponse = { application_id: String, job_run_id: String }
+type CancelJobRunResponse = { application_id: String, job_run_id: String }
 
 /// The cumulative configuration requirements for every worker instance of the worker type.
-pub type WorkerResourceConfig = { cpu: String, memory: String, disk: Option[String], disk_type: Option[String] }
+type WorkerResourceConfig = { cpu: String, memory: String, disk: Option[String], disk_type: Option[String] }
 
 /// The initial capacity configuration per worker.
-pub type InitialCapacityConfig = { worker_count: i64, worker_configuration: Option[WorkerResourceConfig] }
+type InitialCapacityConfig = { worker_count: i64, worker_configuration: Option[WorkerResourceConfig] }
 
 /// The maximum allowed cumulative resources for an application.
-pub type MaximumAllowedResources = { cpu: String, memory: String, disk: Option[String] }
+type MaximumAllowedResources = { cpu: String, memory: String, disk: Option[String] }
 
 /// The configuration for an application to automatically start on job submission.
-pub type AutoStartConfig = { enabled: Option[bool] }
+type AutoStartConfig = { enabled: Option[bool] }
 
 /// The configuration for an application to automatically stop after a certain amount of time being idle.
-pub type AutoStopConfig = { enabled: Option[bool], idle_timeout_minutes: Option[i32] }
+type AutoStopConfig = { enabled: Option[bool], idle_timeout_minutes: Option[i32] }
 
 /// The network configuration for customer VPC connectivity.
-pub type NetworkConfiguration = { subnet_ids: Option[List[String]], security_group_ids: Option[List[String]] }
+type NetworkConfiguration = { subnet_ids: Option[List[String]], security_group_ids: Option[List[String]] }
 
 /// The image configuration.
-pub type ImageConfigurationInput = { image_uri: Option[String], application_level_digest_resolution: Option[bool] }
+type ImageConfigurationInput = { image_uri: Option[String], application_level_digest_resolution: Option[bool] }
 
 /// The specifications for a worker type.
-pub type WorkerTypeSpecificationInput = { image_configuration: Option[ImageConfigurationInput] }
+type WorkerTypeSpecificationInput = { image_configuration: Option[ImageConfigurationInput] }
 
 /// A configuration specification to be used when provisioning an application.
-pub type Configuration = { classification: String, properties: Option[Map[String, String]], configurations: Option[List[Configuration]] }
+type Configuration = { classification: String, properties: Option[Map[String, String]], configurations: Option[List[Configuration]] }
 
 /// The Amazon S3 configuration for monitoring log publishing.
-pub type S3MonitoringConfiguration = { log_uri: Option[String], encryption_key_arn: Option[String] }
+type S3MonitoringConfiguration = { log_uri: Option[String], encryption_key_arn: Option[String] }
 
 /// The managed log persistence configuration for a job run.
-pub type ManagedPersistenceMonitoringConfiguration = { enabled: Option[bool], encryption_key_arn: Option[String] }
+type ManagedPersistenceMonitoringConfiguration = { enabled: Option[bool], encryption_key_arn: Option[String] }
 
 /// The Amazon CloudWatch configuration for monitoring logs.
-pub type CloudWatchLoggingConfiguration = { enabled: bool, log_group_name: Option[String], log_stream_name_prefix: Option[String], encryption_key_arn: Option[String], log_types: Option[Map[String, List[String]]] }
+type CloudWatchLoggingConfiguration = { enabled: bool, log_group_name: Option[String], log_stream_name_prefix: Option[String], encryption_key_arn: Option[String], log_types: Option[Map[String, List[String]]] }
 
 /// The monitoring configuration object you can configure to send metrics to Amazon Managed Service for Prometheus for a job run.
-pub type PrometheusMonitoringConfiguration = { remote_write_url: Option[String] }
+type PrometheusMonitoringConfiguration = { remote_write_url: Option[String] }
 
 /// The configuration setting for monitoring.
-pub type MonitoringConfiguration = { s3_monitoring_configuration: Option[S3MonitoringConfiguration], managed_persistence_monitoring_configuration: Option[ManagedPersistenceMonitoringConfiguration], cloud_watch_logging_configuration: Option[CloudWatchLoggingConfiguration], prometheus_monitoring_configuration: Option[PrometheusMonitoringConfiguration] }
+type MonitoringConfiguration = { s3_monitoring_configuration: Option[S3MonitoringConfiguration], managed_persistence_monitoring_configuration: Option[ManagedPersistenceMonitoringConfiguration], cloud_watch_logging_configuration: Option[CloudWatchLoggingConfiguration], prometheus_monitoring_configuration: Option[PrometheusMonitoringConfiguration] }
 
 /// The configuration object that allows encrypting local disks.
-pub type DiskEncryptionConfiguration = { encryption_context: Option[Map[String, String]], encryption_key_arn: Option[String] }
+type DiskEncryptionConfiguration = { encryption_context: Option[Map[String, String]], encryption_key_arn: Option[String] }
 
 /// The configuration to use to enable the different types of interactive use cases in an application.
-pub type InteractiveConfiguration = { studio_enabled: Option[bool], livy_endpoint_enabled: Option[bool], session_enabled: Option[bool] }
+type InteractiveConfiguration = { studio_enabled: Option[bool], livy_endpoint_enabled: Option[bool], session_enabled: Option[bool] }
 
 /// The scheduler configuration for batch and streaming jobs running on this application.
-pub type SchedulerConfiguration = { queue_timeout_minutes: Option[i32], max_concurrent_runs: Option[i32] }
+type SchedulerConfiguration = { queue_timeout_minutes: Option[i32], max_concurrent_runs: Option[i32] }
 
 /// The IAM Identity Center Configuration accepts the Identity Center instance parameter required to enable trusted identity propagation.
-pub type IdentityCenterConfigurationInput = { identity_center_instance_arn: Option[String], user_background_sessions_enabled: Option[bool] }
+type IdentityCenterConfigurationInput = { identity_center_instance_arn: Option[String], user_background_sessions_enabled: Option[bool] }
 
 /// The configuration object that enables job level cost allocation.
-pub type JobLevelCostAllocationConfiguration = { enabled: Option[bool] }
+type JobLevelCostAllocationConfiguration = { enabled: Option[bool] }
 
-pub type CreateApplicationRequest = { name: Option[String], release_label: String, type_: String, client_token: String, initial_capacity: Option[Map[String, InitialCapacityConfig]], maximum_capacity: Option[MaximumAllowedResources], tags: Option[Map[String, String]], auto_start_configuration: Option[AutoStartConfig], auto_stop_configuration: Option[AutoStopConfig], network_configuration: Option[NetworkConfiguration], architecture: Option[String], image_configuration: Option[ImageConfigurationInput], worker_type_specifications: Option[Map[String, WorkerTypeSpecificationInput]], runtime_configuration: Option[List[Configuration]], monitoring_configuration: Option[MonitoringConfiguration], disk_encryption_configuration: Option[DiskEncryptionConfiguration], interactive_configuration: Option[InteractiveConfiguration], scheduler_configuration: Option[SchedulerConfiguration], identity_center_configuration: Option[IdentityCenterConfigurationInput], job_level_cost_allocation_configuration: Option[JobLevelCostAllocationConfiguration] }
+type CreateApplicationRequest = { name: Option[String], release_label: String, type_: String, client_token: String, initial_capacity: Option[Map[String, InitialCapacityConfig]], maximum_capacity: Option[MaximumAllowedResources], tags: Option[Map[String, String]], auto_start_configuration: Option[AutoStartConfig], auto_stop_configuration: Option[AutoStopConfig], network_configuration: Option[NetworkConfiguration], architecture: Option[String], image_configuration: Option[ImageConfigurationInput], worker_type_specifications: Option[Map[String, WorkerTypeSpecificationInput]], runtime_configuration: Option[List[Configuration]], monitoring_configuration: Option[MonitoringConfiguration], disk_encryption_configuration: Option[DiskEncryptionConfiguration], interactive_configuration: Option[InteractiveConfiguration], scheduler_configuration: Option[SchedulerConfiguration], identity_center_configuration: Option[IdentityCenterConfigurationInput], job_level_cost_allocation_configuration: Option[JobLevelCostAllocationConfiguration] }
 
-pub type CreateApplicationResponse = { application_id: String, name: Option[String], arn: String }
+type CreateApplicationResponse = { application_id: String, name: Option[String], arn: String }
 
-pub type DeleteApplicationRequest = { application_id: String }
+type DeleteApplicationRequest = { application_id: String }
 
-pub type DeleteApplicationResponse = { unused_: bool }
+type DeleteApplicationResponse = { unused_: bool }
 
-pub type GetApplicationRequest = { application_id: String }
+type GetApplicationRequest = { application_id: String }
 
 /// The applied image configuration.
-pub type ImageConfiguration = { image_uri: String, resolved_image_digest: Option[String], application_level_digest_resolution: Option[bool] }
+type ImageConfiguration = { image_uri: String, resolved_image_digest: Option[String], application_level_digest_resolution: Option[bool] }
 
 /// The specifications for a worker type.
-pub type WorkerTypeSpecification = { image_configuration: Option[ImageConfiguration] }
+type WorkerTypeSpecification = { image_configuration: Option[ImageConfiguration] }
 
 /// The IAM Identity Center Configuration accepts the Identity Center instance parameter required to enable trusted identity propagation.
-pub type IdentityCenterConfiguration = { identity_center_instance_arn: Option[String], identity_center_application_arn: Option[String], user_background_sessions_enabled: Option[bool] }
+type IdentityCenterConfiguration = { identity_center_instance_arn: Option[String], identity_center_application_arn: Option[String], user_background_sessions_enabled: Option[bool] }
 
 /// Information about an application.
-pub type Application = { application_id: String, name: Option[String], arn: String, release_label: String, type_: String, state: String, state_details: Option[String], initial_capacity: Option[Map[String, InitialCapacityConfig]], maximum_capacity: Option[MaximumAllowedResources], created_at: time.Timestamp, updated_at: time.Timestamp, tags: Option[Map[String, String]], auto_start_configuration: Option[AutoStartConfig], auto_stop_configuration: Option[AutoStopConfig], network_configuration: Option[NetworkConfiguration], architecture: Option[String], image_configuration: Option[ImageConfiguration], worker_type_specifications: Option[Map[String, WorkerTypeSpecification]], runtime_configuration: Option[List[Configuration]], monitoring_configuration: Option[MonitoringConfiguration], disk_encryption_configuration: Option[DiskEncryptionConfiguration], interactive_configuration: Option[InteractiveConfiguration], scheduler_configuration: Option[SchedulerConfiguration], identity_center_configuration: Option[IdentityCenterConfiguration], job_level_cost_allocation_configuration: Option[JobLevelCostAllocationConfiguration] }
+type Application = { application_id: String, name: Option[String], arn: String, release_label: String, type_: String, state: String, state_details: Option[String], initial_capacity: Option[Map[String, InitialCapacityConfig]], maximum_capacity: Option[MaximumAllowedResources], created_at: time.Timestamp, updated_at: time.Timestamp, tags: Option[Map[String, String]], auto_start_configuration: Option[AutoStartConfig], auto_stop_configuration: Option[AutoStopConfig], network_configuration: Option[NetworkConfiguration], architecture: Option[String], image_configuration: Option[ImageConfiguration], worker_type_specifications: Option[Map[String, WorkerTypeSpecification]], runtime_configuration: Option[List[Configuration]], monitoring_configuration: Option[MonitoringConfiguration], disk_encryption_configuration: Option[DiskEncryptionConfiguration], interactive_configuration: Option[InteractiveConfiguration], scheduler_configuration: Option[SchedulerConfiguration], identity_center_configuration: Option[IdentityCenterConfiguration], job_level_cost_allocation_configuration: Option[JobLevelCostAllocationConfiguration] }
 
-pub type GetApplicationResponse = { application: Application }
+type GetApplicationResponse = { application: Application }
 
-pub type GetDashboardForJobRunRequest = { application_id: String, job_run_id: String, attempt: Option[i32], access_system_profile_logs: Option[bool] }
+type GetDashboardForJobRunRequest = { application_id: String, job_run_id: String, attempt: Option[i32], access_system_profile_logs: Option[bool] }
 
-pub type GetDashboardForJobRunResponse = { url: Option[String] }
+type GetDashboardForJobRunResponse = { url: Option[String] }
 
-pub type GetJobRunRequest = { application_id: String, job_run_id: String, attempt: Option[i32] }
+type GetJobRunRequest = { application_id: String, job_run_id: String, attempt: Option[i32] }
 
 /// Optional IAM policy.
-pub type JobRunExecutionIamPolicy = { policy: Option[String], policy_arns: Option[List[String]] }
+type JobRunExecutionIamPolicy = { policy: Option[String], policy_arns: Option[List[String]] }
 
 /// A configuration specification to be used to override existing configurations.
-pub type ConfigurationOverrides = { application_configuration: Option[List[Configuration]], monitoring_configuration: Option[MonitoringConfiguration], disk_encryption_configuration: Option[DiskEncryptionConfiguration] }
+type ConfigurationOverrides = { application_configuration: Option[List[Configuration]], monitoring_configuration: Option[MonitoringConfiguration], disk_encryption_configuration: Option[DiskEncryptionConfiguration] }
 
 /// The configurations for the Spark submit job driver.
-pub type SparkSubmit = { entry_point: String, entry_point_arguments: Option[List[String]], spark_submit_parameters: Option[String] }
+type SparkSubmit = { entry_point: String, entry_point_arguments: Option[List[String]], spark_submit_parameters: Option[String] }
 
 /// The configurations for the Hive job driver.
-pub type Hive = { query: String, init_query_file: Option[String], parameters: Option[String] }
+type Hive = { query: String, init_query_file: Option[String], parameters: Option[String] }
 
 /// The driver that the job runs on.
-pub type JobDriver = | JobDriver_sparkSubmit(v: SparkSubmit) | JobDriver_hive(v: Hive) | JobDriver_Unknown(name: String)
+type JobDriver = | JobDriver_sparkSubmit(v: SparkSubmit) | JobDriver_hive(v: Hive) | JobDriver_Unknown(name: String)
 
 /// The aggregate vCPU, memory, and storage resources used from the time job start executing till the time job is terminated, rounded up to the nearest second.
-pub type TotalResourceUtilization = { v_cpu_hour: Option[f64], memory_gb_hour: Option[f64], storage_gb_hour: Option[f64] }
+type TotalResourceUtilization = { v_cpu_hour: Option[f64], memory_gb_hour: Option[f64], storage_gb_hour: Option[f64] }
 
 /// The resource utilization for memory, storage, and vCPU for jobs.
-pub type ResourceUtilization = { v_cpu_hour: Option[f64], memory_gb_hour: Option[f64], storage_gb_hour: Option[f64] }
+type ResourceUtilization = { v_cpu_hour: Option[f64], memory_gb_hour: Option[f64], storage_gb_hour: Option[f64] }
 
 /// The retry policy to use for a job run.
-pub type RetryPolicy = { max_attempts: Option[i32], max_failed_attempts_per_hour: Option[i32] }
+type RetryPolicy = { max_attempts: Option[i32], max_failed_attempts_per_hour: Option[i32] }
 
 /// The Amazon EMR Serverless Flex settings for the job run.
-pub type FlexExecution = { enabled: Option[bool] }
+type FlexExecution = { enabled: Option[bool] }
 
 /// Information about a job run.
-pub type JobRun = { application_id: String, job_run_id: String, name: Option[String], arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, execution_iam_policy: Option[JobRunExecutionIamPolicy], state: String, state_details: String, release_label: String, configuration_overrides: Option[ConfigurationOverrides], job_driver: JobDriver, tags: Option[Map[String, String]], total_resource_utilization: Option[TotalResourceUtilization], network_configuration: Option[NetworkConfiguration], total_execution_duration_seconds: Option[i32], execution_timeout_minutes: Option[i64], billed_resource_utilization: Option[ResourceUtilization], mode: Option[String], retry_policy: Option[RetryPolicy], attempt: Option[i32], attempt_created_at: Option[time.Timestamp], attempt_updated_at: Option[time.Timestamp], started_at: Option[time.Timestamp], ended_at: Option[time.Timestamp], queued_duration_milliseconds: Option[i64], image_configuration: Option[ImageConfiguration], worker_type_specifications: Option[Map[String, WorkerTypeSpecification]], flex_execution: Option[FlexExecution] }
+type JobRun = { application_id: String, job_run_id: String, name: Option[String], arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, execution_iam_policy: Option[JobRunExecutionIamPolicy], state: String, state_details: String, release_label: String, configuration_overrides: Option[ConfigurationOverrides], job_driver: JobDriver, tags: Option[Map[String, String]], total_resource_utilization: Option[TotalResourceUtilization], network_configuration: Option[NetworkConfiguration], total_execution_duration_seconds: Option[i32], execution_timeout_minutes: Option[i64], billed_resource_utilization: Option[ResourceUtilization], mode: Option[String], retry_policy: Option[RetryPolicy], attempt: Option[i32], attempt_created_at: Option[time.Timestamp], attempt_updated_at: Option[time.Timestamp], started_at: Option[time.Timestamp], ended_at: Option[time.Timestamp], queued_duration_milliseconds: Option[i64], image_configuration: Option[ImageConfiguration], worker_type_specifications: Option[Map[String, WorkerTypeSpecification]], flex_execution: Option[FlexExecution] }
 
-pub type GetJobRunResponse = { job_run: JobRun }
+type GetJobRunResponse = { job_run: JobRun }
 
-pub type GetResourceDashboardRequest = { application_id: String, resource_id: String, resource_type: String, access_system_profile_logs: Option[bool] }
+type GetResourceDashboardRequest = { application_id: String, resource_id: String, resource_type: String, access_system_profile_logs: Option[bool] }
 
-pub type GetResourceDashboardResponse = { url: Option[String] }
+type GetResourceDashboardResponse = { url: Option[String] }
 
-pub type GetSessionRequest = { application_id: String, session_id: String }
+type GetSessionRequest = { application_id: String, session_id: String }
 
 /// The configuration overrides for a session.
-pub type SessionConfigurationOverrides = { runtime_configuration: Option[List[Configuration]] }
+type SessionConfigurationOverrides = { runtime_configuration: Option[List[Configuration]] }
 
 /// Information about a session, including the session state, configuration, and timestamps.
-pub type Session = { application_id: String, session_id: String, arn: String, name: Option[String], state: String, state_details: String, release_label: String, execution_role_arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, started_at: Option[time.Timestamp], ended_at: Option[time.Timestamp], idle_since: Option[time.Timestamp], configuration_overrides: Option[SessionConfigurationOverrides], network_configuration: Option[NetworkConfiguration], idle_timeout_minutes: Option[i64], tags: Option[Map[String, String]], total_resource_utilization: Option[TotalResourceUtilization], billed_resource_utilization: Option[ResourceUtilization], total_execution_duration_seconds: Option[i64] }
+type Session = { application_id: String, session_id: String, arn: String, name: Option[String], state: String, state_details: String, release_label: String, execution_role_arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, started_at: Option[time.Timestamp], ended_at: Option[time.Timestamp], idle_since: Option[time.Timestamp], configuration_overrides: Option[SessionConfigurationOverrides], network_configuration: Option[NetworkConfiguration], idle_timeout_minutes: Option[i64], tags: Option[Map[String, String]], total_resource_utilization: Option[TotalResourceUtilization], billed_resource_utilization: Option[ResourceUtilization], total_execution_duration_seconds: Option[i64] }
 
-pub type GetSessionResponse = { session: Session }
+type GetSessionResponse = { session: Session }
 
-pub type GetSessionEndpointRequest = { application_id: String, session_id: String }
+type GetSessionEndpointRequest = { application_id: String, session_id: String }
 
-pub type GetSessionEndpointResponse = { application_id: String, session_id: String, endpoint: String, auth_token: String, auth_token_expires_at: time.Timestamp }
+type GetSessionEndpointResponse = { application_id: String, session_id: String, endpoint: String, auth_token: String, auth_token_expires_at: time.Timestamp }
 
-pub type ListApplicationsRequest = { next_token: Option[String], max_results: Option[i32], states: Option[List[String]] }
+type ListApplicationsRequest = { next_token: Option[String], max_results: Option[i32], states: Option[List[String]] }
 
 /// The summary of attributes associated with an application.
-pub type ApplicationSummary = { id: String, name: Option[String], arn: String, release_label: String, type_: String, state: String, state_details: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp, architecture: Option[String] }
+type ApplicationSummary = { id: String, name: Option[String], arn: String, release_label: String, type_: String, state: String, state_details: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp, architecture: Option[String] }
 
-pub type ListApplicationsResponse = { applications: List[ApplicationSummary], next_token: Option[String] }
+type ListApplicationsResponse = { applications: List[ApplicationSummary], next_token: Option[String] }
 
-pub type ListJobRunAttemptsRequest = { application_id: String, job_run_id: String, next_token: Option[String], max_results: Option[i32] }
+type ListJobRunAttemptsRequest = { application_id: String, job_run_id: String, next_token: Option[String], max_results: Option[i32] }
 
 /// The summary of attributes associated with a job run attempt.
-pub type JobRunAttemptSummary = { application_id: String, id: String, name: Option[String], mode: Option[String], arn: String, created_by: String, job_created_at: time.Timestamp, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String, type_: Option[String], attempt: Option[i32], flex_execution: Option[FlexExecution] }
+type JobRunAttemptSummary = { application_id: String, id: String, name: Option[String], mode: Option[String], arn: String, created_by: String, job_created_at: time.Timestamp, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String, type_: Option[String], attempt: Option[i32], flex_execution: Option[FlexExecution] }
 
-pub type ListJobRunAttemptsResponse = { job_run_attempts: List[JobRunAttemptSummary], next_token: Option[String] }
+type ListJobRunAttemptsResponse = { job_run_attempts: List[JobRunAttemptSummary], next_token: Option[String] }
 
-pub type ListJobRunsRequest = { application_id: String, next_token: Option[String], max_results: Option[i32], created_at_after: Option[time.Timestamp], created_at_before: Option[time.Timestamp], states: Option[List[String]], mode: Option[String] }
+type ListJobRunsRequest = { application_id: String, next_token: Option[String], max_results: Option[i32], created_at_after: Option[time.Timestamp], created_at_before: Option[time.Timestamp], states: Option[List[String]], mode: Option[String] }
 
 /// The summary of attributes associated with a job run.
-pub type JobRunSummary = { application_id: String, id: String, name: Option[String], mode: Option[String], arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String, type_: Option[String], attempt: Option[i32], attempt_created_at: Option[time.Timestamp], attempt_updated_at: Option[time.Timestamp], flex_execution: Option[FlexExecution] }
+type JobRunSummary = { application_id: String, id: String, name: Option[String], mode: Option[String], arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String, type_: Option[String], attempt: Option[i32], attempt_created_at: Option[time.Timestamp], attempt_updated_at: Option[time.Timestamp], flex_execution: Option[FlexExecution] }
 
-pub type ListJobRunsResponse = { job_runs: List[JobRunSummary], next_token: Option[String] }
+type ListJobRunsResponse = { job_runs: List[JobRunSummary], next_token: Option[String] }
 
-pub type ListSessionsRequest = { application_id: String, next_token: Option[String], max_results: Option[i32], states: Option[List[String]], created_at_after: Option[time.Timestamp], created_at_before: Option[time.Timestamp] }
+type ListSessionsRequest = { application_id: String, next_token: Option[String], max_results: Option[i32], states: Option[List[String]], created_at_after: Option[time.Timestamp], created_at_before: Option[time.Timestamp] }
 
 /// The summary of attributes associated with a session.
-pub type SessionSummary = { application_id: String, session_id: String, arn: String, name: Option[String], state: String, state_details: String, release_label: String, execution_role_arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp }
+type SessionSummary = { application_id: String, session_id: String, arn: String, name: Option[String], state: String, state_details: String, release_label: String, execution_role_arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp }
 
-pub type ListSessionsResponse = { sessions: List[SessionSummary], next_token: Option[String] }
+type ListSessionsResponse = { sessions: List[SessionSummary], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type StartApplicationRequest = { application_id: String }
+type StartApplicationRequest = { application_id: String }
 
-pub type StartApplicationResponse = { unused_: bool }
+type StartApplicationResponse = { unused_: bool }
 
-pub type StartJobRunRequest = { application_id: String, client_token: String, execution_role_arn: String, execution_iam_policy: Option[JobRunExecutionIamPolicy], job_driver: Option[JobDriver], configuration_overrides: Option[ConfigurationOverrides], tags: Option[Map[String, String]], execution_timeout_minutes: Option[i64], name: Option[String], mode: Option[String], retry_policy: Option[RetryPolicy], flex_execution: Option[FlexExecution] }
+type StartJobRunRequest = { application_id: String, client_token: String, execution_role_arn: String, execution_iam_policy: Option[JobRunExecutionIamPolicy], job_driver: Option[JobDriver], configuration_overrides: Option[ConfigurationOverrides], tags: Option[Map[String, String]], execution_timeout_minutes: Option[i64], name: Option[String], mode: Option[String], retry_policy: Option[RetryPolicy], flex_execution: Option[FlexExecution] }
 
-pub type StartJobRunResponse = { application_id: String, job_run_id: String, arn: String }
+type StartJobRunResponse = { application_id: String, job_run_id: String, arn: String }
 
-pub type StartSessionRequest = { application_id: String, client_token: String, execution_role_arn: String, configuration_overrides: Option[SessionConfigurationOverrides], tags: Option[Map[String, String]], idle_timeout_minutes: Option[i64], name: Option[String] }
+type StartSessionRequest = { application_id: String, client_token: String, execution_role_arn: String, configuration_overrides: Option[SessionConfigurationOverrides], tags: Option[Map[String, String]], idle_timeout_minutes: Option[i64], name: Option[String] }
 
-pub type StartSessionResponse = { application_id: String, session_id: String, arn: String }
+type StartSessionResponse = { application_id: String, session_id: String, arn: String }
 
-pub type StopApplicationRequest = { application_id: String }
+type StopApplicationRequest = { application_id: String }
 
-pub type StopApplicationResponse = { unused_: bool }
+type StopApplicationResponse = { unused_: bool }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type TerminateSessionRequest = { application_id: String, session_id: String }
+type TerminateSessionRequest = { application_id: String, session_id: String }
 
-pub type TerminateSessionResponse = { application_id: String, session_id: String }
+type TerminateSessionResponse = { application_id: String, session_id: String }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateApplicationRequest = { application_id: String, client_token: String, initial_capacity: Option[Map[String, InitialCapacityConfig]], maximum_capacity: Option[MaximumAllowedResources], auto_start_configuration: Option[AutoStartConfig], auto_stop_configuration: Option[AutoStopConfig], network_configuration: Option[NetworkConfiguration], architecture: Option[String], image_configuration: Option[ImageConfigurationInput], worker_type_specifications: Option[Map[String, WorkerTypeSpecificationInput]], interactive_configuration: Option[InteractiveConfiguration], release_label: Option[String], runtime_configuration: Option[List[Configuration]], monitoring_configuration: Option[MonitoringConfiguration], disk_encryption_configuration: Option[DiskEncryptionConfiguration], scheduler_configuration: Option[SchedulerConfiguration], identity_center_configuration: Option[IdentityCenterConfigurationInput], job_level_cost_allocation_configuration: Option[JobLevelCostAllocationConfiguration] }
+type UpdateApplicationRequest = { application_id: String, client_token: String, initial_capacity: Option[Map[String, InitialCapacityConfig]], maximum_capacity: Option[MaximumAllowedResources], auto_start_configuration: Option[AutoStartConfig], auto_stop_configuration: Option[AutoStopConfig], network_configuration: Option[NetworkConfiguration], architecture: Option[String], image_configuration: Option[ImageConfigurationInput], worker_type_specifications: Option[Map[String, WorkerTypeSpecificationInput]], interactive_configuration: Option[InteractiveConfiguration], release_label: Option[String], runtime_configuration: Option[List[Configuration]], monitoring_configuration: Option[MonitoringConfiguration], disk_encryption_configuration: Option[DiskEncryptionConfiguration], scheduler_configuration: Option[SchedulerConfiguration], identity_center_configuration: Option[IdentityCenterConfigurationInput], job_level_cost_allocation_configuration: Option[JobLevelCostAllocationConfiguration] }
 
-pub type UpdateApplicationResponse = { application: Application }
+type UpdateApplicationResponse = { application: Application }
 
 /// A CancelJobRunRequest with its required members, the others unset.
-pub fn new_cancel_job_run_request(application_id: String, job_run_id: String) -> CancelJobRunRequest { CancelJobRunRequest(application_id, job_run_id, None) }
+fn new_cancel_job_run_request(application_id: String, job_run_id: String) -> CancelJobRunRequest { CancelJobRunRequest(application_id, job_run_id, None) }
 
-fn zero_CancelJobRunRequest() -> CancelJobRunRequest { CancelJobRunRequest(String.from(""), String.from(""), None) }
+private fn zero_CancelJobRunRequest() -> CancelJobRunRequest { CancelJobRunRequest(String.from(""), String.from(""), None) }
 
 /// A CancelJobRunResponse with its required members, the others unset.
-pub fn new_cancel_job_run_response(application_id: String, job_run_id: String) -> CancelJobRunResponse { CancelJobRunResponse(application_id, job_run_id) }
+fn new_cancel_job_run_response(application_id: String, job_run_id: String) -> CancelJobRunResponse { CancelJobRunResponse(application_id, job_run_id) }
 
-fn zero_CancelJobRunResponse() -> CancelJobRunResponse { CancelJobRunResponse(String.from(""), String.from("")) }
+private fn zero_CancelJobRunResponse() -> CancelJobRunResponse { CancelJobRunResponse(String.from(""), String.from("")) }
 
 /// A WorkerResourceConfig with its required members, the others unset.
-pub fn new_worker_resource_config(cpu: String, memory: String) -> WorkerResourceConfig { WorkerResourceConfig(cpu, memory, None, None) }
+fn new_worker_resource_config(cpu: String, memory: String) -> WorkerResourceConfig { WorkerResourceConfig(cpu, memory, None, None) }
 
-fn zero_WorkerResourceConfig() -> WorkerResourceConfig { WorkerResourceConfig(String.from(""), String.from(""), None, None) }
+private fn zero_WorkerResourceConfig() -> WorkerResourceConfig { WorkerResourceConfig(String.from(""), String.from(""), None, None) }
 
 /// A InitialCapacityConfig with its required members, the others unset.
-pub fn new_initial_capacity_config() -> InitialCapacityConfig { InitialCapacityConfig(0, None) }
+fn new_initial_capacity_config() -> InitialCapacityConfig { InitialCapacityConfig(0, None) }
 
-fn zero_InitialCapacityConfig() -> InitialCapacityConfig { InitialCapacityConfig(0, None) }
+private fn zero_InitialCapacityConfig() -> InitialCapacityConfig { InitialCapacityConfig(0, None) }
 
 /// A MaximumAllowedResources with its required members, the others unset.
-pub fn new_maximum_allowed_resources(cpu: String, memory: String) -> MaximumAllowedResources { MaximumAllowedResources(cpu, memory, None) }
+fn new_maximum_allowed_resources(cpu: String, memory: String) -> MaximumAllowedResources { MaximumAllowedResources(cpu, memory, None) }
 
-fn zero_MaximumAllowedResources() -> MaximumAllowedResources { MaximumAllowedResources(String.from(""), String.from(""), None) }
+private fn zero_MaximumAllowedResources() -> MaximumAllowedResources { MaximumAllowedResources(String.from(""), String.from(""), None) }
 
 /// A AutoStartConfig with its required members, the others unset.
-pub fn new_auto_start_config() -> AutoStartConfig { AutoStartConfig(None) }
+fn new_auto_start_config() -> AutoStartConfig { AutoStartConfig(None) }
 
-fn zero_AutoStartConfig() -> AutoStartConfig { AutoStartConfig(None) }
+private fn zero_AutoStartConfig() -> AutoStartConfig { AutoStartConfig(None) }
 
 /// A AutoStopConfig with its required members, the others unset.
-pub fn new_auto_stop_config() -> AutoStopConfig { AutoStopConfig(None, None) }
+fn new_auto_stop_config() -> AutoStopConfig { AutoStopConfig(None, None) }
 
-fn zero_AutoStopConfig() -> AutoStopConfig { AutoStopConfig(None, None) }
+private fn zero_AutoStopConfig() -> AutoStopConfig { AutoStopConfig(None, None) }
 
 /// A NetworkConfiguration with its required members, the others unset.
-pub fn new_network_configuration() -> NetworkConfiguration { NetworkConfiguration(None, None) }
+fn new_network_configuration() -> NetworkConfiguration { NetworkConfiguration(None, None) }
 
-fn zero_NetworkConfiguration() -> NetworkConfiguration { NetworkConfiguration(None, None) }
+private fn zero_NetworkConfiguration() -> NetworkConfiguration { NetworkConfiguration(None, None) }
 
 /// A ImageConfigurationInput with its required members, the others unset.
-pub fn new_image_configuration_input() -> ImageConfigurationInput { ImageConfigurationInput(None, None) }
+fn new_image_configuration_input() -> ImageConfigurationInput { ImageConfigurationInput(None, None) }
 
-fn zero_ImageConfigurationInput() -> ImageConfigurationInput { ImageConfigurationInput(None, None) }
+private fn zero_ImageConfigurationInput() -> ImageConfigurationInput { ImageConfigurationInput(None, None) }
 
 /// A WorkerTypeSpecificationInput with its required members, the others unset.
-pub fn new_worker_type_specification_input() -> WorkerTypeSpecificationInput { WorkerTypeSpecificationInput(None) }
+fn new_worker_type_specification_input() -> WorkerTypeSpecificationInput { WorkerTypeSpecificationInput(None) }
 
-fn zero_WorkerTypeSpecificationInput() -> WorkerTypeSpecificationInput { WorkerTypeSpecificationInput(None) }
+private fn zero_WorkerTypeSpecificationInput() -> WorkerTypeSpecificationInput { WorkerTypeSpecificationInput(None) }
 
 /// A Configuration with its required members, the others unset.
-pub fn new_configuration(classification: String) -> Configuration { Configuration(classification, None, None) }
+fn new_configuration(classification: String) -> Configuration { Configuration(classification, None, None) }
 
-fn zero_Configuration() -> Configuration { Configuration(String.from(""), None, None) }
+private fn zero_Configuration() -> Configuration { Configuration(String.from(""), None, None) }
 
 /// A S3MonitoringConfiguration with its required members, the others unset.
-pub fn new_s3_monitoring_configuration() -> S3MonitoringConfiguration { S3MonitoringConfiguration(None, None) }
+fn new_s3_monitoring_configuration() -> S3MonitoringConfiguration { S3MonitoringConfiguration(None, None) }
 
-fn zero_S3MonitoringConfiguration() -> S3MonitoringConfiguration { S3MonitoringConfiguration(None, None) }
+private fn zero_S3MonitoringConfiguration() -> S3MonitoringConfiguration { S3MonitoringConfiguration(None, None) }
 
 /// A ManagedPersistenceMonitoringConfiguration with its required members, the others unset.
-pub fn new_managed_persistence_monitoring_configuration() -> ManagedPersistenceMonitoringConfiguration { ManagedPersistenceMonitoringConfiguration(None, None) }
+fn new_managed_persistence_monitoring_configuration() -> ManagedPersistenceMonitoringConfiguration { ManagedPersistenceMonitoringConfiguration(None, None) }
 
-fn zero_ManagedPersistenceMonitoringConfiguration() -> ManagedPersistenceMonitoringConfiguration { ManagedPersistenceMonitoringConfiguration(None, None) }
+private fn zero_ManagedPersistenceMonitoringConfiguration() -> ManagedPersistenceMonitoringConfiguration { ManagedPersistenceMonitoringConfiguration(None, None) }
 
 /// A CloudWatchLoggingConfiguration with its required members, the others unset.
-pub fn new_cloud_watch_logging_configuration(enabled: bool) -> CloudWatchLoggingConfiguration { CloudWatchLoggingConfiguration(enabled, None, None, None, None) }
+fn new_cloud_watch_logging_configuration(enabled: bool) -> CloudWatchLoggingConfiguration { CloudWatchLoggingConfiguration(enabled, None, None, None, None) }
 
-fn zero_CloudWatchLoggingConfiguration() -> CloudWatchLoggingConfiguration { CloudWatchLoggingConfiguration(false, None, None, None, None) }
+private fn zero_CloudWatchLoggingConfiguration() -> CloudWatchLoggingConfiguration { CloudWatchLoggingConfiguration(false, None, None, None, None) }
 
 /// A PrometheusMonitoringConfiguration with its required members, the others unset.
-pub fn new_prometheus_monitoring_configuration() -> PrometheusMonitoringConfiguration { PrometheusMonitoringConfiguration(None) }
+fn new_prometheus_monitoring_configuration() -> PrometheusMonitoringConfiguration { PrometheusMonitoringConfiguration(None) }
 
-fn zero_PrometheusMonitoringConfiguration() -> PrometheusMonitoringConfiguration { PrometheusMonitoringConfiguration(None) }
+private fn zero_PrometheusMonitoringConfiguration() -> PrometheusMonitoringConfiguration { PrometheusMonitoringConfiguration(None) }
 
 /// A MonitoringConfiguration with its required members, the others unset.
-pub fn new_monitoring_configuration() -> MonitoringConfiguration { MonitoringConfiguration(None, None, None, None) }
+fn new_monitoring_configuration() -> MonitoringConfiguration { MonitoringConfiguration(None, None, None, None) }
 
-fn zero_MonitoringConfiguration() -> MonitoringConfiguration { MonitoringConfiguration(None, None, None, None) }
+private fn zero_MonitoringConfiguration() -> MonitoringConfiguration { MonitoringConfiguration(None, None, None, None) }
 
 /// A DiskEncryptionConfiguration with its required members, the others unset.
-pub fn new_disk_encryption_configuration() -> DiskEncryptionConfiguration { DiskEncryptionConfiguration(None, None) }
+fn new_disk_encryption_configuration() -> DiskEncryptionConfiguration { DiskEncryptionConfiguration(None, None) }
 
-fn zero_DiskEncryptionConfiguration() -> DiskEncryptionConfiguration { DiskEncryptionConfiguration(None, None) }
+private fn zero_DiskEncryptionConfiguration() -> DiskEncryptionConfiguration { DiskEncryptionConfiguration(None, None) }
 
 /// A InteractiveConfiguration with its required members, the others unset.
-pub fn new_interactive_configuration() -> InteractiveConfiguration { InteractiveConfiguration(None, None, None) }
+fn new_interactive_configuration() -> InteractiveConfiguration { InteractiveConfiguration(None, None, None) }
 
-fn zero_InteractiveConfiguration() -> InteractiveConfiguration { InteractiveConfiguration(None, None, None) }
+private fn zero_InteractiveConfiguration() -> InteractiveConfiguration { InteractiveConfiguration(None, None, None) }
 
 /// A SchedulerConfiguration with its required members, the others unset.
-pub fn new_scheduler_configuration() -> SchedulerConfiguration { SchedulerConfiguration(None, None) }
+fn new_scheduler_configuration() -> SchedulerConfiguration { SchedulerConfiguration(None, None) }
 
-fn zero_SchedulerConfiguration() -> SchedulerConfiguration { SchedulerConfiguration(None, None) }
+private fn zero_SchedulerConfiguration() -> SchedulerConfiguration { SchedulerConfiguration(None, None) }
 
 /// A IdentityCenterConfigurationInput with its required members, the others unset.
-pub fn new_identity_center_configuration_input() -> IdentityCenterConfigurationInput { IdentityCenterConfigurationInput(None, None) }
+fn new_identity_center_configuration_input() -> IdentityCenterConfigurationInput { IdentityCenterConfigurationInput(None, None) }
 
-fn zero_IdentityCenterConfigurationInput() -> IdentityCenterConfigurationInput { IdentityCenterConfigurationInput(None, None) }
+private fn zero_IdentityCenterConfigurationInput() -> IdentityCenterConfigurationInput { IdentityCenterConfigurationInput(None, None) }
 
 /// A JobLevelCostAllocationConfiguration with its required members, the others unset.
-pub fn new_job_level_cost_allocation_configuration() -> JobLevelCostAllocationConfiguration { JobLevelCostAllocationConfiguration(None) }
+fn new_job_level_cost_allocation_configuration() -> JobLevelCostAllocationConfiguration { JobLevelCostAllocationConfiguration(None) }
 
-fn zero_JobLevelCostAllocationConfiguration() -> JobLevelCostAllocationConfiguration { JobLevelCostAllocationConfiguration(None) }
+private fn zero_JobLevelCostAllocationConfiguration() -> JobLevelCostAllocationConfiguration { JobLevelCostAllocationConfiguration(None) }
 
 /// A CreateApplicationRequest with its required members, the others unset.
-pub fn new_create_application_request(release_label: String, type_: String, client_token: String) -> CreateApplicationRequest { CreateApplicationRequest(None, release_label, type_, client_token, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_create_application_request(release_label: String, type_: String, client_token: String) -> CreateApplicationRequest { CreateApplicationRequest(None, release_label, type_, client_token, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateApplicationRequest() -> CreateApplicationRequest { CreateApplicationRequest(None, String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateApplicationRequest() -> CreateApplicationRequest { CreateApplicationRequest(None, String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateApplicationResponse with its required members, the others unset.
-pub fn new_create_application_response(application_id: String, arn: String) -> CreateApplicationResponse { CreateApplicationResponse(application_id, None, arn) }
+fn new_create_application_response(application_id: String, arn: String) -> CreateApplicationResponse { CreateApplicationResponse(application_id, None, arn) }
 
-fn zero_CreateApplicationResponse() -> CreateApplicationResponse { CreateApplicationResponse(String.from(""), None, String.from("")) }
+private fn zero_CreateApplicationResponse() -> CreateApplicationResponse { CreateApplicationResponse(String.from(""), None, String.from("")) }
 
 /// A DeleteApplicationRequest with its required members, the others unset.
-pub fn new_delete_application_request(application_id: String) -> DeleteApplicationRequest { DeleteApplicationRequest(application_id) }
+fn new_delete_application_request(application_id: String) -> DeleteApplicationRequest { DeleteApplicationRequest(application_id) }
 
-fn zero_DeleteApplicationRequest() -> DeleteApplicationRequest { DeleteApplicationRequest(String.from("")) }
+private fn zero_DeleteApplicationRequest() -> DeleteApplicationRequest { DeleteApplicationRequest(String.from("")) }
 
 /// A DeleteApplicationResponse with its required members, the others unset.
-pub fn new_delete_application_response() -> DeleteApplicationResponse { DeleteApplicationResponse(false) }
+fn new_delete_application_response() -> DeleteApplicationResponse { DeleteApplicationResponse(false) }
 
-fn zero_DeleteApplicationResponse() -> DeleteApplicationResponse { DeleteApplicationResponse(false) }
+private fn zero_DeleteApplicationResponse() -> DeleteApplicationResponse { DeleteApplicationResponse(false) }
 
 /// A GetApplicationRequest with its required members, the others unset.
-pub fn new_get_application_request(application_id: String) -> GetApplicationRequest { GetApplicationRequest(application_id) }
+fn new_get_application_request(application_id: String) -> GetApplicationRequest { GetApplicationRequest(application_id) }
 
-fn zero_GetApplicationRequest() -> GetApplicationRequest { GetApplicationRequest(String.from("")) }
+private fn zero_GetApplicationRequest() -> GetApplicationRequest { GetApplicationRequest(String.from("")) }
 
 /// A ImageConfiguration with its required members, the others unset.
-pub fn new_image_configuration(image_uri: String) -> ImageConfiguration { ImageConfiguration(image_uri, None, None) }
+fn new_image_configuration(image_uri: String) -> ImageConfiguration { ImageConfiguration(image_uri, None, None) }
 
-fn zero_ImageConfiguration() -> ImageConfiguration { ImageConfiguration(String.from(""), None, None) }
+private fn zero_ImageConfiguration() -> ImageConfiguration { ImageConfiguration(String.from(""), None, None) }
 
 /// A WorkerTypeSpecification with its required members, the others unset.
-pub fn new_worker_type_specification() -> WorkerTypeSpecification { WorkerTypeSpecification(None) }
+fn new_worker_type_specification() -> WorkerTypeSpecification { WorkerTypeSpecification(None) }
 
-fn zero_WorkerTypeSpecification() -> WorkerTypeSpecification { WorkerTypeSpecification(None) }
+private fn zero_WorkerTypeSpecification() -> WorkerTypeSpecification { WorkerTypeSpecification(None) }
 
 /// A IdentityCenterConfiguration with its required members, the others unset.
-pub fn new_identity_center_configuration() -> IdentityCenterConfiguration { IdentityCenterConfiguration(None, None, None) }
+fn new_identity_center_configuration() -> IdentityCenterConfiguration { IdentityCenterConfiguration(None, None, None) }
 
-fn zero_IdentityCenterConfiguration() -> IdentityCenterConfiguration { IdentityCenterConfiguration(None, None, None) }
+private fn zero_IdentityCenterConfiguration() -> IdentityCenterConfiguration { IdentityCenterConfiguration(None, None, None) }
 
 /// A Application with its required members, the others unset.
-pub fn new_application(application_id: String, arn: String, release_label: String, type_: String, state: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> Application { Application(application_id, None, arn, release_label, type_, state, None, None, None, created_at, updated_at, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_application(application_id: String, arn: String, release_label: String, type_: String, state: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> Application { Application(application_id, None, arn, release_label, type_, state, None, None, None, created_at, updated_at, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Application() -> Application { Application(String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0), None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Application() -> Application { Application(String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0), time.unix(0), None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetApplicationResponse with its required members, the others unset.
-pub fn new_get_application_response(application: Application) -> GetApplicationResponse { GetApplicationResponse(application) }
+fn new_get_application_response(application: Application) -> GetApplicationResponse { GetApplicationResponse(application) }
 
-fn zero_GetApplicationResponse() -> GetApplicationResponse { GetApplicationResponse(zero_Application()) }
+private fn zero_GetApplicationResponse() -> GetApplicationResponse { GetApplicationResponse(zero_Application()) }
 
 /// A GetDashboardForJobRunRequest with its required members, the others unset.
-pub fn new_get_dashboard_for_job_run_request(application_id: String, job_run_id: String) -> GetDashboardForJobRunRequest { GetDashboardForJobRunRequest(application_id, job_run_id, None, None) }
+fn new_get_dashboard_for_job_run_request(application_id: String, job_run_id: String) -> GetDashboardForJobRunRequest { GetDashboardForJobRunRequest(application_id, job_run_id, None, None) }
 
-fn zero_GetDashboardForJobRunRequest() -> GetDashboardForJobRunRequest { GetDashboardForJobRunRequest(String.from(""), String.from(""), None, None) }
+private fn zero_GetDashboardForJobRunRequest() -> GetDashboardForJobRunRequest { GetDashboardForJobRunRequest(String.from(""), String.from(""), None, None) }
 
 /// A GetDashboardForJobRunResponse with its required members, the others unset.
-pub fn new_get_dashboard_for_job_run_response() -> GetDashboardForJobRunResponse { GetDashboardForJobRunResponse(None) }
+fn new_get_dashboard_for_job_run_response() -> GetDashboardForJobRunResponse { GetDashboardForJobRunResponse(None) }
 
-fn zero_GetDashboardForJobRunResponse() -> GetDashboardForJobRunResponse { GetDashboardForJobRunResponse(None) }
+private fn zero_GetDashboardForJobRunResponse() -> GetDashboardForJobRunResponse { GetDashboardForJobRunResponse(None) }
 
 /// A GetJobRunRequest with its required members, the others unset.
-pub fn new_get_job_run_request(application_id: String, job_run_id: String) -> GetJobRunRequest { GetJobRunRequest(application_id, job_run_id, None) }
+fn new_get_job_run_request(application_id: String, job_run_id: String) -> GetJobRunRequest { GetJobRunRequest(application_id, job_run_id, None) }
 
-fn zero_GetJobRunRequest() -> GetJobRunRequest { GetJobRunRequest(String.from(""), String.from(""), None) }
+private fn zero_GetJobRunRequest() -> GetJobRunRequest { GetJobRunRequest(String.from(""), String.from(""), None) }
 
 /// A JobRunExecutionIamPolicy with its required members, the others unset.
-pub fn new_job_run_execution_iam_policy() -> JobRunExecutionIamPolicy { JobRunExecutionIamPolicy(None, None) }
+fn new_job_run_execution_iam_policy() -> JobRunExecutionIamPolicy { JobRunExecutionIamPolicy(None, None) }
 
-fn zero_JobRunExecutionIamPolicy() -> JobRunExecutionIamPolicy { JobRunExecutionIamPolicy(None, None) }
+private fn zero_JobRunExecutionIamPolicy() -> JobRunExecutionIamPolicy { JobRunExecutionIamPolicy(None, None) }
 
 /// A ConfigurationOverrides with its required members, the others unset.
-pub fn new_configuration_overrides() -> ConfigurationOverrides { ConfigurationOverrides(None, None, None) }
+fn new_configuration_overrides() -> ConfigurationOverrides { ConfigurationOverrides(None, None, None) }
 
-fn zero_ConfigurationOverrides() -> ConfigurationOverrides { ConfigurationOverrides(None, None, None) }
+private fn zero_ConfigurationOverrides() -> ConfigurationOverrides { ConfigurationOverrides(None, None, None) }
 
 /// A SparkSubmit with its required members, the others unset.
-pub fn new_spark_submit(entry_point: String) -> SparkSubmit { SparkSubmit(entry_point, None, None) }
+fn new_spark_submit(entry_point: String) -> SparkSubmit { SparkSubmit(entry_point, None, None) }
 
-fn zero_SparkSubmit() -> SparkSubmit { SparkSubmit(String.from(""), None, None) }
+private fn zero_SparkSubmit() -> SparkSubmit { SparkSubmit(String.from(""), None, None) }
 
 /// A Hive with its required members, the others unset.
-pub fn new_hive(query: String) -> Hive { Hive(query, None, None) }
+fn new_hive(query: String) -> Hive { Hive(query, None, None) }
 
-fn zero_Hive() -> Hive { Hive(String.from(""), None, None) }
+private fn zero_Hive() -> Hive { Hive(String.from(""), None, None) }
 
 /// A TotalResourceUtilization with its required members, the others unset.
-pub fn new_total_resource_utilization() -> TotalResourceUtilization { TotalResourceUtilization(None, None, None) }
+fn new_total_resource_utilization() -> TotalResourceUtilization { TotalResourceUtilization(None, None, None) }
 
-fn zero_TotalResourceUtilization() -> TotalResourceUtilization { TotalResourceUtilization(None, None, None) }
+private fn zero_TotalResourceUtilization() -> TotalResourceUtilization { TotalResourceUtilization(None, None, None) }
 
 /// A ResourceUtilization with its required members, the others unset.
-pub fn new_resource_utilization() -> ResourceUtilization { ResourceUtilization(None, None, None) }
+fn new_resource_utilization() -> ResourceUtilization { ResourceUtilization(None, None, None) }
 
-fn zero_ResourceUtilization() -> ResourceUtilization { ResourceUtilization(None, None, None) }
+private fn zero_ResourceUtilization() -> ResourceUtilization { ResourceUtilization(None, None, None) }
 
 /// A RetryPolicy with its required members, the others unset.
-pub fn new_retry_policy() -> RetryPolicy { RetryPolicy(None, None) }
+fn new_retry_policy() -> RetryPolicy { RetryPolicy(None, None) }
 
-fn zero_RetryPolicy() -> RetryPolicy { RetryPolicy(None, None) }
+private fn zero_RetryPolicy() -> RetryPolicy { RetryPolicy(None, None) }
 
 /// A FlexExecution with its required members, the others unset.
-pub fn new_flex_execution() -> FlexExecution { FlexExecution(None) }
+fn new_flex_execution() -> FlexExecution { FlexExecution(None) }
 
-fn zero_FlexExecution() -> FlexExecution { FlexExecution(None) }
+private fn zero_FlexExecution() -> FlexExecution { FlexExecution(None) }
 
 /// A JobRun with its required members, the others unset.
-pub fn new_job_run(application_id: String, job_run_id: String, arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String, job_driver: JobDriver) -> JobRun { JobRun(application_id, job_run_id, None, arn, created_by, created_at, updated_at, execution_role, None, state, state_details, release_label, None, job_driver, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_job_run(application_id: String, job_run_id: String, arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String, job_driver: JobDriver) -> JobRun { JobRun(application_id, job_run_id, None, arn, created_by, created_at, updated_at, execution_role, None, state, state_details, release_label, None, job_driver, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_JobRun() -> JobRun { JobRun(String.from(""), String.from(""), None, String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), None, String.from(""), String.from(""), String.from(""), None, JobDriver_Unknown(String.from("")), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_JobRun() -> JobRun { JobRun(String.from(""), String.from(""), None, String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), None, String.from(""), String.from(""), String.from(""), None, JobDriver_Unknown(String.from("")), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetJobRunResponse with its required members, the others unset.
-pub fn new_get_job_run_response(job_run: JobRun) -> GetJobRunResponse { GetJobRunResponse(job_run) }
+fn new_get_job_run_response(job_run: JobRun) -> GetJobRunResponse { GetJobRunResponse(job_run) }
 
-fn zero_GetJobRunResponse() -> GetJobRunResponse { GetJobRunResponse(zero_JobRun()) }
+private fn zero_GetJobRunResponse() -> GetJobRunResponse { GetJobRunResponse(zero_JobRun()) }
 
 /// A GetResourceDashboardRequest with its required members, the others unset.
-pub fn new_get_resource_dashboard_request(application_id: String, resource_id: String, resource_type: String) -> GetResourceDashboardRequest { GetResourceDashboardRequest(application_id, resource_id, resource_type, None) }
+fn new_get_resource_dashboard_request(application_id: String, resource_id: String, resource_type: String) -> GetResourceDashboardRequest { GetResourceDashboardRequest(application_id, resource_id, resource_type, None) }
 
-fn zero_GetResourceDashboardRequest() -> GetResourceDashboardRequest { GetResourceDashboardRequest(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_GetResourceDashboardRequest() -> GetResourceDashboardRequest { GetResourceDashboardRequest(String.from(""), String.from(""), String.from(""), None) }
 
 /// A GetResourceDashboardResponse with its required members, the others unset.
-pub fn new_get_resource_dashboard_response() -> GetResourceDashboardResponse { GetResourceDashboardResponse(None) }
+fn new_get_resource_dashboard_response() -> GetResourceDashboardResponse { GetResourceDashboardResponse(None) }
 
-fn zero_GetResourceDashboardResponse() -> GetResourceDashboardResponse { GetResourceDashboardResponse(None) }
+private fn zero_GetResourceDashboardResponse() -> GetResourceDashboardResponse { GetResourceDashboardResponse(None) }
 
 /// A GetSessionRequest with its required members, the others unset.
-pub fn new_get_session_request(application_id: String, session_id: String) -> GetSessionRequest { GetSessionRequest(application_id, session_id) }
+fn new_get_session_request(application_id: String, session_id: String) -> GetSessionRequest { GetSessionRequest(application_id, session_id) }
 
-fn zero_GetSessionRequest() -> GetSessionRequest { GetSessionRequest(String.from(""), String.from("")) }
+private fn zero_GetSessionRequest() -> GetSessionRequest { GetSessionRequest(String.from(""), String.from("")) }
 
 /// A SessionConfigurationOverrides with its required members, the others unset.
-pub fn new_session_configuration_overrides() -> SessionConfigurationOverrides { SessionConfigurationOverrides(None) }
+fn new_session_configuration_overrides() -> SessionConfigurationOverrides { SessionConfigurationOverrides(None) }
 
-fn zero_SessionConfigurationOverrides() -> SessionConfigurationOverrides { SessionConfigurationOverrides(None) }
+private fn zero_SessionConfigurationOverrides() -> SessionConfigurationOverrides { SessionConfigurationOverrides(None) }
 
 /// A Session with its required members, the others unset.
-pub fn new_session(application_id: String, session_id: String, arn: String, state: String, state_details: String, release_label: String, execution_role_arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> Session { Session(application_id, session_id, arn, None, state, state_details, release_label, execution_role_arn, created_by, created_at, updated_at, None, None, None, None, None, None, None, None, None, None) }
+fn new_session(application_id: String, session_id: String, arn: String, state: String, state_details: String, release_label: String, execution_role_arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> Session { Session(application_id, session_id, arn, None, state, state_details, release_label, execution_role_arn, created_by, created_at, updated_at, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Session() -> Session { Session(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Session() -> Session { Session(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetSessionResponse with its required members, the others unset.
-pub fn new_get_session_response(session: Session) -> GetSessionResponse { GetSessionResponse(session) }
+fn new_get_session_response(session: Session) -> GetSessionResponse { GetSessionResponse(session) }
 
-fn zero_GetSessionResponse() -> GetSessionResponse { GetSessionResponse(zero_Session()) }
+private fn zero_GetSessionResponse() -> GetSessionResponse { GetSessionResponse(zero_Session()) }
 
 /// A GetSessionEndpointRequest with its required members, the others unset.
-pub fn new_get_session_endpoint_request(application_id: String, session_id: String) -> GetSessionEndpointRequest { GetSessionEndpointRequest(application_id, session_id) }
+fn new_get_session_endpoint_request(application_id: String, session_id: String) -> GetSessionEndpointRequest { GetSessionEndpointRequest(application_id, session_id) }
 
-fn zero_GetSessionEndpointRequest() -> GetSessionEndpointRequest { GetSessionEndpointRequest(String.from(""), String.from("")) }
+private fn zero_GetSessionEndpointRequest() -> GetSessionEndpointRequest { GetSessionEndpointRequest(String.from(""), String.from("")) }
 
 /// A GetSessionEndpointResponse with its required members, the others unset.
-pub fn new_get_session_endpoint_response(application_id: String, session_id: String, endpoint: String, auth_token: String, auth_token_expires_at: time.Timestamp) -> GetSessionEndpointResponse { GetSessionEndpointResponse(application_id, session_id, endpoint, auth_token, auth_token_expires_at) }
+fn new_get_session_endpoint_response(application_id: String, session_id: String, endpoint: String, auth_token: String, auth_token_expires_at: time.Timestamp) -> GetSessionEndpointResponse { GetSessionEndpointResponse(application_id, session_id, endpoint, auth_token, auth_token_expires_at) }
 
-fn zero_GetSessionEndpointResponse() -> GetSessionEndpointResponse { GetSessionEndpointResponse(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_GetSessionEndpointResponse() -> GetSessionEndpointResponse { GetSessionEndpointResponse(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
 /// A ListApplicationsRequest with its required members, the others unset.
-pub fn new_list_applications_request() -> ListApplicationsRequest { ListApplicationsRequest(None, None, None) }
+fn new_list_applications_request() -> ListApplicationsRequest { ListApplicationsRequest(None, None, None) }
 
-fn zero_ListApplicationsRequest() -> ListApplicationsRequest { ListApplicationsRequest(None, None, None) }
+private fn zero_ListApplicationsRequest() -> ListApplicationsRequest { ListApplicationsRequest(None, None, None) }
 
 /// A ApplicationSummary with its required members, the others unset.
-pub fn new_application_summary(id: String, arn: String, release_label: String, type_: String, state: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> ApplicationSummary { ApplicationSummary(id, None, arn, release_label, type_, state, None, created_at, updated_at, None) }
+fn new_application_summary(id: String, arn: String, release_label: String, type_: String, state: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> ApplicationSummary { ApplicationSummary(id, None, arn, release_label, type_, state, None, created_at, updated_at, None) }
 
-fn zero_ApplicationSummary() -> ApplicationSummary { ApplicationSummary(String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), None, time.unix(0), time.unix(0), None) }
+private fn zero_ApplicationSummary() -> ApplicationSummary { ApplicationSummary(String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), None, time.unix(0), time.unix(0), None) }
 
 /// A ListApplicationsResponse with its required members, the others unset.
-pub fn new_list_applications_response() -> ListApplicationsResponse { ListApplicationsResponse(List.new(), None) }
+fn new_list_applications_response() -> ListApplicationsResponse { ListApplicationsResponse(List.new(), None) }
 
-fn zero_ListApplicationsResponse() -> ListApplicationsResponse { ListApplicationsResponse(List.new(), None) }
+private fn zero_ListApplicationsResponse() -> ListApplicationsResponse { ListApplicationsResponse(List.new(), None) }
 
 /// A ListJobRunAttemptsRequest with its required members, the others unset.
-pub fn new_list_job_run_attempts_request(application_id: String, job_run_id: String) -> ListJobRunAttemptsRequest { ListJobRunAttemptsRequest(application_id, job_run_id, None, None) }
+fn new_list_job_run_attempts_request(application_id: String, job_run_id: String) -> ListJobRunAttemptsRequest { ListJobRunAttemptsRequest(application_id, job_run_id, None, None) }
 
-fn zero_ListJobRunAttemptsRequest() -> ListJobRunAttemptsRequest { ListJobRunAttemptsRequest(String.from(""), String.from(""), None, None) }
+private fn zero_ListJobRunAttemptsRequest() -> ListJobRunAttemptsRequest { ListJobRunAttemptsRequest(String.from(""), String.from(""), None, None) }
 
 /// A JobRunAttemptSummary with its required members, the others unset.
-pub fn new_job_run_attempt_summary(application_id: String, id: String, arn: String, created_by: String, job_created_at: time.Timestamp, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String) -> JobRunAttemptSummary { JobRunAttemptSummary(application_id, id, None, None, arn, created_by, job_created_at, created_at, updated_at, execution_role, state, state_details, release_label, None, None, None) }
+fn new_job_run_attempt_summary(application_id: String, id: String, arn: String, created_by: String, job_created_at: time.Timestamp, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String) -> JobRunAttemptSummary { JobRunAttemptSummary(application_id, id, None, None, arn, created_by, job_created_at, created_at, updated_at, execution_role, state, state_details, release_label, None, None, None) }
 
-fn zero_JobRunAttemptSummary() -> JobRunAttemptSummary { JobRunAttemptSummary(String.from(""), String.from(""), None, None, String.from(""), String.from(""), time.unix(0), time.unix(0), time.unix(0), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_JobRunAttemptSummary() -> JobRunAttemptSummary { JobRunAttemptSummary(String.from(""), String.from(""), None, None, String.from(""), String.from(""), time.unix(0), time.unix(0), time.unix(0), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A ListJobRunAttemptsResponse with its required members, the others unset.
-pub fn new_list_job_run_attempts_response() -> ListJobRunAttemptsResponse { ListJobRunAttemptsResponse(List.new(), None) }
+fn new_list_job_run_attempts_response() -> ListJobRunAttemptsResponse { ListJobRunAttemptsResponse(List.new(), None) }
 
-fn zero_ListJobRunAttemptsResponse() -> ListJobRunAttemptsResponse { ListJobRunAttemptsResponse(List.new(), None) }
+private fn zero_ListJobRunAttemptsResponse() -> ListJobRunAttemptsResponse { ListJobRunAttemptsResponse(List.new(), None) }
 
 /// A ListJobRunsRequest with its required members, the others unset.
-pub fn new_list_job_runs_request(application_id: String) -> ListJobRunsRequest { ListJobRunsRequest(application_id, None, None, None, None, None, None) }
+fn new_list_job_runs_request(application_id: String) -> ListJobRunsRequest { ListJobRunsRequest(application_id, None, None, None, None, None, None) }
 
-fn zero_ListJobRunsRequest() -> ListJobRunsRequest { ListJobRunsRequest(String.from(""), None, None, None, None, None, None) }
+private fn zero_ListJobRunsRequest() -> ListJobRunsRequest { ListJobRunsRequest(String.from(""), None, None, None, None, None, None) }
 
 /// A JobRunSummary with its required members, the others unset.
-pub fn new_job_run_summary(application_id: String, id: String, arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String) -> JobRunSummary { JobRunSummary(application_id, id, None, None, arn, created_by, created_at, updated_at, execution_role, state, state_details, release_label, None, None, None, None, None) }
+fn new_job_run_summary(application_id: String, id: String, arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp, execution_role: String, state: String, state_details: String, release_label: String) -> JobRunSummary { JobRunSummary(application_id, id, None, None, arn, created_by, created_at, updated_at, execution_role, state, state_details, release_label, None, None, None, None, None) }
 
-fn zero_JobRunSummary() -> JobRunSummary { JobRunSummary(String.from(""), String.from(""), None, None, String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None, None) }
+private fn zero_JobRunSummary() -> JobRunSummary { JobRunSummary(String.from(""), String.from(""), None, None, String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None, None) }
 
 /// A ListJobRunsResponse with its required members, the others unset.
-pub fn new_list_job_runs_response() -> ListJobRunsResponse { ListJobRunsResponse(List.new(), None) }
+fn new_list_job_runs_response() -> ListJobRunsResponse { ListJobRunsResponse(List.new(), None) }
 
-fn zero_ListJobRunsResponse() -> ListJobRunsResponse { ListJobRunsResponse(List.new(), None) }
+private fn zero_ListJobRunsResponse() -> ListJobRunsResponse { ListJobRunsResponse(List.new(), None) }
 
 /// A ListSessionsRequest with its required members, the others unset.
-pub fn new_list_sessions_request(application_id: String) -> ListSessionsRequest { ListSessionsRequest(application_id, None, None, None, None, None) }
+fn new_list_sessions_request(application_id: String) -> ListSessionsRequest { ListSessionsRequest(application_id, None, None, None, None, None) }
 
-fn zero_ListSessionsRequest() -> ListSessionsRequest { ListSessionsRequest(String.from(""), None, None, None, None, None) }
+private fn zero_ListSessionsRequest() -> ListSessionsRequest { ListSessionsRequest(String.from(""), None, None, None, None, None) }
 
 /// A SessionSummary with its required members, the others unset.
-pub fn new_session_summary(application_id: String, session_id: String, arn: String, state: String, state_details: String, release_label: String, execution_role_arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> SessionSummary { SessionSummary(application_id, session_id, arn, None, state, state_details, release_label, execution_role_arn, created_by, created_at, updated_at) }
+fn new_session_summary(application_id: String, session_id: String, arn: String, state: String, state_details: String, release_label: String, execution_role_arn: String, created_by: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> SessionSummary { SessionSummary(application_id, session_id, arn, None, state, state_details, release_label, execution_role_arn, created_by, created_at, updated_at) }
 
-fn zero_SessionSummary() -> SessionSummary { SessionSummary(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0)) }
+private fn zero_SessionSummary() -> SessionSummary { SessionSummary(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0)) }
 
 /// A ListSessionsResponse with its required members, the others unset.
-pub fn new_list_sessions_response() -> ListSessionsResponse { ListSessionsResponse(List.new(), None) }
+fn new_list_sessions_response() -> ListSessionsResponse { ListSessionsResponse(List.new(), None) }
 
-fn zero_ListSessionsResponse() -> ListSessionsResponse { ListSessionsResponse(List.new(), None) }
+private fn zero_ListSessionsResponse() -> ListSessionsResponse { ListSessionsResponse(List.new(), None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A StartApplicationRequest with its required members, the others unset.
-pub fn new_start_application_request(application_id: String) -> StartApplicationRequest { StartApplicationRequest(application_id) }
+fn new_start_application_request(application_id: String) -> StartApplicationRequest { StartApplicationRequest(application_id) }
 
-fn zero_StartApplicationRequest() -> StartApplicationRequest { StartApplicationRequest(String.from("")) }
+private fn zero_StartApplicationRequest() -> StartApplicationRequest { StartApplicationRequest(String.from("")) }
 
 /// A StartApplicationResponse with its required members, the others unset.
-pub fn new_start_application_response() -> StartApplicationResponse { StartApplicationResponse(false) }
+fn new_start_application_response() -> StartApplicationResponse { StartApplicationResponse(false) }
 
-fn zero_StartApplicationResponse() -> StartApplicationResponse { StartApplicationResponse(false) }
+private fn zero_StartApplicationResponse() -> StartApplicationResponse { StartApplicationResponse(false) }
 
 /// A StartJobRunRequest with its required members, the others unset.
-pub fn new_start_job_run_request(application_id: String, client_token: String, execution_role_arn: String) -> StartJobRunRequest { StartJobRunRequest(application_id, client_token, execution_role_arn, None, None, None, None, None, None, None, None, None) }
+fn new_start_job_run_request(application_id: String, client_token: String, execution_role_arn: String) -> StartJobRunRequest { StartJobRunRequest(application_id, client_token, execution_role_arn, None, None, None, None, None, None, None, None, None) }
 
-fn zero_StartJobRunRequest() -> StartJobRunRequest { StartJobRunRequest(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None) }
+private fn zero_StartJobRunRequest() -> StartJobRunRequest { StartJobRunRequest(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None) }
 
 /// A StartJobRunResponse with its required members, the others unset.
-pub fn new_start_job_run_response(application_id: String, job_run_id: String, arn: String) -> StartJobRunResponse { StartJobRunResponse(application_id, job_run_id, arn) }
+fn new_start_job_run_response(application_id: String, job_run_id: String, arn: String) -> StartJobRunResponse { StartJobRunResponse(application_id, job_run_id, arn) }
 
-fn zero_StartJobRunResponse() -> StartJobRunResponse { StartJobRunResponse(String.from(""), String.from(""), String.from("")) }
+private fn zero_StartJobRunResponse() -> StartJobRunResponse { StartJobRunResponse(String.from(""), String.from(""), String.from("")) }
 
 /// A StartSessionRequest with its required members, the others unset.
-pub fn new_start_session_request(application_id: String, client_token: String, execution_role_arn: String) -> StartSessionRequest { StartSessionRequest(application_id, client_token, execution_role_arn, None, None, None, None) }
+fn new_start_session_request(application_id: String, client_token: String, execution_role_arn: String) -> StartSessionRequest { StartSessionRequest(application_id, client_token, execution_role_arn, None, None, None, None) }
 
-fn zero_StartSessionRequest() -> StartSessionRequest { StartSessionRequest(String.from(""), String.from(""), String.from(""), None, None, None, None) }
+private fn zero_StartSessionRequest() -> StartSessionRequest { StartSessionRequest(String.from(""), String.from(""), String.from(""), None, None, None, None) }
 
 /// A StartSessionResponse with its required members, the others unset.
-pub fn new_start_session_response(application_id: String, session_id: String, arn: String) -> StartSessionResponse { StartSessionResponse(application_id, session_id, arn) }
+fn new_start_session_response(application_id: String, session_id: String, arn: String) -> StartSessionResponse { StartSessionResponse(application_id, session_id, arn) }
 
-fn zero_StartSessionResponse() -> StartSessionResponse { StartSessionResponse(String.from(""), String.from(""), String.from("")) }
+private fn zero_StartSessionResponse() -> StartSessionResponse { StartSessionResponse(String.from(""), String.from(""), String.from("")) }
 
 /// A StopApplicationRequest with its required members, the others unset.
-pub fn new_stop_application_request(application_id: String) -> StopApplicationRequest { StopApplicationRequest(application_id) }
+fn new_stop_application_request(application_id: String) -> StopApplicationRequest { StopApplicationRequest(application_id) }
 
-fn zero_StopApplicationRequest() -> StopApplicationRequest { StopApplicationRequest(String.from("")) }
+private fn zero_StopApplicationRequest() -> StopApplicationRequest { StopApplicationRequest(String.from("")) }
 
 /// A StopApplicationResponse with its required members, the others unset.
-pub fn new_stop_application_response() -> StopApplicationResponse { StopApplicationResponse(false) }
+fn new_stop_application_response() -> StopApplicationResponse { StopApplicationResponse(false) }
 
-fn zero_StopApplicationResponse() -> StopApplicationResponse { StopApplicationResponse(false) }
+private fn zero_StopApplicationResponse() -> StopApplicationResponse { StopApplicationResponse(false) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A TerminateSessionRequest with its required members, the others unset.
-pub fn new_terminate_session_request(application_id: String, session_id: String) -> TerminateSessionRequest { TerminateSessionRequest(application_id, session_id) }
+fn new_terminate_session_request(application_id: String, session_id: String) -> TerminateSessionRequest { TerminateSessionRequest(application_id, session_id) }
 
-fn zero_TerminateSessionRequest() -> TerminateSessionRequest { TerminateSessionRequest(String.from(""), String.from("")) }
+private fn zero_TerminateSessionRequest() -> TerminateSessionRequest { TerminateSessionRequest(String.from(""), String.from("")) }
 
 /// A TerminateSessionResponse with its required members, the others unset.
-pub fn new_terminate_session_response(application_id: String, session_id: String) -> TerminateSessionResponse { TerminateSessionResponse(application_id, session_id) }
+fn new_terminate_session_response(application_id: String, session_id: String) -> TerminateSessionResponse { TerminateSessionResponse(application_id, session_id) }
 
-fn zero_TerminateSessionResponse() -> TerminateSessionResponse { TerminateSessionResponse(String.from(""), String.from("")) }
+private fn zero_TerminateSessionResponse() -> TerminateSessionResponse { TerminateSessionResponse(String.from(""), String.from("")) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateApplicationRequest with its required members, the others unset.
-pub fn new_update_application_request(application_id: String, client_token: String) -> UpdateApplicationRequest { UpdateApplicationRequest(application_id, client_token, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_update_application_request(application_id: String, client_token: String) -> UpdateApplicationRequest { UpdateApplicationRequest(application_id, client_token, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateApplicationRequest() -> UpdateApplicationRequest { UpdateApplicationRequest(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateApplicationRequest() -> UpdateApplicationRequest { UpdateApplicationRequest(String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A UpdateApplicationResponse with its required members, the others unset.
-pub fn new_update_application_response(application: Application) -> UpdateApplicationResponse { UpdateApplicationResponse(application) }
+fn new_update_application_response(application: Application) -> UpdateApplicationResponse { UpdateApplicationResponse(application) }
 
-fn zero_UpdateApplicationResponse() -> UpdateApplicationResponse { UpdateApplicationResponse(zero_Application()) }
+private fn zero_UpdateApplicationResponse() -> UpdateApplicationResponse { UpdateApplicationResponse(zero_Application()) }
 
-fn js_CancelJobRunRequest(inout w: json.Writer, v: CancelJobRunRequest) {
+private fn js_CancelJobRunRequest(inout w: json.Writer, v: CancelJobRunRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CancelJobRunResponse(d: json.Doc, id: u32) -> CancelJobRunResponse {
+private fn jd_CancelJobRunResponse(d: json.Doc, id: u32) -> CancelJobRunResponse {
     CancelJobRunResponse(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobRunId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_WorkerResourceConfig(inout w: json.Writer, v: WorkerResourceConfig) {
+private fn js_WorkerResourceConfig(inout w: json.Writer, v: WorkerResourceConfig) {
     w.begin_object()
     w.key(sys.lit("cpu"))
     w.string(v.cpu.bytes())
@@ -673,7 +673,7 @@ fn js_WorkerResourceConfig(inout w: json.Writer, v: WorkerResourceConfig) {
     w.end_object()
 }
 
-fn jd_WorkerResourceConfig(d: json.Doc, id: u32) -> WorkerResourceConfig {
+private fn jd_WorkerResourceConfig(d: json.Doc, id: u32) -> WorkerResourceConfig {
     WorkerResourceConfig(
         match codec.member(d, id, "cpu") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "memory") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -682,7 +682,7 @@ fn jd_WorkerResourceConfig(d: json.Doc, id: u32) -> WorkerResourceConfig {
     )
 }
 
-fn js_InitialCapacityConfig(inout w: json.Writer, v: InitialCapacityConfig) {
+private fn js_InitialCapacityConfig(inout w: json.Writer, v: InitialCapacityConfig) {
     w.begin_object()
     w.key(sys.lit("workerCount"))
     w.int(v.worker_count)
@@ -696,14 +696,14 @@ fn js_InitialCapacityConfig(inout w: json.Writer, v: InitialCapacityConfig) {
     w.end_object()
 }
 
-fn jd_InitialCapacityConfig(d: json.Doc, id: u32) -> InitialCapacityConfig {
+private fn jd_InitialCapacityConfig(d: json.Doc, id: u32) -> InitialCapacityConfig {
     InitialCapacityConfig(
         match codec.member(d, id, "workerCount") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "workerConfiguration") { Some(n) => Some(jd_WorkerResourceConfig(d, n)), None => None }
     )
 }
 
-fn js_CInitialCapacityConfigMap(inout w: json.Writer, v: Map[String, InitialCapacityConfig]) {
+private fn js_CInitialCapacityConfigMap(inout w: json.Writer, v: Map[String, InitialCapacityConfig]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -712,7 +712,7 @@ fn js_CInitialCapacityConfigMap(inout w: json.Writer, v: Map[String, InitialCapa
     w.end_object()
 }
 
-fn jd_CInitialCapacityConfigMap(d: json.Doc, id: u32) -> Map[String, InitialCapacityConfig] {
+private fn jd_CInitialCapacityConfigMap(d: json.Doc, id: u32) -> Map[String, InitialCapacityConfig] {
     let mut out: Map[String, InitialCapacityConfig] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -724,7 +724,7 @@ fn jd_CInitialCapacityConfigMap(d: json.Doc, id: u32) -> Map[String, InitialCapa
     out
 }
 
-fn js_MaximumAllowedResources(inout w: json.Writer, v: MaximumAllowedResources) {
+private fn js_MaximumAllowedResources(inout w: json.Writer, v: MaximumAllowedResources) {
     w.begin_object()
     w.key(sys.lit("cpu"))
     w.string(v.cpu.bytes())
@@ -740,7 +740,7 @@ fn js_MaximumAllowedResources(inout w: json.Writer, v: MaximumAllowedResources) 
     w.end_object()
 }
 
-fn jd_MaximumAllowedResources(d: json.Doc, id: u32) -> MaximumAllowedResources {
+private fn jd_MaximumAllowedResources(d: json.Doc, id: u32) -> MaximumAllowedResources {
     MaximumAllowedResources(
         match codec.member(d, id, "cpu") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "memory") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -748,7 +748,7 @@ fn jd_MaximumAllowedResources(d: json.Doc, id: u32) -> MaximumAllowedResources {
     )
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -757,7 +757,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -769,7 +769,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_AutoStartConfig(inout w: json.Writer, v: AutoStartConfig) {
+private fn js_AutoStartConfig(inout w: json.Writer, v: AutoStartConfig) {
     w.begin_object()
     match v.enabled {
         Some(x) => {
@@ -781,13 +781,13 @@ fn js_AutoStartConfig(inout w: json.Writer, v: AutoStartConfig) {
     w.end_object()
 }
 
-fn jd_AutoStartConfig(d: json.Doc, id: u32) -> AutoStartConfig {
+private fn jd_AutoStartConfig(d: json.Doc, id: u32) -> AutoStartConfig {
     AutoStartConfig(
         match codec.member(d, id, "enabled") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn js_AutoStopConfig(inout w: json.Writer, v: AutoStopConfig) {
+private fn js_AutoStopConfig(inout w: json.Writer, v: AutoStopConfig) {
     w.begin_object()
     match v.enabled {
         Some(x) => {
@@ -806,14 +806,14 @@ fn js_AutoStopConfig(inout w: json.Writer, v: AutoStopConfig) {
     w.end_object()
 }
 
-fn jd_AutoStopConfig(d: json.Doc, id: u32) -> AutoStopConfig {
+private fn jd_AutoStopConfig(d: json.Doc, id: u32) -> AutoStopConfig {
     AutoStopConfig(
         match codec.member(d, id, "enabled") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "idleTimeoutMinutes") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_CSubnetIds(inout w: json.Writer, v: List[String]) {
+private fn js_CSubnetIds(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -821,7 +821,7 @@ fn js_CSubnetIds(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSubnetIds(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSubnetIds(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -830,7 +830,7 @@ fn jd_CSubnetIds(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CSecurityGroupIds(inout w: json.Writer, v: List[String]) {
+private fn js_CSecurityGroupIds(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -838,7 +838,7 @@ fn js_CSecurityGroupIds(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSecurityGroupIds(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSecurityGroupIds(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -847,7 +847,7 @@ fn jd_CSecurityGroupIds(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
+private fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
     w.begin_object()
     match v.subnet_ids {
         Some(x) => {
@@ -866,14 +866,14 @@ fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
     w.end_object()
 }
 
-fn jd_NetworkConfiguration(d: json.Doc, id: u32) -> NetworkConfiguration {
+private fn jd_NetworkConfiguration(d: json.Doc, id: u32) -> NetworkConfiguration {
     NetworkConfiguration(
         match codec.member(d, id, "subnetIds") { Some(n) => Some(jd_CSubnetIds(d, n)), None => None },
         match codec.member(d, id, "securityGroupIds") { Some(n) => Some(jd_CSecurityGroupIds(d, n)), None => None }
     )
 }
 
-fn js_ImageConfigurationInput(inout w: json.Writer, v: ImageConfigurationInput) {
+private fn js_ImageConfigurationInput(inout w: json.Writer, v: ImageConfigurationInput) {
     w.begin_object()
     match v.image_uri {
         Some(x) => {
@@ -892,7 +892,7 @@ fn js_ImageConfigurationInput(inout w: json.Writer, v: ImageConfigurationInput) 
     w.end_object()
 }
 
-fn js_WorkerTypeSpecificationInput(inout w: json.Writer, v: WorkerTypeSpecificationInput) {
+private fn js_WorkerTypeSpecificationInput(inout w: json.Writer, v: WorkerTypeSpecificationInput) {
     w.begin_object()
     match v.image_configuration {
         Some(x) => {
@@ -904,7 +904,7 @@ fn js_WorkerTypeSpecificationInput(inout w: json.Writer, v: WorkerTypeSpecificat
     w.end_object()
 }
 
-fn js_CWorkerTypeSpecificationInputMap(inout w: json.Writer, v: Map[String, WorkerTypeSpecificationInput]) {
+private fn js_CWorkerTypeSpecificationInputMap(inout w: json.Writer, v: Map[String, WorkerTypeSpecificationInput]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -913,7 +913,7 @@ fn js_CWorkerTypeSpecificationInputMap(inout w: json.Writer, v: Map[String, Work
     w.end_object()
 }
 
-fn js_CSensitivePropertiesMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CSensitivePropertiesMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -922,7 +922,7 @@ fn js_CSensitivePropertiesMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CSensitivePropertiesMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CSensitivePropertiesMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -934,7 +934,7 @@ fn jd_CSensitivePropertiesMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_Configuration(inout w: json.Writer, v: Configuration) {
+private fn js_Configuration(inout w: json.Writer, v: Configuration) {
     w.begin_object()
     w.key(sys.lit("classification"))
     w.string(v.classification.bytes())
@@ -955,7 +955,7 @@ fn js_Configuration(inout w: json.Writer, v: Configuration) {
     w.end_object()
 }
 
-fn jd_Configuration(d: json.Doc, id: u32) -> Configuration {
+private fn jd_Configuration(d: json.Doc, id: u32) -> Configuration {
     Configuration(
         match codec.member(d, id, "classification") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "properties") { Some(n) => Some(jd_CSensitivePropertiesMap(d, n)), None => None },
@@ -963,7 +963,7 @@ fn jd_Configuration(d: json.Doc, id: u32) -> Configuration {
     )
 }
 
-fn js_CConfigurationList(inout w: json.Writer, v: List[Configuration]) {
+private fn js_CConfigurationList(inout w: json.Writer, v: List[Configuration]) {
     w.begin_array()
     for x in v {
         js_Configuration(inout w, x)
@@ -971,7 +971,7 @@ fn js_CConfigurationList(inout w: json.Writer, v: List[Configuration]) {
     w.end_array()
 }
 
-fn jd_CConfigurationList(d: json.Doc, id: u32) -> List[Configuration] {
+private fn jd_CConfigurationList(d: json.Doc, id: u32) -> List[Configuration] {
     let mut out: List[Configuration] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -980,7 +980,7 @@ fn jd_CConfigurationList(d: json.Doc, id: u32) -> List[Configuration] {
     out
 }
 
-fn js_S3MonitoringConfiguration(inout w: json.Writer, v: S3MonitoringConfiguration) {
+private fn js_S3MonitoringConfiguration(inout w: json.Writer, v: S3MonitoringConfiguration) {
     w.begin_object()
     match v.log_uri {
         Some(x) => {
@@ -999,14 +999,14 @@ fn js_S3MonitoringConfiguration(inout w: json.Writer, v: S3MonitoringConfigurati
     w.end_object()
 }
 
-fn jd_S3MonitoringConfiguration(d: json.Doc, id: u32) -> S3MonitoringConfiguration {
+private fn jd_S3MonitoringConfiguration(d: json.Doc, id: u32) -> S3MonitoringConfiguration {
     S3MonitoringConfiguration(
         match codec.member(d, id, "logUri") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "encryptionKeyArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ManagedPersistenceMonitoringConfiguration(inout w: json.Writer, v: ManagedPersistenceMonitoringConfiguration) {
+private fn js_ManagedPersistenceMonitoringConfiguration(inout w: json.Writer, v: ManagedPersistenceMonitoringConfiguration) {
     w.begin_object()
     match v.enabled {
         Some(x) => {
@@ -1025,14 +1025,14 @@ fn js_ManagedPersistenceMonitoringConfiguration(inout w: json.Writer, v: Managed
     w.end_object()
 }
 
-fn jd_ManagedPersistenceMonitoringConfiguration(d: json.Doc, id: u32) -> ManagedPersistenceMonitoringConfiguration {
+private fn jd_ManagedPersistenceMonitoringConfiguration(d: json.Doc, id: u32) -> ManagedPersistenceMonitoringConfiguration {
     ManagedPersistenceMonitoringConfiguration(
         match codec.member(d, id, "enabled") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "encryptionKeyArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CLogTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CLogTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1040,7 +1040,7 @@ fn js_CLogTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CLogTypeList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CLogTypeList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1049,7 +1049,7 @@ fn jd_CLogTypeList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CLogTypeMap(inout w: json.Writer, v: Map[String, List[String]]) {
+private fn js_CLogTypeMap(inout w: json.Writer, v: Map[String, List[String]]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1058,7 +1058,7 @@ fn js_CLogTypeMap(inout w: json.Writer, v: Map[String, List[String]]) {
     w.end_object()
 }
 
-fn jd_CLogTypeMap(d: json.Doc, id: u32) -> Map[String, List[String]] {
+private fn jd_CLogTypeMap(d: json.Doc, id: u32) -> Map[String, List[String]] {
     let mut out: Map[String, List[String]] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1070,7 +1070,7 @@ fn jd_CLogTypeMap(d: json.Doc, id: u32) -> Map[String, List[String]] {
     out
 }
 
-fn js_CloudWatchLoggingConfiguration(inout w: json.Writer, v: CloudWatchLoggingConfiguration) {
+private fn js_CloudWatchLoggingConfiguration(inout w: json.Writer, v: CloudWatchLoggingConfiguration) {
     w.begin_object()
     w.key(sys.lit("enabled"))
     w.bool(v.enabled)
@@ -1105,7 +1105,7 @@ fn js_CloudWatchLoggingConfiguration(inout w: json.Writer, v: CloudWatchLoggingC
     w.end_object()
 }
 
-fn jd_CloudWatchLoggingConfiguration(d: json.Doc, id: u32) -> CloudWatchLoggingConfiguration {
+private fn jd_CloudWatchLoggingConfiguration(d: json.Doc, id: u32) -> CloudWatchLoggingConfiguration {
     CloudWatchLoggingConfiguration(
         match codec.member(d, id, "enabled") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "logGroupName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1115,7 +1115,7 @@ fn jd_CloudWatchLoggingConfiguration(d: json.Doc, id: u32) -> CloudWatchLoggingC
     )
 }
 
-fn js_PrometheusMonitoringConfiguration(inout w: json.Writer, v: PrometheusMonitoringConfiguration) {
+private fn js_PrometheusMonitoringConfiguration(inout w: json.Writer, v: PrometheusMonitoringConfiguration) {
     w.begin_object()
     match v.remote_write_url {
         Some(x) => {
@@ -1127,13 +1127,13 @@ fn js_PrometheusMonitoringConfiguration(inout w: json.Writer, v: PrometheusMonit
     w.end_object()
 }
 
-fn jd_PrometheusMonitoringConfiguration(d: json.Doc, id: u32) -> PrometheusMonitoringConfiguration {
+private fn jd_PrometheusMonitoringConfiguration(d: json.Doc, id: u32) -> PrometheusMonitoringConfiguration {
     PrometheusMonitoringConfiguration(
         match codec.member(d, id, "remoteWriteUrl") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_MonitoringConfiguration(inout w: json.Writer, v: MonitoringConfiguration) {
+private fn js_MonitoringConfiguration(inout w: json.Writer, v: MonitoringConfiguration) {
     w.begin_object()
     match v.s3_monitoring_configuration {
         Some(x) => {
@@ -1166,7 +1166,7 @@ fn js_MonitoringConfiguration(inout w: json.Writer, v: MonitoringConfiguration) 
     w.end_object()
 }
 
-fn jd_MonitoringConfiguration(d: json.Doc, id: u32) -> MonitoringConfiguration {
+private fn jd_MonitoringConfiguration(d: json.Doc, id: u32) -> MonitoringConfiguration {
     MonitoringConfiguration(
         match codec.member(d, id, "s3MonitoringConfiguration") { Some(n) => Some(jd_S3MonitoringConfiguration(d, n)), None => None },
         match codec.member(d, id, "managedPersistenceMonitoringConfiguration") { Some(n) => Some(jd_ManagedPersistenceMonitoringConfiguration(d, n)), None => None },
@@ -1175,7 +1175,7 @@ fn jd_MonitoringConfiguration(d: json.Doc, id: u32) -> MonitoringConfiguration {
     )
 }
 
-fn js_CEncryptionContext(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CEncryptionContext(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1184,7 +1184,7 @@ fn js_CEncryptionContext(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CEncryptionContext(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CEncryptionContext(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1196,7 +1196,7 @@ fn jd_CEncryptionContext(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_DiskEncryptionConfiguration(inout w: json.Writer, v: DiskEncryptionConfiguration) {
+private fn js_DiskEncryptionConfiguration(inout w: json.Writer, v: DiskEncryptionConfiguration) {
     w.begin_object()
     match v.encryption_context {
         Some(x) => {
@@ -1215,14 +1215,14 @@ fn js_DiskEncryptionConfiguration(inout w: json.Writer, v: DiskEncryptionConfigu
     w.end_object()
 }
 
-fn jd_DiskEncryptionConfiguration(d: json.Doc, id: u32) -> DiskEncryptionConfiguration {
+private fn jd_DiskEncryptionConfiguration(d: json.Doc, id: u32) -> DiskEncryptionConfiguration {
     DiskEncryptionConfiguration(
         match codec.member(d, id, "encryptionContext") { Some(n) => Some(jd_CEncryptionContext(d, n)), None => None },
         match codec.member(d, id, "encryptionKeyArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_InteractiveConfiguration(inout w: json.Writer, v: InteractiveConfiguration) {
+private fn js_InteractiveConfiguration(inout w: json.Writer, v: InteractiveConfiguration) {
     w.begin_object()
     match v.studio_enabled {
         Some(x) => {
@@ -1248,7 +1248,7 @@ fn js_InteractiveConfiguration(inout w: json.Writer, v: InteractiveConfiguration
     w.end_object()
 }
 
-fn jd_InteractiveConfiguration(d: json.Doc, id: u32) -> InteractiveConfiguration {
+private fn jd_InteractiveConfiguration(d: json.Doc, id: u32) -> InteractiveConfiguration {
     InteractiveConfiguration(
         match codec.member(d, id, "studioEnabled") { Some(n) => Some(codec.j_bool(d, n)), None => None },
         match codec.member(d, id, "livyEndpointEnabled") { Some(n) => Some(codec.j_bool(d, n)), None => None },
@@ -1256,7 +1256,7 @@ fn jd_InteractiveConfiguration(d: json.Doc, id: u32) -> InteractiveConfiguration
     )
 }
 
-fn js_SchedulerConfiguration(inout w: json.Writer, v: SchedulerConfiguration) {
+private fn js_SchedulerConfiguration(inout w: json.Writer, v: SchedulerConfiguration) {
     w.begin_object()
     match v.queue_timeout_minutes {
         Some(x) => {
@@ -1275,14 +1275,14 @@ fn js_SchedulerConfiguration(inout w: json.Writer, v: SchedulerConfiguration) {
     w.end_object()
 }
 
-fn jd_SchedulerConfiguration(d: json.Doc, id: u32) -> SchedulerConfiguration {
+private fn jd_SchedulerConfiguration(d: json.Doc, id: u32) -> SchedulerConfiguration {
     SchedulerConfiguration(
         match codec.member(d, id, "queueTimeoutMinutes") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "maxConcurrentRuns") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_IdentityCenterConfigurationInput(inout w: json.Writer, v: IdentityCenterConfigurationInput) {
+private fn js_IdentityCenterConfigurationInput(inout w: json.Writer, v: IdentityCenterConfigurationInput) {
     w.begin_object()
     match v.identity_center_instance_arn {
         Some(x) => {
@@ -1301,7 +1301,7 @@ fn js_IdentityCenterConfigurationInput(inout w: json.Writer, v: IdentityCenterCo
     w.end_object()
 }
 
-fn js_JobLevelCostAllocationConfiguration(inout w: json.Writer, v: JobLevelCostAllocationConfiguration) {
+private fn js_JobLevelCostAllocationConfiguration(inout w: json.Writer, v: JobLevelCostAllocationConfiguration) {
     w.begin_object()
     match v.enabled {
         Some(x) => {
@@ -1313,13 +1313,13 @@ fn js_JobLevelCostAllocationConfiguration(inout w: json.Writer, v: JobLevelCostA
     w.end_object()
 }
 
-fn jd_JobLevelCostAllocationConfiguration(d: json.Doc, id: u32) -> JobLevelCostAllocationConfiguration {
+private fn jd_JobLevelCostAllocationConfiguration(d: json.Doc, id: u32) -> JobLevelCostAllocationConfiguration {
     JobLevelCostAllocationConfiguration(
         match codec.member(d, id, "enabled") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn js_CreateApplicationRequest(inout w: json.Writer, v: CreateApplicationRequest) {
+private fn js_CreateApplicationRequest(inout w: json.Writer, v: CreateApplicationRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1449,7 +1449,7 @@ fn js_CreateApplicationRequest(inout w: json.Writer, v: CreateApplicationRequest
     w.end_object()
 }
 
-fn jd_CreateApplicationResponse(d: json.Doc, id: u32) -> CreateApplicationResponse {
+private fn jd_CreateApplicationResponse(d: json.Doc, id: u32) -> CreateApplicationResponse {
     CreateApplicationResponse(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1457,23 +1457,23 @@ fn jd_CreateApplicationResponse(d: json.Doc, id: u32) -> CreateApplicationRespon
     )
 }
 
-fn js_DeleteApplicationRequest(inout w: json.Writer, v: DeleteApplicationRequest) {
+private fn js_DeleteApplicationRequest(inout w: json.Writer, v: DeleteApplicationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteApplicationResponse(d: json.Doc, id: u32) -> DeleteApplicationResponse {
+private fn jd_DeleteApplicationResponse(d: json.Doc, id: u32) -> DeleteApplicationResponse {
     DeleteApplicationResponse(
         false
     )
 }
 
-fn js_GetApplicationRequest(inout w: json.Writer, v: GetApplicationRequest) {
+private fn js_GetApplicationRequest(inout w: json.Writer, v: GetApplicationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ImageConfiguration(d: json.Doc, id: u32) -> ImageConfiguration {
+private fn jd_ImageConfiguration(d: json.Doc, id: u32) -> ImageConfiguration {
     ImageConfiguration(
         match codec.member(d, id, "imageUri") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "resolvedImageDigest") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1481,13 +1481,13 @@ fn jd_ImageConfiguration(d: json.Doc, id: u32) -> ImageConfiguration {
     )
 }
 
-fn jd_WorkerTypeSpecification(d: json.Doc, id: u32) -> WorkerTypeSpecification {
+private fn jd_WorkerTypeSpecification(d: json.Doc, id: u32) -> WorkerTypeSpecification {
     WorkerTypeSpecification(
         match codec.member(d, id, "imageConfiguration") { Some(n) => Some(jd_ImageConfiguration(d, n)), None => None }
     )
 }
 
-fn jd_CWorkerTypeSpecificationMap(d: json.Doc, id: u32) -> Map[String, WorkerTypeSpecification] {
+private fn jd_CWorkerTypeSpecificationMap(d: json.Doc, id: u32) -> Map[String, WorkerTypeSpecification] {
     let mut out: Map[String, WorkerTypeSpecification] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1499,7 +1499,7 @@ fn jd_CWorkerTypeSpecificationMap(d: json.Doc, id: u32) -> Map[String, WorkerTyp
     out
 }
 
-fn jd_IdentityCenterConfiguration(d: json.Doc, id: u32) -> IdentityCenterConfiguration {
+private fn jd_IdentityCenterConfiguration(d: json.Doc, id: u32) -> IdentityCenterConfiguration {
     IdentityCenterConfiguration(
         match codec.member(d, id, "identityCenterInstanceArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "identityCenterApplicationArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1507,7 +1507,7 @@ fn jd_IdentityCenterConfiguration(d: json.Doc, id: u32) -> IdentityCenterConfigu
     )
 }
 
-fn jd_Application(d: json.Doc, id: u32) -> Application {
+private fn jd_Application(d: json.Doc, id: u32) -> Application {
     Application(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1537,29 +1537,29 @@ fn jd_Application(d: json.Doc, id: u32) -> Application {
     )
 }
 
-fn jd_GetApplicationResponse(d: json.Doc, id: u32) -> GetApplicationResponse {
+private fn jd_GetApplicationResponse(d: json.Doc, id: u32) -> GetApplicationResponse {
     GetApplicationResponse(
         match codec.member(d, id, "application") { Some(n) => jd_Application(d, n), None => zero_Application() }
     )
 }
 
-fn js_GetDashboardForJobRunRequest(inout w: json.Writer, v: GetDashboardForJobRunRequest) {
+private fn js_GetDashboardForJobRunRequest(inout w: json.Writer, v: GetDashboardForJobRunRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetDashboardForJobRunResponse(d: json.Doc, id: u32) -> GetDashboardForJobRunResponse {
+private fn jd_GetDashboardForJobRunResponse(d: json.Doc, id: u32) -> GetDashboardForJobRunResponse {
     GetDashboardForJobRunResponse(
         match codec.member(d, id, "url") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetJobRunRequest(inout w: json.Writer, v: GetJobRunRequest) {
+private fn js_GetJobRunRequest(inout w: json.Writer, v: GetJobRunRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CPolicyArnList(inout w: json.Writer, v: List[String]) {
+private fn js_CPolicyArnList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1567,7 +1567,7 @@ fn js_CPolicyArnList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CPolicyArnList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPolicyArnList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1576,7 +1576,7 @@ fn jd_CPolicyArnList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_JobRunExecutionIamPolicy(inout w: json.Writer, v: JobRunExecutionIamPolicy) {
+private fn js_JobRunExecutionIamPolicy(inout w: json.Writer, v: JobRunExecutionIamPolicy) {
     w.begin_object()
     match v.policy {
         Some(x) => {
@@ -1595,14 +1595,14 @@ fn js_JobRunExecutionIamPolicy(inout w: json.Writer, v: JobRunExecutionIamPolicy
     w.end_object()
 }
 
-fn jd_JobRunExecutionIamPolicy(d: json.Doc, id: u32) -> JobRunExecutionIamPolicy {
+private fn jd_JobRunExecutionIamPolicy(d: json.Doc, id: u32) -> JobRunExecutionIamPolicy {
     JobRunExecutionIamPolicy(
         match codec.member(d, id, "policy") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "policyArns") { Some(n) => Some(jd_CPolicyArnList(d, n)), None => None }
     )
 }
 
-fn js_ConfigurationOverrides(inout w: json.Writer, v: ConfigurationOverrides) {
+private fn js_ConfigurationOverrides(inout w: json.Writer, v: ConfigurationOverrides) {
     w.begin_object()
     match v.application_configuration {
         Some(x) => {
@@ -1628,7 +1628,7 @@ fn js_ConfigurationOverrides(inout w: json.Writer, v: ConfigurationOverrides) {
     w.end_object()
 }
 
-fn jd_ConfigurationOverrides(d: json.Doc, id: u32) -> ConfigurationOverrides {
+private fn jd_ConfigurationOverrides(d: json.Doc, id: u32) -> ConfigurationOverrides {
     ConfigurationOverrides(
         match codec.member(d, id, "applicationConfiguration") { Some(n) => Some(jd_CConfigurationList(d, n)), None => None },
         match codec.member(d, id, "monitoringConfiguration") { Some(n) => Some(jd_MonitoringConfiguration(d, n)), None => None },
@@ -1636,7 +1636,7 @@ fn jd_ConfigurationOverrides(d: json.Doc, id: u32) -> ConfigurationOverrides {
     )
 }
 
-fn js_CEntryPointArguments(inout w: json.Writer, v: List[String]) {
+private fn js_CEntryPointArguments(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1644,7 +1644,7 @@ fn js_CEntryPointArguments(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CEntryPointArguments(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CEntryPointArguments(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1653,7 +1653,7 @@ fn jd_CEntryPointArguments(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_SparkSubmit(inout w: json.Writer, v: SparkSubmit) {
+private fn js_SparkSubmit(inout w: json.Writer, v: SparkSubmit) {
     w.begin_object()
     w.key(sys.lit("entryPoint"))
     w.string(v.entry_point.bytes())
@@ -1674,7 +1674,7 @@ fn js_SparkSubmit(inout w: json.Writer, v: SparkSubmit) {
     w.end_object()
 }
 
-fn jd_SparkSubmit(d: json.Doc, id: u32) -> SparkSubmit {
+private fn jd_SparkSubmit(d: json.Doc, id: u32) -> SparkSubmit {
     SparkSubmit(
         match codec.member(d, id, "entryPoint") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "entryPointArguments") { Some(n) => Some(jd_CEntryPointArguments(d, n)), None => None },
@@ -1682,7 +1682,7 @@ fn jd_SparkSubmit(d: json.Doc, id: u32) -> SparkSubmit {
     )
 }
 
-fn js_Hive(inout w: json.Writer, v: Hive) {
+private fn js_Hive(inout w: json.Writer, v: Hive) {
     w.begin_object()
     w.key(sys.lit("query"))
     w.string(v.query.bytes())
@@ -1703,7 +1703,7 @@ fn js_Hive(inout w: json.Writer, v: Hive) {
     w.end_object()
 }
 
-fn jd_Hive(d: json.Doc, id: u32) -> Hive {
+private fn jd_Hive(d: json.Doc, id: u32) -> Hive {
     Hive(
         match codec.member(d, id, "query") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "initQueryFile") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1711,7 +1711,7 @@ fn jd_Hive(d: json.Doc, id: u32) -> Hive {
     )
 }
 
-fn js_JobDriver(inout w: json.Writer, v: JobDriver) {
+private fn js_JobDriver(inout w: json.Writer, v: JobDriver) {
     w.begin_object()
     match v {
         JobDriver_sparkSubmit(x) => {
@@ -1727,7 +1727,7 @@ fn js_JobDriver(inout w: json.Writer, v: JobDriver) {
     w.end_object()
 }
 
-fn jd_JobDriver(d: json.Doc, id: u32) -> JobDriver {
+private fn jd_JobDriver(d: json.Doc, id: u32) -> JobDriver {
     match codec.member(d, id, "sparkSubmit") {
         Some(n) => return JobDriver_sparkSubmit(jd_SparkSubmit(d, n))
         None => {}
@@ -1745,7 +1745,7 @@ fn jd_JobDriver(d: json.Doc, id: u32) -> JobDriver {
     JobDriver_Unknown(String.from(""))
 }
 
-fn jd_TotalResourceUtilization(d: json.Doc, id: u32) -> TotalResourceUtilization {
+private fn jd_TotalResourceUtilization(d: json.Doc, id: u32) -> TotalResourceUtilization {
     TotalResourceUtilization(
         match codec.member(d, id, "vCPUHour") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "memoryGBHour") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -1753,7 +1753,7 @@ fn jd_TotalResourceUtilization(d: json.Doc, id: u32) -> TotalResourceUtilization
     )
 }
 
-fn jd_ResourceUtilization(d: json.Doc, id: u32) -> ResourceUtilization {
+private fn jd_ResourceUtilization(d: json.Doc, id: u32) -> ResourceUtilization {
     ResourceUtilization(
         match codec.member(d, id, "vCPUHour") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "memoryGBHour") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -1761,7 +1761,7 @@ fn jd_ResourceUtilization(d: json.Doc, id: u32) -> ResourceUtilization {
     )
 }
 
-fn js_RetryPolicy(inout w: json.Writer, v: RetryPolicy) {
+private fn js_RetryPolicy(inout w: json.Writer, v: RetryPolicy) {
     w.begin_object()
     match v.max_attempts {
         Some(x) => {
@@ -1780,14 +1780,14 @@ fn js_RetryPolicy(inout w: json.Writer, v: RetryPolicy) {
     w.end_object()
 }
 
-fn jd_RetryPolicy(d: json.Doc, id: u32) -> RetryPolicy {
+private fn jd_RetryPolicy(d: json.Doc, id: u32) -> RetryPolicy {
     RetryPolicy(
         match codec.member(d, id, "maxAttempts") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "maxFailedAttemptsPerHour") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_FlexExecution(inout w: json.Writer, v: FlexExecution) {
+private fn js_FlexExecution(inout w: json.Writer, v: FlexExecution) {
     w.begin_object()
     match v.enabled {
         Some(x) => {
@@ -1799,13 +1799,13 @@ fn js_FlexExecution(inout w: json.Writer, v: FlexExecution) {
     w.end_object()
 }
 
-fn jd_FlexExecution(d: json.Doc, id: u32) -> FlexExecution {
+private fn jd_FlexExecution(d: json.Doc, id: u32) -> FlexExecution {
     FlexExecution(
         match codec.member(d, id, "enabled") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn jd_JobRun(d: json.Doc, id: u32) -> JobRun {
+private fn jd_JobRun(d: json.Doc, id: u32) -> JobRun {
     JobRun(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobRunId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1841,29 +1841,29 @@ fn jd_JobRun(d: json.Doc, id: u32) -> JobRun {
     )
 }
 
-fn jd_GetJobRunResponse(d: json.Doc, id: u32) -> GetJobRunResponse {
+private fn jd_GetJobRunResponse(d: json.Doc, id: u32) -> GetJobRunResponse {
     GetJobRunResponse(
         match codec.member(d, id, "jobRun") { Some(n) => jd_JobRun(d, n), None => zero_JobRun() }
     )
 }
 
-fn js_GetResourceDashboardRequest(inout w: json.Writer, v: GetResourceDashboardRequest) {
+private fn js_GetResourceDashboardRequest(inout w: json.Writer, v: GetResourceDashboardRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetResourceDashboardResponse(d: json.Doc, id: u32) -> GetResourceDashboardResponse {
+private fn jd_GetResourceDashboardResponse(d: json.Doc, id: u32) -> GetResourceDashboardResponse {
     GetResourceDashboardResponse(
         match codec.member(d, id, "url") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetSessionRequest(inout w: json.Writer, v: GetSessionRequest) {
+private fn js_GetSessionRequest(inout w: json.Writer, v: GetSessionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_SessionConfigurationOverrides(inout w: json.Writer, v: SessionConfigurationOverrides) {
+private fn js_SessionConfigurationOverrides(inout w: json.Writer, v: SessionConfigurationOverrides) {
     w.begin_object()
     match v.runtime_configuration {
         Some(x) => {
@@ -1875,13 +1875,13 @@ fn js_SessionConfigurationOverrides(inout w: json.Writer, v: SessionConfiguratio
     w.end_object()
 }
 
-fn jd_SessionConfigurationOverrides(d: json.Doc, id: u32) -> SessionConfigurationOverrides {
+private fn jd_SessionConfigurationOverrides(d: json.Doc, id: u32) -> SessionConfigurationOverrides {
     SessionConfigurationOverrides(
         match codec.member(d, id, "runtimeConfiguration") { Some(n) => Some(jd_CConfigurationList(d, n)), None => None }
     )
 }
 
-fn jd_Session(d: json.Doc, id: u32) -> Session {
+private fn jd_Session(d: json.Doc, id: u32) -> Session {
     Session(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "sessionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1907,18 +1907,18 @@ fn jd_Session(d: json.Doc, id: u32) -> Session {
     )
 }
 
-fn jd_GetSessionResponse(d: json.Doc, id: u32) -> GetSessionResponse {
+private fn jd_GetSessionResponse(d: json.Doc, id: u32) -> GetSessionResponse {
     GetSessionResponse(
         match codec.member(d, id, "session") { Some(n) => jd_Session(d, n), None => zero_Session() }
     )
 }
 
-fn js_GetSessionEndpointRequest(inout w: json.Writer, v: GetSessionEndpointRequest) {
+private fn js_GetSessionEndpointRequest(inout w: json.Writer, v: GetSessionEndpointRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetSessionEndpointResponse(d: json.Doc, id: u32) -> GetSessionEndpointResponse {
+private fn jd_GetSessionEndpointResponse(d: json.Doc, id: u32) -> GetSessionEndpointResponse {
     GetSessionEndpointResponse(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "sessionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1928,7 +1928,7 @@ fn jd_GetSessionEndpointResponse(d: json.Doc, id: u32) -> GetSessionEndpointResp
     )
 }
 
-fn js_CApplicationStateSet(inout w: json.Writer, v: List[String]) {
+private fn js_CApplicationStateSet(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1936,12 +1936,12 @@ fn js_CApplicationStateSet(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListApplicationsRequest(inout w: json.Writer, v: ListApplicationsRequest) {
+private fn js_ListApplicationsRequest(inout w: json.Writer, v: ListApplicationsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ApplicationSummary(d: json.Doc, id: u32) -> ApplicationSummary {
+private fn jd_ApplicationSummary(d: json.Doc, id: u32) -> ApplicationSummary {
     ApplicationSummary(
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1956,7 +1956,7 @@ fn jd_ApplicationSummary(d: json.Doc, id: u32) -> ApplicationSummary {
     )
 }
 
-fn jd_CApplicationList(d: json.Doc, id: u32) -> List[ApplicationSummary] {
+private fn jd_CApplicationList(d: json.Doc, id: u32) -> List[ApplicationSummary] {
     let mut out: List[ApplicationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1965,19 +1965,19 @@ fn jd_CApplicationList(d: json.Doc, id: u32) -> List[ApplicationSummary] {
     out
 }
 
-fn jd_ListApplicationsResponse(d: json.Doc, id: u32) -> ListApplicationsResponse {
+private fn jd_ListApplicationsResponse(d: json.Doc, id: u32) -> ListApplicationsResponse {
     ListApplicationsResponse(
         match codec.member(d, id, "applications") { Some(n) => jd_CApplicationList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListJobRunAttemptsRequest(inout w: json.Writer, v: ListJobRunAttemptsRequest) {
+private fn js_ListJobRunAttemptsRequest(inout w: json.Writer, v: ListJobRunAttemptsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_JobRunAttemptSummary(d: json.Doc, id: u32) -> JobRunAttemptSummary {
+private fn jd_JobRunAttemptSummary(d: json.Doc, id: u32) -> JobRunAttemptSummary {
     JobRunAttemptSummary(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1998,7 +1998,7 @@ fn jd_JobRunAttemptSummary(d: json.Doc, id: u32) -> JobRunAttemptSummary {
     )
 }
 
-fn jd_CJobRunAttempts(d: json.Doc, id: u32) -> List[JobRunAttemptSummary] {
+private fn jd_CJobRunAttempts(d: json.Doc, id: u32) -> List[JobRunAttemptSummary] {
     let mut out: List[JobRunAttemptSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2007,14 +2007,14 @@ fn jd_CJobRunAttempts(d: json.Doc, id: u32) -> List[JobRunAttemptSummary] {
     out
 }
 
-fn jd_ListJobRunAttemptsResponse(d: json.Doc, id: u32) -> ListJobRunAttemptsResponse {
+private fn jd_ListJobRunAttemptsResponse(d: json.Doc, id: u32) -> ListJobRunAttemptsResponse {
     ListJobRunAttemptsResponse(
         match codec.member(d, id, "jobRunAttempts") { Some(n) => jd_CJobRunAttempts(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CJobRunStateSet(inout w: json.Writer, v: List[String]) {
+private fn js_CJobRunStateSet(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2022,12 +2022,12 @@ fn js_CJobRunStateSet(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListJobRunsRequest(inout w: json.Writer, v: ListJobRunsRequest) {
+private fn js_ListJobRunsRequest(inout w: json.Writer, v: ListJobRunsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_JobRunSummary(d: json.Doc, id: u32) -> JobRunSummary {
+private fn jd_JobRunSummary(d: json.Doc, id: u32) -> JobRunSummary {
     JobRunSummary(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "id") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2049,7 +2049,7 @@ fn jd_JobRunSummary(d: json.Doc, id: u32) -> JobRunSummary {
     )
 }
 
-fn jd_CJobRuns(d: json.Doc, id: u32) -> List[JobRunSummary] {
+private fn jd_CJobRuns(d: json.Doc, id: u32) -> List[JobRunSummary] {
     let mut out: List[JobRunSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2058,14 +2058,14 @@ fn jd_CJobRuns(d: json.Doc, id: u32) -> List[JobRunSummary] {
     out
 }
 
-fn jd_ListJobRunsResponse(d: json.Doc, id: u32) -> ListJobRunsResponse {
+private fn jd_ListJobRunsResponse(d: json.Doc, id: u32) -> ListJobRunsResponse {
     ListJobRunsResponse(
         match codec.member(d, id, "jobRuns") { Some(n) => jd_CJobRuns(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CSessionStateSet(inout w: json.Writer, v: List[String]) {
+private fn js_CSessionStateSet(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2073,12 +2073,12 @@ fn js_CSessionStateSet(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListSessionsRequest(inout w: json.Writer, v: ListSessionsRequest) {
+private fn js_ListSessionsRequest(inout w: json.Writer, v: ListSessionsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_SessionSummary(d: json.Doc, id: u32) -> SessionSummary {
+private fn jd_SessionSummary(d: json.Doc, id: u32) -> SessionSummary {
     SessionSummary(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "sessionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2094,7 +2094,7 @@ fn jd_SessionSummary(d: json.Doc, id: u32) -> SessionSummary {
     )
 }
 
-fn jd_CSessions(d: json.Doc, id: u32) -> List[SessionSummary] {
+private fn jd_CSessions(d: json.Doc, id: u32) -> List[SessionSummary] {
     let mut out: List[SessionSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2103,36 +2103,36 @@ fn jd_CSessions(d: json.Doc, id: u32) -> List[SessionSummary] {
     out
 }
 
-fn jd_ListSessionsResponse(d: json.Doc, id: u32) -> ListSessionsResponse {
+private fn jd_ListSessionsResponse(d: json.Doc, id: u32) -> ListSessionsResponse {
     ListSessionsResponse(
         match codec.member(d, id, "sessions") { Some(n) => jd_CSessions(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_StartApplicationRequest(inout w: json.Writer, v: StartApplicationRequest) {
+private fn js_StartApplicationRequest(inout w: json.Writer, v: StartApplicationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_StartApplicationResponse(d: json.Doc, id: u32) -> StartApplicationResponse {
+private fn jd_StartApplicationResponse(d: json.Doc, id: u32) -> StartApplicationResponse {
     StartApplicationResponse(
         false
     )
 }
 
-fn js_StartJobRunRequest(inout w: json.Writer, v: StartJobRunRequest) {
+private fn js_StartJobRunRequest(inout w: json.Writer, v: StartJobRunRequest) {
     w.begin_object()
     w.key(sys.lit("clientToken"))
     w.string(v.client_token.bytes())
@@ -2204,7 +2204,7 @@ fn js_StartJobRunRequest(inout w: json.Writer, v: StartJobRunRequest) {
     w.end_object()
 }
 
-fn jd_StartJobRunResponse(d: json.Doc, id: u32) -> StartJobRunResponse {
+private fn jd_StartJobRunResponse(d: json.Doc, id: u32) -> StartJobRunResponse {
     StartJobRunResponse(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobRunId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2212,7 +2212,7 @@ fn jd_StartJobRunResponse(d: json.Doc, id: u32) -> StartJobRunResponse {
     )
 }
 
-fn js_StartSessionRequest(inout w: json.Writer, v: StartSessionRequest) {
+private fn js_StartSessionRequest(inout w: json.Writer, v: StartSessionRequest) {
     w.begin_object()
     w.key(sys.lit("clientToken"))
     w.string(v.client_token.bytes())
@@ -2249,7 +2249,7 @@ fn js_StartSessionRequest(inout w: json.Writer, v: StartSessionRequest) {
     w.end_object()
 }
 
-fn jd_StartSessionResponse(d: json.Doc, id: u32) -> StartSessionResponse {
+private fn jd_StartSessionResponse(d: json.Doc, id: u32) -> StartSessionResponse {
     StartSessionResponse(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "sessionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2257,43 +2257,43 @@ fn jd_StartSessionResponse(d: json.Doc, id: u32) -> StartSessionResponse {
     )
 }
 
-fn js_StopApplicationRequest(inout w: json.Writer, v: StopApplicationRequest) {
+private fn js_StopApplicationRequest(inout w: json.Writer, v: StopApplicationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_StopApplicationResponse(d: json.Doc, id: u32) -> StopApplicationResponse {
+private fn jd_StopApplicationResponse(d: json.Doc, id: u32) -> StopApplicationResponse {
     StopApplicationResponse(
         false
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_TerminateSessionRequest(inout w: json.Writer, v: TerminateSessionRequest) {
+private fn js_TerminateSessionRequest(inout w: json.Writer, v: TerminateSessionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_TerminateSessionResponse(d: json.Doc, id: u32) -> TerminateSessionResponse {
+private fn jd_TerminateSessionResponse(d: json.Doc, id: u32) -> TerminateSessionResponse {
     TerminateSessionResponse(
         match codec.member(d, id, "applicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "sessionId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2301,18 +2301,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateApplicationRequest(inout w: json.Writer, v: UpdateApplicationRequest) {
+private fn js_UpdateApplicationRequest(inout w: json.Writer, v: UpdateApplicationRequest) {
     w.begin_object()
     w.key(sys.lit("clientToken"))
     w.string(v.client_token.bytes())
@@ -2431,14 +2431,14 @@ fn js_UpdateApplicationRequest(inout w: json.Writer, v: UpdateApplicationRequest
     w.end_object()
 }
 
-fn jd_UpdateApplicationResponse(d: json.Doc, id: u32) -> UpdateApplicationResponse {
+private fn jd_UpdateApplicationResponse(d: json.Doc, id: u32) -> UpdateApplicationResponse {
     UpdateApplicationResponse(
         match codec.member(d, id, "application") { Some(n) => jd_Application(d, n), None => zero_Application() }
     )
 }
 
 /// Cancels a job run.
-pub fn cancel_job_run(c: Client, input: CancelJobRunRequest) -> Result[CancelJobRunResponse, client.Error] uses net, io, clock, threads, fs {
+fn cancel_job_run(c: Client, input: CancelJobRunRequest) -> Result[CancelJobRunResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CancelJobRun")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2461,7 +2461,7 @@ pub fn cancel_job_run(c: Client, input: CancelJobRunRequest) -> Result[CancelJob
 }
 
 /// Creates an application.
-pub fn create_application(c: Client, input: CreateApplicationRequest) -> Result[CreateApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_application(c: Client, input: CreateApplicationRequest) -> Result[CreateApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateApplication")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2481,7 +2481,7 @@ pub fn create_application(c: Client, input: CreateApplicationRequest) -> Result[
 }
 
 /// Deletes an application.
-pub fn delete_application(c: Client, input: DeleteApplicationRequest) -> Result[DeleteApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_application(c: Client, input: DeleteApplicationRequest) -> Result[DeleteApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteApplication")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2494,7 +2494,7 @@ pub fn delete_application(c: Client, input: DeleteApplicationRequest) -> Result[
 }
 
 /// Displays detailed information about a specified application.
-pub fn get_application(c: Client, input: GetApplicationRequest) -> Result[GetApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_application(c: Client, input: GetApplicationRequest) -> Result[GetApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetApplication")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2511,7 +2511,7 @@ pub fn get_application(c: Client, input: GetApplicationRequest) -> Result[GetApp
 }
 
 /// Creates and returns a URL that you can use to access the application UIs for a job run.
-pub fn get_dashboard_for_job_run(c: Client, input: GetDashboardForJobRunRequest) -> Result[GetDashboardForJobRunResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_dashboard_for_job_run(c: Client, input: GetDashboardForJobRunRequest) -> Result[GetDashboardForJobRunResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDashboardForJobRun")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2539,7 +2539,7 @@ pub fn get_dashboard_for_job_run(c: Client, input: GetDashboardForJobRunRequest)
 }
 
 /// Displays detailed information about a job run.
-pub fn get_job_run(c: Client, input: GetJobRunRequest) -> Result[GetJobRunResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_job_run(c: Client, input: GetJobRunRequest) -> Result[GetJobRunResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetJobRun")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2562,7 +2562,7 @@ pub fn get_job_run(c: Client, input: GetJobRunRequest) -> Result[GetJobRunRespon
 }
 
 /// Returns a URL that you can use to access the application UIs for a specified resource, such as a session.
-pub fn get_resource_dashboard(c: Client, input: GetResourceDashboardRequest) -> Result[GetResourceDashboardResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resource_dashboard(c: Client, input: GetResourceDashboardRequest) -> Result[GetResourceDashboardResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResourceDashboard")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2586,7 +2586,7 @@ pub fn get_resource_dashboard(c: Client, input: GetResourceDashboardRequest) -> 
 }
 
 /// Displays detailed information about a session.
-pub fn get_session(c: Client, input: GetSessionRequest) -> Result[GetSessionResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_session(c: Client, input: GetSessionRequest) -> Result[GetSessionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetSession")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2605,7 +2605,7 @@ pub fn get_session(c: Client, input: GetSessionRequest) -> Result[GetSessionResp
 }
 
 /// Returns the session endpoint URL and a time-limited authentication token for the specified session.
-pub fn get_session_endpoint(c: Client, input: GetSessionEndpointRequest) -> Result[GetSessionEndpointResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_session_endpoint(c: Client, input: GetSessionEndpointRequest) -> Result[GetSessionEndpointResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetSessionEndpoint")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2625,7 +2625,7 @@ pub fn get_session_endpoint(c: Client, input: GetSessionEndpointRequest) -> Resu
 }
 
 /// Lists applications based on a set of parameters.
-pub fn list_applications(c: Client, input: ListApplicationsRequest) -> Result[ListApplicationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_applications(c: Client, input: ListApplicationsRequest) -> Result[ListApplicationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListApplications")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2657,7 +2657,7 @@ pub fn list_applications(c: Client, input: ListApplicationsRequest) -> Result[Li
 }
 
 /// Every page of `list_applications`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_applications_pages(c: Client, input: ListApplicationsRequest, max_pages: usize) -> Result[List[ListApplicationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_applications_pages(c: Client, input: ListApplicationsRequest, max_pages: usize) -> Result[List[ListApplicationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListApplicationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2680,7 +2680,7 @@ pub fn list_applications_pages(c: Client, input: ListApplicationsRequest, max_pa
 }
 
 /// Lists all attempt of a job run.
-pub fn list_job_run_attempts(c: Client, input: ListJobRunAttemptsRequest) -> Result[ListJobRunAttemptsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_job_run_attempts(c: Client, input: ListJobRunAttemptsRequest) -> Result[ListJobRunAttemptsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListJobRunAttempts")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2708,7 +2708,7 @@ pub fn list_job_run_attempts(c: Client, input: ListJobRunAttemptsRequest) -> Res
 }
 
 /// Every page of `list_job_run_attempts`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_job_run_attempts_pages(c: Client, input: ListJobRunAttemptsRequest, max_pages: usize) -> Result[List[ListJobRunAttemptsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_job_run_attempts_pages(c: Client, input: ListJobRunAttemptsRequest, max_pages: usize) -> Result[List[ListJobRunAttemptsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListJobRunAttemptsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2731,7 +2731,7 @@ pub fn list_job_run_attempts_pages(c: Client, input: ListJobRunAttemptsRequest, 
 }
 
 /// Lists job runs based on a set of parameters.
-pub fn list_job_runs(c: Client, input: ListJobRunsRequest) -> Result[ListJobRunsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_job_runs(c: Client, input: ListJobRunsRequest) -> Result[ListJobRunsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListJobRuns")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2777,7 +2777,7 @@ pub fn list_job_runs(c: Client, input: ListJobRunsRequest) -> Result[ListJobRuns
 }
 
 /// Every page of `list_job_runs`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_job_runs_pages(c: Client, input: ListJobRunsRequest, max_pages: usize) -> Result[List[ListJobRunsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_job_runs_pages(c: Client, input: ListJobRunsRequest, max_pages: usize) -> Result[List[ListJobRunsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListJobRunsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2800,7 +2800,7 @@ pub fn list_job_runs_pages(c: Client, input: ListJobRunsRequest, max_pages: usiz
 }
 
 /// Lists sessions for the specified application.
-pub fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSessions")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2842,7 +2842,7 @@ pub fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessio
 }
 
 /// Every page of `list_sessions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usize) -> Result[List[ListSessionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usize) -> Result[List[ListSessionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSessionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2865,7 +2865,7 @@ pub fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usi
 }
 
 /// Lists the tags assigned to the resources.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2882,7 +2882,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Starts a specified application and initializes initial capacity if configured.
-pub fn start_application(c: Client, input: StartApplicationRequest) -> Result[StartApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_application(c: Client, input: StartApplicationRequest) -> Result[StartApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartApplication")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2896,7 +2896,7 @@ pub fn start_application(c: Client, input: StartApplicationRequest) -> Result[St
 }
 
 /// Starts a job run.
-pub fn start_job_run(c: Client, input: StartJobRunRequest) -> Result[StartJobRunResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_job_run(c: Client, input: StartJobRunRequest) -> Result[StartJobRunResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartJobRun")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2918,7 +2918,7 @@ pub fn start_job_run(c: Client, input: StartJobRunRequest) -> Result[StartJobRun
 }
 
 /// Creates and starts a new session on the specified application.
-pub fn start_session(c: Client, input: StartSessionRequest) -> Result[StartSessionResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_session(c: Client, input: StartSessionRequest) -> Result[StartSessionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartSession")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2940,7 +2940,7 @@ pub fn start_session(c: Client, input: StartSessionRequest) -> Result[StartSessi
 }
 
 /// Stops a specified application and releases initial capacity if configured.
-pub fn stop_application(c: Client, input: StopApplicationRequest) -> Result[StopApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn stop_application(c: Client, input: StopApplicationRequest) -> Result[StopApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StopApplication")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2954,7 +2954,7 @@ pub fn stop_application(c: Client, input: StopApplicationRequest) -> Result[Stop
 }
 
 /// Assigns tags to resources.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2971,7 +2971,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Terminates the specified session.
-pub fn terminate_session(c: Client, input: TerminateSessionRequest) -> Result[TerminateSessionResponse, client.Error] uses net, io, clock, threads, fs {
+fn terminate_session(c: Client, input: TerminateSessionRequest) -> Result[TerminateSessionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TerminateSession")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2990,7 +2990,7 @@ pub fn terminate_session(c: Client, input: TerminateSessionRequest) -> Result[Te
 }
 
 /// Removes tags from resources.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -3006,7 +3006,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Updates a specified application.
-pub fn update_application(c: Client, input: UpdateApplicationRequest) -> Result[UpdateApplicationResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_application(c: Client, input: UpdateApplicationRequest) -> Result[UpdateApplicationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateApplication")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -3026,4 +3026,4 @@ pub fn update_application(c: Client, input: UpdateApplicationRequest) -> Result[
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://emr-serverless-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://emr-serverless-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://emr-serverless.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://emr-serverless.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://emr-serverless-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://emr-serverless-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://emr-serverless.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://emr-serverless.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

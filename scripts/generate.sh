@@ -45,7 +45,7 @@ eider_pkg -C "$src/tools/smithy-gen" fetch > "$here/target/fetch.log" 2>&1 || { 
 gen=$here/target/bin/smithy-gen
 ei build "$src/tools/smithy-gen/main.ei" -o "$gen" > "$here/target/smithy-gen.log" 2>&1 || { cat "$here/target/smithy-gen.log"; exit 1; }
 
-pin() { sed -n "s/^pub const $1: str = \"\\(.*\\)\"\$/\\1/p" "$src/tools/smithy-gen/aws.ei"; }
+pin() { sed -n "s/^const $1: str = \"\\(.*\\)\"\$/\\1/p" "$src/tools/smithy-gen/aws.ei"; }
 models=${1:-${API_MODELS_AWS:-}}
 if [ -z "$models" ]; then
   models=$here/target/api-models-aws

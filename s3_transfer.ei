@@ -10,17 +10,17 @@ import smithy.client
 import aws.s3
 
 /// The default part size (8 MiB). S3 needs at least 5 MiB for every part but the last.
-pub const PART_SIZE: usize = 8388608
+const PART_SIZE: usize = 8388608
 
 /// The smallest part S3 accepts.
-pub const MIN_PART_SIZE: usize = 5242880
+const MIN_PART_SIZE: usize = 5242880
 
 /// S3's limit on the parts of one upload.
-pub const MAX_PARTS: i64 = 10000
+const MAX_PARTS: i64 = 10000
 
 /// Puts `body` at `bucket`/`key`: one `PutObject` up to `part_size` bytes, else a multipart
 /// upload. The result is the object's ETag (empty if S3 sent none).
-pub fn upload(c: s3.Client, bucket: String, key: String, body: List[u8], part_size: usize) -> Result[String, client.Error] uses net, io, clock, threads, fs {
+fn upload(c: s3.Client, bucket: String, key: String, body: List[u8], part_size: usize) -> Result[String, client.Error] uses net, io, clock, threads, fs {
     let size = body.len() as i64
     let part = part_of(size, part_size)?
     if size <= part {
@@ -46,7 +46,7 @@ pub fn upload(c: s3.Client, bucket: String, key: String, body: List[u8], part_si
 }
 
 /// `upload` of the file at `path`, read a part at a time.
-pub fn upload_file(c: s3.Client, bucket: String, key: String, path: List[u8], part_size: usize) -> Result[String, client.Error] uses net, io, clock, threads, fs {
+fn upload_file(c: s3.Client, bucket: String, key: String, path: List[u8], part_size: usize) -> Result[String, client.Error] uses net, io, clock, threads, fs {
     let size = match fs.stat(path) {
         Ok(s) => s.size
         Err(m) => return Err(client.Invalid(m.message))
@@ -88,7 +88,7 @@ pub fn upload_file(c: s3.Client, bucket: String, key: String, path: List[u8], pa
 
 /// The object at `bucket`/`key`, read in ranges of `part_size` bytes. Every range must be of
 /// the same version (`If-Match`), so an object replaced meanwhile is an error.
-pub fn download(c: s3.Client, bucket: String, key: String, part_size: usize) -> Result[List[u8], client.Error] uses net, io, clock, threads, fs {
+fn download(c: s3.Client, bucket: String, key: String, part_size: usize) -> Result[List[u8], client.Error] uses net, io, clock, threads, fs {
     let (size, etag) = head(c, bucket.copy(), key.copy())?
     let part = step(part_size)?
     let mut out: List[u8] = List.new()
@@ -104,7 +104,7 @@ pub fn download(c: s3.Client, bucket: String, key: String, part_size: usize) -> 
 /// `download` into the file at `path` (replaced), a part at a time; the result is the size.
 /// The parts go to `<path>.part`, renamed over `path` once all have arrived and removed if the
 /// download fails.
-pub fn download_file(c: s3.Client, bucket: String, key: String, path: List[u8], part_size: usize) -> Result[i64, client.Error] uses net, io, clock, threads, fs {
+fn download_file(c: s3.Client, bucket: String, key: String, path: List[u8], part_size: usize) -> Result[i64, client.Error] uses net, io, clock, threads, fs {
     let (size, etag) = head(c, bucket.copy(), key.copy())?
     let part = step(part_size)?
     let mut tmp = path.copy()
@@ -124,7 +124,7 @@ pub fn download_file(c: s3.Client, bucket: String, key: String, path: List[u8], 
 }
 
 /// `download_file`'s parts into `tmp`, then `tmp` renamed over `path`.
-fn fill(c: s3.Client, bucket: String, key: String, etag: Option[String], tmp: List[u8], path: List[u8], part: i64, size: i64) -> Result[bool, client.Error] uses net, io, clock, threads, fs {
+private fn fill(c: s3.Client, bucket: String, key: String, etag: Option[String], tmp: List[u8], path: List[u8], part: i64, size: i64) -> Result[bool, client.Error] uses net, io, clock, threads, fs {
     let mut at: i64 = 0
     while at < size {
         let got = range(c, bucket.copy(), key.copy(), etag.copy(), at, part, size)?
@@ -142,25 +142,25 @@ fn fill(c: s3.Client, bucket: String, key: String, etag: Option[String], tmp: Li
 
 /// The part size for an object of `size` bytes: `part_size`, raised so that there are no more
 /// than `MAX_PARTS`.
-fn part_of(size: i64, part_size: usize) -> Result[i64, client.Error] {
+private fn part_of(size: i64, part_size: usize) -> Result[i64, client.Error] {
     if part_size < MIN_PART_SIZE { return Err(client.Invalid(String.from("part_size is under S3's 5 MiB minimum"))) }
     let least = (size + MAX_PARTS - 1) / MAX_PARTS
     Ok(if least > part_size as i64 { least } else { part_size as i64 })
 }
 
-fn step(part_size: usize) -> Result[i64, client.Error] {
+private fn step(part_size: usize) -> Result[i64, client.Error] {
     if part_size == 0 { return Err(client.Invalid(String.from("part_size is 0"))) }
     Ok(part_size as i64)
 }
 
-fn tag(e: Option[String]) -> String {
+private fn tag(e: Option[String]) -> String {
     match e {
         Some(x) => x.copy()
         None => String.from("")
     }
 }
 
-fn start(c: s3.Client, bucket: String, key: String) -> Result[String, client.Error] uses net, io, clock, threads, fs {
+private fn start(c: s3.Client, bucket: String, key: String) -> Result[String, client.Error] uses net, io, clock, threads, fs {
     let out = s3.create_multipart_upload(c, s3.new_create_multipart_upload_request(bucket.copy(), key.copy()))?
     match out.upload_id {
         Some(id) => Ok(id.copy())
@@ -168,7 +168,7 @@ fn start(c: s3.Client, bucket: String, key: String) -> Result[String, client.Err
     }
 }
 
-fn send(c: s3.Client, bucket: String, key: String, id: String, number: i32, data: List[u8]) -> Result[s3.CompletedPart, client.Error] uses net, io, clock, threads, fs {
+private fn send(c: s3.Client, bucket: String, key: String, id: String, number: i32, data: List[u8]) -> Result[s3.CompletedPart, client.Error] uses net, io, clock, threads, fs {
     let mut req = s3.new_upload_part_request(bucket.copy(), key.copy(), number, id)
     req.body = Some(data)
     let out = s3.upload_part(c, req)?
@@ -178,7 +178,7 @@ fn send(c: s3.Client, bucket: String, key: String, id: String, number: i32, data
     Ok(p)
 }
 
-fn finish(c: s3.Client, bucket: String, key: String, id: String, parts: List[s3.CompletedPart]) -> Result[String, client.Error] uses net, io, clock, threads, fs {
+private fn finish(c: s3.Client, bucket: String, key: String, id: String, parts: List[s3.CompletedPart]) -> Result[String, client.Error] uses net, io, clock, threads, fs {
     let mut req = s3.new_complete_multipart_upload_request(bucket.copy(), key.copy(), id.copy())
     let mut done = s3.new_completed_multipart_upload()
     done.parts = Some(parts)
@@ -193,11 +193,11 @@ fn finish(c: s3.Client, bucket: String, key: String, id: String, parts: List[s3.
 }
 
 /// Best effort: the error that led here is the one reported.
-fn abort(c: s3.Client, bucket: String, key: String, id: String) uses net, io, clock, threads, fs {
+private fn abort(c: s3.Client, bucket: String, key: String, id: String) uses net, io, clock, threads, fs {
     let _unused = s3.abort_multipart_upload(c, s3.new_abort_multipart_upload_request(bucket.copy(), key.copy(), id))
 }
 
-fn head(c: s3.Client, bucket: String, key: String) -> Result[(i64, Option[String]), client.Error] uses net, io, clock, threads, fs {
+private fn head(c: s3.Client, bucket: String, key: String) -> Result[(i64, Option[String]), client.Error] uses net, io, clock, threads, fs {
     let h = s3.head_object(c, s3.new_head_object_request(bucket.copy(), key.copy()))?
     match h.content_length {
         Some(n) => Ok((n, h.e_tag.copy()))
@@ -205,7 +205,7 @@ fn head(c: s3.Client, bucket: String, key: String) -> Result[(i64, Option[String
     }
 }
 
-fn range(c: s3.Client, bucket: String, key: String, etag: Option[String], at: i64, part: i64, size: i64) -> Result[List[u8], client.Error] uses net, io, clock, threads, fs {
+private fn range(c: s3.Client, bucket: String, key: String, etag: Option[String], at: i64, part: i64, size: i64) -> Result[List[u8], client.Error] uses net, io, clock, threads, fs {
     let last = if at + part < size { at + part - 1 } else { size - 1 }
     let mut req = s3.new_get_object_request(bucket.copy(), key.copy())
     req.range = Some("bytes={at}-{last}")

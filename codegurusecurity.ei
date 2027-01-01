@@ -15,336 +15,336 @@ import aws.client as runtime
 import aws.partitions
 
 /// A CodeGuru Security client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("CodeGuru Security"), String.from("codeguru-security"), client.RestJson1, String.from("2018-05-10"), rules, String.from("AwsCodeGuruSecurity"), false)))
 }
 
 /// An object that contains information about a finding and the scan that generated it.
-pub type FindingIdentifier = { scan_name: String, finding_id: String }
+type FindingIdentifier = { scan_name: String, finding_id: String }
 
-pub type BatchGetFindingsRequest = { finding_identifiers: List[FindingIdentifier] }
+type BatchGetFindingsRequest = { finding_identifiers: List[FindingIdentifier] }
 
 /// Information about a resource that contains a finding.
-pub type Resource = { id: Option[String], sub_resource_id: Option[String] }
+type Resource = { id: Option[String], sub_resource_id: Option[String] }
 
 /// The line of code where a finding was detected.
-pub type CodeLine = { number: Option[i32], content: Option[String] }
+type CodeLine = { number: Option[i32], content: Option[String] }
 
 /// Information about the location of security vulnerabilities that Amazon CodeGuru Security detected in your code.
-pub type FilePath = { name: Option[String], path: Option[String], start_line: Option[i32], end_line: Option[i32], code_snippet: Option[List[CodeLine]] }
+type FilePath = { name: Option[String], path: Option[String], start_line: Option[i32], end_line: Option[i32], code_snippet: Option[List[CodeLine]] }
 
 /// Information about a security vulnerability that Amazon CodeGuru Security detected.
-pub type Vulnerability = { reference_urls: Option[List[String]], related_vulnerabilities: Option[List[String]], id: Option[String], file_path: Option[FilePath], item_count: Option[i32] }
+type Vulnerability = { reference_urls: Option[List[String]], related_vulnerabilities: Option[List[String]], id: Option[String], file_path: Option[FilePath], item_count: Option[i32] }
 
 /// Information about the recommended course of action to remediate a finding.
-pub type Recommendation = { text: Option[String], url: Option[String] }
+type Recommendation = { text: Option[String], url: Option[String] }
 
 /// Information about the suggested code fix to remediate a finding.
-pub type SuggestedFix = { description: Option[String], code: Option[String] }
+type SuggestedFix = { description: Option[String], code: Option[String] }
 
 /// Information about how to remediate a finding.
-pub type Remediation = { recommendation: Option[Recommendation], suggested_fixes: Option[List[SuggestedFix]] }
+type Remediation = { recommendation: Option[Recommendation], suggested_fixes: Option[List[SuggestedFix]] }
 
 /// Information about a finding that was detected in your code.
-pub type Finding = { created_at: Option[time.Timestamp], description: Option[String], generator_id: Option[String], id: Option[String], updated_at: Option[time.Timestamp], type_: Option[String], status: Option[String], resource: Option[Resource], vulnerability: Option[Vulnerability], severity: Option[String], remediation: Option[Remediation], title: Option[String], detector_tags: Option[List[String]], detector_id: Option[String], detector_name: Option[String], rule_id: Option[String] }
+type Finding = { created_at: Option[time.Timestamp], description: Option[String], generator_id: Option[String], id: Option[String], updated_at: Option[time.Timestamp], type_: Option[String], status: Option[String], resource: Option[Resource], vulnerability: Option[Vulnerability], severity: Option[String], remediation: Option[Remediation], title: Option[String], detector_tags: Option[List[String]], detector_id: Option[String], detector_name: Option[String], rule_id: Option[String] }
 
 /// Contains information about the error that caused a finding to fail to be retrieved.
-pub type BatchGetFindingsError = { scan_name: String, finding_id: String, error_code: String, message: String }
+type BatchGetFindingsError = { scan_name: String, finding_id: String, error_code: String, message: String }
 
-pub type BatchGetFindingsResponse = { findings: List[Finding], failed_findings: List[BatchGetFindingsError] }
+type BatchGetFindingsResponse = { findings: List[Finding], failed_findings: List[BatchGetFindingsError] }
 
 /// The identifier for a resource object that contains resources to scan.
-pub type ResourceId = | ResourceId_codeArtifactId(v: String) | ResourceId_Unknown(name: String)
+type ResourceId = | ResourceId_codeArtifactId(v: String) | ResourceId_Unknown(name: String)
 
-pub type CreateScanRequest = { client_token: Option[String], resource_id: ResourceId, scan_name: String, scan_type: Option[String], analysis_type: Option[String], tags: Option[Map[String, String]] }
+type CreateScanRequest = { client_token: Option[String], resource_id: ResourceId, scan_name: String, scan_type: Option[String], analysis_type: Option[String], tags: Option[Map[String, String]] }
 
-pub type CreateScanResponse = { scan_name: String, run_id: String, resource_id: ResourceId, scan_state: String, scan_name_arn: Option[String] }
+type CreateScanResponse = { scan_name: String, run_id: String, resource_id: ResourceId, scan_state: String, scan_name_arn: Option[String] }
 
-pub type CreateUploadUrlRequest = { scan_name: String }
+type CreateUploadUrlRequest = { scan_name: String }
 
-pub type CreateUploadUrlResponse = { s3_url: String, request_headers: Map[String, String], code_artifact_id: String }
+type CreateUploadUrlResponse = { s3_url: String, request_headers: Map[String, String], code_artifact_id: String }
 
-pub type GetAccountConfigurationRequest = { unused_: bool }
+type GetAccountConfigurationRequest = { unused_: bool }
 
 /// Information about the encryption configuration for an account.
-pub type EncryptionConfig = { kms_key_arn: Option[String] }
+type EncryptionConfig = { kms_key_arn: Option[String] }
 
-pub type GetAccountConfigurationResponse = { encryption_config: EncryptionConfig }
+type GetAccountConfigurationResponse = { encryption_config: EncryptionConfig }
 
-pub type GetFindingsRequest = { scan_name: String, next_token: Option[String], max_results: Option[i32], status: Option[String] }
+type GetFindingsRequest = { scan_name: String, next_token: Option[String], max_results: Option[i32], status: Option[String] }
 
-pub type GetFindingsResponse = { findings: Option[List[Finding]], next_token: Option[String] }
+type GetFindingsResponse = { findings: Option[List[Finding]], next_token: Option[String] }
 
-pub type GetMetricsSummaryRequest = { date: time.Timestamp }
+type GetMetricsSummaryRequest = { date: time.Timestamp }
 
 /// A numeric value corresponding to the severity of a finding, such as the number of open findings or the average time it takes to close findings of a given severity.
-pub type FindingMetricsValuePerSeverity = { info: Option[f64], low: Option[f64], medium: Option[f64], high: Option[f64], critical: Option[f64] }
+type FindingMetricsValuePerSeverity = { info: Option[f64], low: Option[f64], medium: Option[f64], high: Option[f64], critical: Option[f64] }
 
 /// Information about a finding category with open findings.
-pub type CategoryWithFindingNum = { category_name: Option[String], finding_number: Option[i32] }
+type CategoryWithFindingNum = { category_name: Option[String], finding_number: Option[i32] }
 
 /// Information about the number of findings generated by a scan.
-pub type ScanNameWithFindingNum = { scan_name: Option[String], finding_number: Option[i32] }
+type ScanNameWithFindingNum = { scan_name: Option[String], finding_number: Option[i32] }
 
 /// A summary of metrics for an account as of a specified date.
-pub type MetricsSummary = { date: Option[time.Timestamp], open_findings: Option[FindingMetricsValuePerSeverity], categories_with_most_findings: Option[List[CategoryWithFindingNum]], scans_with_most_open_findings: Option[List[ScanNameWithFindingNum]], scans_with_most_open_critical_findings: Option[List[ScanNameWithFindingNum]] }
+type MetricsSummary = { date: Option[time.Timestamp], open_findings: Option[FindingMetricsValuePerSeverity], categories_with_most_findings: Option[List[CategoryWithFindingNum]], scans_with_most_open_findings: Option[List[ScanNameWithFindingNum]], scans_with_most_open_critical_findings: Option[List[ScanNameWithFindingNum]] }
 
-pub type GetMetricsSummaryResponse = { metrics_summary: Option[MetricsSummary] }
+type GetMetricsSummaryResponse = { metrics_summary: Option[MetricsSummary] }
 
-pub type GetScanRequest = { scan_name: String, run_id: Option[String] }
+type GetScanRequest = { scan_name: String, run_id: Option[String] }
 
-pub type GetScanResponse = { scan_name: String, run_id: String, scan_state: String, created_at: time.Timestamp, analysis_type: String, updated_at: Option[time.Timestamp], number_of_revisions: Option[i64], scan_name_arn: Option[String], error_message: Option[String] }
+type GetScanResponse = { scan_name: String, run_id: String, scan_state: String, created_at: time.Timestamp, analysis_type: String, updated_at: Option[time.Timestamp], number_of_revisions: Option[i64], scan_name_arn: Option[String], error_message: Option[String] }
 
-pub type ListFindingsMetricsRequest = { next_token: Option[String], max_results: Option[i32], start_date: time.Timestamp, end_date: time.Timestamp }
+type ListFindingsMetricsRequest = { next_token: Option[String], max_results: Option[i32], start_date: time.Timestamp, end_date: time.Timestamp }
 
 /// A summary of findings metrics for an account on a specified date.
-pub type AccountFindingsMetric = { date: Option[time.Timestamp], new_findings: Option[FindingMetricsValuePerSeverity], closed_findings: Option[FindingMetricsValuePerSeverity], open_findings: Option[FindingMetricsValuePerSeverity], mean_time_to_close: Option[FindingMetricsValuePerSeverity] }
+type AccountFindingsMetric = { date: Option[time.Timestamp], new_findings: Option[FindingMetricsValuePerSeverity], closed_findings: Option[FindingMetricsValuePerSeverity], open_findings: Option[FindingMetricsValuePerSeverity], mean_time_to_close: Option[FindingMetricsValuePerSeverity] }
 
-pub type ListFindingsMetricsResponse = { findings_metrics: Option[List[AccountFindingsMetric]], next_token: Option[String] }
+type ListFindingsMetricsResponse = { findings_metrics: Option[List[AccountFindingsMetric]], next_token: Option[String] }
 
-pub type ListScansRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListScansRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Information about a scan.
-pub type ScanSummary = { scan_state: String, created_at: time.Timestamp, updated_at: Option[time.Timestamp], scan_name: String, run_id: String, scan_name_arn: Option[String] }
+type ScanSummary = { scan_state: String, created_at: time.Timestamp, updated_at: Option[time.Timestamp], scan_name: String, run_id: String, scan_name_arn: Option[String] }
 
-pub type ListScansResponse = { summaries: Option[List[ScanSummary]], next_token: Option[String] }
+type ListScansResponse = { summaries: Option[List[ScanSummary]], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
-pub type UpdateAccountConfigurationRequest = { encryption_config: EncryptionConfig }
+type UpdateAccountConfigurationRequest = { encryption_config: EncryptionConfig }
 
-pub type UpdateAccountConfigurationResponse = { encryption_config: EncryptionConfig }
+type UpdateAccountConfigurationResponse = { encryption_config: EncryptionConfig }
 
 /// A FindingIdentifier with its required members, the others unset.
-pub fn new_finding_identifier(scan_name: String, finding_id: String) -> FindingIdentifier { FindingIdentifier(scan_name, finding_id) }
+fn new_finding_identifier(scan_name: String, finding_id: String) -> FindingIdentifier { FindingIdentifier(scan_name, finding_id) }
 
-fn zero_FindingIdentifier() -> FindingIdentifier { FindingIdentifier(String.from(""), String.from("")) }
+private fn zero_FindingIdentifier() -> FindingIdentifier { FindingIdentifier(String.from(""), String.from("")) }
 
 /// A BatchGetFindingsRequest with its required members, the others unset.
-pub fn new_batch_get_findings_request() -> BatchGetFindingsRequest { BatchGetFindingsRequest(List.new()) }
+fn new_batch_get_findings_request() -> BatchGetFindingsRequest { BatchGetFindingsRequest(List.new()) }
 
-fn zero_BatchGetFindingsRequest() -> BatchGetFindingsRequest { BatchGetFindingsRequest(List.new()) }
+private fn zero_BatchGetFindingsRequest() -> BatchGetFindingsRequest { BatchGetFindingsRequest(List.new()) }
 
 /// A Resource with its required members, the others unset.
-pub fn new_resource() -> Resource { Resource(None, None) }
+fn new_resource() -> Resource { Resource(None, None) }
 
-fn zero_Resource() -> Resource { Resource(None, None) }
+private fn zero_Resource() -> Resource { Resource(None, None) }
 
 /// A CodeLine with its required members, the others unset.
-pub fn new_code_line() -> CodeLine { CodeLine(None, None) }
+fn new_code_line() -> CodeLine { CodeLine(None, None) }
 
-fn zero_CodeLine() -> CodeLine { CodeLine(None, None) }
+private fn zero_CodeLine() -> CodeLine { CodeLine(None, None) }
 
 /// A FilePath with its required members, the others unset.
-pub fn new_file_path() -> FilePath { FilePath(None, None, None, None, None) }
+fn new_file_path() -> FilePath { FilePath(None, None, None, None, None) }
 
-fn zero_FilePath() -> FilePath { FilePath(None, None, None, None, None) }
+private fn zero_FilePath() -> FilePath { FilePath(None, None, None, None, None) }
 
 /// A Vulnerability with its required members, the others unset.
-pub fn new_vulnerability() -> Vulnerability { Vulnerability(None, None, None, None, None) }
+fn new_vulnerability() -> Vulnerability { Vulnerability(None, None, None, None, None) }
 
-fn zero_Vulnerability() -> Vulnerability { Vulnerability(None, None, None, None, None) }
+private fn zero_Vulnerability() -> Vulnerability { Vulnerability(None, None, None, None, None) }
 
 /// A Recommendation with its required members, the others unset.
-pub fn new_recommendation() -> Recommendation { Recommendation(None, None) }
+fn new_recommendation() -> Recommendation { Recommendation(None, None) }
 
-fn zero_Recommendation() -> Recommendation { Recommendation(None, None) }
+private fn zero_Recommendation() -> Recommendation { Recommendation(None, None) }
 
 /// A SuggestedFix with its required members, the others unset.
-pub fn new_suggested_fix() -> SuggestedFix { SuggestedFix(None, None) }
+fn new_suggested_fix() -> SuggestedFix { SuggestedFix(None, None) }
 
-fn zero_SuggestedFix() -> SuggestedFix { SuggestedFix(None, None) }
+private fn zero_SuggestedFix() -> SuggestedFix { SuggestedFix(None, None) }
 
 /// A Remediation with its required members, the others unset.
-pub fn new_remediation() -> Remediation { Remediation(None, None) }
+fn new_remediation() -> Remediation { Remediation(None, None) }
 
-fn zero_Remediation() -> Remediation { Remediation(None, None) }
+private fn zero_Remediation() -> Remediation { Remediation(None, None) }
 
 /// A Finding with its required members, the others unset.
-pub fn new_finding() -> Finding { Finding(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_finding() -> Finding { Finding(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Finding() -> Finding { Finding(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Finding() -> Finding { Finding(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A BatchGetFindingsError with its required members, the others unset.
-pub fn new_batch_get_findings_error(scan_name: String, finding_id: String, error_code: String, message: String) -> BatchGetFindingsError { BatchGetFindingsError(scan_name, finding_id, error_code, message) }
+fn new_batch_get_findings_error(scan_name: String, finding_id: String, error_code: String, message: String) -> BatchGetFindingsError { BatchGetFindingsError(scan_name, finding_id, error_code, message) }
 
-fn zero_BatchGetFindingsError() -> BatchGetFindingsError { BatchGetFindingsError(String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_BatchGetFindingsError() -> BatchGetFindingsError { BatchGetFindingsError(String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A BatchGetFindingsResponse with its required members, the others unset.
-pub fn new_batch_get_findings_response() -> BatchGetFindingsResponse { BatchGetFindingsResponse(List.new(), List.new()) }
+fn new_batch_get_findings_response() -> BatchGetFindingsResponse { BatchGetFindingsResponse(List.new(), List.new()) }
 
-fn zero_BatchGetFindingsResponse() -> BatchGetFindingsResponse { BatchGetFindingsResponse(List.new(), List.new()) }
+private fn zero_BatchGetFindingsResponse() -> BatchGetFindingsResponse { BatchGetFindingsResponse(List.new(), List.new()) }
 
 /// A CreateScanRequest with its required members, the others unset.
-pub fn new_create_scan_request(resource_id: ResourceId, scan_name: String) -> CreateScanRequest { CreateScanRequest(None, resource_id, scan_name, None, None, None) }
+fn new_create_scan_request(resource_id: ResourceId, scan_name: String) -> CreateScanRequest { CreateScanRequest(None, resource_id, scan_name, None, None, None) }
 
-fn zero_CreateScanRequest() -> CreateScanRequest { CreateScanRequest(None, ResourceId_Unknown(String.from("")), String.from(""), None, None, None) }
+private fn zero_CreateScanRequest() -> CreateScanRequest { CreateScanRequest(None, ResourceId_Unknown(String.from("")), String.from(""), None, None, None) }
 
 /// A CreateScanResponse with its required members, the others unset.
-pub fn new_create_scan_response(scan_name: String, run_id: String, resource_id: ResourceId, scan_state: String) -> CreateScanResponse { CreateScanResponse(scan_name, run_id, resource_id, scan_state, None) }
+fn new_create_scan_response(scan_name: String, run_id: String, resource_id: ResourceId, scan_state: String) -> CreateScanResponse { CreateScanResponse(scan_name, run_id, resource_id, scan_state, None) }
 
-fn zero_CreateScanResponse() -> CreateScanResponse { CreateScanResponse(String.from(""), String.from(""), ResourceId_Unknown(String.from("")), String.from(""), None) }
+private fn zero_CreateScanResponse() -> CreateScanResponse { CreateScanResponse(String.from(""), String.from(""), ResourceId_Unknown(String.from("")), String.from(""), None) }
 
 /// A CreateUploadUrlRequest with its required members, the others unset.
-pub fn new_create_upload_url_request(scan_name: String) -> CreateUploadUrlRequest { CreateUploadUrlRequest(scan_name) }
+fn new_create_upload_url_request(scan_name: String) -> CreateUploadUrlRequest { CreateUploadUrlRequest(scan_name) }
 
-fn zero_CreateUploadUrlRequest() -> CreateUploadUrlRequest { CreateUploadUrlRequest(String.from("")) }
+private fn zero_CreateUploadUrlRequest() -> CreateUploadUrlRequest { CreateUploadUrlRequest(String.from("")) }
 
 /// A CreateUploadUrlResponse with its required members, the others unset.
-pub fn new_create_upload_url_response(s3_url: String, code_artifact_id: String) -> CreateUploadUrlResponse { CreateUploadUrlResponse(s3_url, Map.deterministic(), code_artifact_id) }
+fn new_create_upload_url_response(s3_url: String, code_artifact_id: String) -> CreateUploadUrlResponse { CreateUploadUrlResponse(s3_url, Map.deterministic(), code_artifact_id) }
 
-fn zero_CreateUploadUrlResponse() -> CreateUploadUrlResponse { CreateUploadUrlResponse(String.from(""), Map.deterministic(), String.from("")) }
+private fn zero_CreateUploadUrlResponse() -> CreateUploadUrlResponse { CreateUploadUrlResponse(String.from(""), Map.deterministic(), String.from("")) }
 
 /// A GetAccountConfigurationRequest with its required members, the others unset.
-pub fn new_get_account_configuration_request() -> GetAccountConfigurationRequest { GetAccountConfigurationRequest(false) }
+fn new_get_account_configuration_request() -> GetAccountConfigurationRequest { GetAccountConfigurationRequest(false) }
 
-fn zero_GetAccountConfigurationRequest() -> GetAccountConfigurationRequest { GetAccountConfigurationRequest(false) }
+private fn zero_GetAccountConfigurationRequest() -> GetAccountConfigurationRequest { GetAccountConfigurationRequest(false) }
 
 /// A EncryptionConfig with its required members, the others unset.
-pub fn new_encryption_config() -> EncryptionConfig { EncryptionConfig(None) }
+fn new_encryption_config() -> EncryptionConfig { EncryptionConfig(None) }
 
-fn zero_EncryptionConfig() -> EncryptionConfig { EncryptionConfig(None) }
+private fn zero_EncryptionConfig() -> EncryptionConfig { EncryptionConfig(None) }
 
 /// A GetAccountConfigurationResponse with its required members, the others unset.
-pub fn new_get_account_configuration_response(encryption_config: EncryptionConfig) -> GetAccountConfigurationResponse { GetAccountConfigurationResponse(encryption_config) }
+fn new_get_account_configuration_response(encryption_config: EncryptionConfig) -> GetAccountConfigurationResponse { GetAccountConfigurationResponse(encryption_config) }
 
-fn zero_GetAccountConfigurationResponse() -> GetAccountConfigurationResponse { GetAccountConfigurationResponse(zero_EncryptionConfig()) }
+private fn zero_GetAccountConfigurationResponse() -> GetAccountConfigurationResponse { GetAccountConfigurationResponse(zero_EncryptionConfig()) }
 
 /// A GetFindingsRequest with its required members, the others unset.
-pub fn new_get_findings_request(scan_name: String) -> GetFindingsRequest { GetFindingsRequest(scan_name, None, None, None) }
+fn new_get_findings_request(scan_name: String) -> GetFindingsRequest { GetFindingsRequest(scan_name, None, None, None) }
 
-fn zero_GetFindingsRequest() -> GetFindingsRequest { GetFindingsRequest(String.from(""), None, None, None) }
+private fn zero_GetFindingsRequest() -> GetFindingsRequest { GetFindingsRequest(String.from(""), None, None, None) }
 
 /// A GetFindingsResponse with its required members, the others unset.
-pub fn new_get_findings_response() -> GetFindingsResponse { GetFindingsResponse(None, None) }
+fn new_get_findings_response() -> GetFindingsResponse { GetFindingsResponse(None, None) }
 
-fn zero_GetFindingsResponse() -> GetFindingsResponse { GetFindingsResponse(None, None) }
+private fn zero_GetFindingsResponse() -> GetFindingsResponse { GetFindingsResponse(None, None) }
 
 /// A GetMetricsSummaryRequest with its required members, the others unset.
-pub fn new_get_metrics_summary_request(date: time.Timestamp) -> GetMetricsSummaryRequest { GetMetricsSummaryRequest(date) }
+fn new_get_metrics_summary_request(date: time.Timestamp) -> GetMetricsSummaryRequest { GetMetricsSummaryRequest(date) }
 
-fn zero_GetMetricsSummaryRequest() -> GetMetricsSummaryRequest { GetMetricsSummaryRequest(time.unix(0)) }
+private fn zero_GetMetricsSummaryRequest() -> GetMetricsSummaryRequest { GetMetricsSummaryRequest(time.unix(0)) }
 
 /// A FindingMetricsValuePerSeverity with its required members, the others unset.
-pub fn new_finding_metrics_value_per_severity() -> FindingMetricsValuePerSeverity { FindingMetricsValuePerSeverity(None, None, None, None, None) }
+fn new_finding_metrics_value_per_severity() -> FindingMetricsValuePerSeverity { FindingMetricsValuePerSeverity(None, None, None, None, None) }
 
-fn zero_FindingMetricsValuePerSeverity() -> FindingMetricsValuePerSeverity { FindingMetricsValuePerSeverity(None, None, None, None, None) }
+private fn zero_FindingMetricsValuePerSeverity() -> FindingMetricsValuePerSeverity { FindingMetricsValuePerSeverity(None, None, None, None, None) }
 
 /// A CategoryWithFindingNum with its required members, the others unset.
-pub fn new_category_with_finding_num() -> CategoryWithFindingNum { CategoryWithFindingNum(None, None) }
+fn new_category_with_finding_num() -> CategoryWithFindingNum { CategoryWithFindingNum(None, None) }
 
-fn zero_CategoryWithFindingNum() -> CategoryWithFindingNum { CategoryWithFindingNum(None, None) }
+private fn zero_CategoryWithFindingNum() -> CategoryWithFindingNum { CategoryWithFindingNum(None, None) }
 
 /// A ScanNameWithFindingNum with its required members, the others unset.
-pub fn new_scan_name_with_finding_num() -> ScanNameWithFindingNum { ScanNameWithFindingNum(None, None) }
+fn new_scan_name_with_finding_num() -> ScanNameWithFindingNum { ScanNameWithFindingNum(None, None) }
 
-fn zero_ScanNameWithFindingNum() -> ScanNameWithFindingNum { ScanNameWithFindingNum(None, None) }
+private fn zero_ScanNameWithFindingNum() -> ScanNameWithFindingNum { ScanNameWithFindingNum(None, None) }
 
 /// A MetricsSummary with its required members, the others unset.
-pub fn new_metrics_summary() -> MetricsSummary { MetricsSummary(None, None, None, None, None) }
+fn new_metrics_summary() -> MetricsSummary { MetricsSummary(None, None, None, None, None) }
 
-fn zero_MetricsSummary() -> MetricsSummary { MetricsSummary(None, None, None, None, None) }
+private fn zero_MetricsSummary() -> MetricsSummary { MetricsSummary(None, None, None, None, None) }
 
 /// A GetMetricsSummaryResponse with its required members, the others unset.
-pub fn new_get_metrics_summary_response() -> GetMetricsSummaryResponse { GetMetricsSummaryResponse(None) }
+fn new_get_metrics_summary_response() -> GetMetricsSummaryResponse { GetMetricsSummaryResponse(None) }
 
-fn zero_GetMetricsSummaryResponse() -> GetMetricsSummaryResponse { GetMetricsSummaryResponse(None) }
+private fn zero_GetMetricsSummaryResponse() -> GetMetricsSummaryResponse { GetMetricsSummaryResponse(None) }
 
 /// A GetScanRequest with its required members, the others unset.
-pub fn new_get_scan_request(scan_name: String) -> GetScanRequest { GetScanRequest(scan_name, None) }
+fn new_get_scan_request(scan_name: String) -> GetScanRequest { GetScanRequest(scan_name, None) }
 
-fn zero_GetScanRequest() -> GetScanRequest { GetScanRequest(String.from(""), None) }
+private fn zero_GetScanRequest() -> GetScanRequest { GetScanRequest(String.from(""), None) }
 
 /// A GetScanResponse with its required members, the others unset.
-pub fn new_get_scan_response(scan_name: String, run_id: String, scan_state: String, created_at: time.Timestamp, analysis_type: String) -> GetScanResponse { GetScanResponse(scan_name, run_id, scan_state, created_at, analysis_type, None, None, None, None) }
+fn new_get_scan_response(scan_name: String, run_id: String, scan_state: String, created_at: time.Timestamp, analysis_type: String) -> GetScanResponse { GetScanResponse(scan_name, run_id, scan_state, created_at, analysis_type, None, None, None, None) }
 
-fn zero_GetScanResponse() -> GetScanResponse { GetScanResponse(String.from(""), String.from(""), String.from(""), time.unix(0), String.from(""), None, None, None, None) }
+private fn zero_GetScanResponse() -> GetScanResponse { GetScanResponse(String.from(""), String.from(""), String.from(""), time.unix(0), String.from(""), None, None, None, None) }
 
 /// A ListFindingsMetricsRequest with its required members, the others unset.
-pub fn new_list_findings_metrics_request(start_date: time.Timestamp, end_date: time.Timestamp) -> ListFindingsMetricsRequest { ListFindingsMetricsRequest(None, None, start_date, end_date) }
+fn new_list_findings_metrics_request(start_date: time.Timestamp, end_date: time.Timestamp) -> ListFindingsMetricsRequest { ListFindingsMetricsRequest(None, None, start_date, end_date) }
 
-fn zero_ListFindingsMetricsRequest() -> ListFindingsMetricsRequest { ListFindingsMetricsRequest(None, None, time.unix(0), time.unix(0)) }
+private fn zero_ListFindingsMetricsRequest() -> ListFindingsMetricsRequest { ListFindingsMetricsRequest(None, None, time.unix(0), time.unix(0)) }
 
 /// A AccountFindingsMetric with its required members, the others unset.
-pub fn new_account_findings_metric() -> AccountFindingsMetric { AccountFindingsMetric(None, None, None, None, None) }
+fn new_account_findings_metric() -> AccountFindingsMetric { AccountFindingsMetric(None, None, None, None, None) }
 
-fn zero_AccountFindingsMetric() -> AccountFindingsMetric { AccountFindingsMetric(None, None, None, None, None) }
+private fn zero_AccountFindingsMetric() -> AccountFindingsMetric { AccountFindingsMetric(None, None, None, None, None) }
 
 /// A ListFindingsMetricsResponse with its required members, the others unset.
-pub fn new_list_findings_metrics_response() -> ListFindingsMetricsResponse { ListFindingsMetricsResponse(None, None) }
+fn new_list_findings_metrics_response() -> ListFindingsMetricsResponse { ListFindingsMetricsResponse(None, None) }
 
-fn zero_ListFindingsMetricsResponse() -> ListFindingsMetricsResponse { ListFindingsMetricsResponse(None, None) }
+private fn zero_ListFindingsMetricsResponse() -> ListFindingsMetricsResponse { ListFindingsMetricsResponse(None, None) }
 
 /// A ListScansRequest with its required members, the others unset.
-pub fn new_list_scans_request() -> ListScansRequest { ListScansRequest(None, None) }
+fn new_list_scans_request() -> ListScansRequest { ListScansRequest(None, None) }
 
-fn zero_ListScansRequest() -> ListScansRequest { ListScansRequest(None, None) }
+private fn zero_ListScansRequest() -> ListScansRequest { ListScansRequest(None, None) }
 
 /// A ScanSummary with its required members, the others unset.
-pub fn new_scan_summary(scan_state: String, created_at: time.Timestamp, scan_name: String, run_id: String) -> ScanSummary { ScanSummary(scan_state, created_at, None, scan_name, run_id, None) }
+fn new_scan_summary(scan_state: String, created_at: time.Timestamp, scan_name: String, run_id: String) -> ScanSummary { ScanSummary(scan_state, created_at, None, scan_name, run_id, None) }
 
-fn zero_ScanSummary() -> ScanSummary { ScanSummary(String.from(""), time.unix(0), None, String.from(""), String.from(""), None) }
+private fn zero_ScanSummary() -> ScanSummary { ScanSummary(String.from(""), time.unix(0), None, String.from(""), String.from(""), None) }
 
 /// A ListScansResponse with its required members, the others unset.
-pub fn new_list_scans_response() -> ListScansResponse { ListScansResponse(None, None) }
+fn new_list_scans_response() -> ListScansResponse { ListScansResponse(None, None) }
 
-fn zero_ListScansResponse() -> ListScansResponse { ListScansResponse(None, None) }
+private fn zero_ListScansResponse() -> ListScansResponse { ListScansResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdateAccountConfigurationRequest with its required members, the others unset.
-pub fn new_update_account_configuration_request(encryption_config: EncryptionConfig) -> UpdateAccountConfigurationRequest { UpdateAccountConfigurationRequest(encryption_config) }
+fn new_update_account_configuration_request(encryption_config: EncryptionConfig) -> UpdateAccountConfigurationRequest { UpdateAccountConfigurationRequest(encryption_config) }
 
-fn zero_UpdateAccountConfigurationRequest() -> UpdateAccountConfigurationRequest { UpdateAccountConfigurationRequest(zero_EncryptionConfig()) }
+private fn zero_UpdateAccountConfigurationRequest() -> UpdateAccountConfigurationRequest { UpdateAccountConfigurationRequest(zero_EncryptionConfig()) }
 
 /// A UpdateAccountConfigurationResponse with its required members, the others unset.
-pub fn new_update_account_configuration_response(encryption_config: EncryptionConfig) -> UpdateAccountConfigurationResponse { UpdateAccountConfigurationResponse(encryption_config) }
+fn new_update_account_configuration_response(encryption_config: EncryptionConfig) -> UpdateAccountConfigurationResponse { UpdateAccountConfigurationResponse(encryption_config) }
 
-fn zero_UpdateAccountConfigurationResponse() -> UpdateAccountConfigurationResponse { UpdateAccountConfigurationResponse(zero_EncryptionConfig()) }
+private fn zero_UpdateAccountConfigurationResponse() -> UpdateAccountConfigurationResponse { UpdateAccountConfigurationResponse(zero_EncryptionConfig()) }
 
-fn js_FindingIdentifier(inout w: json.Writer, v: FindingIdentifier) {
+private fn js_FindingIdentifier(inout w: json.Writer, v: FindingIdentifier) {
     w.begin_object()
     w.key(sys.lit("scanName"))
     w.string(v.scan_name.bytes())
@@ -353,7 +353,7 @@ fn js_FindingIdentifier(inout w: json.Writer, v: FindingIdentifier) {
     w.end_object()
 }
 
-fn js_CFindingIdentifiers(inout w: json.Writer, v: List[FindingIdentifier]) {
+private fn js_CFindingIdentifiers(inout w: json.Writer, v: List[FindingIdentifier]) {
     w.begin_array()
     for x in v {
         js_FindingIdentifier(inout w, x)
@@ -361,21 +361,21 @@ fn js_CFindingIdentifiers(inout w: json.Writer, v: List[FindingIdentifier]) {
     w.end_array()
 }
 
-fn js_BatchGetFindingsRequest(inout w: json.Writer, v: BatchGetFindingsRequest) {
+private fn js_BatchGetFindingsRequest(inout w: json.Writer, v: BatchGetFindingsRequest) {
     w.begin_object()
     w.key(sys.lit("findingIdentifiers"))
     js_CFindingIdentifiers(inout w, v.finding_identifiers)
     w.end_object()
 }
 
-fn jd_Resource(d: json.Doc, id: u32) -> Resource {
+private fn jd_Resource(d: json.Doc, id: u32) -> Resource {
     Resource(
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "subResourceId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CReferenceUrls(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CReferenceUrls(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -384,7 +384,7 @@ fn jd_CReferenceUrls(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CRelatedVulnerabilities(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CRelatedVulnerabilities(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -393,14 +393,14 @@ fn jd_CRelatedVulnerabilities(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CodeLine(d: json.Doc, id: u32) -> CodeLine {
+private fn jd_CodeLine(d: json.Doc, id: u32) -> CodeLine {
     CodeLine(
         match codec.member(d, id, "number") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "content") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CCodeSnippet(d: json.Doc, id: u32) -> List[CodeLine] {
+private fn jd_CCodeSnippet(d: json.Doc, id: u32) -> List[CodeLine] {
     let mut out: List[CodeLine] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -409,7 +409,7 @@ fn jd_CCodeSnippet(d: json.Doc, id: u32) -> List[CodeLine] {
     out
 }
 
-fn jd_FilePath(d: json.Doc, id: u32) -> FilePath {
+private fn jd_FilePath(d: json.Doc, id: u32) -> FilePath {
     FilePath(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "path") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -419,7 +419,7 @@ fn jd_FilePath(d: json.Doc, id: u32) -> FilePath {
     )
 }
 
-fn jd_Vulnerability(d: json.Doc, id: u32) -> Vulnerability {
+private fn jd_Vulnerability(d: json.Doc, id: u32) -> Vulnerability {
     Vulnerability(
         match codec.member(d, id, "referenceUrls") { Some(n) => Some(jd_CReferenceUrls(d, n)), None => None },
         match codec.member(d, id, "relatedVulnerabilities") { Some(n) => Some(jd_CRelatedVulnerabilities(d, n)), None => None },
@@ -429,21 +429,21 @@ fn jd_Vulnerability(d: json.Doc, id: u32) -> Vulnerability {
     )
 }
 
-fn jd_Recommendation(d: json.Doc, id: u32) -> Recommendation {
+private fn jd_Recommendation(d: json.Doc, id: u32) -> Recommendation {
     Recommendation(
         match codec.member(d, id, "text") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "url") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_SuggestedFix(d: json.Doc, id: u32) -> SuggestedFix {
+private fn jd_SuggestedFix(d: json.Doc, id: u32) -> SuggestedFix {
     SuggestedFix(
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "code") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CSuggestedFixes(d: json.Doc, id: u32) -> List[SuggestedFix] {
+private fn jd_CSuggestedFixes(d: json.Doc, id: u32) -> List[SuggestedFix] {
     let mut out: List[SuggestedFix] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -452,14 +452,14 @@ fn jd_CSuggestedFixes(d: json.Doc, id: u32) -> List[SuggestedFix] {
     out
 }
 
-fn jd_Remediation(d: json.Doc, id: u32) -> Remediation {
+private fn jd_Remediation(d: json.Doc, id: u32) -> Remediation {
     Remediation(
         match codec.member(d, id, "recommendation") { Some(n) => Some(jd_Recommendation(d, n)), None => None },
         match codec.member(d, id, "suggestedFixes") { Some(n) => Some(jd_CSuggestedFixes(d, n)), None => None }
     )
 }
 
-fn jd_CDetectorTags(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CDetectorTags(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -468,7 +468,7 @@ fn jd_CDetectorTags(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_Finding(d: json.Doc, id: u32) -> Finding {
+private fn jd_Finding(d: json.Doc, id: u32) -> Finding {
     Finding(
         match codec.member(d, id, "createdAt") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -489,7 +489,7 @@ fn jd_Finding(d: json.Doc, id: u32) -> Finding {
     )
 }
 
-fn jd_CFindings(d: json.Doc, id: u32) -> List[Finding] {
+private fn jd_CFindings(d: json.Doc, id: u32) -> List[Finding] {
     let mut out: List[Finding] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -498,7 +498,7 @@ fn jd_CFindings(d: json.Doc, id: u32) -> List[Finding] {
     out
 }
 
-fn jd_BatchGetFindingsError(d: json.Doc, id: u32) -> BatchGetFindingsError {
+private fn jd_BatchGetFindingsError(d: json.Doc, id: u32) -> BatchGetFindingsError {
     BatchGetFindingsError(
         match codec.member(d, id, "scanName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "findingId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -507,7 +507,7 @@ fn jd_BatchGetFindingsError(d: json.Doc, id: u32) -> BatchGetFindingsError {
     )
 }
 
-fn jd_CBatchGetFindingsErrors(d: json.Doc, id: u32) -> List[BatchGetFindingsError] {
+private fn jd_CBatchGetFindingsErrors(d: json.Doc, id: u32) -> List[BatchGetFindingsError] {
     let mut out: List[BatchGetFindingsError] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -516,14 +516,14 @@ fn jd_CBatchGetFindingsErrors(d: json.Doc, id: u32) -> List[BatchGetFindingsErro
     out
 }
 
-fn jd_BatchGetFindingsResponse(d: json.Doc, id: u32) -> BatchGetFindingsResponse {
+private fn jd_BatchGetFindingsResponse(d: json.Doc, id: u32) -> BatchGetFindingsResponse {
     BatchGetFindingsResponse(
         match codec.member(d, id, "findings") { Some(n) => jd_CFindings(d, n), None => List.new() },
         match codec.member(d, id, "failedFindings") { Some(n) => jd_CBatchGetFindingsErrors(d, n), None => List.new() }
     )
 }
 
-fn js_ResourceId(inout w: json.Writer, v: ResourceId) {
+private fn js_ResourceId(inout w: json.Writer, v: ResourceId) {
     w.begin_object()
     match v {
         ResourceId_codeArtifactId(x) => {
@@ -535,7 +535,7 @@ fn js_ResourceId(inout w: json.Writer, v: ResourceId) {
     w.end_object()
 }
 
-fn jd_ResourceId(d: json.Doc, id: u32) -> ResourceId {
+private fn jd_ResourceId(d: json.Doc, id: u32) -> ResourceId {
     match codec.member(d, id, "codeArtifactId") {
         Some(n) => return ResourceId_codeArtifactId(codec.j_string(d, n))
         None => {}
@@ -549,7 +549,7 @@ fn jd_ResourceId(d: json.Doc, id: u32) -> ResourceId {
     ResourceId_Unknown(String.from(""))
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -558,7 +558,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -570,7 +570,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateScanRequest(inout w: json.Writer, v: CreateScanRequest) {
+private fn js_CreateScanRequest(inout w: json.Writer, v: CreateScanRequest) {
     w.begin_object()
     match v.client_token {
         Some(x) => {
@@ -607,7 +607,7 @@ fn js_CreateScanRequest(inout w: json.Writer, v: CreateScanRequest) {
     w.end_object()
 }
 
-fn jd_CreateScanResponse(d: json.Doc, id: u32) -> CreateScanResponse {
+private fn jd_CreateScanResponse(d: json.Doc, id: u32) -> CreateScanResponse {
     CreateScanResponse(
         match codec.member(d, id, "scanName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "runId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -617,14 +617,14 @@ fn jd_CreateScanResponse(d: json.Doc, id: u32) -> CreateScanResponse {
     )
 }
 
-fn js_CreateUploadUrlRequest(inout w: json.Writer, v: CreateUploadUrlRequest) {
+private fn js_CreateUploadUrlRequest(inout w: json.Writer, v: CreateUploadUrlRequest) {
     w.begin_object()
     w.key(sys.lit("scanName"))
     w.string(v.scan_name.bytes())
     w.end_object()
 }
 
-fn jd_CRequestHeaderMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CRequestHeaderMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -636,7 +636,7 @@ fn jd_CRequestHeaderMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_CreateUploadUrlResponse(d: json.Doc, id: u32) -> CreateUploadUrlResponse {
+private fn jd_CreateUploadUrlResponse(d: json.Doc, id: u32) -> CreateUploadUrlResponse {
     CreateUploadUrlResponse(
         match codec.member(d, id, "s3Url") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "requestHeaders") { Some(n) => jd_CRequestHeaderMap(d, n), None => Map.deterministic() },
@@ -644,12 +644,12 @@ fn jd_CreateUploadUrlResponse(d: json.Doc, id: u32) -> CreateUploadUrlResponse {
     )
 }
 
-fn js_GetAccountConfigurationRequest(inout w: json.Writer, v: GetAccountConfigurationRequest) {
+private fn js_GetAccountConfigurationRequest(inout w: json.Writer, v: GetAccountConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_EncryptionConfig(inout w: json.Writer, v: EncryptionConfig) {
+private fn js_EncryptionConfig(inout w: json.Writer, v: EncryptionConfig) {
     w.begin_object()
     match v.kms_key_arn {
         Some(x) => {
@@ -661,36 +661,36 @@ fn js_EncryptionConfig(inout w: json.Writer, v: EncryptionConfig) {
     w.end_object()
 }
 
-fn jd_EncryptionConfig(d: json.Doc, id: u32) -> EncryptionConfig {
+private fn jd_EncryptionConfig(d: json.Doc, id: u32) -> EncryptionConfig {
     EncryptionConfig(
         match codec.member(d, id, "kmsKeyArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_GetAccountConfigurationResponse(d: json.Doc, id: u32) -> GetAccountConfigurationResponse {
+private fn jd_GetAccountConfigurationResponse(d: json.Doc, id: u32) -> GetAccountConfigurationResponse {
     GetAccountConfigurationResponse(
         match codec.member(d, id, "encryptionConfig") { Some(n) => jd_EncryptionConfig(d, n), None => zero_EncryptionConfig() }
     )
 }
 
-fn js_GetFindingsRequest(inout w: json.Writer, v: GetFindingsRequest) {
+private fn js_GetFindingsRequest(inout w: json.Writer, v: GetFindingsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetFindingsResponse(d: json.Doc, id: u32) -> GetFindingsResponse {
+private fn jd_GetFindingsResponse(d: json.Doc, id: u32) -> GetFindingsResponse {
     GetFindingsResponse(
         match codec.member(d, id, "findings") { Some(n) => Some(jd_CFindings(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetMetricsSummaryRequest(inout w: json.Writer, v: GetMetricsSummaryRequest) {
+private fn js_GetMetricsSummaryRequest(inout w: json.Writer, v: GetMetricsSummaryRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_FindingMetricsValuePerSeverity(d: json.Doc, id: u32) -> FindingMetricsValuePerSeverity {
+private fn jd_FindingMetricsValuePerSeverity(d: json.Doc, id: u32) -> FindingMetricsValuePerSeverity {
     FindingMetricsValuePerSeverity(
         match codec.member(d, id, "info") { Some(n) => Some(codec.j_f64(d, n)), None => None },
         match codec.member(d, id, "low") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -700,14 +700,14 @@ fn jd_FindingMetricsValuePerSeverity(d: json.Doc, id: u32) -> FindingMetricsValu
     )
 }
 
-fn jd_CategoryWithFindingNum(d: json.Doc, id: u32) -> CategoryWithFindingNum {
+private fn jd_CategoryWithFindingNum(d: json.Doc, id: u32) -> CategoryWithFindingNum {
     CategoryWithFindingNum(
         match codec.member(d, id, "categoryName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "findingNumber") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_CCategoriesWithMostFindings(d: json.Doc, id: u32) -> List[CategoryWithFindingNum] {
+private fn jd_CCategoriesWithMostFindings(d: json.Doc, id: u32) -> List[CategoryWithFindingNum] {
     let mut out: List[CategoryWithFindingNum] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -716,14 +716,14 @@ fn jd_CCategoriesWithMostFindings(d: json.Doc, id: u32) -> List[CategoryWithFind
     out
 }
 
-fn jd_ScanNameWithFindingNum(d: json.Doc, id: u32) -> ScanNameWithFindingNum {
+private fn jd_ScanNameWithFindingNum(d: json.Doc, id: u32) -> ScanNameWithFindingNum {
     ScanNameWithFindingNum(
         match codec.member(d, id, "scanName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "findingNumber") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn jd_CScansWithMostOpenFindings(d: json.Doc, id: u32) -> List[ScanNameWithFindingNum] {
+private fn jd_CScansWithMostOpenFindings(d: json.Doc, id: u32) -> List[ScanNameWithFindingNum] {
     let mut out: List[ScanNameWithFindingNum] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -732,7 +732,7 @@ fn jd_CScansWithMostOpenFindings(d: json.Doc, id: u32) -> List[ScanNameWithFindi
     out
 }
 
-fn jd_CScansWithMostOpenCriticalFindings(d: json.Doc, id: u32) -> List[ScanNameWithFindingNum] {
+private fn jd_CScansWithMostOpenCriticalFindings(d: json.Doc, id: u32) -> List[ScanNameWithFindingNum] {
     let mut out: List[ScanNameWithFindingNum] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -741,7 +741,7 @@ fn jd_CScansWithMostOpenCriticalFindings(d: json.Doc, id: u32) -> List[ScanNameW
     out
 }
 
-fn jd_MetricsSummary(d: json.Doc, id: u32) -> MetricsSummary {
+private fn jd_MetricsSummary(d: json.Doc, id: u32) -> MetricsSummary {
     MetricsSummary(
         match codec.member(d, id, "date") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "openFindings") { Some(n) => Some(jd_FindingMetricsValuePerSeverity(d, n)), None => None },
@@ -751,18 +751,18 @@ fn jd_MetricsSummary(d: json.Doc, id: u32) -> MetricsSummary {
     )
 }
 
-fn jd_GetMetricsSummaryResponse(d: json.Doc, id: u32) -> GetMetricsSummaryResponse {
+private fn jd_GetMetricsSummaryResponse(d: json.Doc, id: u32) -> GetMetricsSummaryResponse {
     GetMetricsSummaryResponse(
         match codec.member(d, id, "metricsSummary") { Some(n) => Some(jd_MetricsSummary(d, n)), None => None }
     )
 }
 
-fn js_GetScanRequest(inout w: json.Writer, v: GetScanRequest) {
+private fn js_GetScanRequest(inout w: json.Writer, v: GetScanRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetScanResponse(d: json.Doc, id: u32) -> GetScanResponse {
+private fn jd_GetScanResponse(d: json.Doc, id: u32) -> GetScanResponse {
     GetScanResponse(
         match codec.member(d, id, "scanName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "runId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -776,12 +776,12 @@ fn jd_GetScanResponse(d: json.Doc, id: u32) -> GetScanResponse {
     )
 }
 
-fn js_ListFindingsMetricsRequest(inout w: json.Writer, v: ListFindingsMetricsRequest) {
+private fn js_ListFindingsMetricsRequest(inout w: json.Writer, v: ListFindingsMetricsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_AccountFindingsMetric(d: json.Doc, id: u32) -> AccountFindingsMetric {
+private fn jd_AccountFindingsMetric(d: json.Doc, id: u32) -> AccountFindingsMetric {
     AccountFindingsMetric(
         match codec.member(d, id, "date") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "newFindings") { Some(n) => Some(jd_FindingMetricsValuePerSeverity(d, n)), None => None },
@@ -791,7 +791,7 @@ fn jd_AccountFindingsMetric(d: json.Doc, id: u32) -> AccountFindingsMetric {
     )
 }
 
-fn jd_CFindingsMetricList(d: json.Doc, id: u32) -> List[AccountFindingsMetric] {
+private fn jd_CFindingsMetricList(d: json.Doc, id: u32) -> List[AccountFindingsMetric] {
     let mut out: List[AccountFindingsMetric] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -800,19 +800,19 @@ fn jd_CFindingsMetricList(d: json.Doc, id: u32) -> List[AccountFindingsMetric] {
     out
 }
 
-fn jd_ListFindingsMetricsResponse(d: json.Doc, id: u32) -> ListFindingsMetricsResponse {
+private fn jd_ListFindingsMetricsResponse(d: json.Doc, id: u32) -> ListFindingsMetricsResponse {
     ListFindingsMetricsResponse(
         match codec.member(d, id, "findingsMetrics") { Some(n) => Some(jd_CFindingsMetricList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListScansRequest(inout w: json.Writer, v: ListScansRequest) {
+private fn js_ListScansRequest(inout w: json.Writer, v: ListScansRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ScanSummary(d: json.Doc, id: u32) -> ScanSummary {
+private fn jd_ScanSummary(d: json.Doc, id: u32) -> ScanSummary {
     ScanSummary(
         match codec.member(d, id, "scanState") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "createdAt") { Some(n) => codec.j_ts(d, n), None => time.unix(0) },
@@ -823,7 +823,7 @@ fn jd_ScanSummary(d: json.Doc, id: u32) -> ScanSummary {
     )
 }
 
-fn jd_CScanSummaries(d: json.Doc, id: u32) -> List[ScanSummary] {
+private fn jd_CScanSummaries(d: json.Doc, id: u32) -> List[ScanSummary] {
     let mut out: List[ScanSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -832,38 +832,38 @@ fn jd_CScanSummaries(d: json.Doc, id: u32) -> List[ScanSummary] {
     out
 }
 
-fn jd_ListScansResponse(d: json.Doc, id: u32) -> ListScansResponse {
+private fn jd_ListScansResponse(d: json.Doc, id: u32) -> ListScansResponse {
     ListScansResponse(
         match codec.member(d, id, "summaries") { Some(n) => Some(jd_CScanSummaries(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -871,32 +871,32 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdateAccountConfigurationRequest(inout w: json.Writer, v: UpdateAccountConfigurationRequest) {
+private fn js_UpdateAccountConfigurationRequest(inout w: json.Writer, v: UpdateAccountConfigurationRequest) {
     w.begin_object()
     w.key(sys.lit("encryptionConfig"))
     js_EncryptionConfig(inout w, v.encryption_config)
     w.end_object()
 }
 
-fn jd_UpdateAccountConfigurationResponse(d: json.Doc, id: u32) -> UpdateAccountConfigurationResponse {
+private fn jd_UpdateAccountConfigurationResponse(d: json.Doc, id: u32) -> UpdateAccountConfigurationResponse {
     UpdateAccountConfigurationResponse(
         match codec.member(d, id, "encryptionConfig") { Some(n) => jd_EncryptionConfig(d, n), None => zero_EncryptionConfig() }
     )
 }
 
 /// Returns a list of requested findings from standard scans.
-pub fn batch_get_findings(c: Client, input: BatchGetFindingsRequest) -> Result[BatchGetFindingsResponse, client.Error] uses net, io, clock, threads, fs {
+fn batch_get_findings(c: Client, input: BatchGetFindingsRequest) -> Result[BatchGetFindingsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BatchGetFindings")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -916,7 +916,7 @@ pub fn batch_get_findings(c: Client, input: BatchGetFindingsRequest) -> Result[B
 }
 
 /// Use to create a scan using code uploaded to an Amazon S3 bucket.
-pub fn create_scan(c: Client, input: CreateScanRequest) -> Result[CreateScanResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_scan(c: Client, input: CreateScanRequest) -> Result[CreateScanResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateScan")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -938,7 +938,7 @@ pub fn create_scan(c: Client, input: CreateScanRequest) -> Result[CreateScanResp
 }
 
 /// Generates a pre-signed URL, request headers used to upload a code resource, and code artifact identifier for the uploaded resource.
-pub fn create_upload_url(c: Client, input: CreateUploadUrlRequest) -> Result[CreateUploadUrlResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_upload_url(c: Client, input: CreateUploadUrlRequest) -> Result[CreateUploadUrlResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateUploadUrl")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -958,7 +958,7 @@ pub fn create_upload_url(c: Client, input: CreateUploadUrlRequest) -> Result[Cre
 }
 
 /// Use to get the encryption configuration for an account.
-pub fn get_account_configuration(c: Client, input: GetAccountConfigurationRequest) -> Result[GetAccountConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_account_configuration(c: Client, input: GetAccountConfigurationRequest) -> Result[GetAccountConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetAccountConfiguration")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -974,7 +974,7 @@ pub fn get_account_configuration(c: Client, input: GetAccountConfigurationReques
 }
 
 /// Returns a list of all findings generated by a particular scan.
-pub fn get_findings(c: Client, input: GetFindingsRequest) -> Result[GetFindingsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_findings(c: Client, input: GetFindingsRequest) -> Result[GetFindingsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetFindings")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1003,7 +1003,7 @@ pub fn get_findings(c: Client, input: GetFindingsRequest) -> Result[GetFindingsR
 }
 
 /// Every page of `get_findings`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn get_findings_pages(c: Client, input: GetFindingsRequest, max_pages: usize) -> Result[List[GetFindingsResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_findings_pages(c: Client, input: GetFindingsRequest, max_pages: usize) -> Result[List[GetFindingsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetFindingsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1026,7 +1026,7 @@ pub fn get_findings_pages(c: Client, input: GetFindingsRequest, max_pages: usize
 }
 
 /// Returns a summary of metrics for an account from a specified date, including number of open findings, the categories with most findings, the scans with most open findings, and scans with most open...
-pub fn get_metrics_summary(c: Client, input: GetMetricsSummaryRequest) -> Result[GetMetricsSummaryResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_metrics_summary(c: Client, input: GetMetricsSummaryRequest) -> Result[GetMetricsSummaryResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetMetricsSummary")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1043,7 +1043,7 @@ pub fn get_metrics_summary(c: Client, input: GetMetricsSummaryRequest) -> Result
 }
 
 /// Returns details about a scan, including whether or not a scan has completed.
-pub fn get_scan(c: Client, input: GetScanRequest) -> Result[GetScanResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_scan(c: Client, input: GetScanRequest) -> Result[GetScanResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetScan")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1064,7 +1064,7 @@ pub fn get_scan(c: Client, input: GetScanRequest) -> Result[GetScanResponse, cli
 }
 
 /// Returns metrics about all findings in an account within a specified time range.
-pub fn list_findings_metrics(c: Client, input: ListFindingsMetricsRequest) -> Result[ListFindingsMetricsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_findings_metrics(c: Client, input: ListFindingsMetricsRequest) -> Result[ListFindingsMetricsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListFindingsMetrics")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1090,7 +1090,7 @@ pub fn list_findings_metrics(c: Client, input: ListFindingsMetricsRequest) -> Re
 }
 
 /// Every page of `list_findings_metrics`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_findings_metrics_pages(c: Client, input: ListFindingsMetricsRequest, max_pages: usize) -> Result[List[ListFindingsMetricsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_findings_metrics_pages(c: Client, input: ListFindingsMetricsRequest, max_pages: usize) -> Result[List[ListFindingsMetricsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListFindingsMetricsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1113,7 +1113,7 @@ pub fn list_findings_metrics_pages(c: Client, input: ListFindingsMetricsRequest,
 }
 
 /// Returns a list of all scans in an account.
-pub fn list_scans(c: Client, input: ListScansRequest) -> Result[ListScansResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_scans(c: Client, input: ListScansRequest) -> Result[ListScansResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListScans")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1137,7 +1137,7 @@ pub fn list_scans(c: Client, input: ListScansRequest) -> Result[ListScansRespons
 }
 
 /// Every page of `list_scans`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_scans_pages(c: Client, input: ListScansRequest, max_pages: usize) -> Result[List[ListScansResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_scans_pages(c: Client, input: ListScansRequest, max_pages: usize) -> Result[List[ListScansResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListScansResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1160,7 +1160,7 @@ pub fn list_scans_pages(c: Client, input: ListScansRequest, max_pages: usize) ->
 }
 
 /// Returns a list of all tags associated with a scan.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1177,7 +1177,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Use to add one or more tags to an existing scan.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1194,7 +1194,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Use to remove one or more tags from an existing scan.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1210,7 +1210,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Use to update the encryption configuration for an account.
-pub fn update_account_configuration(c: Client, input: UpdateAccountConfigurationRequest) -> Result[UpdateAccountConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_account_configuration(c: Client, input: UpdateAccountConfigurationRequest) -> Result[UpdateAccountConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateAccountConfiguration")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1229,4 +1229,4 @@ pub fn update_account_configuration(c: Client, input: UpdateAccountConfiguration
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://codeguru-security-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://codeguru-security-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://codeguru-security.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://codeguru-security.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://codeguru-security-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://codeguru-security-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://codeguru-security.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://codeguru-security.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

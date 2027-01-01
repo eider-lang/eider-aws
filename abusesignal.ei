@@ -15,74 +15,74 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Abuse Signal client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Abuse Signal"), String.from("abuse"), client.RestJson1, String.from("2026-01-12"), rules, String.from("AbuseReportApi"), false)))
 }
 
 /// The abuse report data in XARF format.
-pub type ReportData = | ReportData_xarf(v: String) | ReportData_Unknown(name: String)
+type ReportData = | ReportData_xarf(v: String) | ReportData_Unknown(name: String)
 
 /// The input for a CreateAbuseReport request.
-pub type CreateAbuseReportRequest = { report: ReportData, correlation_id: Option[String], client_token: Option[String] }
+type CreateAbuseReportRequest = { report: ReportData, correlation_id: Option[String], client_token: Option[String] }
 
 /// The response from a CreateAbuseReport request.
-pub type CreateAbuseReportResponse = { report_id: String, correlation_id: Option[String] }
+type CreateAbuseReportResponse = { report_id: String, correlation_id: Option[String] }
 
 /// The input for a GetAbuseReportStatus request.
-pub type GetAbuseReportStatusRequest = { report_id: String }
+type GetAbuseReportStatusRequest = { report_id: String }
 
 /// The response from a GetAbuseReportStatus request.
-pub type GetAbuseReportStatusResponse = { report_id: String, correlation_id: Option[String], status: String, description: String, reason_code: Option[String], submitted_at: time.Timestamp, last_updated_at: Option[time.Timestamp] }
+type GetAbuseReportStatusResponse = { report_id: String, correlation_id: Option[String], status: String, description: String, reason_code: Option[String], submitted_at: time.Timestamp, last_updated_at: Option[time.Timestamp] }
 
 /// The input for a ListAbuseReportStatuses request.
-pub type ListAbuseReportStatusesRequest = { correlation_id: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListAbuseReportStatusesRequest = { correlation_id: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Status information for an individual abuse report.
-pub type ReportStatusListItem = { report_id: String, correlation_id: Option[String], status: String, description: String, reason_code: Option[String] }
+type ReportStatusListItem = { report_id: String, correlation_id: Option[String], status: String, description: String, reason_code: Option[String] }
 
 /// The response from a ListAbuseReportStatuses request.
-pub type ListAbuseReportStatusesResponse = { reports: List[ReportStatusListItem], next_token: Option[String] }
+type ListAbuseReportStatusesResponse = { reports: List[ReportStatusListItem], next_token: Option[String] }
 
 /// A CreateAbuseReportRequest with its required members, the others unset.
-pub fn new_create_abuse_report_request(report: ReportData) -> CreateAbuseReportRequest { CreateAbuseReportRequest(report, None, None) }
+fn new_create_abuse_report_request(report: ReportData) -> CreateAbuseReportRequest { CreateAbuseReportRequest(report, None, None) }
 
-fn zero_CreateAbuseReportRequest() -> CreateAbuseReportRequest { CreateAbuseReportRequest(ReportData_Unknown(String.from("")), None, None) }
+private fn zero_CreateAbuseReportRequest() -> CreateAbuseReportRequest { CreateAbuseReportRequest(ReportData_Unknown(String.from("")), None, None) }
 
 /// A CreateAbuseReportResponse with its required members, the others unset.
-pub fn new_create_abuse_report_response(report_id: String) -> CreateAbuseReportResponse { CreateAbuseReportResponse(report_id, None) }
+fn new_create_abuse_report_response(report_id: String) -> CreateAbuseReportResponse { CreateAbuseReportResponse(report_id, None) }
 
-fn zero_CreateAbuseReportResponse() -> CreateAbuseReportResponse { CreateAbuseReportResponse(String.from(""), None) }
+private fn zero_CreateAbuseReportResponse() -> CreateAbuseReportResponse { CreateAbuseReportResponse(String.from(""), None) }
 
 /// A GetAbuseReportStatusRequest with its required members, the others unset.
-pub fn new_get_abuse_report_status_request(report_id: String) -> GetAbuseReportStatusRequest { GetAbuseReportStatusRequest(report_id) }
+fn new_get_abuse_report_status_request(report_id: String) -> GetAbuseReportStatusRequest { GetAbuseReportStatusRequest(report_id) }
 
-fn zero_GetAbuseReportStatusRequest() -> GetAbuseReportStatusRequest { GetAbuseReportStatusRequest(String.from("")) }
+private fn zero_GetAbuseReportStatusRequest() -> GetAbuseReportStatusRequest { GetAbuseReportStatusRequest(String.from("")) }
 
 /// A GetAbuseReportStatusResponse with its required members, the others unset.
-pub fn new_get_abuse_report_status_response(report_id: String, status: String, description: String, submitted_at: time.Timestamp) -> GetAbuseReportStatusResponse { GetAbuseReportStatusResponse(report_id, None, status, description, None, submitted_at, None) }
+fn new_get_abuse_report_status_response(report_id: String, status: String, description: String, submitted_at: time.Timestamp) -> GetAbuseReportStatusResponse { GetAbuseReportStatusResponse(report_id, None, status, description, None, submitted_at, None) }
 
-fn zero_GetAbuseReportStatusResponse() -> GetAbuseReportStatusResponse { GetAbuseReportStatusResponse(String.from(""), None, String.from(""), String.from(""), None, time.unix(0), None) }
+private fn zero_GetAbuseReportStatusResponse() -> GetAbuseReportStatusResponse { GetAbuseReportStatusResponse(String.from(""), None, String.from(""), String.from(""), None, time.unix(0), None) }
 
 /// A ListAbuseReportStatusesRequest with its required members, the others unset.
-pub fn new_list_abuse_report_statuses_request() -> ListAbuseReportStatusesRequest { ListAbuseReportStatusesRequest(None, None, None) }
+fn new_list_abuse_report_statuses_request() -> ListAbuseReportStatusesRequest { ListAbuseReportStatusesRequest(None, None, None) }
 
-fn zero_ListAbuseReportStatusesRequest() -> ListAbuseReportStatusesRequest { ListAbuseReportStatusesRequest(None, None, None) }
+private fn zero_ListAbuseReportStatusesRequest() -> ListAbuseReportStatusesRequest { ListAbuseReportStatusesRequest(None, None, None) }
 
 /// A ReportStatusListItem with its required members, the others unset.
-pub fn new_report_status_list_item(report_id: String, status: String, description: String) -> ReportStatusListItem { ReportStatusListItem(report_id, None, status, description, None) }
+fn new_report_status_list_item(report_id: String, status: String, description: String) -> ReportStatusListItem { ReportStatusListItem(report_id, None, status, description, None) }
 
-fn zero_ReportStatusListItem() -> ReportStatusListItem { ReportStatusListItem(String.from(""), None, String.from(""), String.from(""), None) }
+private fn zero_ReportStatusListItem() -> ReportStatusListItem { ReportStatusListItem(String.from(""), None, String.from(""), String.from(""), None) }
 
 /// A ListAbuseReportStatusesResponse with its required members, the others unset.
-pub fn new_list_abuse_report_statuses_response() -> ListAbuseReportStatusesResponse { ListAbuseReportStatusesResponse(List.new(), None) }
+fn new_list_abuse_report_statuses_response() -> ListAbuseReportStatusesResponse { ListAbuseReportStatusesResponse(List.new(), None) }
 
-fn zero_ListAbuseReportStatusesResponse() -> ListAbuseReportStatusesResponse { ListAbuseReportStatusesResponse(List.new(), None) }
+private fn zero_ListAbuseReportStatusesResponse() -> ListAbuseReportStatusesResponse { ListAbuseReportStatusesResponse(List.new(), None) }
 
-fn js_ReportData(inout w: json.Writer, v: ReportData) {
+private fn js_ReportData(inout w: json.Writer, v: ReportData) {
     w.begin_object()
     match v {
         ReportData_xarf(x) => {
@@ -94,7 +94,7 @@ fn js_ReportData(inout w: json.Writer, v: ReportData) {
     w.end_object()
 }
 
-fn js_CreateAbuseReportRequest(inout w: json.Writer, v: CreateAbuseReportRequest) {
+private fn js_CreateAbuseReportRequest(inout w: json.Writer, v: CreateAbuseReportRequest) {
     w.begin_object()
     w.key(sys.lit("report"))
     js_ReportData(inout w, v.report)
@@ -115,19 +115,19 @@ fn js_CreateAbuseReportRequest(inout w: json.Writer, v: CreateAbuseReportRequest
     w.end_object()
 }
 
-fn jd_CreateAbuseReportResponse(d: json.Doc, id: u32) -> CreateAbuseReportResponse {
+private fn jd_CreateAbuseReportResponse(d: json.Doc, id: u32) -> CreateAbuseReportResponse {
     CreateAbuseReportResponse(
         match codec.member(d, id, "reportId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "correlationId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetAbuseReportStatusRequest(inout w: json.Writer, v: GetAbuseReportStatusRequest) {
+private fn js_GetAbuseReportStatusRequest(inout w: json.Writer, v: GetAbuseReportStatusRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetAbuseReportStatusResponse(d: json.Doc, id: u32) -> GetAbuseReportStatusResponse {
+private fn jd_GetAbuseReportStatusResponse(d: json.Doc, id: u32) -> GetAbuseReportStatusResponse {
     GetAbuseReportStatusResponse(
         match codec.member(d, id, "reportId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "correlationId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -139,12 +139,12 @@ fn jd_GetAbuseReportStatusResponse(d: json.Doc, id: u32) -> GetAbuseReportStatus
     )
 }
 
-fn js_ListAbuseReportStatusesRequest(inout w: json.Writer, v: ListAbuseReportStatusesRequest) {
+private fn js_ListAbuseReportStatusesRequest(inout w: json.Writer, v: ListAbuseReportStatusesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ReportStatusListItem(d: json.Doc, id: u32) -> ReportStatusListItem {
+private fn jd_ReportStatusListItem(d: json.Doc, id: u32) -> ReportStatusListItem {
     ReportStatusListItem(
         match codec.member(d, id, "reportId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "correlationId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -154,7 +154,7 @@ fn jd_ReportStatusListItem(d: json.Doc, id: u32) -> ReportStatusListItem {
     )
 }
 
-fn jd_CReportStatusList(d: json.Doc, id: u32) -> List[ReportStatusListItem] {
+private fn jd_CReportStatusList(d: json.Doc, id: u32) -> List[ReportStatusListItem] {
     let mut out: List[ReportStatusListItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -163,7 +163,7 @@ fn jd_CReportStatusList(d: json.Doc, id: u32) -> List[ReportStatusListItem] {
     out
 }
 
-fn jd_ListAbuseReportStatusesResponse(d: json.Doc, id: u32) -> ListAbuseReportStatusesResponse {
+private fn jd_ListAbuseReportStatusesResponse(d: json.Doc, id: u32) -> ListAbuseReportStatusesResponse {
     ListAbuseReportStatusesResponse(
         match codec.member(d, id, "reports") { Some(n) => jd_CReportStatusList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
@@ -171,7 +171,7 @@ fn jd_ListAbuseReportStatusesResponse(d: json.Doc, id: u32) -> ListAbuseReportSt
 }
 
 /// Submits a structured report.
-pub fn create_abuse_report(c: Client, input: CreateAbuseReportRequest) -> Result[CreateAbuseReportResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_abuse_report(c: Client, input: CreateAbuseReportRequest) -> Result[CreateAbuseReportResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateAbuseReport")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -191,7 +191,7 @@ pub fn create_abuse_report(c: Client, input: CreateAbuseReportRequest) -> Result
 }
 
 /// Retrieves the current processing status of a previously submitted abuse report, including the status, submission timestamp, and last-update time.
-pub fn get_abuse_report_status(c: Client, input: GetAbuseReportStatusRequest) -> Result[GetAbuseReportStatusResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_abuse_report_status(c: Client, input: GetAbuseReportStatusRequest) -> Result[GetAbuseReportStatusResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetAbuseReportStatus")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -208,7 +208,7 @@ pub fn get_abuse_report_status(c: Client, input: GetAbuseReportStatusRequest) ->
 }
 
 /// Lists abuse report statuses for the calling account, ordered by submission time, with optional filtering and pagination.
-pub fn list_abuse_report_statuses(c: Client, input: ListAbuseReportStatusesRequest) -> Result[ListAbuseReportStatusesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_abuse_report_statuses(c: Client, input: ListAbuseReportStatusesRequest) -> Result[ListAbuseReportStatusesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListAbuseReportStatuses")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -236,7 +236,7 @@ pub fn list_abuse_report_statuses(c: Client, input: ListAbuseReportStatusesReque
 }
 
 /// Every page of `list_abuse_report_statuses`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_abuse_report_statuses_pages(c: Client, input: ListAbuseReportStatusesRequest, max_pages: usize) -> Result[List[ListAbuseReportStatusesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_abuse_report_statuses_pages(c: Client, input: ListAbuseReportStatusesRequest, max_pages: usize) -> Result[List[ListAbuseReportStatusesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListAbuseReportStatusesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -258,16 +258,16 @@ pub fn list_abuse_report_statuses_pages(c: Client, input: ListAbuseReportStatuse
     Ok(pages)
 }
 
-fn wp0(v: GetAbuseReportStatusResponse) -> Option[String] {
+private fn wp0(v: GetAbuseReportStatusResponse) -> Option[String] {
     Some(v.status.copy())
 }
 
-fn wp1(v: GetAbuseReportStatusResponse) -> Option[String] {
+private fn wp1(v: GetAbuseReportStatusResponse) -> Option[String] {
     Some(v.status.copy())
 }
 
 /// Wait until an abuse report has at least reached PROCESSING. Polls `get_abuse_report_status` (1 to 5 s apart) for at most `max_wait_secs`.
-pub fn wait_report_processing(c: Client, input: GetAbuseReportStatusRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_report_processing(c: Client, input: GetAbuseReportStatusRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -303,4 +303,4 @@ pub fn wait_report_processing(c: Client, input: GetAbuseReportStatusRequest, max
     Err(client.Waiter(String.from("unreachable")))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://abuse-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://abuse-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://abuse.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://abuse.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://abuse-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://abuse-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://abuse.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://abuse.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

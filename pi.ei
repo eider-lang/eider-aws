@@ -15,371 +15,371 @@ import aws.client as runtime
 import aws.partitions
 
 /// A PI client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("PI"), String.from("pi"), client.AwsJson1_1, String.from("2018-02-27"), rules, String.from("PerformanceInsightsv20180227"), false)))
 }
 
 /// Metadata assigned to an Amazon RDS resource consisting of a key-value pair.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
-pub type CreatePerformanceAnalysisReportRequest = { service_type: String, identifier: String, start_time: time.Timestamp, end_time: Option[time.Timestamp], tags: Option[List[Tag]] }
+type CreatePerformanceAnalysisReportRequest = { service_type: String, identifier: String, start_time: time.Timestamp, end_time: Option[time.Timestamp], tags: Option[List[Tag]] }
 
-pub type CreatePerformanceAnalysisReportResponse = { analysis_report_id: Option[String] }
+type CreatePerformanceAnalysisReportResponse = { analysis_report_id: Option[String] }
 
-pub type DeletePerformanceAnalysisReportRequest = { service_type: String, identifier: String, analysis_report_id: String }
+type DeletePerformanceAnalysisReportRequest = { service_type: String, identifier: String, analysis_report_id: String }
 
-pub type DeletePerformanceAnalysisReportResponse = { unused_: bool }
+type DeletePerformanceAnalysisReportResponse = { unused_: bool }
 
 /// A logical grouping of Performance Insights metrics for a related subject area.
-pub type DimensionGroup = { group: String, dimensions: Option[List[String]], limit: Option[i32] }
+type DimensionGroup = { group: String, dimensions: Option[List[String]], limit: Option[i32] }
 
-pub type DescribeDimensionKeysRequest = { service_type: String, identifier: String, start_time: time.Timestamp, end_time: time.Timestamp, metric: String, period_in_seconds: Option[i32], group_by: DimensionGroup, additional_metrics: Option[List[String]], partition_by: Option[DimensionGroup], filter: Option[Map[String, String]], max_results: Option[i32], next_token: Option[String] }
+type DescribeDimensionKeysRequest = { service_type: String, identifier: String, start_time: time.Timestamp, end_time: time.Timestamp, metric: String, period_in_seconds: Option[i32], group_by: DimensionGroup, additional_metrics: Option[List[String]], partition_by: Option[DimensionGroup], filter: Option[Map[String, String]], max_results: Option[i32], next_token: Option[String] }
 
 /// If PartitionBy was specified in a DescribeDimensionKeys request, the dimensions are returned in an array.
-pub type ResponsePartitionKey = { dimensions: Map[String, String] }
+type ResponsePartitionKey = { dimensions: Map[String, String] }
 
 /// An object that includes the requested dimension key values and aggregated metric values within a dimension group.
-pub type DimensionKeyDescription = { dimensions: Option[Map[String, String]], total: Option[f64], additional_metrics: Option[Map[String, f64]], partitions: Option[List[f64]] }
+type DimensionKeyDescription = { dimensions: Option[Map[String, String]], total: Option[f64], additional_metrics: Option[Map[String, f64]], partitions: Option[List[f64]] }
 
-pub type DescribeDimensionKeysResponse = { aligned_start_time: Option[time.Timestamp], aligned_end_time: Option[time.Timestamp], partition_keys: Option[List[ResponsePartitionKey]], keys: Option[List[DimensionKeyDescription]], next_token: Option[String] }
+type DescribeDimensionKeysResponse = { aligned_start_time: Option[time.Timestamp], aligned_end_time: Option[time.Timestamp], partition_keys: Option[List[ResponsePartitionKey]], keys: Option[List[DimensionKeyDescription]], next_token: Option[String] }
 
-pub type GetDimensionKeyDetailsRequest = { service_type: String, identifier: String, group: String, group_identifier: String, requested_dimensions: Option[List[String]] }
+type GetDimensionKeyDetailsRequest = { service_type: String, identifier: String, group: String, group_identifier: String, requested_dimensions: Option[List[String]] }
 
 /// An object that describes the details for a specified dimension.
-pub type DimensionKeyDetail = { value: Option[String], dimension: Option[String], status: Option[String] }
+type DimensionKeyDetail = { value: Option[String], dimension: Option[String], status: Option[String] }
 
-pub type GetDimensionKeyDetailsResponse = { dimensions: Option[List[DimensionKeyDetail]] }
+type GetDimensionKeyDetailsResponse = { dimensions: Option[List[DimensionKeyDetail]] }
 
-pub type GetPerformanceAnalysisReportRequest = { service_type: String, identifier: String, analysis_report_id: String, text_format: Option[String], accept_language: Option[String] }
+type GetPerformanceAnalysisReportRequest = { service_type: String, identifier: String, analysis_report_id: String, text_format: Option[String], accept_language: Option[String] }
 
 /// The list of recommendations for the insight.
-pub type Recommendation = { recommendation_id: Option[String], recommendation_description: Option[String], recommendation_details: Option[String] }
+type Recommendation = { recommendation_id: Option[String], recommendation_description: Option[String], recommendation_details: Option[String] }
 
 /// This data type helps to determine Performance Insights metric to render for the insight.
-pub type PerformanceInsightsMetric = { metric: Option[String], display_name: Option[String], dimensions: Option[Map[String, String]], filter: Option[Map[String, String]], value: Option[f64] }
+type PerformanceInsightsMetric = { metric: Option[String], display_name: Option[String], dimensions: Option[Map[String, String]], filter: Option[Map[String, String]], value: Option[f64] }
 
 /// List of data objects which provide details about source metrics.
-pub type Data = { performance_insights_metric: Option[PerformanceInsightsMetric] }
+type Data = { performance_insights_metric: Option[PerformanceInsightsMetric] }
 
 /// Retrieves the list of performance issues which are identified.
-pub type Insight = { insight_id: String, insight_type: Option[String], context: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], severity: Option[String], supporting_insights: Option[List[Insight]], description: Option[String], recommendations: Option[List[Recommendation]], insight_data: Option[List[Data]], baseline_data: Option[List[Data]] }
+type Insight = { insight_id: String, insight_type: Option[String], context: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], severity: Option[String], supporting_insights: Option[List[Insight]], description: Option[String], recommendations: Option[List[Recommendation]], insight_data: Option[List[Data]], baseline_data: Option[List[Data]] }
 
 /// Retrieves the summary of the performance analysis report created for a time period.
-pub type AnalysisReport = { analysis_report_id: String, identifier: Option[String], service_type: Option[String], create_time: Option[time.Timestamp], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], status: Option[String], insights: Option[List[Insight]] }
+type AnalysisReport = { analysis_report_id: String, identifier: Option[String], service_type: Option[String], create_time: Option[time.Timestamp], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], status: Option[String], insights: Option[List[Insight]] }
 
-pub type GetPerformanceAnalysisReportResponse = { analysis_report: Option[AnalysisReport] }
+type GetPerformanceAnalysisReportResponse = { analysis_report: Option[AnalysisReport] }
 
-pub type GetResourceMetadataRequest = { service_type: String, identifier: String }
+type GetResourceMetadataRequest = { service_type: String, identifier: String }
 
 /// The metadata for a feature.
-pub type FeatureMetadata = { status: Option[String] }
+type FeatureMetadata = { status: Option[String] }
 
-pub type GetResourceMetadataResponse = { identifier: Option[String], features: Option[Map[String, FeatureMetadata]] }
+type GetResourceMetadataResponse = { identifier: Option[String], features: Option[Map[String, FeatureMetadata]] }
 
 /// A single query to be processed.
-pub type MetricQuery = { metric: String, group_by: Option[DimensionGroup], filter: Option[Map[String, String]] }
+type MetricQuery = { metric: String, group_by: Option[DimensionGroup], filter: Option[Map[String, String]] }
 
-pub type GetResourceMetricsRequest = { service_type: String, identifier: String, metric_queries: List[MetricQuery], start_time: time.Timestamp, end_time: time.Timestamp, period_in_seconds: Option[i32], max_results: Option[i32], next_token: Option[String], period_alignment: Option[String] }
+type GetResourceMetricsRequest = { service_type: String, identifier: String, metric_queries: List[MetricQuery], start_time: time.Timestamp, end_time: time.Timestamp, period_in_seconds: Option[i32], max_results: Option[i32], next_token: Option[String], period_alignment: Option[String] }
 
 /// An object describing a Performance Insights metric and one or more dimensions for that metric.
-pub type ResponseResourceMetricKey = { metric: String, dimensions: Option[Map[String, String]] }
+type ResponseResourceMetricKey = { metric: String, dimensions: Option[Map[String, String]] }
 
 /// A timestamp, and a single numerical value, which together represent a measurement at a particular point in time.
-pub type DataPoint = { timestamp: time.Timestamp, value: f64 }
+type DataPoint = { timestamp: time.Timestamp, value: f64 }
 
 /// A time-ordered series of data points, corresponding to a dimension of a Performance Insights metric.
-pub type MetricKeyDataPoints = { key: Option[ResponseResourceMetricKey], data_points: Option[List[DataPoint]] }
+type MetricKeyDataPoints = { key: Option[ResponseResourceMetricKey], data_points: Option[List[DataPoint]] }
 
-pub type GetResourceMetricsResponse = { aligned_start_time: Option[time.Timestamp], aligned_end_time: Option[time.Timestamp], identifier: Option[String], metric_list: Option[List[MetricKeyDataPoints]], next_token: Option[String] }
+type GetResourceMetricsResponse = { aligned_start_time: Option[time.Timestamp], aligned_end_time: Option[time.Timestamp], identifier: Option[String], metric_list: Option[List[MetricKeyDataPoints]], next_token: Option[String] }
 
-pub type ListAvailableResourceDimensionsRequest = { service_type: String, identifier: String, metrics: List[String], max_results: Option[i32], next_token: Option[String], authorized_actions: Option[List[String]] }
+type ListAvailableResourceDimensionsRequest = { service_type: String, identifier: String, metrics: List[String], max_results: Option[i32], next_token: Option[String], authorized_actions: Option[List[String]] }
 
 /// The information about a dimension.
-pub type DimensionDetail = { identifier: Option[String] }
+type DimensionDetail = { identifier: Option[String] }
 
 /// Information about dimensions within a dimension group.
-pub type DimensionGroupDetail = { group: Option[String], dimensions: Option[List[DimensionDetail]] }
+type DimensionGroupDetail = { group: Option[String], dimensions: Option[List[DimensionDetail]] }
 
 /// The available dimension information for a metric type.
-pub type MetricDimensionGroups = { metric: Option[String], groups: Option[List[DimensionGroupDetail]] }
+type MetricDimensionGroups = { metric: Option[String], groups: Option[List[DimensionGroupDetail]] }
 
-pub type ListAvailableResourceDimensionsResponse = { metric_dimensions: Option[List[MetricDimensionGroups]], next_token: Option[String] }
+type ListAvailableResourceDimensionsResponse = { metric_dimensions: Option[List[MetricDimensionGroups]], next_token: Option[String] }
 
-pub type ListAvailableResourceMetricsRequest = { service_type: String, identifier: String, metric_types: List[String], next_token: Option[String], max_results: Option[i32] }
+type ListAvailableResourceMetricsRequest = { service_type: String, identifier: String, metric_types: List[String], next_token: Option[String], max_results: Option[i32] }
 
 /// An object that contains the full name, description, and unit of a metric.
-pub type ResponseResourceMetric = { metric: Option[String], description: Option[String], unit: Option[String] }
+type ResponseResourceMetric = { metric: Option[String], description: Option[String], unit: Option[String] }
 
-pub type ListAvailableResourceMetricsResponse = { metrics: Option[List[ResponseResourceMetric]], next_token: Option[String] }
+type ListAvailableResourceMetricsResponse = { metrics: Option[List[ResponseResourceMetric]], next_token: Option[String] }
 
-pub type ListPerformanceAnalysisReportRecommendationsRequest = { service_type: String, identifier: String, analysis_report_id: String, recommendation_ids: Option[List[String]], max_results: Option[i32], next_token: Option[String] }
+type ListPerformanceAnalysisReportRecommendationsRequest = { service_type: String, identifier: String, analysis_report_id: String, recommendation_ids: Option[List[String]], max_results: Option[i32], next_token: Option[String] }
 
-pub type ListPerformanceAnalysisReportRecommendationsResponse = { recommendations: Option[List[Recommendation]], next_token: Option[String] }
+type ListPerformanceAnalysisReportRecommendationsResponse = { recommendations: Option[List[Recommendation]], next_token: Option[String] }
 
-pub type ListPerformanceAnalysisReportsRequest = { service_type: String, identifier: String, next_token: Option[String], max_results: Option[i32], list_tags: Option[bool] }
+type ListPerformanceAnalysisReportsRequest = { service_type: String, identifier: String, next_token: Option[String], max_results: Option[i32], list_tags: Option[bool] }
 
 /// Retrieves the details of the performance analysis report.
-pub type AnalysisReportSummary = { analysis_report_id: Option[String], create_time: Option[time.Timestamp], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], status: Option[String], tags: Option[List[Tag]] }
+type AnalysisReportSummary = { analysis_report_id: Option[String], create_time: Option[time.Timestamp], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], status: Option[String], tags: Option[List[Tag]] }
 
-pub type ListPerformanceAnalysisReportsResponse = { analysis_reports: Option[List[AnalysisReportSummary]], next_token: Option[String] }
+type ListPerformanceAnalysisReportsResponse = { analysis_reports: Option[List[AnalysisReportSummary]], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { service_type: String, resource_arn: String }
+type ListTagsForResourceRequest = { service_type: String, resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
+type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
 
-pub type TagResourceRequest = { service_type: String, resource_arn: String, tags: List[Tag] }
+type TagResourceRequest = { service_type: String, resource_arn: String, tags: List[Tag] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { service_type: String, resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { service_type: String, resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A CreatePerformanceAnalysisReportRequest with its required members, the others unset.
-pub fn new_create_performance_analysis_report_request(service_type: String, identifier: String, start_time: time.Timestamp) -> CreatePerformanceAnalysisReportRequest { CreatePerformanceAnalysisReportRequest(service_type, identifier, start_time, None, None) }
+fn new_create_performance_analysis_report_request(service_type: String, identifier: String, start_time: time.Timestamp) -> CreatePerformanceAnalysisReportRequest { CreatePerformanceAnalysisReportRequest(service_type, identifier, start_time, None, None) }
 
-fn zero_CreatePerformanceAnalysisReportRequest() -> CreatePerformanceAnalysisReportRequest { CreatePerformanceAnalysisReportRequest(String.from(""), String.from(""), time.unix(0), None, None) }
+private fn zero_CreatePerformanceAnalysisReportRequest() -> CreatePerformanceAnalysisReportRequest { CreatePerformanceAnalysisReportRequest(String.from(""), String.from(""), time.unix(0), None, None) }
 
 /// A CreatePerformanceAnalysisReportResponse with its required members, the others unset.
-pub fn new_create_performance_analysis_report_response() -> CreatePerformanceAnalysisReportResponse { CreatePerformanceAnalysisReportResponse(None) }
+fn new_create_performance_analysis_report_response() -> CreatePerformanceAnalysisReportResponse { CreatePerformanceAnalysisReportResponse(None) }
 
-fn zero_CreatePerformanceAnalysisReportResponse() -> CreatePerformanceAnalysisReportResponse { CreatePerformanceAnalysisReportResponse(None) }
+private fn zero_CreatePerformanceAnalysisReportResponse() -> CreatePerformanceAnalysisReportResponse { CreatePerformanceAnalysisReportResponse(None) }
 
 /// A DeletePerformanceAnalysisReportRequest with its required members, the others unset.
-pub fn new_delete_performance_analysis_report_request(service_type: String, identifier: String, analysis_report_id: String) -> DeletePerformanceAnalysisReportRequest { DeletePerformanceAnalysisReportRequest(service_type, identifier, analysis_report_id) }
+fn new_delete_performance_analysis_report_request(service_type: String, identifier: String, analysis_report_id: String) -> DeletePerformanceAnalysisReportRequest { DeletePerformanceAnalysisReportRequest(service_type, identifier, analysis_report_id) }
 
-fn zero_DeletePerformanceAnalysisReportRequest() -> DeletePerformanceAnalysisReportRequest { DeletePerformanceAnalysisReportRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_DeletePerformanceAnalysisReportRequest() -> DeletePerformanceAnalysisReportRequest { DeletePerformanceAnalysisReportRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A DeletePerformanceAnalysisReportResponse with its required members, the others unset.
-pub fn new_delete_performance_analysis_report_response() -> DeletePerformanceAnalysisReportResponse { DeletePerformanceAnalysisReportResponse(false) }
+fn new_delete_performance_analysis_report_response() -> DeletePerformanceAnalysisReportResponse { DeletePerformanceAnalysisReportResponse(false) }
 
-fn zero_DeletePerformanceAnalysisReportResponse() -> DeletePerformanceAnalysisReportResponse { DeletePerformanceAnalysisReportResponse(false) }
+private fn zero_DeletePerformanceAnalysisReportResponse() -> DeletePerformanceAnalysisReportResponse { DeletePerformanceAnalysisReportResponse(false) }
 
 /// A DimensionGroup with its required members, the others unset.
-pub fn new_dimension_group(group: String) -> DimensionGroup { DimensionGroup(group, None, None) }
+fn new_dimension_group(group: String) -> DimensionGroup { DimensionGroup(group, None, None) }
 
-fn zero_DimensionGroup() -> DimensionGroup { DimensionGroup(String.from(""), None, None) }
+private fn zero_DimensionGroup() -> DimensionGroup { DimensionGroup(String.from(""), None, None) }
 
 /// A DescribeDimensionKeysRequest with its required members, the others unset.
-pub fn new_describe_dimension_keys_request(service_type: String, identifier: String, start_time: time.Timestamp, end_time: time.Timestamp, metric: String, group_by: DimensionGroup) -> DescribeDimensionKeysRequest { DescribeDimensionKeysRequest(service_type, identifier, start_time, end_time, metric, None, group_by, None, None, None, None, None) }
+fn new_describe_dimension_keys_request(service_type: String, identifier: String, start_time: time.Timestamp, end_time: time.Timestamp, metric: String, group_by: DimensionGroup) -> DescribeDimensionKeysRequest { DescribeDimensionKeysRequest(service_type, identifier, start_time, end_time, metric, None, group_by, None, None, None, None, None) }
 
-fn zero_DescribeDimensionKeysRequest() -> DescribeDimensionKeysRequest { DescribeDimensionKeysRequest(String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), None, zero_DimensionGroup(), None, None, None, None, None) }
+private fn zero_DescribeDimensionKeysRequest() -> DescribeDimensionKeysRequest { DescribeDimensionKeysRequest(String.from(""), String.from(""), time.unix(0), time.unix(0), String.from(""), None, zero_DimensionGroup(), None, None, None, None, None) }
 
 /// A ResponsePartitionKey with its required members, the others unset.
-pub fn new_response_partition_key() -> ResponsePartitionKey { ResponsePartitionKey(Map.deterministic()) }
+fn new_response_partition_key() -> ResponsePartitionKey { ResponsePartitionKey(Map.deterministic()) }
 
-fn zero_ResponsePartitionKey() -> ResponsePartitionKey { ResponsePartitionKey(Map.deterministic()) }
+private fn zero_ResponsePartitionKey() -> ResponsePartitionKey { ResponsePartitionKey(Map.deterministic()) }
 
 /// A DimensionKeyDescription with its required members, the others unset.
-pub fn new_dimension_key_description() -> DimensionKeyDescription { DimensionKeyDescription(None, None, None, None) }
+fn new_dimension_key_description() -> DimensionKeyDescription { DimensionKeyDescription(None, None, None, None) }
 
-fn zero_DimensionKeyDescription() -> DimensionKeyDescription { DimensionKeyDescription(None, None, None, None) }
+private fn zero_DimensionKeyDescription() -> DimensionKeyDescription { DimensionKeyDescription(None, None, None, None) }
 
 /// A DescribeDimensionKeysResponse with its required members, the others unset.
-pub fn new_describe_dimension_keys_response() -> DescribeDimensionKeysResponse { DescribeDimensionKeysResponse(None, None, None, None, None) }
+fn new_describe_dimension_keys_response() -> DescribeDimensionKeysResponse { DescribeDimensionKeysResponse(None, None, None, None, None) }
 
-fn zero_DescribeDimensionKeysResponse() -> DescribeDimensionKeysResponse { DescribeDimensionKeysResponse(None, None, None, None, None) }
+private fn zero_DescribeDimensionKeysResponse() -> DescribeDimensionKeysResponse { DescribeDimensionKeysResponse(None, None, None, None, None) }
 
 /// A GetDimensionKeyDetailsRequest with its required members, the others unset.
-pub fn new_get_dimension_key_details_request(service_type: String, identifier: String, group: String, group_identifier: String) -> GetDimensionKeyDetailsRequest { GetDimensionKeyDetailsRequest(service_type, identifier, group, group_identifier, None) }
+fn new_get_dimension_key_details_request(service_type: String, identifier: String, group: String, group_identifier: String) -> GetDimensionKeyDetailsRequest { GetDimensionKeyDetailsRequest(service_type, identifier, group, group_identifier, None) }
 
-fn zero_GetDimensionKeyDetailsRequest() -> GetDimensionKeyDetailsRequest { GetDimensionKeyDetailsRequest(String.from(""), String.from(""), String.from(""), String.from(""), None) }
+private fn zero_GetDimensionKeyDetailsRequest() -> GetDimensionKeyDetailsRequest { GetDimensionKeyDetailsRequest(String.from(""), String.from(""), String.from(""), String.from(""), None) }
 
 /// A DimensionKeyDetail with its required members, the others unset.
-pub fn new_dimension_key_detail() -> DimensionKeyDetail { DimensionKeyDetail(None, None, None) }
+fn new_dimension_key_detail() -> DimensionKeyDetail { DimensionKeyDetail(None, None, None) }
 
-fn zero_DimensionKeyDetail() -> DimensionKeyDetail { DimensionKeyDetail(None, None, None) }
+private fn zero_DimensionKeyDetail() -> DimensionKeyDetail { DimensionKeyDetail(None, None, None) }
 
 /// A GetDimensionKeyDetailsResponse with its required members, the others unset.
-pub fn new_get_dimension_key_details_response() -> GetDimensionKeyDetailsResponse { GetDimensionKeyDetailsResponse(None) }
+fn new_get_dimension_key_details_response() -> GetDimensionKeyDetailsResponse { GetDimensionKeyDetailsResponse(None) }
 
-fn zero_GetDimensionKeyDetailsResponse() -> GetDimensionKeyDetailsResponse { GetDimensionKeyDetailsResponse(None) }
+private fn zero_GetDimensionKeyDetailsResponse() -> GetDimensionKeyDetailsResponse { GetDimensionKeyDetailsResponse(None) }
 
 /// A GetPerformanceAnalysisReportRequest with its required members, the others unset.
-pub fn new_get_performance_analysis_report_request(service_type: String, identifier: String, analysis_report_id: String) -> GetPerformanceAnalysisReportRequest { GetPerformanceAnalysisReportRequest(service_type, identifier, analysis_report_id, None, None) }
+fn new_get_performance_analysis_report_request(service_type: String, identifier: String, analysis_report_id: String) -> GetPerformanceAnalysisReportRequest { GetPerformanceAnalysisReportRequest(service_type, identifier, analysis_report_id, None, None) }
 
-fn zero_GetPerformanceAnalysisReportRequest() -> GetPerformanceAnalysisReportRequest { GetPerformanceAnalysisReportRequest(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_GetPerformanceAnalysisReportRequest() -> GetPerformanceAnalysisReportRequest { GetPerformanceAnalysisReportRequest(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A Recommendation with its required members, the others unset.
-pub fn new_recommendation() -> Recommendation { Recommendation(None, None, None) }
+fn new_recommendation() -> Recommendation { Recommendation(None, None, None) }
 
-fn zero_Recommendation() -> Recommendation { Recommendation(None, None, None) }
+private fn zero_Recommendation() -> Recommendation { Recommendation(None, None, None) }
 
 /// A PerformanceInsightsMetric with its required members, the others unset.
-pub fn new_performance_insights_metric() -> PerformanceInsightsMetric { PerformanceInsightsMetric(None, None, None, None, None) }
+fn new_performance_insights_metric() -> PerformanceInsightsMetric { PerformanceInsightsMetric(None, None, None, None, None) }
 
-fn zero_PerformanceInsightsMetric() -> PerformanceInsightsMetric { PerformanceInsightsMetric(None, None, None, None, None) }
+private fn zero_PerformanceInsightsMetric() -> PerformanceInsightsMetric { PerformanceInsightsMetric(None, None, None, None, None) }
 
 /// A Data with its required members, the others unset.
-pub fn new_data() -> Data { Data(None) }
+fn new_data() -> Data { Data(None) }
 
-fn zero_Data() -> Data { Data(None) }
+private fn zero_Data() -> Data { Data(None) }
 
 /// A Insight with its required members, the others unset.
-pub fn new_insight(insight_id: String) -> Insight { Insight(insight_id, None, None, None, None, None, None, None, None, None, None) }
+fn new_insight(insight_id: String) -> Insight { Insight(insight_id, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Insight() -> Insight { Insight(String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Insight() -> Insight { Insight(String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A AnalysisReport with its required members, the others unset.
-pub fn new_analysis_report(analysis_report_id: String) -> AnalysisReport { AnalysisReport(analysis_report_id, None, None, None, None, None, None, None) }
+fn new_analysis_report(analysis_report_id: String) -> AnalysisReport { AnalysisReport(analysis_report_id, None, None, None, None, None, None, None) }
 
-fn zero_AnalysisReport() -> AnalysisReport { AnalysisReport(String.from(""), None, None, None, None, None, None, None) }
+private fn zero_AnalysisReport() -> AnalysisReport { AnalysisReport(String.from(""), None, None, None, None, None, None, None) }
 
 /// A GetPerformanceAnalysisReportResponse with its required members, the others unset.
-pub fn new_get_performance_analysis_report_response() -> GetPerformanceAnalysisReportResponse { GetPerformanceAnalysisReportResponse(None) }
+fn new_get_performance_analysis_report_response() -> GetPerformanceAnalysisReportResponse { GetPerformanceAnalysisReportResponse(None) }
 
-fn zero_GetPerformanceAnalysisReportResponse() -> GetPerformanceAnalysisReportResponse { GetPerformanceAnalysisReportResponse(None) }
+private fn zero_GetPerformanceAnalysisReportResponse() -> GetPerformanceAnalysisReportResponse { GetPerformanceAnalysisReportResponse(None) }
 
 /// A GetResourceMetadataRequest with its required members, the others unset.
-pub fn new_get_resource_metadata_request(service_type: String, identifier: String) -> GetResourceMetadataRequest { GetResourceMetadataRequest(service_type, identifier) }
+fn new_get_resource_metadata_request(service_type: String, identifier: String) -> GetResourceMetadataRequest { GetResourceMetadataRequest(service_type, identifier) }
 
-fn zero_GetResourceMetadataRequest() -> GetResourceMetadataRequest { GetResourceMetadataRequest(String.from(""), String.from("")) }
+private fn zero_GetResourceMetadataRequest() -> GetResourceMetadataRequest { GetResourceMetadataRequest(String.from(""), String.from("")) }
 
 /// A FeatureMetadata with its required members, the others unset.
-pub fn new_feature_metadata() -> FeatureMetadata { FeatureMetadata(None) }
+fn new_feature_metadata() -> FeatureMetadata { FeatureMetadata(None) }
 
-fn zero_FeatureMetadata() -> FeatureMetadata { FeatureMetadata(None) }
+private fn zero_FeatureMetadata() -> FeatureMetadata { FeatureMetadata(None) }
 
 /// A GetResourceMetadataResponse with its required members, the others unset.
-pub fn new_get_resource_metadata_response() -> GetResourceMetadataResponse { GetResourceMetadataResponse(None, None) }
+fn new_get_resource_metadata_response() -> GetResourceMetadataResponse { GetResourceMetadataResponse(None, None) }
 
-fn zero_GetResourceMetadataResponse() -> GetResourceMetadataResponse { GetResourceMetadataResponse(None, None) }
+private fn zero_GetResourceMetadataResponse() -> GetResourceMetadataResponse { GetResourceMetadataResponse(None, None) }
 
 /// A MetricQuery with its required members, the others unset.
-pub fn new_metric_query(metric: String) -> MetricQuery { MetricQuery(metric, None, None) }
+fn new_metric_query(metric: String) -> MetricQuery { MetricQuery(metric, None, None) }
 
-fn zero_MetricQuery() -> MetricQuery { MetricQuery(String.from(""), None, None) }
+private fn zero_MetricQuery() -> MetricQuery { MetricQuery(String.from(""), None, None) }
 
 /// A GetResourceMetricsRequest with its required members, the others unset.
-pub fn new_get_resource_metrics_request(service_type: String, identifier: String, start_time: time.Timestamp, end_time: time.Timestamp) -> GetResourceMetricsRequest { GetResourceMetricsRequest(service_type, identifier, List.new(), start_time, end_time, None, None, None, None) }
+fn new_get_resource_metrics_request(service_type: String, identifier: String, start_time: time.Timestamp, end_time: time.Timestamp) -> GetResourceMetricsRequest { GetResourceMetricsRequest(service_type, identifier, List.new(), start_time, end_time, None, None, None, None) }
 
-fn zero_GetResourceMetricsRequest() -> GetResourceMetricsRequest { GetResourceMetricsRequest(String.from(""), String.from(""), List.new(), time.unix(0), time.unix(0), None, None, None, None) }
+private fn zero_GetResourceMetricsRequest() -> GetResourceMetricsRequest { GetResourceMetricsRequest(String.from(""), String.from(""), List.new(), time.unix(0), time.unix(0), None, None, None, None) }
 
 /// A ResponseResourceMetricKey with its required members, the others unset.
-pub fn new_response_resource_metric_key(metric: String) -> ResponseResourceMetricKey { ResponseResourceMetricKey(metric, None) }
+fn new_response_resource_metric_key(metric: String) -> ResponseResourceMetricKey { ResponseResourceMetricKey(metric, None) }
 
-fn zero_ResponseResourceMetricKey() -> ResponseResourceMetricKey { ResponseResourceMetricKey(String.from(""), None) }
+private fn zero_ResponseResourceMetricKey() -> ResponseResourceMetricKey { ResponseResourceMetricKey(String.from(""), None) }
 
 /// A DataPoint with its required members, the others unset.
-pub fn new_data_point(timestamp: time.Timestamp, value: f64) -> DataPoint { DataPoint(timestamp, value) }
+fn new_data_point(timestamp: time.Timestamp, value: f64) -> DataPoint { DataPoint(timestamp, value) }
 
-fn zero_DataPoint() -> DataPoint { DataPoint(time.unix(0), 0.0) }
+private fn zero_DataPoint() -> DataPoint { DataPoint(time.unix(0), 0.0) }
 
 /// A MetricKeyDataPoints with its required members, the others unset.
-pub fn new_metric_key_data_points() -> MetricKeyDataPoints { MetricKeyDataPoints(None, None) }
+fn new_metric_key_data_points() -> MetricKeyDataPoints { MetricKeyDataPoints(None, None) }
 
-fn zero_MetricKeyDataPoints() -> MetricKeyDataPoints { MetricKeyDataPoints(None, None) }
+private fn zero_MetricKeyDataPoints() -> MetricKeyDataPoints { MetricKeyDataPoints(None, None) }
 
 /// A GetResourceMetricsResponse with its required members, the others unset.
-pub fn new_get_resource_metrics_response() -> GetResourceMetricsResponse { GetResourceMetricsResponse(None, None, None, None, None) }
+fn new_get_resource_metrics_response() -> GetResourceMetricsResponse { GetResourceMetricsResponse(None, None, None, None, None) }
 
-fn zero_GetResourceMetricsResponse() -> GetResourceMetricsResponse { GetResourceMetricsResponse(None, None, None, None, None) }
+private fn zero_GetResourceMetricsResponse() -> GetResourceMetricsResponse { GetResourceMetricsResponse(None, None, None, None, None) }
 
 /// A ListAvailableResourceDimensionsRequest with its required members, the others unset.
-pub fn new_list_available_resource_dimensions_request(service_type: String, identifier: String) -> ListAvailableResourceDimensionsRequest { ListAvailableResourceDimensionsRequest(service_type, identifier, List.new(), None, None, None) }
+fn new_list_available_resource_dimensions_request(service_type: String, identifier: String) -> ListAvailableResourceDimensionsRequest { ListAvailableResourceDimensionsRequest(service_type, identifier, List.new(), None, None, None) }
 
-fn zero_ListAvailableResourceDimensionsRequest() -> ListAvailableResourceDimensionsRequest { ListAvailableResourceDimensionsRequest(String.from(""), String.from(""), List.new(), None, None, None) }
+private fn zero_ListAvailableResourceDimensionsRequest() -> ListAvailableResourceDimensionsRequest { ListAvailableResourceDimensionsRequest(String.from(""), String.from(""), List.new(), None, None, None) }
 
 /// A DimensionDetail with its required members, the others unset.
-pub fn new_dimension_detail() -> DimensionDetail { DimensionDetail(None) }
+fn new_dimension_detail() -> DimensionDetail { DimensionDetail(None) }
 
-fn zero_DimensionDetail() -> DimensionDetail { DimensionDetail(None) }
+private fn zero_DimensionDetail() -> DimensionDetail { DimensionDetail(None) }
 
 /// A DimensionGroupDetail with its required members, the others unset.
-pub fn new_dimension_group_detail() -> DimensionGroupDetail { DimensionGroupDetail(None, None) }
+fn new_dimension_group_detail() -> DimensionGroupDetail { DimensionGroupDetail(None, None) }
 
-fn zero_DimensionGroupDetail() -> DimensionGroupDetail { DimensionGroupDetail(None, None) }
+private fn zero_DimensionGroupDetail() -> DimensionGroupDetail { DimensionGroupDetail(None, None) }
 
 /// A MetricDimensionGroups with its required members, the others unset.
-pub fn new_metric_dimension_groups() -> MetricDimensionGroups { MetricDimensionGroups(None, None) }
+fn new_metric_dimension_groups() -> MetricDimensionGroups { MetricDimensionGroups(None, None) }
 
-fn zero_MetricDimensionGroups() -> MetricDimensionGroups { MetricDimensionGroups(None, None) }
+private fn zero_MetricDimensionGroups() -> MetricDimensionGroups { MetricDimensionGroups(None, None) }
 
 /// A ListAvailableResourceDimensionsResponse with its required members, the others unset.
-pub fn new_list_available_resource_dimensions_response() -> ListAvailableResourceDimensionsResponse { ListAvailableResourceDimensionsResponse(None, None) }
+fn new_list_available_resource_dimensions_response() -> ListAvailableResourceDimensionsResponse { ListAvailableResourceDimensionsResponse(None, None) }
 
-fn zero_ListAvailableResourceDimensionsResponse() -> ListAvailableResourceDimensionsResponse { ListAvailableResourceDimensionsResponse(None, None) }
+private fn zero_ListAvailableResourceDimensionsResponse() -> ListAvailableResourceDimensionsResponse { ListAvailableResourceDimensionsResponse(None, None) }
 
 /// A ListAvailableResourceMetricsRequest with its required members, the others unset.
-pub fn new_list_available_resource_metrics_request(service_type: String, identifier: String) -> ListAvailableResourceMetricsRequest { ListAvailableResourceMetricsRequest(service_type, identifier, List.new(), None, None) }
+fn new_list_available_resource_metrics_request(service_type: String, identifier: String) -> ListAvailableResourceMetricsRequest { ListAvailableResourceMetricsRequest(service_type, identifier, List.new(), None, None) }
 
-fn zero_ListAvailableResourceMetricsRequest() -> ListAvailableResourceMetricsRequest { ListAvailableResourceMetricsRequest(String.from(""), String.from(""), List.new(), None, None) }
+private fn zero_ListAvailableResourceMetricsRequest() -> ListAvailableResourceMetricsRequest { ListAvailableResourceMetricsRequest(String.from(""), String.from(""), List.new(), None, None) }
 
 /// A ResponseResourceMetric with its required members, the others unset.
-pub fn new_response_resource_metric() -> ResponseResourceMetric { ResponseResourceMetric(None, None, None) }
+fn new_response_resource_metric() -> ResponseResourceMetric { ResponseResourceMetric(None, None, None) }
 
-fn zero_ResponseResourceMetric() -> ResponseResourceMetric { ResponseResourceMetric(None, None, None) }
+private fn zero_ResponseResourceMetric() -> ResponseResourceMetric { ResponseResourceMetric(None, None, None) }
 
 /// A ListAvailableResourceMetricsResponse with its required members, the others unset.
-pub fn new_list_available_resource_metrics_response() -> ListAvailableResourceMetricsResponse { ListAvailableResourceMetricsResponse(None, None) }
+fn new_list_available_resource_metrics_response() -> ListAvailableResourceMetricsResponse { ListAvailableResourceMetricsResponse(None, None) }
 
-fn zero_ListAvailableResourceMetricsResponse() -> ListAvailableResourceMetricsResponse { ListAvailableResourceMetricsResponse(None, None) }
+private fn zero_ListAvailableResourceMetricsResponse() -> ListAvailableResourceMetricsResponse { ListAvailableResourceMetricsResponse(None, None) }
 
 /// A ListPerformanceAnalysisReportRecommendationsRequest with its required members, the others unset.
-pub fn new_list_performance_analysis_report_recommendations_request(service_type: String, identifier: String, analysis_report_id: String) -> ListPerformanceAnalysisReportRecommendationsRequest { ListPerformanceAnalysisReportRecommendationsRequest(service_type, identifier, analysis_report_id, None, None, None) }
+fn new_list_performance_analysis_report_recommendations_request(service_type: String, identifier: String, analysis_report_id: String) -> ListPerformanceAnalysisReportRecommendationsRequest { ListPerformanceAnalysisReportRecommendationsRequest(service_type, identifier, analysis_report_id, None, None, None) }
 
-fn zero_ListPerformanceAnalysisReportRecommendationsRequest() -> ListPerformanceAnalysisReportRecommendationsRequest { ListPerformanceAnalysisReportRecommendationsRequest(String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_ListPerformanceAnalysisReportRecommendationsRequest() -> ListPerformanceAnalysisReportRecommendationsRequest { ListPerformanceAnalysisReportRecommendationsRequest(String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A ListPerformanceAnalysisReportRecommendationsResponse with its required members, the others unset.
-pub fn new_list_performance_analysis_report_recommendations_response() -> ListPerformanceAnalysisReportRecommendationsResponse { ListPerformanceAnalysisReportRecommendationsResponse(None, None) }
+fn new_list_performance_analysis_report_recommendations_response() -> ListPerformanceAnalysisReportRecommendationsResponse { ListPerformanceAnalysisReportRecommendationsResponse(None, None) }
 
-fn zero_ListPerformanceAnalysisReportRecommendationsResponse() -> ListPerformanceAnalysisReportRecommendationsResponse { ListPerformanceAnalysisReportRecommendationsResponse(None, None) }
+private fn zero_ListPerformanceAnalysisReportRecommendationsResponse() -> ListPerformanceAnalysisReportRecommendationsResponse { ListPerformanceAnalysisReportRecommendationsResponse(None, None) }
 
 /// A ListPerformanceAnalysisReportsRequest with its required members, the others unset.
-pub fn new_list_performance_analysis_reports_request(service_type: String, identifier: String) -> ListPerformanceAnalysisReportsRequest { ListPerformanceAnalysisReportsRequest(service_type, identifier, None, None, None) }
+fn new_list_performance_analysis_reports_request(service_type: String, identifier: String) -> ListPerformanceAnalysisReportsRequest { ListPerformanceAnalysisReportsRequest(service_type, identifier, None, None, None) }
 
-fn zero_ListPerformanceAnalysisReportsRequest() -> ListPerformanceAnalysisReportsRequest { ListPerformanceAnalysisReportsRequest(String.from(""), String.from(""), None, None, None) }
+private fn zero_ListPerformanceAnalysisReportsRequest() -> ListPerformanceAnalysisReportsRequest { ListPerformanceAnalysisReportsRequest(String.from(""), String.from(""), None, None, None) }
 
 /// A AnalysisReportSummary with its required members, the others unset.
-pub fn new_analysis_report_summary() -> AnalysisReportSummary { AnalysisReportSummary(None, None, None, None, None, None) }
+fn new_analysis_report_summary() -> AnalysisReportSummary { AnalysisReportSummary(None, None, None, None, None, None) }
 
-fn zero_AnalysisReportSummary() -> AnalysisReportSummary { AnalysisReportSummary(None, None, None, None, None, None) }
+private fn zero_AnalysisReportSummary() -> AnalysisReportSummary { AnalysisReportSummary(None, None, None, None, None, None) }
 
 /// A ListPerformanceAnalysisReportsResponse with its required members, the others unset.
-pub fn new_list_performance_analysis_reports_response() -> ListPerformanceAnalysisReportsResponse { ListPerformanceAnalysisReportsResponse(None, None) }
+fn new_list_performance_analysis_reports_response() -> ListPerformanceAnalysisReportsResponse { ListPerformanceAnalysisReportsResponse(None, None) }
 
-fn zero_ListPerformanceAnalysisReportsResponse() -> ListPerformanceAnalysisReportsResponse { ListPerformanceAnalysisReportsResponse(None, None) }
+private fn zero_ListPerformanceAnalysisReportsResponse() -> ListPerformanceAnalysisReportsResponse { ListPerformanceAnalysisReportsResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(service_type: String, resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(service_type, resource_arn) }
+fn new_list_tags_for_resource_request(service_type: String, resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(service_type, resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from(""), String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from(""), String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(service_type: String, resource_arn: String) -> TagResourceRequest { TagResourceRequest(service_type, resource_arn, List.new()) }
+fn new_tag_resource_request(service_type: String, resource_arn: String) -> TagResourceRequest { TagResourceRequest(service_type, resource_arn, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), String.from(""), List.new()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(service_type: String, resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(service_type, resource_arn, List.new()) }
+fn new_untag_resource_request(service_type: String, resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(service_type, resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -388,14 +388,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -403,7 +403,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -412,7 +412,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CreatePerformanceAnalysisReportRequest(inout w: json.Writer, v: CreatePerformanceAnalysisReportRequest) {
+private fn js_CreatePerformanceAnalysisReportRequest(inout w: json.Writer, v: CreatePerformanceAnalysisReportRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -437,13 +437,13 @@ fn js_CreatePerformanceAnalysisReportRequest(inout w: json.Writer, v: CreatePerf
     w.end_object()
 }
 
-fn jd_CreatePerformanceAnalysisReportResponse(d: json.Doc, id: u32) -> CreatePerformanceAnalysisReportResponse {
+private fn jd_CreatePerformanceAnalysisReportResponse(d: json.Doc, id: u32) -> CreatePerformanceAnalysisReportResponse {
     CreatePerformanceAnalysisReportResponse(
         match codec.member(d, id, "AnalysisReportId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeletePerformanceAnalysisReportRequest(inout w: json.Writer, v: DeletePerformanceAnalysisReportRequest) {
+private fn js_DeletePerformanceAnalysisReportRequest(inout w: json.Writer, v: DeletePerformanceAnalysisReportRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -454,13 +454,13 @@ fn js_DeletePerformanceAnalysisReportRequest(inout w: json.Writer, v: DeletePerf
     w.end_object()
 }
 
-fn jd_DeletePerformanceAnalysisReportResponse(d: json.Doc, id: u32) -> DeletePerformanceAnalysisReportResponse {
+private fn jd_DeletePerformanceAnalysisReportResponse(d: json.Doc, id: u32) -> DeletePerformanceAnalysisReportResponse {
     DeletePerformanceAnalysisReportResponse(
         false
     )
 }
 
-fn js_CSanitizedStringList(inout w: json.Writer, v: List[String]) {
+private fn js_CSanitizedStringList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -468,7 +468,7 @@ fn js_CSanitizedStringList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DimensionGroup(inout w: json.Writer, v: DimensionGroup) {
+private fn js_DimensionGroup(inout w: json.Writer, v: DimensionGroup) {
     w.begin_object()
     w.key(sys.lit("Group"))
     w.string(v.group.bytes())
@@ -489,7 +489,7 @@ fn js_DimensionGroup(inout w: json.Writer, v: DimensionGroup) {
     w.end_object()
 }
 
-fn js_CAdditionalMetricsList(inout w: json.Writer, v: List[String]) {
+private fn js_CAdditionalMetricsList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -497,7 +497,7 @@ fn js_CAdditionalMetricsList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CMetricQueryFilterMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CMetricQueryFilterMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -506,7 +506,7 @@ fn js_CMetricQueryFilterMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn js_DescribeDimensionKeysRequest(inout w: json.Writer, v: DescribeDimensionKeysRequest) {
+private fn js_DescribeDimensionKeysRequest(inout w: json.Writer, v: DescribeDimensionKeysRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -565,7 +565,7 @@ fn js_DescribeDimensionKeysRequest(inout w: json.Writer, v: DescribeDimensionKey
     w.end_object()
 }
 
-fn jd_CDimensionMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CDimensionMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -577,13 +577,13 @@ fn jd_CDimensionMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_ResponsePartitionKey(d: json.Doc, id: u32) -> ResponsePartitionKey {
+private fn jd_ResponsePartitionKey(d: json.Doc, id: u32) -> ResponsePartitionKey {
     ResponsePartitionKey(
         match codec.member(d, id, "Dimensions") { Some(n) => jd_CDimensionMap(d, n), None => Map.deterministic() }
     )
 }
 
-fn jd_CResponsePartitionKeyList(d: json.Doc, id: u32) -> List[ResponsePartitionKey] {
+private fn jd_CResponsePartitionKeyList(d: json.Doc, id: u32) -> List[ResponsePartitionKey] {
     let mut out: List[ResponsePartitionKey] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -592,7 +592,7 @@ fn jd_CResponsePartitionKeyList(d: json.Doc, id: u32) -> List[ResponsePartitionK
     out
 }
 
-fn jd_CAdditionalMetricsMap(d: json.Doc, id: u32) -> Map[String, f64] {
+private fn jd_CAdditionalMetricsMap(d: json.Doc, id: u32) -> Map[String, f64] {
     let mut out: Map[String, f64] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -604,7 +604,7 @@ fn jd_CAdditionalMetricsMap(d: json.Doc, id: u32) -> Map[String, f64] {
     out
 }
 
-fn jd_CMetricValuesList(d: json.Doc, id: u32) -> List[f64] {
+private fn jd_CMetricValuesList(d: json.Doc, id: u32) -> List[f64] {
     let mut out: List[f64] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -613,7 +613,7 @@ fn jd_CMetricValuesList(d: json.Doc, id: u32) -> List[f64] {
     out
 }
 
-fn jd_DimensionKeyDescription(d: json.Doc, id: u32) -> DimensionKeyDescription {
+private fn jd_DimensionKeyDescription(d: json.Doc, id: u32) -> DimensionKeyDescription {
     DimensionKeyDescription(
         match codec.member(d, id, "Dimensions") { Some(n) => Some(jd_CDimensionMap(d, n)), None => None },
         match codec.member(d, id, "Total") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -622,7 +622,7 @@ fn jd_DimensionKeyDescription(d: json.Doc, id: u32) -> DimensionKeyDescription {
     )
 }
 
-fn jd_CDimensionKeyDescriptionList(d: json.Doc, id: u32) -> List[DimensionKeyDescription] {
+private fn jd_CDimensionKeyDescriptionList(d: json.Doc, id: u32) -> List[DimensionKeyDescription] {
     let mut out: List[DimensionKeyDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -631,7 +631,7 @@ fn jd_CDimensionKeyDescriptionList(d: json.Doc, id: u32) -> List[DimensionKeyDes
     out
 }
 
-fn jd_DescribeDimensionKeysResponse(d: json.Doc, id: u32) -> DescribeDimensionKeysResponse {
+private fn jd_DescribeDimensionKeysResponse(d: json.Doc, id: u32) -> DescribeDimensionKeysResponse {
     DescribeDimensionKeysResponse(
         match codec.member(d, id, "AlignedStartTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "AlignedEndTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -641,7 +641,7 @@ fn jd_DescribeDimensionKeysResponse(d: json.Doc, id: u32) -> DescribeDimensionKe
     )
 }
 
-fn js_CRequestedDimensionList(inout w: json.Writer, v: List[String]) {
+private fn js_CRequestedDimensionList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -649,7 +649,7 @@ fn js_CRequestedDimensionList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_GetDimensionKeyDetailsRequest(inout w: json.Writer, v: GetDimensionKeyDetailsRequest) {
+private fn js_GetDimensionKeyDetailsRequest(inout w: json.Writer, v: GetDimensionKeyDetailsRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -669,7 +669,7 @@ fn js_GetDimensionKeyDetailsRequest(inout w: json.Writer, v: GetDimensionKeyDeta
     w.end_object()
 }
 
-fn jd_DimensionKeyDetail(d: json.Doc, id: u32) -> DimensionKeyDetail {
+private fn jd_DimensionKeyDetail(d: json.Doc, id: u32) -> DimensionKeyDetail {
     DimensionKeyDetail(
         match codec.member(d, id, "Value") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Dimension") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -677,7 +677,7 @@ fn jd_DimensionKeyDetail(d: json.Doc, id: u32) -> DimensionKeyDetail {
     )
 }
 
-fn jd_CDimensionKeyDetailList(d: json.Doc, id: u32) -> List[DimensionKeyDetail] {
+private fn jd_CDimensionKeyDetailList(d: json.Doc, id: u32) -> List[DimensionKeyDetail] {
     let mut out: List[DimensionKeyDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -686,13 +686,13 @@ fn jd_CDimensionKeyDetailList(d: json.Doc, id: u32) -> List[DimensionKeyDetail] 
     out
 }
 
-fn jd_GetDimensionKeyDetailsResponse(d: json.Doc, id: u32) -> GetDimensionKeyDetailsResponse {
+private fn jd_GetDimensionKeyDetailsResponse(d: json.Doc, id: u32) -> GetDimensionKeyDetailsResponse {
     GetDimensionKeyDetailsResponse(
         match codec.member(d, id, "Dimensions") { Some(n) => Some(jd_CDimensionKeyDetailList(d, n)), None => None }
     )
 }
 
-fn js_GetPerformanceAnalysisReportRequest(inout w: json.Writer, v: GetPerformanceAnalysisReportRequest) {
+private fn js_GetPerformanceAnalysisReportRequest(inout w: json.Writer, v: GetPerformanceAnalysisReportRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -717,7 +717,7 @@ fn js_GetPerformanceAnalysisReportRequest(inout w: json.Writer, v: GetPerformanc
     w.end_object()
 }
 
-fn jd_Recommendation(d: json.Doc, id: u32) -> Recommendation {
+private fn jd_Recommendation(d: json.Doc, id: u32) -> Recommendation {
     Recommendation(
         match codec.member(d, id, "RecommendationId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "RecommendationDescription") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -725,7 +725,7 @@ fn jd_Recommendation(d: json.Doc, id: u32) -> Recommendation {
     )
 }
 
-fn jd_CRecommendationList(d: json.Doc, id: u32) -> List[Recommendation] {
+private fn jd_CRecommendationList(d: json.Doc, id: u32) -> List[Recommendation] {
     let mut out: List[Recommendation] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -734,7 +734,7 @@ fn jd_CRecommendationList(d: json.Doc, id: u32) -> List[Recommendation] {
     out
 }
 
-fn jd_CDescriptiveMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CDescriptiveMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -746,7 +746,7 @@ fn jd_CDescriptiveMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_PerformanceInsightsMetric(d: json.Doc, id: u32) -> PerformanceInsightsMetric {
+private fn jd_PerformanceInsightsMetric(d: json.Doc, id: u32) -> PerformanceInsightsMetric {
     PerformanceInsightsMetric(
         match codec.member(d, id, "Metric") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "DisplayName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -756,13 +756,13 @@ fn jd_PerformanceInsightsMetric(d: json.Doc, id: u32) -> PerformanceInsightsMetr
     )
 }
 
-fn jd_Data(d: json.Doc, id: u32) -> Data {
+private fn jd_Data(d: json.Doc, id: u32) -> Data {
     Data(
         match codec.member(d, id, "PerformanceInsightsMetric") { Some(n) => Some(jd_PerformanceInsightsMetric(d, n)), None => None }
     )
 }
 
-fn jd_CDataList(d: json.Doc, id: u32) -> List[Data] {
+private fn jd_CDataList(d: json.Doc, id: u32) -> List[Data] {
     let mut out: List[Data] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -771,7 +771,7 @@ fn jd_CDataList(d: json.Doc, id: u32) -> List[Data] {
     out
 }
 
-fn jd_Insight(d: json.Doc, id: u32) -> Insight {
+private fn jd_Insight(d: json.Doc, id: u32) -> Insight {
     Insight(
         match codec.member(d, id, "InsightId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "InsightType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -787,7 +787,7 @@ fn jd_Insight(d: json.Doc, id: u32) -> Insight {
     )
 }
 
-fn jd_CInsightList(d: json.Doc, id: u32) -> List[Insight] {
+private fn jd_CInsightList(d: json.Doc, id: u32) -> List[Insight] {
     let mut out: List[Insight] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -796,7 +796,7 @@ fn jd_CInsightList(d: json.Doc, id: u32) -> List[Insight] {
     out
 }
 
-fn jd_AnalysisReport(d: json.Doc, id: u32) -> AnalysisReport {
+private fn jd_AnalysisReport(d: json.Doc, id: u32) -> AnalysisReport {
     AnalysisReport(
         match codec.member(d, id, "AnalysisReportId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -809,13 +809,13 @@ fn jd_AnalysisReport(d: json.Doc, id: u32) -> AnalysisReport {
     )
 }
 
-fn jd_GetPerformanceAnalysisReportResponse(d: json.Doc, id: u32) -> GetPerformanceAnalysisReportResponse {
+private fn jd_GetPerformanceAnalysisReportResponse(d: json.Doc, id: u32) -> GetPerformanceAnalysisReportResponse {
     GetPerformanceAnalysisReportResponse(
         match codec.member(d, id, "AnalysisReport") { Some(n) => Some(jd_AnalysisReport(d, n)), None => None }
     )
 }
 
-fn js_GetResourceMetadataRequest(inout w: json.Writer, v: GetResourceMetadataRequest) {
+private fn js_GetResourceMetadataRequest(inout w: json.Writer, v: GetResourceMetadataRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -824,13 +824,13 @@ fn js_GetResourceMetadataRequest(inout w: json.Writer, v: GetResourceMetadataReq
     w.end_object()
 }
 
-fn jd_FeatureMetadata(d: json.Doc, id: u32) -> FeatureMetadata {
+private fn jd_FeatureMetadata(d: json.Doc, id: u32) -> FeatureMetadata {
     FeatureMetadata(
         match codec.member(d, id, "Status") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CFeatureMetadataMap(d: json.Doc, id: u32) -> Map[String, FeatureMetadata] {
+private fn jd_CFeatureMetadataMap(d: json.Doc, id: u32) -> Map[String, FeatureMetadata] {
     let mut out: Map[String, FeatureMetadata] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -842,14 +842,14 @@ fn jd_CFeatureMetadataMap(d: json.Doc, id: u32) -> Map[String, FeatureMetadata] 
     out
 }
 
-fn jd_GetResourceMetadataResponse(d: json.Doc, id: u32) -> GetResourceMetadataResponse {
+private fn jd_GetResourceMetadataResponse(d: json.Doc, id: u32) -> GetResourceMetadataResponse {
     GetResourceMetadataResponse(
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Features") { Some(n) => Some(jd_CFeatureMetadataMap(d, n)), None => None }
     )
 }
 
-fn js_MetricQuery(inout w: json.Writer, v: MetricQuery) {
+private fn js_MetricQuery(inout w: json.Writer, v: MetricQuery) {
     w.begin_object()
     w.key(sys.lit("Metric"))
     w.string(v.metric.bytes())
@@ -870,7 +870,7 @@ fn js_MetricQuery(inout w: json.Writer, v: MetricQuery) {
     w.end_object()
 }
 
-fn js_CMetricQueryList(inout w: json.Writer, v: List[MetricQuery]) {
+private fn js_CMetricQueryList(inout w: json.Writer, v: List[MetricQuery]) {
     w.begin_array()
     for x in v {
         js_MetricQuery(inout w, x)
@@ -878,7 +878,7 @@ fn js_CMetricQueryList(inout w: json.Writer, v: List[MetricQuery]) {
     w.end_array()
 }
 
-fn js_GetResourceMetricsRequest(inout w: json.Writer, v: GetResourceMetricsRequest) {
+private fn js_GetResourceMetricsRequest(inout w: json.Writer, v: GetResourceMetricsRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -921,21 +921,21 @@ fn js_GetResourceMetricsRequest(inout w: json.Writer, v: GetResourceMetricsReque
     w.end_object()
 }
 
-fn jd_ResponseResourceMetricKey(d: json.Doc, id: u32) -> ResponseResourceMetricKey {
+private fn jd_ResponseResourceMetricKey(d: json.Doc, id: u32) -> ResponseResourceMetricKey {
     ResponseResourceMetricKey(
         match codec.member(d, id, "Metric") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Dimensions") { Some(n) => Some(jd_CDimensionMap(d, n)), None => None }
     )
 }
 
-fn jd_DataPoint(d: json.Doc, id: u32) -> DataPoint {
+private fn jd_DataPoint(d: json.Doc, id: u32) -> DataPoint {
     DataPoint(
         match codec.member(d, id, "Timestamp") { Some(n) => codec.j_ts(d, n), None => time.unix(0) },
         match codec.member(d, id, "Value") { Some(n) => codec.j_f64(d, n), None => 0.0 }
     )
 }
 
-fn jd_CDataPointsList(d: json.Doc, id: u32) -> List[DataPoint] {
+private fn jd_CDataPointsList(d: json.Doc, id: u32) -> List[DataPoint] {
     let mut out: List[DataPoint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -944,14 +944,14 @@ fn jd_CDataPointsList(d: json.Doc, id: u32) -> List[DataPoint] {
     out
 }
 
-fn jd_MetricKeyDataPoints(d: json.Doc, id: u32) -> MetricKeyDataPoints {
+private fn jd_MetricKeyDataPoints(d: json.Doc, id: u32) -> MetricKeyDataPoints {
     MetricKeyDataPoints(
         match codec.member(d, id, "Key") { Some(n) => Some(jd_ResponseResourceMetricKey(d, n)), None => None },
         match codec.member(d, id, "DataPoints") { Some(n) => Some(jd_CDataPointsList(d, n)), None => None }
     )
 }
 
-fn jd_CMetricKeyDataPointsList(d: json.Doc, id: u32) -> List[MetricKeyDataPoints] {
+private fn jd_CMetricKeyDataPointsList(d: json.Doc, id: u32) -> List[MetricKeyDataPoints] {
     let mut out: List[MetricKeyDataPoints] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -960,7 +960,7 @@ fn jd_CMetricKeyDataPointsList(d: json.Doc, id: u32) -> List[MetricKeyDataPoints
     out
 }
 
-fn jd_GetResourceMetricsResponse(d: json.Doc, id: u32) -> GetResourceMetricsResponse {
+private fn jd_GetResourceMetricsResponse(d: json.Doc, id: u32) -> GetResourceMetricsResponse {
     GetResourceMetricsResponse(
         match codec.member(d, id, "AlignedStartTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "AlignedEndTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -970,7 +970,7 @@ fn jd_GetResourceMetricsResponse(d: json.Doc, id: u32) -> GetResourceMetricsResp
     )
 }
 
-fn js_CDimensionsMetricList(inout w: json.Writer, v: List[String]) {
+private fn js_CDimensionsMetricList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -978,7 +978,7 @@ fn js_CDimensionsMetricList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CAuthorizedActionsList(inout w: json.Writer, v: List[String]) {
+private fn js_CAuthorizedActionsList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -986,7 +986,7 @@ fn js_CAuthorizedActionsList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListAvailableResourceDimensionsRequest(inout w: json.Writer, v: ListAvailableResourceDimensionsRequest) {
+private fn js_ListAvailableResourceDimensionsRequest(inout w: json.Writer, v: ListAvailableResourceDimensionsRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -1018,13 +1018,13 @@ fn js_ListAvailableResourceDimensionsRequest(inout w: json.Writer, v: ListAvaila
     w.end_object()
 }
 
-fn jd_DimensionDetail(d: json.Doc, id: u32) -> DimensionDetail {
+private fn jd_DimensionDetail(d: json.Doc, id: u32) -> DimensionDetail {
     DimensionDetail(
         match codec.member(d, id, "Identifier") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CDimensionDetailList(d: json.Doc, id: u32) -> List[DimensionDetail] {
+private fn jd_CDimensionDetailList(d: json.Doc, id: u32) -> List[DimensionDetail] {
     let mut out: List[DimensionDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1033,14 +1033,14 @@ fn jd_CDimensionDetailList(d: json.Doc, id: u32) -> List[DimensionDetail] {
     out
 }
 
-fn jd_DimensionGroupDetail(d: json.Doc, id: u32) -> DimensionGroupDetail {
+private fn jd_DimensionGroupDetail(d: json.Doc, id: u32) -> DimensionGroupDetail {
     DimensionGroupDetail(
         match codec.member(d, id, "Group") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Dimensions") { Some(n) => Some(jd_CDimensionDetailList(d, n)), None => None }
     )
 }
 
-fn jd_CDimensionGroupDetailList(d: json.Doc, id: u32) -> List[DimensionGroupDetail] {
+private fn jd_CDimensionGroupDetailList(d: json.Doc, id: u32) -> List[DimensionGroupDetail] {
     let mut out: List[DimensionGroupDetail] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1049,14 +1049,14 @@ fn jd_CDimensionGroupDetailList(d: json.Doc, id: u32) -> List[DimensionGroupDeta
     out
 }
 
-fn jd_MetricDimensionGroups(d: json.Doc, id: u32) -> MetricDimensionGroups {
+private fn jd_MetricDimensionGroups(d: json.Doc, id: u32) -> MetricDimensionGroups {
     MetricDimensionGroups(
         match codec.member(d, id, "Metric") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Groups") { Some(n) => Some(jd_CDimensionGroupDetailList(d, n)), None => None }
     )
 }
 
-fn jd_CMetricDimensionsList(d: json.Doc, id: u32) -> List[MetricDimensionGroups] {
+private fn jd_CMetricDimensionsList(d: json.Doc, id: u32) -> List[MetricDimensionGroups] {
     let mut out: List[MetricDimensionGroups] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1065,14 +1065,14 @@ fn jd_CMetricDimensionsList(d: json.Doc, id: u32) -> List[MetricDimensionGroups]
     out
 }
 
-fn jd_ListAvailableResourceDimensionsResponse(d: json.Doc, id: u32) -> ListAvailableResourceDimensionsResponse {
+private fn jd_ListAvailableResourceDimensionsResponse(d: json.Doc, id: u32) -> ListAvailableResourceDimensionsResponse {
     ListAvailableResourceDimensionsResponse(
         match codec.member(d, id, "MetricDimensions") { Some(n) => Some(jd_CMetricDimensionsList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CMetricTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CMetricTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1080,7 +1080,7 @@ fn js_CMetricTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListAvailableResourceMetricsRequest(inout w: json.Writer, v: ListAvailableResourceMetricsRequest) {
+private fn js_ListAvailableResourceMetricsRequest(inout w: json.Writer, v: ListAvailableResourceMetricsRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -1105,7 +1105,7 @@ fn js_ListAvailableResourceMetricsRequest(inout w: json.Writer, v: ListAvailable
     w.end_object()
 }
 
-fn jd_ResponseResourceMetric(d: json.Doc, id: u32) -> ResponseResourceMetric {
+private fn jd_ResponseResourceMetric(d: json.Doc, id: u32) -> ResponseResourceMetric {
     ResponseResourceMetric(
         match codec.member(d, id, "Metric") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1113,7 +1113,7 @@ fn jd_ResponseResourceMetric(d: json.Doc, id: u32) -> ResponseResourceMetric {
     )
 }
 
-fn jd_CResponseResourceMetricList(d: json.Doc, id: u32) -> List[ResponseResourceMetric] {
+private fn jd_CResponseResourceMetricList(d: json.Doc, id: u32) -> List[ResponseResourceMetric] {
     let mut out: List[ResponseResourceMetric] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1122,14 +1122,14 @@ fn jd_CResponseResourceMetricList(d: json.Doc, id: u32) -> List[ResponseResource
     out
 }
 
-fn jd_ListAvailableResourceMetricsResponse(d: json.Doc, id: u32) -> ListAvailableResourceMetricsResponse {
+private fn jd_ListAvailableResourceMetricsResponse(d: json.Doc, id: u32) -> ListAvailableResourceMetricsResponse {
     ListAvailableResourceMetricsResponse(
         match codec.member(d, id, "Metrics") { Some(n) => Some(jd_CResponseResourceMetricList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CRecommendationIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CRecommendationIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1137,7 +1137,7 @@ fn js_CRecommendationIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListPerformanceAnalysisReportRecommendationsRequest(inout w: json.Writer, v: ListPerformanceAnalysisReportRecommendationsRequest) {
+private fn js_ListPerformanceAnalysisReportRecommendationsRequest(inout w: json.Writer, v: ListPerformanceAnalysisReportRecommendationsRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -1169,14 +1169,14 @@ fn js_ListPerformanceAnalysisReportRecommendationsRequest(inout w: json.Writer, 
     w.end_object()
 }
 
-fn jd_ListPerformanceAnalysisReportRecommendationsResponse(d: json.Doc, id: u32) -> ListPerformanceAnalysisReportRecommendationsResponse {
+private fn jd_ListPerformanceAnalysisReportRecommendationsResponse(d: json.Doc, id: u32) -> ListPerformanceAnalysisReportRecommendationsResponse {
     ListPerformanceAnalysisReportRecommendationsResponse(
         match codec.member(d, id, "Recommendations") { Some(n) => Some(jd_CRecommendationList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPerformanceAnalysisReportsRequest(inout w: json.Writer, v: ListPerformanceAnalysisReportsRequest) {
+private fn js_ListPerformanceAnalysisReportsRequest(inout w: json.Writer, v: ListPerformanceAnalysisReportsRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -1206,7 +1206,7 @@ fn js_ListPerformanceAnalysisReportsRequest(inout w: json.Writer, v: ListPerform
     w.end_object()
 }
 
-fn jd_AnalysisReportSummary(d: json.Doc, id: u32) -> AnalysisReportSummary {
+private fn jd_AnalysisReportSummary(d: json.Doc, id: u32) -> AnalysisReportSummary {
     AnalysisReportSummary(
         match codec.member(d, id, "AnalysisReportId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CreateTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1217,7 +1217,7 @@ fn jd_AnalysisReportSummary(d: json.Doc, id: u32) -> AnalysisReportSummary {
     )
 }
 
-fn jd_CAnalysisReportSummaryList(d: json.Doc, id: u32) -> List[AnalysisReportSummary] {
+private fn jd_CAnalysisReportSummaryList(d: json.Doc, id: u32) -> List[AnalysisReportSummary] {
     let mut out: List[AnalysisReportSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1226,14 +1226,14 @@ fn jd_CAnalysisReportSummaryList(d: json.Doc, id: u32) -> List[AnalysisReportSum
     out
 }
 
-fn jd_ListPerformanceAnalysisReportsResponse(d: json.Doc, id: u32) -> ListPerformanceAnalysisReportsResponse {
+private fn jd_ListPerformanceAnalysisReportsResponse(d: json.Doc, id: u32) -> ListPerformanceAnalysisReportsResponse {
     ListPerformanceAnalysisReportsResponse(
         match codec.member(d, id, "AnalysisReports") { Some(n) => Some(jd_CAnalysisReportSummaryList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -1242,13 +1242,13 @@ fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceReq
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -1259,13 +1259,13 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1273,7 +1273,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ServiceType"))
     w.string(v.service_type.bytes())
@@ -1284,14 +1284,14 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
 /// Creates a new performance analysis report for a specific time period for the DB instance.
-pub fn create_performance_analysis_report(c: Client, input: CreatePerformanceAnalysisReportRequest) -> Result[CreatePerformanceAnalysisReportResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_performance_analysis_report(c: Client, input: CreatePerformanceAnalysisReportRequest) -> Result[CreatePerformanceAnalysisReportResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreatePerformanceAnalysisReport")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.CreatePerformanceAnalysisReport"))
@@ -1307,7 +1307,7 @@ pub fn create_performance_analysis_report(c: Client, input: CreatePerformanceAna
 }
 
 /// Deletes a performance analysis report.
-pub fn delete_performance_analysis_report(c: Client, input: DeletePerformanceAnalysisReportRequest) -> Result[DeletePerformanceAnalysisReportResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_performance_analysis_report(c: Client, input: DeletePerformanceAnalysisReportRequest) -> Result[DeletePerformanceAnalysisReportResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePerformanceAnalysisReport")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.DeletePerformanceAnalysisReport"))
@@ -1323,7 +1323,7 @@ pub fn delete_performance_analysis_report(c: Client, input: DeletePerformanceAna
 }
 
 /// For a specific time period, retrieve the top N dimension keys for a metric.
-pub fn describe_dimension_keys(c: Client, input: DescribeDimensionKeysRequest) -> Result[DescribeDimensionKeysResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_dimension_keys(c: Client, input: DescribeDimensionKeysRequest) -> Result[DescribeDimensionKeysResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeDimensionKeys")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.DescribeDimensionKeys"))
@@ -1339,7 +1339,7 @@ pub fn describe_dimension_keys(c: Client, input: DescribeDimensionKeysRequest) -
 }
 
 /// Every page of `describe_dimension_keys`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn describe_dimension_keys_pages(c: Client, input: DescribeDimensionKeysRequest, max_pages: usize) -> Result[List[DescribeDimensionKeysResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_dimension_keys_pages(c: Client, input: DescribeDimensionKeysRequest, max_pages: usize) -> Result[List[DescribeDimensionKeysResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeDimensionKeysResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1362,7 +1362,7 @@ pub fn describe_dimension_keys_pages(c: Client, input: DescribeDimensionKeysRequ
 }
 
 /// Get the attributes of the specified dimension group for a DB instance or data source.
-pub fn get_dimension_key_details(c: Client, input: GetDimensionKeyDetailsRequest) -> Result[GetDimensionKeyDetailsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_dimension_key_details(c: Client, input: GetDimensionKeyDetailsRequest) -> Result[GetDimensionKeyDetailsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDimensionKeyDetails")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.GetDimensionKeyDetails"))
@@ -1378,7 +1378,7 @@ pub fn get_dimension_key_details(c: Client, input: GetDimensionKeyDetailsRequest
 }
 
 /// Retrieves the report including the report ID, status, time details, and the insights with recommendations.
-pub fn get_performance_analysis_report(c: Client, input: GetPerformanceAnalysisReportRequest) -> Result[GetPerformanceAnalysisReportResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_performance_analysis_report(c: Client, input: GetPerformanceAnalysisReportRequest) -> Result[GetPerformanceAnalysisReportResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPerformanceAnalysisReport")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.GetPerformanceAnalysisReport"))
@@ -1394,7 +1394,7 @@ pub fn get_performance_analysis_report(c: Client, input: GetPerformanceAnalysisR
 }
 
 /// Retrieve the metadata for different features.
-pub fn get_resource_metadata(c: Client, input: GetResourceMetadataRequest) -> Result[GetResourceMetadataResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resource_metadata(c: Client, input: GetResourceMetadataRequest) -> Result[GetResourceMetadataResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResourceMetadata")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.GetResourceMetadata"))
@@ -1410,7 +1410,7 @@ pub fn get_resource_metadata(c: Client, input: GetResourceMetadataRequest) -> Re
 }
 
 /// Retrieve Performance Insights metrics for a set of data sources over a time period.
-pub fn get_resource_metrics(c: Client, input: GetResourceMetricsRequest) -> Result[GetResourceMetricsResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resource_metrics(c: Client, input: GetResourceMetricsRequest) -> Result[GetResourceMetricsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResourceMetrics")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.GetResourceMetrics"))
@@ -1426,7 +1426,7 @@ pub fn get_resource_metrics(c: Client, input: GetResourceMetricsRequest) -> Resu
 }
 
 /// Every page of `get_resource_metrics`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn get_resource_metrics_pages(c: Client, input: GetResourceMetricsRequest, max_pages: usize) -> Result[List[GetResourceMetricsResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_resource_metrics_pages(c: Client, input: GetResourceMetricsRequest, max_pages: usize) -> Result[List[GetResourceMetricsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetResourceMetricsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1449,7 +1449,7 @@ pub fn get_resource_metrics_pages(c: Client, input: GetResourceMetricsRequest, m
 }
 
 /// Retrieve the dimensions that can be queried for each specified metric type on a specified DB instance.
-pub fn list_available_resource_dimensions(c: Client, input: ListAvailableResourceDimensionsRequest) -> Result[ListAvailableResourceDimensionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_available_resource_dimensions(c: Client, input: ListAvailableResourceDimensionsRequest) -> Result[ListAvailableResourceDimensionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListAvailableResourceDimensions")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.ListAvailableResourceDimensions"))
@@ -1465,7 +1465,7 @@ pub fn list_available_resource_dimensions(c: Client, input: ListAvailableResourc
 }
 
 /// Every page of `list_available_resource_dimensions`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_available_resource_dimensions_pages(c: Client, input: ListAvailableResourceDimensionsRequest, max_pages: usize) -> Result[List[ListAvailableResourceDimensionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_available_resource_dimensions_pages(c: Client, input: ListAvailableResourceDimensionsRequest, max_pages: usize) -> Result[List[ListAvailableResourceDimensionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListAvailableResourceDimensionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1488,7 +1488,7 @@ pub fn list_available_resource_dimensions_pages(c: Client, input: ListAvailableR
 }
 
 /// Retrieve metrics of the specified types that can be queried for a specified DB instance.
-pub fn list_available_resource_metrics(c: Client, input: ListAvailableResourceMetricsRequest) -> Result[ListAvailableResourceMetricsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_available_resource_metrics(c: Client, input: ListAvailableResourceMetricsRequest) -> Result[ListAvailableResourceMetricsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListAvailableResourceMetrics")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.ListAvailableResourceMetrics"))
@@ -1504,7 +1504,7 @@ pub fn list_available_resource_metrics(c: Client, input: ListAvailableResourceMe
 }
 
 /// Every page of `list_available_resource_metrics`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_available_resource_metrics_pages(c: Client, input: ListAvailableResourceMetricsRequest, max_pages: usize) -> Result[List[ListAvailableResourceMetricsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_available_resource_metrics_pages(c: Client, input: ListAvailableResourceMetricsRequest, max_pages: usize) -> Result[List[ListAvailableResourceMetricsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListAvailableResourceMetricsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1527,7 +1527,7 @@ pub fn list_available_resource_metrics_pages(c: Client, input: ListAvailableReso
 }
 
 /// Retrieves recommendations for a performance analysis report.
-pub fn list_performance_analysis_report_recommendations(c: Client, input: ListPerformanceAnalysisReportRecommendationsRequest) -> Result[ListPerformanceAnalysisReportRecommendationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_performance_analysis_report_recommendations(c: Client, input: ListPerformanceAnalysisReportRecommendationsRequest) -> Result[ListPerformanceAnalysisReportRecommendationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPerformanceAnalysisReportRecommendations")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.ListPerformanceAnalysisReportRecommendations"))
@@ -1543,7 +1543,7 @@ pub fn list_performance_analysis_report_recommendations(c: Client, input: ListPe
 }
 
 /// Every page of `list_performance_analysis_report_recommendations`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_performance_analysis_report_recommendations_pages(c: Client, input: ListPerformanceAnalysisReportRecommendationsRequest, max_pages: usize) -> Result[List[ListPerformanceAnalysisReportRecommendationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_performance_analysis_report_recommendations_pages(c: Client, input: ListPerformanceAnalysisReportRecommendationsRequest, max_pages: usize) -> Result[List[ListPerformanceAnalysisReportRecommendationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPerformanceAnalysisReportRecommendationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1566,7 +1566,7 @@ pub fn list_performance_analysis_report_recommendations_pages(c: Client, input: 
 }
 
 /// Lists all the analysis reports created for the DB instance.
-pub fn list_performance_analysis_reports(c: Client, input: ListPerformanceAnalysisReportsRequest) -> Result[ListPerformanceAnalysisReportsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_performance_analysis_reports(c: Client, input: ListPerformanceAnalysisReportsRequest) -> Result[ListPerformanceAnalysisReportsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPerformanceAnalysisReports")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.ListPerformanceAnalysisReports"))
@@ -1582,7 +1582,7 @@ pub fn list_performance_analysis_reports(c: Client, input: ListPerformanceAnalys
 }
 
 /// Every page of `list_performance_analysis_reports`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_performance_analysis_reports_pages(c: Client, input: ListPerformanceAnalysisReportsRequest, max_pages: usize) -> Result[List[ListPerformanceAnalysisReportsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_performance_analysis_reports_pages(c: Client, input: ListPerformanceAnalysisReportsRequest, max_pages: usize) -> Result[List[ListPerformanceAnalysisReportsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPerformanceAnalysisReportsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1605,7 +1605,7 @@ pub fn list_performance_analysis_reports_pages(c: Client, input: ListPerformance
 }
 
 /// Retrieves all the metadata tags associated with Amazon RDS Performance Insights resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.ListTagsForResource"))
@@ -1621,7 +1621,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Adds metadata tags to the Amazon RDS Performance Insights resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.TagResource"))
@@ -1637,7 +1637,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Deletes the metadata tags from the Amazon RDS Performance Insights resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("PerformanceInsightsv20180227.UntagResource"))
@@ -1652,4 +1652,4 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
     Ok(jd_UntagResourceResponse(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pi-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pi-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pi.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pi.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pi-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pi-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pi.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pi.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

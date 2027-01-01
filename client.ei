@@ -39,35 +39,35 @@ import aws.streaming
 import aws.transport
 import aws.tree_hash
 
-pub const VERSION: str = "0.10.2"
+const VERSION: str = "0.10.2"
 
 /// The protocol-neutral types the generated modules use, from eider-smithy's
 /// `smithy.client`: a call's `Error`, the `Request` a protocol layer builds, the `Response`.
-pub type Error = sc.Error
-pub type Request = sc.Request
-pub type Response = sc.Response
-pub type Protocol = sc.Protocol
+type Error = sc.Error
+type Request = sc.Request
+type Response = sc.Response
+type Protocol = sc.Protocol
 
 /// One line about an error.
-pub fn error_text(e: Error) -> String { sc.error_text(e) }
+fn error_text(e: Error) -> String { sc.error_text(e) }
 
 /// The service error's code (`ResourceNotFoundException`), if this is a service error.
-pub fn code(e: Error) -> Option[String] { sc.code(e) }
+fn code(e: Error) -> Option[String] { sc.code(e) }
 
 /// A random UUID (version 4), for idempotency tokens.
-pub fn token() -> String uses io { sc.token() }
+fn token() -> String uses io { sc.token() }
 
 /// An `Invalid` error, for code that turns its own failures into a call's error (the
 /// variants themselves are `smithy.client`'s: match them as `sc.ServiceError(..)` after
 /// `import smithy.client as sc`).
-pub fn invalid(msg: String) -> Error { sc.Invalid(msg) }
+fn invalid(msg: String) -> Error { sc.Invalid(msg) }
 
 /// A service: its SDK id (`DynamoDB`), the signing name (`dynamodb`), protocol, API version,
 /// its endpoint rule set, and for awsJson its target prefix (`DynamoDB_20120810`).
-pub type Service = { id: String, signing_name: String, protocol: Protocol, version: String, rules: endpoints.Rules, target_prefix: String, s3: bool }
+type Service = { id: String, signing_name: String, protocol: Protocol, version: String, rules: endpoints.Rules, target_prefix: String, s3: bool }
 
 /// Settings shared by every client made from them.
-pub type Config = {
+type Config = {
     env: config.Env,
     region: String,
     creds: credentials.Provider,
@@ -87,30 +87,30 @@ pub type Config = {
 }
 
 /// An address `DescribeEndpoints` gave, and when to ask again (`time.mono_ms`).
-type Found = { address: String, until_ms: i64 }
+private type Found = { address: String, until_ms: i64 }
 
 /// What sends a request in place of the network (`with_sender`): it gets the request as it
 /// would go out, unsigned, with `Host`, and returns the response.
-pub type Sender = fn(transport.Outgoing) -> Result[Response, Error]
+type Sender = fn(transport.Outgoing) -> Result[Response, Error]
 
 /// What opens a streamed response in place of the network (`with_opener`).
-pub type Opener = fn(transport.Outgoing) -> Result[pool.Opened, Error]
+type Opener = fn(transport.Outgoing) -> Result[pool.Opened, Error]
 
 /// The largest response body read (S3 objects included): 256 MiB.
-pub const MAX_BODY: usize = 268435456
+const MAX_BODY: usize = 268435456
 
-fn http_for(e: config.Env) -> Result[pool.Client, ioerror.Error] uses fs {
+private fn http_for(e: config.Env) -> Result[pool.Client, ioerror.Error] uses fs {
     transport.client_for(e, MAX_BODY)
 }
 
 /// The configuration from the environment and the shared files: the default credentials
 /// chain, the region (`AWS_REGION`, the profile's `region`; Err if neither), and the rest.
-pub fn load() -> Result[Config, ioerror.Error] uses io, fs {
+fn load() -> Result[Config, ioerror.Error] uses io, fs {
     from_env(config.load())
 }
 
 /// The configuration from an `Env` (tests build one with `config.env_of`).
-pub fn from_env(e: config.Env) -> Result[Config, ioerror.Error] uses fs {
+fn from_env(e: config.Env) -> Result[Config, ioerror.Error] uses fs {
     let region = match config.region(e) {
         Some(r) => r
         None => return Err(ioerror.new(ioerror.InvalidInput, "no region: set AWS_REGION or the profile's `region`"))
@@ -175,11 +175,11 @@ impl Config {
     }
 }
 
-fn in_region(c: Config, region: String) -> Config {
+private fn in_region(c: Config, region: String) -> Config {
     Config(c.env.copy(), region, c.creds, c.http, c.max_attempts, c.timeout, c.endpoint_url.copy(), c.use_fips, c.use_dual_stack, c.quota, c.app_id.copy(), c.send_with, c.open_with, c.message_checksums, c.discovered, c.bearer_token.copy())
 }
 
-fn auth_of(props: endpoints.Value, svc: Service, region: String) -> (String, String, bool) {
+private fn auth_of(props: endpoints.Value, svc: Service, region: String) -> (String, String, bool) {
     let mut name = svc.signing_name.copy()
     let mut reg = region.copy()
     let mut double = !svc.s3
@@ -220,7 +220,7 @@ fn auth_of(props: endpoints.Value, svc: Service, region: String) -> (String, Str
 }
 
 /// The endpoint for a call (exposed for tests and for presigning).
-pub fn endpoint(c: Config, svc: Service, req: Request) -> Result[endpoints.Endpoint, Error] {
+fn endpoint(c: Config, svc: Service, req: Request) -> Result[endpoints.Endpoint, Error] {
     let mut names: List[String] = List.new()
     let mut vals: List[endpoints.Value] = List.new()
     names.push(String.from("Region"))
@@ -268,7 +268,7 @@ pub fn endpoint(c: Config, svc: Service, req: Request) -> Result[endpoints.Endpo
 }
 
 /// `prefix` put before the URL's host.
-fn with_host_prefix(url: String, prefix: String) -> String {
+private fn with_host_prefix(url: String, prefix: String) -> String {
     let u = url.bytes()
     match bytes.find(u, sys.lit("://"), 0) {
         Some(k) => {
@@ -286,7 +286,7 @@ fn with_host_prefix(url: String, prefix: String) -> String {
 /// `request_min_compression_size_bytes`; 10240) and compression isn't turned off
 /// (AWS_DISABLE_REQUEST_COMPRESSION, `disable_request_compression`). `gzip` is added to the
 /// end of `Content-Encoding`.
-fn compressed(c: Config, req: Request) -> Request {
+private fn compressed(c: Config, req: Request) -> Request {
     if !req.compress { return req }
     let off = match config.setting(c.env, "AWS_DISABLE_REQUEST_COMPRESSION", "disable_request_compression") {
         Some(v) => v == String.from("true")
@@ -320,7 +320,7 @@ fn compressed(c: Config, req: Request) -> Request {
     out
 }
 
-fn join_url(base: String, path: String, query: List[(String, String)]) -> String {
+private fn join_url(base: String, path: String, query: List[(String, String)]) -> String {
     let mut u = base.bytes()
     let p = path.bytes()
     // the endpoint's own path, then the request's (S3 path-style puts the bucket in the endpoint)
@@ -342,7 +342,7 @@ fn join_url(base: String, path: String, query: List[(String, String)]) -> String
 }
 
 /// Codes that mean "slow down" (retried, and they count against the quota like any retry).
-fn throttling(code: String) -> bool {
+private fn throttling(code: String) -> bool {
     let b = code.bytes()
     for c in List["Throttling", "ThrottlingException", "ThrottledException", "RequestThrottledException", "TooManyRequestsException", "ProvisionedThroughputExceededException", "TransactionInProgressException", "RequestLimitExceeded", "BandwidthLimitExceeded", "LimitExceededException", "RequestThrottled", "SlowDown", "PriorRequestNotComplete", "EC2ThrottledException"] {
         if bytes.eq(b, sys.lit(c)) { return true }
@@ -350,7 +350,7 @@ fn throttling(code: String) -> bool {
     false
 }
 
-fn transient(code: String, status: i32) -> bool {
+private fn transient(code: String, status: i32) -> bool {
     if status == 500 || status == 502 || status == 503 || status == 504 { return true }
     let b = code.bytes()
     for c in List["RequestTimeout", "RequestTimeoutException", "InternalError", "InternalFailure", "ServiceUnavailable", "IDPCommunicationError"] {
@@ -359,12 +359,12 @@ fn transient(code: String, status: i32) -> bool {
     false
 }
 
-fn expired(code: String) -> bool {
+private fn expired(code: String) -> bool {
     let b = code.bytes()
     bytes.eq(b, sys.lit("ExpiredToken")) || bytes.eq(b, sys.lit("ExpiredTokenException")) || bytes.eq(b, sys.lit("RequestExpired"))
 }
 
-fn backoff(attempt: u32) uses io, clock {
+private fn backoff(attempt: u32) uses io, clock {
     // standard mode: a random fraction of min(20 s, 2^attempt s)
     let mut cap_ms: u64 = 1000
     let mut i: u32 = 0
@@ -380,7 +380,7 @@ fn backoff(attempt: u32) uses io, clock {
     time.sleep_ms(ms as i64)
 }
 
-fn take(q: sync.Lock[i64], cost: i64) -> bool {
+private fn take(q: sync.Lock[i64], cost: i64) -> bool {
     q.modify(|inout n: i64| -> bool {
         let ok = n >= cost
         if ok { n -= cost }
@@ -388,14 +388,14 @@ fn take(q: sync.Lock[i64], cost: i64) -> bool {
     })
 }
 
-fn give(q: sync.Lock[i64], n: i64) {
+private fn give(q: sync.Lock[i64], n: i64) {
     q.modify(|inout x: i64| -> () {
         x += n
         if x > 500 { x = 500 }
     })
 }
 
-fn invocation_id() -> List[u8] uses io {
+private fn invocation_id() -> List[u8] uses io {
     let b = match random.bytes(16) {
         Ok(x) => x
         Err(_) => List.new()
@@ -403,7 +403,7 @@ fn invocation_id() -> List[u8] uses io {
     encoding.hex(b).bytes()
 }
 
-fn user_agent(c: Config, svc: Service) -> List[u8] {
+private fn user_agent(c: Config, svc: Service) -> List[u8] {
     let mut ua = sys.lit("eider-aws/")
     bytes.append(inout ua, sys.lit(VERSION))
     bytes.append(inout ua, sys.lit(" lang/eider api/"))
@@ -420,7 +420,7 @@ fn user_agent(c: Config, svc: Service) -> List[u8] {
 
 /// Sends `req` to `svc` with `c`'s settings: endpoint, signing, retries. Ok for a 2xx or
 /// 3xx answer; a 4xx or 5xx is a `ServiceError`.
-pub fn invoke(c: Config, svc: Service, req0: Request) -> Result[Response, Error] uses net, io, clock, threads, fs {
+fn invoke(c: Config, svc: Service, req0: Request) -> Result[Response, Error] uses net, io, clock, threads, fs {
     match cross_region.needed(svc.id.copy(), req0.op.copy(), c.region.copy(), req0.body) {
         Ok(None) => calling(c, svc, req0, None, false, predict_endpoint(svc, req0))
         Ok(Some(copy)) => calling(c, svc, with_copy_url(c, svc, req0, copy)?, None, false, None)
@@ -429,7 +429,7 @@ pub fn invoke(c: Config, svc: Service, req0: Request) -> Result[Response, Error]
 }
 
 /// Machine Learning's `Predict` goes to the endpoint in its own input, the model's.
-fn predict_endpoint(svc: Service, req: Request) -> Option[String] {
+private fn predict_endpoint(svc: Service, req: Request) -> Option[String] {
     if svc.id != String.from("Machine Learning") || req.op != String.from("Predict") { return None }
     let d = match json.parse(req.body) {
         Ok(d) => d
@@ -445,7 +445,7 @@ fn predict_endpoint(svc: Service, req: Request) -> Option[String] {
 }
 
 /// `req` with the presigned URL a copy from another region needs (`aws.cross_region`).
-fn with_copy_url(c: Config, svc: Service, req: Request, copy: cross_region.Copy) -> Result[Request, Error] uses net, io, clock, threads, fs {
+private fn with_copy_url(c: Config, svc: Service, req: Request, copy: cross_region.Copy) -> Result[Request, Error] uses net, io, clock, threads, fs {
     let ep = endpoint(in_region(c, copy.source_region.copy()), svc, req)?
     let (name, region, _) = auth_of(ep.properties, svc, copy.source_region.copy())
     let (_, host, path) = match transport.split_url(ep.url.copy()) {
@@ -466,7 +466,7 @@ fn with_copy_url(c: Config, svc: Service, req: Request, copy: cross_region.Copy)
 /// A retry starts `src` again; one that can be read only once isn't sent again, and the call ends
 /// with the first attempt's error. Where the signature covers the body and it can't be signed in chunks as S3's is,
 /// `src` is read once before it is sent, for its hash, and has to be one that can be started again. `checksum`: S3 gets the body's CRC-32 after it.
-pub fn invoke_from(c: Config, svc: Service, req0: Request, src: pool.Source, checksum: bool) -> Result[Response, Error] uses net, io, clock, threads, fs {
+fn invoke_from(c: Config, svc: Service, req0: Request, src: pool.Source, checksum: bool) -> Result[Response, Error] uses net, io, clock, threads, fs {
     if src.size.is_none() { return Err(sc.Invalid(String.from("the size of the request body must be known"))) }
     let mut req = req0.copy()
     req.body = List.new()
@@ -476,7 +476,7 @@ pub fn invoke_from(c: Config, svc: Service, req0: Request, src: pool.Source, che
 }
 
 /// Whether the caller gave the body's checksum (`x-amz-checksum-sha256` and the like): S3 takes one.
-pub fn has_checksum(req: Request) -> bool {
+fn has_checksum(req: Request) -> bool {
     for h in req.headers {
         let n = http.lower(h.name)
         if !bytes.starts_with(n, sys.lit("x-amz-checksum-")) { continue }
@@ -486,7 +486,7 @@ pub fn has_checksum(req: Request) -> bool {
 }
 
 /// `src` started once now, which says whether it can be; that body goes to the first `open`.
-fn started(src: pool.Source) -> Result[pool.Source, ioerror.Error] uses io {
+private fn started(src: pool.Source) -> Result[pool.Source, ioerror.Error] uses io {
     let f = src.open
     let first = sync.lock(List[f()?])
     Ok(pool.Source(src.size, || -> Result[http.Body, ioerror.Error] {
@@ -498,7 +498,7 @@ fn started(src: pool.Source) -> Result[pool.Source, ioerror.Error] uses io {
 }
 
 /// A body read whole, for `with_sender`'s function.
-fn all_of(src: pool.Source) -> Result[List[u8], ioerror.Error] uses io {
+private fn all_of(src: pool.Source) -> Result[List[u8], ioerror.Error] uses io {
     let f = src.open
     let b = f()?
     let pull = b.pull
@@ -518,7 +518,7 @@ fn all_of(src: pool.Source) -> Result[List[u8], ioerror.Error] uses io {
 /// `invoke` for the operations of a service that names its endpoints itself (`aws.api#clientDiscoveredEndpoint`:
 /// Timestream): sent to the address the service's `DescribeEndpoints` gives, which is kept for
 /// as long as it says. With an endpoint of your own (`with_endpoint`, `AWS_ENDPOINT_URL`) that one is used.
-pub fn invoke_discovered(c: Config, svc: Service, req: Request) -> Result[Response, Error] uses net, io, clock, threads, fs {
+fn invoke_discovered(c: Config, svc: Service, req: Request) -> Result[Response, Error] uses net, io, clock, threads, fs {
     if c.endpoint_url.is_some() || config.endpoint_url_of(c.env, svc.id.bytes()).is_some() { return invoke(c, svc, req) }
     let creds = match credentials.resolve(c.creds) {
         Ok(x) => x
@@ -540,9 +540,9 @@ pub fn invoke_discovered(c: Config, svc: Service, req: Request) -> Result[Respon
 }
 
 /// How long an expired address goes on being used when asking for a new one fails.
-const STALE_MS: i64 = 60000
+private const STALE_MS: i64 = 60000
 
-fn discover(c: Config, svc: Service, key: String) -> Result[String, Error] uses net, io, clock, threads, fs {
+private fn discover(c: Config, svc: Service, key: String) -> Result[String, Error] uses net, io, clock, threads, fs {
     let known = c.discovered.modify(|inout m: Map[String, Found]| -> Option[Found] { m.get(key.copy()) })
     match known {
         Some(f) => { if time.mono_ms() < f.until_ms { return Ok(f.address.copy()) } }
@@ -561,7 +561,7 @@ fn discover(c: Config, svc: Service, key: String) -> Result[String, Error] uses 
     }
 }
 
-fn described(c: Config, svc: Service) -> Result[Found, Error] uses net, io, clock, threads, fs {
+private fn described(c: Config, svc: Service) -> Result[Found, Error] uses net, io, clock, threads, fs {
     let mut req = sc.request("DescribeEndpoints")
     let ct = match svc.protocol {
         sc.AwsJson1_1 => "application/x-amz-json-1.1"
@@ -597,7 +597,7 @@ fn described(c: Config, svc: Service) -> Result[Found, Error] uses net, io, cloc
     Err(sc.Endpoint(String.from("DescribeEndpoints gave no endpoint")))
 }
 
-fn calling(c: Config, svc: Service, req0: Request, body: Option[pool.Source], checksum: bool, at: Option[String]) -> Result[Response, Error] uses net, io, clock, threads, fs {
+private fn calling(c: Config, svc: Service, req0: Request, body: Option[pool.Source], checksum: bool, at: Option[String]) -> Result[Response, Error] uses net, io, clock, threads, fs {
     let mut failed: Option[Error] = None
     let ep = endpoint(c, svc, req0)?
     let mut req = compressed(c, req0)
@@ -723,7 +723,7 @@ fn calling(c: Config, svc: Service, req0: Request, body: Option[pool.Source], ch
 
 /// The SHA-256 of what `src` gives, in hexadecimal, and with `tree` Glacier's tree hash of it.
 /// `timeout` is for each piece.
-fn hashes_of(src: pool.Source, tree: bool, timeout: time.Duration) -> Result[(List[u8], List[u8]), ioerror.Error] uses io, clock {
+private fn hashes_of(src: pool.Source, tree: bool, timeout: time.Duration) -> Result[(List[u8], List[u8]), ioerror.Error] uses io, clock {
     let f = src.open
     let b = f()?
     let pull = b.pull
@@ -750,13 +750,13 @@ fn hashes_of(src: pool.Source, tree: bool, timeout: time.Duration) -> Result[(Li
 }
 
 /// The most read of a refused streaming request's error document.
-const MAX_ERROR_BODY: usize = 1048576
+private const MAX_ERROR_BODY: usize = 1048576
 
 /// `invoke` for a response that is read as it arrives (an event stream): returns once the
 /// head is there, with the body unread. Refusals and connection failures are retried as
 /// `invoke` retries them; nothing is retried once the body has begun. The caller reads the
 /// body to its end or closes it; `stop.cancel()` ends its reads from another task.
-pub fn open(c: Config, svc: Service, req0: Request, stop: pool.Cancel) -> Result[pool.Opened, Error] uses net, io, clock, threads, fs {
+fn open(c: Config, svc: Service, req0: Request, stop: pool.Cancel) -> Result[pool.Opened, Error] uses net, io, clock, threads, fs {
     let ep = endpoint(c, svc, req0)?
     let req = compressed(c, req0)
     let base = if req.host_prefix.is_empty() { ep.url.copy() } else { with_host_prefix(ep.url.copy(), req.host_prefix.copy()) }
@@ -834,7 +834,7 @@ pub fn open(c: Config, svc: Service, req0: Request, stop: pool.Cancel) -> Result
 /// (`aws.streaming`'s `Duplex`), over an HTTP/2 connection of its own. Returns once the request's head is
 /// sent. A connection that can't be made is retried as `invoke` retries it; nothing is after that, because
 /// the events sent are gone: a refusal comes out of the `Duplex`.
-pub fn duplex(c: Config, svc: Service, req: Request) -> Result[streaming.Duplex, Error] uses net, io, clock, threads, fs {
+fn duplex(c: Config, svc: Service, req: Request) -> Result[streaming.Duplex, Error] uses net, io, clock, threads, fs {
     if c.open_with.is_some() || c.send_with.is_some() {
         return Err(sc.Invalid(String.from("with_sender and with_opener can't stand in for a request with an event stream: use with_endpoint and an HTTP/2 server")))
     }
@@ -864,7 +864,7 @@ pub fn duplex(c: Config, svc: Service, req: Request) -> Result[streaming.Duplex,
 }
 
 /// A 2xx response as it is; for any other, its error document read and turned into the error.
-fn checked(svc: Service, r: pool.Opened) -> Result[pool.Opened, Error] uses io, clock, threads {
+private fn checked(svc: Service, r: pool.Opened) -> Result[pool.Opened, Error] uses io, clock, threads {
     if r.head.status < 300 { return Ok(r) }
     let mut body: List[u8] = List.new()
     let pull = r.body.data.pull
@@ -882,7 +882,7 @@ fn checked(svc: Service, r: pool.Opened) -> Result[pool.Opened, Error] uses io, 
 }
 
 /// A body that is all there, for `with_sender`'s responses.
-fn whole(all: List[u8]) -> pool.Incoming {
+private fn whole(all: List[u8]) -> pool.Incoming {
     let left = sync.lock(all)
     let pull = |max: usize, _dl: time.Deadline| -> Result[List[u8], ioerror.Error] {
         Ok(left.modify(|inout b: List[u8]| -> List[u8] {
@@ -898,7 +898,7 @@ fn whole(all: List[u8]) -> pool.Incoming {
 /// What `o` is signed with, None when it goes out as it is: a call for users without AWS credentials, or
 /// one with a bearer token, which this puts on it. The token is `with_bearer_token`'s, or for
 /// Bedrock (as in AWS's SDKs) the API key in `AWS_BEARER_TOKEN_BEDROCK`.
-fn authorize(c: Config, svc: Service, req: Request, inout o: transport.Outgoing, name: String, region: String, double: bool) -> Result[Option[transport.Signing], Error] uses net, io, clock, threads, fs {
+private fn authorize(c: Config, svc: Service, req: Request, inout o: transport.Outgoing, name: String, region: String, double: bool) -> Result[Option[transport.Signing], Error] uses net, io, clock, threads, fs {
     let token = match req.proof {
         sc.NoProof => return Ok(None)
         sc.AwsSignature => None
@@ -934,7 +934,7 @@ fn authorize(c: Config, svc: Service, req: Request, inout o: transport.Outgoing,
 }
 
 /// The ID in what Route 53 returns as one: `/hostedzone/Z123` is `Z123`. Anything else stays.
-pub fn short_id(id: String) -> String {
+fn short_id(id: String) -> String {
     let b = id.bytes()
     for p in ["/hostedzone/", "/change/", "/delegationset/"] {
         if bytes.starts_with(b, sys.lit(p)) { return txt(bytes.slice(b, p.len(), b.len())) }
@@ -943,7 +943,7 @@ pub fn short_id(id: String) -> String {
 }
 
 /// The request of one attempt, before signing.
-fn outgoing_of(c: Config, svc: Service, req: Request, url: String, ep: endpoints.Endpoint, inv: List[u8], attempt: u32) -> transport.Outgoing {
+private fn outgoing_of(c: Config, svc: Service, req: Request, url: String, ep: endpoints.Endpoint, inv: List[u8], attempt: u32) -> transport.Outgoing {
     let mut o = transport.Outgoing(req.method.copy(), url, req.headers.copy(), req.body.copy())
     for h in ep.headers {
         for v in h.values { o.headers.push(http.Header(h.name.bytes(), v.bytes())) }
@@ -959,7 +959,7 @@ fn outgoing_of(c: Config, svc: Service, req: Request, url: String, ep: endpoints
 }
 
 /// The request as `with_sender`'s and `with_opener`'s functions get it.
-fn unsigned(out: transport.Outgoing) -> Result[transport.Outgoing, Error] uses clock {
+private fn unsigned(out: transport.Outgoing) -> Result[transport.Outgoing, Error] uses clock {
     let mut o = out.copy()
     if o.body.len() > 0 || o.method == String.from("POST") || o.method == String.from("PUT") {
         o.headers.push(transport.header("Content-Length", bytes.from_i64(o.body.len() as i64)))
@@ -972,7 +972,7 @@ fn unsigned(out: transport.Outgoing) -> Result[transport.Outgoing, Error] uses c
 
 /// S3 answers some copies and `CompleteMultipartUpload` with `200` and an `<Error>` document
 /// when they fail after the response has started.
-fn error_in_success(svc: Service, op: String, body: List[u8]) -> bool {
+private fn error_in_success(svc: Service, op: String, body: List[u8]) -> bool {
     if !svc.s3 { return false }
     if !(op == String.from("CopyObject") || op == String.from("UploadPartCopy") || op == String.from("CompleteMultipartUpload")) { return false }
     let mut at = skip_space(body, 0)
@@ -986,7 +986,7 @@ fn error_in_success(svc: Service, op: String, body: List[u8]) -> bool {
     bytes.starts_with(rest, sys.lit("<Error>")) || bytes.starts_with(rest, sys.lit("<Error "))
 }
 
-fn skip_space(b: List[u8], from: usize) -> usize {
+private fn skip_space(b: List[u8], from: usize) -> usize {
     let mut i = from
     while i < b.len() && (b[i] == 32 || b[i] == 9 || b[i] == 10 || b[i] == 13) { i += 1 }
     i
@@ -994,7 +994,7 @@ fn skip_space(b: List[u8], from: usize) -> usize {
 
 /// The bucket's region when S3 says the request went to the wrong one: a `301` or `400` with
 /// an `x-amz-bucket-region` header naming another region.
-fn bucket_region(c: Config, svc: Service, status: i32, headers: List[http.Header]) -> Option[String] {
+private fn bucket_region(c: Config, svc: Service, status: i32, headers: List[http.Header]) -> Option[String] {
     if !svc.s3 || !(status == 301 || status == 400) { return None }
     for h in headers {
         if http.eq_ci_s(h.name, "x-amz-bucket-region") {
@@ -1006,7 +1006,7 @@ fn bucket_region(c: Config, svc: Service, status: i32, headers: List[http.Header
     None
 }
 
-fn txt(b: List[u8]) -> String {
+private fn txt(b: List[u8]) -> String {
     match String.from_bytes(b) {
         Ok(s) => s
         Err(_) => String.from("")

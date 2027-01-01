@@ -15,48 +15,48 @@ import aws.client as runtime
 import aws.partitions
 
 /// A AppConfigData client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("AppConfigData"), String.from("appconfig"), client.RestJson1, String.from("2021-11-11"), rules, String.from("AppConfigData"), false)))
 }
 
-pub type GetLatestConfigurationRequest = { configuration_token: String }
+type GetLatestConfigurationRequest = { configuration_token: String }
 
-pub type GetLatestConfigurationResponse = { next_poll_configuration_token: Option[String], next_poll_interval_in_seconds: i32, content_type: Option[String], configuration: Option[List[u8]], version_label: Option[String] }
+type GetLatestConfigurationResponse = { next_poll_configuration_token: Option[String], next_poll_interval_in_seconds: i32, content_type: Option[String], configuration: Option[List[u8]], version_label: Option[String] }
 
-pub type StartConfigurationSessionRequest = { application_identifier: String, environment_identifier: String, configuration_profile_identifier: String, required_minimum_poll_interval_in_seconds: Option[i32] }
+type StartConfigurationSessionRequest = { application_identifier: String, environment_identifier: String, configuration_profile_identifier: String, required_minimum_poll_interval_in_seconds: Option[i32] }
 
-pub type StartConfigurationSessionResponse = { initial_configuration_token: Option[String] }
+type StartConfigurationSessionResponse = { initial_configuration_token: Option[String] }
 
 /// A GetLatestConfigurationRequest with its required members, the others unset.
-pub fn new_get_latest_configuration_request(configuration_token: String) -> GetLatestConfigurationRequest { GetLatestConfigurationRequest(configuration_token) }
+fn new_get_latest_configuration_request(configuration_token: String) -> GetLatestConfigurationRequest { GetLatestConfigurationRequest(configuration_token) }
 
-fn zero_GetLatestConfigurationRequest() -> GetLatestConfigurationRequest { GetLatestConfigurationRequest(String.from("")) }
+private fn zero_GetLatestConfigurationRequest() -> GetLatestConfigurationRequest { GetLatestConfigurationRequest(String.from("")) }
 
 /// A GetLatestConfigurationResponse with its required members, the others unset.
-pub fn new_get_latest_configuration_response() -> GetLatestConfigurationResponse { GetLatestConfigurationResponse(None, 0, None, None, None) }
+fn new_get_latest_configuration_response() -> GetLatestConfigurationResponse { GetLatestConfigurationResponse(None, 0, None, None, None) }
 
-fn zero_GetLatestConfigurationResponse() -> GetLatestConfigurationResponse { GetLatestConfigurationResponse(None, 0, None, None, None) }
+private fn zero_GetLatestConfigurationResponse() -> GetLatestConfigurationResponse { GetLatestConfigurationResponse(None, 0, None, None, None) }
 
 /// A StartConfigurationSessionRequest with its required members, the others unset.
-pub fn new_start_configuration_session_request(application_identifier: String, environment_identifier: String, configuration_profile_identifier: String) -> StartConfigurationSessionRequest { StartConfigurationSessionRequest(application_identifier, environment_identifier, configuration_profile_identifier, None) }
+fn new_start_configuration_session_request(application_identifier: String, environment_identifier: String, configuration_profile_identifier: String) -> StartConfigurationSessionRequest { StartConfigurationSessionRequest(application_identifier, environment_identifier, configuration_profile_identifier, None) }
 
-fn zero_StartConfigurationSessionRequest() -> StartConfigurationSessionRequest { StartConfigurationSessionRequest(String.from(""), String.from(""), String.from(""), None) }
+private fn zero_StartConfigurationSessionRequest() -> StartConfigurationSessionRequest { StartConfigurationSessionRequest(String.from(""), String.from(""), String.from(""), None) }
 
 /// A StartConfigurationSessionResponse with its required members, the others unset.
-pub fn new_start_configuration_session_response() -> StartConfigurationSessionResponse { StartConfigurationSessionResponse(None) }
+fn new_start_configuration_session_response() -> StartConfigurationSessionResponse { StartConfigurationSessionResponse(None) }
 
-fn zero_StartConfigurationSessionResponse() -> StartConfigurationSessionResponse { StartConfigurationSessionResponse(None) }
+private fn zero_StartConfigurationSessionResponse() -> StartConfigurationSessionResponse { StartConfigurationSessionResponse(None) }
 
-fn js_GetLatestConfigurationRequest(inout w: json.Writer, v: GetLatestConfigurationRequest) {
+private fn js_GetLatestConfigurationRequest(inout w: json.Writer, v: GetLatestConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetLatestConfigurationResponse(d: json.Doc, id: u32) -> GetLatestConfigurationResponse {
+private fn jd_GetLatestConfigurationResponse(d: json.Doc, id: u32) -> GetLatestConfigurationResponse {
     GetLatestConfigurationResponse(
         match codec.member(d, id, "NextPollConfigurationToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "NextPollIntervalInSeconds") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -66,7 +66,7 @@ fn jd_GetLatestConfigurationResponse(d: json.Doc, id: u32) -> GetLatestConfigura
     )
 }
 
-fn js_StartConfigurationSessionRequest(inout w: json.Writer, v: StartConfigurationSessionRequest) {
+private fn js_StartConfigurationSessionRequest(inout w: json.Writer, v: StartConfigurationSessionRequest) {
     w.begin_object()
     w.key(sys.lit("ApplicationIdentifier"))
     w.string(v.application_identifier.bytes())
@@ -84,14 +84,14 @@ fn js_StartConfigurationSessionRequest(inout w: json.Writer, v: StartConfigurati
     w.end_object()
 }
 
-fn jd_StartConfigurationSessionResponse(d: json.Doc, id: u32) -> StartConfigurationSessionResponse {
+private fn jd_StartConfigurationSessionResponse(d: json.Doc, id: u32) -> StartConfigurationSessionResponse {
     StartConfigurationSessionResponse(
         match codec.member(d, id, "InitialConfigurationToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
 /// Retrieves the latest deployed configuration.
-pub fn get_latest_configuration(c: Client, input: GetLatestConfigurationRequest) -> Result[GetLatestConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_latest_configuration(c: Client, input: GetLatestConfigurationRequest) -> Result[GetLatestConfigurationResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetLatestConfiguration")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -121,7 +121,7 @@ pub fn get_latest_configuration(c: Client, input: GetLatestConfigurationRequest)
 }
 
 /// Starts a configuration session used to retrieve a deployed configuration.
-pub fn start_configuration_session(c: Client, input: StartConfigurationSessionRequest) -> Result[StartConfigurationSessionResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_configuration_session(c: Client, input: StartConfigurationSessionRequest) -> Result[StartConfigurationSessionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartConfigurationSession")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -140,4 +140,4 @@ pub fn start_configuration_session(c: Client, input: StartConfigurationSessionRe
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://appconfigdata-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://appconfigdata.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://appconfigdata-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://appconfigdata.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://appconfigdata.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://appconfigdata-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://appconfigdata.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://appconfigdata-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://appconfigdata.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://appconfigdata.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

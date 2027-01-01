@@ -15,235 +15,235 @@ import aws.client as runtime
 import aws.partitions
 
 /// A SSM QuickSetup client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("SSM QuickSetup"), String.from("ssm-quicksetup"), client.RestJson1, String.from("2018-05-10"), rules, String.from("QuickSetup"), false)))
 }
 
 /// Defines the preferences and options for a configuration definition.
-pub type ConfigurationDefinitionInput = { type_: String, parameters: Map[String, String], type_version: Option[String], local_deployment_execution_role_name: Option[String], local_deployment_administration_role_arn: Option[String] }
+type ConfigurationDefinitionInput = { type_: String, parameters: Map[String, String], type_version: Option[String], local_deployment_execution_role_name: Option[String], local_deployment_administration_role_arn: Option[String] }
 
-pub type CreateConfigurationManagerInput = { name: Option[String], description: Option[String], configuration_definitions: List[ConfigurationDefinitionInput], tags: Option[Map[String, String]] }
+type CreateConfigurationManagerInput = { name: Option[String], description: Option[String], configuration_definitions: List[ConfigurationDefinitionInput], tags: Option[Map[String, String]] }
 
-pub type CreateConfigurationManagerOutput = { manager_arn: String }
+type CreateConfigurationManagerOutput = { manager_arn: String }
 
-pub type DeleteConfigurationManagerInput = { manager_arn: String }
+type DeleteConfigurationManagerInput = { manager_arn: String }
 
-pub type GetConfigurationInput = { configuration_id: String }
+type GetConfigurationInput = { configuration_id: String }
 
 /// A summarized description of the status.
-pub type StatusSummary = { status_type: String, status: Option[String], status_message: Option[String], last_updated_at: time.Timestamp, status_details: Option[Map[String, String]] }
+type StatusSummary = { status_type: String, status: Option[String], status_message: Option[String], last_updated_at: time.Timestamp, status_details: Option[Map[String, String]] }
 
-pub type GetConfigurationOutput = { id: Option[String], manager_arn: Option[String], configuration_definition_id: Option[String], type_: Option[String], type_version: Option[String], account: Option[String], region: Option[String], created_at: Option[time.Timestamp], last_modified_at: Option[time.Timestamp], status_summaries: Option[List[StatusSummary]], parameters: Option[Map[String, String]] }
+type GetConfigurationOutput = { id: Option[String], manager_arn: Option[String], configuration_definition_id: Option[String], type_: Option[String], type_version: Option[String], account: Option[String], region: Option[String], created_at: Option[time.Timestamp], last_modified_at: Option[time.Timestamp], status_summaries: Option[List[StatusSummary]], parameters: Option[Map[String, String]] }
 
-pub type GetConfigurationManagerInput = { manager_arn: String }
+type GetConfigurationManagerInput = { manager_arn: String }
 
 /// The definition of a Quick Setup configuration.
-pub type ConfigurationDefinition = { type_: String, parameters: Map[String, String], type_version: Option[String], local_deployment_execution_role_name: Option[String], local_deployment_administration_role_arn: Option[String], id: Option[String] }
+type ConfigurationDefinition = { type_: String, parameters: Map[String, String], type_version: Option[String], local_deployment_execution_role_name: Option[String], local_deployment_administration_role_arn: Option[String], id: Option[String] }
 
-pub type GetConfigurationManagerOutput = { manager_arn: String, description: Option[String], name: Option[String], created_at: Option[time.Timestamp], last_modified_at: Option[time.Timestamp], status_summaries: Option[List[StatusSummary]], configuration_definitions: Option[List[ConfigurationDefinition]], tags: Option[Map[String, String]] }
+type GetConfigurationManagerOutput = { manager_arn: String, description: Option[String], name: Option[String], created_at: Option[time.Timestamp], last_modified_at: Option[time.Timestamp], status_summaries: Option[List[StatusSummary]], configuration_definitions: Option[List[ConfigurationDefinition]], tags: Option[Map[String, String]] }
 
 /// Settings configured for Quick Setup.
-pub type ServiceSettings = { explorer_enabling_role_arn: Option[String] }
+type ServiceSettings = { explorer_enabling_role_arn: Option[String] }
 
-pub type GetServiceSettingsOutput = { service_settings: Option[ServiceSettings] }
+type GetServiceSettingsOutput = { service_settings: Option[ServiceSettings] }
 
 /// A key-value pair to filter results.
-pub type Filter = { key: String, values: List[String] }
+type Filter = { key: String, values: List[String] }
 
-pub type ListConfigurationManagersInput = { starting_token: Option[String], max_items: Option[i32], filters: Option[List[Filter]] }
+type ListConfigurationManagersInput = { starting_token: Option[String], max_items: Option[i32], filters: Option[List[Filter]] }
 
 /// A summarized definition of a Quick Setup configuration definition.
-pub type ConfigurationDefinitionSummary = { id: Option[String], type_: Option[String], type_version: Option[String], first_class_parameters: Option[Map[String, String]] }
+type ConfigurationDefinitionSummary = { id: Option[String], type_: Option[String], type_version: Option[String], first_class_parameters: Option[Map[String, String]] }
 
 /// A summary of a Quick Setup configuration manager.
-pub type ConfigurationManagerSummary = { manager_arn: String, description: Option[String], name: Option[String], status_summaries: Option[List[StatusSummary]], configuration_definition_summaries: Option[List[ConfigurationDefinitionSummary]] }
+type ConfigurationManagerSummary = { manager_arn: String, description: Option[String], name: Option[String], status_summaries: Option[List[StatusSummary]], configuration_definition_summaries: Option[List[ConfigurationDefinitionSummary]] }
 
-pub type ListConfigurationManagersOutput = { configuration_managers_list: Option[List[ConfigurationManagerSummary]], next_token: Option[String] }
+type ListConfigurationManagersOutput = { configuration_managers_list: Option[List[ConfigurationManagerSummary]], next_token: Option[String] }
 
-pub type ListConfigurationsInput = { starting_token: Option[String], max_items: Option[i32], filters: Option[List[Filter]], manager_arn: Option[String], configuration_definition_id: Option[String] }
+type ListConfigurationsInput = { starting_token: Option[String], max_items: Option[i32], filters: Option[List[Filter]], manager_arn: Option[String], configuration_definition_id: Option[String] }
 
 /// Details for a Quick Setup configuration.
-pub type ConfigurationSummary = { id: Option[String], manager_arn: Option[String], configuration_definition_id: Option[String], type_: Option[String], type_version: Option[String], region: Option[String], account: Option[String], created_at: Option[time.Timestamp], first_class_parameters: Option[Map[String, String]], status_summaries: Option[List[StatusSummary]] }
+type ConfigurationSummary = { id: Option[String], manager_arn: Option[String], configuration_definition_id: Option[String], type_: Option[String], type_version: Option[String], region: Option[String], account: Option[String], created_at: Option[time.Timestamp], first_class_parameters: Option[Map[String, String]], status_summaries: Option[List[StatusSummary]] }
 
-pub type ListConfigurationsOutput = { configurations_list: Option[List[ConfigurationSummary]], next_token: Option[String] }
+type ListConfigurationsOutput = { configurations_list: Option[List[ConfigurationSummary]], next_token: Option[String] }
 
 /// Information about the Quick Setup type.
-pub type QuickSetupTypeOutput = { type_: Option[String], latest_version: Option[String] }
+type QuickSetupTypeOutput = { type_: Option[String], latest_version: Option[String] }
 
-pub type ListQuickSetupTypesOutput = { quick_setup_type_list: Option[List[QuickSetupTypeOutput]] }
+type ListQuickSetupTypesOutput = { quick_setup_type_list: Option[List[QuickSetupTypeOutput]] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
 /// Key-value pairs of metadata.
-pub type TagEntry = { key: Option[String], value: Option[String] }
+type TagEntry = { key: Option[String], value: Option[String] }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[TagEntry]] }
+type ListTagsForResourceResponse = { tags: Option[List[TagEntry]] }
 
-pub type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
+type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UpdateConfigurationDefinitionInput = { manager_arn: String, id: String, type_version: Option[String], parameters: Option[Map[String, String]], local_deployment_execution_role_name: Option[String], local_deployment_administration_role_arn: Option[String] }
+type UpdateConfigurationDefinitionInput = { manager_arn: String, id: String, type_version: Option[String], parameters: Option[Map[String, String]], local_deployment_execution_role_name: Option[String], local_deployment_administration_role_arn: Option[String] }
 
-pub type UpdateConfigurationManagerInput = { manager_arn: String, name: Option[String], description: Option[String] }
+type UpdateConfigurationManagerInput = { manager_arn: String, name: Option[String], description: Option[String] }
 
-pub type UpdateServiceSettingsInput = { explorer_enabling_role_arn: Option[String] }
+type UpdateServiceSettingsInput = { explorer_enabling_role_arn: Option[String] }
 
 /// A ConfigurationDefinitionInput with its required members, the others unset.
-pub fn new_configuration_definition_input(type_: String) -> ConfigurationDefinitionInput { ConfigurationDefinitionInput(type_, Map.deterministic(), None, None, None) }
+fn new_configuration_definition_input(type_: String) -> ConfigurationDefinitionInput { ConfigurationDefinitionInput(type_, Map.deterministic(), None, None, None) }
 
-fn zero_ConfigurationDefinitionInput() -> ConfigurationDefinitionInput { ConfigurationDefinitionInput(String.from(""), Map.deterministic(), None, None, None) }
+private fn zero_ConfigurationDefinitionInput() -> ConfigurationDefinitionInput { ConfigurationDefinitionInput(String.from(""), Map.deterministic(), None, None, None) }
 
 /// A CreateConfigurationManagerInput with its required members, the others unset.
-pub fn new_create_configuration_manager_input() -> CreateConfigurationManagerInput { CreateConfigurationManagerInput(None, None, List.new(), None) }
+fn new_create_configuration_manager_input() -> CreateConfigurationManagerInput { CreateConfigurationManagerInput(None, None, List.new(), None) }
 
-fn zero_CreateConfigurationManagerInput() -> CreateConfigurationManagerInput { CreateConfigurationManagerInput(None, None, List.new(), None) }
+private fn zero_CreateConfigurationManagerInput() -> CreateConfigurationManagerInput { CreateConfigurationManagerInput(None, None, List.new(), None) }
 
 /// A CreateConfigurationManagerOutput with its required members, the others unset.
-pub fn new_create_configuration_manager_output(manager_arn: String) -> CreateConfigurationManagerOutput { CreateConfigurationManagerOutput(manager_arn) }
+fn new_create_configuration_manager_output(manager_arn: String) -> CreateConfigurationManagerOutput { CreateConfigurationManagerOutput(manager_arn) }
 
-fn zero_CreateConfigurationManagerOutput() -> CreateConfigurationManagerOutput { CreateConfigurationManagerOutput(String.from("")) }
+private fn zero_CreateConfigurationManagerOutput() -> CreateConfigurationManagerOutput { CreateConfigurationManagerOutput(String.from("")) }
 
 /// A DeleteConfigurationManagerInput with its required members, the others unset.
-pub fn new_delete_configuration_manager_input(manager_arn: String) -> DeleteConfigurationManagerInput { DeleteConfigurationManagerInput(manager_arn) }
+fn new_delete_configuration_manager_input(manager_arn: String) -> DeleteConfigurationManagerInput { DeleteConfigurationManagerInput(manager_arn) }
 
-fn zero_DeleteConfigurationManagerInput() -> DeleteConfigurationManagerInput { DeleteConfigurationManagerInput(String.from("")) }
+private fn zero_DeleteConfigurationManagerInput() -> DeleteConfigurationManagerInput { DeleteConfigurationManagerInput(String.from("")) }
 
 /// A GetConfigurationInput with its required members, the others unset.
-pub fn new_get_configuration_input(configuration_id: String) -> GetConfigurationInput { GetConfigurationInput(configuration_id) }
+fn new_get_configuration_input(configuration_id: String) -> GetConfigurationInput { GetConfigurationInput(configuration_id) }
 
-fn zero_GetConfigurationInput() -> GetConfigurationInput { GetConfigurationInput(String.from("")) }
+private fn zero_GetConfigurationInput() -> GetConfigurationInput { GetConfigurationInput(String.from("")) }
 
 /// A StatusSummary with its required members, the others unset.
-pub fn new_status_summary(status_type: String, last_updated_at: time.Timestamp) -> StatusSummary { StatusSummary(status_type, None, None, last_updated_at, None) }
+fn new_status_summary(status_type: String, last_updated_at: time.Timestamp) -> StatusSummary { StatusSummary(status_type, None, None, last_updated_at, None) }
 
-fn zero_StatusSummary() -> StatusSummary { StatusSummary(String.from(""), None, None, time.unix(0), None) }
+private fn zero_StatusSummary() -> StatusSummary { StatusSummary(String.from(""), None, None, time.unix(0), None) }
 
 /// A GetConfigurationOutput with its required members, the others unset.
-pub fn new_get_configuration_output() -> GetConfigurationOutput { GetConfigurationOutput(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_get_configuration_output() -> GetConfigurationOutput { GetConfigurationOutput(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_GetConfigurationOutput() -> GetConfigurationOutput { GetConfigurationOutput(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_GetConfigurationOutput() -> GetConfigurationOutput { GetConfigurationOutput(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetConfigurationManagerInput with its required members, the others unset.
-pub fn new_get_configuration_manager_input(manager_arn: String) -> GetConfigurationManagerInput { GetConfigurationManagerInput(manager_arn) }
+fn new_get_configuration_manager_input(manager_arn: String) -> GetConfigurationManagerInput { GetConfigurationManagerInput(manager_arn) }
 
-fn zero_GetConfigurationManagerInput() -> GetConfigurationManagerInput { GetConfigurationManagerInput(String.from("")) }
+private fn zero_GetConfigurationManagerInput() -> GetConfigurationManagerInput { GetConfigurationManagerInput(String.from("")) }
 
 /// A ConfigurationDefinition with its required members, the others unset.
-pub fn new_configuration_definition(type_: String) -> ConfigurationDefinition { ConfigurationDefinition(type_, Map.deterministic(), None, None, None, None) }
+fn new_configuration_definition(type_: String) -> ConfigurationDefinition { ConfigurationDefinition(type_, Map.deterministic(), None, None, None, None) }
 
-fn zero_ConfigurationDefinition() -> ConfigurationDefinition { ConfigurationDefinition(String.from(""), Map.deterministic(), None, None, None, None) }
+private fn zero_ConfigurationDefinition() -> ConfigurationDefinition { ConfigurationDefinition(String.from(""), Map.deterministic(), None, None, None, None) }
 
 /// A GetConfigurationManagerOutput with its required members, the others unset.
-pub fn new_get_configuration_manager_output(manager_arn: String) -> GetConfigurationManagerOutput { GetConfigurationManagerOutput(manager_arn, None, None, None, None, None, None, None) }
+fn new_get_configuration_manager_output(manager_arn: String) -> GetConfigurationManagerOutput { GetConfigurationManagerOutput(manager_arn, None, None, None, None, None, None, None) }
 
-fn zero_GetConfigurationManagerOutput() -> GetConfigurationManagerOutput { GetConfigurationManagerOutput(String.from(""), None, None, None, None, None, None, None) }
+private fn zero_GetConfigurationManagerOutput() -> GetConfigurationManagerOutput { GetConfigurationManagerOutput(String.from(""), None, None, None, None, None, None, None) }
 
 /// A ServiceSettings with its required members, the others unset.
-pub fn new_service_settings() -> ServiceSettings { ServiceSettings(None) }
+fn new_service_settings() -> ServiceSettings { ServiceSettings(None) }
 
-fn zero_ServiceSettings() -> ServiceSettings { ServiceSettings(None) }
+private fn zero_ServiceSettings() -> ServiceSettings { ServiceSettings(None) }
 
 /// A GetServiceSettingsOutput with its required members, the others unset.
-pub fn new_get_service_settings_output() -> GetServiceSettingsOutput { GetServiceSettingsOutput(None) }
+fn new_get_service_settings_output() -> GetServiceSettingsOutput { GetServiceSettingsOutput(None) }
 
-fn zero_GetServiceSettingsOutput() -> GetServiceSettingsOutput { GetServiceSettingsOutput(None) }
+private fn zero_GetServiceSettingsOutput() -> GetServiceSettingsOutput { GetServiceSettingsOutput(None) }
 
 /// A Filter with its required members, the others unset.
-pub fn new_filter(key: String) -> Filter { Filter(key, List.new()) }
+fn new_filter(key: String) -> Filter { Filter(key, List.new()) }
 
-fn zero_Filter() -> Filter { Filter(String.from(""), List.new()) }
+private fn zero_Filter() -> Filter { Filter(String.from(""), List.new()) }
 
 /// A ListConfigurationManagersInput with its required members, the others unset.
-pub fn new_list_configuration_managers_input() -> ListConfigurationManagersInput { ListConfigurationManagersInput(None, None, None) }
+fn new_list_configuration_managers_input() -> ListConfigurationManagersInput { ListConfigurationManagersInput(None, None, None) }
 
-fn zero_ListConfigurationManagersInput() -> ListConfigurationManagersInput { ListConfigurationManagersInput(None, None, None) }
+private fn zero_ListConfigurationManagersInput() -> ListConfigurationManagersInput { ListConfigurationManagersInput(None, None, None) }
 
 /// A ConfigurationDefinitionSummary with its required members, the others unset.
-pub fn new_configuration_definition_summary() -> ConfigurationDefinitionSummary { ConfigurationDefinitionSummary(None, None, None, None) }
+fn new_configuration_definition_summary() -> ConfigurationDefinitionSummary { ConfigurationDefinitionSummary(None, None, None, None) }
 
-fn zero_ConfigurationDefinitionSummary() -> ConfigurationDefinitionSummary { ConfigurationDefinitionSummary(None, None, None, None) }
+private fn zero_ConfigurationDefinitionSummary() -> ConfigurationDefinitionSummary { ConfigurationDefinitionSummary(None, None, None, None) }
 
 /// A ConfigurationManagerSummary with its required members, the others unset.
-pub fn new_configuration_manager_summary(manager_arn: String) -> ConfigurationManagerSummary { ConfigurationManagerSummary(manager_arn, None, None, None, None) }
+fn new_configuration_manager_summary(manager_arn: String) -> ConfigurationManagerSummary { ConfigurationManagerSummary(manager_arn, None, None, None, None) }
 
-fn zero_ConfigurationManagerSummary() -> ConfigurationManagerSummary { ConfigurationManagerSummary(String.from(""), None, None, None, None) }
+private fn zero_ConfigurationManagerSummary() -> ConfigurationManagerSummary { ConfigurationManagerSummary(String.from(""), None, None, None, None) }
 
 /// A ListConfigurationManagersOutput with its required members, the others unset.
-pub fn new_list_configuration_managers_output() -> ListConfigurationManagersOutput { ListConfigurationManagersOutput(None, None) }
+fn new_list_configuration_managers_output() -> ListConfigurationManagersOutput { ListConfigurationManagersOutput(None, None) }
 
-fn zero_ListConfigurationManagersOutput() -> ListConfigurationManagersOutput { ListConfigurationManagersOutput(None, None) }
+private fn zero_ListConfigurationManagersOutput() -> ListConfigurationManagersOutput { ListConfigurationManagersOutput(None, None) }
 
 /// A ListConfigurationsInput with its required members, the others unset.
-pub fn new_list_configurations_input() -> ListConfigurationsInput { ListConfigurationsInput(None, None, None, None, None) }
+fn new_list_configurations_input() -> ListConfigurationsInput { ListConfigurationsInput(None, None, None, None, None) }
 
-fn zero_ListConfigurationsInput() -> ListConfigurationsInput { ListConfigurationsInput(None, None, None, None, None) }
+private fn zero_ListConfigurationsInput() -> ListConfigurationsInput { ListConfigurationsInput(None, None, None, None, None) }
 
 /// A ConfigurationSummary with its required members, the others unset.
-pub fn new_configuration_summary() -> ConfigurationSummary { ConfigurationSummary(None, None, None, None, None, None, None, None, None, None) }
+fn new_configuration_summary() -> ConfigurationSummary { ConfigurationSummary(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ConfigurationSummary() -> ConfigurationSummary { ConfigurationSummary(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ConfigurationSummary() -> ConfigurationSummary { ConfigurationSummary(None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListConfigurationsOutput with its required members, the others unset.
-pub fn new_list_configurations_output() -> ListConfigurationsOutput { ListConfigurationsOutput(None, None) }
+fn new_list_configurations_output() -> ListConfigurationsOutput { ListConfigurationsOutput(None, None) }
 
-fn zero_ListConfigurationsOutput() -> ListConfigurationsOutput { ListConfigurationsOutput(None, None) }
+private fn zero_ListConfigurationsOutput() -> ListConfigurationsOutput { ListConfigurationsOutput(None, None) }
 
 /// A QuickSetupTypeOutput with its required members, the others unset.
-pub fn new_quick_setup_type_output() -> QuickSetupTypeOutput { QuickSetupTypeOutput(None, None) }
+fn new_quick_setup_type_output() -> QuickSetupTypeOutput { QuickSetupTypeOutput(None, None) }
 
-fn zero_QuickSetupTypeOutput() -> QuickSetupTypeOutput { QuickSetupTypeOutput(None, None) }
+private fn zero_QuickSetupTypeOutput() -> QuickSetupTypeOutput { QuickSetupTypeOutput(None, None) }
 
 /// A ListQuickSetupTypesOutput with its required members, the others unset.
-pub fn new_list_quick_setup_types_output() -> ListQuickSetupTypesOutput { ListQuickSetupTypesOutput(None) }
+fn new_list_quick_setup_types_output() -> ListQuickSetupTypesOutput { ListQuickSetupTypesOutput(None) }
 
-fn zero_ListQuickSetupTypesOutput() -> ListQuickSetupTypesOutput { ListQuickSetupTypesOutput(None) }
+private fn zero_ListQuickSetupTypesOutput() -> ListQuickSetupTypesOutput { ListQuickSetupTypesOutput(None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A TagEntry with its required members, the others unset.
-pub fn new_tag_entry() -> TagEntry { TagEntry(None, None) }
+fn new_tag_entry() -> TagEntry { TagEntry(None, None) }
 
-fn zero_TagEntry() -> TagEntry { TagEntry(None, None) }
+private fn zero_TagEntry() -> TagEntry { TagEntry(None, None) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UpdateConfigurationDefinitionInput with its required members, the others unset.
-pub fn new_update_configuration_definition_input(manager_arn: String, id: String) -> UpdateConfigurationDefinitionInput { UpdateConfigurationDefinitionInput(manager_arn, id, None, None, None, None) }
+fn new_update_configuration_definition_input(manager_arn: String, id: String) -> UpdateConfigurationDefinitionInput { UpdateConfigurationDefinitionInput(manager_arn, id, None, None, None, None) }
 
-fn zero_UpdateConfigurationDefinitionInput() -> UpdateConfigurationDefinitionInput { UpdateConfigurationDefinitionInput(String.from(""), String.from(""), None, None, None, None) }
+private fn zero_UpdateConfigurationDefinitionInput() -> UpdateConfigurationDefinitionInput { UpdateConfigurationDefinitionInput(String.from(""), String.from(""), None, None, None, None) }
 
 /// A UpdateConfigurationManagerInput with its required members, the others unset.
-pub fn new_update_configuration_manager_input(manager_arn: String) -> UpdateConfigurationManagerInput { UpdateConfigurationManagerInput(manager_arn, None, None) }
+fn new_update_configuration_manager_input(manager_arn: String) -> UpdateConfigurationManagerInput { UpdateConfigurationManagerInput(manager_arn, None, None) }
 
-fn zero_UpdateConfigurationManagerInput() -> UpdateConfigurationManagerInput { UpdateConfigurationManagerInput(String.from(""), None, None) }
+private fn zero_UpdateConfigurationManagerInput() -> UpdateConfigurationManagerInput { UpdateConfigurationManagerInput(String.from(""), None, None) }
 
 /// A UpdateServiceSettingsInput with its required members, the others unset.
-pub fn new_update_service_settings_input() -> UpdateServiceSettingsInput { UpdateServiceSettingsInput(None) }
+fn new_update_service_settings_input() -> UpdateServiceSettingsInput { UpdateServiceSettingsInput(None) }
 
-fn zero_UpdateServiceSettingsInput() -> UpdateServiceSettingsInput { UpdateServiceSettingsInput(None) }
+private fn zero_UpdateServiceSettingsInput() -> UpdateServiceSettingsInput { UpdateServiceSettingsInput(None) }
 
-fn js_CConfigurationParametersMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CConfigurationParametersMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -252,7 +252,7 @@ fn js_CConfigurationParametersMap(inout w: json.Writer, v: Map[String, String]) 
     w.end_object()
 }
 
-fn jd_CConfigurationParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CConfigurationParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -264,7 +264,7 @@ fn jd_CConfigurationParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_ConfigurationDefinitionInput(inout w: json.Writer, v: ConfigurationDefinitionInput) {
+private fn js_ConfigurationDefinitionInput(inout w: json.Writer, v: ConfigurationDefinitionInput) {
     w.begin_object()
     w.key(sys.lit("Type"))
     w.string(v.type_.bytes())
@@ -294,7 +294,7 @@ fn js_ConfigurationDefinitionInput(inout w: json.Writer, v: ConfigurationDefinit
     w.end_object()
 }
 
-fn js_CConfigurationDefinitionsInputList(inout w: json.Writer, v: List[ConfigurationDefinitionInput]) {
+private fn js_CConfigurationDefinitionsInputList(inout w: json.Writer, v: List[ConfigurationDefinitionInput]) {
     w.begin_array()
     for x in v {
         js_ConfigurationDefinitionInput(inout w, x)
@@ -302,7 +302,7 @@ fn js_CConfigurationDefinitionsInputList(inout w: json.Writer, v: List[Configura
     w.end_array()
 }
 
-fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -311,7 +311,7 @@ fn js_CTagsMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -323,7 +323,7 @@ fn jd_CTagsMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateConfigurationManagerInput(inout w: json.Writer, v: CreateConfigurationManagerInput) {
+private fn js_CreateConfigurationManagerInput(inout w: json.Writer, v: CreateConfigurationManagerInput) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -351,23 +351,23 @@ fn js_CreateConfigurationManagerInput(inout w: json.Writer, v: CreateConfigurati
     w.end_object()
 }
 
-fn jd_CreateConfigurationManagerOutput(d: json.Doc, id: u32) -> CreateConfigurationManagerOutput {
+private fn jd_CreateConfigurationManagerOutput(d: json.Doc, id: u32) -> CreateConfigurationManagerOutput {
     CreateConfigurationManagerOutput(
         match codec.member(d, id, "ManagerArn") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DeleteConfigurationManagerInput(inout w: json.Writer, v: DeleteConfigurationManagerInput) {
+private fn js_DeleteConfigurationManagerInput(inout w: json.Writer, v: DeleteConfigurationManagerInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_GetConfigurationInput(inout w: json.Writer, v: GetConfigurationInput) {
+private fn js_GetConfigurationInput(inout w: json.Writer, v: GetConfigurationInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CStatusDetails(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CStatusDetails(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -379,7 +379,7 @@ fn jd_CStatusDetails(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_StatusSummary(d: json.Doc, id: u32) -> StatusSummary {
+private fn jd_StatusSummary(d: json.Doc, id: u32) -> StatusSummary {
     StatusSummary(
         match codec.member(d, id, "StatusType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -389,7 +389,7 @@ fn jd_StatusSummary(d: json.Doc, id: u32) -> StatusSummary {
     )
 }
 
-fn jd_CStatusSummariesList(d: json.Doc, id: u32) -> List[StatusSummary] {
+private fn jd_CStatusSummariesList(d: json.Doc, id: u32) -> List[StatusSummary] {
     let mut out: List[StatusSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -398,7 +398,7 @@ fn jd_CStatusSummariesList(d: json.Doc, id: u32) -> List[StatusSummary] {
     out
 }
 
-fn jd_GetConfigurationOutput(d: json.Doc, id: u32) -> GetConfigurationOutput {
+private fn jd_GetConfigurationOutput(d: json.Doc, id: u32) -> GetConfigurationOutput {
     GetConfigurationOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ManagerArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -414,12 +414,12 @@ fn jd_GetConfigurationOutput(d: json.Doc, id: u32) -> GetConfigurationOutput {
     )
 }
 
-fn js_GetConfigurationManagerInput(inout w: json.Writer, v: GetConfigurationManagerInput) {
+private fn js_GetConfigurationManagerInput(inout w: json.Writer, v: GetConfigurationManagerInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ConfigurationDefinition(d: json.Doc, id: u32) -> ConfigurationDefinition {
+private fn jd_ConfigurationDefinition(d: json.Doc, id: u32) -> ConfigurationDefinition {
     ConfigurationDefinition(
         match codec.member(d, id, "Type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Parameters") { Some(n) => jd_CConfigurationParametersMap(d, n), None => Map.deterministic() },
@@ -430,7 +430,7 @@ fn jd_ConfigurationDefinition(d: json.Doc, id: u32) -> ConfigurationDefinition {
     )
 }
 
-fn jd_CConfigurationDefinitionsList(d: json.Doc, id: u32) -> List[ConfigurationDefinition] {
+private fn jd_CConfigurationDefinitionsList(d: json.Doc, id: u32) -> List[ConfigurationDefinition] {
     let mut out: List[ConfigurationDefinition] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -439,7 +439,7 @@ fn jd_CConfigurationDefinitionsList(d: json.Doc, id: u32) -> List[ConfigurationD
     out
 }
 
-fn jd_GetConfigurationManagerOutput(d: json.Doc, id: u32) -> GetConfigurationManagerOutput {
+private fn jd_GetConfigurationManagerOutput(d: json.Doc, id: u32) -> GetConfigurationManagerOutput {
     GetConfigurationManagerOutput(
         match codec.member(d, id, "ManagerArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -452,19 +452,19 @@ fn jd_GetConfigurationManagerOutput(d: json.Doc, id: u32) -> GetConfigurationMan
     )
 }
 
-fn jd_ServiceSettings(d: json.Doc, id: u32) -> ServiceSettings {
+private fn jd_ServiceSettings(d: json.Doc, id: u32) -> ServiceSettings {
     ServiceSettings(
         match codec.member(d, id, "ExplorerEnablingRoleArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_GetServiceSettingsOutput(d: json.Doc, id: u32) -> GetServiceSettingsOutput {
+private fn jd_GetServiceSettingsOutput(d: json.Doc, id: u32) -> GetServiceSettingsOutput {
     GetServiceSettingsOutput(
         match codec.member(d, id, "ServiceSettings") { Some(n) => Some(jd_ServiceSettings(d, n)), None => None }
     )
 }
 
-fn js_CFilterValues(inout w: json.Writer, v: List[String]) {
+private fn js_CFilterValues(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -472,7 +472,7 @@ fn js_CFilterValues(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_Filter(inout w: json.Writer, v: Filter) {
+private fn js_Filter(inout w: json.Writer, v: Filter) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -481,7 +481,7 @@ fn js_Filter(inout w: json.Writer, v: Filter) {
     w.end_object()
 }
 
-fn js_CFiltersList(inout w: json.Writer, v: List[Filter]) {
+private fn js_CFiltersList(inout w: json.Writer, v: List[Filter]) {
     w.begin_array()
     for x in v {
         js_Filter(inout w, x)
@@ -489,7 +489,7 @@ fn js_CFiltersList(inout w: json.Writer, v: List[Filter]) {
     w.end_array()
 }
 
-fn js_ListConfigurationManagersInput(inout w: json.Writer, v: ListConfigurationManagersInput) {
+private fn js_ListConfigurationManagersInput(inout w: json.Writer, v: ListConfigurationManagersInput) {
     w.begin_object()
     match v.starting_token {
         Some(x) => {
@@ -515,7 +515,7 @@ fn js_ListConfigurationManagersInput(inout w: json.Writer, v: ListConfigurationM
     w.end_object()
 }
 
-fn jd_ConfigurationDefinitionSummary(d: json.Doc, id: u32) -> ConfigurationDefinitionSummary {
+private fn jd_ConfigurationDefinitionSummary(d: json.Doc, id: u32) -> ConfigurationDefinitionSummary {
     ConfigurationDefinitionSummary(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -524,7 +524,7 @@ fn jd_ConfigurationDefinitionSummary(d: json.Doc, id: u32) -> ConfigurationDefin
     )
 }
 
-fn jd_CConfigurationDefinitionSummariesList(d: json.Doc, id: u32) -> List[ConfigurationDefinitionSummary] {
+private fn jd_CConfigurationDefinitionSummariesList(d: json.Doc, id: u32) -> List[ConfigurationDefinitionSummary] {
     let mut out: List[ConfigurationDefinitionSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -533,7 +533,7 @@ fn jd_CConfigurationDefinitionSummariesList(d: json.Doc, id: u32) -> List[Config
     out
 }
 
-fn jd_ConfigurationManagerSummary(d: json.Doc, id: u32) -> ConfigurationManagerSummary {
+private fn jd_ConfigurationManagerSummary(d: json.Doc, id: u32) -> ConfigurationManagerSummary {
     ConfigurationManagerSummary(
         match codec.member(d, id, "ManagerArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -543,7 +543,7 @@ fn jd_ConfigurationManagerSummary(d: json.Doc, id: u32) -> ConfigurationManagerS
     )
 }
 
-fn jd_CConfigurationManagerList(d: json.Doc, id: u32) -> List[ConfigurationManagerSummary] {
+private fn jd_CConfigurationManagerList(d: json.Doc, id: u32) -> List[ConfigurationManagerSummary] {
     let mut out: List[ConfigurationManagerSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -552,14 +552,14 @@ fn jd_CConfigurationManagerList(d: json.Doc, id: u32) -> List[ConfigurationManag
     out
 }
 
-fn jd_ListConfigurationManagersOutput(d: json.Doc, id: u32) -> ListConfigurationManagersOutput {
+private fn jd_ListConfigurationManagersOutput(d: json.Doc, id: u32) -> ListConfigurationManagersOutput {
     ListConfigurationManagersOutput(
         match codec.member(d, id, "ConfigurationManagersList") { Some(n) => Some(jd_CConfigurationManagerList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListConfigurationsInput(inout w: json.Writer, v: ListConfigurationsInput) {
+private fn js_ListConfigurationsInput(inout w: json.Writer, v: ListConfigurationsInput) {
     w.begin_object()
     match v.starting_token {
         Some(x) => {
@@ -599,7 +599,7 @@ fn js_ListConfigurationsInput(inout w: json.Writer, v: ListConfigurationsInput) 
     w.end_object()
 }
 
-fn jd_ConfigurationSummary(d: json.Doc, id: u32) -> ConfigurationSummary {
+private fn jd_ConfigurationSummary(d: json.Doc, id: u32) -> ConfigurationSummary {
     ConfigurationSummary(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ManagerArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -614,7 +614,7 @@ fn jd_ConfigurationSummary(d: json.Doc, id: u32) -> ConfigurationSummary {
     )
 }
 
-fn jd_CConfigurationsList(d: json.Doc, id: u32) -> List[ConfigurationSummary] {
+private fn jd_CConfigurationsList(d: json.Doc, id: u32) -> List[ConfigurationSummary] {
     let mut out: List[ConfigurationSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -623,21 +623,21 @@ fn jd_CConfigurationsList(d: json.Doc, id: u32) -> List[ConfigurationSummary] {
     out
 }
 
-fn jd_ListConfigurationsOutput(d: json.Doc, id: u32) -> ListConfigurationsOutput {
+private fn jd_ListConfigurationsOutput(d: json.Doc, id: u32) -> ListConfigurationsOutput {
     ListConfigurationsOutput(
         match codec.member(d, id, "ConfigurationsList") { Some(n) => Some(jd_CConfigurationsList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_QuickSetupTypeOutput(d: json.Doc, id: u32) -> QuickSetupTypeOutput {
+private fn jd_QuickSetupTypeOutput(d: json.Doc, id: u32) -> QuickSetupTypeOutput {
     QuickSetupTypeOutput(
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "LatestVersion") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CQuickSetupTypeList(d: json.Doc, id: u32) -> List[QuickSetupTypeOutput] {
+private fn jd_CQuickSetupTypeList(d: json.Doc, id: u32) -> List[QuickSetupTypeOutput] {
     let mut out: List[QuickSetupTypeOutput] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -646,25 +646,25 @@ fn jd_CQuickSetupTypeList(d: json.Doc, id: u32) -> List[QuickSetupTypeOutput] {
     out
 }
 
-fn jd_ListQuickSetupTypesOutput(d: json.Doc, id: u32) -> ListQuickSetupTypesOutput {
+private fn jd_ListQuickSetupTypesOutput(d: json.Doc, id: u32) -> ListQuickSetupTypesOutput {
     ListQuickSetupTypesOutput(
         match codec.member(d, id, "QuickSetupTypeList") { Some(n) => Some(jd_CQuickSetupTypeList(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_TagEntry(d: json.Doc, id: u32) -> TagEntry {
+private fn jd_TagEntry(d: json.Doc, id: u32) -> TagEntry {
     TagEntry(
         match codec.member(d, id, "Key") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Value") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> List[TagEntry] {
+private fn jd_CTags(d: json.Doc, id: u32) -> List[TagEntry] {
     let mut out: List[TagEntry] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -673,20 +673,20 @@ fn jd_CTags(d: json.Doc, id: u32) -> List[TagEntry] {
     out
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTags(d, n)), None => None }
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("Tags"))
     js_CTagsMap(inout w, v.tags)
     w.end_object()
 }
 
-fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -694,12 +694,12 @@ fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_UpdateConfigurationDefinitionInput(inout w: json.Writer, v: UpdateConfigurationDefinitionInput) {
+private fn js_UpdateConfigurationDefinitionInput(inout w: json.Writer, v: UpdateConfigurationDefinitionInput) {
     w.begin_object()
     match v.type_version {
         Some(x) => {
@@ -732,7 +732,7 @@ fn js_UpdateConfigurationDefinitionInput(inout w: json.Writer, v: UpdateConfigur
     w.end_object()
 }
 
-fn js_UpdateConfigurationManagerInput(inout w: json.Writer, v: UpdateConfigurationManagerInput) {
+private fn js_UpdateConfigurationManagerInput(inout w: json.Writer, v: UpdateConfigurationManagerInput) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -751,7 +751,7 @@ fn js_UpdateConfigurationManagerInput(inout w: json.Writer, v: UpdateConfigurati
     w.end_object()
 }
 
-fn js_UpdateServiceSettingsInput(inout w: json.Writer, v: UpdateServiceSettingsInput) {
+private fn js_UpdateServiceSettingsInput(inout w: json.Writer, v: UpdateServiceSettingsInput) {
     w.begin_object()
     match v.explorer_enabling_role_arn {
         Some(x) => {
@@ -764,7 +764,7 @@ fn js_UpdateServiceSettingsInput(inout w: json.Writer, v: UpdateServiceSettingsI
 }
 
 /// Creates a Quick Setup configuration manager resource.
-pub fn create_configuration_manager(c: Client, input: CreateConfigurationManagerInput) -> Result[CreateConfigurationManagerOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_configuration_manager(c: Client, input: CreateConfigurationManagerInput) -> Result[CreateConfigurationManagerOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateConfigurationManager")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -784,7 +784,7 @@ pub fn create_configuration_manager(c: Client, input: CreateConfigurationManager
 }
 
 /// Deletes a configuration manager.
-pub fn delete_configuration_manager(c: Client, input: DeleteConfigurationManagerInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_configuration_manager(c: Client, input: DeleteConfigurationManagerInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteConfigurationManager")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -797,7 +797,7 @@ pub fn delete_configuration_manager(c: Client, input: DeleteConfigurationManager
 }
 
 /// Returns details about the specified configuration.
-pub fn get_configuration(c: Client, input: GetConfigurationInput) -> Result[GetConfigurationOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_configuration(c: Client, input: GetConfigurationInput) -> Result[GetConfigurationOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetConfiguration")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -814,7 +814,7 @@ pub fn get_configuration(c: Client, input: GetConfigurationInput) -> Result[GetC
 }
 
 /// Returns a configuration manager.
-pub fn get_configuration_manager(c: Client, input: GetConfigurationManagerInput) -> Result[GetConfigurationManagerOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_configuration_manager(c: Client, input: GetConfigurationManagerInput) -> Result[GetConfigurationManagerOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetConfigurationManager")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -831,7 +831,7 @@ pub fn get_configuration_manager(c: Client, input: GetConfigurationManagerInput)
 }
 
 /// Returns settings configured for Quick Setup in the requesting Amazon Web Services account and Amazon Web Services Region.
-pub fn get_service_settings(c: Client) -> Result[GetServiceSettingsOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_service_settings(c: Client) -> Result[GetServiceSettingsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetServiceSettings")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -847,7 +847,7 @@ pub fn get_service_settings(c: Client) -> Result[GetServiceSettingsOutput, clien
 }
 
 /// Returns Quick Setup configuration managers.
-pub fn list_configuration_managers(c: Client, input: ListConfigurationManagersInput) -> Result[ListConfigurationManagersOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_configuration_managers(c: Client, input: ListConfigurationManagersInput) -> Result[ListConfigurationManagersOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListConfigurationManagers")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -867,7 +867,7 @@ pub fn list_configuration_managers(c: Client, input: ListConfigurationManagersIn
 }
 
 /// Every page of `list_configuration_managers`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_configuration_managers_pages(c: Client, input: ListConfigurationManagersInput, max_pages: usize) -> Result[List[ListConfigurationManagersOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_configuration_managers_pages(c: Client, input: ListConfigurationManagersInput, max_pages: usize) -> Result[List[ListConfigurationManagersOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListConfigurationManagersOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -890,7 +890,7 @@ pub fn list_configuration_managers_pages(c: Client, input: ListConfigurationMana
 }
 
 /// Returns configurations deployed by Quick Setup in the requesting Amazon Web Services account and Amazon Web Services Region.
-pub fn list_configurations(c: Client, input: ListConfigurationsInput) -> Result[ListConfigurationsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_configurations(c: Client, input: ListConfigurationsInput) -> Result[ListConfigurationsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListConfigurations")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -910,7 +910,7 @@ pub fn list_configurations(c: Client, input: ListConfigurationsInput) -> Result[
 }
 
 /// Every page of `list_configurations`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_configurations_pages(c: Client, input: ListConfigurationsInput, max_pages: usize) -> Result[List[ListConfigurationsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_configurations_pages(c: Client, input: ListConfigurationsInput, max_pages: usize) -> Result[List[ListConfigurationsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListConfigurationsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -933,7 +933,7 @@ pub fn list_configurations_pages(c: Client, input: ListConfigurationsInput, max_
 }
 
 /// Returns the available Quick Setup types.
-pub fn list_quick_setup_types(c: Client) -> Result[ListQuickSetupTypesOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_quick_setup_types(c: Client) -> Result[ListQuickSetupTypesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListQuickSetupTypes")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -949,7 +949,7 @@ pub fn list_quick_setup_types(c: Client) -> Result[ListQuickSetupTypesOutput, cl
 }
 
 /// Returns tags assigned to the resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -966,7 +966,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Assigns key-value pairs of metadata to Amazon Web Services resources.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -983,7 +983,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Err
 }
 
 /// Removes tags from the specified resource.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -999,7 +999,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client
 }
 
 /// Updates a Quick Setup configuration definition.
-pub fn update_configuration_definition(c: Client, input: UpdateConfigurationDefinitionInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn update_configuration_definition(c: Client, input: UpdateConfigurationDefinitionInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateConfigurationDefinition")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1018,7 +1018,7 @@ pub fn update_configuration_definition(c: Client, input: UpdateConfigurationDefi
 }
 
 /// Updates a Quick Setup configuration manager.
-pub fn update_configuration_manager(c: Client, input: UpdateConfigurationManagerInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn update_configuration_manager(c: Client, input: UpdateConfigurationManagerInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateConfigurationManager")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1035,7 +1035,7 @@ pub fn update_configuration_manager(c: Client, input: UpdateConfigurationManager
 }
 
 /// Updates settings configured for Quick Setup.
-pub fn update_service_settings(c: Client, input: UpdateServiceSettingsInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn update_service_settings(c: Client, input: UpdateServiceSettingsInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateServiceSettings")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1050,4 +1050,4 @@ pub fn update_service_settings(c: Client, input: UpdateServiceSettingsInput) -> 
     Ok(())
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ssm-quicksetup-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ssm-quicksetup-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ssm-quicksetup.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ssm-quicksetup.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ssm-quicksetup-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ssm-quicksetup-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ssm-quicksetup.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://ssm-quicksetup.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

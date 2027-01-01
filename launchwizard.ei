@@ -15,340 +15,340 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Launch Wizard client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Launch Wizard"), String.from("launchwizard"), client.RestJson1, String.from("2018-05-10"), rules, String.from("LaunchWizard"), false)))
 }
 
-pub type CreateDeploymentInput = { workload_name: String, deployment_pattern_name: String, name: String, specifications: Map[String, String], dry_run: Option[bool], tags: Option[Map[String, String]] }
+type CreateDeploymentInput = { workload_name: String, deployment_pattern_name: String, name: String, specifications: Map[String, String], dry_run: Option[bool], tags: Option[Map[String, String]] }
 
-pub type CreateDeploymentOutput = { deployment_id: Option[String] }
+type CreateDeploymentOutput = { deployment_id: Option[String] }
 
-pub type DeleteDeploymentInput = { deployment_id: String }
+type DeleteDeploymentInput = { deployment_id: String }
 
-pub type DeleteDeploymentOutput = { status: Option[String], status_reason: Option[String] }
+type DeleteDeploymentOutput = { status: Option[String], status_reason: Option[String] }
 
-pub type GetDeploymentInput = { deployment_id: String }
+type GetDeploymentInput = { deployment_id: String }
 
 /// The data associated with a deployment.
-pub type DeploymentData = { name: Option[String], id: Option[String], workload_name: Option[String], pattern_name: Option[String], status: Option[String], created_at: Option[time.Timestamp], modified_at: Option[time.Timestamp], specifications: Option[Map[String, String]], resource_group: Option[String], deleted_at: Option[time.Timestamp], tags: Option[Map[String, String]], deployment_arn: Option[String] }
+type DeploymentData = { name: Option[String], id: Option[String], workload_name: Option[String], pattern_name: Option[String], status: Option[String], created_at: Option[time.Timestamp], modified_at: Option[time.Timestamp], specifications: Option[Map[String, String]], resource_group: Option[String], deleted_at: Option[time.Timestamp], tags: Option[Map[String, String]], deployment_arn: Option[String] }
 
-pub type GetDeploymentOutput = { deployment: Option[DeploymentData] }
+type GetDeploymentOutput = { deployment: Option[DeploymentData] }
 
-pub type GetDeploymentPatternVersionInput = { workload_name: String, deployment_pattern_name: String, deployment_pattern_version_name: String }
+type GetDeploymentPatternVersionInput = { workload_name: String, deployment_pattern_name: String, deployment_pattern_version_name: String }
 
 /// Describes a deployment pattern version summary.
-pub type DeploymentPatternVersionDataSummary = { deployment_pattern_version_name: Option[String], description: Option[String], documentation_url: Option[String], workload_name: Option[String], deployment_pattern_name: Option[String] }
+type DeploymentPatternVersionDataSummary = { deployment_pattern_version_name: Option[String], description: Option[String], documentation_url: Option[String], workload_name: Option[String], deployment_pattern_name: Option[String] }
 
-pub type GetDeploymentPatternVersionOutput = { deployment_pattern_version: Option[DeploymentPatternVersionDataSummary] }
+type GetDeploymentPatternVersionOutput = { deployment_pattern_version: Option[DeploymentPatternVersionDataSummary] }
 
-pub type GetWorkloadInput = { workload_name: String }
+type GetWorkloadInput = { workload_name: String }
 
 /// The deployment must be initiated from the AWS Organizations management account.
-pub type ManagementAccountConstraint = { unused_: bool }
+type ManagementAccountConstraint = { unused_: bool }
 
 /// The deployment must be initiated from a delegated administrator account for the specified service principal.
-pub type DelegatedAdminConstraint = { service_principal: String }
+type DelegatedAdminConstraint = { service_principal: String }
 
 /// A constraint on which AWS account a deployment can be initiated from.
-pub type AccountConstraint = | AccountConstraint_managementAccount | AccountConstraint_delegatedAdmin(v: DelegatedAdminConstraint) | AccountConstraint_Unknown(name: String)
+type AccountConstraint = | AccountConstraint_managementAccount | AccountConstraint_delegatedAdmin(v: DelegatedAdminConstraint) | AccountConstraint_Unknown(name: String)
 
 /// Describes a workload.
-pub type WorkloadData = { workload_name: Option[String], display_name: Option[String], status: Option[String], account_constraints: Option[List[AccountConstraint]], description: Option[String], documentation_url: Option[String], icon_url: Option[String], status_message: Option[String] }
+type WorkloadData = { workload_name: Option[String], display_name: Option[String], status: Option[String], account_constraints: Option[List[AccountConstraint]], description: Option[String], documentation_url: Option[String], icon_url: Option[String], status_message: Option[String] }
 
-pub type GetWorkloadOutput = { workload: Option[WorkloadData] }
+type GetWorkloadOutput = { workload: Option[WorkloadData] }
 
-pub type GetWorkloadDeploymentPatternInput = { workload_name: String, deployment_pattern_name: String }
+type GetWorkloadDeploymentPatternInput = { workload_name: String, deployment_pattern_name: String }
 
 /// A field that details a condition of the specifications for a deployment.
-pub type DeploymentConditionalField = { name: Option[String], value: Option[String], comparator: Option[String] }
+type DeploymentConditionalField = { name: Option[String], value: Option[String], comparator: Option[String] }
 
 /// A field that details a specification of a deployment pattern.
-pub type DeploymentSpecificationsField = { name: Option[String], description: Option[String], allowed_values: Option[List[String]], required: Option[String], conditionals: Option[List[DeploymentConditionalField]] }
+type DeploymentSpecificationsField = { name: Option[String], description: Option[String], allowed_values: Option[List[String]], required: Option[String], conditionals: Option[List[DeploymentConditionalField]] }
 
 /// The data that details a workload deployment pattern.
-pub type WorkloadDeploymentPatternData = { workload_name: Option[String], deployment_pattern_name: Option[String], workload_version_name: Option[String], deployment_pattern_version_name: Option[String], display_name: Option[String], description: Option[String], status: Option[String], status_message: Option[String], account_constraints: Option[List[AccountConstraint]], specifications: Option[List[DeploymentSpecificationsField]] }
+type WorkloadDeploymentPatternData = { workload_name: Option[String], deployment_pattern_name: Option[String], workload_version_name: Option[String], deployment_pattern_version_name: Option[String], display_name: Option[String], description: Option[String], status: Option[String], status_message: Option[String], account_constraints: Option[List[AccountConstraint]], specifications: Option[List[DeploymentSpecificationsField]] }
 
-pub type GetWorkloadDeploymentPatternOutput = { workload_deployment_pattern: Option[WorkloadDeploymentPatternData] }
+type GetWorkloadDeploymentPatternOutput = { workload_deployment_pattern: Option[WorkloadDeploymentPatternData] }
 
-pub type ListDeploymentEventsInput = { deployment_id: String, max_results: Option[i32], next_token: Option[String] }
+type ListDeploymentEventsInput = { deployment_id: String, max_results: Option[i32], next_token: Option[String] }
 
 /// A summary of the deployment event data.
-pub type DeploymentEventDataSummary = { name: Option[String], description: Option[String], status: Option[String], status_reason: Option[String], timestamp: Option[time.Timestamp], metadata: Option[Map[String, String]] }
+type DeploymentEventDataSummary = { name: Option[String], description: Option[String], status: Option[String], status_reason: Option[String], timestamp: Option[time.Timestamp], metadata: Option[Map[String, String]] }
 
-pub type ListDeploymentEventsOutput = { deployment_events: Option[List[DeploymentEventDataSummary]], next_token: Option[String] }
+type ListDeploymentEventsOutput = { deployment_events: Option[List[DeploymentEventDataSummary]], next_token: Option[String] }
 
 /// A filter for deployment pattern versions.
-pub type DeploymentPatternVersionFilter = { name: String, values: List[String] }
+type DeploymentPatternVersionFilter = { name: String, values: List[String] }
 
-pub type ListDeploymentPatternVersionsInput = { workload_name: String, deployment_pattern_name: String, max_results: Option[i32], next_token: Option[String], filters: Option[List[DeploymentPatternVersionFilter]] }
+type ListDeploymentPatternVersionsInput = { workload_name: String, deployment_pattern_name: String, max_results: Option[i32], next_token: Option[String], filters: Option[List[DeploymentPatternVersionFilter]] }
 
-pub type ListDeploymentPatternVersionsOutput = { deployment_pattern_versions: Option[List[DeploymentPatternVersionDataSummary]], next_token: Option[String] }
+type ListDeploymentPatternVersionsOutput = { deployment_pattern_versions: Option[List[DeploymentPatternVersionDataSummary]], next_token: Option[String] }
 
 /// A filter name and value pair that is used to return more specific results from a describe operation.
-pub type DeploymentFilter = { name: Option[String], values: Option[List[String]] }
+type DeploymentFilter = { name: Option[String], values: Option[List[String]] }
 
-pub type ListDeploymentsInput = { filters: Option[List[DeploymentFilter]], max_results: Option[i32], next_token: Option[String] }
+type ListDeploymentsInput = { filters: Option[List[DeploymentFilter]], max_results: Option[i32], next_token: Option[String] }
 
 /// A summary of the deployment data.
-pub type DeploymentDataSummary = { name: Option[String], id: Option[String], workload_name: Option[String], pattern_name: Option[String], status: Option[String], created_at: Option[time.Timestamp], modified_at: Option[time.Timestamp] }
+type DeploymentDataSummary = { name: Option[String], id: Option[String], workload_name: Option[String], pattern_name: Option[String], status: Option[String], created_at: Option[time.Timestamp], modified_at: Option[time.Timestamp] }
 
-pub type ListDeploymentsOutput = { deployments: Option[List[DeploymentDataSummary]], next_token: Option[String] }
+type ListDeploymentsOutput = { deployments: Option[List[DeploymentDataSummary]], next_token: Option[String] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
+type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
 
-pub type ListWorkloadDeploymentPatternsInput = { workload_name: String, max_results: Option[i32], next_token: Option[String] }
+type ListWorkloadDeploymentPatternsInput = { workload_name: String, max_results: Option[i32], next_token: Option[String] }
 
 /// Describes a workload deployment pattern.
-pub type WorkloadDeploymentPatternDataSummary = { workload_name: Option[String], deployment_pattern_name: Option[String], workload_version_name: Option[String], deployment_pattern_version_name: Option[String], display_name: Option[String], description: Option[String], status: Option[String], status_message: Option[String], account_constraints: Option[List[AccountConstraint]] }
+type WorkloadDeploymentPatternDataSummary = { workload_name: Option[String], deployment_pattern_name: Option[String], workload_version_name: Option[String], deployment_pattern_version_name: Option[String], display_name: Option[String], description: Option[String], status: Option[String], status_message: Option[String], account_constraints: Option[List[AccountConstraint]] }
 
-pub type ListWorkloadDeploymentPatternsOutput = { workload_deployment_patterns: Option[List[WorkloadDeploymentPatternDataSummary]], next_token: Option[String] }
+type ListWorkloadDeploymentPatternsOutput = { workload_deployment_patterns: Option[List[WorkloadDeploymentPatternDataSummary]], next_token: Option[String] }
 
-pub type ListWorkloadsInput = { max_results: Option[i32], next_token: Option[String] }
+type ListWorkloadsInput = { max_results: Option[i32], next_token: Option[String] }
 
 /// Describes workload data.
-pub type WorkloadDataSummary = { workload_name: Option[String], display_name: Option[String], status: Option[String], account_constraints: Option[List[AccountConstraint]] }
+type WorkloadDataSummary = { workload_name: Option[String], display_name: Option[String], status: Option[String], account_constraints: Option[List[AccountConstraint]] }
 
-pub type ListWorkloadsOutput = { workloads: Option[List[WorkloadDataSummary]], next_token: Option[String] }
+type ListWorkloadsOutput = { workloads: Option[List[WorkloadDataSummary]], next_token: Option[String] }
 
-pub type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
+type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceOutput = { unused_: bool }
+type TagResourceOutput = { unused_: bool }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceOutput = { unused_: bool }
+type UntagResourceOutput = { unused_: bool }
 
-pub type UpdateDeploymentInput = { deployment_id: String, specifications: Map[String, String], workload_version_name: Option[String], deployment_pattern_version_name: Option[String], dry_run: Option[bool], force: Option[bool] }
+type UpdateDeploymentInput = { deployment_id: String, specifications: Map[String, String], workload_version_name: Option[String], deployment_pattern_version_name: Option[String], dry_run: Option[bool], force: Option[bool] }
 
-pub type UpdateDeploymentOutput = { deployment: Option[DeploymentDataSummary] }
+type UpdateDeploymentOutput = { deployment: Option[DeploymentDataSummary] }
 
 /// A CreateDeploymentInput with its required members, the others unset.
-pub fn new_create_deployment_input(workload_name: String, deployment_pattern_name: String, name: String) -> CreateDeploymentInput { CreateDeploymentInput(workload_name, deployment_pattern_name, name, Map.deterministic(), None, None) }
+fn new_create_deployment_input(workload_name: String, deployment_pattern_name: String, name: String) -> CreateDeploymentInput { CreateDeploymentInput(workload_name, deployment_pattern_name, name, Map.deterministic(), None, None) }
 
-fn zero_CreateDeploymentInput() -> CreateDeploymentInput { CreateDeploymentInput(String.from(""), String.from(""), String.from(""), Map.deterministic(), None, None) }
+private fn zero_CreateDeploymentInput() -> CreateDeploymentInput { CreateDeploymentInput(String.from(""), String.from(""), String.from(""), Map.deterministic(), None, None) }
 
 /// A CreateDeploymentOutput with its required members, the others unset.
-pub fn new_create_deployment_output() -> CreateDeploymentOutput { CreateDeploymentOutput(None) }
+fn new_create_deployment_output() -> CreateDeploymentOutput { CreateDeploymentOutput(None) }
 
-fn zero_CreateDeploymentOutput() -> CreateDeploymentOutput { CreateDeploymentOutput(None) }
+private fn zero_CreateDeploymentOutput() -> CreateDeploymentOutput { CreateDeploymentOutput(None) }
 
 /// A DeleteDeploymentInput with its required members, the others unset.
-pub fn new_delete_deployment_input(deployment_id: String) -> DeleteDeploymentInput { DeleteDeploymentInput(deployment_id) }
+fn new_delete_deployment_input(deployment_id: String) -> DeleteDeploymentInput { DeleteDeploymentInput(deployment_id) }
 
-fn zero_DeleteDeploymentInput() -> DeleteDeploymentInput { DeleteDeploymentInput(String.from("")) }
+private fn zero_DeleteDeploymentInput() -> DeleteDeploymentInput { DeleteDeploymentInput(String.from("")) }
 
 /// A DeleteDeploymentOutput with its required members, the others unset.
-pub fn new_delete_deployment_output() -> DeleteDeploymentOutput { DeleteDeploymentOutput(None, None) }
+fn new_delete_deployment_output() -> DeleteDeploymentOutput { DeleteDeploymentOutput(None, None) }
 
-fn zero_DeleteDeploymentOutput() -> DeleteDeploymentOutput { DeleteDeploymentOutput(None, None) }
+private fn zero_DeleteDeploymentOutput() -> DeleteDeploymentOutput { DeleteDeploymentOutput(None, None) }
 
 /// A GetDeploymentInput with its required members, the others unset.
-pub fn new_get_deployment_input(deployment_id: String) -> GetDeploymentInput { GetDeploymentInput(deployment_id) }
+fn new_get_deployment_input(deployment_id: String) -> GetDeploymentInput { GetDeploymentInput(deployment_id) }
 
-fn zero_GetDeploymentInput() -> GetDeploymentInput { GetDeploymentInput(String.from("")) }
+private fn zero_GetDeploymentInput() -> GetDeploymentInput { GetDeploymentInput(String.from("")) }
 
 /// A DeploymentData with its required members, the others unset.
-pub fn new_deployment_data() -> DeploymentData { DeploymentData(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_deployment_data() -> DeploymentData { DeploymentData(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DeploymentData() -> DeploymentData { DeploymentData(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DeploymentData() -> DeploymentData { DeploymentData(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetDeploymentOutput with its required members, the others unset.
-pub fn new_get_deployment_output() -> GetDeploymentOutput { GetDeploymentOutput(None) }
+fn new_get_deployment_output() -> GetDeploymentOutput { GetDeploymentOutput(None) }
 
-fn zero_GetDeploymentOutput() -> GetDeploymentOutput { GetDeploymentOutput(None) }
+private fn zero_GetDeploymentOutput() -> GetDeploymentOutput { GetDeploymentOutput(None) }
 
 /// A GetDeploymentPatternVersionInput with its required members, the others unset.
-pub fn new_get_deployment_pattern_version_input(workload_name: String, deployment_pattern_name: String, deployment_pattern_version_name: String) -> GetDeploymentPatternVersionInput { GetDeploymentPatternVersionInput(workload_name, deployment_pattern_name, deployment_pattern_version_name) }
+fn new_get_deployment_pattern_version_input(workload_name: String, deployment_pattern_name: String, deployment_pattern_version_name: String) -> GetDeploymentPatternVersionInput { GetDeploymentPatternVersionInput(workload_name, deployment_pattern_name, deployment_pattern_version_name) }
 
-fn zero_GetDeploymentPatternVersionInput() -> GetDeploymentPatternVersionInput { GetDeploymentPatternVersionInput(String.from(""), String.from(""), String.from("")) }
+private fn zero_GetDeploymentPatternVersionInput() -> GetDeploymentPatternVersionInput { GetDeploymentPatternVersionInput(String.from(""), String.from(""), String.from("")) }
 
 /// A DeploymentPatternVersionDataSummary with its required members, the others unset.
-pub fn new_deployment_pattern_version_data_summary() -> DeploymentPatternVersionDataSummary { DeploymentPatternVersionDataSummary(None, None, None, None, None) }
+fn new_deployment_pattern_version_data_summary() -> DeploymentPatternVersionDataSummary { DeploymentPatternVersionDataSummary(None, None, None, None, None) }
 
-fn zero_DeploymentPatternVersionDataSummary() -> DeploymentPatternVersionDataSummary { DeploymentPatternVersionDataSummary(None, None, None, None, None) }
+private fn zero_DeploymentPatternVersionDataSummary() -> DeploymentPatternVersionDataSummary { DeploymentPatternVersionDataSummary(None, None, None, None, None) }
 
 /// A GetDeploymentPatternVersionOutput with its required members, the others unset.
-pub fn new_get_deployment_pattern_version_output() -> GetDeploymentPatternVersionOutput { GetDeploymentPatternVersionOutput(None) }
+fn new_get_deployment_pattern_version_output() -> GetDeploymentPatternVersionOutput { GetDeploymentPatternVersionOutput(None) }
 
-fn zero_GetDeploymentPatternVersionOutput() -> GetDeploymentPatternVersionOutput { GetDeploymentPatternVersionOutput(None) }
+private fn zero_GetDeploymentPatternVersionOutput() -> GetDeploymentPatternVersionOutput { GetDeploymentPatternVersionOutput(None) }
 
 /// A GetWorkloadInput with its required members, the others unset.
-pub fn new_get_workload_input(workload_name: String) -> GetWorkloadInput { GetWorkloadInput(workload_name) }
+fn new_get_workload_input(workload_name: String) -> GetWorkloadInput { GetWorkloadInput(workload_name) }
 
-fn zero_GetWorkloadInput() -> GetWorkloadInput { GetWorkloadInput(String.from("")) }
+private fn zero_GetWorkloadInput() -> GetWorkloadInput { GetWorkloadInput(String.from("")) }
 
 /// A ManagementAccountConstraint with its required members, the others unset.
-pub fn new_management_account_constraint() -> ManagementAccountConstraint { ManagementAccountConstraint(false) }
+fn new_management_account_constraint() -> ManagementAccountConstraint { ManagementAccountConstraint(false) }
 
-fn zero_ManagementAccountConstraint() -> ManagementAccountConstraint { ManagementAccountConstraint(false) }
+private fn zero_ManagementAccountConstraint() -> ManagementAccountConstraint { ManagementAccountConstraint(false) }
 
 /// A DelegatedAdminConstraint with its required members, the others unset.
-pub fn new_delegated_admin_constraint(service_principal: String) -> DelegatedAdminConstraint { DelegatedAdminConstraint(service_principal) }
+fn new_delegated_admin_constraint(service_principal: String) -> DelegatedAdminConstraint { DelegatedAdminConstraint(service_principal) }
 
-fn zero_DelegatedAdminConstraint() -> DelegatedAdminConstraint { DelegatedAdminConstraint(String.from("")) }
+private fn zero_DelegatedAdminConstraint() -> DelegatedAdminConstraint { DelegatedAdminConstraint(String.from("")) }
 
 /// A WorkloadData with its required members, the others unset.
-pub fn new_workload_data() -> WorkloadData { WorkloadData(None, None, None, None, None, None, None, None) }
+fn new_workload_data() -> WorkloadData { WorkloadData(None, None, None, None, None, None, None, None) }
 
-fn zero_WorkloadData() -> WorkloadData { WorkloadData(None, None, None, None, None, None, None, None) }
+private fn zero_WorkloadData() -> WorkloadData { WorkloadData(None, None, None, None, None, None, None, None) }
 
 /// A GetWorkloadOutput with its required members, the others unset.
-pub fn new_get_workload_output() -> GetWorkloadOutput { GetWorkloadOutput(None) }
+fn new_get_workload_output() -> GetWorkloadOutput { GetWorkloadOutput(None) }
 
-fn zero_GetWorkloadOutput() -> GetWorkloadOutput { GetWorkloadOutput(None) }
+private fn zero_GetWorkloadOutput() -> GetWorkloadOutput { GetWorkloadOutput(None) }
 
 /// A GetWorkloadDeploymentPatternInput with its required members, the others unset.
-pub fn new_get_workload_deployment_pattern_input(workload_name: String, deployment_pattern_name: String) -> GetWorkloadDeploymentPatternInput { GetWorkloadDeploymentPatternInput(workload_name, deployment_pattern_name) }
+fn new_get_workload_deployment_pattern_input(workload_name: String, deployment_pattern_name: String) -> GetWorkloadDeploymentPatternInput { GetWorkloadDeploymentPatternInput(workload_name, deployment_pattern_name) }
 
-fn zero_GetWorkloadDeploymentPatternInput() -> GetWorkloadDeploymentPatternInput { GetWorkloadDeploymentPatternInput(String.from(""), String.from("")) }
+private fn zero_GetWorkloadDeploymentPatternInput() -> GetWorkloadDeploymentPatternInput { GetWorkloadDeploymentPatternInput(String.from(""), String.from("")) }
 
 /// A DeploymentConditionalField with its required members, the others unset.
-pub fn new_deployment_conditional_field() -> DeploymentConditionalField { DeploymentConditionalField(None, None, None) }
+fn new_deployment_conditional_field() -> DeploymentConditionalField { DeploymentConditionalField(None, None, None) }
 
-fn zero_DeploymentConditionalField() -> DeploymentConditionalField { DeploymentConditionalField(None, None, None) }
+private fn zero_DeploymentConditionalField() -> DeploymentConditionalField { DeploymentConditionalField(None, None, None) }
 
 /// A DeploymentSpecificationsField with its required members, the others unset.
-pub fn new_deployment_specifications_field() -> DeploymentSpecificationsField { DeploymentSpecificationsField(None, None, None, None, None) }
+fn new_deployment_specifications_field() -> DeploymentSpecificationsField { DeploymentSpecificationsField(None, None, None, None, None) }
 
-fn zero_DeploymentSpecificationsField() -> DeploymentSpecificationsField { DeploymentSpecificationsField(None, None, None, None, None) }
+private fn zero_DeploymentSpecificationsField() -> DeploymentSpecificationsField { DeploymentSpecificationsField(None, None, None, None, None) }
 
 /// A WorkloadDeploymentPatternData with its required members, the others unset.
-pub fn new_workload_deployment_pattern_data() -> WorkloadDeploymentPatternData { WorkloadDeploymentPatternData(None, None, None, None, None, None, None, None, None, None) }
+fn new_workload_deployment_pattern_data() -> WorkloadDeploymentPatternData { WorkloadDeploymentPatternData(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_WorkloadDeploymentPatternData() -> WorkloadDeploymentPatternData { WorkloadDeploymentPatternData(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_WorkloadDeploymentPatternData() -> WorkloadDeploymentPatternData { WorkloadDeploymentPatternData(None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetWorkloadDeploymentPatternOutput with its required members, the others unset.
-pub fn new_get_workload_deployment_pattern_output() -> GetWorkloadDeploymentPatternOutput { GetWorkloadDeploymentPatternOutput(None) }
+fn new_get_workload_deployment_pattern_output() -> GetWorkloadDeploymentPatternOutput { GetWorkloadDeploymentPatternOutput(None) }
 
-fn zero_GetWorkloadDeploymentPatternOutput() -> GetWorkloadDeploymentPatternOutput { GetWorkloadDeploymentPatternOutput(None) }
+private fn zero_GetWorkloadDeploymentPatternOutput() -> GetWorkloadDeploymentPatternOutput { GetWorkloadDeploymentPatternOutput(None) }
 
 /// A ListDeploymentEventsInput with its required members, the others unset.
-pub fn new_list_deployment_events_input(deployment_id: String) -> ListDeploymentEventsInput { ListDeploymentEventsInput(deployment_id, None, None) }
+fn new_list_deployment_events_input(deployment_id: String) -> ListDeploymentEventsInput { ListDeploymentEventsInput(deployment_id, None, None) }
 
-fn zero_ListDeploymentEventsInput() -> ListDeploymentEventsInput { ListDeploymentEventsInput(String.from(""), None, None) }
+private fn zero_ListDeploymentEventsInput() -> ListDeploymentEventsInput { ListDeploymentEventsInput(String.from(""), None, None) }
 
 /// A DeploymentEventDataSummary with its required members, the others unset.
-pub fn new_deployment_event_data_summary() -> DeploymentEventDataSummary { DeploymentEventDataSummary(None, None, None, None, None, None) }
+fn new_deployment_event_data_summary() -> DeploymentEventDataSummary { DeploymentEventDataSummary(None, None, None, None, None, None) }
 
-fn zero_DeploymentEventDataSummary() -> DeploymentEventDataSummary { DeploymentEventDataSummary(None, None, None, None, None, None) }
+private fn zero_DeploymentEventDataSummary() -> DeploymentEventDataSummary { DeploymentEventDataSummary(None, None, None, None, None, None) }
 
 /// A ListDeploymentEventsOutput with its required members, the others unset.
-pub fn new_list_deployment_events_output() -> ListDeploymentEventsOutput { ListDeploymentEventsOutput(None, None) }
+fn new_list_deployment_events_output() -> ListDeploymentEventsOutput { ListDeploymentEventsOutput(None, None) }
 
-fn zero_ListDeploymentEventsOutput() -> ListDeploymentEventsOutput { ListDeploymentEventsOutput(None, None) }
+private fn zero_ListDeploymentEventsOutput() -> ListDeploymentEventsOutput { ListDeploymentEventsOutput(None, None) }
 
 /// A DeploymentPatternVersionFilter with its required members, the others unset.
-pub fn new_deployment_pattern_version_filter(name: String) -> DeploymentPatternVersionFilter { DeploymentPatternVersionFilter(name, List.new()) }
+fn new_deployment_pattern_version_filter(name: String) -> DeploymentPatternVersionFilter { DeploymentPatternVersionFilter(name, List.new()) }
 
-fn zero_DeploymentPatternVersionFilter() -> DeploymentPatternVersionFilter { DeploymentPatternVersionFilter(String.from(""), List.new()) }
+private fn zero_DeploymentPatternVersionFilter() -> DeploymentPatternVersionFilter { DeploymentPatternVersionFilter(String.from(""), List.new()) }
 
 /// A ListDeploymentPatternVersionsInput with its required members, the others unset.
-pub fn new_list_deployment_pattern_versions_input(workload_name: String, deployment_pattern_name: String) -> ListDeploymentPatternVersionsInput { ListDeploymentPatternVersionsInput(workload_name, deployment_pattern_name, None, None, None) }
+fn new_list_deployment_pattern_versions_input(workload_name: String, deployment_pattern_name: String) -> ListDeploymentPatternVersionsInput { ListDeploymentPatternVersionsInput(workload_name, deployment_pattern_name, None, None, None) }
 
-fn zero_ListDeploymentPatternVersionsInput() -> ListDeploymentPatternVersionsInput { ListDeploymentPatternVersionsInput(String.from(""), String.from(""), None, None, None) }
+private fn zero_ListDeploymentPatternVersionsInput() -> ListDeploymentPatternVersionsInput { ListDeploymentPatternVersionsInput(String.from(""), String.from(""), None, None, None) }
 
 /// A ListDeploymentPatternVersionsOutput with its required members, the others unset.
-pub fn new_list_deployment_pattern_versions_output() -> ListDeploymentPatternVersionsOutput { ListDeploymentPatternVersionsOutput(None, None) }
+fn new_list_deployment_pattern_versions_output() -> ListDeploymentPatternVersionsOutput { ListDeploymentPatternVersionsOutput(None, None) }
 
-fn zero_ListDeploymentPatternVersionsOutput() -> ListDeploymentPatternVersionsOutput { ListDeploymentPatternVersionsOutput(None, None) }
+private fn zero_ListDeploymentPatternVersionsOutput() -> ListDeploymentPatternVersionsOutput { ListDeploymentPatternVersionsOutput(None, None) }
 
 /// A DeploymentFilter with its required members, the others unset.
-pub fn new_deployment_filter() -> DeploymentFilter { DeploymentFilter(None, None) }
+fn new_deployment_filter() -> DeploymentFilter { DeploymentFilter(None, None) }
 
-fn zero_DeploymentFilter() -> DeploymentFilter { DeploymentFilter(None, None) }
+private fn zero_DeploymentFilter() -> DeploymentFilter { DeploymentFilter(None, None) }
 
 /// A ListDeploymentsInput with its required members, the others unset.
-pub fn new_list_deployments_input() -> ListDeploymentsInput { ListDeploymentsInput(None, None, None) }
+fn new_list_deployments_input() -> ListDeploymentsInput { ListDeploymentsInput(None, None, None) }
 
-fn zero_ListDeploymentsInput() -> ListDeploymentsInput { ListDeploymentsInput(None, None, None) }
+private fn zero_ListDeploymentsInput() -> ListDeploymentsInput { ListDeploymentsInput(None, None, None) }
 
 /// A DeploymentDataSummary with its required members, the others unset.
-pub fn new_deployment_data_summary() -> DeploymentDataSummary { DeploymentDataSummary(None, None, None, None, None, None, None) }
+fn new_deployment_data_summary() -> DeploymentDataSummary { DeploymentDataSummary(None, None, None, None, None, None, None) }
 
-fn zero_DeploymentDataSummary() -> DeploymentDataSummary { DeploymentDataSummary(None, None, None, None, None, None, None) }
+private fn zero_DeploymentDataSummary() -> DeploymentDataSummary { DeploymentDataSummary(None, None, None, None, None, None, None) }
 
 /// A ListDeploymentsOutput with its required members, the others unset.
-pub fn new_list_deployments_output() -> ListDeploymentsOutput { ListDeploymentsOutput(None, None) }
+fn new_list_deployments_output() -> ListDeploymentsOutput { ListDeploymentsOutput(None, None) }
 
-fn zero_ListDeploymentsOutput() -> ListDeploymentsOutput { ListDeploymentsOutput(None, None) }
+private fn zero_ListDeploymentsOutput() -> ListDeploymentsOutput { ListDeploymentsOutput(None, None) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
 /// A ListWorkloadDeploymentPatternsInput with its required members, the others unset.
-pub fn new_list_workload_deployment_patterns_input(workload_name: String) -> ListWorkloadDeploymentPatternsInput { ListWorkloadDeploymentPatternsInput(workload_name, None, None) }
+fn new_list_workload_deployment_patterns_input(workload_name: String) -> ListWorkloadDeploymentPatternsInput { ListWorkloadDeploymentPatternsInput(workload_name, None, None) }
 
-fn zero_ListWorkloadDeploymentPatternsInput() -> ListWorkloadDeploymentPatternsInput { ListWorkloadDeploymentPatternsInput(String.from(""), None, None) }
+private fn zero_ListWorkloadDeploymentPatternsInput() -> ListWorkloadDeploymentPatternsInput { ListWorkloadDeploymentPatternsInput(String.from(""), None, None) }
 
 /// A WorkloadDeploymentPatternDataSummary with its required members, the others unset.
-pub fn new_workload_deployment_pattern_data_summary() -> WorkloadDeploymentPatternDataSummary { WorkloadDeploymentPatternDataSummary(None, None, None, None, None, None, None, None, None) }
+fn new_workload_deployment_pattern_data_summary() -> WorkloadDeploymentPatternDataSummary { WorkloadDeploymentPatternDataSummary(None, None, None, None, None, None, None, None, None) }
 
-fn zero_WorkloadDeploymentPatternDataSummary() -> WorkloadDeploymentPatternDataSummary { WorkloadDeploymentPatternDataSummary(None, None, None, None, None, None, None, None, None) }
+private fn zero_WorkloadDeploymentPatternDataSummary() -> WorkloadDeploymentPatternDataSummary { WorkloadDeploymentPatternDataSummary(None, None, None, None, None, None, None, None, None) }
 
 /// A ListWorkloadDeploymentPatternsOutput with its required members, the others unset.
-pub fn new_list_workload_deployment_patterns_output() -> ListWorkloadDeploymentPatternsOutput { ListWorkloadDeploymentPatternsOutput(None, None) }
+fn new_list_workload_deployment_patterns_output() -> ListWorkloadDeploymentPatternsOutput { ListWorkloadDeploymentPatternsOutput(None, None) }
 
-fn zero_ListWorkloadDeploymentPatternsOutput() -> ListWorkloadDeploymentPatternsOutput { ListWorkloadDeploymentPatternsOutput(None, None) }
+private fn zero_ListWorkloadDeploymentPatternsOutput() -> ListWorkloadDeploymentPatternsOutput { ListWorkloadDeploymentPatternsOutput(None, None) }
 
 /// A ListWorkloadsInput with its required members, the others unset.
-pub fn new_list_workloads_input() -> ListWorkloadsInput { ListWorkloadsInput(None, None) }
+fn new_list_workloads_input() -> ListWorkloadsInput { ListWorkloadsInput(None, None) }
 
-fn zero_ListWorkloadsInput() -> ListWorkloadsInput { ListWorkloadsInput(None, None) }
+private fn zero_ListWorkloadsInput() -> ListWorkloadsInput { ListWorkloadsInput(None, None) }
 
 /// A WorkloadDataSummary with its required members, the others unset.
-pub fn new_workload_data_summary() -> WorkloadDataSummary { WorkloadDataSummary(None, None, None, None) }
+fn new_workload_data_summary() -> WorkloadDataSummary { WorkloadDataSummary(None, None, None, None) }
 
-fn zero_WorkloadDataSummary() -> WorkloadDataSummary { WorkloadDataSummary(None, None, None, None) }
+private fn zero_WorkloadDataSummary() -> WorkloadDataSummary { WorkloadDataSummary(None, None, None, None) }
 
 /// A ListWorkloadsOutput with its required members, the others unset.
-pub fn new_list_workloads_output() -> ListWorkloadsOutput { ListWorkloadsOutput(None, None) }
+fn new_list_workloads_output() -> ListWorkloadsOutput { ListWorkloadsOutput(None, None) }
 
-fn zero_ListWorkloadsOutput() -> ListWorkloadsOutput { ListWorkloadsOutput(None, None) }
+private fn zero_ListWorkloadsOutput() -> ListWorkloadsOutput { ListWorkloadsOutput(None, None) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
 
 /// A TagResourceOutput with its required members, the others unset.
-pub fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
+fn new_tag_resource_output() -> TagResourceOutput { TagResourceOutput(false) }
 
-fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
+private fn zero_TagResourceOutput() -> TagResourceOutput { TagResourceOutput(false) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
 /// A UntagResourceOutput with its required members, the others unset.
-pub fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
+fn new_untag_resource_output() -> UntagResourceOutput { UntagResourceOutput(false) }
 
-fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
+private fn zero_UntagResourceOutput() -> UntagResourceOutput { UntagResourceOutput(false) }
 
 /// A UpdateDeploymentInput with its required members, the others unset.
-pub fn new_update_deployment_input(deployment_id: String) -> UpdateDeploymentInput { UpdateDeploymentInput(deployment_id, Map.deterministic(), None, None, None, None) }
+fn new_update_deployment_input(deployment_id: String) -> UpdateDeploymentInput { UpdateDeploymentInput(deployment_id, Map.deterministic(), None, None, None, None) }
 
-fn zero_UpdateDeploymentInput() -> UpdateDeploymentInput { UpdateDeploymentInput(String.from(""), Map.deterministic(), None, None, None, None) }
+private fn zero_UpdateDeploymentInput() -> UpdateDeploymentInput { UpdateDeploymentInput(String.from(""), Map.deterministic(), None, None, None, None) }
 
 /// A UpdateDeploymentOutput with its required members, the others unset.
-pub fn new_update_deployment_output() -> UpdateDeploymentOutput { UpdateDeploymentOutput(None) }
+fn new_update_deployment_output() -> UpdateDeploymentOutput { UpdateDeploymentOutput(None) }
 
-fn zero_UpdateDeploymentOutput() -> UpdateDeploymentOutput { UpdateDeploymentOutput(None) }
+private fn zero_UpdateDeploymentOutput() -> UpdateDeploymentOutput { UpdateDeploymentOutput(None) }
 
-fn js_CDeploymentSpecifications(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CDeploymentSpecifications(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -357,7 +357,7 @@ fn js_CDeploymentSpecifications(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CDeploymentSpecifications(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CDeploymentSpecifications(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -369,7 +369,7 @@ fn jd_CDeploymentSpecifications(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -378,7 +378,7 @@ fn js_CTags(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -390,7 +390,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateDeploymentInput(inout w: json.Writer, v: CreateDeploymentInput) {
+private fn js_CreateDeploymentInput(inout w: json.Writer, v: CreateDeploymentInput) {
     w.begin_object()
     w.key(sys.lit("workloadName"))
     w.string(v.workload_name.bytes())
@@ -417,34 +417,34 @@ fn js_CreateDeploymentInput(inout w: json.Writer, v: CreateDeploymentInput) {
     w.end_object()
 }
 
-fn jd_CreateDeploymentOutput(d: json.Doc, id: u32) -> CreateDeploymentOutput {
+private fn jd_CreateDeploymentOutput(d: json.Doc, id: u32) -> CreateDeploymentOutput {
     CreateDeploymentOutput(
         match codec.member(d, id, "deploymentId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteDeploymentInput(inout w: json.Writer, v: DeleteDeploymentInput) {
+private fn js_DeleteDeploymentInput(inout w: json.Writer, v: DeleteDeploymentInput) {
     w.begin_object()
     w.key(sys.lit("deploymentId"))
     w.string(v.deployment_id.bytes())
     w.end_object()
 }
 
-fn jd_DeleteDeploymentOutput(d: json.Doc, id: u32) -> DeleteDeploymentOutput {
+private fn jd_DeleteDeploymentOutput(d: json.Doc, id: u32) -> DeleteDeploymentOutput {
     DeleteDeploymentOutput(
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "statusReason") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetDeploymentInput(inout w: json.Writer, v: GetDeploymentInput) {
+private fn js_GetDeploymentInput(inout w: json.Writer, v: GetDeploymentInput) {
     w.begin_object()
     w.key(sys.lit("deploymentId"))
     w.string(v.deployment_id.bytes())
     w.end_object()
 }
 
-fn jd_DeploymentData(d: json.Doc, id: u32) -> DeploymentData {
+private fn jd_DeploymentData(d: json.Doc, id: u32) -> DeploymentData {
     DeploymentData(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -461,13 +461,13 @@ fn jd_DeploymentData(d: json.Doc, id: u32) -> DeploymentData {
     )
 }
 
-fn jd_GetDeploymentOutput(d: json.Doc, id: u32) -> GetDeploymentOutput {
+private fn jd_GetDeploymentOutput(d: json.Doc, id: u32) -> GetDeploymentOutput {
     GetDeploymentOutput(
         match codec.member(d, id, "deployment") { Some(n) => Some(jd_DeploymentData(d, n)), None => None }
     )
 }
 
-fn js_GetDeploymentPatternVersionInput(inout w: json.Writer, v: GetDeploymentPatternVersionInput) {
+private fn js_GetDeploymentPatternVersionInput(inout w: json.Writer, v: GetDeploymentPatternVersionInput) {
     w.begin_object()
     w.key(sys.lit("workloadName"))
     w.string(v.workload_name.bytes())
@@ -478,7 +478,7 @@ fn js_GetDeploymentPatternVersionInput(inout w: json.Writer, v: GetDeploymentPat
     w.end_object()
 }
 
-fn jd_DeploymentPatternVersionDataSummary(d: json.Doc, id: u32) -> DeploymentPatternVersionDataSummary {
+private fn jd_DeploymentPatternVersionDataSummary(d: json.Doc, id: u32) -> DeploymentPatternVersionDataSummary {
     DeploymentPatternVersionDataSummary(
         match codec.member(d, id, "deploymentPatternVersionName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -488,32 +488,32 @@ fn jd_DeploymentPatternVersionDataSummary(d: json.Doc, id: u32) -> DeploymentPat
     )
 }
 
-fn jd_GetDeploymentPatternVersionOutput(d: json.Doc, id: u32) -> GetDeploymentPatternVersionOutput {
+private fn jd_GetDeploymentPatternVersionOutput(d: json.Doc, id: u32) -> GetDeploymentPatternVersionOutput {
     GetDeploymentPatternVersionOutput(
         match codec.member(d, id, "deploymentPatternVersion") { Some(n) => Some(jd_DeploymentPatternVersionDataSummary(d, n)), None => None }
     )
 }
 
-fn js_GetWorkloadInput(inout w: json.Writer, v: GetWorkloadInput) {
+private fn js_GetWorkloadInput(inout w: json.Writer, v: GetWorkloadInput) {
     w.begin_object()
     w.key(sys.lit("workloadName"))
     w.string(v.workload_name.bytes())
     w.end_object()
 }
 
-fn jd_ManagementAccountConstraint(d: json.Doc, id: u32) -> ManagementAccountConstraint {
+private fn jd_ManagementAccountConstraint(d: json.Doc, id: u32) -> ManagementAccountConstraint {
     ManagementAccountConstraint(
         false
     )
 }
 
-fn jd_DelegatedAdminConstraint(d: json.Doc, id: u32) -> DelegatedAdminConstraint {
+private fn jd_DelegatedAdminConstraint(d: json.Doc, id: u32) -> DelegatedAdminConstraint {
     DelegatedAdminConstraint(
         match codec.member(d, id, "servicePrincipal") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_AccountConstraint(d: json.Doc, id: u32) -> AccountConstraint {
+private fn jd_AccountConstraint(d: json.Doc, id: u32) -> AccountConstraint {
     match codec.member(d, id, "managementAccount") {
         Some(_) => return AccountConstraint_managementAccount
         None => {}
@@ -531,7 +531,7 @@ fn jd_AccountConstraint(d: json.Doc, id: u32) -> AccountConstraint {
     AccountConstraint_Unknown(String.from(""))
 }
 
-fn jd_CAccountConstraintsList(d: json.Doc, id: u32) -> List[AccountConstraint] {
+private fn jd_CAccountConstraintsList(d: json.Doc, id: u32) -> List[AccountConstraint] {
     let mut out: List[AccountConstraint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -540,7 +540,7 @@ fn jd_CAccountConstraintsList(d: json.Doc, id: u32) -> List[AccountConstraint] {
     out
 }
 
-fn jd_WorkloadData(d: json.Doc, id: u32) -> WorkloadData {
+private fn jd_WorkloadData(d: json.Doc, id: u32) -> WorkloadData {
     WorkloadData(
         match codec.member(d, id, "workloadName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "displayName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -553,13 +553,13 @@ fn jd_WorkloadData(d: json.Doc, id: u32) -> WorkloadData {
     )
 }
 
-fn jd_GetWorkloadOutput(d: json.Doc, id: u32) -> GetWorkloadOutput {
+private fn jd_GetWorkloadOutput(d: json.Doc, id: u32) -> GetWorkloadOutput {
     GetWorkloadOutput(
         match codec.member(d, id, "workload") { Some(n) => Some(jd_WorkloadData(d, n)), None => None }
     )
 }
 
-fn js_GetWorkloadDeploymentPatternInput(inout w: json.Writer, v: GetWorkloadDeploymentPatternInput) {
+private fn js_GetWorkloadDeploymentPatternInput(inout w: json.Writer, v: GetWorkloadDeploymentPatternInput) {
     w.begin_object()
     w.key(sys.lit("workloadName"))
     w.string(v.workload_name.bytes())
@@ -568,7 +568,7 @@ fn js_GetWorkloadDeploymentPatternInput(inout w: json.Writer, v: GetWorkloadDepl
     w.end_object()
 }
 
-fn jd_CAllowedValues(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CAllowedValues(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -577,7 +577,7 @@ fn jd_CAllowedValues(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_DeploymentConditionalField(d: json.Doc, id: u32) -> DeploymentConditionalField {
+private fn jd_DeploymentConditionalField(d: json.Doc, id: u32) -> DeploymentConditionalField {
     DeploymentConditionalField(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "value") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -585,7 +585,7 @@ fn jd_DeploymentConditionalField(d: json.Doc, id: u32) -> DeploymentConditionalF
     )
 }
 
-fn jd_CSpecificationsConditionalData(d: json.Doc, id: u32) -> List[DeploymentConditionalField] {
+private fn jd_CSpecificationsConditionalData(d: json.Doc, id: u32) -> List[DeploymentConditionalField] {
     let mut out: List[DeploymentConditionalField] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -594,7 +594,7 @@ fn jd_CSpecificationsConditionalData(d: json.Doc, id: u32) -> List[DeploymentCon
     out
 }
 
-fn jd_DeploymentSpecificationsField(d: json.Doc, id: u32) -> DeploymentSpecificationsField {
+private fn jd_DeploymentSpecificationsField(d: json.Doc, id: u32) -> DeploymentSpecificationsField {
     DeploymentSpecificationsField(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -604,7 +604,7 @@ fn jd_DeploymentSpecificationsField(d: json.Doc, id: u32) -> DeploymentSpecifica
     )
 }
 
-fn jd_CDeploymentSpecificationsData(d: json.Doc, id: u32) -> List[DeploymentSpecificationsField] {
+private fn jd_CDeploymentSpecificationsData(d: json.Doc, id: u32) -> List[DeploymentSpecificationsField] {
     let mut out: List[DeploymentSpecificationsField] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -613,7 +613,7 @@ fn jd_CDeploymentSpecificationsData(d: json.Doc, id: u32) -> List[DeploymentSpec
     out
 }
 
-fn jd_WorkloadDeploymentPatternData(d: json.Doc, id: u32) -> WorkloadDeploymentPatternData {
+private fn jd_WorkloadDeploymentPatternData(d: json.Doc, id: u32) -> WorkloadDeploymentPatternData {
     WorkloadDeploymentPatternData(
         match codec.member(d, id, "workloadName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "deploymentPatternName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -628,13 +628,13 @@ fn jd_WorkloadDeploymentPatternData(d: json.Doc, id: u32) -> WorkloadDeploymentP
     )
 }
 
-fn jd_GetWorkloadDeploymentPatternOutput(d: json.Doc, id: u32) -> GetWorkloadDeploymentPatternOutput {
+private fn jd_GetWorkloadDeploymentPatternOutput(d: json.Doc, id: u32) -> GetWorkloadDeploymentPatternOutput {
     GetWorkloadDeploymentPatternOutput(
         match codec.member(d, id, "workloadDeploymentPattern") { Some(n) => Some(jd_WorkloadDeploymentPatternData(d, n)), None => None }
     )
 }
 
-fn js_ListDeploymentEventsInput(inout w: json.Writer, v: ListDeploymentEventsInput) {
+private fn js_ListDeploymentEventsInput(inout w: json.Writer, v: ListDeploymentEventsInput) {
     w.begin_object()
     w.key(sys.lit("deploymentId"))
     w.string(v.deployment_id.bytes())
@@ -655,7 +655,7 @@ fn js_ListDeploymentEventsInput(inout w: json.Writer, v: ListDeploymentEventsInp
     w.end_object()
 }
 
-fn jd_CDeploymentEventMetadata(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CDeploymentEventMetadata(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -667,7 +667,7 @@ fn jd_CDeploymentEventMetadata(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_DeploymentEventDataSummary(d: json.Doc, id: u32) -> DeploymentEventDataSummary {
+private fn jd_DeploymentEventDataSummary(d: json.Doc, id: u32) -> DeploymentEventDataSummary {
     DeploymentEventDataSummary(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "description") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -678,7 +678,7 @@ fn jd_DeploymentEventDataSummary(d: json.Doc, id: u32) -> DeploymentEventDataSum
     )
 }
 
-fn jd_CDeploymentEventDataSummaryList(d: json.Doc, id: u32) -> List[DeploymentEventDataSummary] {
+private fn jd_CDeploymentEventDataSummaryList(d: json.Doc, id: u32) -> List[DeploymentEventDataSummary] {
     let mut out: List[DeploymentEventDataSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -687,14 +687,14 @@ fn jd_CDeploymentEventDataSummaryList(d: json.Doc, id: u32) -> List[DeploymentEv
     out
 }
 
-fn jd_ListDeploymentEventsOutput(d: json.Doc, id: u32) -> ListDeploymentEventsOutput {
+private fn jd_ListDeploymentEventsOutput(d: json.Doc, id: u32) -> ListDeploymentEventsOutput {
     ListDeploymentEventsOutput(
         match codec.member(d, id, "deploymentEvents") { Some(n) => Some(jd_CDeploymentEventDataSummaryList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CDeploymentPatternVersionFilterValues(inout w: json.Writer, v: List[String]) {
+private fn js_CDeploymentPatternVersionFilterValues(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -702,7 +702,7 @@ fn js_CDeploymentPatternVersionFilterValues(inout w: json.Writer, v: List[String
     w.end_array()
 }
 
-fn js_DeploymentPatternVersionFilter(inout w: json.Writer, v: DeploymentPatternVersionFilter) {
+private fn js_DeploymentPatternVersionFilter(inout w: json.Writer, v: DeploymentPatternVersionFilter) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -711,7 +711,7 @@ fn js_DeploymentPatternVersionFilter(inout w: json.Writer, v: DeploymentPatternV
     w.end_object()
 }
 
-fn js_CFilterList(inout w: json.Writer, v: List[DeploymentPatternVersionFilter]) {
+private fn js_CFilterList(inout w: json.Writer, v: List[DeploymentPatternVersionFilter]) {
     w.begin_array()
     for x in v {
         js_DeploymentPatternVersionFilter(inout w, x)
@@ -719,7 +719,7 @@ fn js_CFilterList(inout w: json.Writer, v: List[DeploymentPatternVersionFilter])
     w.end_array()
 }
 
-fn js_ListDeploymentPatternVersionsInput(inout w: json.Writer, v: ListDeploymentPatternVersionsInput) {
+private fn js_ListDeploymentPatternVersionsInput(inout w: json.Writer, v: ListDeploymentPatternVersionsInput) {
     w.begin_object()
     w.key(sys.lit("workloadName"))
     w.string(v.workload_name.bytes())
@@ -749,7 +749,7 @@ fn js_ListDeploymentPatternVersionsInput(inout w: json.Writer, v: ListDeployment
     w.end_object()
 }
 
-fn jd_CDeploymentPatternVersionDataSummaryList(d: json.Doc, id: u32) -> List[DeploymentPatternVersionDataSummary] {
+private fn jd_CDeploymentPatternVersionDataSummaryList(d: json.Doc, id: u32) -> List[DeploymentPatternVersionDataSummary] {
     let mut out: List[DeploymentPatternVersionDataSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -758,14 +758,14 @@ fn jd_CDeploymentPatternVersionDataSummaryList(d: json.Doc, id: u32) -> List[Dep
     out
 }
 
-fn jd_ListDeploymentPatternVersionsOutput(d: json.Doc, id: u32) -> ListDeploymentPatternVersionsOutput {
+private fn jd_ListDeploymentPatternVersionsOutput(d: json.Doc, id: u32) -> ListDeploymentPatternVersionsOutput {
     ListDeploymentPatternVersionsOutput(
         match codec.member(d, id, "deploymentPatternVersions") { Some(n) => Some(jd_CDeploymentPatternVersionDataSummaryList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CDeploymentFilterValues(inout w: json.Writer, v: List[String]) {
+private fn js_CDeploymentFilterValues(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -773,7 +773,7 @@ fn js_CDeploymentFilterValues(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DeploymentFilter(inout w: json.Writer, v: DeploymentFilter) {
+private fn js_DeploymentFilter(inout w: json.Writer, v: DeploymentFilter) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -792,7 +792,7 @@ fn js_DeploymentFilter(inout w: json.Writer, v: DeploymentFilter) {
     w.end_object()
 }
 
-fn js_CDeploymentFilterList(inout w: json.Writer, v: List[DeploymentFilter]) {
+private fn js_CDeploymentFilterList(inout w: json.Writer, v: List[DeploymentFilter]) {
     w.begin_array()
     for x in v {
         js_DeploymentFilter(inout w, x)
@@ -800,7 +800,7 @@ fn js_CDeploymentFilterList(inout w: json.Writer, v: List[DeploymentFilter]) {
     w.end_array()
 }
 
-fn js_ListDeploymentsInput(inout w: json.Writer, v: ListDeploymentsInput) {
+private fn js_ListDeploymentsInput(inout w: json.Writer, v: ListDeploymentsInput) {
     w.begin_object()
     match v.filters {
         Some(x) => {
@@ -826,7 +826,7 @@ fn js_ListDeploymentsInput(inout w: json.Writer, v: ListDeploymentsInput) {
     w.end_object()
 }
 
-fn jd_DeploymentDataSummary(d: json.Doc, id: u32) -> DeploymentDataSummary {
+private fn jd_DeploymentDataSummary(d: json.Doc, id: u32) -> DeploymentDataSummary {
     DeploymentDataSummary(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "id") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -838,7 +838,7 @@ fn jd_DeploymentDataSummary(d: json.Doc, id: u32) -> DeploymentDataSummary {
     )
 }
 
-fn jd_CDeploymentDataSummaryList(d: json.Doc, id: u32) -> List[DeploymentDataSummary] {
+private fn jd_CDeploymentDataSummaryList(d: json.Doc, id: u32) -> List[DeploymentDataSummary] {
     let mut out: List[DeploymentDataSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -847,25 +847,25 @@ fn jd_CDeploymentDataSummaryList(d: json.Doc, id: u32) -> List[DeploymentDataSum
     out
 }
 
-fn jd_ListDeploymentsOutput(d: json.Doc, id: u32) -> ListDeploymentsOutput {
+private fn jd_ListDeploymentsOutput(d: json.Doc, id: u32) -> ListDeploymentsOutput {
     ListDeploymentsOutput(
         match codec.member(d, id, "deployments") { Some(n) => Some(jd_CDeploymentDataSummaryList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTags(d, n)), None => None }
     )
 }
 
-fn js_ListWorkloadDeploymentPatternsInput(inout w: json.Writer, v: ListWorkloadDeploymentPatternsInput) {
+private fn js_ListWorkloadDeploymentPatternsInput(inout w: json.Writer, v: ListWorkloadDeploymentPatternsInput) {
     w.begin_object()
     w.key(sys.lit("workloadName"))
     w.string(v.workload_name.bytes())
@@ -886,7 +886,7 @@ fn js_ListWorkloadDeploymentPatternsInput(inout w: json.Writer, v: ListWorkloadD
     w.end_object()
 }
 
-fn jd_WorkloadDeploymentPatternDataSummary(d: json.Doc, id: u32) -> WorkloadDeploymentPatternDataSummary {
+private fn jd_WorkloadDeploymentPatternDataSummary(d: json.Doc, id: u32) -> WorkloadDeploymentPatternDataSummary {
     WorkloadDeploymentPatternDataSummary(
         match codec.member(d, id, "workloadName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "deploymentPatternName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -900,7 +900,7 @@ fn jd_WorkloadDeploymentPatternDataSummary(d: json.Doc, id: u32) -> WorkloadDepl
     )
 }
 
-fn jd_CWorkloadDeploymentPatternDataSummaryList(d: json.Doc, id: u32) -> List[WorkloadDeploymentPatternDataSummary] {
+private fn jd_CWorkloadDeploymentPatternDataSummaryList(d: json.Doc, id: u32) -> List[WorkloadDeploymentPatternDataSummary] {
     let mut out: List[WorkloadDeploymentPatternDataSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -909,14 +909,14 @@ fn jd_CWorkloadDeploymentPatternDataSummaryList(d: json.Doc, id: u32) -> List[Wo
     out
 }
 
-fn jd_ListWorkloadDeploymentPatternsOutput(d: json.Doc, id: u32) -> ListWorkloadDeploymentPatternsOutput {
+private fn jd_ListWorkloadDeploymentPatternsOutput(d: json.Doc, id: u32) -> ListWorkloadDeploymentPatternsOutput {
     ListWorkloadDeploymentPatternsOutput(
         match codec.member(d, id, "workloadDeploymentPatterns") { Some(n) => Some(jd_CWorkloadDeploymentPatternDataSummaryList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListWorkloadsInput(inout w: json.Writer, v: ListWorkloadsInput) {
+private fn js_ListWorkloadsInput(inout w: json.Writer, v: ListWorkloadsInput) {
     w.begin_object()
     match v.max_results {
         Some(x) => {
@@ -935,7 +935,7 @@ fn js_ListWorkloadsInput(inout w: json.Writer, v: ListWorkloadsInput) {
     w.end_object()
 }
 
-fn jd_WorkloadDataSummary(d: json.Doc, id: u32) -> WorkloadDataSummary {
+private fn jd_WorkloadDataSummary(d: json.Doc, id: u32) -> WorkloadDataSummary {
     WorkloadDataSummary(
         match codec.member(d, id, "workloadName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "displayName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -944,7 +944,7 @@ fn jd_WorkloadDataSummary(d: json.Doc, id: u32) -> WorkloadDataSummary {
     )
 }
 
-fn jd_CWorkloadDataSummaryList(d: json.Doc, id: u32) -> List[WorkloadDataSummary] {
+private fn jd_CWorkloadDataSummaryList(d: json.Doc, id: u32) -> List[WorkloadDataSummary] {
     let mut out: List[WorkloadDataSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -953,27 +953,27 @@ fn jd_CWorkloadDataSummaryList(d: json.Doc, id: u32) -> List[WorkloadDataSummary
     out
 }
 
-fn jd_ListWorkloadsOutput(d: json.Doc, id: u32) -> ListWorkloadsOutput {
+private fn jd_ListWorkloadsOutput(d: json.Doc, id: u32) -> ListWorkloadsOutput {
     ListWorkloadsOutput(
         match codec.member(d, id, "workloads") { Some(n) => Some(jd_CWorkloadDataSummaryList(d, n)), None => None },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTags(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
+private fn jd_TagResourceOutput(d: json.Doc, id: u32) -> TagResourceOutput {
     TagResourceOutput(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -981,18 +981,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
+private fn jd_UntagResourceOutput(d: json.Doc, id: u32) -> UntagResourceOutput {
     UntagResourceOutput(
         false
     )
 }
 
-fn js_UpdateDeploymentInput(inout w: json.Writer, v: UpdateDeploymentInput) {
+private fn js_UpdateDeploymentInput(inout w: json.Writer, v: UpdateDeploymentInput) {
     w.begin_object()
     w.key(sys.lit("deploymentId"))
     w.string(v.deployment_id.bytes())
@@ -1029,14 +1029,14 @@ fn js_UpdateDeploymentInput(inout w: json.Writer, v: UpdateDeploymentInput) {
     w.end_object()
 }
 
-fn jd_UpdateDeploymentOutput(d: json.Doc, id: u32) -> UpdateDeploymentOutput {
+private fn jd_UpdateDeploymentOutput(d: json.Doc, id: u32) -> UpdateDeploymentOutput {
     UpdateDeploymentOutput(
         match codec.member(d, id, "deployment") { Some(n) => Some(jd_DeploymentDataSummary(d, n)), None => None }
     )
 }
 
 /// Creates a deployment for the given workload.
-pub fn create_deployment(c: Client, input: CreateDeploymentInput) -> Result[CreateDeploymentOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_deployment(c: Client, input: CreateDeploymentInput) -> Result[CreateDeploymentOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDeployment")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1056,7 +1056,7 @@ pub fn create_deployment(c: Client, input: CreateDeploymentInput) -> Result[Crea
 }
 
 /// Deletes a deployment.
-pub fn delete_deployment(c: Client, input: DeleteDeploymentInput) -> Result[DeleteDeploymentOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_deployment(c: Client, input: DeleteDeploymentInput) -> Result[DeleteDeploymentOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDeployment")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1076,7 +1076,7 @@ pub fn delete_deployment(c: Client, input: DeleteDeploymentInput) -> Result[Dele
 }
 
 /// Returns information about the deployment.
-pub fn get_deployment(c: Client, input: GetDeploymentInput) -> Result[GetDeploymentOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_deployment(c: Client, input: GetDeploymentInput) -> Result[GetDeploymentOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDeployment")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1096,7 +1096,7 @@ pub fn get_deployment(c: Client, input: GetDeploymentInput) -> Result[GetDeploym
 }
 
 /// Returns information about a deployment pattern version.
-pub fn get_deployment_pattern_version(c: Client, input: GetDeploymentPatternVersionInput) -> Result[GetDeploymentPatternVersionOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_deployment_pattern_version(c: Client, input: GetDeploymentPatternVersionInput) -> Result[GetDeploymentPatternVersionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDeploymentPatternVersion")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1116,7 +1116,7 @@ pub fn get_deployment_pattern_version(c: Client, input: GetDeploymentPatternVers
 }
 
 /// Returns information about a workload.
-pub fn get_workload(c: Client, input: GetWorkloadInput) -> Result[GetWorkloadOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_workload(c: Client, input: GetWorkloadInput) -> Result[GetWorkloadOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetWorkload")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1136,7 +1136,7 @@ pub fn get_workload(c: Client, input: GetWorkloadInput) -> Result[GetWorkloadOut
 }
 
 /// Returns details for a given workload and deployment pattern, including the available specifications.
-pub fn get_workload_deployment_pattern(c: Client, input: GetWorkloadDeploymentPatternInput) -> Result[GetWorkloadDeploymentPatternOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_workload_deployment_pattern(c: Client, input: GetWorkloadDeploymentPatternInput) -> Result[GetWorkloadDeploymentPatternOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetWorkloadDeploymentPattern")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1156,7 +1156,7 @@ pub fn get_workload_deployment_pattern(c: Client, input: GetWorkloadDeploymentPa
 }
 
 /// Lists the events of a deployment.
-pub fn list_deployment_events(c: Client, input: ListDeploymentEventsInput) -> Result[ListDeploymentEventsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_deployment_events(c: Client, input: ListDeploymentEventsInput) -> Result[ListDeploymentEventsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDeploymentEvents")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1176,7 +1176,7 @@ pub fn list_deployment_events(c: Client, input: ListDeploymentEventsInput) -> Re
 }
 
 /// Every page of `list_deployment_events`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_deployment_events_pages(c: Client, input: ListDeploymentEventsInput, max_pages: usize) -> Result[List[ListDeploymentEventsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_deployment_events_pages(c: Client, input: ListDeploymentEventsInput, max_pages: usize) -> Result[List[ListDeploymentEventsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDeploymentEventsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1199,7 +1199,7 @@ pub fn list_deployment_events_pages(c: Client, input: ListDeploymentEventsInput,
 }
 
 /// Lists the deployment pattern versions.
-pub fn list_deployment_pattern_versions(c: Client, input: ListDeploymentPatternVersionsInput) -> Result[ListDeploymentPatternVersionsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_deployment_pattern_versions(c: Client, input: ListDeploymentPatternVersionsInput) -> Result[ListDeploymentPatternVersionsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDeploymentPatternVersions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1219,7 +1219,7 @@ pub fn list_deployment_pattern_versions(c: Client, input: ListDeploymentPatternV
 }
 
 /// Every page of `list_deployment_pattern_versions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_deployment_pattern_versions_pages(c: Client, input: ListDeploymentPatternVersionsInput, max_pages: usize) -> Result[List[ListDeploymentPatternVersionsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_deployment_pattern_versions_pages(c: Client, input: ListDeploymentPatternVersionsInput, max_pages: usize) -> Result[List[ListDeploymentPatternVersionsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDeploymentPatternVersionsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1242,7 +1242,7 @@ pub fn list_deployment_pattern_versions_pages(c: Client, input: ListDeploymentPa
 }
 
 /// Lists the deployments that have been created.
-pub fn list_deployments(c: Client, input: ListDeploymentsInput) -> Result[ListDeploymentsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_deployments(c: Client, input: ListDeploymentsInput) -> Result[ListDeploymentsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDeployments")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1262,7 +1262,7 @@ pub fn list_deployments(c: Client, input: ListDeploymentsInput) -> Result[ListDe
 }
 
 /// Every page of `list_deployments`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_deployments_pages(c: Client, input: ListDeploymentsInput, max_pages: usize) -> Result[List[ListDeploymentsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_deployments_pages(c: Client, input: ListDeploymentsInput, max_pages: usize) -> Result[List[ListDeploymentsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDeploymentsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1285,7 +1285,7 @@ pub fn list_deployments_pages(c: Client, input: ListDeploymentsInput, max_pages:
 }
 
 /// Lists the tags associated with a specified resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1302,7 +1302,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Lists the workload deployment patterns for a given workload name.
-pub fn list_workload_deployment_patterns(c: Client, input: ListWorkloadDeploymentPatternsInput) -> Result[ListWorkloadDeploymentPatternsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_workload_deployment_patterns(c: Client, input: ListWorkloadDeploymentPatternsInput) -> Result[ListWorkloadDeploymentPatternsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListWorkloadDeploymentPatterns")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1322,7 +1322,7 @@ pub fn list_workload_deployment_patterns(c: Client, input: ListWorkloadDeploymen
 }
 
 /// Every page of `list_workload_deployment_patterns`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_workload_deployment_patterns_pages(c: Client, input: ListWorkloadDeploymentPatternsInput, max_pages: usize) -> Result[List[ListWorkloadDeploymentPatternsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_workload_deployment_patterns_pages(c: Client, input: ListWorkloadDeploymentPatternsInput, max_pages: usize) -> Result[List[ListWorkloadDeploymentPatternsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListWorkloadDeploymentPatternsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1345,7 +1345,7 @@ pub fn list_workload_deployment_patterns_pages(c: Client, input: ListWorkloadDep
 }
 
 /// Lists the available workload names.
-pub fn list_workloads(c: Client, input: ListWorkloadsInput) -> Result[ListWorkloadsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_workloads(c: Client, input: ListWorkloadsInput) -> Result[ListWorkloadsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListWorkloads")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1365,7 +1365,7 @@ pub fn list_workloads(c: Client, input: ListWorkloadsInput) -> Result[ListWorklo
 }
 
 /// Every page of `list_workloads`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_workloads_pages(c: Client, input: ListWorkloadsInput, max_pages: usize) -> Result[List[ListWorkloadsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_workloads_pages(c: Client, input: ListWorkloadsInput, max_pages: usize) -> Result[List[ListWorkloadsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListWorkloadsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1388,7 +1388,7 @@ pub fn list_workloads_pages(c: Client, input: ListWorkloadsInput, max_pages: usi
 }
 
 /// Adds the specified tags to the given resource.
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1405,7 +1405,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[TagResourceOut
 }
 
 /// Removes the specified tags from the given resource.
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1421,7 +1421,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[UntagResou
 }
 
 /// Updates a deployment.
-pub fn update_deployment(c: Client, input: UpdateDeploymentInput) -> Result[UpdateDeploymentOutput, client.Error] uses net, io, clock, threads, fs {
+fn update_deployment(c: Client, input: UpdateDeploymentInput) -> Result[UpdateDeploymentOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateDeployment")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1440,4 +1440,4 @@ pub fn update_deployment(c: Client, input: UpdateDeploymentInput) -> Result[Upda
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://launchwizard-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://launchwizard-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://launchwizard.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://launchwizard.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://launchwizard-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://launchwizard-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://launchwizard.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://launchwizard.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

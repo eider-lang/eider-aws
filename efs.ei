@@ -15,460 +15,460 @@ import aws.client as runtime
 import aws.partitions
 
 /// A EFS client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("EFS"), String.from("elasticfilesystem"), client.RestJson1, String.from("2015-02-01"), rules, String.from("MagnolioAPIService_v20150201"), false)))
 }
 
 /// A tag is a key-value pair.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
 /// The full POSIX identity, including the user ID, group ID, and any secondary group IDs, on the access point that is used for all file system operations performed by NFS clients using the access point.
-pub type PosixUser = { uid: i64, gid: i64, secondary_gids: Option[List[i64]] }
+type PosixUser = { uid: i64, gid: i64, secondary_gids: Option[List[i64]] }
 
 /// Required if the RootDirectory > Path specified does not exist.
-pub type CreationInfo = { owner_uid: i64, owner_gid: i64, permissions: String }
+type CreationInfo = { owner_uid: i64, owner_gid: i64, permissions: String }
 
 /// Specifies the directory on the Amazon EFS file system that the access point provides access to.
-pub type RootDirectory = { path: Option[String], creation_info: Option[CreationInfo] }
+type RootDirectory = { path: Option[String], creation_info: Option[CreationInfo] }
 
-pub type CreateAccessPointRequest = { client_token: String, tags: Option[List[Tag]], file_system_id: String, posix_user: Option[PosixUser], root_directory: Option[RootDirectory] }
+type CreateAccessPointRequest = { client_token: String, tags: Option[List[Tag]], file_system_id: String, posix_user: Option[PosixUser], root_directory: Option[RootDirectory] }
 
 /// Provides a description of an EFS file system access point.
-pub type AccessPointDescription = { client_token: Option[String], name: Option[String], tags: Option[List[Tag]], access_point_id: Option[String], access_point_arn: Option[String], file_system_id: Option[String], posix_user: Option[PosixUser], root_directory: Option[RootDirectory], owner_id: Option[String], life_cycle_state: Option[String] }
+type AccessPointDescription = { client_token: Option[String], name: Option[String], tags: Option[List[Tag]], access_point_id: Option[String], access_point_arn: Option[String], file_system_id: Option[String], posix_user: Option[PosixUser], root_directory: Option[RootDirectory], owner_id: Option[String], life_cycle_state: Option[String] }
 
-pub type CreateFileSystemRequest = { creation_token: String, performance_mode: Option[String], encrypted: Option[bool], kms_key_id: Option[String], throughput_mode: Option[String], provisioned_throughput_in_mibps: Option[f64], availability_zone_name: Option[String], backup: Option[bool], tags: Option[List[Tag]] }
+type CreateFileSystemRequest = { creation_token: String, performance_mode: Option[String], encrypted: Option[bool], kms_key_id: Option[String], throughput_mode: Option[String], provisioned_throughput_in_mibps: Option[f64], availability_zone_name: Option[String], backup: Option[bool], tags: Option[List[Tag]] }
 
 /// The latest known metered size (in bytes) of data stored in the file system, in its Value field, and the time at which that size was determined in its Timestamp field.
-pub type FileSystemSize = { value: i64, timestamp: Option[time.Timestamp], value_in_ia: Option[i64], value_in_standard: Option[i64], value_in_archive: Option[i64] }
+type FileSystemSize = { value: i64, timestamp: Option[time.Timestamp], value_in_ia: Option[i64], value_in_standard: Option[i64], value_in_archive: Option[i64] }
 
 /// Describes the protection on a file system.
-pub type FileSystemProtectionDescription = { replication_overwrite_protection: Option[String] }
+type FileSystemProtectionDescription = { replication_overwrite_protection: Option[String] }
 
 /// A description of the file system.
-pub type FileSystemDescription = { owner_id: String, creation_token: String, file_system_id: String, file_system_arn: Option[String], creation_time: time.Timestamp, life_cycle_state: String, name: Option[String], number_of_mount_targets: i32, size_in_bytes: FileSystemSize, performance_mode: String, encrypted: Option[bool], kms_key_id: Option[String], throughput_mode: Option[String], provisioned_throughput_in_mibps: Option[f64], availability_zone_name: Option[String], availability_zone_id: Option[String], tags: List[Tag], file_system_protection: Option[FileSystemProtectionDescription] }
+type FileSystemDescription = { owner_id: String, creation_token: String, file_system_id: String, file_system_arn: Option[String], creation_time: time.Timestamp, life_cycle_state: String, name: Option[String], number_of_mount_targets: i32, size_in_bytes: FileSystemSize, performance_mode: String, encrypted: Option[bool], kms_key_id: Option[String], throughput_mode: Option[String], provisioned_throughput_in_mibps: Option[f64], availability_zone_name: Option[String], availability_zone_id: Option[String], tags: List[Tag], file_system_protection: Option[FileSystemProtectionDescription] }
 
 /// The parameters for creating a mount session for an Amazon EFS file system.
-pub type CreateMountSessionRequest = { file_system_id: String, preferred_availability_zone_id: Option[String], network_origin: Option[String] }
+type CreateMountSessionRequest = { file_system_id: String, preferred_availability_zone_id: Option[String], network_origin: Option[String] }
 
 /// Describes a single endpoint that a client can use to mount an Amazon EFS file system.
-pub type MountSessionEndpoint = { availability_zone_id: Option[String], ipv4_address: Option[String], ipv6_address: Option[String], port: i32, mount_token: Option[String], issued_at: Option[time.Timestamp] }
+type MountSessionEndpoint = { availability_zone_id: Option[String], ipv4_address: Option[String], ipv6_address: Option[String], port: i32, mount_token: Option[String], issued_at: Option[time.Timestamp] }
 
 /// The endpoints that you can use to mount the file system, and the file system and Availability Zone that they apply to.
-pub type CreateMountSessionResponse = { file_system_id: Option[String], preferred_availability_zone_id: Option[String], endpoints: Option[List[MountSessionEndpoint]] }
+type CreateMountSessionResponse = { file_system_id: Option[String], preferred_availability_zone_id: Option[String], endpoints: Option[List[MountSessionEndpoint]] }
 
-pub type CreateMountTargetRequest = { file_system_id: String, subnet_id: String, ip_address: Option[String], ipv6_address: Option[String], ip_address_type: Option[String], security_groups: Option[List[String]] }
+type CreateMountTargetRequest = { file_system_id: String, subnet_id: String, ip_address: Option[String], ipv6_address: Option[String], ip_address_type: Option[String], security_groups: Option[List[String]] }
 
 /// Provides a description of a mount target.
-pub type MountTargetDescription = { owner_id: Option[String], mount_target_id: String, file_system_id: String, subnet_id: String, life_cycle_state: String, ip_address: Option[String], ipv6_address: Option[String], network_interface_id: Option[String], availability_zone_id: Option[String], availability_zone_name: Option[String], vpc_id: Option[String], status_message: Option[String] }
+type MountTargetDescription = { owner_id: Option[String], mount_target_id: String, file_system_id: String, subnet_id: String, life_cycle_state: String, ip_address: Option[String], ipv6_address: Option[String], network_interface_id: Option[String], availability_zone_id: Option[String], availability_zone_name: Option[String], vpc_id: Option[String], status_message: Option[String] }
 
 /// Describes the new or existing destination file system for the replication configuration.
-pub type DestinationToCreate = { region: Option[String], availability_zone_name: Option[String], kms_key_id: Option[String], file_system_id: Option[String], role_arn: Option[String] }
+type DestinationToCreate = { region: Option[String], availability_zone_name: Option[String], kms_key_id: Option[String], file_system_id: Option[String], role_arn: Option[String] }
 
-pub type CreateReplicationConfigurationRequest = { source_file_system_id: String, destinations: List[DestinationToCreate] }
+type CreateReplicationConfigurationRequest = { source_file_system_id: String, destinations: List[DestinationToCreate] }
 
 /// Describes the destination file system in the replication configuration.
-pub type Destination = { status: String, file_system_id: String, region: String, last_replicated_timestamp: Option[time.Timestamp], owner_id: Option[String], status_message: Option[String], role_arn: Option[String] }
+type Destination = { status: String, file_system_id: String, region: String, last_replicated_timestamp: Option[time.Timestamp], owner_id: Option[String], status_message: Option[String], role_arn: Option[String] }
 
 /// Describes the replication configuration for a specific file system.
-pub type ReplicationConfigurationDescription = { source_file_system_id: String, source_file_system_region: String, source_file_system_arn: String, original_source_file_system_arn: String, creation_time: time.Timestamp, destinations: List[Destination], source_file_system_owner_id: Option[String] }
+type ReplicationConfigurationDescription = { source_file_system_id: String, source_file_system_region: String, source_file_system_arn: String, original_source_file_system_arn: String, creation_time: time.Timestamp, destinations: List[Destination], source_file_system_owner_id: Option[String] }
 
-pub type CreateTagsRequest = { file_system_id: String, tags: List[Tag] }
+type CreateTagsRequest = { file_system_id: String, tags: List[Tag] }
 
-pub type DeleteAccessPointRequest = { access_point_id: String }
+type DeleteAccessPointRequest = { access_point_id: String }
 
-pub type DeleteFileSystemRequest = { file_system_id: String }
+type DeleteFileSystemRequest = { file_system_id: String }
 
-pub type DeleteFileSystemPolicyRequest = { file_system_id: String }
+type DeleteFileSystemPolicyRequest = { file_system_id: String }
 
-pub type DeleteMountTargetRequest = { mount_target_id: String }
+type DeleteMountTargetRequest = { mount_target_id: String }
 
-pub type DeleteReplicationConfigurationRequest = { source_file_system_id: String, deletion_mode: Option[String] }
+type DeleteReplicationConfigurationRequest = { source_file_system_id: String, deletion_mode: Option[String] }
 
-pub type DeleteTagsRequest = { file_system_id: String, tag_keys: List[String] }
+type DeleteTagsRequest = { file_system_id: String, tag_keys: List[String] }
 
-pub type DescribeAccessPointsRequest = { max_results: Option[i32], next_token: Option[String], access_point_id: Option[String], file_system_id: Option[String] }
+type DescribeAccessPointsRequest = { max_results: Option[i32], next_token: Option[String], access_point_id: Option[String], file_system_id: Option[String] }
 
-pub type DescribeAccessPointsResponse = { access_points: Option[List[AccessPointDescription]], next_token: Option[String] }
+type DescribeAccessPointsResponse = { access_points: Option[List[AccessPointDescription]], next_token: Option[String] }
 
-pub type DescribeAccountPreferencesRequest = { next_token: Option[String], max_results: Option[i32] }
+type DescribeAccountPreferencesRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Describes the resource type and its ID preference for the user's Amazon Web Services account, in the current Amazon Web Services Region.
-pub type ResourceIdPreference = { resource_id_type: Option[String], resources: Option[List[String]] }
+type ResourceIdPreference = { resource_id_type: Option[String], resources: Option[List[String]] }
 
-pub type DescribeAccountPreferencesResponse = { resource_id_preference: Option[ResourceIdPreference], next_token: Option[String] }
+type DescribeAccountPreferencesResponse = { resource_id_preference: Option[ResourceIdPreference], next_token: Option[String] }
 
-pub type DescribeBackupPolicyRequest = { file_system_id: String }
+type DescribeBackupPolicyRequest = { file_system_id: String }
 
 /// The backup policy for the file system used to create automatic daily backups.
-pub type BackupPolicy = { status: String }
+type BackupPolicy = { status: String }
 
-pub type BackupPolicyDescription = { backup_policy: Option[BackupPolicy] }
+type BackupPolicyDescription = { backup_policy: Option[BackupPolicy] }
 
-pub type DescribeFileSystemPolicyRequest = { file_system_id: String }
+type DescribeFileSystemPolicyRequest = { file_system_id: String }
 
-pub type FileSystemPolicyDescription = { file_system_id: Option[String], policy: Option[String] }
+type FileSystemPolicyDescription = { file_system_id: Option[String], policy: Option[String] }
 
-pub type DescribeFileSystemsRequest = { max_items: Option[i32], marker: Option[String], creation_token: Option[String], file_system_id: Option[String] }
+type DescribeFileSystemsRequest = { max_items: Option[i32], marker: Option[String], creation_token: Option[String], file_system_id: Option[String] }
 
-pub type DescribeFileSystemsResponse = { marker: Option[String], file_systems: Option[List[FileSystemDescription]], next_marker: Option[String] }
+type DescribeFileSystemsResponse = { marker: Option[String], file_systems: Option[List[FileSystemDescription]], next_marker: Option[String] }
 
-pub type DescribeLifecycleConfigurationRequest = { file_system_id: String }
+type DescribeLifecycleConfigurationRequest = { file_system_id: String }
 
 /// Describes a policy used by lifecycle management that specifies when to transition files into and out of storage classes.
-pub type LifecyclePolicy = { transition_to_ia: Option[String], transition_to_primary_storage_class: Option[String], transition_to_archive: Option[String] }
+type LifecyclePolicy = { transition_to_ia: Option[String], transition_to_primary_storage_class: Option[String], transition_to_archive: Option[String] }
 
-pub type LifecycleConfigurationDescription = { lifecycle_policies: Option[List[LifecyclePolicy]] }
+type LifecycleConfigurationDescription = { lifecycle_policies: Option[List[LifecyclePolicy]] }
 
-pub type DescribeMountTargetSecurityGroupsRequest = { mount_target_id: String }
+type DescribeMountTargetSecurityGroupsRequest = { mount_target_id: String }
 
-pub type DescribeMountTargetSecurityGroupsResponse = { security_groups: List[String] }
+type DescribeMountTargetSecurityGroupsResponse = { security_groups: List[String] }
 
-pub type DescribeMountTargetsRequest = { max_items: Option[i32], marker: Option[String], file_system_id: Option[String], mount_target_id: Option[String], access_point_id: Option[String] }
+type DescribeMountTargetsRequest = { max_items: Option[i32], marker: Option[String], file_system_id: Option[String], mount_target_id: Option[String], access_point_id: Option[String] }
 
-pub type DescribeMountTargetsResponse = { marker: Option[String], mount_targets: Option[List[MountTargetDescription]], next_marker: Option[String] }
+type DescribeMountTargetsResponse = { marker: Option[String], mount_targets: Option[List[MountTargetDescription]], next_marker: Option[String] }
 
-pub type DescribeReplicationConfigurationsRequest = { file_system_id: Option[String], next_token: Option[String], max_results: Option[i32] }
+type DescribeReplicationConfigurationsRequest = { file_system_id: Option[String], next_token: Option[String], max_results: Option[i32] }
 
-pub type DescribeReplicationConfigurationsResponse = { replications: Option[List[ReplicationConfigurationDescription]], next_token: Option[String] }
+type DescribeReplicationConfigurationsResponse = { replications: Option[List[ReplicationConfigurationDescription]], next_token: Option[String] }
 
-pub type DescribeTagsRequest = { max_items: Option[i32], marker: Option[String], file_system_id: String }
+type DescribeTagsRequest = { max_items: Option[i32], marker: Option[String], file_system_id: String }
 
-pub type DescribeTagsResponse = { marker: Option[String], tags: List[Tag], next_marker: Option[String] }
+type DescribeTagsResponse = { marker: Option[String], tags: List[Tag], next_marker: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_id: String, max_results: Option[i32], next_token: Option[String] }
+type ListTagsForResourceRequest = { resource_id: String, max_results: Option[i32], next_token: Option[String] }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[Tag]], next_token: Option[String] }
+type ListTagsForResourceResponse = { tags: Option[List[Tag]], next_token: Option[String] }
 
-pub type ModifyMountTargetSecurityGroupsRequest = { mount_target_id: String, security_groups: Option[List[String]] }
+type ModifyMountTargetSecurityGroupsRequest = { mount_target_id: String, security_groups: Option[List[String]] }
 
-pub type PutAccountPreferencesRequest = { resource_id_type: String }
+type PutAccountPreferencesRequest = { resource_id_type: String }
 
-pub type PutAccountPreferencesResponse = { resource_id_preference: Option[ResourceIdPreference] }
+type PutAccountPreferencesResponse = { resource_id_preference: Option[ResourceIdPreference] }
 
-pub type PutBackupPolicyRequest = { file_system_id: String, backup_policy: BackupPolicy }
+type PutBackupPolicyRequest = { file_system_id: String, backup_policy: BackupPolicy }
 
-pub type PutFileSystemPolicyRequest = { file_system_id: String, policy: String, bypass_policy_lockout_safety_check: Option[bool] }
+type PutFileSystemPolicyRequest = { file_system_id: String, policy: String, bypass_policy_lockout_safety_check: Option[bool] }
 
-pub type PutLifecycleConfigurationRequest = { file_system_id: String, lifecycle_policies: List[LifecyclePolicy] }
+type PutLifecycleConfigurationRequest = { file_system_id: String, lifecycle_policies: List[LifecyclePolicy] }
 
-pub type TagResourceRequest = { resource_id: String, tags: List[Tag] }
+type TagResourceRequest = { resource_id: String, tags: List[Tag] }
 
-pub type UntagResourceRequest = { resource_id: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_id: String, tag_keys: List[String] }
 
-pub type UpdateFileSystemRequest = { file_system_id: String, throughput_mode: Option[String], provisioned_throughput_in_mibps: Option[f64] }
+type UpdateFileSystemRequest = { file_system_id: String, throughput_mode: Option[String], provisioned_throughput_in_mibps: Option[f64] }
 
-pub type UpdateFileSystemProtectionRequest = { file_system_id: String, replication_overwrite_protection: Option[String] }
+type UpdateFileSystemProtectionRequest = { file_system_id: String, replication_overwrite_protection: Option[String] }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A PosixUser with its required members, the others unset.
-pub fn new_posix_user(uid: i64, gid: i64) -> PosixUser { PosixUser(uid, gid, None) }
+fn new_posix_user(uid: i64, gid: i64) -> PosixUser { PosixUser(uid, gid, None) }
 
-fn zero_PosixUser() -> PosixUser { PosixUser(0, 0, None) }
+private fn zero_PosixUser() -> PosixUser { PosixUser(0, 0, None) }
 
 /// A CreationInfo with its required members, the others unset.
-pub fn new_creation_info(owner_uid: i64, owner_gid: i64, permissions: String) -> CreationInfo { CreationInfo(owner_uid, owner_gid, permissions) }
+fn new_creation_info(owner_uid: i64, owner_gid: i64, permissions: String) -> CreationInfo { CreationInfo(owner_uid, owner_gid, permissions) }
 
-fn zero_CreationInfo() -> CreationInfo { CreationInfo(0, 0, String.from("")) }
+private fn zero_CreationInfo() -> CreationInfo { CreationInfo(0, 0, String.from("")) }
 
 /// A RootDirectory with its required members, the others unset.
-pub fn new_root_directory() -> RootDirectory { RootDirectory(None, None) }
+fn new_root_directory() -> RootDirectory { RootDirectory(None, None) }
 
-fn zero_RootDirectory() -> RootDirectory { RootDirectory(None, None) }
+private fn zero_RootDirectory() -> RootDirectory { RootDirectory(None, None) }
 
 /// A CreateAccessPointRequest with its required members, the others unset.
-pub fn new_create_access_point_request(client_token: String, file_system_id: String) -> CreateAccessPointRequest { CreateAccessPointRequest(client_token, None, file_system_id, None, None) }
+fn new_create_access_point_request(client_token: String, file_system_id: String) -> CreateAccessPointRequest { CreateAccessPointRequest(client_token, None, file_system_id, None, None) }
 
-fn zero_CreateAccessPointRequest() -> CreateAccessPointRequest { CreateAccessPointRequest(String.from(""), None, String.from(""), None, None) }
+private fn zero_CreateAccessPointRequest() -> CreateAccessPointRequest { CreateAccessPointRequest(String.from(""), None, String.from(""), None, None) }
 
 /// A AccessPointDescription with its required members, the others unset.
-pub fn new_access_point_description() -> AccessPointDescription { AccessPointDescription(None, None, None, None, None, None, None, None, None, None) }
+fn new_access_point_description() -> AccessPointDescription { AccessPointDescription(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_AccessPointDescription() -> AccessPointDescription { AccessPointDescription(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_AccessPointDescription() -> AccessPointDescription { AccessPointDescription(None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateFileSystemRequest with its required members, the others unset.
-pub fn new_create_file_system_request(creation_token: String) -> CreateFileSystemRequest { CreateFileSystemRequest(creation_token, None, None, None, None, None, None, None, None) }
+fn new_create_file_system_request(creation_token: String) -> CreateFileSystemRequest { CreateFileSystemRequest(creation_token, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateFileSystemRequest() -> CreateFileSystemRequest { CreateFileSystemRequest(String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_CreateFileSystemRequest() -> CreateFileSystemRequest { CreateFileSystemRequest(String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A FileSystemSize with its required members, the others unset.
-pub fn new_file_system_size() -> FileSystemSize { FileSystemSize(0, None, None, None, None) }
+fn new_file_system_size() -> FileSystemSize { FileSystemSize(0, None, None, None, None) }
 
-fn zero_FileSystemSize() -> FileSystemSize { FileSystemSize(0, None, None, None, None) }
+private fn zero_FileSystemSize() -> FileSystemSize { FileSystemSize(0, None, None, None, None) }
 
 /// A FileSystemProtectionDescription with its required members, the others unset.
-pub fn new_file_system_protection_description() -> FileSystemProtectionDescription { FileSystemProtectionDescription(None) }
+fn new_file_system_protection_description() -> FileSystemProtectionDescription { FileSystemProtectionDescription(None) }
 
-fn zero_FileSystemProtectionDescription() -> FileSystemProtectionDescription { FileSystemProtectionDescription(None) }
+private fn zero_FileSystemProtectionDescription() -> FileSystemProtectionDescription { FileSystemProtectionDescription(None) }
 
 /// A FileSystemDescription with its required members, the others unset.
-pub fn new_file_system_description(owner_id: String, creation_token: String, file_system_id: String, creation_time: time.Timestamp, life_cycle_state: String, size_in_bytes: FileSystemSize, performance_mode: String) -> FileSystemDescription { FileSystemDescription(owner_id, creation_token, file_system_id, None, creation_time, life_cycle_state, None, 0, size_in_bytes, performance_mode, None, None, None, None, None, None, List.new(), None) }
+fn new_file_system_description(owner_id: String, creation_token: String, file_system_id: String, creation_time: time.Timestamp, life_cycle_state: String, size_in_bytes: FileSystemSize, performance_mode: String) -> FileSystemDescription { FileSystemDescription(owner_id, creation_token, file_system_id, None, creation_time, life_cycle_state, None, 0, size_in_bytes, performance_mode, None, None, None, None, None, None, List.new(), None) }
 
-fn zero_FileSystemDescription() -> FileSystemDescription { FileSystemDescription(String.from(""), String.from(""), String.from(""), None, time.unix(0), String.from(""), None, 0, zero_FileSystemSize(), String.from(""), None, None, None, None, None, None, List.new(), None) }
+private fn zero_FileSystemDescription() -> FileSystemDescription { FileSystemDescription(String.from(""), String.from(""), String.from(""), None, time.unix(0), String.from(""), None, 0, zero_FileSystemSize(), String.from(""), None, None, None, None, None, None, List.new(), None) }
 
 /// A CreateMountSessionRequest with its required members, the others unset.
-pub fn new_create_mount_session_request(file_system_id: String) -> CreateMountSessionRequest { CreateMountSessionRequest(file_system_id, None, None) }
+fn new_create_mount_session_request(file_system_id: String) -> CreateMountSessionRequest { CreateMountSessionRequest(file_system_id, None, None) }
 
-fn zero_CreateMountSessionRequest() -> CreateMountSessionRequest { CreateMountSessionRequest(String.from(""), None, None) }
+private fn zero_CreateMountSessionRequest() -> CreateMountSessionRequest { CreateMountSessionRequest(String.from(""), None, None) }
 
 /// A MountSessionEndpoint with its required members, the others unset.
-pub fn new_mount_session_endpoint() -> MountSessionEndpoint { MountSessionEndpoint(None, None, None, 0, None, None) }
+fn new_mount_session_endpoint() -> MountSessionEndpoint { MountSessionEndpoint(None, None, None, 0, None, None) }
 
-fn zero_MountSessionEndpoint() -> MountSessionEndpoint { MountSessionEndpoint(None, None, None, 0, None, None) }
+private fn zero_MountSessionEndpoint() -> MountSessionEndpoint { MountSessionEndpoint(None, None, None, 0, None, None) }
 
 /// A CreateMountSessionResponse with its required members, the others unset.
-pub fn new_create_mount_session_response() -> CreateMountSessionResponse { CreateMountSessionResponse(None, None, None) }
+fn new_create_mount_session_response() -> CreateMountSessionResponse { CreateMountSessionResponse(None, None, None) }
 
-fn zero_CreateMountSessionResponse() -> CreateMountSessionResponse { CreateMountSessionResponse(None, None, None) }
+private fn zero_CreateMountSessionResponse() -> CreateMountSessionResponse { CreateMountSessionResponse(None, None, None) }
 
 /// A CreateMountTargetRequest with its required members, the others unset.
-pub fn new_create_mount_target_request(file_system_id: String, subnet_id: String) -> CreateMountTargetRequest { CreateMountTargetRequest(file_system_id, subnet_id, None, None, None, None) }
+fn new_create_mount_target_request(file_system_id: String, subnet_id: String) -> CreateMountTargetRequest { CreateMountTargetRequest(file_system_id, subnet_id, None, None, None, None) }
 
-fn zero_CreateMountTargetRequest() -> CreateMountTargetRequest { CreateMountTargetRequest(String.from(""), String.from(""), None, None, None, None) }
+private fn zero_CreateMountTargetRequest() -> CreateMountTargetRequest { CreateMountTargetRequest(String.from(""), String.from(""), None, None, None, None) }
 
 /// A MountTargetDescription with its required members, the others unset.
-pub fn new_mount_target_description(mount_target_id: String, file_system_id: String, subnet_id: String, life_cycle_state: String) -> MountTargetDescription { MountTargetDescription(None, mount_target_id, file_system_id, subnet_id, life_cycle_state, None, None, None, None, None, None, None) }
+fn new_mount_target_description(mount_target_id: String, file_system_id: String, subnet_id: String, life_cycle_state: String) -> MountTargetDescription { MountTargetDescription(None, mount_target_id, file_system_id, subnet_id, life_cycle_state, None, None, None, None, None, None, None) }
 
-fn zero_MountTargetDescription() -> MountTargetDescription { MountTargetDescription(None, String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None) }
+private fn zero_MountTargetDescription() -> MountTargetDescription { MountTargetDescription(None, String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None) }
 
 /// A DestinationToCreate with its required members, the others unset.
-pub fn new_destination_to_create() -> DestinationToCreate { DestinationToCreate(None, None, None, None, None) }
+fn new_destination_to_create() -> DestinationToCreate { DestinationToCreate(None, None, None, None, None) }
 
-fn zero_DestinationToCreate() -> DestinationToCreate { DestinationToCreate(None, None, None, None, None) }
+private fn zero_DestinationToCreate() -> DestinationToCreate { DestinationToCreate(None, None, None, None, None) }
 
 /// A CreateReplicationConfigurationRequest with its required members, the others unset.
-pub fn new_create_replication_configuration_request(source_file_system_id: String) -> CreateReplicationConfigurationRequest { CreateReplicationConfigurationRequest(source_file_system_id, List.new()) }
+fn new_create_replication_configuration_request(source_file_system_id: String) -> CreateReplicationConfigurationRequest { CreateReplicationConfigurationRequest(source_file_system_id, List.new()) }
 
-fn zero_CreateReplicationConfigurationRequest() -> CreateReplicationConfigurationRequest { CreateReplicationConfigurationRequest(String.from(""), List.new()) }
+private fn zero_CreateReplicationConfigurationRequest() -> CreateReplicationConfigurationRequest { CreateReplicationConfigurationRequest(String.from(""), List.new()) }
 
 /// A Destination with its required members, the others unset.
-pub fn new_destination(status: String, file_system_id: String, region: String) -> Destination { Destination(status, file_system_id, region, None, None, None, None) }
+fn new_destination(status: String, file_system_id: String, region: String) -> Destination { Destination(status, file_system_id, region, None, None, None, None) }
 
-fn zero_Destination() -> Destination { Destination(String.from(""), String.from(""), String.from(""), None, None, None, None) }
+private fn zero_Destination() -> Destination { Destination(String.from(""), String.from(""), String.from(""), None, None, None, None) }
 
 /// A ReplicationConfigurationDescription with its required members, the others unset.
-pub fn new_replication_configuration_description(source_file_system_id: String, source_file_system_region: String, source_file_system_arn: String, original_source_file_system_arn: String, creation_time: time.Timestamp) -> ReplicationConfigurationDescription { ReplicationConfigurationDescription(source_file_system_id, source_file_system_region, source_file_system_arn, original_source_file_system_arn, creation_time, List.new(), None) }
+fn new_replication_configuration_description(source_file_system_id: String, source_file_system_region: String, source_file_system_arn: String, original_source_file_system_arn: String, creation_time: time.Timestamp) -> ReplicationConfigurationDescription { ReplicationConfigurationDescription(source_file_system_id, source_file_system_region, source_file_system_arn, original_source_file_system_arn, creation_time, List.new(), None) }
 
-fn zero_ReplicationConfigurationDescription() -> ReplicationConfigurationDescription { ReplicationConfigurationDescription(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), List.new(), None) }
+private fn zero_ReplicationConfigurationDescription() -> ReplicationConfigurationDescription { ReplicationConfigurationDescription(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), List.new(), None) }
 
 /// A CreateTagsRequest with its required members, the others unset.
-pub fn new_create_tags_request(file_system_id: String) -> CreateTagsRequest { CreateTagsRequest(file_system_id, List.new()) }
+fn new_create_tags_request(file_system_id: String) -> CreateTagsRequest { CreateTagsRequest(file_system_id, List.new()) }
 
-fn zero_CreateTagsRequest() -> CreateTagsRequest { CreateTagsRequest(String.from(""), List.new()) }
+private fn zero_CreateTagsRequest() -> CreateTagsRequest { CreateTagsRequest(String.from(""), List.new()) }
 
 /// A DeleteAccessPointRequest with its required members, the others unset.
-pub fn new_delete_access_point_request(access_point_id: String) -> DeleteAccessPointRequest { DeleteAccessPointRequest(access_point_id) }
+fn new_delete_access_point_request(access_point_id: String) -> DeleteAccessPointRequest { DeleteAccessPointRequest(access_point_id) }
 
-fn zero_DeleteAccessPointRequest() -> DeleteAccessPointRequest { DeleteAccessPointRequest(String.from("")) }
+private fn zero_DeleteAccessPointRequest() -> DeleteAccessPointRequest { DeleteAccessPointRequest(String.from("")) }
 
 /// A DeleteFileSystemRequest with its required members, the others unset.
-pub fn new_delete_file_system_request(file_system_id: String) -> DeleteFileSystemRequest { DeleteFileSystemRequest(file_system_id) }
+fn new_delete_file_system_request(file_system_id: String) -> DeleteFileSystemRequest { DeleteFileSystemRequest(file_system_id) }
 
-fn zero_DeleteFileSystemRequest() -> DeleteFileSystemRequest { DeleteFileSystemRequest(String.from("")) }
+private fn zero_DeleteFileSystemRequest() -> DeleteFileSystemRequest { DeleteFileSystemRequest(String.from("")) }
 
 /// A DeleteFileSystemPolicyRequest with its required members, the others unset.
-pub fn new_delete_file_system_policy_request(file_system_id: String) -> DeleteFileSystemPolicyRequest { DeleteFileSystemPolicyRequest(file_system_id) }
+fn new_delete_file_system_policy_request(file_system_id: String) -> DeleteFileSystemPolicyRequest { DeleteFileSystemPolicyRequest(file_system_id) }
 
-fn zero_DeleteFileSystemPolicyRequest() -> DeleteFileSystemPolicyRequest { DeleteFileSystemPolicyRequest(String.from("")) }
+private fn zero_DeleteFileSystemPolicyRequest() -> DeleteFileSystemPolicyRequest { DeleteFileSystemPolicyRequest(String.from("")) }
 
 /// A DeleteMountTargetRequest with its required members, the others unset.
-pub fn new_delete_mount_target_request(mount_target_id: String) -> DeleteMountTargetRequest { DeleteMountTargetRequest(mount_target_id) }
+fn new_delete_mount_target_request(mount_target_id: String) -> DeleteMountTargetRequest { DeleteMountTargetRequest(mount_target_id) }
 
-fn zero_DeleteMountTargetRequest() -> DeleteMountTargetRequest { DeleteMountTargetRequest(String.from("")) }
+private fn zero_DeleteMountTargetRequest() -> DeleteMountTargetRequest { DeleteMountTargetRequest(String.from("")) }
 
 /// A DeleteReplicationConfigurationRequest with its required members, the others unset.
-pub fn new_delete_replication_configuration_request(source_file_system_id: String) -> DeleteReplicationConfigurationRequest { DeleteReplicationConfigurationRequest(source_file_system_id, None) }
+fn new_delete_replication_configuration_request(source_file_system_id: String) -> DeleteReplicationConfigurationRequest { DeleteReplicationConfigurationRequest(source_file_system_id, None) }
 
-fn zero_DeleteReplicationConfigurationRequest() -> DeleteReplicationConfigurationRequest { DeleteReplicationConfigurationRequest(String.from(""), None) }
+private fn zero_DeleteReplicationConfigurationRequest() -> DeleteReplicationConfigurationRequest { DeleteReplicationConfigurationRequest(String.from(""), None) }
 
 /// A DeleteTagsRequest with its required members, the others unset.
-pub fn new_delete_tags_request(file_system_id: String) -> DeleteTagsRequest { DeleteTagsRequest(file_system_id, List.new()) }
+fn new_delete_tags_request(file_system_id: String) -> DeleteTagsRequest { DeleteTagsRequest(file_system_id, List.new()) }
 
-fn zero_DeleteTagsRequest() -> DeleteTagsRequest { DeleteTagsRequest(String.from(""), List.new()) }
+private fn zero_DeleteTagsRequest() -> DeleteTagsRequest { DeleteTagsRequest(String.from(""), List.new()) }
 
 /// A DescribeAccessPointsRequest with its required members, the others unset.
-pub fn new_describe_access_points_request() -> DescribeAccessPointsRequest { DescribeAccessPointsRequest(None, None, None, None) }
+fn new_describe_access_points_request() -> DescribeAccessPointsRequest { DescribeAccessPointsRequest(None, None, None, None) }
 
-fn zero_DescribeAccessPointsRequest() -> DescribeAccessPointsRequest { DescribeAccessPointsRequest(None, None, None, None) }
+private fn zero_DescribeAccessPointsRequest() -> DescribeAccessPointsRequest { DescribeAccessPointsRequest(None, None, None, None) }
 
 /// A DescribeAccessPointsResponse with its required members, the others unset.
-pub fn new_describe_access_points_response() -> DescribeAccessPointsResponse { DescribeAccessPointsResponse(None, None) }
+fn new_describe_access_points_response() -> DescribeAccessPointsResponse { DescribeAccessPointsResponse(None, None) }
 
-fn zero_DescribeAccessPointsResponse() -> DescribeAccessPointsResponse { DescribeAccessPointsResponse(None, None) }
+private fn zero_DescribeAccessPointsResponse() -> DescribeAccessPointsResponse { DescribeAccessPointsResponse(None, None) }
 
 /// A DescribeAccountPreferencesRequest with its required members, the others unset.
-pub fn new_describe_account_preferences_request() -> DescribeAccountPreferencesRequest { DescribeAccountPreferencesRequest(None, None) }
+fn new_describe_account_preferences_request() -> DescribeAccountPreferencesRequest { DescribeAccountPreferencesRequest(None, None) }
 
-fn zero_DescribeAccountPreferencesRequest() -> DescribeAccountPreferencesRequest { DescribeAccountPreferencesRequest(None, None) }
+private fn zero_DescribeAccountPreferencesRequest() -> DescribeAccountPreferencesRequest { DescribeAccountPreferencesRequest(None, None) }
 
 /// A ResourceIdPreference with its required members, the others unset.
-pub fn new_resource_id_preference() -> ResourceIdPreference { ResourceIdPreference(None, None) }
+fn new_resource_id_preference() -> ResourceIdPreference { ResourceIdPreference(None, None) }
 
-fn zero_ResourceIdPreference() -> ResourceIdPreference { ResourceIdPreference(None, None) }
+private fn zero_ResourceIdPreference() -> ResourceIdPreference { ResourceIdPreference(None, None) }
 
 /// A DescribeAccountPreferencesResponse with its required members, the others unset.
-pub fn new_describe_account_preferences_response() -> DescribeAccountPreferencesResponse { DescribeAccountPreferencesResponse(None, None) }
+fn new_describe_account_preferences_response() -> DescribeAccountPreferencesResponse { DescribeAccountPreferencesResponse(None, None) }
 
-fn zero_DescribeAccountPreferencesResponse() -> DescribeAccountPreferencesResponse { DescribeAccountPreferencesResponse(None, None) }
+private fn zero_DescribeAccountPreferencesResponse() -> DescribeAccountPreferencesResponse { DescribeAccountPreferencesResponse(None, None) }
 
 /// A DescribeBackupPolicyRequest with its required members, the others unset.
-pub fn new_describe_backup_policy_request(file_system_id: String) -> DescribeBackupPolicyRequest { DescribeBackupPolicyRequest(file_system_id) }
+fn new_describe_backup_policy_request(file_system_id: String) -> DescribeBackupPolicyRequest { DescribeBackupPolicyRequest(file_system_id) }
 
-fn zero_DescribeBackupPolicyRequest() -> DescribeBackupPolicyRequest { DescribeBackupPolicyRequest(String.from("")) }
+private fn zero_DescribeBackupPolicyRequest() -> DescribeBackupPolicyRequest { DescribeBackupPolicyRequest(String.from("")) }
 
 /// A BackupPolicy with its required members, the others unset.
-pub fn new_backup_policy(status: String) -> BackupPolicy { BackupPolicy(status) }
+fn new_backup_policy(status: String) -> BackupPolicy { BackupPolicy(status) }
 
-fn zero_BackupPolicy() -> BackupPolicy { BackupPolicy(String.from("")) }
+private fn zero_BackupPolicy() -> BackupPolicy { BackupPolicy(String.from("")) }
 
 /// A BackupPolicyDescription with its required members, the others unset.
-pub fn new_backup_policy_description() -> BackupPolicyDescription { BackupPolicyDescription(None) }
+fn new_backup_policy_description() -> BackupPolicyDescription { BackupPolicyDescription(None) }
 
-fn zero_BackupPolicyDescription() -> BackupPolicyDescription { BackupPolicyDescription(None) }
+private fn zero_BackupPolicyDescription() -> BackupPolicyDescription { BackupPolicyDescription(None) }
 
 /// A DescribeFileSystemPolicyRequest with its required members, the others unset.
-pub fn new_describe_file_system_policy_request(file_system_id: String) -> DescribeFileSystemPolicyRequest { DescribeFileSystemPolicyRequest(file_system_id) }
+fn new_describe_file_system_policy_request(file_system_id: String) -> DescribeFileSystemPolicyRequest { DescribeFileSystemPolicyRequest(file_system_id) }
 
-fn zero_DescribeFileSystemPolicyRequest() -> DescribeFileSystemPolicyRequest { DescribeFileSystemPolicyRequest(String.from("")) }
+private fn zero_DescribeFileSystemPolicyRequest() -> DescribeFileSystemPolicyRequest { DescribeFileSystemPolicyRequest(String.from("")) }
 
 /// A FileSystemPolicyDescription with its required members, the others unset.
-pub fn new_file_system_policy_description() -> FileSystemPolicyDescription { FileSystemPolicyDescription(None, None) }
+fn new_file_system_policy_description() -> FileSystemPolicyDescription { FileSystemPolicyDescription(None, None) }
 
-fn zero_FileSystemPolicyDescription() -> FileSystemPolicyDescription { FileSystemPolicyDescription(None, None) }
+private fn zero_FileSystemPolicyDescription() -> FileSystemPolicyDescription { FileSystemPolicyDescription(None, None) }
 
 /// A DescribeFileSystemsRequest with its required members, the others unset.
-pub fn new_describe_file_systems_request() -> DescribeFileSystemsRequest { DescribeFileSystemsRequest(None, None, None, None) }
+fn new_describe_file_systems_request() -> DescribeFileSystemsRequest { DescribeFileSystemsRequest(None, None, None, None) }
 
-fn zero_DescribeFileSystemsRequest() -> DescribeFileSystemsRequest { DescribeFileSystemsRequest(None, None, None, None) }
+private fn zero_DescribeFileSystemsRequest() -> DescribeFileSystemsRequest { DescribeFileSystemsRequest(None, None, None, None) }
 
 /// A DescribeFileSystemsResponse with its required members, the others unset.
-pub fn new_describe_file_systems_response() -> DescribeFileSystemsResponse { DescribeFileSystemsResponse(None, None, None) }
+fn new_describe_file_systems_response() -> DescribeFileSystemsResponse { DescribeFileSystemsResponse(None, None, None) }
 
-fn zero_DescribeFileSystemsResponse() -> DescribeFileSystemsResponse { DescribeFileSystemsResponse(None, None, None) }
+private fn zero_DescribeFileSystemsResponse() -> DescribeFileSystemsResponse { DescribeFileSystemsResponse(None, None, None) }
 
 /// A DescribeLifecycleConfigurationRequest with its required members, the others unset.
-pub fn new_describe_lifecycle_configuration_request(file_system_id: String) -> DescribeLifecycleConfigurationRequest { DescribeLifecycleConfigurationRequest(file_system_id) }
+fn new_describe_lifecycle_configuration_request(file_system_id: String) -> DescribeLifecycleConfigurationRequest { DescribeLifecycleConfigurationRequest(file_system_id) }
 
-fn zero_DescribeLifecycleConfigurationRequest() -> DescribeLifecycleConfigurationRequest { DescribeLifecycleConfigurationRequest(String.from("")) }
+private fn zero_DescribeLifecycleConfigurationRequest() -> DescribeLifecycleConfigurationRequest { DescribeLifecycleConfigurationRequest(String.from("")) }
 
 /// A LifecyclePolicy with its required members, the others unset.
-pub fn new_lifecycle_policy() -> LifecyclePolicy { LifecyclePolicy(None, None, None) }
+fn new_lifecycle_policy() -> LifecyclePolicy { LifecyclePolicy(None, None, None) }
 
-fn zero_LifecyclePolicy() -> LifecyclePolicy { LifecyclePolicy(None, None, None) }
+private fn zero_LifecyclePolicy() -> LifecyclePolicy { LifecyclePolicy(None, None, None) }
 
 /// A LifecycleConfigurationDescription with its required members, the others unset.
-pub fn new_lifecycle_configuration_description() -> LifecycleConfigurationDescription { LifecycleConfigurationDescription(None) }
+fn new_lifecycle_configuration_description() -> LifecycleConfigurationDescription { LifecycleConfigurationDescription(None) }
 
-fn zero_LifecycleConfigurationDescription() -> LifecycleConfigurationDescription { LifecycleConfigurationDescription(None) }
+private fn zero_LifecycleConfigurationDescription() -> LifecycleConfigurationDescription { LifecycleConfigurationDescription(None) }
 
 /// A DescribeMountTargetSecurityGroupsRequest with its required members, the others unset.
-pub fn new_describe_mount_target_security_groups_request(mount_target_id: String) -> DescribeMountTargetSecurityGroupsRequest { DescribeMountTargetSecurityGroupsRequest(mount_target_id) }
+fn new_describe_mount_target_security_groups_request(mount_target_id: String) -> DescribeMountTargetSecurityGroupsRequest { DescribeMountTargetSecurityGroupsRequest(mount_target_id) }
 
-fn zero_DescribeMountTargetSecurityGroupsRequest() -> DescribeMountTargetSecurityGroupsRequest { DescribeMountTargetSecurityGroupsRequest(String.from("")) }
+private fn zero_DescribeMountTargetSecurityGroupsRequest() -> DescribeMountTargetSecurityGroupsRequest { DescribeMountTargetSecurityGroupsRequest(String.from("")) }
 
 /// A DescribeMountTargetSecurityGroupsResponse with its required members, the others unset.
-pub fn new_describe_mount_target_security_groups_response() -> DescribeMountTargetSecurityGroupsResponse { DescribeMountTargetSecurityGroupsResponse(List.new()) }
+fn new_describe_mount_target_security_groups_response() -> DescribeMountTargetSecurityGroupsResponse { DescribeMountTargetSecurityGroupsResponse(List.new()) }
 
-fn zero_DescribeMountTargetSecurityGroupsResponse() -> DescribeMountTargetSecurityGroupsResponse { DescribeMountTargetSecurityGroupsResponse(List.new()) }
+private fn zero_DescribeMountTargetSecurityGroupsResponse() -> DescribeMountTargetSecurityGroupsResponse { DescribeMountTargetSecurityGroupsResponse(List.new()) }
 
 /// A DescribeMountTargetsRequest with its required members, the others unset.
-pub fn new_describe_mount_targets_request() -> DescribeMountTargetsRequest { DescribeMountTargetsRequest(None, None, None, None, None) }
+fn new_describe_mount_targets_request() -> DescribeMountTargetsRequest { DescribeMountTargetsRequest(None, None, None, None, None) }
 
-fn zero_DescribeMountTargetsRequest() -> DescribeMountTargetsRequest { DescribeMountTargetsRequest(None, None, None, None, None) }
+private fn zero_DescribeMountTargetsRequest() -> DescribeMountTargetsRequest { DescribeMountTargetsRequest(None, None, None, None, None) }
 
 /// A DescribeMountTargetsResponse with its required members, the others unset.
-pub fn new_describe_mount_targets_response() -> DescribeMountTargetsResponse { DescribeMountTargetsResponse(None, None, None) }
+fn new_describe_mount_targets_response() -> DescribeMountTargetsResponse { DescribeMountTargetsResponse(None, None, None) }
 
-fn zero_DescribeMountTargetsResponse() -> DescribeMountTargetsResponse { DescribeMountTargetsResponse(None, None, None) }
+private fn zero_DescribeMountTargetsResponse() -> DescribeMountTargetsResponse { DescribeMountTargetsResponse(None, None, None) }
 
 /// A DescribeReplicationConfigurationsRequest with its required members, the others unset.
-pub fn new_describe_replication_configurations_request() -> DescribeReplicationConfigurationsRequest { DescribeReplicationConfigurationsRequest(None, None, None) }
+fn new_describe_replication_configurations_request() -> DescribeReplicationConfigurationsRequest { DescribeReplicationConfigurationsRequest(None, None, None) }
 
-fn zero_DescribeReplicationConfigurationsRequest() -> DescribeReplicationConfigurationsRequest { DescribeReplicationConfigurationsRequest(None, None, None) }
+private fn zero_DescribeReplicationConfigurationsRequest() -> DescribeReplicationConfigurationsRequest { DescribeReplicationConfigurationsRequest(None, None, None) }
 
 /// A DescribeReplicationConfigurationsResponse with its required members, the others unset.
-pub fn new_describe_replication_configurations_response() -> DescribeReplicationConfigurationsResponse { DescribeReplicationConfigurationsResponse(None, None) }
+fn new_describe_replication_configurations_response() -> DescribeReplicationConfigurationsResponse { DescribeReplicationConfigurationsResponse(None, None) }
 
-fn zero_DescribeReplicationConfigurationsResponse() -> DescribeReplicationConfigurationsResponse { DescribeReplicationConfigurationsResponse(None, None) }
+private fn zero_DescribeReplicationConfigurationsResponse() -> DescribeReplicationConfigurationsResponse { DescribeReplicationConfigurationsResponse(None, None) }
 
 /// A DescribeTagsRequest with its required members, the others unset.
-pub fn new_describe_tags_request(file_system_id: String) -> DescribeTagsRequest { DescribeTagsRequest(None, None, file_system_id) }
+fn new_describe_tags_request(file_system_id: String) -> DescribeTagsRequest { DescribeTagsRequest(None, None, file_system_id) }
 
-fn zero_DescribeTagsRequest() -> DescribeTagsRequest { DescribeTagsRequest(None, None, String.from("")) }
+private fn zero_DescribeTagsRequest() -> DescribeTagsRequest { DescribeTagsRequest(None, None, String.from("")) }
 
 /// A DescribeTagsResponse with its required members, the others unset.
-pub fn new_describe_tags_response() -> DescribeTagsResponse { DescribeTagsResponse(None, List.new(), None) }
+fn new_describe_tags_response() -> DescribeTagsResponse { DescribeTagsResponse(None, List.new(), None) }
 
-fn zero_DescribeTagsResponse() -> DescribeTagsResponse { DescribeTagsResponse(None, List.new(), None) }
+private fn zero_DescribeTagsResponse() -> DescribeTagsResponse { DescribeTagsResponse(None, List.new(), None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_id: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_id, None, None) }
+fn new_list_tags_for_resource_request(resource_id: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_id, None, None) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from(""), None, None) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from(""), None, None) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None, None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None, None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None, None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None, None) }
 
 /// A ModifyMountTargetSecurityGroupsRequest with its required members, the others unset.
-pub fn new_modify_mount_target_security_groups_request(mount_target_id: String) -> ModifyMountTargetSecurityGroupsRequest { ModifyMountTargetSecurityGroupsRequest(mount_target_id, None) }
+fn new_modify_mount_target_security_groups_request(mount_target_id: String) -> ModifyMountTargetSecurityGroupsRequest { ModifyMountTargetSecurityGroupsRequest(mount_target_id, None) }
 
-fn zero_ModifyMountTargetSecurityGroupsRequest() -> ModifyMountTargetSecurityGroupsRequest { ModifyMountTargetSecurityGroupsRequest(String.from(""), None) }
+private fn zero_ModifyMountTargetSecurityGroupsRequest() -> ModifyMountTargetSecurityGroupsRequest { ModifyMountTargetSecurityGroupsRequest(String.from(""), None) }
 
 /// A PutAccountPreferencesRequest with its required members, the others unset.
-pub fn new_put_account_preferences_request(resource_id_type: String) -> PutAccountPreferencesRequest { PutAccountPreferencesRequest(resource_id_type) }
+fn new_put_account_preferences_request(resource_id_type: String) -> PutAccountPreferencesRequest { PutAccountPreferencesRequest(resource_id_type) }
 
-fn zero_PutAccountPreferencesRequest() -> PutAccountPreferencesRequest { PutAccountPreferencesRequest(String.from("")) }
+private fn zero_PutAccountPreferencesRequest() -> PutAccountPreferencesRequest { PutAccountPreferencesRequest(String.from("")) }
 
 /// A PutAccountPreferencesResponse with its required members, the others unset.
-pub fn new_put_account_preferences_response() -> PutAccountPreferencesResponse { PutAccountPreferencesResponse(None) }
+fn new_put_account_preferences_response() -> PutAccountPreferencesResponse { PutAccountPreferencesResponse(None) }
 
-fn zero_PutAccountPreferencesResponse() -> PutAccountPreferencesResponse { PutAccountPreferencesResponse(None) }
+private fn zero_PutAccountPreferencesResponse() -> PutAccountPreferencesResponse { PutAccountPreferencesResponse(None) }
 
 /// A PutBackupPolicyRequest with its required members, the others unset.
-pub fn new_put_backup_policy_request(file_system_id: String, backup_policy: BackupPolicy) -> PutBackupPolicyRequest { PutBackupPolicyRequest(file_system_id, backup_policy) }
+fn new_put_backup_policy_request(file_system_id: String, backup_policy: BackupPolicy) -> PutBackupPolicyRequest { PutBackupPolicyRequest(file_system_id, backup_policy) }
 
-fn zero_PutBackupPolicyRequest() -> PutBackupPolicyRequest { PutBackupPolicyRequest(String.from(""), zero_BackupPolicy()) }
+private fn zero_PutBackupPolicyRequest() -> PutBackupPolicyRequest { PutBackupPolicyRequest(String.from(""), zero_BackupPolicy()) }
 
 /// A PutFileSystemPolicyRequest with its required members, the others unset.
-pub fn new_put_file_system_policy_request(file_system_id: String, policy: String) -> PutFileSystemPolicyRequest { PutFileSystemPolicyRequest(file_system_id, policy, None) }
+fn new_put_file_system_policy_request(file_system_id: String, policy: String) -> PutFileSystemPolicyRequest { PutFileSystemPolicyRequest(file_system_id, policy, None) }
 
-fn zero_PutFileSystemPolicyRequest() -> PutFileSystemPolicyRequest { PutFileSystemPolicyRequest(String.from(""), String.from(""), None) }
+private fn zero_PutFileSystemPolicyRequest() -> PutFileSystemPolicyRequest { PutFileSystemPolicyRequest(String.from(""), String.from(""), None) }
 
 /// A PutLifecycleConfigurationRequest with its required members, the others unset.
-pub fn new_put_lifecycle_configuration_request(file_system_id: String) -> PutLifecycleConfigurationRequest { PutLifecycleConfigurationRequest(file_system_id, List.new()) }
+fn new_put_lifecycle_configuration_request(file_system_id: String) -> PutLifecycleConfigurationRequest { PutLifecycleConfigurationRequest(file_system_id, List.new()) }
 
-fn zero_PutLifecycleConfigurationRequest() -> PutLifecycleConfigurationRequest { PutLifecycleConfigurationRequest(String.from(""), List.new()) }
+private fn zero_PutLifecycleConfigurationRequest() -> PutLifecycleConfigurationRequest { PutLifecycleConfigurationRequest(String.from(""), List.new()) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_id: String) -> TagResourceRequest { TagResourceRequest(resource_id, List.new()) }
+fn new_tag_resource_request(resource_id: String) -> TagResourceRequest { TagResourceRequest(resource_id, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_id: String) -> UntagResourceRequest { UntagResourceRequest(resource_id, List.new()) }
+fn new_untag_resource_request(resource_id: String) -> UntagResourceRequest { UntagResourceRequest(resource_id, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UpdateFileSystemRequest with its required members, the others unset.
-pub fn new_update_file_system_request(file_system_id: String) -> UpdateFileSystemRequest { UpdateFileSystemRequest(file_system_id, None, None) }
+fn new_update_file_system_request(file_system_id: String) -> UpdateFileSystemRequest { UpdateFileSystemRequest(file_system_id, None, None) }
 
-fn zero_UpdateFileSystemRequest() -> UpdateFileSystemRequest { UpdateFileSystemRequest(String.from(""), None, None) }
+private fn zero_UpdateFileSystemRequest() -> UpdateFileSystemRequest { UpdateFileSystemRequest(String.from(""), None, None) }
 
 /// A UpdateFileSystemProtectionRequest with its required members, the others unset.
-pub fn new_update_file_system_protection_request(file_system_id: String) -> UpdateFileSystemProtectionRequest { UpdateFileSystemProtectionRequest(file_system_id, None) }
+fn new_update_file_system_protection_request(file_system_id: String) -> UpdateFileSystemProtectionRequest { UpdateFileSystemProtectionRequest(file_system_id, None) }
 
-fn zero_UpdateFileSystemProtectionRequest() -> UpdateFileSystemProtectionRequest { UpdateFileSystemProtectionRequest(String.from(""), None) }
+private fn zero_UpdateFileSystemProtectionRequest() -> UpdateFileSystemProtectionRequest { UpdateFileSystemProtectionRequest(String.from(""), None) }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -477,14 +477,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTags(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTags(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -492,7 +492,7 @@ fn js_CTags(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -501,7 +501,7 @@ fn jd_CTags(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CSecondaryGids(inout w: json.Writer, v: List[i64]) {
+private fn js_CSecondaryGids(inout w: json.Writer, v: List[i64]) {
     w.begin_array()
     for x in v {
         w.int(x)
@@ -509,7 +509,7 @@ fn js_CSecondaryGids(inout w: json.Writer, v: List[i64]) {
     w.end_array()
 }
 
-fn jd_CSecondaryGids(d: json.Doc, id: u32) -> List[i64] {
+private fn jd_CSecondaryGids(d: json.Doc, id: u32) -> List[i64] {
     let mut out: List[i64] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -518,7 +518,7 @@ fn jd_CSecondaryGids(d: json.Doc, id: u32) -> List[i64] {
     out
 }
 
-fn js_PosixUser(inout w: json.Writer, v: PosixUser) {
+private fn js_PosixUser(inout w: json.Writer, v: PosixUser) {
     w.begin_object()
     w.key(sys.lit("Uid"))
     w.int(v.uid)
@@ -534,7 +534,7 @@ fn js_PosixUser(inout w: json.Writer, v: PosixUser) {
     w.end_object()
 }
 
-fn jd_PosixUser(d: json.Doc, id: u32) -> PosixUser {
+private fn jd_PosixUser(d: json.Doc, id: u32) -> PosixUser {
     PosixUser(
         match codec.member(d, id, "Uid") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "Gid") { Some(n) => codec.j_i64(d, n), None => 0 },
@@ -542,7 +542,7 @@ fn jd_PosixUser(d: json.Doc, id: u32) -> PosixUser {
     )
 }
 
-fn js_CreationInfo(inout w: json.Writer, v: CreationInfo) {
+private fn js_CreationInfo(inout w: json.Writer, v: CreationInfo) {
     w.begin_object()
     w.key(sys.lit("OwnerUid"))
     w.int(v.owner_uid)
@@ -553,7 +553,7 @@ fn js_CreationInfo(inout w: json.Writer, v: CreationInfo) {
     w.end_object()
 }
 
-fn jd_CreationInfo(d: json.Doc, id: u32) -> CreationInfo {
+private fn jd_CreationInfo(d: json.Doc, id: u32) -> CreationInfo {
     CreationInfo(
         match codec.member(d, id, "OwnerUid") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "OwnerGid") { Some(n) => codec.j_i64(d, n), None => 0 },
@@ -561,7 +561,7 @@ fn jd_CreationInfo(d: json.Doc, id: u32) -> CreationInfo {
     )
 }
 
-fn js_RootDirectory(inout w: json.Writer, v: RootDirectory) {
+private fn js_RootDirectory(inout w: json.Writer, v: RootDirectory) {
     w.begin_object()
     match v.path {
         Some(x) => {
@@ -580,14 +580,14 @@ fn js_RootDirectory(inout w: json.Writer, v: RootDirectory) {
     w.end_object()
 }
 
-fn jd_RootDirectory(d: json.Doc, id: u32) -> RootDirectory {
+private fn jd_RootDirectory(d: json.Doc, id: u32) -> RootDirectory {
     RootDirectory(
         match codec.member(d, id, "Path") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CreationInfo") { Some(n) => Some(jd_CreationInfo(d, n)), None => None }
     )
 }
 
-fn js_CreateAccessPointRequest(inout w: json.Writer, v: CreateAccessPointRequest) {
+private fn js_CreateAccessPointRequest(inout w: json.Writer, v: CreateAccessPointRequest) {
     w.begin_object()
     w.key(sys.lit("ClientToken"))
     w.string(v.client_token.bytes())
@@ -617,7 +617,7 @@ fn js_CreateAccessPointRequest(inout w: json.Writer, v: CreateAccessPointRequest
     w.end_object()
 }
 
-fn jd_AccessPointDescription(d: json.Doc, id: u32) -> AccessPointDescription {
+private fn jd_AccessPointDescription(d: json.Doc, id: u32) -> AccessPointDescription {
     AccessPointDescription(
         match codec.member(d, id, "ClientToken") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -632,7 +632,7 @@ fn jd_AccessPointDescription(d: json.Doc, id: u32) -> AccessPointDescription {
     )
 }
 
-fn js_CreateFileSystemRequest(inout w: json.Writer, v: CreateFileSystemRequest) {
+private fn js_CreateFileSystemRequest(inout w: json.Writer, v: CreateFileSystemRequest) {
     w.begin_object()
     w.key(sys.lit("CreationToken"))
     w.string(v.creation_token.bytes())
@@ -695,7 +695,7 @@ fn js_CreateFileSystemRequest(inout w: json.Writer, v: CreateFileSystemRequest) 
     w.end_object()
 }
 
-fn jd_FileSystemSize(d: json.Doc, id: u32) -> FileSystemSize {
+private fn jd_FileSystemSize(d: json.Doc, id: u32) -> FileSystemSize {
     FileSystemSize(
         match codec.member(d, id, "Value") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "Timestamp") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -705,13 +705,13 @@ fn jd_FileSystemSize(d: json.Doc, id: u32) -> FileSystemSize {
     )
 }
 
-fn jd_FileSystemProtectionDescription(d: json.Doc, id: u32) -> FileSystemProtectionDescription {
+private fn jd_FileSystemProtectionDescription(d: json.Doc, id: u32) -> FileSystemProtectionDescription {
     FileSystemProtectionDescription(
         match codec.member(d, id, "ReplicationOverwriteProtection") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_FileSystemDescription(d: json.Doc, id: u32) -> FileSystemDescription {
+private fn jd_FileSystemDescription(d: json.Doc, id: u32) -> FileSystemDescription {
     FileSystemDescription(
         match codec.member(d, id, "OwnerId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "CreationToken") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -734,7 +734,7 @@ fn jd_FileSystemDescription(d: json.Doc, id: u32) -> FileSystemDescription {
     )
 }
 
-fn js_CreateMountSessionRequest(inout w: json.Writer, v: CreateMountSessionRequest) {
+private fn js_CreateMountSessionRequest(inout w: json.Writer, v: CreateMountSessionRequest) {
     w.begin_object()
     match v.preferred_availability_zone_id {
         Some(x) => {
@@ -753,7 +753,7 @@ fn js_CreateMountSessionRequest(inout w: json.Writer, v: CreateMountSessionReque
     w.end_object()
 }
 
-fn jd_MountSessionEndpoint(d: json.Doc, id: u32) -> MountSessionEndpoint {
+private fn jd_MountSessionEndpoint(d: json.Doc, id: u32) -> MountSessionEndpoint {
     MountSessionEndpoint(
         match codec.member(d, id, "AvailabilityZoneId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Ipv4Address") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -764,7 +764,7 @@ fn jd_MountSessionEndpoint(d: json.Doc, id: u32) -> MountSessionEndpoint {
     )
 }
 
-fn jd_CMountSessionEndpoints(d: json.Doc, id: u32) -> List[MountSessionEndpoint] {
+private fn jd_CMountSessionEndpoints(d: json.Doc, id: u32) -> List[MountSessionEndpoint] {
     let mut out: List[MountSessionEndpoint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -773,7 +773,7 @@ fn jd_CMountSessionEndpoints(d: json.Doc, id: u32) -> List[MountSessionEndpoint]
     out
 }
 
-fn jd_CreateMountSessionResponse(d: json.Doc, id: u32) -> CreateMountSessionResponse {
+private fn jd_CreateMountSessionResponse(d: json.Doc, id: u32) -> CreateMountSessionResponse {
     CreateMountSessionResponse(
         match codec.member(d, id, "FileSystemId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "PreferredAvailabilityZoneId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -781,7 +781,7 @@ fn jd_CreateMountSessionResponse(d: json.Doc, id: u32) -> CreateMountSessionResp
     )
 }
 
-fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
+private fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -789,7 +789,7 @@ fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -798,7 +798,7 @@ fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CreateMountTargetRequest(inout w: json.Writer, v: CreateMountTargetRequest) {
+private fn js_CreateMountTargetRequest(inout w: json.Writer, v: CreateMountTargetRequest) {
     w.begin_object()
     w.key(sys.lit("FileSystemId"))
     w.string(v.file_system_id.bytes())
@@ -835,7 +835,7 @@ fn js_CreateMountTargetRequest(inout w: json.Writer, v: CreateMountTargetRequest
     w.end_object()
 }
 
-fn jd_MountTargetDescription(d: json.Doc, id: u32) -> MountTargetDescription {
+private fn jd_MountTargetDescription(d: json.Doc, id: u32) -> MountTargetDescription {
     MountTargetDescription(
         match codec.member(d, id, "OwnerId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "MountTargetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -852,7 +852,7 @@ fn jd_MountTargetDescription(d: json.Doc, id: u32) -> MountTargetDescription {
     )
 }
 
-fn js_DestinationToCreate(inout w: json.Writer, v: DestinationToCreate) {
+private fn js_DestinationToCreate(inout w: json.Writer, v: DestinationToCreate) {
     w.begin_object()
     match v.region {
         Some(x) => {
@@ -892,7 +892,7 @@ fn js_DestinationToCreate(inout w: json.Writer, v: DestinationToCreate) {
     w.end_object()
 }
 
-fn js_CDestinationsToCreate(inout w: json.Writer, v: List[DestinationToCreate]) {
+private fn js_CDestinationsToCreate(inout w: json.Writer, v: List[DestinationToCreate]) {
     w.begin_array()
     for x in v {
         js_DestinationToCreate(inout w, x)
@@ -900,14 +900,14 @@ fn js_CDestinationsToCreate(inout w: json.Writer, v: List[DestinationToCreate]) 
     w.end_array()
 }
 
-fn js_CreateReplicationConfigurationRequest(inout w: json.Writer, v: CreateReplicationConfigurationRequest) {
+private fn js_CreateReplicationConfigurationRequest(inout w: json.Writer, v: CreateReplicationConfigurationRequest) {
     w.begin_object()
     w.key(sys.lit("Destinations"))
     js_CDestinationsToCreate(inout w, v.destinations)
     w.end_object()
 }
 
-fn jd_Destination(d: json.Doc, id: u32) -> Destination {
+private fn jd_Destination(d: json.Doc, id: u32) -> Destination {
     Destination(
         match codec.member(d, id, "Status") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "FileSystemId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -919,7 +919,7 @@ fn jd_Destination(d: json.Doc, id: u32) -> Destination {
     )
 }
 
-fn jd_CDestinations(d: json.Doc, id: u32) -> List[Destination] {
+private fn jd_CDestinations(d: json.Doc, id: u32) -> List[Destination] {
     let mut out: List[Destination] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -928,7 +928,7 @@ fn jd_CDestinations(d: json.Doc, id: u32) -> List[Destination] {
     out
 }
 
-fn jd_ReplicationConfigurationDescription(d: json.Doc, id: u32) -> ReplicationConfigurationDescription {
+private fn jd_ReplicationConfigurationDescription(d: json.Doc, id: u32) -> ReplicationConfigurationDescription {
     ReplicationConfigurationDescription(
         match codec.member(d, id, "SourceFileSystemId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "SourceFileSystemRegion") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -940,39 +940,39 @@ fn jd_ReplicationConfigurationDescription(d: json.Doc, id: u32) -> ReplicationCo
     )
 }
 
-fn js_CreateTagsRequest(inout w: json.Writer, v: CreateTagsRequest) {
+private fn js_CreateTagsRequest(inout w: json.Writer, v: CreateTagsRequest) {
     w.begin_object()
     w.key(sys.lit("Tags"))
     js_CTags(inout w, v.tags)
     w.end_object()
 }
 
-fn js_DeleteAccessPointRequest(inout w: json.Writer, v: DeleteAccessPointRequest) {
+private fn js_DeleteAccessPointRequest(inout w: json.Writer, v: DeleteAccessPointRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteFileSystemRequest(inout w: json.Writer, v: DeleteFileSystemRequest) {
+private fn js_DeleteFileSystemRequest(inout w: json.Writer, v: DeleteFileSystemRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteFileSystemPolicyRequest(inout w: json.Writer, v: DeleteFileSystemPolicyRequest) {
+private fn js_DeleteFileSystemPolicyRequest(inout w: json.Writer, v: DeleteFileSystemPolicyRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteMountTargetRequest(inout w: json.Writer, v: DeleteMountTargetRequest) {
+private fn js_DeleteMountTargetRequest(inout w: json.Writer, v: DeleteMountTargetRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteReplicationConfigurationRequest(inout w: json.Writer, v: DeleteReplicationConfigurationRequest) {
+private fn js_DeleteReplicationConfigurationRequest(inout w: json.Writer, v: DeleteReplicationConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -980,19 +980,19 @@ fn js_CTagKeys(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DeleteTagsRequest(inout w: json.Writer, v: DeleteTagsRequest) {
+private fn js_DeleteTagsRequest(inout w: json.Writer, v: DeleteTagsRequest) {
     w.begin_object()
     w.key(sys.lit("TagKeys"))
     js_CTagKeys(inout w, v.tag_keys)
     w.end_object()
 }
 
-fn js_DescribeAccessPointsRequest(inout w: json.Writer, v: DescribeAccessPointsRequest) {
+private fn js_DescribeAccessPointsRequest(inout w: json.Writer, v: DescribeAccessPointsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CAccessPointDescriptions(d: json.Doc, id: u32) -> List[AccessPointDescription] {
+private fn jd_CAccessPointDescriptions(d: json.Doc, id: u32) -> List[AccessPointDescription] {
     let mut out: List[AccessPointDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1001,19 +1001,19 @@ fn jd_CAccessPointDescriptions(d: json.Doc, id: u32) -> List[AccessPointDescript
     out
 }
 
-fn jd_DescribeAccessPointsResponse(d: json.Doc, id: u32) -> DescribeAccessPointsResponse {
+private fn jd_DescribeAccessPointsResponse(d: json.Doc, id: u32) -> DescribeAccessPointsResponse {
     DescribeAccessPointsResponse(
         match codec.member(d, id, "AccessPoints") { Some(n) => Some(jd_CAccessPointDescriptions(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeAccountPreferencesRequest(inout w: json.Writer, v: DescribeAccountPreferencesRequest) {
+private fn js_DescribeAccountPreferencesRequest(inout w: json.Writer, v: DescribeAccountPreferencesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CResources(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CResources(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1022,62 +1022,62 @@ fn jd_CResources(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_ResourceIdPreference(d: json.Doc, id: u32) -> ResourceIdPreference {
+private fn jd_ResourceIdPreference(d: json.Doc, id: u32) -> ResourceIdPreference {
     ResourceIdPreference(
         match codec.member(d, id, "ResourceIdType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Resources") { Some(n) => Some(jd_CResources(d, n)), None => None }
     )
 }
 
-fn jd_DescribeAccountPreferencesResponse(d: json.Doc, id: u32) -> DescribeAccountPreferencesResponse {
+private fn jd_DescribeAccountPreferencesResponse(d: json.Doc, id: u32) -> DescribeAccountPreferencesResponse {
     DescribeAccountPreferencesResponse(
         match codec.member(d, id, "ResourceIdPreference") { Some(n) => Some(jd_ResourceIdPreference(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeBackupPolicyRequest(inout w: json.Writer, v: DescribeBackupPolicyRequest) {
+private fn js_DescribeBackupPolicyRequest(inout w: json.Writer, v: DescribeBackupPolicyRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_BackupPolicy(inout w: json.Writer, v: BackupPolicy) {
+private fn js_BackupPolicy(inout w: json.Writer, v: BackupPolicy) {
     w.begin_object()
     w.key(sys.lit("Status"))
     w.string(v.status.bytes())
     w.end_object()
 }
 
-fn jd_BackupPolicy(d: json.Doc, id: u32) -> BackupPolicy {
+private fn jd_BackupPolicy(d: json.Doc, id: u32) -> BackupPolicy {
     BackupPolicy(
         match codec.member(d, id, "Status") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_BackupPolicyDescription(d: json.Doc, id: u32) -> BackupPolicyDescription {
+private fn jd_BackupPolicyDescription(d: json.Doc, id: u32) -> BackupPolicyDescription {
     BackupPolicyDescription(
         match codec.member(d, id, "BackupPolicy") { Some(n) => Some(jd_BackupPolicy(d, n)), None => None }
     )
 }
 
-fn js_DescribeFileSystemPolicyRequest(inout w: json.Writer, v: DescribeFileSystemPolicyRequest) {
+private fn js_DescribeFileSystemPolicyRequest(inout w: json.Writer, v: DescribeFileSystemPolicyRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_FileSystemPolicyDescription(d: json.Doc, id: u32) -> FileSystemPolicyDescription {
+private fn jd_FileSystemPolicyDescription(d: json.Doc, id: u32) -> FileSystemPolicyDescription {
     FileSystemPolicyDescription(
         match codec.member(d, id, "FileSystemId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Policy") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeFileSystemsRequest(inout w: json.Writer, v: DescribeFileSystemsRequest) {
+private fn js_DescribeFileSystemsRequest(inout w: json.Writer, v: DescribeFileSystemsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CFileSystemDescriptions(d: json.Doc, id: u32) -> List[FileSystemDescription] {
+private fn jd_CFileSystemDescriptions(d: json.Doc, id: u32) -> List[FileSystemDescription] {
     let mut out: List[FileSystemDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1086,7 +1086,7 @@ fn jd_CFileSystemDescriptions(d: json.Doc, id: u32) -> List[FileSystemDescriptio
     out
 }
 
-fn jd_DescribeFileSystemsResponse(d: json.Doc, id: u32) -> DescribeFileSystemsResponse {
+private fn jd_DescribeFileSystemsResponse(d: json.Doc, id: u32) -> DescribeFileSystemsResponse {
     DescribeFileSystemsResponse(
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "FileSystems") { Some(n) => Some(jd_CFileSystemDescriptions(d, n)), None => None },
@@ -1094,12 +1094,12 @@ fn jd_DescribeFileSystemsResponse(d: json.Doc, id: u32) -> DescribeFileSystemsRe
     )
 }
 
-fn js_DescribeLifecycleConfigurationRequest(inout w: json.Writer, v: DescribeLifecycleConfigurationRequest) {
+private fn js_DescribeLifecycleConfigurationRequest(inout w: json.Writer, v: DescribeLifecycleConfigurationRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_LifecyclePolicy(inout w: json.Writer, v: LifecyclePolicy) {
+private fn js_LifecyclePolicy(inout w: json.Writer, v: LifecyclePolicy) {
     w.begin_object()
     match v.transition_to_ia {
         Some(x) => {
@@ -1125,7 +1125,7 @@ fn js_LifecyclePolicy(inout w: json.Writer, v: LifecyclePolicy) {
     w.end_object()
 }
 
-fn jd_LifecyclePolicy(d: json.Doc, id: u32) -> LifecyclePolicy {
+private fn jd_LifecyclePolicy(d: json.Doc, id: u32) -> LifecyclePolicy {
     LifecyclePolicy(
         match codec.member(d, id, "TransitionToIA") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TransitionToPrimaryStorageClass") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1133,7 +1133,7 @@ fn jd_LifecyclePolicy(d: json.Doc, id: u32) -> LifecyclePolicy {
     )
 }
 
-fn js_CLifecyclePolicies(inout w: json.Writer, v: List[LifecyclePolicy]) {
+private fn js_CLifecyclePolicies(inout w: json.Writer, v: List[LifecyclePolicy]) {
     w.begin_array()
     for x in v {
         js_LifecyclePolicy(inout w, x)
@@ -1141,7 +1141,7 @@ fn js_CLifecyclePolicies(inout w: json.Writer, v: List[LifecyclePolicy]) {
     w.end_array()
 }
 
-fn jd_CLifecyclePolicies(d: json.Doc, id: u32) -> List[LifecyclePolicy] {
+private fn jd_CLifecyclePolicies(d: json.Doc, id: u32) -> List[LifecyclePolicy] {
     let mut out: List[LifecyclePolicy] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1150,29 +1150,29 @@ fn jd_CLifecyclePolicies(d: json.Doc, id: u32) -> List[LifecyclePolicy] {
     out
 }
 
-fn jd_LifecycleConfigurationDescription(d: json.Doc, id: u32) -> LifecycleConfigurationDescription {
+private fn jd_LifecycleConfigurationDescription(d: json.Doc, id: u32) -> LifecycleConfigurationDescription {
     LifecycleConfigurationDescription(
         match codec.member(d, id, "LifecyclePolicies") { Some(n) => Some(jd_CLifecyclePolicies(d, n)), None => None }
     )
 }
 
-fn js_DescribeMountTargetSecurityGroupsRequest(inout w: json.Writer, v: DescribeMountTargetSecurityGroupsRequest) {
+private fn js_DescribeMountTargetSecurityGroupsRequest(inout w: json.Writer, v: DescribeMountTargetSecurityGroupsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeMountTargetSecurityGroupsResponse(d: json.Doc, id: u32) -> DescribeMountTargetSecurityGroupsResponse {
+private fn jd_DescribeMountTargetSecurityGroupsResponse(d: json.Doc, id: u32) -> DescribeMountTargetSecurityGroupsResponse {
     DescribeMountTargetSecurityGroupsResponse(
         match codec.member(d, id, "SecurityGroups") { Some(n) => jd_CSecurityGroups(d, n), None => List.new() }
     )
 }
 
-fn js_DescribeMountTargetsRequest(inout w: json.Writer, v: DescribeMountTargetsRequest) {
+private fn js_DescribeMountTargetsRequest(inout w: json.Writer, v: DescribeMountTargetsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CMountTargetDescriptions(d: json.Doc, id: u32) -> List[MountTargetDescription] {
+private fn jd_CMountTargetDescriptions(d: json.Doc, id: u32) -> List[MountTargetDescription] {
     let mut out: List[MountTargetDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1181,7 +1181,7 @@ fn jd_CMountTargetDescriptions(d: json.Doc, id: u32) -> List[MountTargetDescript
     out
 }
 
-fn jd_DescribeMountTargetsResponse(d: json.Doc, id: u32) -> DescribeMountTargetsResponse {
+private fn jd_DescribeMountTargetsResponse(d: json.Doc, id: u32) -> DescribeMountTargetsResponse {
     DescribeMountTargetsResponse(
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "MountTargets") { Some(n) => Some(jd_CMountTargetDescriptions(d, n)), None => None },
@@ -1189,12 +1189,12 @@ fn jd_DescribeMountTargetsResponse(d: json.Doc, id: u32) -> DescribeMountTargets
     )
 }
 
-fn js_DescribeReplicationConfigurationsRequest(inout w: json.Writer, v: DescribeReplicationConfigurationsRequest) {
+private fn js_DescribeReplicationConfigurationsRequest(inout w: json.Writer, v: DescribeReplicationConfigurationsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CReplicationConfigurationDescriptions(d: json.Doc, id: u32) -> List[ReplicationConfigurationDescription] {
+private fn jd_CReplicationConfigurationDescriptions(d: json.Doc, id: u32) -> List[ReplicationConfigurationDescription] {
     let mut out: List[ReplicationConfigurationDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1203,19 +1203,19 @@ fn jd_CReplicationConfigurationDescriptions(d: json.Doc, id: u32) -> List[Replic
     out
 }
 
-fn jd_DescribeReplicationConfigurationsResponse(d: json.Doc, id: u32) -> DescribeReplicationConfigurationsResponse {
+private fn jd_DescribeReplicationConfigurationsResponse(d: json.Doc, id: u32) -> DescribeReplicationConfigurationsResponse {
     DescribeReplicationConfigurationsResponse(
         match codec.member(d, id, "Replications") { Some(n) => Some(jd_CReplicationConfigurationDescriptions(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeTagsRequest(inout w: json.Writer, v: DescribeTagsRequest) {
+private fn js_DescribeTagsRequest(inout w: json.Writer, v: DescribeTagsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeTagsResponse(d: json.Doc, id: u32) -> DescribeTagsResponse {
+private fn jd_DescribeTagsResponse(d: json.Doc, id: u32) -> DescribeTagsResponse {
     DescribeTagsResponse(
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Tags") { Some(n) => jd_CTags(d, n), None => List.new() },
@@ -1223,19 +1223,19 @@ fn jd_DescribeTagsResponse(d: json.Doc, id: u32) -> DescribeTagsResponse {
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTags(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ModifyMountTargetSecurityGroupsRequest(inout w: json.Writer, v: ModifyMountTargetSecurityGroupsRequest) {
+private fn js_ModifyMountTargetSecurityGroupsRequest(inout w: json.Writer, v: ModifyMountTargetSecurityGroupsRequest) {
     w.begin_object()
     match v.security_groups {
         Some(x) => {
@@ -1247,27 +1247,27 @@ fn js_ModifyMountTargetSecurityGroupsRequest(inout w: json.Writer, v: ModifyMoun
     w.end_object()
 }
 
-fn js_PutAccountPreferencesRequest(inout w: json.Writer, v: PutAccountPreferencesRequest) {
+private fn js_PutAccountPreferencesRequest(inout w: json.Writer, v: PutAccountPreferencesRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceIdType"))
     w.string(v.resource_id_type.bytes())
     w.end_object()
 }
 
-fn jd_PutAccountPreferencesResponse(d: json.Doc, id: u32) -> PutAccountPreferencesResponse {
+private fn jd_PutAccountPreferencesResponse(d: json.Doc, id: u32) -> PutAccountPreferencesResponse {
     PutAccountPreferencesResponse(
         match codec.member(d, id, "ResourceIdPreference") { Some(n) => Some(jd_ResourceIdPreference(d, n)), None => None }
     )
 }
 
-fn js_PutBackupPolicyRequest(inout w: json.Writer, v: PutBackupPolicyRequest) {
+private fn js_PutBackupPolicyRequest(inout w: json.Writer, v: PutBackupPolicyRequest) {
     w.begin_object()
     w.key(sys.lit("BackupPolicy"))
     js_BackupPolicy(inout w, v.backup_policy)
     w.end_object()
 }
 
-fn js_PutFileSystemPolicyRequest(inout w: json.Writer, v: PutFileSystemPolicyRequest) {
+private fn js_PutFileSystemPolicyRequest(inout w: json.Writer, v: PutFileSystemPolicyRequest) {
     w.begin_object()
     w.key(sys.lit("Policy"))
     w.string(v.policy.bytes())
@@ -1281,26 +1281,26 @@ fn js_PutFileSystemPolicyRequest(inout w: json.Writer, v: PutFileSystemPolicyReq
     w.end_object()
 }
 
-fn js_PutLifecycleConfigurationRequest(inout w: json.Writer, v: PutLifecycleConfigurationRequest) {
+private fn js_PutLifecycleConfigurationRequest(inout w: json.Writer, v: PutLifecycleConfigurationRequest) {
     w.begin_object()
     w.key(sys.lit("LifecyclePolicies"))
     js_CLifecyclePolicies(inout w, v.lifecycle_policies)
     w.end_object()
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("Tags"))
     js_CTags(inout w, v.tags)
     w.end_object()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_UpdateFileSystemRequest(inout w: json.Writer, v: UpdateFileSystemRequest) {
+private fn js_UpdateFileSystemRequest(inout w: json.Writer, v: UpdateFileSystemRequest) {
     w.begin_object()
     match v.throughput_mode {
         Some(x) => {
@@ -1319,7 +1319,7 @@ fn js_UpdateFileSystemRequest(inout w: json.Writer, v: UpdateFileSystemRequest) 
     w.end_object()
 }
 
-fn js_UpdateFileSystemProtectionRequest(inout w: json.Writer, v: UpdateFileSystemProtectionRequest) {
+private fn js_UpdateFileSystemProtectionRequest(inout w: json.Writer, v: UpdateFileSystemProtectionRequest) {
     w.begin_object()
     match v.replication_overwrite_protection {
         Some(x) => {
@@ -1332,7 +1332,7 @@ fn js_UpdateFileSystemProtectionRequest(inout w: json.Writer, v: UpdateFileSyste
 }
 
 /// Creates an EFS access point.
-pub fn create_access_point(c: Client, input: CreateAccessPointRequest) -> Result[AccessPointDescription, client.Error] uses net, io, clock, threads, fs {
+fn create_access_point(c: Client, input: CreateAccessPointRequest) -> Result[AccessPointDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateAccessPoint")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1352,7 +1352,7 @@ pub fn create_access_point(c: Client, input: CreateAccessPointRequest) -> Result
 }
 
 /// Creates a new, empty file system.
-pub fn create_file_system(c: Client, input: CreateFileSystemRequest) -> Result[FileSystemDescription, client.Error] uses net, io, clock, threads, fs {
+fn create_file_system(c: Client, input: CreateFileSystemRequest) -> Result[FileSystemDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateFileSystem")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1372,7 +1372,7 @@ pub fn create_file_system(c: Client, input: CreateFileSystemRequest) -> Result[F
 }
 
 /// Creates a mount session for an Amazon EFS file system and returns a set of endpoints that you can use to mount the file system.
-pub fn create_mount_session(c: Client, input: CreateMountSessionRequest) -> Result[CreateMountSessionResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_mount_session(c: Client, input: CreateMountSessionRequest) -> Result[CreateMountSessionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateMountSession")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1394,7 +1394,7 @@ pub fn create_mount_session(c: Client, input: CreateMountSessionRequest) -> Resu
 }
 
 /// Creates a mount target for a file system.
-pub fn create_mount_target(c: Client, input: CreateMountTargetRequest) -> Result[MountTargetDescription, client.Error] uses net, io, clock, threads, fs {
+fn create_mount_target(c: Client, input: CreateMountTargetRequest) -> Result[MountTargetDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateMountTarget")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1414,7 +1414,7 @@ pub fn create_mount_target(c: Client, input: CreateMountTargetRequest) -> Result
 }
 
 /// Creates a replication conﬁguration to either a new or existing EFS file system.
-pub fn create_replication_configuration(c: Client, input: CreateReplicationConfigurationRequest) -> Result[ReplicationConfigurationDescription, client.Error] uses net, io, clock, threads, fs {
+fn create_replication_configuration(c: Client, input: CreateReplicationConfigurationRequest) -> Result[ReplicationConfigurationDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateReplicationConfiguration")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1436,7 +1436,7 @@ pub fn create_replication_configuration(c: Client, input: CreateReplicationConfi
 }
 
 /// DEPRECATED - CreateTags is deprecated and not maintained.
-pub fn create_tags(c: Client, input: CreateTagsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn create_tags(c: Client, input: CreateTagsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateTags")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1453,7 +1453,7 @@ pub fn create_tags(c: Client, input: CreateTagsRequest) -> Result[(), client.Err
 }
 
 /// Deletes the specified access point.
-pub fn delete_access_point(c: Client, input: DeleteAccessPointRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_access_point(c: Client, input: DeleteAccessPointRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteAccessPoint")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1466,7 +1466,7 @@ pub fn delete_access_point(c: Client, input: DeleteAccessPointRequest) -> Result
 }
 
 /// Deletes a file system, permanently severing access to its contents.
-pub fn delete_file_system(c: Client, input: DeleteFileSystemRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_file_system(c: Client, input: DeleteFileSystemRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteFileSystem")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1479,7 +1479,7 @@ pub fn delete_file_system(c: Client, input: DeleteFileSystemRequest) -> Result[(
 }
 
 /// Deletes the FileSystemPolicy for the specified file system.
-pub fn delete_file_system_policy(c: Client, input: DeleteFileSystemPolicyRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_file_system_policy(c: Client, input: DeleteFileSystemPolicyRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteFileSystemPolicy")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1493,7 +1493,7 @@ pub fn delete_file_system_policy(c: Client, input: DeleteFileSystemPolicyRequest
 }
 
 /// Deletes the specified mount target.
-pub fn delete_mount_target(c: Client, input: DeleteMountTargetRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_mount_target(c: Client, input: DeleteMountTargetRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteMountTarget")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1506,7 +1506,7 @@ pub fn delete_mount_target(c: Client, input: DeleteMountTargetRequest) -> Result
 }
 
 /// Deletes a replication configuration.
-pub fn delete_replication_configuration(c: Client, input: DeleteReplicationConfigurationRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_replication_configuration(c: Client, input: DeleteReplicationConfigurationRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteReplicationConfiguration")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -1524,7 +1524,7 @@ pub fn delete_replication_configuration(c: Client, input: DeleteReplicationConfi
 }
 
 /// DEPRECATED - DeleteTags is deprecated and not maintained.
-pub fn delete_tags(c: Client, input: DeleteTagsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_tags(c: Client, input: DeleteTagsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteTags")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1541,7 +1541,7 @@ pub fn delete_tags(c: Client, input: DeleteTagsRequest) -> Result[(), client.Err
 }
 
 /// Returns the description of a specific Amazon EFS access point if the AccessPointId is provided.
-pub fn describe_access_points(c: Client, input: DescribeAccessPointsRequest) -> Result[DescribeAccessPointsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_access_points(c: Client, input: DescribeAccessPointsRequest) -> Result[DescribeAccessPointsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeAccessPoints")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1573,7 +1573,7 @@ pub fn describe_access_points(c: Client, input: DescribeAccessPointsRequest) -> 
 }
 
 /// Every page of `describe_access_points`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn describe_access_points_pages(c: Client, input: DescribeAccessPointsRequest, max_pages: usize) -> Result[List[DescribeAccessPointsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_access_points_pages(c: Client, input: DescribeAccessPointsRequest, max_pages: usize) -> Result[List[DescribeAccessPointsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeAccessPointsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1596,7 +1596,7 @@ pub fn describe_access_points_pages(c: Client, input: DescribeAccessPointsReques
 }
 
 /// Returns the account preferences settings for the Amazon Web Services account associated with the user making the request, in the current Amazon Web Services Region.
-pub fn describe_account_preferences(c: Client, input: DescribeAccountPreferencesRequest) -> Result[DescribeAccountPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_account_preferences(c: Client, input: DescribeAccountPreferencesRequest) -> Result[DescribeAccountPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeAccountPreferences")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1620,7 +1620,7 @@ pub fn describe_account_preferences(c: Client, input: DescribeAccountPreferences
 }
 
 /// Returns the backup policy for the specified EFS file system.
-pub fn describe_backup_policy(c: Client, input: DescribeBackupPolicyRequest) -> Result[BackupPolicyDescription, client.Error] uses net, io, clock, threads, fs {
+fn describe_backup_policy(c: Client, input: DescribeBackupPolicyRequest) -> Result[BackupPolicyDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeBackupPolicy")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1638,7 +1638,7 @@ pub fn describe_backup_policy(c: Client, input: DescribeBackupPolicyRequest) -> 
 }
 
 /// Returns the FileSystemPolicy for the specified EFS file system.
-pub fn describe_file_system_policy(c: Client, input: DescribeFileSystemPolicyRequest) -> Result[FileSystemPolicyDescription, client.Error] uses net, io, clock, threads, fs {
+fn describe_file_system_policy(c: Client, input: DescribeFileSystemPolicyRequest) -> Result[FileSystemPolicyDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeFileSystemPolicy")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1656,7 +1656,7 @@ pub fn describe_file_system_policy(c: Client, input: DescribeFileSystemPolicyReq
 }
 
 /// Returns the description of a specific Amazon EFS file system if either the file system CreationToken or the FileSystemId is provided.
-pub fn describe_file_systems(c: Client, input: DescribeFileSystemsRequest) -> Result[DescribeFileSystemsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_file_systems(c: Client, input: DescribeFileSystemsRequest) -> Result[DescribeFileSystemsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeFileSystems")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1688,7 +1688,7 @@ pub fn describe_file_systems(c: Client, input: DescribeFileSystemsRequest) -> Re
 }
 
 /// Every page of `describe_file_systems`: calls it again with each page's `NextMarker` until there is none (at most `max_pages`).
-pub fn describe_file_systems_pages(c: Client, input: DescribeFileSystemsRequest, max_pages: usize) -> Result[List[DescribeFileSystemsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_file_systems_pages(c: Client, input: DescribeFileSystemsRequest, max_pages: usize) -> Result[List[DescribeFileSystemsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeFileSystemsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1711,7 +1711,7 @@ pub fn describe_file_systems_pages(c: Client, input: DescribeFileSystemsRequest,
 }
 
 /// Returns the current LifecycleConfiguration object for the specified EFS file system.
-pub fn describe_lifecycle_configuration(c: Client, input: DescribeLifecycleConfigurationRequest) -> Result[LifecycleConfigurationDescription, client.Error] uses net, io, clock, threads, fs {
+fn describe_lifecycle_configuration(c: Client, input: DescribeLifecycleConfigurationRequest) -> Result[LifecycleConfigurationDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeLifecycleConfiguration")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1729,7 +1729,7 @@ pub fn describe_lifecycle_configuration(c: Client, input: DescribeLifecycleConfi
 }
 
 /// Returns the security groups currently in effect for a mount target.
-pub fn describe_mount_target_security_groups(c: Client, input: DescribeMountTargetSecurityGroupsRequest) -> Result[DescribeMountTargetSecurityGroupsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_mount_target_security_groups(c: Client, input: DescribeMountTargetSecurityGroupsRequest) -> Result[DescribeMountTargetSecurityGroupsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeMountTargetSecurityGroups")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1747,7 +1747,7 @@ pub fn describe_mount_target_security_groups(c: Client, input: DescribeMountTarg
 }
 
 /// Returns the descriptions of all the current mount targets, or a specific mount target, for a file system.
-pub fn describe_mount_targets(c: Client, input: DescribeMountTargetsRequest) -> Result[DescribeMountTargetsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_mount_targets(c: Client, input: DescribeMountTargetsRequest) -> Result[DescribeMountTargetsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeMountTargets")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1783,7 +1783,7 @@ pub fn describe_mount_targets(c: Client, input: DescribeMountTargetsRequest) -> 
 }
 
 /// Every page of `describe_mount_targets`: calls it again with each page's `NextMarker` until there is none (at most `max_pages`).
-pub fn describe_mount_targets_pages(c: Client, input: DescribeMountTargetsRequest, max_pages: usize) -> Result[List[DescribeMountTargetsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_mount_targets_pages(c: Client, input: DescribeMountTargetsRequest, max_pages: usize) -> Result[List[DescribeMountTargetsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeMountTargetsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1806,7 +1806,7 @@ pub fn describe_mount_targets_pages(c: Client, input: DescribeMountTargetsReques
 }
 
 /// Retrieves the replication configuration for a specific file system.
-pub fn describe_replication_configurations(c: Client, input: DescribeReplicationConfigurationsRequest) -> Result[DescribeReplicationConfigurationsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_replication_configurations(c: Client, input: DescribeReplicationConfigurationsRequest) -> Result[DescribeReplicationConfigurationsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeReplicationConfigurations")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1834,7 +1834,7 @@ pub fn describe_replication_configurations(c: Client, input: DescribeReplication
 }
 
 /// Every page of `describe_replication_configurations`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn describe_replication_configurations_pages(c: Client, input: DescribeReplicationConfigurationsRequest, max_pages: usize) -> Result[List[DescribeReplicationConfigurationsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_replication_configurations_pages(c: Client, input: DescribeReplicationConfigurationsRequest, max_pages: usize) -> Result[List[DescribeReplicationConfigurationsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeReplicationConfigurationsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1857,7 +1857,7 @@ pub fn describe_replication_configurations_pages(c: Client, input: DescribeRepli
 }
 
 /// DEPRECATED - The DescribeTags action is deprecated and not maintained.
-pub fn describe_tags(c: Client, input: DescribeTagsRequest) -> Result[DescribeTagsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_tags(c: Client, input: DescribeTagsRequest) -> Result[DescribeTagsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTags")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1882,7 +1882,7 @@ pub fn describe_tags(c: Client, input: DescribeTagsRequest) -> Result[DescribeTa
 }
 
 /// Every page of `describe_tags`: calls it again with each page's `NextMarker` until there is none (at most `max_pages`).
-pub fn describe_tags_pages(c: Client, input: DescribeTagsRequest, max_pages: usize) -> Result[List[DescribeTagsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_tags_pages(c: Client, input: DescribeTagsRequest, max_pages: usize) -> Result[List[DescribeTagsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeTagsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1905,7 +1905,7 @@ pub fn describe_tags_pages(c: Client, input: DescribeTagsRequest, max_pages: usi
 }
 
 /// Lists all tags for a top-level EFS resource.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -1930,7 +1930,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Every page of `list_tags_for_resource`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_tags_for_resource_pages(c: Client, input: ListTagsForResourceRequest, max_pages: usize) -> Result[List[ListTagsForResourceResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource_pages(c: Client, input: ListTagsForResourceRequest, max_pages: usize) -> Result[List[ListTagsForResourceResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTagsForResourceResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1953,7 +1953,7 @@ pub fn list_tags_for_resource_pages(c: Client, input: ListTagsForResourceRequest
 }
 
 /// Modifies the set of security groups in effect for a mount target.
-pub fn modify_mount_target_security_groups(c: Client, input: ModifyMountTargetSecurityGroupsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn modify_mount_target_security_groups(c: Client, input: ModifyMountTargetSecurityGroupsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ModifyMountTargetSecurityGroups")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1971,7 +1971,7 @@ pub fn modify_mount_target_security_groups(c: Client, input: ModifyMountTargetSe
 }
 
 /// Use this operation to set the account preference in the current Amazon Web Services Region to use long 17 character (63 bit) or short 8 character (32 bit) resource IDs for new EFS file system and...
-pub fn put_account_preferences(c: Client, input: PutAccountPreferencesRequest) -> Result[PutAccountPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
+fn put_account_preferences(c: Client, input: PutAccountPreferencesRequest) -> Result[PutAccountPreferencesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutAccountPreferences")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -1991,7 +1991,7 @@ pub fn put_account_preferences(c: Client, input: PutAccountPreferencesRequest) -
 }
 
 /// Updates the file system's backup policy.
-pub fn put_backup_policy(c: Client, input: PutBackupPolicyRequest) -> Result[BackupPolicyDescription, client.Error] uses net, io, clock, threads, fs {
+fn put_backup_policy(c: Client, input: PutBackupPolicyRequest) -> Result[BackupPolicyDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutBackupPolicy")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2013,7 +2013,7 @@ pub fn put_backup_policy(c: Client, input: PutBackupPolicyRequest) -> Result[Bac
 }
 
 /// Applies an Amazon EFS FileSystemPolicy to an Amazon EFS file system.
-pub fn put_file_system_policy(c: Client, input: PutFileSystemPolicyRequest) -> Result[FileSystemPolicyDescription, client.Error] uses net, io, clock, threads, fs {
+fn put_file_system_policy(c: Client, input: PutFileSystemPolicyRequest) -> Result[FileSystemPolicyDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutFileSystemPolicy")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2035,7 +2035,7 @@ pub fn put_file_system_policy(c: Client, input: PutFileSystemPolicyRequest) -> R
 }
 
 /// Use this action to manage storage for your file system.
-pub fn put_lifecycle_configuration(c: Client, input: PutLifecycleConfigurationRequest) -> Result[LifecycleConfigurationDescription, client.Error] uses net, io, clock, threads, fs {
+fn put_lifecycle_configuration(c: Client, input: PutLifecycleConfigurationRequest) -> Result[LifecycleConfigurationDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PutLifecycleConfiguration")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2057,7 +2057,7 @@ pub fn put_lifecycle_configuration(c: Client, input: PutLifecycleConfigurationRe
 }
 
 /// Creates a tag for an EFS resource.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2074,7 +2074,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.E
 }
 
 /// Removes tags from an EFS resource.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2090,7 +2090,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), clie
 }
 
 /// Updates the throughput mode or the amount of provisioned throughput of an existing file system.
-pub fn update_file_system(c: Client, input: UpdateFileSystemRequest) -> Result[FileSystemDescription, client.Error] uses net, io, clock, threads, fs {
+fn update_file_system(c: Client, input: UpdateFileSystemRequest) -> Result[FileSystemDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateFileSystem")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2111,7 +2111,7 @@ pub fn update_file_system(c: Client, input: UpdateFileSystemRequest) -> Result[F
 }
 
 /// Updates protection on the file system.
-pub fn update_file_system_protection(c: Client, input: UpdateFileSystemProtectionRequest) -> Result[FileSystemProtectionDescription, client.Error] uses net, io, clock, threads, fs {
+fn update_file_system_protection(c: Client, input: UpdateFileSystemProtectionRequest) -> Result[FileSystemProtectionDescription, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateFileSystemProtection")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2132,4 +2132,4 @@ pub fn update_file_system_protection(c: Client, input: UpdateFileSystemProtectio
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://elasticfilesystem-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://elasticfilesystem-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://elasticfilesystem.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://elasticfilesystem.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"endpoint\":{{\"url\":\"https://efs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://elasticfilesystem-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},false]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://elasticfilesystem-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},false]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://elasticfilesystem.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://elasticfilesystem.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

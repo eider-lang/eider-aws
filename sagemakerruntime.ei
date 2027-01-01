@@ -17,89 +17,89 @@ import smithy.eventstream
 import aws.streaming
 
 /// A SageMaker Runtime client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("SageMaker Runtime"), String.from("sagemaker"), client.RestJson1, String.from("2017-05-13"), rules, String.from("AmazonSageMakerRuntime"), false)))
 }
 
-pub type InvokeEndpointInput = { endpoint_name: String, body: List[u8], content_type: Option[String], accept: Option[String], custom_attributes: Option[String], target_model: Option[String], target_variant: Option[String], target_container_hostname: Option[String], inference_id: Option[String], enable_explanations: Option[String], inference_component_name: Option[String], session_id: Option[String], prefix_aware_id: Option[String] }
+type InvokeEndpointInput = { endpoint_name: String, body: List[u8], content_type: Option[String], accept: Option[String], custom_attributes: Option[String], target_model: Option[String], target_variant: Option[String], target_container_hostname: Option[String], inference_id: Option[String], enable_explanations: Option[String], inference_component_name: Option[String], session_id: Option[String], prefix_aware_id: Option[String] }
 
-pub type InvokeEndpointOutput = { body: List[u8], content_type: Option[String], invoked_production_variant: Option[String], custom_attributes: Option[String], new_session_id: Option[String], closed_session_id: Option[String] }
+type InvokeEndpointOutput = { body: List[u8], content_type: Option[String], invoked_production_variant: Option[String], custom_attributes: Option[String], new_session_id: Option[String], closed_session_id: Option[String] }
 
-pub type InvokeEndpointAsyncInput = { endpoint_name: String, content_type: Option[String], accept: Option[String], custom_attributes: Option[String], inference_id: Option[String], input_location: Option[String], s3_output_path_extension: Option[String], filename: Option[String], request_ttl_seconds: Option[i32], invocation_timeout_seconds: Option[i32], body: Option[List[u8]] }
+type InvokeEndpointAsyncInput = { endpoint_name: String, content_type: Option[String], accept: Option[String], custom_attributes: Option[String], inference_id: Option[String], input_location: Option[String], s3_output_path_extension: Option[String], filename: Option[String], request_ttl_seconds: Option[i32], invocation_timeout_seconds: Option[i32], body: Option[List[u8]] }
 
-pub type InvokeEndpointAsyncOutput = { inference_id: Option[String], output_location: Option[String], failure_location: Option[String] }
+type InvokeEndpointAsyncOutput = { inference_id: Option[String], output_location: Option[String], failure_location: Option[String] }
 
-pub type InvokeEndpointWithResponseStreamInput = { endpoint_name: String, body: List[u8], content_type: Option[String], accept: Option[String], custom_attributes: Option[String], target_variant: Option[String], target_container_hostname: Option[String], inference_id: Option[String], inference_component_name: Option[String], session_id: Option[String], prefix_aware_id: Option[String] }
+type InvokeEndpointWithResponseStreamInput = { endpoint_name: String, body: List[u8], content_type: Option[String], accept: Option[String], custom_attributes: Option[String], target_variant: Option[String], target_container_hostname: Option[String], inference_id: Option[String], inference_component_name: Option[String], session_id: Option[String], prefix_aware_id: Option[String] }
 
 /// A wrapper for pieces of the payload that's returned in response to a streaming inference request.
-pub type PayloadPart = { bytes: Option[List[u8]] }
+type PayloadPart = { bytes: Option[List[u8]] }
 
 /// An error occurred while streaming the response body.
-pub type ModelStreamError = { message: Option[String], error_code: Option[String] }
+type ModelStreamError = { message: Option[String], error_code: Option[String] }
 
 /// The stream processing failed because of an unknown error, exception or failure.
-pub type InternalStreamFailure = { message: Option[String] }
+type InternalStreamFailure = { message: Option[String] }
 
 /// A stream of payload parts.
-pub type ResponseStream = | ResponseStream_PayloadPart(v: PayloadPart) | ResponseStream_ModelStreamError(v: ModelStreamError) | ResponseStream_InternalStreamFailure(v: InternalStreamFailure) | ResponseStream_Unknown(name: String)
+type ResponseStream = | ResponseStream_PayloadPart(v: PayloadPart) | ResponseStream_ModelStreamError(v: ModelStreamError) | ResponseStream_InternalStreamFailure(v: InternalStreamFailure) | ResponseStream_Unknown(name: String)
 
-pub type InvokeEndpointWithResponseStreamOutput = { body: List[ResponseStream], content_type: Option[String], invoked_production_variant: Option[String], custom_attributes: Option[String] }
+type InvokeEndpointWithResponseStreamOutput = { body: List[ResponseStream], content_type: Option[String], invoked_production_variant: Option[String], custom_attributes: Option[String] }
 
 /// A InvokeEndpointInput with its required members, the others unset.
-pub fn new_invoke_endpoint_input(endpoint_name: String, body: List[u8]) -> InvokeEndpointInput { InvokeEndpointInput(endpoint_name, body, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_invoke_endpoint_input(endpoint_name: String, body: List[u8]) -> InvokeEndpointInput { InvokeEndpointInput(endpoint_name, body, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_InvokeEndpointInput() -> InvokeEndpointInput { InvokeEndpointInput(String.from(""), List.new(), None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_InvokeEndpointInput() -> InvokeEndpointInput { InvokeEndpointInput(String.from(""), List.new(), None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A InvokeEndpointOutput with its required members, the others unset.
-pub fn new_invoke_endpoint_output(body: List[u8]) -> InvokeEndpointOutput { InvokeEndpointOutput(body, None, None, None, None, None) }
+fn new_invoke_endpoint_output(body: List[u8]) -> InvokeEndpointOutput { InvokeEndpointOutput(body, None, None, None, None, None) }
 
-fn zero_InvokeEndpointOutput() -> InvokeEndpointOutput { InvokeEndpointOutput(List.new(), None, None, None, None, None) }
+private fn zero_InvokeEndpointOutput() -> InvokeEndpointOutput { InvokeEndpointOutput(List.new(), None, None, None, None, None) }
 
 /// A InvokeEndpointAsyncInput with its required members, the others unset.
-pub fn new_invoke_endpoint_async_input(endpoint_name: String) -> InvokeEndpointAsyncInput { InvokeEndpointAsyncInput(endpoint_name, None, None, None, None, None, None, None, None, None, None) }
+fn new_invoke_endpoint_async_input(endpoint_name: String) -> InvokeEndpointAsyncInput { InvokeEndpointAsyncInput(endpoint_name, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_InvokeEndpointAsyncInput() -> InvokeEndpointAsyncInput { InvokeEndpointAsyncInput(String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_InvokeEndpointAsyncInput() -> InvokeEndpointAsyncInput { InvokeEndpointAsyncInput(String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A InvokeEndpointAsyncOutput with its required members, the others unset.
-pub fn new_invoke_endpoint_async_output() -> InvokeEndpointAsyncOutput { InvokeEndpointAsyncOutput(None, None, None) }
+fn new_invoke_endpoint_async_output() -> InvokeEndpointAsyncOutput { InvokeEndpointAsyncOutput(None, None, None) }
 
-fn zero_InvokeEndpointAsyncOutput() -> InvokeEndpointAsyncOutput { InvokeEndpointAsyncOutput(None, None, None) }
+private fn zero_InvokeEndpointAsyncOutput() -> InvokeEndpointAsyncOutput { InvokeEndpointAsyncOutput(None, None, None) }
 
 /// A InvokeEndpointWithResponseStreamInput with its required members, the others unset.
-pub fn new_invoke_endpoint_with_response_stream_input(endpoint_name: String, body: List[u8]) -> InvokeEndpointWithResponseStreamInput { InvokeEndpointWithResponseStreamInput(endpoint_name, body, None, None, None, None, None, None, None, None, None) }
+fn new_invoke_endpoint_with_response_stream_input(endpoint_name: String, body: List[u8]) -> InvokeEndpointWithResponseStreamInput { InvokeEndpointWithResponseStreamInput(endpoint_name, body, None, None, None, None, None, None, None, None, None) }
 
-fn zero_InvokeEndpointWithResponseStreamInput() -> InvokeEndpointWithResponseStreamInput { InvokeEndpointWithResponseStreamInput(String.from(""), List.new(), None, None, None, None, None, None, None, None, None) }
+private fn zero_InvokeEndpointWithResponseStreamInput() -> InvokeEndpointWithResponseStreamInput { InvokeEndpointWithResponseStreamInput(String.from(""), List.new(), None, None, None, None, None, None, None, None, None) }
 
 /// A PayloadPart with its required members, the others unset.
-pub fn new_payload_part() -> PayloadPart { PayloadPart(None) }
+fn new_payload_part() -> PayloadPart { PayloadPart(None) }
 
-fn zero_PayloadPart() -> PayloadPart { PayloadPart(None) }
+private fn zero_PayloadPart() -> PayloadPart { PayloadPart(None) }
 
 /// A ModelStreamError with its required members, the others unset.
-pub fn new_model_stream_error() -> ModelStreamError { ModelStreamError(None, None) }
+fn new_model_stream_error() -> ModelStreamError { ModelStreamError(None, None) }
 
-fn zero_ModelStreamError() -> ModelStreamError { ModelStreamError(None, None) }
+private fn zero_ModelStreamError() -> ModelStreamError { ModelStreamError(None, None) }
 
 /// A InternalStreamFailure with its required members, the others unset.
-pub fn new_internal_stream_failure() -> InternalStreamFailure { InternalStreamFailure(None) }
+fn new_internal_stream_failure() -> InternalStreamFailure { InternalStreamFailure(None) }
 
-fn zero_InternalStreamFailure() -> InternalStreamFailure { InternalStreamFailure(None) }
+private fn zero_InternalStreamFailure() -> InternalStreamFailure { InternalStreamFailure(None) }
 
 /// A InvokeEndpointWithResponseStreamOutput with its required members, the others unset.
-pub fn new_invoke_endpoint_with_response_stream_output() -> InvokeEndpointWithResponseStreamOutput { InvokeEndpointWithResponseStreamOutput(List.new(), None, None, None) }
+fn new_invoke_endpoint_with_response_stream_output() -> InvokeEndpointWithResponseStreamOutput { InvokeEndpointWithResponseStreamOutput(List.new(), None, None, None) }
 
-fn zero_InvokeEndpointWithResponseStreamOutput() -> InvokeEndpointWithResponseStreamOutput { InvokeEndpointWithResponseStreamOutput(List.new(), None, None, None) }
+private fn zero_InvokeEndpointWithResponseStreamOutput() -> InvokeEndpointWithResponseStreamOutput { InvokeEndpointWithResponseStreamOutput(List.new(), None, None, None) }
 
-fn js_InvokeEndpointInput(inout w: json.Writer, v: InvokeEndpointInput) {
+private fn js_InvokeEndpointInput(inout w: json.Writer, v: InvokeEndpointInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_InvokeEndpointOutput(d: json.Doc, id: u32) -> InvokeEndpointOutput {
+private fn jd_InvokeEndpointOutput(d: json.Doc, id: u32) -> InvokeEndpointOutput {
     InvokeEndpointOutput(
         match codec.member(d, id, "Body") { Some(n) => codec.j_blob(d, n), None => List.new() },
         match codec.member(d, id, "ContentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -110,12 +110,12 @@ fn jd_InvokeEndpointOutput(d: json.Doc, id: u32) -> InvokeEndpointOutput {
     )
 }
 
-fn js_InvokeEndpointAsyncInput(inout w: json.Writer, v: InvokeEndpointAsyncInput) {
+private fn js_InvokeEndpointAsyncInput(inout w: json.Writer, v: InvokeEndpointAsyncInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_InvokeEndpointAsyncOutput(d: json.Doc, id: u32) -> InvokeEndpointAsyncOutput {
+private fn jd_InvokeEndpointAsyncOutput(d: json.Doc, id: u32) -> InvokeEndpointAsyncOutput {
     InvokeEndpointAsyncOutput(
         match codec.member(d, id, "InferenceId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "OutputLocation") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -123,31 +123,31 @@ fn jd_InvokeEndpointAsyncOutput(d: json.Doc, id: u32) -> InvokeEndpointAsyncOutp
     )
 }
 
-fn js_InvokeEndpointWithResponseStreamInput(inout w: json.Writer, v: InvokeEndpointWithResponseStreamInput) {
+private fn js_InvokeEndpointWithResponseStreamInput(inout w: json.Writer, v: InvokeEndpointWithResponseStreamInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PayloadPart(d: json.Doc, id: u32) -> PayloadPart {
+private fn jd_PayloadPart(d: json.Doc, id: u32) -> PayloadPart {
     PayloadPart(
         match codec.member(d, id, "Bytes") { Some(n) => Some(codec.j_blob(d, n)), None => None }
     )
 }
 
-fn jd_ModelStreamError(d: json.Doc, id: u32) -> ModelStreamError {
+private fn jd_ModelStreamError(d: json.Doc, id: u32) -> ModelStreamError {
     ModelStreamError(
         match codec.member(d, id, "Message") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ErrorCode") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_InternalStreamFailure(d: json.Doc, id: u32) -> InternalStreamFailure {
+private fn jd_InternalStreamFailure(d: json.Doc, id: u32) -> InternalStreamFailure {
     InternalStreamFailure(
         match codec.member(d, id, "Message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ResponseStream(d: json.Doc, id: u32) -> ResponseStream {
+private fn jd_ResponseStream(d: json.Doc, id: u32) -> ResponseStream {
     match codec.member(d, id, "PayloadPart") {
         Some(n) => return ResponseStream_PayloadPart(jd_PayloadPart(d, n))
         None => {}
@@ -169,7 +169,7 @@ fn jd_ResponseStream(d: json.Doc, id: u32) -> ResponseStream {
     ResponseStream_Unknown(String.from(""))
 }
 
-fn jd_InvokeEndpointWithResponseStreamOutput(d: json.Doc, id: u32) -> InvokeEndpointWithResponseStreamOutput {
+private fn jd_InvokeEndpointWithResponseStreamOutput(d: json.Doc, id: u32) -> InvokeEndpointWithResponseStreamOutput {
     InvokeEndpointWithResponseStreamOutput(
         List.new(),
         match codec.member(d, id, "ContentType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -179,7 +179,7 @@ fn jd_InvokeEndpointWithResponseStreamOutput(d: json.Doc, id: u32) -> InvokeEndp
 }
 
 /// After you deploy a model into production using Amazon SageMaker AI hosting services, your client applications use this API to get inferences from the model hosted at the specified endpoint.
-pub fn invoke_endpoint(c: Client, input: InvokeEndpointInput) -> Result[InvokeEndpointOutput, client.Error] uses net, io, clock, threads, fs {
+fn invoke_endpoint(c: Client, input: InvokeEndpointInput) -> Result[InvokeEndpointOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("InvokeEndpoint")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -260,7 +260,7 @@ pub fn invoke_endpoint(c: Client, input: InvokeEndpointInput) -> Result[InvokeEn
 }
 
 /// After you deploy a model into production using Amazon SageMaker AI hosting services, your client applications use this API to get inferences from the model hosted at the specified endpoint in an...
-pub fn invoke_endpoint_async(c: Client, input: InvokeEndpointAsyncInput) -> Result[InvokeEndpointAsyncOutput, client.Error] uses net, io, clock, threads, fs {
+fn invoke_endpoint_async(c: Client, input: InvokeEndpointAsyncInput) -> Result[InvokeEndpointAsyncOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("InvokeEndpointAsync")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -328,7 +328,7 @@ pub fn invoke_endpoint_async(c: Client, input: InvokeEndpointAsyncInput) -> Resu
     Ok(out)
 }
 
-fn rq_invoke_endpoint_with_response_stream(input: InvokeEndpointWithResponseStreamInput) -> client.Request uses io {
+private fn rq_invoke_endpoint_with_response_stream(input: InvokeEndpointWithResponseStreamInput) -> client.Request uses io {
     let mut req = client.request("InvokeEndpointWithResponseStream")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -380,7 +380,7 @@ fn rq_invoke_endpoint_with_response_stream(input: InvokeEndpointWithResponseStre
 /// The events of `open_invoke_endpoint_with_response_stream`, as they arrive (`aws.streaming`): call `next` until it returns
 /// None, and `close` to stop before that. Each read waits at most the client's timeout.
 /// `head` is the output's other members (its `body` is empty).
-pub type InvokeEndpointWithResponseStream = { head: InvokeEndpointWithResponseStreamOutput, events: streaming.Events }
+type InvokeEndpointWithResponseStream = { head: InvokeEndpointWithResponseStreamOutput, events: streaming.Events }
 
 impl InvokeEndpointWithResponseStream {
     /// The next event, waiting for it; None once the service has ended the stream.
@@ -404,7 +404,7 @@ impl InvokeEndpointWithResponseStream {
 }
 
 /// `invoke_endpoint_with_response_stream`, returning once the response's head is there, with `body` read as it arrives.
-pub fn open_invoke_endpoint_with_response_stream(c: Client, input: InvokeEndpointWithResponseStreamInput) -> Result[InvokeEndpointWithResponseStream, client.Error] uses net, io, clock, threads, fs {
+fn open_invoke_endpoint_with_response_stream(c: Client, input: InvokeEndpointWithResponseStreamInput) -> Result[InvokeEndpointWithResponseStream, client.Error] uses net, io, clock, threads, fs {
     let req = rq_invoke_endpoint_with_response_stream(input)
     let stop = streaming.canceller()
     let opened = runtime.open(c.cfg, c.svc, req, stop)?
@@ -427,7 +427,7 @@ pub fn open_invoke_endpoint_with_response_stream(c: Client, input: InvokeEndpoin
 }
 
 /// Invokes a model at the specified endpoint to return the inference response as a stream.
-pub fn invoke_endpoint_with_response_stream(c: Client, input: InvokeEndpointWithResponseStreamInput) -> Result[InvokeEndpointWithResponseStreamOutput, client.Error] uses net, io, clock, threads, fs {
+fn invoke_endpoint_with_response_stream(c: Client, input: InvokeEndpointWithResponseStreamInput) -> Result[InvokeEndpointWithResponseStreamOutput, client.Error] uses net, io, clock, threads, fs {
     let req = rq_invoke_endpoint_with_response_stream(input)
     let resp = runtime.invoke(c.cfg, c.svc, req)?
     let mut out = zero_InvokeEndpointWithResponseStreamOutput()
@@ -447,7 +447,7 @@ pub fn invoke_endpoint_with_response_stream(c: Client, input: InvokeEndpointWith
     Ok(out)
 }
 
-fn es_ResponseStream(body: List[u8]) -> Result[List[ResponseStream], client.Error] {
+private fn es_ResponseStream(body: List[u8]) -> Result[List[ResponseStream], client.Error] {
     let msgs = match eventstream.decode(body) {
         Ok(x) => x
         Err(m) => return Err(client.Decode(m))
@@ -467,7 +467,7 @@ fn es_ResponseStream(body: List[u8]) -> Result[List[ResponseStream], client.Erro
     Ok(out)
 }
 
-fn ev_ResponseStream(m: eventstream.Message) -> Result[ResponseStream, client.Error] {
+private fn ev_ResponseStream(m: eventstream.Message) -> Result[ResponseStream, client.Error] {
     let et = eventstream.header_text(m, ":event-type")
     if et == String.from("PayloadPart") {
         let mut v = zero_PayloadPart()
@@ -477,4 +477,4 @@ fn ev_ResponseStream(m: eventstream.Message) -> Result[ResponseStream, client.Er
     Ok(ResponseStream_Unknown(et))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://runtime.sagemaker-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}],\"endpoint\":{{\"url\":\"https://runtime-fips.sagemaker.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://runtime.sagemaker.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://runtime.sagemaker-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://runtime.sagemaker.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://runtime.sagemaker.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://runtime.sagemaker-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}],\"endpoint\":{{\"url\":\"https://runtime-fips.sagemaker.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://runtime.sagemaker.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://runtime.sagemaker-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://runtime.sagemaker.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://runtime.sagemaker.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

@@ -15,317 +15,317 @@ import aws.client as runtime
 import aws.partitions
 
 /// A ManagedBlockchain Query client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("ManagedBlockchain Query"), String.from("managedblockchain-query"), client.RestJson1, String.from("2023-05-04"), rules, String.from("TietonChainQueryService"), false)))
 }
 
 /// The container for the identifier for the token including the unique token ID and its blockchain network.
-pub type TokenIdentifier = { network: String, contract_address: Option[String], token_id: Option[String] }
+type TokenIdentifier = { network: String, contract_address: Option[String], token_id: Option[String] }
 
 /// The container for the owner identifier.
-pub type OwnerIdentifier = { address: String }
+type OwnerIdentifier = { address: String }
 
 /// The container for time.
-pub type BlockchainInstant = { time: Option[time.Timestamp] }
+type BlockchainInstant = { time: Option[time.Timestamp] }
 
 /// The container for the input for getting a token balance.
-pub type BatchGetTokenBalanceInputItem = { token_identifier: TokenIdentifier, owner_identifier: OwnerIdentifier, at_blockchain_instant: Option[BlockchainInstant] }
+type BatchGetTokenBalanceInputItem = { token_identifier: TokenIdentifier, owner_identifier: OwnerIdentifier, at_blockchain_instant: Option[BlockchainInstant] }
 
-pub type BatchGetTokenBalanceInput = { get_token_balance_inputs: Option[List[BatchGetTokenBalanceInputItem]] }
+type BatchGetTokenBalanceInput = { get_token_balance_inputs: Option[List[BatchGetTokenBalanceInputItem]] }
 
 /// The container for the properties of a token balance output.
-pub type BatchGetTokenBalanceOutputItem = { owner_identifier: Option[OwnerIdentifier], token_identifier: Option[TokenIdentifier], balance: String, at_blockchain_instant: BlockchainInstant, last_updated_time: Option[BlockchainInstant] }
+type BatchGetTokenBalanceOutputItem = { owner_identifier: Option[OwnerIdentifier], token_identifier: Option[TokenIdentifier], balance: String, at_blockchain_instant: BlockchainInstant, last_updated_time: Option[BlockchainInstant] }
 
 /// Error generated from a failed BatchGetTokenBalance request.
-pub type BatchGetTokenBalanceErrorItem = { token_identifier: Option[TokenIdentifier], owner_identifier: Option[OwnerIdentifier], at_blockchain_instant: Option[BlockchainInstant], error_code: String, error_message: String, error_type: String }
+type BatchGetTokenBalanceErrorItem = { token_identifier: Option[TokenIdentifier], owner_identifier: Option[OwnerIdentifier], at_blockchain_instant: Option[BlockchainInstant], error_code: String, error_message: String, error_type: String }
 
-pub type BatchGetTokenBalanceOutput = { token_balances: List[BatchGetTokenBalanceOutputItem], errors: List[BatchGetTokenBalanceErrorItem] }
+type BatchGetTokenBalanceOutput = { token_balances: List[BatchGetTokenBalanceOutputItem], errors: List[BatchGetTokenBalanceErrorItem] }
 
 /// Container for the blockchain address and network information about a contract.
-pub type ContractIdentifier = { network: String, contract_address: String }
+type ContractIdentifier = { network: String, contract_address: String }
 
-pub type GetAssetContractInput = { contract_identifier: ContractIdentifier }
+type GetAssetContractInput = { contract_identifier: ContractIdentifier }
 
 /// The metadata of the contract.
-pub type ContractMetadata = { name: Option[String], symbol: Option[String], decimals: Option[i32] }
+type ContractMetadata = { name: Option[String], symbol: Option[String], decimals: Option[i32] }
 
-pub type GetAssetContractOutput = { contract_identifier: ContractIdentifier, token_standard: String, deployer_address: String, metadata: Option[ContractMetadata] }
+type GetAssetContractOutput = { contract_identifier: ContractIdentifier, token_standard: String, deployer_address: String, metadata: Option[ContractMetadata] }
 
-pub type GetTokenBalanceInput = { token_identifier: TokenIdentifier, owner_identifier: OwnerIdentifier, at_blockchain_instant: Option[BlockchainInstant] }
+type GetTokenBalanceInput = { token_identifier: TokenIdentifier, owner_identifier: OwnerIdentifier, at_blockchain_instant: Option[BlockchainInstant] }
 
-pub type GetTokenBalanceOutput = { owner_identifier: Option[OwnerIdentifier], token_identifier: Option[TokenIdentifier], balance: String, at_blockchain_instant: BlockchainInstant, last_updated_time: Option[BlockchainInstant] }
+type GetTokenBalanceOutput = { owner_identifier: Option[OwnerIdentifier], token_identifier: Option[TokenIdentifier], balance: String, at_blockchain_instant: BlockchainInstant, last_updated_time: Option[BlockchainInstant] }
 
-pub type GetTransactionInput = { transaction_hash: Option[String], transaction_id: Option[String], network: String }
+type GetTransactionInput = { transaction_hash: Option[String], transaction_id: Option[String], network: String }
 
 /// There are two possible types of transactions used for this data type: A Bitcoin transaction is a movement of BTC from one address to another.
-pub type Transaction = { network: String, block_hash: Option[String], transaction_hash: String, block_number: Option[String], transaction_timestamp: time.Timestamp, transaction_index: i64, number_of_transactions: i64, to: String, from: Option[String], contract_address: Option[String], gas_used: Option[String], cumulative_gas_used: Option[String], effective_gas_price: Option[String], signature_v: Option[i32], signature_r: Option[String], signature_s: Option[String], transaction_fee: Option[String], transaction_id: Option[String], confirmation_status: Option[String], execution_status: Option[String] }
+type Transaction = { network: String, block_hash: Option[String], transaction_hash: String, block_number: Option[String], transaction_timestamp: time.Timestamp, transaction_index: i64, number_of_transactions: i64, to: String, from: Option[String], contract_address: Option[String], gas_used: Option[String], cumulative_gas_used: Option[String], effective_gas_price: Option[String], signature_v: Option[i32], signature_r: Option[String], signature_s: Option[String], transaction_fee: Option[String], transaction_id: Option[String], confirmation_status: Option[String], execution_status: Option[String] }
 
-pub type GetTransactionOutput = { transaction: Transaction }
+type GetTransactionOutput = { transaction: Transaction }
 
 /// The contract or wallet address by which to filter the request.
-pub type ContractFilter = { network: String, token_standard: String, deployer_address: String }
+type ContractFilter = { network: String, token_standard: String, deployer_address: String }
 
-pub type ListAssetContractsInput = { contract_filter: ContractFilter, next_token: Option[String], max_results: Option[i32] }
+type ListAssetContractsInput = { contract_filter: ContractFilter, next_token: Option[String], max_results: Option[i32] }
 
 /// This container contains information about an contract.
-pub type AssetContract = { contract_identifier: ContractIdentifier, token_standard: String, deployer_address: String }
+type AssetContract = { contract_identifier: ContractIdentifier, token_standard: String, deployer_address: String }
 
-pub type ListAssetContractsOutput = { contracts: List[AssetContract], next_token: Option[String] }
+type ListAssetContractsOutput = { contracts: List[AssetContract], next_token: Option[String] }
 
 /// This is the container for the unique public address on the blockchain.
-pub type AddressIdentifierFilter = { transaction_event_to_address: List[String] }
+type AddressIdentifierFilter = { transaction_event_to_address: List[String] }
 
 /// This container is used to specify a time frame.
-pub type TimeFilter = { from: Option[BlockchainInstant], to: Option[BlockchainInstant] }
+type TimeFilter = { from: Option[BlockchainInstant], to: Option[BlockchainInstant] }
 
 /// This container specifies filtering attributes related to BITCOIN_VOUT event types
-pub type VoutFilter = { vout_spent: bool }
+type VoutFilter = { vout_spent: bool }
 
 /// The container for the ConfirmationStatusFilter that filters for the finality of the results.
-pub type ConfirmationStatusFilter = { include: List[String] }
+type ConfirmationStatusFilter = { include: List[String] }
 
 /// Lists all the transaction events for an address on the blockchain.
-pub type ListFilteredTransactionEventsSort = { sort_by: Option[String], sort_order: Option[String] }
+type ListFilteredTransactionEventsSort = { sort_by: Option[String], sort_order: Option[String] }
 
-pub type ListFilteredTransactionEventsInput = { network: String, address_identifier_filter: AddressIdentifierFilter, time_filter: Option[TimeFilter], vout_filter: Option[VoutFilter], confirmation_status_filter: Option[ConfirmationStatusFilter], sort: Option[ListFilteredTransactionEventsSort], next_token: Option[String], max_results: Option[i32] }
+type ListFilteredTransactionEventsInput = { network: String, address_identifier_filter: AddressIdentifierFilter, time_filter: Option[TimeFilter], vout_filter: Option[VoutFilter], confirmation_status_filter: Option[ConfirmationStatusFilter], sort: Option[ListFilteredTransactionEventsSort], next_token: Option[String], max_results: Option[i32] }
 
 /// The container for the properties of a transaction event.
-pub type TransactionEvent = { network: String, transaction_hash: String, event_type: String, from: Option[String], to: Option[String], value: Option[String], contract_address: Option[String], token_id: Option[String], transaction_id: Option[String], vout_index: Option[i32], vout_spent: Option[bool], spent_vout_transaction_id: Option[String], spent_vout_transaction_hash: Option[String], spent_vout_index: Option[i32], blockchain_instant: Option[BlockchainInstant], confirmation_status: Option[String] }
+type TransactionEvent = { network: String, transaction_hash: String, event_type: String, from: Option[String], to: Option[String], value: Option[String], contract_address: Option[String], token_id: Option[String], transaction_id: Option[String], vout_index: Option[i32], vout_spent: Option[bool], spent_vout_transaction_id: Option[String], spent_vout_transaction_hash: Option[String], spent_vout_index: Option[i32], blockchain_instant: Option[BlockchainInstant], confirmation_status: Option[String] }
 
-pub type ListFilteredTransactionEventsOutput = { events: List[TransactionEvent], next_token: Option[String] }
+type ListFilteredTransactionEventsOutput = { events: List[TransactionEvent], next_token: Option[String] }
 
 /// The container for the owner information to filter by.
-pub type OwnerFilter = { address: String }
+type OwnerFilter = { address: String }
 
 /// The container of the token filter like the contract address on a given blockchain network or a unique token identifier on a given blockchain network.
-pub type TokenFilter = { network: String, contract_address: Option[String], token_id: Option[String] }
+type TokenFilter = { network: String, contract_address: Option[String], token_id: Option[String] }
 
-pub type ListTokenBalancesInput = { owner_filter: Option[OwnerFilter], token_filter: TokenFilter, next_token: Option[String], max_results: Option[i32] }
+type ListTokenBalancesInput = { owner_filter: Option[OwnerFilter], token_filter: TokenFilter, next_token: Option[String], max_results: Option[i32] }
 
 /// The balance of the token.
-pub type TokenBalance = { owner_identifier: Option[OwnerIdentifier], token_identifier: Option[TokenIdentifier], balance: String, at_blockchain_instant: BlockchainInstant, last_updated_time: Option[BlockchainInstant] }
+type TokenBalance = { owner_identifier: Option[OwnerIdentifier], token_identifier: Option[TokenIdentifier], balance: String, at_blockchain_instant: BlockchainInstant, last_updated_time: Option[BlockchainInstant] }
 
-pub type ListTokenBalancesOutput = { token_balances: List[TokenBalance], next_token: Option[String] }
+type ListTokenBalancesOutput = { token_balances: List[TokenBalance], next_token: Option[String] }
 
-pub type ListTransactionEventsInput = { transaction_hash: Option[String], transaction_id: Option[String], network: String, next_token: Option[String], max_results: Option[i32] }
+type ListTransactionEventsInput = { transaction_hash: Option[String], transaction_id: Option[String], network: String, next_token: Option[String], max_results: Option[i32] }
 
-pub type ListTransactionEventsOutput = { events: List[TransactionEvent], next_token: Option[String] }
+type ListTransactionEventsOutput = { events: List[TransactionEvent], next_token: Option[String] }
 
 /// The container for determining how the list transaction result will be sorted.
-pub type ListTransactionsSort = { sort_by: Option[String], sort_order: Option[String] }
+type ListTransactionsSort = { sort_by: Option[String], sort_order: Option[String] }
 
-pub type ListTransactionsInput = { address: String, network: String, from_blockchain_instant: Option[BlockchainInstant], to_blockchain_instant: Option[BlockchainInstant], sort: Option[ListTransactionsSort], next_token: Option[String], max_results: Option[i32], confirmation_status_filter: Option[ConfirmationStatusFilter] }
+type ListTransactionsInput = { address: String, network: String, from_blockchain_instant: Option[BlockchainInstant], to_blockchain_instant: Option[BlockchainInstant], sort: Option[ListTransactionsSort], next_token: Option[String], max_results: Option[i32], confirmation_status_filter: Option[ConfirmationStatusFilter] }
 
 /// The container of the transaction output.
-pub type TransactionOutputItem = { transaction_hash: String, transaction_id: Option[String], network: String, transaction_timestamp: time.Timestamp, confirmation_status: Option[String] }
+type TransactionOutputItem = { transaction_hash: String, transaction_id: Option[String], network: String, transaction_timestamp: time.Timestamp, confirmation_status: Option[String] }
 
-pub type ListTransactionsOutput = { transactions: List[TransactionOutputItem], next_token: Option[String] }
+type ListTransactionsOutput = { transactions: List[TransactionOutputItem], next_token: Option[String] }
 
 /// A TokenIdentifier with its required members, the others unset.
-pub fn new_token_identifier(network: String) -> TokenIdentifier { TokenIdentifier(network, None, None) }
+fn new_token_identifier(network: String) -> TokenIdentifier { TokenIdentifier(network, None, None) }
 
-fn zero_TokenIdentifier() -> TokenIdentifier { TokenIdentifier(String.from(""), None, None) }
+private fn zero_TokenIdentifier() -> TokenIdentifier { TokenIdentifier(String.from(""), None, None) }
 
 /// A OwnerIdentifier with its required members, the others unset.
-pub fn new_owner_identifier(address: String) -> OwnerIdentifier { OwnerIdentifier(address) }
+fn new_owner_identifier(address: String) -> OwnerIdentifier { OwnerIdentifier(address) }
 
-fn zero_OwnerIdentifier() -> OwnerIdentifier { OwnerIdentifier(String.from("")) }
+private fn zero_OwnerIdentifier() -> OwnerIdentifier { OwnerIdentifier(String.from("")) }
 
 /// A BlockchainInstant with its required members, the others unset.
-pub fn new_blockchain_instant() -> BlockchainInstant { BlockchainInstant(None) }
+fn new_blockchain_instant() -> BlockchainInstant { BlockchainInstant(None) }
 
-fn zero_BlockchainInstant() -> BlockchainInstant { BlockchainInstant(None) }
+private fn zero_BlockchainInstant() -> BlockchainInstant { BlockchainInstant(None) }
 
 /// A BatchGetTokenBalanceInputItem with its required members, the others unset.
-pub fn new_batch_get_token_balance_input_item(token_identifier: TokenIdentifier, owner_identifier: OwnerIdentifier) -> BatchGetTokenBalanceInputItem { BatchGetTokenBalanceInputItem(token_identifier, owner_identifier, None) }
+fn new_batch_get_token_balance_input_item(token_identifier: TokenIdentifier, owner_identifier: OwnerIdentifier) -> BatchGetTokenBalanceInputItem { BatchGetTokenBalanceInputItem(token_identifier, owner_identifier, None) }
 
-fn zero_BatchGetTokenBalanceInputItem() -> BatchGetTokenBalanceInputItem { BatchGetTokenBalanceInputItem(zero_TokenIdentifier(), zero_OwnerIdentifier(), None) }
+private fn zero_BatchGetTokenBalanceInputItem() -> BatchGetTokenBalanceInputItem { BatchGetTokenBalanceInputItem(zero_TokenIdentifier(), zero_OwnerIdentifier(), None) }
 
 /// A BatchGetTokenBalanceInput with its required members, the others unset.
-pub fn new_batch_get_token_balance_input() -> BatchGetTokenBalanceInput { BatchGetTokenBalanceInput(None) }
+fn new_batch_get_token_balance_input() -> BatchGetTokenBalanceInput { BatchGetTokenBalanceInput(None) }
 
-fn zero_BatchGetTokenBalanceInput() -> BatchGetTokenBalanceInput { BatchGetTokenBalanceInput(None) }
+private fn zero_BatchGetTokenBalanceInput() -> BatchGetTokenBalanceInput { BatchGetTokenBalanceInput(None) }
 
 /// A BatchGetTokenBalanceOutputItem with its required members, the others unset.
-pub fn new_batch_get_token_balance_output_item(balance: String, at_blockchain_instant: BlockchainInstant) -> BatchGetTokenBalanceOutputItem { BatchGetTokenBalanceOutputItem(None, None, balance, at_blockchain_instant, None) }
+fn new_batch_get_token_balance_output_item(balance: String, at_blockchain_instant: BlockchainInstant) -> BatchGetTokenBalanceOutputItem { BatchGetTokenBalanceOutputItem(None, None, balance, at_blockchain_instant, None) }
 
-fn zero_BatchGetTokenBalanceOutputItem() -> BatchGetTokenBalanceOutputItem { BatchGetTokenBalanceOutputItem(None, None, String.from(""), zero_BlockchainInstant(), None) }
+private fn zero_BatchGetTokenBalanceOutputItem() -> BatchGetTokenBalanceOutputItem { BatchGetTokenBalanceOutputItem(None, None, String.from(""), zero_BlockchainInstant(), None) }
 
 /// A BatchGetTokenBalanceErrorItem with its required members, the others unset.
-pub fn new_batch_get_token_balance_error_item(error_code: String, error_message: String, error_type: String) -> BatchGetTokenBalanceErrorItem { BatchGetTokenBalanceErrorItem(None, None, None, error_code, error_message, error_type) }
+fn new_batch_get_token_balance_error_item(error_code: String, error_message: String, error_type: String) -> BatchGetTokenBalanceErrorItem { BatchGetTokenBalanceErrorItem(None, None, None, error_code, error_message, error_type) }
 
-fn zero_BatchGetTokenBalanceErrorItem() -> BatchGetTokenBalanceErrorItem { BatchGetTokenBalanceErrorItem(None, None, None, String.from(""), String.from(""), String.from("")) }
+private fn zero_BatchGetTokenBalanceErrorItem() -> BatchGetTokenBalanceErrorItem { BatchGetTokenBalanceErrorItem(None, None, None, String.from(""), String.from(""), String.from("")) }
 
 /// A BatchGetTokenBalanceOutput with its required members, the others unset.
-pub fn new_batch_get_token_balance_output() -> BatchGetTokenBalanceOutput { BatchGetTokenBalanceOutput(List.new(), List.new()) }
+fn new_batch_get_token_balance_output() -> BatchGetTokenBalanceOutput { BatchGetTokenBalanceOutput(List.new(), List.new()) }
 
-fn zero_BatchGetTokenBalanceOutput() -> BatchGetTokenBalanceOutput { BatchGetTokenBalanceOutput(List.new(), List.new()) }
+private fn zero_BatchGetTokenBalanceOutput() -> BatchGetTokenBalanceOutput { BatchGetTokenBalanceOutput(List.new(), List.new()) }
 
 /// A ContractIdentifier with its required members, the others unset.
-pub fn new_contract_identifier(network: String, contract_address: String) -> ContractIdentifier { ContractIdentifier(network, contract_address) }
+fn new_contract_identifier(network: String, contract_address: String) -> ContractIdentifier { ContractIdentifier(network, contract_address) }
 
-fn zero_ContractIdentifier() -> ContractIdentifier { ContractIdentifier(String.from(""), String.from("")) }
+private fn zero_ContractIdentifier() -> ContractIdentifier { ContractIdentifier(String.from(""), String.from("")) }
 
 /// A GetAssetContractInput with its required members, the others unset.
-pub fn new_get_asset_contract_input(contract_identifier: ContractIdentifier) -> GetAssetContractInput { GetAssetContractInput(contract_identifier) }
+fn new_get_asset_contract_input(contract_identifier: ContractIdentifier) -> GetAssetContractInput { GetAssetContractInput(contract_identifier) }
 
-fn zero_GetAssetContractInput() -> GetAssetContractInput { GetAssetContractInput(zero_ContractIdentifier()) }
+private fn zero_GetAssetContractInput() -> GetAssetContractInput { GetAssetContractInput(zero_ContractIdentifier()) }
 
 /// A ContractMetadata with its required members, the others unset.
-pub fn new_contract_metadata() -> ContractMetadata { ContractMetadata(None, None, None) }
+fn new_contract_metadata() -> ContractMetadata { ContractMetadata(None, None, None) }
 
-fn zero_ContractMetadata() -> ContractMetadata { ContractMetadata(None, None, None) }
+private fn zero_ContractMetadata() -> ContractMetadata { ContractMetadata(None, None, None) }
 
 /// A GetAssetContractOutput with its required members, the others unset.
-pub fn new_get_asset_contract_output(contract_identifier: ContractIdentifier, token_standard: String, deployer_address: String) -> GetAssetContractOutput { GetAssetContractOutput(contract_identifier, token_standard, deployer_address, None) }
+fn new_get_asset_contract_output(contract_identifier: ContractIdentifier, token_standard: String, deployer_address: String) -> GetAssetContractOutput { GetAssetContractOutput(contract_identifier, token_standard, deployer_address, None) }
 
-fn zero_GetAssetContractOutput() -> GetAssetContractOutput { GetAssetContractOutput(zero_ContractIdentifier(), String.from(""), String.from(""), None) }
+private fn zero_GetAssetContractOutput() -> GetAssetContractOutput { GetAssetContractOutput(zero_ContractIdentifier(), String.from(""), String.from(""), None) }
 
 /// A GetTokenBalanceInput with its required members, the others unset.
-pub fn new_get_token_balance_input(token_identifier: TokenIdentifier, owner_identifier: OwnerIdentifier) -> GetTokenBalanceInput { GetTokenBalanceInput(token_identifier, owner_identifier, None) }
+fn new_get_token_balance_input(token_identifier: TokenIdentifier, owner_identifier: OwnerIdentifier) -> GetTokenBalanceInput { GetTokenBalanceInput(token_identifier, owner_identifier, None) }
 
-fn zero_GetTokenBalanceInput() -> GetTokenBalanceInput { GetTokenBalanceInput(zero_TokenIdentifier(), zero_OwnerIdentifier(), None) }
+private fn zero_GetTokenBalanceInput() -> GetTokenBalanceInput { GetTokenBalanceInput(zero_TokenIdentifier(), zero_OwnerIdentifier(), None) }
 
 /// A GetTokenBalanceOutput with its required members, the others unset.
-pub fn new_get_token_balance_output(balance: String, at_blockchain_instant: BlockchainInstant) -> GetTokenBalanceOutput { GetTokenBalanceOutput(None, None, balance, at_blockchain_instant, None) }
+fn new_get_token_balance_output(balance: String, at_blockchain_instant: BlockchainInstant) -> GetTokenBalanceOutput { GetTokenBalanceOutput(None, None, balance, at_blockchain_instant, None) }
 
-fn zero_GetTokenBalanceOutput() -> GetTokenBalanceOutput { GetTokenBalanceOutput(None, None, String.from(""), zero_BlockchainInstant(), None) }
+private fn zero_GetTokenBalanceOutput() -> GetTokenBalanceOutput { GetTokenBalanceOutput(None, None, String.from(""), zero_BlockchainInstant(), None) }
 
 /// A GetTransactionInput with its required members, the others unset.
-pub fn new_get_transaction_input(network: String) -> GetTransactionInput { GetTransactionInput(None, None, network) }
+fn new_get_transaction_input(network: String) -> GetTransactionInput { GetTransactionInput(None, None, network) }
 
-fn zero_GetTransactionInput() -> GetTransactionInput { GetTransactionInput(None, None, String.from("")) }
+private fn zero_GetTransactionInput() -> GetTransactionInput { GetTransactionInput(None, None, String.from("")) }
 
 /// A Transaction with its required members, the others unset.
-pub fn new_transaction(network: String, transaction_hash: String, transaction_timestamp: time.Timestamp, transaction_index: i64, number_of_transactions: i64, to: String) -> Transaction { Transaction(network, None, transaction_hash, None, transaction_timestamp, transaction_index, number_of_transactions, to, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_transaction(network: String, transaction_hash: String, transaction_timestamp: time.Timestamp, transaction_index: i64, number_of_transactions: i64, to: String) -> Transaction { Transaction(network, None, transaction_hash, None, transaction_timestamp, transaction_index, number_of_transactions, to, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Transaction() -> Transaction { Transaction(String.from(""), None, String.from(""), None, time.unix(0), 0, 0, String.from(""), None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Transaction() -> Transaction { Transaction(String.from(""), None, String.from(""), None, time.unix(0), 0, 0, String.from(""), None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetTransactionOutput with its required members, the others unset.
-pub fn new_get_transaction_output(transaction: Transaction) -> GetTransactionOutput { GetTransactionOutput(transaction) }
+fn new_get_transaction_output(transaction: Transaction) -> GetTransactionOutput { GetTransactionOutput(transaction) }
 
-fn zero_GetTransactionOutput() -> GetTransactionOutput { GetTransactionOutput(zero_Transaction()) }
+private fn zero_GetTransactionOutput() -> GetTransactionOutput { GetTransactionOutput(zero_Transaction()) }
 
 /// A ContractFilter with its required members, the others unset.
-pub fn new_contract_filter(network: String, token_standard: String, deployer_address: String) -> ContractFilter { ContractFilter(network, token_standard, deployer_address) }
+fn new_contract_filter(network: String, token_standard: String, deployer_address: String) -> ContractFilter { ContractFilter(network, token_standard, deployer_address) }
 
-fn zero_ContractFilter() -> ContractFilter { ContractFilter(String.from(""), String.from(""), String.from("")) }
+private fn zero_ContractFilter() -> ContractFilter { ContractFilter(String.from(""), String.from(""), String.from("")) }
 
 /// A ListAssetContractsInput with its required members, the others unset.
-pub fn new_list_asset_contracts_input(contract_filter: ContractFilter) -> ListAssetContractsInput { ListAssetContractsInput(contract_filter, None, None) }
+fn new_list_asset_contracts_input(contract_filter: ContractFilter) -> ListAssetContractsInput { ListAssetContractsInput(contract_filter, None, None) }
 
-fn zero_ListAssetContractsInput() -> ListAssetContractsInput { ListAssetContractsInput(zero_ContractFilter(), None, None) }
+private fn zero_ListAssetContractsInput() -> ListAssetContractsInput { ListAssetContractsInput(zero_ContractFilter(), None, None) }
 
 /// A AssetContract with its required members, the others unset.
-pub fn new_asset_contract(contract_identifier: ContractIdentifier, token_standard: String, deployer_address: String) -> AssetContract { AssetContract(contract_identifier, token_standard, deployer_address) }
+fn new_asset_contract(contract_identifier: ContractIdentifier, token_standard: String, deployer_address: String) -> AssetContract { AssetContract(contract_identifier, token_standard, deployer_address) }
 
-fn zero_AssetContract() -> AssetContract { AssetContract(zero_ContractIdentifier(), String.from(""), String.from("")) }
+private fn zero_AssetContract() -> AssetContract { AssetContract(zero_ContractIdentifier(), String.from(""), String.from("")) }
 
 /// A ListAssetContractsOutput with its required members, the others unset.
-pub fn new_list_asset_contracts_output() -> ListAssetContractsOutput { ListAssetContractsOutput(List.new(), None) }
+fn new_list_asset_contracts_output() -> ListAssetContractsOutput { ListAssetContractsOutput(List.new(), None) }
 
-fn zero_ListAssetContractsOutput() -> ListAssetContractsOutput { ListAssetContractsOutput(List.new(), None) }
+private fn zero_ListAssetContractsOutput() -> ListAssetContractsOutput { ListAssetContractsOutput(List.new(), None) }
 
 /// A AddressIdentifierFilter with its required members, the others unset.
-pub fn new_address_identifier_filter() -> AddressIdentifierFilter { AddressIdentifierFilter(List.new()) }
+fn new_address_identifier_filter() -> AddressIdentifierFilter { AddressIdentifierFilter(List.new()) }
 
-fn zero_AddressIdentifierFilter() -> AddressIdentifierFilter { AddressIdentifierFilter(List.new()) }
+private fn zero_AddressIdentifierFilter() -> AddressIdentifierFilter { AddressIdentifierFilter(List.new()) }
 
 /// A TimeFilter with its required members, the others unset.
-pub fn new_time_filter() -> TimeFilter { TimeFilter(None, None) }
+fn new_time_filter() -> TimeFilter { TimeFilter(None, None) }
 
-fn zero_TimeFilter() -> TimeFilter { TimeFilter(None, None) }
+private fn zero_TimeFilter() -> TimeFilter { TimeFilter(None, None) }
 
 /// A VoutFilter with its required members, the others unset.
-pub fn new_vout_filter(vout_spent: bool) -> VoutFilter { VoutFilter(vout_spent) }
+fn new_vout_filter(vout_spent: bool) -> VoutFilter { VoutFilter(vout_spent) }
 
-fn zero_VoutFilter() -> VoutFilter { VoutFilter(false) }
+private fn zero_VoutFilter() -> VoutFilter { VoutFilter(false) }
 
 /// A ConfirmationStatusFilter with its required members, the others unset.
-pub fn new_confirmation_status_filter() -> ConfirmationStatusFilter { ConfirmationStatusFilter(List.new()) }
+fn new_confirmation_status_filter() -> ConfirmationStatusFilter { ConfirmationStatusFilter(List.new()) }
 
-fn zero_ConfirmationStatusFilter() -> ConfirmationStatusFilter { ConfirmationStatusFilter(List.new()) }
+private fn zero_ConfirmationStatusFilter() -> ConfirmationStatusFilter { ConfirmationStatusFilter(List.new()) }
 
 /// A ListFilteredTransactionEventsSort with its required members, the others unset.
-pub fn new_list_filtered_transaction_events_sort() -> ListFilteredTransactionEventsSort { ListFilteredTransactionEventsSort(None, None) }
+fn new_list_filtered_transaction_events_sort() -> ListFilteredTransactionEventsSort { ListFilteredTransactionEventsSort(None, None) }
 
-fn zero_ListFilteredTransactionEventsSort() -> ListFilteredTransactionEventsSort { ListFilteredTransactionEventsSort(None, None) }
+private fn zero_ListFilteredTransactionEventsSort() -> ListFilteredTransactionEventsSort { ListFilteredTransactionEventsSort(None, None) }
 
 /// A ListFilteredTransactionEventsInput with its required members, the others unset.
-pub fn new_list_filtered_transaction_events_input(network: String, address_identifier_filter: AddressIdentifierFilter) -> ListFilteredTransactionEventsInput { ListFilteredTransactionEventsInput(network, address_identifier_filter, None, None, None, None, None, None) }
+fn new_list_filtered_transaction_events_input(network: String, address_identifier_filter: AddressIdentifierFilter) -> ListFilteredTransactionEventsInput { ListFilteredTransactionEventsInput(network, address_identifier_filter, None, None, None, None, None, None) }
 
-fn zero_ListFilteredTransactionEventsInput() -> ListFilteredTransactionEventsInput { ListFilteredTransactionEventsInput(String.from(""), zero_AddressIdentifierFilter(), None, None, None, None, None, None) }
+private fn zero_ListFilteredTransactionEventsInput() -> ListFilteredTransactionEventsInput { ListFilteredTransactionEventsInput(String.from(""), zero_AddressIdentifierFilter(), None, None, None, None, None, None) }
 
 /// A TransactionEvent with its required members, the others unset.
-pub fn new_transaction_event(network: String, transaction_hash: String, event_type: String) -> TransactionEvent { TransactionEvent(network, transaction_hash, event_type, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_transaction_event(network: String, transaction_hash: String, event_type: String) -> TransactionEvent { TransactionEvent(network, transaction_hash, event_type, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_TransactionEvent() -> TransactionEvent { TransactionEvent(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_TransactionEvent() -> TransactionEvent { TransactionEvent(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListFilteredTransactionEventsOutput with its required members, the others unset.
-pub fn new_list_filtered_transaction_events_output() -> ListFilteredTransactionEventsOutput { ListFilteredTransactionEventsOutput(List.new(), None) }
+fn new_list_filtered_transaction_events_output() -> ListFilteredTransactionEventsOutput { ListFilteredTransactionEventsOutput(List.new(), None) }
 
-fn zero_ListFilteredTransactionEventsOutput() -> ListFilteredTransactionEventsOutput { ListFilteredTransactionEventsOutput(List.new(), None) }
+private fn zero_ListFilteredTransactionEventsOutput() -> ListFilteredTransactionEventsOutput { ListFilteredTransactionEventsOutput(List.new(), None) }
 
 /// A OwnerFilter with its required members, the others unset.
-pub fn new_owner_filter(address: String) -> OwnerFilter { OwnerFilter(address) }
+fn new_owner_filter(address: String) -> OwnerFilter { OwnerFilter(address) }
 
-fn zero_OwnerFilter() -> OwnerFilter { OwnerFilter(String.from("")) }
+private fn zero_OwnerFilter() -> OwnerFilter { OwnerFilter(String.from("")) }
 
 /// A TokenFilter with its required members, the others unset.
-pub fn new_token_filter(network: String) -> TokenFilter { TokenFilter(network, None, None) }
+fn new_token_filter(network: String) -> TokenFilter { TokenFilter(network, None, None) }
 
-fn zero_TokenFilter() -> TokenFilter { TokenFilter(String.from(""), None, None) }
+private fn zero_TokenFilter() -> TokenFilter { TokenFilter(String.from(""), None, None) }
 
 /// A ListTokenBalancesInput with its required members, the others unset.
-pub fn new_list_token_balances_input(token_filter: TokenFilter) -> ListTokenBalancesInput { ListTokenBalancesInput(None, token_filter, None, None) }
+fn new_list_token_balances_input(token_filter: TokenFilter) -> ListTokenBalancesInput { ListTokenBalancesInput(None, token_filter, None, None) }
 
-fn zero_ListTokenBalancesInput() -> ListTokenBalancesInput { ListTokenBalancesInput(None, zero_TokenFilter(), None, None) }
+private fn zero_ListTokenBalancesInput() -> ListTokenBalancesInput { ListTokenBalancesInput(None, zero_TokenFilter(), None, None) }
 
 /// A TokenBalance with its required members, the others unset.
-pub fn new_token_balance(balance: String, at_blockchain_instant: BlockchainInstant) -> TokenBalance { TokenBalance(None, None, balance, at_blockchain_instant, None) }
+fn new_token_balance(balance: String, at_blockchain_instant: BlockchainInstant) -> TokenBalance { TokenBalance(None, None, balance, at_blockchain_instant, None) }
 
-fn zero_TokenBalance() -> TokenBalance { TokenBalance(None, None, String.from(""), zero_BlockchainInstant(), None) }
+private fn zero_TokenBalance() -> TokenBalance { TokenBalance(None, None, String.from(""), zero_BlockchainInstant(), None) }
 
 /// A ListTokenBalancesOutput with its required members, the others unset.
-pub fn new_list_token_balances_output() -> ListTokenBalancesOutput { ListTokenBalancesOutput(List.new(), None) }
+fn new_list_token_balances_output() -> ListTokenBalancesOutput { ListTokenBalancesOutput(List.new(), None) }
 
-fn zero_ListTokenBalancesOutput() -> ListTokenBalancesOutput { ListTokenBalancesOutput(List.new(), None) }
+private fn zero_ListTokenBalancesOutput() -> ListTokenBalancesOutput { ListTokenBalancesOutput(List.new(), None) }
 
 /// A ListTransactionEventsInput with its required members, the others unset.
-pub fn new_list_transaction_events_input(network: String) -> ListTransactionEventsInput { ListTransactionEventsInput(None, None, network, None, None) }
+fn new_list_transaction_events_input(network: String) -> ListTransactionEventsInput { ListTransactionEventsInput(None, None, network, None, None) }
 
-fn zero_ListTransactionEventsInput() -> ListTransactionEventsInput { ListTransactionEventsInput(None, None, String.from(""), None, None) }
+private fn zero_ListTransactionEventsInput() -> ListTransactionEventsInput { ListTransactionEventsInput(None, None, String.from(""), None, None) }
 
 /// A ListTransactionEventsOutput with its required members, the others unset.
-pub fn new_list_transaction_events_output() -> ListTransactionEventsOutput { ListTransactionEventsOutput(List.new(), None) }
+fn new_list_transaction_events_output() -> ListTransactionEventsOutput { ListTransactionEventsOutput(List.new(), None) }
 
-fn zero_ListTransactionEventsOutput() -> ListTransactionEventsOutput { ListTransactionEventsOutput(List.new(), None) }
+private fn zero_ListTransactionEventsOutput() -> ListTransactionEventsOutput { ListTransactionEventsOutput(List.new(), None) }
 
 /// A ListTransactionsSort with its required members, the others unset.
-pub fn new_list_transactions_sort() -> ListTransactionsSort { ListTransactionsSort(None, None) }
+fn new_list_transactions_sort() -> ListTransactionsSort { ListTransactionsSort(None, None) }
 
-fn zero_ListTransactionsSort() -> ListTransactionsSort { ListTransactionsSort(None, None) }
+private fn zero_ListTransactionsSort() -> ListTransactionsSort { ListTransactionsSort(None, None) }
 
 /// A ListTransactionsInput with its required members, the others unset.
-pub fn new_list_transactions_input(address: String, network: String) -> ListTransactionsInput { ListTransactionsInput(address, network, None, None, None, None, None, None) }
+fn new_list_transactions_input(address: String, network: String) -> ListTransactionsInput { ListTransactionsInput(address, network, None, None, None, None, None, None) }
 
-fn zero_ListTransactionsInput() -> ListTransactionsInput { ListTransactionsInput(String.from(""), String.from(""), None, None, None, None, None, None) }
+private fn zero_ListTransactionsInput() -> ListTransactionsInput { ListTransactionsInput(String.from(""), String.from(""), None, None, None, None, None, None) }
 
 /// A TransactionOutputItem with its required members, the others unset.
-pub fn new_transaction_output_item(transaction_hash: String, network: String, transaction_timestamp: time.Timestamp) -> TransactionOutputItem { TransactionOutputItem(transaction_hash, None, network, transaction_timestamp, None) }
+fn new_transaction_output_item(transaction_hash: String, network: String, transaction_timestamp: time.Timestamp) -> TransactionOutputItem { TransactionOutputItem(transaction_hash, None, network, transaction_timestamp, None) }
 
-fn zero_TransactionOutputItem() -> TransactionOutputItem { TransactionOutputItem(String.from(""), None, String.from(""), time.unix(0), None) }
+private fn zero_TransactionOutputItem() -> TransactionOutputItem { TransactionOutputItem(String.from(""), None, String.from(""), time.unix(0), None) }
 
 /// A ListTransactionsOutput with its required members, the others unset.
-pub fn new_list_transactions_output() -> ListTransactionsOutput { ListTransactionsOutput(List.new(), None) }
+fn new_list_transactions_output() -> ListTransactionsOutput { ListTransactionsOutput(List.new(), None) }
 
-fn zero_ListTransactionsOutput() -> ListTransactionsOutput { ListTransactionsOutput(List.new(), None) }
+private fn zero_ListTransactionsOutput() -> ListTransactionsOutput { ListTransactionsOutput(List.new(), None) }
 
-fn js_TokenIdentifier(inout w: json.Writer, v: TokenIdentifier) {
+private fn js_TokenIdentifier(inout w: json.Writer, v: TokenIdentifier) {
     w.begin_object()
     w.key(sys.lit("network"))
     w.string(v.network.bytes())
@@ -346,7 +346,7 @@ fn js_TokenIdentifier(inout w: json.Writer, v: TokenIdentifier) {
     w.end_object()
 }
 
-fn jd_TokenIdentifier(d: json.Doc, id: u32) -> TokenIdentifier {
+private fn jd_TokenIdentifier(d: json.Doc, id: u32) -> TokenIdentifier {
     TokenIdentifier(
         match codec.member(d, id, "network") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "contractAddress") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -354,20 +354,20 @@ fn jd_TokenIdentifier(d: json.Doc, id: u32) -> TokenIdentifier {
     )
 }
 
-fn js_OwnerIdentifier(inout w: json.Writer, v: OwnerIdentifier) {
+private fn js_OwnerIdentifier(inout w: json.Writer, v: OwnerIdentifier) {
     w.begin_object()
     w.key(sys.lit("address"))
     w.string(v.address.bytes())
     w.end_object()
 }
 
-fn jd_OwnerIdentifier(d: json.Doc, id: u32) -> OwnerIdentifier {
+private fn jd_OwnerIdentifier(d: json.Doc, id: u32) -> OwnerIdentifier {
     OwnerIdentifier(
         match codec.member(d, id, "address") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_BlockchainInstant(inout w: json.Writer, v: BlockchainInstant) {
+private fn js_BlockchainInstant(inout w: json.Writer, v: BlockchainInstant) {
     w.begin_object()
     match v.time {
         Some(x) => {
@@ -379,13 +379,13 @@ fn js_BlockchainInstant(inout w: json.Writer, v: BlockchainInstant) {
     w.end_object()
 }
 
-fn jd_BlockchainInstant(d: json.Doc, id: u32) -> BlockchainInstant {
+private fn jd_BlockchainInstant(d: json.Doc, id: u32) -> BlockchainInstant {
     BlockchainInstant(
         match codec.member(d, id, "time") { Some(n) => Some(codec.j_ts(d, n)), None => None }
     )
 }
 
-fn js_BatchGetTokenBalanceInputItem(inout w: json.Writer, v: BatchGetTokenBalanceInputItem) {
+private fn js_BatchGetTokenBalanceInputItem(inout w: json.Writer, v: BatchGetTokenBalanceInputItem) {
     w.begin_object()
     w.key(sys.lit("tokenIdentifier"))
     js_TokenIdentifier(inout w, v.token_identifier)
@@ -401,7 +401,7 @@ fn js_BatchGetTokenBalanceInputItem(inout w: json.Writer, v: BatchGetTokenBalanc
     w.end_object()
 }
 
-fn js_CGetTokenBalanceInputList(inout w: json.Writer, v: List[BatchGetTokenBalanceInputItem]) {
+private fn js_CGetTokenBalanceInputList(inout w: json.Writer, v: List[BatchGetTokenBalanceInputItem]) {
     w.begin_array()
     for x in v {
         js_BatchGetTokenBalanceInputItem(inout w, x)
@@ -409,7 +409,7 @@ fn js_CGetTokenBalanceInputList(inout w: json.Writer, v: List[BatchGetTokenBalan
     w.end_array()
 }
 
-fn js_BatchGetTokenBalanceInput(inout w: json.Writer, v: BatchGetTokenBalanceInput) {
+private fn js_BatchGetTokenBalanceInput(inout w: json.Writer, v: BatchGetTokenBalanceInput) {
     w.begin_object()
     match v.get_token_balance_inputs {
         Some(x) => {
@@ -421,7 +421,7 @@ fn js_BatchGetTokenBalanceInput(inout w: json.Writer, v: BatchGetTokenBalanceInp
     w.end_object()
 }
 
-fn jd_BatchGetTokenBalanceOutputItem(d: json.Doc, id: u32) -> BatchGetTokenBalanceOutputItem {
+private fn jd_BatchGetTokenBalanceOutputItem(d: json.Doc, id: u32) -> BatchGetTokenBalanceOutputItem {
     BatchGetTokenBalanceOutputItem(
         match codec.member(d, id, "ownerIdentifier") { Some(n) => Some(jd_OwnerIdentifier(d, n)), None => None },
         match codec.member(d, id, "tokenIdentifier") { Some(n) => Some(jd_TokenIdentifier(d, n)), None => None },
@@ -431,7 +431,7 @@ fn jd_BatchGetTokenBalanceOutputItem(d: json.Doc, id: u32) -> BatchGetTokenBalan
     )
 }
 
-fn jd_CBatchGetTokenBalanceOutputList(d: json.Doc, id: u32) -> List[BatchGetTokenBalanceOutputItem] {
+private fn jd_CBatchGetTokenBalanceOutputList(d: json.Doc, id: u32) -> List[BatchGetTokenBalanceOutputItem] {
     let mut out: List[BatchGetTokenBalanceOutputItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -440,7 +440,7 @@ fn jd_CBatchGetTokenBalanceOutputList(d: json.Doc, id: u32) -> List[BatchGetToke
     out
 }
 
-fn jd_BatchGetTokenBalanceErrorItem(d: json.Doc, id: u32) -> BatchGetTokenBalanceErrorItem {
+private fn jd_BatchGetTokenBalanceErrorItem(d: json.Doc, id: u32) -> BatchGetTokenBalanceErrorItem {
     BatchGetTokenBalanceErrorItem(
         match codec.member(d, id, "tokenIdentifier") { Some(n) => Some(jd_TokenIdentifier(d, n)), None => None },
         match codec.member(d, id, "ownerIdentifier") { Some(n) => Some(jd_OwnerIdentifier(d, n)), None => None },
@@ -451,7 +451,7 @@ fn jd_BatchGetTokenBalanceErrorItem(d: json.Doc, id: u32) -> BatchGetTokenBalanc
     )
 }
 
-fn jd_CBatchGetTokenBalanceErrors(d: json.Doc, id: u32) -> List[BatchGetTokenBalanceErrorItem] {
+private fn jd_CBatchGetTokenBalanceErrors(d: json.Doc, id: u32) -> List[BatchGetTokenBalanceErrorItem] {
     let mut out: List[BatchGetTokenBalanceErrorItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -460,14 +460,14 @@ fn jd_CBatchGetTokenBalanceErrors(d: json.Doc, id: u32) -> List[BatchGetTokenBal
     out
 }
 
-fn jd_BatchGetTokenBalanceOutput(d: json.Doc, id: u32) -> BatchGetTokenBalanceOutput {
+private fn jd_BatchGetTokenBalanceOutput(d: json.Doc, id: u32) -> BatchGetTokenBalanceOutput {
     BatchGetTokenBalanceOutput(
         match codec.member(d, id, "tokenBalances") { Some(n) => jd_CBatchGetTokenBalanceOutputList(d, n), None => List.new() },
         match codec.member(d, id, "errors") { Some(n) => jd_CBatchGetTokenBalanceErrors(d, n), None => List.new() }
     )
 }
 
-fn js_ContractIdentifier(inout w: json.Writer, v: ContractIdentifier) {
+private fn js_ContractIdentifier(inout w: json.Writer, v: ContractIdentifier) {
     w.begin_object()
     w.key(sys.lit("network"))
     w.string(v.network.bytes())
@@ -476,21 +476,21 @@ fn js_ContractIdentifier(inout w: json.Writer, v: ContractIdentifier) {
     w.end_object()
 }
 
-fn jd_ContractIdentifier(d: json.Doc, id: u32) -> ContractIdentifier {
+private fn jd_ContractIdentifier(d: json.Doc, id: u32) -> ContractIdentifier {
     ContractIdentifier(
         match codec.member(d, id, "network") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "contractAddress") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_GetAssetContractInput(inout w: json.Writer, v: GetAssetContractInput) {
+private fn js_GetAssetContractInput(inout w: json.Writer, v: GetAssetContractInput) {
     w.begin_object()
     w.key(sys.lit("contractIdentifier"))
     js_ContractIdentifier(inout w, v.contract_identifier)
     w.end_object()
 }
 
-fn jd_ContractMetadata(d: json.Doc, id: u32) -> ContractMetadata {
+private fn jd_ContractMetadata(d: json.Doc, id: u32) -> ContractMetadata {
     ContractMetadata(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "symbol") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -498,7 +498,7 @@ fn jd_ContractMetadata(d: json.Doc, id: u32) -> ContractMetadata {
     )
 }
 
-fn jd_GetAssetContractOutput(d: json.Doc, id: u32) -> GetAssetContractOutput {
+private fn jd_GetAssetContractOutput(d: json.Doc, id: u32) -> GetAssetContractOutput {
     GetAssetContractOutput(
         match codec.member(d, id, "contractIdentifier") { Some(n) => jd_ContractIdentifier(d, n), None => zero_ContractIdentifier() },
         match codec.member(d, id, "tokenStandard") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -507,7 +507,7 @@ fn jd_GetAssetContractOutput(d: json.Doc, id: u32) -> GetAssetContractOutput {
     )
 }
 
-fn js_GetTokenBalanceInput(inout w: json.Writer, v: GetTokenBalanceInput) {
+private fn js_GetTokenBalanceInput(inout w: json.Writer, v: GetTokenBalanceInput) {
     w.begin_object()
     w.key(sys.lit("tokenIdentifier"))
     js_TokenIdentifier(inout w, v.token_identifier)
@@ -523,7 +523,7 @@ fn js_GetTokenBalanceInput(inout w: json.Writer, v: GetTokenBalanceInput) {
     w.end_object()
 }
 
-fn jd_GetTokenBalanceOutput(d: json.Doc, id: u32) -> GetTokenBalanceOutput {
+private fn jd_GetTokenBalanceOutput(d: json.Doc, id: u32) -> GetTokenBalanceOutput {
     GetTokenBalanceOutput(
         match codec.member(d, id, "ownerIdentifier") { Some(n) => Some(jd_OwnerIdentifier(d, n)), None => None },
         match codec.member(d, id, "tokenIdentifier") { Some(n) => Some(jd_TokenIdentifier(d, n)), None => None },
@@ -533,7 +533,7 @@ fn jd_GetTokenBalanceOutput(d: json.Doc, id: u32) -> GetTokenBalanceOutput {
     )
 }
 
-fn js_GetTransactionInput(inout w: json.Writer, v: GetTransactionInput) {
+private fn js_GetTransactionInput(inout w: json.Writer, v: GetTransactionInput) {
     w.begin_object()
     match v.transaction_hash {
         Some(x) => {
@@ -554,7 +554,7 @@ fn js_GetTransactionInput(inout w: json.Writer, v: GetTransactionInput) {
     w.end_object()
 }
 
-fn jd_Transaction(d: json.Doc, id: u32) -> Transaction {
+private fn jd_Transaction(d: json.Doc, id: u32) -> Transaction {
     Transaction(
         match codec.member(d, id, "network") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "blockHash") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -579,13 +579,13 @@ fn jd_Transaction(d: json.Doc, id: u32) -> Transaction {
     )
 }
 
-fn jd_GetTransactionOutput(d: json.Doc, id: u32) -> GetTransactionOutput {
+private fn jd_GetTransactionOutput(d: json.Doc, id: u32) -> GetTransactionOutput {
     GetTransactionOutput(
         match codec.member(d, id, "transaction") { Some(n) => jd_Transaction(d, n), None => zero_Transaction() }
     )
 }
 
-fn js_ContractFilter(inout w: json.Writer, v: ContractFilter) {
+private fn js_ContractFilter(inout w: json.Writer, v: ContractFilter) {
     w.begin_object()
     w.key(sys.lit("network"))
     w.string(v.network.bytes())
@@ -596,7 +596,7 @@ fn js_ContractFilter(inout w: json.Writer, v: ContractFilter) {
     w.end_object()
 }
 
-fn js_ListAssetContractsInput(inout w: json.Writer, v: ListAssetContractsInput) {
+private fn js_ListAssetContractsInput(inout w: json.Writer, v: ListAssetContractsInput) {
     w.begin_object()
     w.key(sys.lit("contractFilter"))
     js_ContractFilter(inout w, v.contract_filter)
@@ -617,7 +617,7 @@ fn js_ListAssetContractsInput(inout w: json.Writer, v: ListAssetContractsInput) 
     w.end_object()
 }
 
-fn jd_AssetContract(d: json.Doc, id: u32) -> AssetContract {
+private fn jd_AssetContract(d: json.Doc, id: u32) -> AssetContract {
     AssetContract(
         match codec.member(d, id, "contractIdentifier") { Some(n) => jd_ContractIdentifier(d, n), None => zero_ContractIdentifier() },
         match codec.member(d, id, "tokenStandard") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -625,7 +625,7 @@ fn jd_AssetContract(d: json.Doc, id: u32) -> AssetContract {
     )
 }
 
-fn jd_CAssetContractList(d: json.Doc, id: u32) -> List[AssetContract] {
+private fn jd_CAssetContractList(d: json.Doc, id: u32) -> List[AssetContract] {
     let mut out: List[AssetContract] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -634,14 +634,14 @@ fn jd_CAssetContractList(d: json.Doc, id: u32) -> List[AssetContract] {
     out
 }
 
-fn jd_ListAssetContractsOutput(d: json.Doc, id: u32) -> ListAssetContractsOutput {
+private fn jd_ListAssetContractsOutput(d: json.Doc, id: u32) -> ListAssetContractsOutput {
     ListAssetContractsOutput(
         match codec.member(d, id, "contracts") { Some(n) => jd_CAssetContractList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CChainAddresses(inout w: json.Writer, v: List[String]) {
+private fn js_CChainAddresses(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -649,14 +649,14 @@ fn js_CChainAddresses(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_AddressIdentifierFilter(inout w: json.Writer, v: AddressIdentifierFilter) {
+private fn js_AddressIdentifierFilter(inout w: json.Writer, v: AddressIdentifierFilter) {
     w.begin_object()
     w.key(sys.lit("transactionEventToAddress"))
     js_CChainAddresses(inout w, v.transaction_event_to_address)
     w.end_object()
 }
 
-fn js_TimeFilter(inout w: json.Writer, v: TimeFilter) {
+private fn js_TimeFilter(inout w: json.Writer, v: TimeFilter) {
     w.begin_object()
     match v.from {
         Some(x) => {
@@ -675,14 +675,14 @@ fn js_TimeFilter(inout w: json.Writer, v: TimeFilter) {
     w.end_object()
 }
 
-fn js_VoutFilter(inout w: json.Writer, v: VoutFilter) {
+private fn js_VoutFilter(inout w: json.Writer, v: VoutFilter) {
     w.begin_object()
     w.key(sys.lit("voutSpent"))
     w.bool(v.vout_spent)
     w.end_object()
 }
 
-fn js_CConfirmationStatusIncludeList(inout w: json.Writer, v: List[String]) {
+private fn js_CConfirmationStatusIncludeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -690,14 +690,14 @@ fn js_CConfirmationStatusIncludeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ConfirmationStatusFilter(inout w: json.Writer, v: ConfirmationStatusFilter) {
+private fn js_ConfirmationStatusFilter(inout w: json.Writer, v: ConfirmationStatusFilter) {
     w.begin_object()
     w.key(sys.lit("include"))
     js_CConfirmationStatusIncludeList(inout w, v.include)
     w.end_object()
 }
 
-fn js_ListFilteredTransactionEventsSort(inout w: json.Writer, v: ListFilteredTransactionEventsSort) {
+private fn js_ListFilteredTransactionEventsSort(inout w: json.Writer, v: ListFilteredTransactionEventsSort) {
     w.begin_object()
     match v.sort_by {
         Some(x) => {
@@ -716,7 +716,7 @@ fn js_ListFilteredTransactionEventsSort(inout w: json.Writer, v: ListFilteredTra
     w.end_object()
 }
 
-fn js_ListFilteredTransactionEventsInput(inout w: json.Writer, v: ListFilteredTransactionEventsInput) {
+private fn js_ListFilteredTransactionEventsInput(inout w: json.Writer, v: ListFilteredTransactionEventsInput) {
     w.begin_object()
     w.key(sys.lit("network"))
     w.string(v.network.bytes())
@@ -767,7 +767,7 @@ fn js_ListFilteredTransactionEventsInput(inout w: json.Writer, v: ListFilteredTr
     w.end_object()
 }
 
-fn jd_TransactionEvent(d: json.Doc, id: u32) -> TransactionEvent {
+private fn jd_TransactionEvent(d: json.Doc, id: u32) -> TransactionEvent {
     TransactionEvent(
         match codec.member(d, id, "network") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "transactionHash") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -788,7 +788,7 @@ fn jd_TransactionEvent(d: json.Doc, id: u32) -> TransactionEvent {
     )
 }
 
-fn jd_CTransactionEventList(d: json.Doc, id: u32) -> List[TransactionEvent] {
+private fn jd_CTransactionEventList(d: json.Doc, id: u32) -> List[TransactionEvent] {
     let mut out: List[TransactionEvent] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -797,21 +797,21 @@ fn jd_CTransactionEventList(d: json.Doc, id: u32) -> List[TransactionEvent] {
     out
 }
 
-fn jd_ListFilteredTransactionEventsOutput(d: json.Doc, id: u32) -> ListFilteredTransactionEventsOutput {
+private fn jd_ListFilteredTransactionEventsOutput(d: json.Doc, id: u32) -> ListFilteredTransactionEventsOutput {
     ListFilteredTransactionEventsOutput(
         match codec.member(d, id, "events") { Some(n) => jd_CTransactionEventList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_OwnerFilter(inout w: json.Writer, v: OwnerFilter) {
+private fn js_OwnerFilter(inout w: json.Writer, v: OwnerFilter) {
     w.begin_object()
     w.key(sys.lit("address"))
     w.string(v.address.bytes())
     w.end_object()
 }
 
-fn js_TokenFilter(inout w: json.Writer, v: TokenFilter) {
+private fn js_TokenFilter(inout w: json.Writer, v: TokenFilter) {
     w.begin_object()
     w.key(sys.lit("network"))
     w.string(v.network.bytes())
@@ -832,7 +832,7 @@ fn js_TokenFilter(inout w: json.Writer, v: TokenFilter) {
     w.end_object()
 }
 
-fn js_ListTokenBalancesInput(inout w: json.Writer, v: ListTokenBalancesInput) {
+private fn js_ListTokenBalancesInput(inout w: json.Writer, v: ListTokenBalancesInput) {
     w.begin_object()
     match v.owner_filter {
         Some(x) => {
@@ -860,7 +860,7 @@ fn js_ListTokenBalancesInput(inout w: json.Writer, v: ListTokenBalancesInput) {
     w.end_object()
 }
 
-fn jd_TokenBalance(d: json.Doc, id: u32) -> TokenBalance {
+private fn jd_TokenBalance(d: json.Doc, id: u32) -> TokenBalance {
     TokenBalance(
         match codec.member(d, id, "ownerIdentifier") { Some(n) => Some(jd_OwnerIdentifier(d, n)), None => None },
         match codec.member(d, id, "tokenIdentifier") { Some(n) => Some(jd_TokenIdentifier(d, n)), None => None },
@@ -870,7 +870,7 @@ fn jd_TokenBalance(d: json.Doc, id: u32) -> TokenBalance {
     )
 }
 
-fn jd_CTokenBalanceList(d: json.Doc, id: u32) -> List[TokenBalance] {
+private fn jd_CTokenBalanceList(d: json.Doc, id: u32) -> List[TokenBalance] {
     let mut out: List[TokenBalance] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -879,14 +879,14 @@ fn jd_CTokenBalanceList(d: json.Doc, id: u32) -> List[TokenBalance] {
     out
 }
 
-fn jd_ListTokenBalancesOutput(d: json.Doc, id: u32) -> ListTokenBalancesOutput {
+private fn jd_ListTokenBalancesOutput(d: json.Doc, id: u32) -> ListTokenBalancesOutput {
     ListTokenBalancesOutput(
         match codec.member(d, id, "tokenBalances") { Some(n) => jd_CTokenBalanceList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTransactionEventsInput(inout w: json.Writer, v: ListTransactionEventsInput) {
+private fn js_ListTransactionEventsInput(inout w: json.Writer, v: ListTransactionEventsInput) {
     w.begin_object()
     match v.transaction_hash {
         Some(x) => {
@@ -921,14 +921,14 @@ fn js_ListTransactionEventsInput(inout w: json.Writer, v: ListTransactionEventsI
     w.end_object()
 }
 
-fn jd_ListTransactionEventsOutput(d: json.Doc, id: u32) -> ListTransactionEventsOutput {
+private fn jd_ListTransactionEventsOutput(d: json.Doc, id: u32) -> ListTransactionEventsOutput {
     ListTransactionEventsOutput(
         match codec.member(d, id, "events") { Some(n) => jd_CTransactionEventList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTransactionsSort(inout w: json.Writer, v: ListTransactionsSort) {
+private fn js_ListTransactionsSort(inout w: json.Writer, v: ListTransactionsSort) {
     w.begin_object()
     match v.sort_by {
         Some(x) => {
@@ -947,7 +947,7 @@ fn js_ListTransactionsSort(inout w: json.Writer, v: ListTransactionsSort) {
     w.end_object()
 }
 
-fn js_ListTransactionsInput(inout w: json.Writer, v: ListTransactionsInput) {
+private fn js_ListTransactionsInput(inout w: json.Writer, v: ListTransactionsInput) {
     w.begin_object()
     w.key(sys.lit("address"))
     w.string(v.address.bytes())
@@ -998,7 +998,7 @@ fn js_ListTransactionsInput(inout w: json.Writer, v: ListTransactionsInput) {
     w.end_object()
 }
 
-fn jd_TransactionOutputItem(d: json.Doc, id: u32) -> TransactionOutputItem {
+private fn jd_TransactionOutputItem(d: json.Doc, id: u32) -> TransactionOutputItem {
     TransactionOutputItem(
         match codec.member(d, id, "transactionHash") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "transactionId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1008,7 +1008,7 @@ fn jd_TransactionOutputItem(d: json.Doc, id: u32) -> TransactionOutputItem {
     )
 }
 
-fn jd_CTransactionOutputList(d: json.Doc, id: u32) -> List[TransactionOutputItem] {
+private fn jd_CTransactionOutputList(d: json.Doc, id: u32) -> List[TransactionOutputItem] {
     let mut out: List[TransactionOutputItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1017,7 +1017,7 @@ fn jd_CTransactionOutputList(d: json.Doc, id: u32) -> List[TransactionOutputItem
     out
 }
 
-fn jd_ListTransactionsOutput(d: json.Doc, id: u32) -> ListTransactionsOutput {
+private fn jd_ListTransactionsOutput(d: json.Doc, id: u32) -> ListTransactionsOutput {
     ListTransactionsOutput(
         match codec.member(d, id, "transactions") { Some(n) => jd_CTransactionOutputList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
@@ -1025,7 +1025,7 @@ fn jd_ListTransactionsOutput(d: json.Doc, id: u32) -> ListTransactionsOutput {
 }
 
 /// Gets the token balance for a batch of tokens by using the BatchGetTokenBalance action for every token in the request.
-pub fn batch_get_token_balance(c: Client, input: BatchGetTokenBalanceInput) -> Result[BatchGetTokenBalanceOutput, client.Error] uses net, io, clock, threads, fs {
+fn batch_get_token_balance(c: Client, input: BatchGetTokenBalanceInput) -> Result[BatchGetTokenBalanceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BatchGetTokenBalance")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1045,7 +1045,7 @@ pub fn batch_get_token_balance(c: Client, input: BatchGetTokenBalanceInput) -> R
 }
 
 /// Gets the information about a specific contract deployed on the blockchain.
-pub fn get_asset_contract(c: Client, input: GetAssetContractInput) -> Result[GetAssetContractOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_asset_contract(c: Client, input: GetAssetContractInput) -> Result[GetAssetContractOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetAssetContract")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1065,7 +1065,7 @@ pub fn get_asset_contract(c: Client, input: GetAssetContractInput) -> Result[Get
 }
 
 /// Gets the balance of a specific token, including native tokens, for a given address (wallet or contract) on the blockchain.
-pub fn get_token_balance(c: Client, input: GetTokenBalanceInput) -> Result[GetTokenBalanceOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_token_balance(c: Client, input: GetTokenBalanceInput) -> Result[GetTokenBalanceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetTokenBalance")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1085,7 +1085,7 @@ pub fn get_token_balance(c: Client, input: GetTokenBalanceInput) -> Result[GetTo
 }
 
 /// Gets the details of a transaction.
-pub fn get_transaction(c: Client, input: GetTransactionInput) -> Result[GetTransactionOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_transaction(c: Client, input: GetTransactionInput) -> Result[GetTransactionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetTransaction")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1105,7 +1105,7 @@ pub fn get_transaction(c: Client, input: GetTransactionInput) -> Result[GetTrans
 }
 
 /// Lists all the contracts for a given contract type deployed by an address (either a contract address or a wallet address).
-pub fn list_asset_contracts(c: Client, input: ListAssetContractsInput) -> Result[ListAssetContractsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_asset_contracts(c: Client, input: ListAssetContractsInput) -> Result[ListAssetContractsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListAssetContracts")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1125,7 +1125,7 @@ pub fn list_asset_contracts(c: Client, input: ListAssetContractsInput) -> Result
 }
 
 /// Every page of `list_asset_contracts`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_asset_contracts_pages(c: Client, input: ListAssetContractsInput, max_pages: usize) -> Result[List[ListAssetContractsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_asset_contracts_pages(c: Client, input: ListAssetContractsInput, max_pages: usize) -> Result[List[ListAssetContractsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListAssetContractsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1148,7 +1148,7 @@ pub fn list_asset_contracts_pages(c: Client, input: ListAssetContractsInput, max
 }
 
 /// Lists all the transaction events for an address on the blockchain.
-pub fn list_filtered_transaction_events(c: Client, input: ListFilteredTransactionEventsInput) -> Result[ListFilteredTransactionEventsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_filtered_transaction_events(c: Client, input: ListFilteredTransactionEventsInput) -> Result[ListFilteredTransactionEventsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListFilteredTransactionEvents")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1168,7 +1168,7 @@ pub fn list_filtered_transaction_events(c: Client, input: ListFilteredTransactio
 }
 
 /// Every page of `list_filtered_transaction_events`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_filtered_transaction_events_pages(c: Client, input: ListFilteredTransactionEventsInput, max_pages: usize) -> Result[List[ListFilteredTransactionEventsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_filtered_transaction_events_pages(c: Client, input: ListFilteredTransactionEventsInput, max_pages: usize) -> Result[List[ListFilteredTransactionEventsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListFilteredTransactionEventsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1191,7 +1191,7 @@ pub fn list_filtered_transaction_events_pages(c: Client, input: ListFilteredTran
 }
 
 /// This action returns the following for a given blockchain network: Lists all token balances owned by an address (either a contract address or a wallet address).
-pub fn list_token_balances(c: Client, input: ListTokenBalancesInput) -> Result[ListTokenBalancesOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_token_balances(c: Client, input: ListTokenBalancesInput) -> Result[ListTokenBalancesOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTokenBalances")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1211,7 +1211,7 @@ pub fn list_token_balances(c: Client, input: ListTokenBalancesInput) -> Result[L
 }
 
 /// Every page of `list_token_balances`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_token_balances_pages(c: Client, input: ListTokenBalancesInput, max_pages: usize) -> Result[List[ListTokenBalancesOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_token_balances_pages(c: Client, input: ListTokenBalancesInput, max_pages: usize) -> Result[List[ListTokenBalancesOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTokenBalancesOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1234,7 +1234,7 @@ pub fn list_token_balances_pages(c: Client, input: ListTokenBalancesInput, max_p
 }
 
 /// Lists all the transaction events for a transaction This action will return transaction details for all transactions that are confirmed on the blockchain, even if they have not reached finality.
-pub fn list_transaction_events(c: Client, input: ListTransactionEventsInput) -> Result[ListTransactionEventsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_transaction_events(c: Client, input: ListTransactionEventsInput) -> Result[ListTransactionEventsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTransactionEvents")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1254,7 +1254,7 @@ pub fn list_transaction_events(c: Client, input: ListTransactionEventsInput) -> 
 }
 
 /// Every page of `list_transaction_events`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_transaction_events_pages(c: Client, input: ListTransactionEventsInput, max_pages: usize) -> Result[List[ListTransactionEventsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_transaction_events_pages(c: Client, input: ListTransactionEventsInput, max_pages: usize) -> Result[List[ListTransactionEventsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTransactionEventsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1277,7 +1277,7 @@ pub fn list_transaction_events_pages(c: Client, input: ListTransactionEventsInpu
 }
 
 /// Lists all the transaction events for a transaction.
-pub fn list_transactions(c: Client, input: ListTransactionsInput) -> Result[ListTransactionsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_transactions(c: Client, input: ListTransactionsInput) -> Result[ListTransactionsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTransactions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -1297,7 +1297,7 @@ pub fn list_transactions(c: Client, input: ListTransactionsInput) -> Result[List
 }
 
 /// Every page of `list_transactions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_transactions_pages(c: Client, input: ListTransactionsInput, max_pages: usize) -> Result[List[ListTransactionsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_transactions_pages(c: Client, input: ListTransactionsInput, max_pages: usize) -> Result[List[ListTransactionsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTransactionsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1319,4 +1319,4 @@ pub fn list_transactions_pages(c: Client, input: ListTransactionsInput, max_page
     Ok(pages)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://managedblockchain-query-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://managedblockchain-query-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://managedblockchain-query.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://managedblockchain-query.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://managedblockchain-query-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://managedblockchain-query-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://managedblockchain-query.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://managedblockchain-query.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

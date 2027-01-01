@@ -15,684 +15,684 @@ import aws.client as runtime
 import aws.partitions
 
 /// A b2bi client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("b2bi"), String.from("b2bi"), client.AwsJson1_0, String.from("2022-06-23"), rules, String.from("B2BI"), false)))
 }
 
 /// A structure that contains the X12 transaction set and version.
-pub type X12Details = { transaction_set: Option[String], version: Option[String] }
+type X12Details = { transaction_set: Option[String], version: Option[String] }
 
 /// Specifies the details for the EDI standard that is being used for the transformer.
-pub type EdiType = | EdiType_x12Details(v: X12Details) | EdiType_Unknown(name: String)
+type EdiType = | EdiType_x12Details(v: X12Details) | EdiType_Unknown(name: String)
 
 /// Specifies the details for the Amazon S3 file location that is being used with Amazon Web Services B2B Data Interchange.
-pub type S3Location = { bucket_name: Option[String], key: Option[String] }
+type S3Location = { bucket_name: Option[String], key: Option[String] }
 
 /// Specifies the details for the EDI (electronic data interchange) transformation.
-pub type EdiConfiguration = { capability_direction: Option[String], type_: EdiType, input_location: S3Location, output_location: S3Location, transformer_id: String }
+type EdiConfiguration = { capability_direction: Option[String], type_: EdiType, input_location: S3Location, output_location: S3Location, transformer_id: String }
 
 /// A capability object.
-pub type CapabilityConfiguration = | CapabilityConfiguration_edi(v: EdiConfiguration) | CapabilityConfiguration_Unknown(name: String)
+type CapabilityConfiguration = | CapabilityConfiguration_edi(v: EdiConfiguration) | CapabilityConfiguration_Unknown(name: String)
 
 /// Creates a key-value pair for a specific resource.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
-pub type CreateCapabilityRequest = { name: String, type_: String, configuration: CapabilityConfiguration, instructions_documents: Option[List[S3Location]], client_token: Option[String], tags: Option[List[Tag]] }
+type CreateCapabilityRequest = { name: String, type_: String, configuration: CapabilityConfiguration, instructions_documents: Option[List[S3Location]], client_token: Option[String], tags: Option[List[Tag]] }
 
-pub type CreateCapabilityResponse = { capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, instructions_documents: Option[List[S3Location]], created_at: time.Timestamp }
+type CreateCapabilityResponse = { capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, instructions_documents: Option[List[S3Location]], created_at: time.Timestamp }
 
 /// In X12, the Interchange Control Header is the first segment of an EDI document and is part of the Interchange Envelope.
-pub type X12InterchangeControlHeaders = { sender_id_qualifier: Option[String], sender_id: Option[String], receiver_id_qualifier: Option[String], receiver_id: Option[String], repetition_separator: Option[String], acknowledgment_requested_code: Option[String], usage_indicator_code: Option[String] }
+type X12InterchangeControlHeaders = { sender_id_qualifier: Option[String], sender_id: Option[String], receiver_id_qualifier: Option[String], receiver_id: Option[String], repetition_separator: Option[String], acknowledgment_requested_code: Option[String], usage_indicator_code: Option[String] }
 
 /// Part of the X12 message structure.
-pub type X12FunctionalGroupHeaders = { application_sender_code: Option[String], application_receiver_code: Option[String], responsible_agency_code: Option[String] }
+type X12FunctionalGroupHeaders = { application_sender_code: Option[String], application_receiver_code: Option[String], responsible_agency_code: Option[String] }
 
 /// In X12 EDI messages, delimiters are used to mark the end of segments or elements, and are defined in the interchange control header.
-pub type X12Delimiters = { component_separator: Option[String], data_element_separator: Option[String], segment_terminator: Option[String] }
+type X12Delimiters = { component_separator: Option[String], data_element_separator: Option[String], segment_terminator: Option[String] }
 
 /// Contains configuration for X12 control numbers used in X12 EDI generation.
-pub type X12ControlNumbers = { starting_interchange_control_number: Option[i32], starting_functional_group_control_number: Option[i32], starting_transaction_set_control_number: Option[i32] }
+type X12ControlNumbers = { starting_interchange_control_number: Option[i32], starting_functional_group_control_number: Option[i32], starting_transaction_set_control_number: Option[i32] }
 
 /// A structure containing the details for an outbound EDI object.
-pub type X12OutboundEdiHeaders = { interchange_control_headers: Option[X12InterchangeControlHeaders], functional_group_headers: Option[X12FunctionalGroupHeaders], delimiters: Option[X12Delimiters], validate_edi: Option[bool], control_numbers: Option[X12ControlNumbers], gs05_time_format: Option[String] }
+type X12OutboundEdiHeaders = { interchange_control_headers: Option[X12InterchangeControlHeaders], functional_group_headers: Option[X12FunctionalGroupHeaders], delimiters: Option[X12Delimiters], validate_edi: Option[bool], control_numbers: Option[X12ControlNumbers], gs05_time_format: Option[String] }
 
 /// Contains options for wrapping (line folding) in X12 EDI files.
-pub type WrapOptions = { wrap_by: String, line_terminator: Option[String], line_length: Option[i32] }
+type WrapOptions = { wrap_by: String, line_terminator: Option[String], line_length: Option[i32] }
 
 /// A wrapper structure for an X12 definition object.
-pub type X12Envelope = { common: Option[X12OutboundEdiHeaders], wrap_options: Option[WrapOptions] }
+type X12Envelope = { common: Option[X12OutboundEdiHeaders], wrap_options: Option[WrapOptions] }
 
 /// A container for outbound EDI options.
-pub type OutboundEdiOptions = | OutboundEdiOptions_x12(v: X12Envelope) | OutboundEdiOptions_Unknown(name: String)
+type OutboundEdiOptions = | OutboundEdiOptions_x12(v: X12Envelope) | OutboundEdiOptions_Unknown(name: String)
 
 /// Contains options for configuring X12 acknowledgments.
-pub type X12AcknowledgmentOptions = { functional_acknowledgment: String, technical_acknowledgment: String }
+type X12AcknowledgmentOptions = { functional_acknowledgment: String, technical_acknowledgment: String }
 
 /// Contains options specific to processing inbound X12 EDI files.
-pub type X12InboundEdiOptions = { acknowledgment_options: Option[X12AcknowledgmentOptions] }
+type X12InboundEdiOptions = { acknowledgment_options: Option[X12AcknowledgmentOptions] }
 
 /// Contains options for processing inbound EDI files.
-pub type InboundEdiOptions = { x12: Option[X12InboundEdiOptions] }
+type InboundEdiOptions = { x12: Option[X12InboundEdiOptions] }
 
 /// Contains the details for an Outbound EDI capability.
-pub type CapabilityOptions = { outbound_edi: Option[OutboundEdiOptions], inbound_edi: Option[InboundEdiOptions] }
+type CapabilityOptions = { outbound_edi: Option[OutboundEdiOptions], inbound_edi: Option[InboundEdiOptions] }
 
-pub type CreatePartnershipRequest = { profile_id: String, name: String, email: String, phone: Option[String], capabilities: List[String], capability_options: Option[CapabilityOptions], client_token: Option[String], tags: Option[List[Tag]] }
+type CreatePartnershipRequest = { profile_id: String, name: String, email: String, phone: Option[String], capabilities: List[String], capability_options: Option[CapabilityOptions], client_token: Option[String], tags: Option[List[Tag]] }
 
-pub type CreatePartnershipResponse = { profile_id: String, partnership_id: String, partnership_arn: String, name: Option[String], email: Option[String], phone: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions], trading_partner_id: Option[String], created_at: time.Timestamp }
+type CreatePartnershipResponse = { profile_id: String, partnership_id: String, partnership_arn: String, name: Option[String], email: Option[String], phone: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions], trading_partner_id: Option[String], created_at: time.Timestamp }
 
-pub type CreateProfileRequest = { name: String, email: Option[String], phone: String, business_name: String, logging: String, client_token: Option[String], tags: Option[List[Tag]] }
+type CreateProfileRequest = { name: String, email: Option[String], phone: String, business_name: String, logging: String, client_token: Option[String], tags: Option[List[Tag]] }
 
-pub type CreateProfileResponse = { profile_id: String, profile_arn: String, name: String, business_name: String, phone: String, email: Option[String], logging: Option[String], log_group_name: Option[String], created_at: time.Timestamp }
+type CreateProfileResponse = { profile_id: String, profile_arn: String, name: String, business_name: String, phone: String, email: Option[String], logging: Option[String], log_group_name: Option[String], created_at: time.Timestamp }
 
 /// A data structure that contains the information to use when generating a mapping template.
-pub type TemplateDetails = | TemplateDetails_x12(v: X12Details) | TemplateDetails_Unknown(name: String)
+type TemplateDetails = | TemplateDetails_x12(v: X12Details) | TemplateDetails_Unknown(name: String)
 
-pub type CreateStarterMappingTemplateRequest = { output_sample_location: Option[S3Location], mapping_type: String, template_details: TemplateDetails }
+type CreateStarterMappingTemplateRequest = { output_sample_location: Option[S3Location], mapping_type: String, template_details: TemplateDetails }
 
-pub type CreateStarterMappingTemplateResponse = { mapping_template: String }
+type CreateStarterMappingTemplateResponse = { mapping_template: String }
 
 /// A structure that contains the X12 transaction set and version.
-pub type FormatOptions = | FormatOptions_x12(v: X12Details) | FormatOptions_Unknown(name: String)
+type FormatOptions = | FormatOptions_x12(v: X12Details) | FormatOptions_Unknown(name: String)
 
 /// Contains options for splitting X12 EDI files into smaller units.
-pub type X12SplitOptions = { split_by: String }
+type X12SplitOptions = { split_by: String }
 
 /// Defines a validation rule that modifies the allowed code values for a specific X12 element.
-pub type X12CodeListValidationRule = { element_id: String, codes_to_add: Option[List[String]], codes_to_remove: Option[List[String]] }
+type X12CodeListValidationRule = { element_id: String, codes_to_add: Option[List[String]], codes_to_remove: Option[List[String]] }
 
 /// Defines a validation rule that specifies custom length constraints for a specific X12 element.
-pub type X12ElementLengthValidationRule = { element_id: String, max_length: i32, min_length: i32 }
+type X12ElementLengthValidationRule = { element_id: String, max_length: i32, min_length: i32 }
 
 /// Defines a validation rule that modifies the requirement status of a specific X12 element within a segment.
-pub type X12ElementRequirementValidationRule = { element_position: String, requirement: String }
+type X12ElementRequirementValidationRule = { element_position: String, requirement: String }
 
 /// Represents a single validation rule that can be applied during X12 EDI processing.
-pub type X12ValidationRule = | X12ValidationRule_codeListValidationRule(v: X12CodeListValidationRule) | X12ValidationRule_elementLengthValidationRule(v: X12ElementLengthValidationRule) | X12ValidationRule_elementRequirementValidationRule(v: X12ElementRequirementValidationRule) | X12ValidationRule_Unknown(name: String)
+type X12ValidationRule = | X12ValidationRule_codeListValidationRule(v: X12CodeListValidationRule) | X12ValidationRule_elementLengthValidationRule(v: X12ElementLengthValidationRule) | X12ValidationRule_elementRequirementValidationRule(v: X12ElementRequirementValidationRule) | X12ValidationRule_Unknown(name: String)
 
 /// Contains configuration options for X12 EDI validation.
-pub type X12ValidationOptions = { validation_rules: Option[List[X12ValidationRule]] }
+type X12ValidationOptions = { validation_rules: Option[List[X12ValidationRule]] }
 
 /// Contains advanced options specific to X12 EDI processing, such as splitting large X12 files into smaller units.
-pub type X12AdvancedOptions = { split_options: Option[X12SplitOptions], validation_options: Option[X12ValidationOptions] }
+type X12AdvancedOptions = { split_options: Option[X12SplitOptions], validation_options: Option[X12ValidationOptions] }
 
 /// A structure that contains advanced options for EDI processing.
-pub type AdvancedOptions = { x12: Option[X12AdvancedOptions] }
+type AdvancedOptions = { x12: Option[X12AdvancedOptions] }
 
 /// Contains the input formatting options for an inbound transformer (takes an X12-formatted EDI document as input and converts it to JSON or XML.
-pub type InputConversion = { from_format: String, format_options: Option[FormatOptions], advanced_options: Option[AdvancedOptions] }
+type InputConversion = { from_format: String, format_options: Option[FormatOptions], advanced_options: Option[AdvancedOptions] }
 
 /// Specifies the mapping template for the transformer.
-pub type Mapping = { template_language: String, template: Option[String] }
+type Mapping = { template_language: String, template: Option[String] }
 
 /// Contains the formatting options for an outbound transformer (takes JSON or XML as input and converts it to an EDI document (currently only X12 format is supported).
-pub type OutputConversion = { to_format: String, format_options: Option[FormatOptions], advanced_options: Option[AdvancedOptions] }
+type OutputConversion = { to_format: String, format_options: Option[FormatOptions], advanced_options: Option[AdvancedOptions] }
 
 /// An array of the Amazon S3 keys used to identify the location for your sample documents.
-pub type SampleDocumentKeys = { input: Option[String], output: Option[String] }
+type SampleDocumentKeys = { input: Option[String], output: Option[String] }
 
 /// Describes a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.
-pub type SampleDocuments = { bucket_name: String, keys: List[SampleDocumentKeys] }
+type SampleDocuments = { bucket_name: String, keys: List[SampleDocumentKeys] }
 
-pub type CreateTransformerRequest = { name: String, client_token: Option[String], tags: Option[List[Tag]], file_format: Option[String], mapping_template: Option[String], edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
+type CreateTransformerRequest = { name: String, client_token: Option[String], tags: Option[List[Tag]], file_format: Option[String], mapping_template: Option[String], edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
 
-pub type CreateTransformerResponse = { transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp, file_format: String, mapping_template: String, edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
+type CreateTransformerResponse = { transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp, file_format: String, mapping_template: String, edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
 
-pub type DeleteCapabilityRequest = { capability_id: String }
+type DeleteCapabilityRequest = { capability_id: String }
 
-pub type DeletePartnershipRequest = { partnership_id: String }
+type DeletePartnershipRequest = { partnership_id: String }
 
-pub type DeleteProfileRequest = { profile_id: String }
+type DeleteProfileRequest = { profile_id: String }
 
-pub type DeleteTransformerRequest = { transformer_id: String }
+type DeleteTransformerRequest = { transformer_id: String }
 
-pub type GenerateMappingRequest = { input_file_content: String, output_file_content: String, mapping_type: String }
+type GenerateMappingRequest = { input_file_content: String, output_file_content: String, mapping_type: String }
 
-pub type GenerateMappingResponse = { mapping_template: String, mapping_accuracy: Option[f64] }
+type GenerateMappingResponse = { mapping_template: String, mapping_accuracy: Option[f64] }
 
-pub type GetCapabilityRequest = { capability_id: String }
+type GetCapabilityRequest = { capability_id: String }
 
-pub type GetCapabilityResponse = { capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, instructions_documents: Option[List[S3Location]], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type GetCapabilityResponse = { capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, instructions_documents: Option[List[S3Location]], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type GetPartnershipRequest = { partnership_id: String }
+type GetPartnershipRequest = { partnership_id: String }
 
-pub type GetPartnershipResponse = { profile_id: String, partnership_id: String, partnership_arn: String, name: Option[String], email: Option[String], phone: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions], trading_partner_id: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type GetPartnershipResponse = { profile_id: String, partnership_id: String, partnership_arn: String, name: Option[String], email: Option[String], phone: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions], trading_partner_id: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type GetProfileRequest = { profile_id: String }
+type GetProfileRequest = { profile_id: String }
 
-pub type GetProfileResponse = { profile_id: String, profile_arn: String, name: String, email: Option[String], phone: String, business_name: String, logging: Option[String], log_group_name: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type GetProfileResponse = { profile_id: String, profile_arn: String, name: String, email: Option[String], phone: String, business_name: String, logging: Option[String], log_group_name: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type GetTransformerRequest = { transformer_id: String }
+type GetTransformerRequest = { transformer_id: String }
 
-pub type GetTransformerResponse = { transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp, modified_at: Option[time.Timestamp], file_format: String, mapping_template: String, edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
+type GetTransformerResponse = { transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp, modified_at: Option[time.Timestamp], file_format: String, mapping_template: String, edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
 
-pub type GetTransformerJobRequest = { transformer_job_id: String, transformer_id: String }
+type GetTransformerJobRequest = { transformer_job_id: String, transformer_id: String }
 
-pub type GetTransformerJobResponse = { status: String, output_files: Option[List[S3Location]], message: Option[String] }
+type GetTransformerJobResponse = { status: String, output_files: Option[List[S3Location]], message: Option[String] }
 
-pub type ListCapabilitiesRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListCapabilitiesRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Returns the capability summary details.
-pub type CapabilitySummary = { capability_id: String, name: String, type_: String, created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type CapabilitySummary = { capability_id: String, name: String, type_: String, created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type ListCapabilitiesResponse = { capabilities: List[CapabilitySummary], next_token: Option[String] }
+type ListCapabilitiesResponse = { capabilities: List[CapabilitySummary], next_token: Option[String] }
 
-pub type ListPartnershipsRequest = { profile_id: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListPartnershipsRequest = { profile_id: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// A structure that contains the details for a partnership.
-pub type PartnershipSummary = { profile_id: String, partnership_id: String, name: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions], trading_partner_id: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type PartnershipSummary = { profile_id: String, partnership_id: String, name: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions], trading_partner_id: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type ListPartnershipsResponse = { partnerships: List[PartnershipSummary], next_token: Option[String] }
+type ListPartnershipsResponse = { partnerships: List[PartnershipSummary], next_token: Option[String] }
 
-pub type ListProfilesRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListProfilesRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Contains the details for a profile.
-pub type ProfileSummary = { profile_id: String, name: String, business_name: String, logging: Option[String], log_group_name: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type ProfileSummary = { profile_id: String, name: String, business_name: String, logging: Option[String], log_group_name: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type ListProfilesResponse = { profiles: List[ProfileSummary], next_token: Option[String] }
+type ListProfilesResponse = { profiles: List[ProfileSummary], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
+type ListTagsForResourceResponse = { tags: Option[List[Tag]] }
 
-pub type ListTransformersRequest = { next_token: Option[String], max_results: Option[i32] }
+type ListTransformersRequest = { next_token: Option[String], max_results: Option[i32] }
 
 /// Contains the details for a transformer object.
-pub type TransformerSummary = { transformer_id: String, name: String, status: String, created_at: time.Timestamp, modified_at: Option[time.Timestamp], file_format: String, mapping_template: String, edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
+type TransformerSummary = { transformer_id: String, name: String, status: String, created_at: time.Timestamp, modified_at: Option[time.Timestamp], file_format: String, mapping_template: String, edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
 
-pub type ListTransformersResponse = { transformers: List[TransformerSummary], next_token: Option[String] }
+type ListTransformersResponse = { transformers: List[TransformerSummary], next_token: Option[String] }
 
-pub type StartTransformerJobRequest = { input_file: S3Location, output_location: S3Location, transformer_id: String, client_token: Option[String] }
+type StartTransformerJobRequest = { input_file: S3Location, output_location: S3Location, transformer_id: String, client_token: Option[String] }
 
-pub type StartTransformerJobResponse = { transformer_job_id: String }
+type StartTransformerJobResponse = { transformer_job_id: String }
 
-pub type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
+type TagResourceRequest = { resource_arn: String, tags: List[Tag] }
 
 /// The input file to use for an outbound transformation.
-pub type InputFileSource = | InputFileSource_fileContent(v: String) | InputFileSource_Unknown(name: String)
+type InputFileSource = | InputFileSource_fileContent(v: String) | InputFileSource_Unknown(name: String)
 
 /// Describes the input for an outbound transformation.
-pub type ConversionSource = { file_format: String, input_file: InputFileSource }
+type ConversionSource = { file_format: String, input_file: InputFileSource }
 
 /// Contains a structure describing the X12 details for the conversion target.
-pub type ConversionTargetFormatDetails = | ConversionTargetFormatDetails_x12(v: X12Details) | ConversionTargetFormatDetails_Unknown(name: String)
+type ConversionTargetFormatDetails = | ConversionTargetFormatDetails_x12(v: X12Details) | ConversionTargetFormatDetails_Unknown(name: String)
 
 /// Container for the location of a sample file used for outbound transformations.
-pub type OutputSampleFileSource = | OutputSampleFileSource_fileLocation(v: S3Location) | OutputSampleFileSource_Unknown(name: String)
+type OutputSampleFileSource = | OutputSampleFileSource_fileLocation(v: S3Location) | OutputSampleFileSource_Unknown(name: String)
 
 /// Provide a sample of what the output of the transformation should look like.
-pub type ConversionTarget = { file_format: String, format_details: Option[ConversionTargetFormatDetails], output_sample_file: Option[OutputSampleFileSource], advanced_options: Option[AdvancedOptions] }
+type ConversionTarget = { file_format: String, format_details: Option[ConversionTargetFormatDetails], output_sample_file: Option[OutputSampleFileSource], advanced_options: Option[AdvancedOptions] }
 
-pub type TestConversionRequest = { source: ConversionSource, target: ConversionTarget }
+type TestConversionRequest = { source: ConversionSource, target: ConversionTarget }
 
-pub type TestConversionResponse = { converted_file_content: String, validation_messages: Option[List[String]] }
+type TestConversionResponse = { converted_file_content: String, validation_messages: Option[List[String]] }
 
-pub type TestMappingRequest = { input_file_content: String, mapping_template: String, file_format: String }
+type TestMappingRequest = { input_file_content: String, mapping_template: String, file_format: String }
 
-pub type TestMappingResponse = { mapped_file_content: String }
+type TestMappingResponse = { mapped_file_content: String }
 
-pub type TestParsingRequest = { input_file: S3Location, file_format: String, edi_type: EdiType, advanced_options: Option[AdvancedOptions] }
+type TestParsingRequest = { input_file: S3Location, file_format: String, edi_type: EdiType, advanced_options: Option[AdvancedOptions] }
 
-pub type TestParsingResponse = { parsed_file_content: String, parsed_split_file_contents: Option[List[String]], validation_messages: Option[List[String]] }
+type TestParsingResponse = { parsed_file_content: String, parsed_split_file_contents: Option[List[String]], validation_messages: Option[List[String]] }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UpdateCapabilityRequest = { capability_id: String, name: Option[String], configuration: Option[CapabilityConfiguration], instructions_documents: Option[List[S3Location]] }
+type UpdateCapabilityRequest = { capability_id: String, name: Option[String], configuration: Option[CapabilityConfiguration], instructions_documents: Option[List[S3Location]] }
 
-pub type UpdateCapabilityResponse = { capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, instructions_documents: Option[List[S3Location]], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type UpdateCapabilityResponse = { capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, instructions_documents: Option[List[S3Location]], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type UpdatePartnershipRequest = { partnership_id: String, name: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions] }
+type UpdatePartnershipRequest = { partnership_id: String, name: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions] }
 
-pub type UpdatePartnershipResponse = { profile_id: String, partnership_id: String, partnership_arn: String, name: Option[String], email: Option[String], phone: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions], trading_partner_id: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type UpdatePartnershipResponse = { profile_id: String, partnership_id: String, partnership_arn: String, name: Option[String], email: Option[String], phone: Option[String], capabilities: Option[List[String]], capability_options: Option[CapabilityOptions], trading_partner_id: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type UpdateProfileRequest = { profile_id: String, name: Option[String], email: Option[String], phone: Option[String], business_name: Option[String] }
+type UpdateProfileRequest = { profile_id: String, name: Option[String], email: Option[String], phone: Option[String], business_name: Option[String] }
 
-pub type UpdateProfileResponse = { profile_id: String, profile_arn: String, name: String, email: Option[String], phone: String, business_name: String, logging: Option[String], log_group_name: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
+type UpdateProfileResponse = { profile_id: String, profile_arn: String, name: String, email: Option[String], phone: String, business_name: String, logging: Option[String], log_group_name: Option[String], created_at: time.Timestamp, modified_at: Option[time.Timestamp] }
 
-pub type UpdateTransformerRequest = { transformer_id: String, name: Option[String], status: Option[String], file_format: Option[String], mapping_template: Option[String], edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
+type UpdateTransformerRequest = { transformer_id: String, name: Option[String], status: Option[String], file_format: Option[String], mapping_template: Option[String], edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
 
-pub type UpdateTransformerResponse = { transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp, modified_at: time.Timestamp, file_format: String, mapping_template: String, edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
+type UpdateTransformerResponse = { transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp, modified_at: time.Timestamp, file_format: String, mapping_template: String, edi_type: Option[EdiType], sample_document: Option[String], input_conversion: Option[InputConversion], mapping: Option[Mapping], output_conversion: Option[OutputConversion], sample_documents: Option[SampleDocuments] }
 
 /// A X12Details with its required members, the others unset.
-pub fn new_x12_details() -> X12Details { X12Details(None, None) }
+fn new_x12_details() -> X12Details { X12Details(None, None) }
 
-fn zero_X12Details() -> X12Details { X12Details(None, None) }
+private fn zero_X12Details() -> X12Details { X12Details(None, None) }
 
 /// A S3Location with its required members, the others unset.
-pub fn new_s3_location() -> S3Location { S3Location(None, None) }
+fn new_s3_location() -> S3Location { S3Location(None, None) }
 
-fn zero_S3Location() -> S3Location { S3Location(None, None) }
+private fn zero_S3Location() -> S3Location { S3Location(None, None) }
 
 /// A EdiConfiguration with its required members, the others unset.
-pub fn new_edi_configuration(type_: EdiType, input_location: S3Location, output_location: S3Location, transformer_id: String) -> EdiConfiguration { EdiConfiguration(None, type_, input_location, output_location, transformer_id) }
+fn new_edi_configuration(type_: EdiType, input_location: S3Location, output_location: S3Location, transformer_id: String) -> EdiConfiguration { EdiConfiguration(None, type_, input_location, output_location, transformer_id) }
 
-fn zero_EdiConfiguration() -> EdiConfiguration { EdiConfiguration(None, EdiType_Unknown(String.from("")), zero_S3Location(), zero_S3Location(), String.from("")) }
+private fn zero_EdiConfiguration() -> EdiConfiguration { EdiConfiguration(None, EdiType_Unknown(String.from("")), zero_S3Location(), zero_S3Location(), String.from("")) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A CreateCapabilityRequest with its required members, the others unset.
-pub fn new_create_capability_request(name: String, type_: String, configuration: CapabilityConfiguration) -> CreateCapabilityRequest { CreateCapabilityRequest(name, type_, configuration, None, None, None) }
+fn new_create_capability_request(name: String, type_: String, configuration: CapabilityConfiguration) -> CreateCapabilityRequest { CreateCapabilityRequest(name, type_, configuration, None, None, None) }
 
-fn zero_CreateCapabilityRequest() -> CreateCapabilityRequest { CreateCapabilityRequest(String.from(""), String.from(""), CapabilityConfiguration_Unknown(String.from("")), None, None, None) }
+private fn zero_CreateCapabilityRequest() -> CreateCapabilityRequest { CreateCapabilityRequest(String.from(""), String.from(""), CapabilityConfiguration_Unknown(String.from("")), None, None, None) }
 
 /// A CreateCapabilityResponse with its required members, the others unset.
-pub fn new_create_capability_response(capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, created_at: time.Timestamp) -> CreateCapabilityResponse { CreateCapabilityResponse(capability_id, capability_arn, name, type_, configuration, None, created_at) }
+fn new_create_capability_response(capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, created_at: time.Timestamp) -> CreateCapabilityResponse { CreateCapabilityResponse(capability_id, capability_arn, name, type_, configuration, None, created_at) }
 
-fn zero_CreateCapabilityResponse() -> CreateCapabilityResponse { CreateCapabilityResponse(String.from(""), String.from(""), String.from(""), String.from(""), CapabilityConfiguration_Unknown(String.from("")), None, time.unix(0)) }
+private fn zero_CreateCapabilityResponse() -> CreateCapabilityResponse { CreateCapabilityResponse(String.from(""), String.from(""), String.from(""), String.from(""), CapabilityConfiguration_Unknown(String.from("")), None, time.unix(0)) }
 
 /// A X12InterchangeControlHeaders with its required members, the others unset.
-pub fn new_x12_interchange_control_headers() -> X12InterchangeControlHeaders { X12InterchangeControlHeaders(None, None, None, None, None, None, None) }
+fn new_x12_interchange_control_headers() -> X12InterchangeControlHeaders { X12InterchangeControlHeaders(None, None, None, None, None, None, None) }
 
-fn zero_X12InterchangeControlHeaders() -> X12InterchangeControlHeaders { X12InterchangeControlHeaders(None, None, None, None, None, None, None) }
+private fn zero_X12InterchangeControlHeaders() -> X12InterchangeControlHeaders { X12InterchangeControlHeaders(None, None, None, None, None, None, None) }
 
 /// A X12FunctionalGroupHeaders with its required members, the others unset.
-pub fn new_x12_functional_group_headers() -> X12FunctionalGroupHeaders { X12FunctionalGroupHeaders(None, None, None) }
+fn new_x12_functional_group_headers() -> X12FunctionalGroupHeaders { X12FunctionalGroupHeaders(None, None, None) }
 
-fn zero_X12FunctionalGroupHeaders() -> X12FunctionalGroupHeaders { X12FunctionalGroupHeaders(None, None, None) }
+private fn zero_X12FunctionalGroupHeaders() -> X12FunctionalGroupHeaders { X12FunctionalGroupHeaders(None, None, None) }
 
 /// A X12Delimiters with its required members, the others unset.
-pub fn new_x12_delimiters() -> X12Delimiters { X12Delimiters(None, None, None) }
+fn new_x12_delimiters() -> X12Delimiters { X12Delimiters(None, None, None) }
 
-fn zero_X12Delimiters() -> X12Delimiters { X12Delimiters(None, None, None) }
+private fn zero_X12Delimiters() -> X12Delimiters { X12Delimiters(None, None, None) }
 
 /// A X12ControlNumbers with its required members, the others unset.
-pub fn new_x12_control_numbers() -> X12ControlNumbers { X12ControlNumbers(None, None, None) }
+fn new_x12_control_numbers() -> X12ControlNumbers { X12ControlNumbers(None, None, None) }
 
-fn zero_X12ControlNumbers() -> X12ControlNumbers { X12ControlNumbers(None, None, None) }
+private fn zero_X12ControlNumbers() -> X12ControlNumbers { X12ControlNumbers(None, None, None) }
 
 /// A X12OutboundEdiHeaders with its required members, the others unset.
-pub fn new_x12_outbound_edi_headers() -> X12OutboundEdiHeaders { X12OutboundEdiHeaders(None, None, None, None, None, None) }
+fn new_x12_outbound_edi_headers() -> X12OutboundEdiHeaders { X12OutboundEdiHeaders(None, None, None, None, None, None) }
 
-fn zero_X12OutboundEdiHeaders() -> X12OutboundEdiHeaders { X12OutboundEdiHeaders(None, None, None, None, None, None) }
+private fn zero_X12OutboundEdiHeaders() -> X12OutboundEdiHeaders { X12OutboundEdiHeaders(None, None, None, None, None, None) }
 
 /// A WrapOptions with its required members, the others unset.
-pub fn new_wrap_options(wrap_by: String) -> WrapOptions { WrapOptions(wrap_by, None, None) }
+fn new_wrap_options(wrap_by: String) -> WrapOptions { WrapOptions(wrap_by, None, None) }
 
-fn zero_WrapOptions() -> WrapOptions { WrapOptions(String.from(""), None, None) }
+private fn zero_WrapOptions() -> WrapOptions { WrapOptions(String.from(""), None, None) }
 
 /// A X12Envelope with its required members, the others unset.
-pub fn new_x12_envelope() -> X12Envelope { X12Envelope(None, None) }
+fn new_x12_envelope() -> X12Envelope { X12Envelope(None, None) }
 
-fn zero_X12Envelope() -> X12Envelope { X12Envelope(None, None) }
+private fn zero_X12Envelope() -> X12Envelope { X12Envelope(None, None) }
 
 /// A X12AcknowledgmentOptions with its required members, the others unset.
-pub fn new_x12_acknowledgment_options(functional_acknowledgment: String, technical_acknowledgment: String) -> X12AcknowledgmentOptions { X12AcknowledgmentOptions(functional_acknowledgment, technical_acknowledgment) }
+fn new_x12_acknowledgment_options(functional_acknowledgment: String, technical_acknowledgment: String) -> X12AcknowledgmentOptions { X12AcknowledgmentOptions(functional_acknowledgment, technical_acknowledgment) }
 
-fn zero_X12AcknowledgmentOptions() -> X12AcknowledgmentOptions { X12AcknowledgmentOptions(String.from(""), String.from("")) }
+private fn zero_X12AcknowledgmentOptions() -> X12AcknowledgmentOptions { X12AcknowledgmentOptions(String.from(""), String.from("")) }
 
 /// A X12InboundEdiOptions with its required members, the others unset.
-pub fn new_x12_inbound_edi_options() -> X12InboundEdiOptions { X12InboundEdiOptions(None) }
+fn new_x12_inbound_edi_options() -> X12InboundEdiOptions { X12InboundEdiOptions(None) }
 
-fn zero_X12InboundEdiOptions() -> X12InboundEdiOptions { X12InboundEdiOptions(None) }
+private fn zero_X12InboundEdiOptions() -> X12InboundEdiOptions { X12InboundEdiOptions(None) }
 
 /// A InboundEdiOptions with its required members, the others unset.
-pub fn new_inbound_edi_options() -> InboundEdiOptions { InboundEdiOptions(None) }
+fn new_inbound_edi_options() -> InboundEdiOptions { InboundEdiOptions(None) }
 
-fn zero_InboundEdiOptions() -> InboundEdiOptions { InboundEdiOptions(None) }
+private fn zero_InboundEdiOptions() -> InboundEdiOptions { InboundEdiOptions(None) }
 
 /// A CapabilityOptions with its required members, the others unset.
-pub fn new_capability_options() -> CapabilityOptions { CapabilityOptions(None, None) }
+fn new_capability_options() -> CapabilityOptions { CapabilityOptions(None, None) }
 
-fn zero_CapabilityOptions() -> CapabilityOptions { CapabilityOptions(None, None) }
+private fn zero_CapabilityOptions() -> CapabilityOptions { CapabilityOptions(None, None) }
 
 /// A CreatePartnershipRequest with its required members, the others unset.
-pub fn new_create_partnership_request(profile_id: String, name: String, email: String) -> CreatePartnershipRequest { CreatePartnershipRequest(profile_id, name, email, None, List.new(), None, None, None) }
+fn new_create_partnership_request(profile_id: String, name: String, email: String) -> CreatePartnershipRequest { CreatePartnershipRequest(profile_id, name, email, None, List.new(), None, None, None) }
 
-fn zero_CreatePartnershipRequest() -> CreatePartnershipRequest { CreatePartnershipRequest(String.from(""), String.from(""), String.from(""), None, List.new(), None, None, None) }
+private fn zero_CreatePartnershipRequest() -> CreatePartnershipRequest { CreatePartnershipRequest(String.from(""), String.from(""), String.from(""), None, List.new(), None, None, None) }
 
 /// A CreatePartnershipResponse with its required members, the others unset.
-pub fn new_create_partnership_response(profile_id: String, partnership_id: String, partnership_arn: String, created_at: time.Timestamp) -> CreatePartnershipResponse { CreatePartnershipResponse(profile_id, partnership_id, partnership_arn, None, None, None, None, None, None, created_at) }
+fn new_create_partnership_response(profile_id: String, partnership_id: String, partnership_arn: String, created_at: time.Timestamp) -> CreatePartnershipResponse { CreatePartnershipResponse(profile_id, partnership_id, partnership_arn, None, None, None, None, None, None, created_at) }
 
-fn zero_CreatePartnershipResponse() -> CreatePartnershipResponse { CreatePartnershipResponse(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, time.unix(0)) }
+private fn zero_CreatePartnershipResponse() -> CreatePartnershipResponse { CreatePartnershipResponse(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, time.unix(0)) }
 
 /// A CreateProfileRequest with its required members, the others unset.
-pub fn new_create_profile_request(name: String, phone: String, business_name: String, logging: String) -> CreateProfileRequest { CreateProfileRequest(name, None, phone, business_name, logging, None, None) }
+fn new_create_profile_request(name: String, phone: String, business_name: String, logging: String) -> CreateProfileRequest { CreateProfileRequest(name, None, phone, business_name, logging, None, None) }
 
-fn zero_CreateProfileRequest() -> CreateProfileRequest { CreateProfileRequest(String.from(""), None, String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_CreateProfileRequest() -> CreateProfileRequest { CreateProfileRequest(String.from(""), None, String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A CreateProfileResponse with its required members, the others unset.
-pub fn new_create_profile_response(profile_id: String, profile_arn: String, name: String, business_name: String, phone: String, created_at: time.Timestamp) -> CreateProfileResponse { CreateProfileResponse(profile_id, profile_arn, name, business_name, phone, None, None, None, created_at) }
+fn new_create_profile_response(profile_id: String, profile_arn: String, name: String, business_name: String, phone: String, created_at: time.Timestamp) -> CreateProfileResponse { CreateProfileResponse(profile_id, profile_arn, name, business_name, phone, None, None, None, created_at) }
 
-fn zero_CreateProfileResponse() -> CreateProfileResponse { CreateProfileResponse(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0)) }
+private fn zero_CreateProfileResponse() -> CreateProfileResponse { CreateProfileResponse(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, None, None, time.unix(0)) }
 
 /// A CreateStarterMappingTemplateRequest with its required members, the others unset.
-pub fn new_create_starter_mapping_template_request(mapping_type: String, template_details: TemplateDetails) -> CreateStarterMappingTemplateRequest { CreateStarterMappingTemplateRequest(None, mapping_type, template_details) }
+fn new_create_starter_mapping_template_request(mapping_type: String, template_details: TemplateDetails) -> CreateStarterMappingTemplateRequest { CreateStarterMappingTemplateRequest(None, mapping_type, template_details) }
 
-fn zero_CreateStarterMappingTemplateRequest() -> CreateStarterMappingTemplateRequest { CreateStarterMappingTemplateRequest(None, String.from(""), TemplateDetails_Unknown(String.from(""))) }
+private fn zero_CreateStarterMappingTemplateRequest() -> CreateStarterMappingTemplateRequest { CreateStarterMappingTemplateRequest(None, String.from(""), TemplateDetails_Unknown(String.from(""))) }
 
 /// A CreateStarterMappingTemplateResponse with its required members, the others unset.
-pub fn new_create_starter_mapping_template_response(mapping_template: String) -> CreateStarterMappingTemplateResponse { CreateStarterMappingTemplateResponse(mapping_template) }
+fn new_create_starter_mapping_template_response(mapping_template: String) -> CreateStarterMappingTemplateResponse { CreateStarterMappingTemplateResponse(mapping_template) }
 
-fn zero_CreateStarterMappingTemplateResponse() -> CreateStarterMappingTemplateResponse { CreateStarterMappingTemplateResponse(String.from("")) }
+private fn zero_CreateStarterMappingTemplateResponse() -> CreateStarterMappingTemplateResponse { CreateStarterMappingTemplateResponse(String.from("")) }
 
 /// A X12SplitOptions with its required members, the others unset.
-pub fn new_x12_split_options(split_by: String) -> X12SplitOptions { X12SplitOptions(split_by) }
+fn new_x12_split_options(split_by: String) -> X12SplitOptions { X12SplitOptions(split_by) }
 
-fn zero_X12SplitOptions() -> X12SplitOptions { X12SplitOptions(String.from("")) }
+private fn zero_X12SplitOptions() -> X12SplitOptions { X12SplitOptions(String.from("")) }
 
 /// A X12CodeListValidationRule with its required members, the others unset.
-pub fn new_x12_code_list_validation_rule(element_id: String) -> X12CodeListValidationRule { X12CodeListValidationRule(element_id, None, None) }
+fn new_x12_code_list_validation_rule(element_id: String) -> X12CodeListValidationRule { X12CodeListValidationRule(element_id, None, None) }
 
-fn zero_X12CodeListValidationRule() -> X12CodeListValidationRule { X12CodeListValidationRule(String.from(""), None, None) }
+private fn zero_X12CodeListValidationRule() -> X12CodeListValidationRule { X12CodeListValidationRule(String.from(""), None, None) }
 
 /// A X12ElementLengthValidationRule with its required members, the others unset.
-pub fn new_x12_element_length_validation_rule(element_id: String, max_length: i32, min_length: i32) -> X12ElementLengthValidationRule { X12ElementLengthValidationRule(element_id, max_length, min_length) }
+fn new_x12_element_length_validation_rule(element_id: String, max_length: i32, min_length: i32) -> X12ElementLengthValidationRule { X12ElementLengthValidationRule(element_id, max_length, min_length) }
 
-fn zero_X12ElementLengthValidationRule() -> X12ElementLengthValidationRule { X12ElementLengthValidationRule(String.from(""), 0, 0) }
+private fn zero_X12ElementLengthValidationRule() -> X12ElementLengthValidationRule { X12ElementLengthValidationRule(String.from(""), 0, 0) }
 
 /// A X12ElementRequirementValidationRule with its required members, the others unset.
-pub fn new_x12_element_requirement_validation_rule(element_position: String, requirement: String) -> X12ElementRequirementValidationRule { X12ElementRequirementValidationRule(element_position, requirement) }
+fn new_x12_element_requirement_validation_rule(element_position: String, requirement: String) -> X12ElementRequirementValidationRule { X12ElementRequirementValidationRule(element_position, requirement) }
 
-fn zero_X12ElementRequirementValidationRule() -> X12ElementRequirementValidationRule { X12ElementRequirementValidationRule(String.from(""), String.from("")) }
+private fn zero_X12ElementRequirementValidationRule() -> X12ElementRequirementValidationRule { X12ElementRequirementValidationRule(String.from(""), String.from("")) }
 
 /// A X12ValidationOptions with its required members, the others unset.
-pub fn new_x12_validation_options() -> X12ValidationOptions { X12ValidationOptions(None) }
+fn new_x12_validation_options() -> X12ValidationOptions { X12ValidationOptions(None) }
 
-fn zero_X12ValidationOptions() -> X12ValidationOptions { X12ValidationOptions(None) }
+private fn zero_X12ValidationOptions() -> X12ValidationOptions { X12ValidationOptions(None) }
 
 /// A X12AdvancedOptions with its required members, the others unset.
-pub fn new_x12_advanced_options() -> X12AdvancedOptions { X12AdvancedOptions(None, None) }
+fn new_x12_advanced_options() -> X12AdvancedOptions { X12AdvancedOptions(None, None) }
 
-fn zero_X12AdvancedOptions() -> X12AdvancedOptions { X12AdvancedOptions(None, None) }
+private fn zero_X12AdvancedOptions() -> X12AdvancedOptions { X12AdvancedOptions(None, None) }
 
 /// A AdvancedOptions with its required members, the others unset.
-pub fn new_advanced_options() -> AdvancedOptions { AdvancedOptions(None) }
+fn new_advanced_options() -> AdvancedOptions { AdvancedOptions(None) }
 
-fn zero_AdvancedOptions() -> AdvancedOptions { AdvancedOptions(None) }
+private fn zero_AdvancedOptions() -> AdvancedOptions { AdvancedOptions(None) }
 
 /// A InputConversion with its required members, the others unset.
-pub fn new_input_conversion(from_format: String) -> InputConversion { InputConversion(from_format, None, None) }
+fn new_input_conversion(from_format: String) -> InputConversion { InputConversion(from_format, None, None) }
 
-fn zero_InputConversion() -> InputConversion { InputConversion(String.from(""), None, None) }
+private fn zero_InputConversion() -> InputConversion { InputConversion(String.from(""), None, None) }
 
 /// A Mapping with its required members, the others unset.
-pub fn new_mapping(template_language: String) -> Mapping { Mapping(template_language, None) }
+fn new_mapping(template_language: String) -> Mapping { Mapping(template_language, None) }
 
-fn zero_Mapping() -> Mapping { Mapping(String.from(""), None) }
+private fn zero_Mapping() -> Mapping { Mapping(String.from(""), None) }
 
 /// A OutputConversion with its required members, the others unset.
-pub fn new_output_conversion(to_format: String) -> OutputConversion { OutputConversion(to_format, None, None) }
+fn new_output_conversion(to_format: String) -> OutputConversion { OutputConversion(to_format, None, None) }
 
-fn zero_OutputConversion() -> OutputConversion { OutputConversion(String.from(""), None, None) }
+private fn zero_OutputConversion() -> OutputConversion { OutputConversion(String.from(""), None, None) }
 
 /// A SampleDocumentKeys with its required members, the others unset.
-pub fn new_sample_document_keys() -> SampleDocumentKeys { SampleDocumentKeys(None, None) }
+fn new_sample_document_keys() -> SampleDocumentKeys { SampleDocumentKeys(None, None) }
 
-fn zero_SampleDocumentKeys() -> SampleDocumentKeys { SampleDocumentKeys(None, None) }
+private fn zero_SampleDocumentKeys() -> SampleDocumentKeys { SampleDocumentKeys(None, None) }
 
 /// A SampleDocuments with its required members, the others unset.
-pub fn new_sample_documents(bucket_name: String) -> SampleDocuments { SampleDocuments(bucket_name, List.new()) }
+fn new_sample_documents(bucket_name: String) -> SampleDocuments { SampleDocuments(bucket_name, List.new()) }
 
-fn zero_SampleDocuments() -> SampleDocuments { SampleDocuments(String.from(""), List.new()) }
+private fn zero_SampleDocuments() -> SampleDocuments { SampleDocuments(String.from(""), List.new()) }
 
 /// A CreateTransformerRequest with its required members, the others unset.
-pub fn new_create_transformer_request(name: String) -> CreateTransformerRequest { CreateTransformerRequest(name, None, None, None, None, None, None, None, None, None, None) }
+fn new_create_transformer_request(name: String) -> CreateTransformerRequest { CreateTransformerRequest(name, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_CreateTransformerRequest() -> CreateTransformerRequest { CreateTransformerRequest(String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_CreateTransformerRequest() -> CreateTransformerRequest { CreateTransformerRequest(String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateTransformerResponse with its required members, the others unset.
-pub fn new_create_transformer_response(transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp) -> CreateTransformerResponse { CreateTransformerResponse(transformer_id, transformer_arn, name, status, created_at, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
+fn new_create_transformer_response(transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp) -> CreateTransformerResponse { CreateTransformerResponse(transformer_id, transformer_arn, name, status, created_at, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
 
-fn zero_CreateTransformerResponse() -> CreateTransformerResponse { CreateTransformerResponse(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
+private fn zero_CreateTransformerResponse() -> CreateTransformerResponse { CreateTransformerResponse(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
 
 /// A DeleteCapabilityRequest with its required members, the others unset.
-pub fn new_delete_capability_request(capability_id: String) -> DeleteCapabilityRequest { DeleteCapabilityRequest(capability_id) }
+fn new_delete_capability_request(capability_id: String) -> DeleteCapabilityRequest { DeleteCapabilityRequest(capability_id) }
 
-fn zero_DeleteCapabilityRequest() -> DeleteCapabilityRequest { DeleteCapabilityRequest(String.from("")) }
+private fn zero_DeleteCapabilityRequest() -> DeleteCapabilityRequest { DeleteCapabilityRequest(String.from("")) }
 
 /// A DeletePartnershipRequest with its required members, the others unset.
-pub fn new_delete_partnership_request(partnership_id: String) -> DeletePartnershipRequest { DeletePartnershipRequest(partnership_id) }
+fn new_delete_partnership_request(partnership_id: String) -> DeletePartnershipRequest { DeletePartnershipRequest(partnership_id) }
 
-fn zero_DeletePartnershipRequest() -> DeletePartnershipRequest { DeletePartnershipRequest(String.from("")) }
+private fn zero_DeletePartnershipRequest() -> DeletePartnershipRequest { DeletePartnershipRequest(String.from("")) }
 
 /// A DeleteProfileRequest with its required members, the others unset.
-pub fn new_delete_profile_request(profile_id: String) -> DeleteProfileRequest { DeleteProfileRequest(profile_id) }
+fn new_delete_profile_request(profile_id: String) -> DeleteProfileRequest { DeleteProfileRequest(profile_id) }
 
-fn zero_DeleteProfileRequest() -> DeleteProfileRequest { DeleteProfileRequest(String.from("")) }
+private fn zero_DeleteProfileRequest() -> DeleteProfileRequest { DeleteProfileRequest(String.from("")) }
 
 /// A DeleteTransformerRequest with its required members, the others unset.
-pub fn new_delete_transformer_request(transformer_id: String) -> DeleteTransformerRequest { DeleteTransformerRequest(transformer_id) }
+fn new_delete_transformer_request(transformer_id: String) -> DeleteTransformerRequest { DeleteTransformerRequest(transformer_id) }
 
-fn zero_DeleteTransformerRequest() -> DeleteTransformerRequest { DeleteTransformerRequest(String.from("")) }
+private fn zero_DeleteTransformerRequest() -> DeleteTransformerRequest { DeleteTransformerRequest(String.from("")) }
 
 /// A GenerateMappingRequest with its required members, the others unset.
-pub fn new_generate_mapping_request(input_file_content: String, output_file_content: String, mapping_type: String) -> GenerateMappingRequest { GenerateMappingRequest(input_file_content, output_file_content, mapping_type) }
+fn new_generate_mapping_request(input_file_content: String, output_file_content: String, mapping_type: String) -> GenerateMappingRequest { GenerateMappingRequest(input_file_content, output_file_content, mapping_type) }
 
-fn zero_GenerateMappingRequest() -> GenerateMappingRequest { GenerateMappingRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_GenerateMappingRequest() -> GenerateMappingRequest { GenerateMappingRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A GenerateMappingResponse with its required members, the others unset.
-pub fn new_generate_mapping_response(mapping_template: String) -> GenerateMappingResponse { GenerateMappingResponse(mapping_template, None) }
+fn new_generate_mapping_response(mapping_template: String) -> GenerateMappingResponse { GenerateMappingResponse(mapping_template, None) }
 
-fn zero_GenerateMappingResponse() -> GenerateMappingResponse { GenerateMappingResponse(String.from(""), None) }
+private fn zero_GenerateMappingResponse() -> GenerateMappingResponse { GenerateMappingResponse(String.from(""), None) }
 
 /// A GetCapabilityRequest with its required members, the others unset.
-pub fn new_get_capability_request(capability_id: String) -> GetCapabilityRequest { GetCapabilityRequest(capability_id) }
+fn new_get_capability_request(capability_id: String) -> GetCapabilityRequest { GetCapabilityRequest(capability_id) }
 
-fn zero_GetCapabilityRequest() -> GetCapabilityRequest { GetCapabilityRequest(String.from("")) }
+private fn zero_GetCapabilityRequest() -> GetCapabilityRequest { GetCapabilityRequest(String.from("")) }
 
 /// A GetCapabilityResponse with its required members, the others unset.
-pub fn new_get_capability_response(capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, created_at: time.Timestamp) -> GetCapabilityResponse { GetCapabilityResponse(capability_id, capability_arn, name, type_, configuration, None, created_at, None) }
+fn new_get_capability_response(capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, created_at: time.Timestamp) -> GetCapabilityResponse { GetCapabilityResponse(capability_id, capability_arn, name, type_, configuration, None, created_at, None) }
 
-fn zero_GetCapabilityResponse() -> GetCapabilityResponse { GetCapabilityResponse(String.from(""), String.from(""), String.from(""), String.from(""), CapabilityConfiguration_Unknown(String.from("")), None, time.unix(0), None) }
+private fn zero_GetCapabilityResponse() -> GetCapabilityResponse { GetCapabilityResponse(String.from(""), String.from(""), String.from(""), String.from(""), CapabilityConfiguration_Unknown(String.from("")), None, time.unix(0), None) }
 
 /// A GetPartnershipRequest with its required members, the others unset.
-pub fn new_get_partnership_request(partnership_id: String) -> GetPartnershipRequest { GetPartnershipRequest(partnership_id) }
+fn new_get_partnership_request(partnership_id: String) -> GetPartnershipRequest { GetPartnershipRequest(partnership_id) }
 
-fn zero_GetPartnershipRequest() -> GetPartnershipRequest { GetPartnershipRequest(String.from("")) }
+private fn zero_GetPartnershipRequest() -> GetPartnershipRequest { GetPartnershipRequest(String.from("")) }
 
 /// A GetPartnershipResponse with its required members, the others unset.
-pub fn new_get_partnership_response(profile_id: String, partnership_id: String, partnership_arn: String, created_at: time.Timestamp) -> GetPartnershipResponse { GetPartnershipResponse(profile_id, partnership_id, partnership_arn, None, None, None, None, None, None, created_at, None) }
+fn new_get_partnership_response(profile_id: String, partnership_id: String, partnership_arn: String, created_at: time.Timestamp) -> GetPartnershipResponse { GetPartnershipResponse(profile_id, partnership_id, partnership_arn, None, None, None, None, None, None, created_at, None) }
 
-fn zero_GetPartnershipResponse() -> GetPartnershipResponse { GetPartnershipResponse(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, time.unix(0), None) }
+private fn zero_GetPartnershipResponse() -> GetPartnershipResponse { GetPartnershipResponse(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, time.unix(0), None) }
 
 /// A GetProfileRequest with its required members, the others unset.
-pub fn new_get_profile_request(profile_id: String) -> GetProfileRequest { GetProfileRequest(profile_id) }
+fn new_get_profile_request(profile_id: String) -> GetProfileRequest { GetProfileRequest(profile_id) }
 
-fn zero_GetProfileRequest() -> GetProfileRequest { GetProfileRequest(String.from("")) }
+private fn zero_GetProfileRequest() -> GetProfileRequest { GetProfileRequest(String.from("")) }
 
 /// A GetProfileResponse with its required members, the others unset.
-pub fn new_get_profile_response(profile_id: String, profile_arn: String, name: String, phone: String, business_name: String, created_at: time.Timestamp) -> GetProfileResponse { GetProfileResponse(profile_id, profile_arn, name, None, phone, business_name, None, None, created_at, None) }
+fn new_get_profile_response(profile_id: String, profile_arn: String, name: String, phone: String, business_name: String, created_at: time.Timestamp) -> GetProfileResponse { GetProfileResponse(profile_id, profile_arn, name, None, phone, business_name, None, None, created_at, None) }
 
-fn zero_GetProfileResponse() -> GetProfileResponse { GetProfileResponse(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, time.unix(0), None) }
+private fn zero_GetProfileResponse() -> GetProfileResponse { GetProfileResponse(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, time.unix(0), None) }
 
 /// A GetTransformerRequest with its required members, the others unset.
-pub fn new_get_transformer_request(transformer_id: String) -> GetTransformerRequest { GetTransformerRequest(transformer_id) }
+fn new_get_transformer_request(transformer_id: String) -> GetTransformerRequest { GetTransformerRequest(transformer_id) }
 
-fn zero_GetTransformerRequest() -> GetTransformerRequest { GetTransformerRequest(String.from("")) }
+private fn zero_GetTransformerRequest() -> GetTransformerRequest { GetTransformerRequest(String.from("")) }
 
 /// A GetTransformerResponse with its required members, the others unset.
-pub fn new_get_transformer_response(transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp) -> GetTransformerResponse { GetTransformerResponse(transformer_id, transformer_arn, name, status, created_at, None, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
+fn new_get_transformer_response(transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp) -> GetTransformerResponse { GetTransformerResponse(transformer_id, transformer_arn, name, status, created_at, None, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
 
-fn zero_GetTransformerResponse() -> GetTransformerResponse { GetTransformerResponse(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), None, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
+private fn zero_GetTransformerResponse() -> GetTransformerResponse { GetTransformerResponse(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), None, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
 
 /// A GetTransformerJobRequest with its required members, the others unset.
-pub fn new_get_transformer_job_request(transformer_job_id: String, transformer_id: String) -> GetTransformerJobRequest { GetTransformerJobRequest(transformer_job_id, transformer_id) }
+fn new_get_transformer_job_request(transformer_job_id: String, transformer_id: String) -> GetTransformerJobRequest { GetTransformerJobRequest(transformer_job_id, transformer_id) }
 
-fn zero_GetTransformerJobRequest() -> GetTransformerJobRequest { GetTransformerJobRequest(String.from(""), String.from("")) }
+private fn zero_GetTransformerJobRequest() -> GetTransformerJobRequest { GetTransformerJobRequest(String.from(""), String.from("")) }
 
 /// A GetTransformerJobResponse with its required members, the others unset.
-pub fn new_get_transformer_job_response(status: String) -> GetTransformerJobResponse { GetTransformerJobResponse(status, None, None) }
+fn new_get_transformer_job_response(status: String) -> GetTransformerJobResponse { GetTransformerJobResponse(status, None, None) }
 
-fn zero_GetTransformerJobResponse() -> GetTransformerJobResponse { GetTransformerJobResponse(String.from(""), None, None) }
+private fn zero_GetTransformerJobResponse() -> GetTransformerJobResponse { GetTransformerJobResponse(String.from(""), None, None) }
 
 /// A ListCapabilitiesRequest with its required members, the others unset.
-pub fn new_list_capabilities_request() -> ListCapabilitiesRequest { ListCapabilitiesRequest(None, None) }
+fn new_list_capabilities_request() -> ListCapabilitiesRequest { ListCapabilitiesRequest(None, None) }
 
-fn zero_ListCapabilitiesRequest() -> ListCapabilitiesRequest { ListCapabilitiesRequest(None, None) }
+private fn zero_ListCapabilitiesRequest() -> ListCapabilitiesRequest { ListCapabilitiesRequest(None, None) }
 
 /// A CapabilitySummary with its required members, the others unset.
-pub fn new_capability_summary(capability_id: String, name: String, type_: String, created_at: time.Timestamp) -> CapabilitySummary { CapabilitySummary(capability_id, name, type_, created_at, None) }
+fn new_capability_summary(capability_id: String, name: String, type_: String, created_at: time.Timestamp) -> CapabilitySummary { CapabilitySummary(capability_id, name, type_, created_at, None) }
 
-fn zero_CapabilitySummary() -> CapabilitySummary { CapabilitySummary(String.from(""), String.from(""), String.from(""), time.unix(0), None) }
+private fn zero_CapabilitySummary() -> CapabilitySummary { CapabilitySummary(String.from(""), String.from(""), String.from(""), time.unix(0), None) }
 
 /// A ListCapabilitiesResponse with its required members, the others unset.
-pub fn new_list_capabilities_response() -> ListCapabilitiesResponse { ListCapabilitiesResponse(List.new(), None) }
+fn new_list_capabilities_response() -> ListCapabilitiesResponse { ListCapabilitiesResponse(List.new(), None) }
 
-fn zero_ListCapabilitiesResponse() -> ListCapabilitiesResponse { ListCapabilitiesResponse(List.new(), None) }
+private fn zero_ListCapabilitiesResponse() -> ListCapabilitiesResponse { ListCapabilitiesResponse(List.new(), None) }
 
 /// A ListPartnershipsRequest with its required members, the others unset.
-pub fn new_list_partnerships_request() -> ListPartnershipsRequest { ListPartnershipsRequest(None, None, None) }
+fn new_list_partnerships_request() -> ListPartnershipsRequest { ListPartnershipsRequest(None, None, None) }
 
-fn zero_ListPartnershipsRequest() -> ListPartnershipsRequest { ListPartnershipsRequest(None, None, None) }
+private fn zero_ListPartnershipsRequest() -> ListPartnershipsRequest { ListPartnershipsRequest(None, None, None) }
 
 /// A PartnershipSummary with its required members, the others unset.
-pub fn new_partnership_summary(profile_id: String, partnership_id: String, created_at: time.Timestamp) -> PartnershipSummary { PartnershipSummary(profile_id, partnership_id, None, None, None, None, created_at, None) }
+fn new_partnership_summary(profile_id: String, partnership_id: String, created_at: time.Timestamp) -> PartnershipSummary { PartnershipSummary(profile_id, partnership_id, None, None, None, None, created_at, None) }
 
-fn zero_PartnershipSummary() -> PartnershipSummary { PartnershipSummary(String.from(""), String.from(""), None, None, None, None, time.unix(0), None) }
+private fn zero_PartnershipSummary() -> PartnershipSummary { PartnershipSummary(String.from(""), String.from(""), None, None, None, None, time.unix(0), None) }
 
 /// A ListPartnershipsResponse with its required members, the others unset.
-pub fn new_list_partnerships_response() -> ListPartnershipsResponse { ListPartnershipsResponse(List.new(), None) }
+fn new_list_partnerships_response() -> ListPartnershipsResponse { ListPartnershipsResponse(List.new(), None) }
 
-fn zero_ListPartnershipsResponse() -> ListPartnershipsResponse { ListPartnershipsResponse(List.new(), None) }
+private fn zero_ListPartnershipsResponse() -> ListPartnershipsResponse { ListPartnershipsResponse(List.new(), None) }
 
 /// A ListProfilesRequest with its required members, the others unset.
-pub fn new_list_profiles_request() -> ListProfilesRequest { ListProfilesRequest(None, None) }
+fn new_list_profiles_request() -> ListProfilesRequest { ListProfilesRequest(None, None) }
 
-fn zero_ListProfilesRequest() -> ListProfilesRequest { ListProfilesRequest(None, None) }
+private fn zero_ListProfilesRequest() -> ListProfilesRequest { ListProfilesRequest(None, None) }
 
 /// A ProfileSummary with its required members, the others unset.
-pub fn new_profile_summary(profile_id: String, name: String, business_name: String, created_at: time.Timestamp) -> ProfileSummary { ProfileSummary(profile_id, name, business_name, None, None, created_at, None) }
+fn new_profile_summary(profile_id: String, name: String, business_name: String, created_at: time.Timestamp) -> ProfileSummary { ProfileSummary(profile_id, name, business_name, None, None, created_at, None) }
 
-fn zero_ProfileSummary() -> ProfileSummary { ProfileSummary(String.from(""), String.from(""), String.from(""), None, None, time.unix(0), None) }
+private fn zero_ProfileSummary() -> ProfileSummary { ProfileSummary(String.from(""), String.from(""), String.from(""), None, None, time.unix(0), None) }
 
 /// A ListProfilesResponse with its required members, the others unset.
-pub fn new_list_profiles_response() -> ListProfilesResponse { ListProfilesResponse(List.new(), None) }
+fn new_list_profiles_response() -> ListProfilesResponse { ListProfilesResponse(List.new(), None) }
 
-fn zero_ListProfilesResponse() -> ListProfilesResponse { ListProfilesResponse(List.new(), None) }
+private fn zero_ListProfilesResponse() -> ListProfilesResponse { ListProfilesResponse(List.new(), None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A ListTransformersRequest with its required members, the others unset.
-pub fn new_list_transformers_request() -> ListTransformersRequest { ListTransformersRequest(None, None) }
+fn new_list_transformers_request() -> ListTransformersRequest { ListTransformersRequest(None, None) }
 
-fn zero_ListTransformersRequest() -> ListTransformersRequest { ListTransformersRequest(None, None) }
+private fn zero_ListTransformersRequest() -> ListTransformersRequest { ListTransformersRequest(None, None) }
 
 /// A TransformerSummary with its required members, the others unset.
-pub fn new_transformer_summary(transformer_id: String, name: String, status: String, created_at: time.Timestamp) -> TransformerSummary { TransformerSummary(transformer_id, name, status, created_at, None, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
+fn new_transformer_summary(transformer_id: String, name: String, status: String, created_at: time.Timestamp) -> TransformerSummary { TransformerSummary(transformer_id, name, status, created_at, None, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
 
-fn zero_TransformerSummary() -> TransformerSummary { TransformerSummary(String.from(""), String.from(""), String.from(""), time.unix(0), None, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
+private fn zero_TransformerSummary() -> TransformerSummary { TransformerSummary(String.from(""), String.from(""), String.from(""), time.unix(0), None, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
 
 /// A ListTransformersResponse with its required members, the others unset.
-pub fn new_list_transformers_response() -> ListTransformersResponse { ListTransformersResponse(List.new(), None) }
+fn new_list_transformers_response() -> ListTransformersResponse { ListTransformersResponse(List.new(), None) }
 
-fn zero_ListTransformersResponse() -> ListTransformersResponse { ListTransformersResponse(List.new(), None) }
+private fn zero_ListTransformersResponse() -> ListTransformersResponse { ListTransformersResponse(List.new(), None) }
 
 /// A StartTransformerJobRequest with its required members, the others unset.
-pub fn new_start_transformer_job_request(input_file: S3Location, output_location: S3Location, transformer_id: String) -> StartTransformerJobRequest { StartTransformerJobRequest(input_file, output_location, transformer_id, None) }
+fn new_start_transformer_job_request(input_file: S3Location, output_location: S3Location, transformer_id: String) -> StartTransformerJobRequest { StartTransformerJobRequest(input_file, output_location, transformer_id, None) }
 
-fn zero_StartTransformerJobRequest() -> StartTransformerJobRequest { StartTransformerJobRequest(zero_S3Location(), zero_S3Location(), String.from(""), None) }
+private fn zero_StartTransformerJobRequest() -> StartTransformerJobRequest { StartTransformerJobRequest(zero_S3Location(), zero_S3Location(), String.from(""), None) }
 
 /// A StartTransformerJobResponse with its required members, the others unset.
-pub fn new_start_transformer_job_response(transformer_job_id: String) -> StartTransformerJobResponse { StartTransformerJobResponse(transformer_job_id) }
+fn new_start_transformer_job_response(transformer_job_id: String) -> StartTransformerJobResponse { StartTransformerJobResponse(transformer_job_id) }
 
-fn zero_StartTransformerJobResponse() -> StartTransformerJobResponse { StartTransformerJobResponse(String.from("")) }
+private fn zero_StartTransformerJobResponse() -> StartTransformerJobResponse { StartTransformerJobResponse(String.from("")) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, List.new()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), List.new()) }
 
 /// A ConversionSource with its required members, the others unset.
-pub fn new_conversion_source(file_format: String, input_file: InputFileSource) -> ConversionSource { ConversionSource(file_format, input_file) }
+fn new_conversion_source(file_format: String, input_file: InputFileSource) -> ConversionSource { ConversionSource(file_format, input_file) }
 
-fn zero_ConversionSource() -> ConversionSource { ConversionSource(String.from(""), InputFileSource_Unknown(String.from(""))) }
+private fn zero_ConversionSource() -> ConversionSource { ConversionSource(String.from(""), InputFileSource_Unknown(String.from(""))) }
 
 /// A ConversionTarget with its required members, the others unset.
-pub fn new_conversion_target(file_format: String) -> ConversionTarget { ConversionTarget(file_format, None, None, None) }
+fn new_conversion_target(file_format: String) -> ConversionTarget { ConversionTarget(file_format, None, None, None) }
 
-fn zero_ConversionTarget() -> ConversionTarget { ConversionTarget(String.from(""), None, None, None) }
+private fn zero_ConversionTarget() -> ConversionTarget { ConversionTarget(String.from(""), None, None, None) }
 
 /// A TestConversionRequest with its required members, the others unset.
-pub fn new_test_conversion_request(source: ConversionSource, target: ConversionTarget) -> TestConversionRequest { TestConversionRequest(source, target) }
+fn new_test_conversion_request(source: ConversionSource, target: ConversionTarget) -> TestConversionRequest { TestConversionRequest(source, target) }
 
-fn zero_TestConversionRequest() -> TestConversionRequest { TestConversionRequest(zero_ConversionSource(), zero_ConversionTarget()) }
+private fn zero_TestConversionRequest() -> TestConversionRequest { TestConversionRequest(zero_ConversionSource(), zero_ConversionTarget()) }
 
 /// A TestConversionResponse with its required members, the others unset.
-pub fn new_test_conversion_response(converted_file_content: String) -> TestConversionResponse { TestConversionResponse(converted_file_content, None) }
+fn new_test_conversion_response(converted_file_content: String) -> TestConversionResponse { TestConversionResponse(converted_file_content, None) }
 
-fn zero_TestConversionResponse() -> TestConversionResponse { TestConversionResponse(String.from(""), None) }
+private fn zero_TestConversionResponse() -> TestConversionResponse { TestConversionResponse(String.from(""), None) }
 
 /// A TestMappingRequest with its required members, the others unset.
-pub fn new_test_mapping_request(input_file_content: String, mapping_template: String, file_format: String) -> TestMappingRequest { TestMappingRequest(input_file_content, mapping_template, file_format) }
+fn new_test_mapping_request(input_file_content: String, mapping_template: String, file_format: String) -> TestMappingRequest { TestMappingRequest(input_file_content, mapping_template, file_format) }
 
-fn zero_TestMappingRequest() -> TestMappingRequest { TestMappingRequest(String.from(""), String.from(""), String.from("")) }
+private fn zero_TestMappingRequest() -> TestMappingRequest { TestMappingRequest(String.from(""), String.from(""), String.from("")) }
 
 /// A TestMappingResponse with its required members, the others unset.
-pub fn new_test_mapping_response(mapped_file_content: String) -> TestMappingResponse { TestMappingResponse(mapped_file_content) }
+fn new_test_mapping_response(mapped_file_content: String) -> TestMappingResponse { TestMappingResponse(mapped_file_content) }
 
-fn zero_TestMappingResponse() -> TestMappingResponse { TestMappingResponse(String.from("")) }
+private fn zero_TestMappingResponse() -> TestMappingResponse { TestMappingResponse(String.from("")) }
 
 /// A TestParsingRequest with its required members, the others unset.
-pub fn new_test_parsing_request(input_file: S3Location, file_format: String, edi_type: EdiType) -> TestParsingRequest { TestParsingRequest(input_file, file_format, edi_type, None) }
+fn new_test_parsing_request(input_file: S3Location, file_format: String, edi_type: EdiType) -> TestParsingRequest { TestParsingRequest(input_file, file_format, edi_type, None) }
 
-fn zero_TestParsingRequest() -> TestParsingRequest { TestParsingRequest(zero_S3Location(), String.from(""), EdiType_Unknown(String.from("")), None) }
+private fn zero_TestParsingRequest() -> TestParsingRequest { TestParsingRequest(zero_S3Location(), String.from(""), EdiType_Unknown(String.from("")), None) }
 
 /// A TestParsingResponse with its required members, the others unset.
-pub fn new_test_parsing_response(parsed_file_content: String) -> TestParsingResponse { TestParsingResponse(parsed_file_content, None, None) }
+fn new_test_parsing_response(parsed_file_content: String) -> TestParsingResponse { TestParsingResponse(parsed_file_content, None, None) }
 
-fn zero_TestParsingResponse() -> TestParsingResponse { TestParsingResponse(String.from(""), None, None) }
+private fn zero_TestParsingResponse() -> TestParsingResponse { TestParsingResponse(String.from(""), None, None) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UpdateCapabilityRequest with its required members, the others unset.
-pub fn new_update_capability_request(capability_id: String) -> UpdateCapabilityRequest { UpdateCapabilityRequest(capability_id, None, None, None) }
+fn new_update_capability_request(capability_id: String) -> UpdateCapabilityRequest { UpdateCapabilityRequest(capability_id, None, None, None) }
 
-fn zero_UpdateCapabilityRequest() -> UpdateCapabilityRequest { UpdateCapabilityRequest(String.from(""), None, None, None) }
+private fn zero_UpdateCapabilityRequest() -> UpdateCapabilityRequest { UpdateCapabilityRequest(String.from(""), None, None, None) }
 
 /// A UpdateCapabilityResponse with its required members, the others unset.
-pub fn new_update_capability_response(capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, created_at: time.Timestamp) -> UpdateCapabilityResponse { UpdateCapabilityResponse(capability_id, capability_arn, name, type_, configuration, None, created_at, None) }
+fn new_update_capability_response(capability_id: String, capability_arn: String, name: String, type_: String, configuration: CapabilityConfiguration, created_at: time.Timestamp) -> UpdateCapabilityResponse { UpdateCapabilityResponse(capability_id, capability_arn, name, type_, configuration, None, created_at, None) }
 
-fn zero_UpdateCapabilityResponse() -> UpdateCapabilityResponse { UpdateCapabilityResponse(String.from(""), String.from(""), String.from(""), String.from(""), CapabilityConfiguration_Unknown(String.from("")), None, time.unix(0), None) }
+private fn zero_UpdateCapabilityResponse() -> UpdateCapabilityResponse { UpdateCapabilityResponse(String.from(""), String.from(""), String.from(""), String.from(""), CapabilityConfiguration_Unknown(String.from("")), None, time.unix(0), None) }
 
 /// A UpdatePartnershipRequest with its required members, the others unset.
-pub fn new_update_partnership_request(partnership_id: String) -> UpdatePartnershipRequest { UpdatePartnershipRequest(partnership_id, None, None, None) }
+fn new_update_partnership_request(partnership_id: String) -> UpdatePartnershipRequest { UpdatePartnershipRequest(partnership_id, None, None, None) }
 
-fn zero_UpdatePartnershipRequest() -> UpdatePartnershipRequest { UpdatePartnershipRequest(String.from(""), None, None, None) }
+private fn zero_UpdatePartnershipRequest() -> UpdatePartnershipRequest { UpdatePartnershipRequest(String.from(""), None, None, None) }
 
 /// A UpdatePartnershipResponse with its required members, the others unset.
-pub fn new_update_partnership_response(profile_id: String, partnership_id: String, partnership_arn: String, created_at: time.Timestamp) -> UpdatePartnershipResponse { UpdatePartnershipResponse(profile_id, partnership_id, partnership_arn, None, None, None, None, None, None, created_at, None) }
+fn new_update_partnership_response(profile_id: String, partnership_id: String, partnership_arn: String, created_at: time.Timestamp) -> UpdatePartnershipResponse { UpdatePartnershipResponse(profile_id, partnership_id, partnership_arn, None, None, None, None, None, None, created_at, None) }
 
-fn zero_UpdatePartnershipResponse() -> UpdatePartnershipResponse { UpdatePartnershipResponse(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, time.unix(0), None) }
+private fn zero_UpdatePartnershipResponse() -> UpdatePartnershipResponse { UpdatePartnershipResponse(String.from(""), String.from(""), String.from(""), None, None, None, None, None, None, time.unix(0), None) }
 
 /// A UpdateProfileRequest with its required members, the others unset.
-pub fn new_update_profile_request(profile_id: String) -> UpdateProfileRequest { UpdateProfileRequest(profile_id, None, None, None, None) }
+fn new_update_profile_request(profile_id: String) -> UpdateProfileRequest { UpdateProfileRequest(profile_id, None, None, None, None) }
 
-fn zero_UpdateProfileRequest() -> UpdateProfileRequest { UpdateProfileRequest(String.from(""), None, None, None, None) }
+private fn zero_UpdateProfileRequest() -> UpdateProfileRequest { UpdateProfileRequest(String.from(""), None, None, None, None) }
 
 /// A UpdateProfileResponse with its required members, the others unset.
-pub fn new_update_profile_response(profile_id: String, profile_arn: String, name: String, phone: String, business_name: String, created_at: time.Timestamp) -> UpdateProfileResponse { UpdateProfileResponse(profile_id, profile_arn, name, None, phone, business_name, None, None, created_at, None) }
+fn new_update_profile_response(profile_id: String, profile_arn: String, name: String, phone: String, business_name: String, created_at: time.Timestamp) -> UpdateProfileResponse { UpdateProfileResponse(profile_id, profile_arn, name, None, phone, business_name, None, None, created_at, None) }
 
-fn zero_UpdateProfileResponse() -> UpdateProfileResponse { UpdateProfileResponse(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, time.unix(0), None) }
+private fn zero_UpdateProfileResponse() -> UpdateProfileResponse { UpdateProfileResponse(String.from(""), String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, time.unix(0), None) }
 
 /// A UpdateTransformerRequest with its required members, the others unset.
-pub fn new_update_transformer_request(transformer_id: String) -> UpdateTransformerRequest { UpdateTransformerRequest(transformer_id, None, None, None, None, None, None, None, None, None, None) }
+fn new_update_transformer_request(transformer_id: String) -> UpdateTransformerRequest { UpdateTransformerRequest(transformer_id, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_UpdateTransformerRequest() -> UpdateTransformerRequest { UpdateTransformerRequest(String.from(""), None, None, None, None, None, None, None, None, None, None) }
+private fn zero_UpdateTransformerRequest() -> UpdateTransformerRequest { UpdateTransformerRequest(String.from(""), None, None, None, None, None, None, None, None, None, None) }
 
 /// A UpdateTransformerResponse with its required members, the others unset.
-pub fn new_update_transformer_response(transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp, modified_at: time.Timestamp) -> UpdateTransformerResponse { UpdateTransformerResponse(transformer_id, transformer_arn, name, status, created_at, modified_at, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
+fn new_update_transformer_response(transformer_id: String, transformer_arn: String, name: String, status: String, created_at: time.Timestamp, modified_at: time.Timestamp) -> UpdateTransformerResponse { UpdateTransformerResponse(transformer_id, transformer_arn, name, status, created_at, modified_at, String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
 
-fn zero_UpdateTransformerResponse() -> UpdateTransformerResponse { UpdateTransformerResponse(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
+private fn zero_UpdateTransformerResponse() -> UpdateTransformerResponse { UpdateTransformerResponse(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), String.from("NOT_USED"), String.from("NOT_USED"), None, None, None, None, None, None) }
 
-fn js_X12Details(inout w: json.Writer, v: X12Details) {
+private fn js_X12Details(inout w: json.Writer, v: X12Details) {
     w.begin_object()
     match v.transaction_set {
         Some(x) => {
@@ -711,14 +711,14 @@ fn js_X12Details(inout w: json.Writer, v: X12Details) {
     w.end_object()
 }
 
-fn jd_X12Details(d: json.Doc, id: u32) -> X12Details {
+private fn jd_X12Details(d: json.Doc, id: u32) -> X12Details {
     X12Details(
         match codec.member(d, id, "transactionSet") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "version") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_EdiType(inout w: json.Writer, v: EdiType) {
+private fn js_EdiType(inout w: json.Writer, v: EdiType) {
     w.begin_object()
     match v {
         EdiType_x12Details(x) => {
@@ -730,7 +730,7 @@ fn js_EdiType(inout w: json.Writer, v: EdiType) {
     w.end_object()
 }
 
-fn jd_EdiType(d: json.Doc, id: u32) -> EdiType {
+private fn jd_EdiType(d: json.Doc, id: u32) -> EdiType {
     match codec.member(d, id, "x12Details") {
         Some(n) => return EdiType_x12Details(jd_X12Details(d, n))
         None => {}
@@ -744,7 +744,7 @@ fn jd_EdiType(d: json.Doc, id: u32) -> EdiType {
     EdiType_Unknown(String.from(""))
 }
 
-fn js_S3Location(inout w: json.Writer, v: S3Location) {
+private fn js_S3Location(inout w: json.Writer, v: S3Location) {
     w.begin_object()
     match v.bucket_name {
         Some(x) => {
@@ -763,14 +763,14 @@ fn js_S3Location(inout w: json.Writer, v: S3Location) {
     w.end_object()
 }
 
-fn jd_S3Location(d: json.Doc, id: u32) -> S3Location {
+private fn jd_S3Location(d: json.Doc, id: u32) -> S3Location {
     S3Location(
         match codec.member(d, id, "bucketName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "key") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_EdiConfiguration(inout w: json.Writer, v: EdiConfiguration) {
+private fn js_EdiConfiguration(inout w: json.Writer, v: EdiConfiguration) {
     w.begin_object()
     match v.capability_direction {
         Some(x) => {
@@ -790,7 +790,7 @@ fn js_EdiConfiguration(inout w: json.Writer, v: EdiConfiguration) {
     w.end_object()
 }
 
-fn jd_EdiConfiguration(d: json.Doc, id: u32) -> EdiConfiguration {
+private fn jd_EdiConfiguration(d: json.Doc, id: u32) -> EdiConfiguration {
     EdiConfiguration(
         match codec.member(d, id, "capabilityDirection") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "type") { Some(n) => jd_EdiType(d, n), None => EdiType_Unknown(String.from("")) },
@@ -800,7 +800,7 @@ fn jd_EdiConfiguration(d: json.Doc, id: u32) -> EdiConfiguration {
     )
 }
 
-fn js_CapabilityConfiguration(inout w: json.Writer, v: CapabilityConfiguration) {
+private fn js_CapabilityConfiguration(inout w: json.Writer, v: CapabilityConfiguration) {
     w.begin_object()
     match v {
         CapabilityConfiguration_edi(x) => {
@@ -812,7 +812,7 @@ fn js_CapabilityConfiguration(inout w: json.Writer, v: CapabilityConfiguration) 
     w.end_object()
 }
 
-fn jd_CapabilityConfiguration(d: json.Doc, id: u32) -> CapabilityConfiguration {
+private fn jd_CapabilityConfiguration(d: json.Doc, id: u32) -> CapabilityConfiguration {
     match codec.member(d, id, "edi") {
         Some(n) => return CapabilityConfiguration_edi(jd_EdiConfiguration(d, n))
         None => {}
@@ -826,7 +826,7 @@ fn jd_CapabilityConfiguration(d: json.Doc, id: u32) -> CapabilityConfiguration {
     CapabilityConfiguration_Unknown(String.from(""))
 }
 
-fn js_CInstructionsDocuments(inout w: json.Writer, v: List[S3Location]) {
+private fn js_CInstructionsDocuments(inout w: json.Writer, v: List[S3Location]) {
     w.begin_array()
     for x in v {
         js_S3Location(inout w, x)
@@ -834,7 +834,7 @@ fn js_CInstructionsDocuments(inout w: json.Writer, v: List[S3Location]) {
     w.end_array()
 }
 
-fn jd_CInstructionsDocuments(d: json.Doc, id: u32) -> List[S3Location] {
+private fn jd_CInstructionsDocuments(d: json.Doc, id: u32) -> List[S3Location] {
     let mut out: List[S3Location] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -843,7 +843,7 @@ fn jd_CInstructionsDocuments(d: json.Doc, id: u32) -> List[S3Location] {
     out
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -852,14 +852,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -867,7 +867,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -876,7 +876,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_CreateCapabilityRequest(inout w: json.Writer, v: CreateCapabilityRequest) {
+private fn js_CreateCapabilityRequest(inout w: json.Writer, v: CreateCapabilityRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -908,7 +908,7 @@ fn js_CreateCapabilityRequest(inout w: json.Writer, v: CreateCapabilityRequest) 
     w.end_object()
 }
 
-fn jd_CreateCapabilityResponse(d: json.Doc, id: u32) -> CreateCapabilityResponse {
+private fn jd_CreateCapabilityResponse(d: json.Doc, id: u32) -> CreateCapabilityResponse {
     CreateCapabilityResponse(
         match codec.member(d, id, "capabilityId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "capabilityArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -920,7 +920,7 @@ fn jd_CreateCapabilityResponse(d: json.Doc, id: u32) -> CreateCapabilityResponse
     )
 }
 
-fn js_CPartnershipCapabilities(inout w: json.Writer, v: List[String]) {
+private fn js_CPartnershipCapabilities(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -928,7 +928,7 @@ fn js_CPartnershipCapabilities(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CPartnershipCapabilities(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPartnershipCapabilities(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -937,7 +937,7 @@ fn jd_CPartnershipCapabilities(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_X12InterchangeControlHeaders(inout w: json.Writer, v: X12InterchangeControlHeaders) {
+private fn js_X12InterchangeControlHeaders(inout w: json.Writer, v: X12InterchangeControlHeaders) {
     w.begin_object()
     match v.sender_id_qualifier {
         Some(x) => {
@@ -991,7 +991,7 @@ fn js_X12InterchangeControlHeaders(inout w: json.Writer, v: X12InterchangeContro
     w.end_object()
 }
 
-fn jd_X12InterchangeControlHeaders(d: json.Doc, id: u32) -> X12InterchangeControlHeaders {
+private fn jd_X12InterchangeControlHeaders(d: json.Doc, id: u32) -> X12InterchangeControlHeaders {
     X12InterchangeControlHeaders(
         match codec.member(d, id, "senderIdQualifier") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "senderId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1003,7 +1003,7 @@ fn jd_X12InterchangeControlHeaders(d: json.Doc, id: u32) -> X12InterchangeContro
     )
 }
 
-fn js_X12FunctionalGroupHeaders(inout w: json.Writer, v: X12FunctionalGroupHeaders) {
+private fn js_X12FunctionalGroupHeaders(inout w: json.Writer, v: X12FunctionalGroupHeaders) {
     w.begin_object()
     match v.application_sender_code {
         Some(x) => {
@@ -1029,7 +1029,7 @@ fn js_X12FunctionalGroupHeaders(inout w: json.Writer, v: X12FunctionalGroupHeade
     w.end_object()
 }
 
-fn jd_X12FunctionalGroupHeaders(d: json.Doc, id: u32) -> X12FunctionalGroupHeaders {
+private fn jd_X12FunctionalGroupHeaders(d: json.Doc, id: u32) -> X12FunctionalGroupHeaders {
     X12FunctionalGroupHeaders(
         match codec.member(d, id, "applicationSenderCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "applicationReceiverCode") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1037,7 +1037,7 @@ fn jd_X12FunctionalGroupHeaders(d: json.Doc, id: u32) -> X12FunctionalGroupHeade
     )
 }
 
-fn js_X12Delimiters(inout w: json.Writer, v: X12Delimiters) {
+private fn js_X12Delimiters(inout w: json.Writer, v: X12Delimiters) {
     w.begin_object()
     match v.component_separator {
         Some(x) => {
@@ -1063,7 +1063,7 @@ fn js_X12Delimiters(inout w: json.Writer, v: X12Delimiters) {
     w.end_object()
 }
 
-fn jd_X12Delimiters(d: json.Doc, id: u32) -> X12Delimiters {
+private fn jd_X12Delimiters(d: json.Doc, id: u32) -> X12Delimiters {
     X12Delimiters(
         match codec.member(d, id, "componentSeparator") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "dataElementSeparator") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1071,7 +1071,7 @@ fn jd_X12Delimiters(d: json.Doc, id: u32) -> X12Delimiters {
     )
 }
 
-fn js_X12ControlNumbers(inout w: json.Writer, v: X12ControlNumbers) {
+private fn js_X12ControlNumbers(inout w: json.Writer, v: X12ControlNumbers) {
     w.begin_object()
     match v.starting_interchange_control_number {
         Some(x) => {
@@ -1097,7 +1097,7 @@ fn js_X12ControlNumbers(inout w: json.Writer, v: X12ControlNumbers) {
     w.end_object()
 }
 
-fn jd_X12ControlNumbers(d: json.Doc, id: u32) -> X12ControlNumbers {
+private fn jd_X12ControlNumbers(d: json.Doc, id: u32) -> X12ControlNumbers {
     X12ControlNumbers(
         match codec.member(d, id, "startingInterchangeControlNumber") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "startingFunctionalGroupControlNumber") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1105,7 +1105,7 @@ fn jd_X12ControlNumbers(d: json.Doc, id: u32) -> X12ControlNumbers {
     )
 }
 
-fn js_X12OutboundEdiHeaders(inout w: json.Writer, v: X12OutboundEdiHeaders) {
+private fn js_X12OutboundEdiHeaders(inout w: json.Writer, v: X12OutboundEdiHeaders) {
     w.begin_object()
     match v.interchange_control_headers {
         Some(x) => {
@@ -1152,7 +1152,7 @@ fn js_X12OutboundEdiHeaders(inout w: json.Writer, v: X12OutboundEdiHeaders) {
     w.end_object()
 }
 
-fn jd_X12OutboundEdiHeaders(d: json.Doc, id: u32) -> X12OutboundEdiHeaders {
+private fn jd_X12OutboundEdiHeaders(d: json.Doc, id: u32) -> X12OutboundEdiHeaders {
     X12OutboundEdiHeaders(
         match codec.member(d, id, "interchangeControlHeaders") { Some(n) => Some(jd_X12InterchangeControlHeaders(d, n)), None => None },
         match codec.member(d, id, "functionalGroupHeaders") { Some(n) => Some(jd_X12FunctionalGroupHeaders(d, n)), None => None },
@@ -1163,7 +1163,7 @@ fn jd_X12OutboundEdiHeaders(d: json.Doc, id: u32) -> X12OutboundEdiHeaders {
     )
 }
 
-fn js_WrapOptions(inout w: json.Writer, v: WrapOptions) {
+private fn js_WrapOptions(inout w: json.Writer, v: WrapOptions) {
     w.begin_object()
     w.key(sys.lit("wrapBy"))
     w.string(v.wrap_by.bytes())
@@ -1184,7 +1184,7 @@ fn js_WrapOptions(inout w: json.Writer, v: WrapOptions) {
     w.end_object()
 }
 
-fn jd_WrapOptions(d: json.Doc, id: u32) -> WrapOptions {
+private fn jd_WrapOptions(d: json.Doc, id: u32) -> WrapOptions {
     WrapOptions(
         match codec.member(d, id, "wrapBy") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "lineTerminator") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1192,7 +1192,7 @@ fn jd_WrapOptions(d: json.Doc, id: u32) -> WrapOptions {
     )
 }
 
-fn js_X12Envelope(inout w: json.Writer, v: X12Envelope) {
+private fn js_X12Envelope(inout w: json.Writer, v: X12Envelope) {
     w.begin_object()
     match v.common {
         Some(x) => {
@@ -1211,14 +1211,14 @@ fn js_X12Envelope(inout w: json.Writer, v: X12Envelope) {
     w.end_object()
 }
 
-fn jd_X12Envelope(d: json.Doc, id: u32) -> X12Envelope {
+private fn jd_X12Envelope(d: json.Doc, id: u32) -> X12Envelope {
     X12Envelope(
         match codec.member(d, id, "common") { Some(n) => Some(jd_X12OutboundEdiHeaders(d, n)), None => None },
         match codec.member(d, id, "wrapOptions") { Some(n) => Some(jd_WrapOptions(d, n)), None => None }
     )
 }
 
-fn js_OutboundEdiOptions(inout w: json.Writer, v: OutboundEdiOptions) {
+private fn js_OutboundEdiOptions(inout w: json.Writer, v: OutboundEdiOptions) {
     w.begin_object()
     match v {
         OutboundEdiOptions_x12(x) => {
@@ -1230,7 +1230,7 @@ fn js_OutboundEdiOptions(inout w: json.Writer, v: OutboundEdiOptions) {
     w.end_object()
 }
 
-fn jd_OutboundEdiOptions(d: json.Doc, id: u32) -> OutboundEdiOptions {
+private fn jd_OutboundEdiOptions(d: json.Doc, id: u32) -> OutboundEdiOptions {
     match codec.member(d, id, "x12") {
         Some(n) => return OutboundEdiOptions_x12(jd_X12Envelope(d, n))
         None => {}
@@ -1244,7 +1244,7 @@ fn jd_OutboundEdiOptions(d: json.Doc, id: u32) -> OutboundEdiOptions {
     OutboundEdiOptions_Unknown(String.from(""))
 }
 
-fn js_X12AcknowledgmentOptions(inout w: json.Writer, v: X12AcknowledgmentOptions) {
+private fn js_X12AcknowledgmentOptions(inout w: json.Writer, v: X12AcknowledgmentOptions) {
     w.begin_object()
     w.key(sys.lit("functionalAcknowledgment"))
     w.string(v.functional_acknowledgment.bytes())
@@ -1253,14 +1253,14 @@ fn js_X12AcknowledgmentOptions(inout w: json.Writer, v: X12AcknowledgmentOptions
     w.end_object()
 }
 
-fn jd_X12AcknowledgmentOptions(d: json.Doc, id: u32) -> X12AcknowledgmentOptions {
+private fn jd_X12AcknowledgmentOptions(d: json.Doc, id: u32) -> X12AcknowledgmentOptions {
     X12AcknowledgmentOptions(
         match codec.member(d, id, "functionalAcknowledgment") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "technicalAcknowledgment") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_X12InboundEdiOptions(inout w: json.Writer, v: X12InboundEdiOptions) {
+private fn js_X12InboundEdiOptions(inout w: json.Writer, v: X12InboundEdiOptions) {
     w.begin_object()
     match v.acknowledgment_options {
         Some(x) => {
@@ -1272,13 +1272,13 @@ fn js_X12InboundEdiOptions(inout w: json.Writer, v: X12InboundEdiOptions) {
     w.end_object()
 }
 
-fn jd_X12InboundEdiOptions(d: json.Doc, id: u32) -> X12InboundEdiOptions {
+private fn jd_X12InboundEdiOptions(d: json.Doc, id: u32) -> X12InboundEdiOptions {
     X12InboundEdiOptions(
         match codec.member(d, id, "acknowledgmentOptions") { Some(n) => Some(jd_X12AcknowledgmentOptions(d, n)), None => None }
     )
 }
 
-fn js_InboundEdiOptions(inout w: json.Writer, v: InboundEdiOptions) {
+private fn js_InboundEdiOptions(inout w: json.Writer, v: InboundEdiOptions) {
     w.begin_object()
     match v.x12 {
         Some(x) => {
@@ -1290,13 +1290,13 @@ fn js_InboundEdiOptions(inout w: json.Writer, v: InboundEdiOptions) {
     w.end_object()
 }
 
-fn jd_InboundEdiOptions(d: json.Doc, id: u32) -> InboundEdiOptions {
+private fn jd_InboundEdiOptions(d: json.Doc, id: u32) -> InboundEdiOptions {
     InboundEdiOptions(
         match codec.member(d, id, "x12") { Some(n) => Some(jd_X12InboundEdiOptions(d, n)), None => None }
     )
 }
 
-fn js_CapabilityOptions(inout w: json.Writer, v: CapabilityOptions) {
+private fn js_CapabilityOptions(inout w: json.Writer, v: CapabilityOptions) {
     w.begin_object()
     match v.outbound_edi {
         Some(x) => {
@@ -1315,14 +1315,14 @@ fn js_CapabilityOptions(inout w: json.Writer, v: CapabilityOptions) {
     w.end_object()
 }
 
-fn jd_CapabilityOptions(d: json.Doc, id: u32) -> CapabilityOptions {
+private fn jd_CapabilityOptions(d: json.Doc, id: u32) -> CapabilityOptions {
     CapabilityOptions(
         match codec.member(d, id, "outboundEdi") { Some(n) => Some(jd_OutboundEdiOptions(d, n)), None => None },
         match codec.member(d, id, "inboundEdi") { Some(n) => Some(jd_InboundEdiOptions(d, n)), None => None }
     )
 }
 
-fn js_CreatePartnershipRequest(inout w: json.Writer, v: CreatePartnershipRequest) {
+private fn js_CreatePartnershipRequest(inout w: json.Writer, v: CreatePartnershipRequest) {
     w.begin_object()
     w.key(sys.lit("profileId"))
     w.string(v.profile_id.bytes())
@@ -1363,7 +1363,7 @@ fn js_CreatePartnershipRequest(inout w: json.Writer, v: CreatePartnershipRequest
     w.end_object()
 }
 
-fn jd_CreatePartnershipResponse(d: json.Doc, id: u32) -> CreatePartnershipResponse {
+private fn jd_CreatePartnershipResponse(d: json.Doc, id: u32) -> CreatePartnershipResponse {
     CreatePartnershipResponse(
         match codec.member(d, id, "profileId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "partnershipId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1378,7 +1378,7 @@ fn jd_CreatePartnershipResponse(d: json.Doc, id: u32) -> CreatePartnershipRespon
     )
 }
 
-fn js_CreateProfileRequest(inout w: json.Writer, v: CreateProfileRequest) {
+private fn js_CreateProfileRequest(inout w: json.Writer, v: CreateProfileRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1412,7 +1412,7 @@ fn js_CreateProfileRequest(inout w: json.Writer, v: CreateProfileRequest) {
     w.end_object()
 }
 
-fn jd_CreateProfileResponse(d: json.Doc, id: u32) -> CreateProfileResponse {
+private fn jd_CreateProfileResponse(d: json.Doc, id: u32) -> CreateProfileResponse {
     CreateProfileResponse(
         match codec.member(d, id, "profileId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "profileArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1426,7 +1426,7 @@ fn jd_CreateProfileResponse(d: json.Doc, id: u32) -> CreateProfileResponse {
     )
 }
 
-fn js_TemplateDetails(inout w: json.Writer, v: TemplateDetails) {
+private fn js_TemplateDetails(inout w: json.Writer, v: TemplateDetails) {
     w.begin_object()
     match v {
         TemplateDetails_x12(x) => {
@@ -1438,7 +1438,7 @@ fn js_TemplateDetails(inout w: json.Writer, v: TemplateDetails) {
     w.end_object()
 }
 
-fn js_CreateStarterMappingTemplateRequest(inout w: json.Writer, v: CreateStarterMappingTemplateRequest) {
+private fn js_CreateStarterMappingTemplateRequest(inout w: json.Writer, v: CreateStarterMappingTemplateRequest) {
     w.begin_object()
     match v.output_sample_location {
         Some(x) => {
@@ -1454,13 +1454,13 @@ fn js_CreateStarterMappingTemplateRequest(inout w: json.Writer, v: CreateStarter
     w.end_object()
 }
 
-fn jd_CreateStarterMappingTemplateResponse(d: json.Doc, id: u32) -> CreateStarterMappingTemplateResponse {
+private fn jd_CreateStarterMappingTemplateResponse(d: json.Doc, id: u32) -> CreateStarterMappingTemplateResponse {
     CreateStarterMappingTemplateResponse(
         match codec.member(d, id, "mappingTemplate") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_FormatOptions(inout w: json.Writer, v: FormatOptions) {
+private fn js_FormatOptions(inout w: json.Writer, v: FormatOptions) {
     w.begin_object()
     match v {
         FormatOptions_x12(x) => {
@@ -1472,7 +1472,7 @@ fn js_FormatOptions(inout w: json.Writer, v: FormatOptions) {
     w.end_object()
 }
 
-fn jd_FormatOptions(d: json.Doc, id: u32) -> FormatOptions {
+private fn jd_FormatOptions(d: json.Doc, id: u32) -> FormatOptions {
     match codec.member(d, id, "x12") {
         Some(n) => return FormatOptions_x12(jd_X12Details(d, n))
         None => {}
@@ -1486,20 +1486,20 @@ fn jd_FormatOptions(d: json.Doc, id: u32) -> FormatOptions {
     FormatOptions_Unknown(String.from(""))
 }
 
-fn js_X12SplitOptions(inout w: json.Writer, v: X12SplitOptions) {
+private fn js_X12SplitOptions(inout w: json.Writer, v: X12SplitOptions) {
     w.begin_object()
     w.key(sys.lit("splitBy"))
     w.string(v.split_by.bytes())
     w.end_object()
 }
 
-fn jd_X12SplitOptions(d: json.Doc, id: u32) -> X12SplitOptions {
+private fn jd_X12SplitOptions(d: json.Doc, id: u32) -> X12SplitOptions {
     X12SplitOptions(
         match codec.member(d, id, "splitBy") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CCodeList(inout w: json.Writer, v: List[String]) {
+private fn js_CCodeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1507,7 +1507,7 @@ fn js_CCodeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CCodeList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CCodeList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1516,7 +1516,7 @@ fn jd_CCodeList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_X12CodeListValidationRule(inout w: json.Writer, v: X12CodeListValidationRule) {
+private fn js_X12CodeListValidationRule(inout w: json.Writer, v: X12CodeListValidationRule) {
     w.begin_object()
     w.key(sys.lit("elementId"))
     w.string(v.element_id.bytes())
@@ -1537,7 +1537,7 @@ fn js_X12CodeListValidationRule(inout w: json.Writer, v: X12CodeListValidationRu
     w.end_object()
 }
 
-fn jd_X12CodeListValidationRule(d: json.Doc, id: u32) -> X12CodeListValidationRule {
+private fn jd_X12CodeListValidationRule(d: json.Doc, id: u32) -> X12CodeListValidationRule {
     X12CodeListValidationRule(
         match codec.member(d, id, "elementId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "codesToAdd") { Some(n) => Some(jd_CCodeList(d, n)), None => None },
@@ -1545,7 +1545,7 @@ fn jd_X12CodeListValidationRule(d: json.Doc, id: u32) -> X12CodeListValidationRu
     )
 }
 
-fn js_X12ElementLengthValidationRule(inout w: json.Writer, v: X12ElementLengthValidationRule) {
+private fn js_X12ElementLengthValidationRule(inout w: json.Writer, v: X12ElementLengthValidationRule) {
     w.begin_object()
     w.key(sys.lit("elementId"))
     w.string(v.element_id.bytes())
@@ -1556,7 +1556,7 @@ fn js_X12ElementLengthValidationRule(inout w: json.Writer, v: X12ElementLengthVa
     w.end_object()
 }
 
-fn jd_X12ElementLengthValidationRule(d: json.Doc, id: u32) -> X12ElementLengthValidationRule {
+private fn jd_X12ElementLengthValidationRule(d: json.Doc, id: u32) -> X12ElementLengthValidationRule {
     X12ElementLengthValidationRule(
         match codec.member(d, id, "elementId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "maxLength") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1564,7 +1564,7 @@ fn jd_X12ElementLengthValidationRule(d: json.Doc, id: u32) -> X12ElementLengthVa
     )
 }
 
-fn js_X12ElementRequirementValidationRule(inout w: json.Writer, v: X12ElementRequirementValidationRule) {
+private fn js_X12ElementRequirementValidationRule(inout w: json.Writer, v: X12ElementRequirementValidationRule) {
     w.begin_object()
     w.key(sys.lit("elementPosition"))
     w.string(v.element_position.bytes())
@@ -1573,14 +1573,14 @@ fn js_X12ElementRequirementValidationRule(inout w: json.Writer, v: X12ElementReq
     w.end_object()
 }
 
-fn jd_X12ElementRequirementValidationRule(d: json.Doc, id: u32) -> X12ElementRequirementValidationRule {
+private fn jd_X12ElementRequirementValidationRule(d: json.Doc, id: u32) -> X12ElementRequirementValidationRule {
     X12ElementRequirementValidationRule(
         match codec.member(d, id, "elementPosition") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "requirement") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_X12ValidationRule(inout w: json.Writer, v: X12ValidationRule) {
+private fn js_X12ValidationRule(inout w: json.Writer, v: X12ValidationRule) {
     w.begin_object()
     match v {
         X12ValidationRule_codeListValidationRule(x) => {
@@ -1600,7 +1600,7 @@ fn js_X12ValidationRule(inout w: json.Writer, v: X12ValidationRule) {
     w.end_object()
 }
 
-fn jd_X12ValidationRule(d: json.Doc, id: u32) -> X12ValidationRule {
+private fn jd_X12ValidationRule(d: json.Doc, id: u32) -> X12ValidationRule {
     match codec.member(d, id, "codeListValidationRule") {
         Some(n) => return X12ValidationRule_codeListValidationRule(jd_X12CodeListValidationRule(d, n))
         None => {}
@@ -1622,7 +1622,7 @@ fn jd_X12ValidationRule(d: json.Doc, id: u32) -> X12ValidationRule {
     X12ValidationRule_Unknown(String.from(""))
 }
 
-fn js_CX12ValidationRules(inout w: json.Writer, v: List[X12ValidationRule]) {
+private fn js_CX12ValidationRules(inout w: json.Writer, v: List[X12ValidationRule]) {
     w.begin_array()
     for x in v {
         js_X12ValidationRule(inout w, x)
@@ -1630,7 +1630,7 @@ fn js_CX12ValidationRules(inout w: json.Writer, v: List[X12ValidationRule]) {
     w.end_array()
 }
 
-fn jd_CX12ValidationRules(d: json.Doc, id: u32) -> List[X12ValidationRule] {
+private fn jd_CX12ValidationRules(d: json.Doc, id: u32) -> List[X12ValidationRule] {
     let mut out: List[X12ValidationRule] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1639,7 +1639,7 @@ fn jd_CX12ValidationRules(d: json.Doc, id: u32) -> List[X12ValidationRule] {
     out
 }
 
-fn js_X12ValidationOptions(inout w: json.Writer, v: X12ValidationOptions) {
+private fn js_X12ValidationOptions(inout w: json.Writer, v: X12ValidationOptions) {
     w.begin_object()
     match v.validation_rules {
         Some(x) => {
@@ -1651,13 +1651,13 @@ fn js_X12ValidationOptions(inout w: json.Writer, v: X12ValidationOptions) {
     w.end_object()
 }
 
-fn jd_X12ValidationOptions(d: json.Doc, id: u32) -> X12ValidationOptions {
+private fn jd_X12ValidationOptions(d: json.Doc, id: u32) -> X12ValidationOptions {
     X12ValidationOptions(
         match codec.member(d, id, "validationRules") { Some(n) => Some(jd_CX12ValidationRules(d, n)), None => None }
     )
 }
 
-fn js_X12AdvancedOptions(inout w: json.Writer, v: X12AdvancedOptions) {
+private fn js_X12AdvancedOptions(inout w: json.Writer, v: X12AdvancedOptions) {
     w.begin_object()
     match v.split_options {
         Some(x) => {
@@ -1676,14 +1676,14 @@ fn js_X12AdvancedOptions(inout w: json.Writer, v: X12AdvancedOptions) {
     w.end_object()
 }
 
-fn jd_X12AdvancedOptions(d: json.Doc, id: u32) -> X12AdvancedOptions {
+private fn jd_X12AdvancedOptions(d: json.Doc, id: u32) -> X12AdvancedOptions {
     X12AdvancedOptions(
         match codec.member(d, id, "splitOptions") { Some(n) => Some(jd_X12SplitOptions(d, n)), None => None },
         match codec.member(d, id, "validationOptions") { Some(n) => Some(jd_X12ValidationOptions(d, n)), None => None }
     )
 }
 
-fn js_AdvancedOptions(inout w: json.Writer, v: AdvancedOptions) {
+private fn js_AdvancedOptions(inout w: json.Writer, v: AdvancedOptions) {
     w.begin_object()
     match v.x12 {
         Some(x) => {
@@ -1695,13 +1695,13 @@ fn js_AdvancedOptions(inout w: json.Writer, v: AdvancedOptions) {
     w.end_object()
 }
 
-fn jd_AdvancedOptions(d: json.Doc, id: u32) -> AdvancedOptions {
+private fn jd_AdvancedOptions(d: json.Doc, id: u32) -> AdvancedOptions {
     AdvancedOptions(
         match codec.member(d, id, "x12") { Some(n) => Some(jd_X12AdvancedOptions(d, n)), None => None }
     )
 }
 
-fn js_InputConversion(inout w: json.Writer, v: InputConversion) {
+private fn js_InputConversion(inout w: json.Writer, v: InputConversion) {
     w.begin_object()
     w.key(sys.lit("fromFormat"))
     w.string(v.from_format.bytes())
@@ -1722,7 +1722,7 @@ fn js_InputConversion(inout w: json.Writer, v: InputConversion) {
     w.end_object()
 }
 
-fn jd_InputConversion(d: json.Doc, id: u32) -> InputConversion {
+private fn jd_InputConversion(d: json.Doc, id: u32) -> InputConversion {
     InputConversion(
         match codec.member(d, id, "fromFormat") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "formatOptions") { Some(n) => Some(jd_FormatOptions(d, n)), None => None },
@@ -1730,7 +1730,7 @@ fn jd_InputConversion(d: json.Doc, id: u32) -> InputConversion {
     )
 }
 
-fn js_Mapping(inout w: json.Writer, v: Mapping) {
+private fn js_Mapping(inout w: json.Writer, v: Mapping) {
     w.begin_object()
     w.key(sys.lit("templateLanguage"))
     w.string(v.template_language.bytes())
@@ -1744,14 +1744,14 @@ fn js_Mapping(inout w: json.Writer, v: Mapping) {
     w.end_object()
 }
 
-fn jd_Mapping(d: json.Doc, id: u32) -> Mapping {
+private fn jd_Mapping(d: json.Doc, id: u32) -> Mapping {
     Mapping(
         match codec.member(d, id, "templateLanguage") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "template") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_OutputConversion(inout w: json.Writer, v: OutputConversion) {
+private fn js_OutputConversion(inout w: json.Writer, v: OutputConversion) {
     w.begin_object()
     w.key(sys.lit("toFormat"))
     w.string(v.to_format.bytes())
@@ -1772,7 +1772,7 @@ fn js_OutputConversion(inout w: json.Writer, v: OutputConversion) {
     w.end_object()
 }
 
-fn jd_OutputConversion(d: json.Doc, id: u32) -> OutputConversion {
+private fn jd_OutputConversion(d: json.Doc, id: u32) -> OutputConversion {
     OutputConversion(
         match codec.member(d, id, "toFormat") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "formatOptions") { Some(n) => Some(jd_FormatOptions(d, n)), None => None },
@@ -1780,7 +1780,7 @@ fn jd_OutputConversion(d: json.Doc, id: u32) -> OutputConversion {
     )
 }
 
-fn js_SampleDocumentKeys(inout w: json.Writer, v: SampleDocumentKeys) {
+private fn js_SampleDocumentKeys(inout w: json.Writer, v: SampleDocumentKeys) {
     w.begin_object()
     match v.input {
         Some(x) => {
@@ -1799,14 +1799,14 @@ fn js_SampleDocumentKeys(inout w: json.Writer, v: SampleDocumentKeys) {
     w.end_object()
 }
 
-fn jd_SampleDocumentKeys(d: json.Doc, id: u32) -> SampleDocumentKeys {
+private fn jd_SampleDocumentKeys(d: json.Doc, id: u32) -> SampleDocumentKeys {
     SampleDocumentKeys(
         match codec.member(d, id, "input") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "output") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CKeyList(inout w: json.Writer, v: List[SampleDocumentKeys]) {
+private fn js_CKeyList(inout w: json.Writer, v: List[SampleDocumentKeys]) {
     w.begin_array()
     for x in v {
         js_SampleDocumentKeys(inout w, x)
@@ -1814,7 +1814,7 @@ fn js_CKeyList(inout w: json.Writer, v: List[SampleDocumentKeys]) {
     w.end_array()
 }
 
-fn jd_CKeyList(d: json.Doc, id: u32) -> List[SampleDocumentKeys] {
+private fn jd_CKeyList(d: json.Doc, id: u32) -> List[SampleDocumentKeys] {
     let mut out: List[SampleDocumentKeys] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1823,7 +1823,7 @@ fn jd_CKeyList(d: json.Doc, id: u32) -> List[SampleDocumentKeys] {
     out
 }
 
-fn js_SampleDocuments(inout w: json.Writer, v: SampleDocuments) {
+private fn js_SampleDocuments(inout w: json.Writer, v: SampleDocuments) {
     w.begin_object()
     w.key(sys.lit("bucketName"))
     w.string(v.bucket_name.bytes())
@@ -1832,14 +1832,14 @@ fn js_SampleDocuments(inout w: json.Writer, v: SampleDocuments) {
     w.end_object()
 }
 
-fn jd_SampleDocuments(d: json.Doc, id: u32) -> SampleDocuments {
+private fn jd_SampleDocuments(d: json.Doc, id: u32) -> SampleDocuments {
     SampleDocuments(
         match codec.member(d, id, "bucketName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "keys") { Some(n) => jd_CKeyList(d, n), None => List.new() }
     )
 }
 
-fn js_CreateTransformerRequest(inout w: json.Writer, v: CreateTransformerRequest) {
+private fn js_CreateTransformerRequest(inout w: json.Writer, v: CreateTransformerRequest) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -1916,7 +1916,7 @@ fn js_CreateTransformerRequest(inout w: json.Writer, v: CreateTransformerRequest
     w.end_object()
 }
 
-fn jd_CreateTransformerResponse(d: json.Doc, id: u32) -> CreateTransformerResponse {
+private fn jd_CreateTransformerResponse(d: json.Doc, id: u32) -> CreateTransformerResponse {
     CreateTransformerResponse(
         match codec.member(d, id, "transformerId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "transformerArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1934,35 +1934,35 @@ fn jd_CreateTransformerResponse(d: json.Doc, id: u32) -> CreateTransformerRespon
     )
 }
 
-fn js_DeleteCapabilityRequest(inout w: json.Writer, v: DeleteCapabilityRequest) {
+private fn js_DeleteCapabilityRequest(inout w: json.Writer, v: DeleteCapabilityRequest) {
     w.begin_object()
     w.key(sys.lit("capabilityId"))
     w.string(v.capability_id.bytes())
     w.end_object()
 }
 
-fn js_DeletePartnershipRequest(inout w: json.Writer, v: DeletePartnershipRequest) {
+private fn js_DeletePartnershipRequest(inout w: json.Writer, v: DeletePartnershipRequest) {
     w.begin_object()
     w.key(sys.lit("partnershipId"))
     w.string(v.partnership_id.bytes())
     w.end_object()
 }
 
-fn js_DeleteProfileRequest(inout w: json.Writer, v: DeleteProfileRequest) {
+private fn js_DeleteProfileRequest(inout w: json.Writer, v: DeleteProfileRequest) {
     w.begin_object()
     w.key(sys.lit("profileId"))
     w.string(v.profile_id.bytes())
     w.end_object()
 }
 
-fn js_DeleteTransformerRequest(inout w: json.Writer, v: DeleteTransformerRequest) {
+private fn js_DeleteTransformerRequest(inout w: json.Writer, v: DeleteTransformerRequest) {
     w.begin_object()
     w.key(sys.lit("transformerId"))
     w.string(v.transformer_id.bytes())
     w.end_object()
 }
 
-fn js_GenerateMappingRequest(inout w: json.Writer, v: GenerateMappingRequest) {
+private fn js_GenerateMappingRequest(inout w: json.Writer, v: GenerateMappingRequest) {
     w.begin_object()
     w.key(sys.lit("inputFileContent"))
     w.string(v.input_file_content.bytes())
@@ -1973,21 +1973,21 @@ fn js_GenerateMappingRequest(inout w: json.Writer, v: GenerateMappingRequest) {
     w.end_object()
 }
 
-fn jd_GenerateMappingResponse(d: json.Doc, id: u32) -> GenerateMappingResponse {
+private fn jd_GenerateMappingResponse(d: json.Doc, id: u32) -> GenerateMappingResponse {
     GenerateMappingResponse(
         match codec.member(d, id, "mappingTemplate") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "mappingAccuracy") { Some(n) => Some(codec.j_f64(d, n)), None => None }
     )
 }
 
-fn js_GetCapabilityRequest(inout w: json.Writer, v: GetCapabilityRequest) {
+private fn js_GetCapabilityRequest(inout w: json.Writer, v: GetCapabilityRequest) {
     w.begin_object()
     w.key(sys.lit("capabilityId"))
     w.string(v.capability_id.bytes())
     w.end_object()
 }
 
-fn jd_GetCapabilityResponse(d: json.Doc, id: u32) -> GetCapabilityResponse {
+private fn jd_GetCapabilityResponse(d: json.Doc, id: u32) -> GetCapabilityResponse {
     GetCapabilityResponse(
         match codec.member(d, id, "capabilityId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "capabilityArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2000,14 +2000,14 @@ fn jd_GetCapabilityResponse(d: json.Doc, id: u32) -> GetCapabilityResponse {
     )
 }
 
-fn js_GetPartnershipRequest(inout w: json.Writer, v: GetPartnershipRequest) {
+private fn js_GetPartnershipRequest(inout w: json.Writer, v: GetPartnershipRequest) {
     w.begin_object()
     w.key(sys.lit("partnershipId"))
     w.string(v.partnership_id.bytes())
     w.end_object()
 }
 
-fn jd_GetPartnershipResponse(d: json.Doc, id: u32) -> GetPartnershipResponse {
+private fn jd_GetPartnershipResponse(d: json.Doc, id: u32) -> GetPartnershipResponse {
     GetPartnershipResponse(
         match codec.member(d, id, "profileId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "partnershipId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2023,14 +2023,14 @@ fn jd_GetPartnershipResponse(d: json.Doc, id: u32) -> GetPartnershipResponse {
     )
 }
 
-fn js_GetProfileRequest(inout w: json.Writer, v: GetProfileRequest) {
+private fn js_GetProfileRequest(inout w: json.Writer, v: GetProfileRequest) {
     w.begin_object()
     w.key(sys.lit("profileId"))
     w.string(v.profile_id.bytes())
     w.end_object()
 }
 
-fn jd_GetProfileResponse(d: json.Doc, id: u32) -> GetProfileResponse {
+private fn jd_GetProfileResponse(d: json.Doc, id: u32) -> GetProfileResponse {
     GetProfileResponse(
         match codec.member(d, id, "profileId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "profileArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2045,14 +2045,14 @@ fn jd_GetProfileResponse(d: json.Doc, id: u32) -> GetProfileResponse {
     )
 }
 
-fn js_GetTransformerRequest(inout w: json.Writer, v: GetTransformerRequest) {
+private fn js_GetTransformerRequest(inout w: json.Writer, v: GetTransformerRequest) {
     w.begin_object()
     w.key(sys.lit("transformerId"))
     w.string(v.transformer_id.bytes())
     w.end_object()
 }
 
-fn jd_GetTransformerResponse(d: json.Doc, id: u32) -> GetTransformerResponse {
+private fn jd_GetTransformerResponse(d: json.Doc, id: u32) -> GetTransformerResponse {
     GetTransformerResponse(
         match codec.member(d, id, "transformerId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "transformerArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2071,7 +2071,7 @@ fn jd_GetTransformerResponse(d: json.Doc, id: u32) -> GetTransformerResponse {
     )
 }
 
-fn js_GetTransformerJobRequest(inout w: json.Writer, v: GetTransformerJobRequest) {
+private fn js_GetTransformerJobRequest(inout w: json.Writer, v: GetTransformerJobRequest) {
     w.begin_object()
     w.key(sys.lit("transformerJobId"))
     w.string(v.transformer_job_id.bytes())
@@ -2080,7 +2080,7 @@ fn js_GetTransformerJobRequest(inout w: json.Writer, v: GetTransformerJobRequest
     w.end_object()
 }
 
-fn jd_CS3LocationList(d: json.Doc, id: u32) -> List[S3Location] {
+private fn jd_CS3LocationList(d: json.Doc, id: u32) -> List[S3Location] {
     let mut out: List[S3Location] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2089,7 +2089,7 @@ fn jd_CS3LocationList(d: json.Doc, id: u32) -> List[S3Location] {
     out
 }
 
-fn jd_GetTransformerJobResponse(d: json.Doc, id: u32) -> GetTransformerJobResponse {
+private fn jd_GetTransformerJobResponse(d: json.Doc, id: u32) -> GetTransformerJobResponse {
     GetTransformerJobResponse(
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "outputFiles") { Some(n) => Some(jd_CS3LocationList(d, n)), None => None },
@@ -2097,7 +2097,7 @@ fn jd_GetTransformerJobResponse(d: json.Doc, id: u32) -> GetTransformerJobRespon
     )
 }
 
-fn js_ListCapabilitiesRequest(inout w: json.Writer, v: ListCapabilitiesRequest) {
+private fn js_ListCapabilitiesRequest(inout w: json.Writer, v: ListCapabilitiesRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -2116,7 +2116,7 @@ fn js_ListCapabilitiesRequest(inout w: json.Writer, v: ListCapabilitiesRequest) 
     w.end_object()
 }
 
-fn jd_CapabilitySummary(d: json.Doc, id: u32) -> CapabilitySummary {
+private fn jd_CapabilitySummary(d: json.Doc, id: u32) -> CapabilitySummary {
     CapabilitySummary(
         match codec.member(d, id, "capabilityId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2126,7 +2126,7 @@ fn jd_CapabilitySummary(d: json.Doc, id: u32) -> CapabilitySummary {
     )
 }
 
-fn jd_CCapabilityList(d: json.Doc, id: u32) -> List[CapabilitySummary] {
+private fn jd_CCapabilityList(d: json.Doc, id: u32) -> List[CapabilitySummary] {
     let mut out: List[CapabilitySummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2135,14 +2135,14 @@ fn jd_CCapabilityList(d: json.Doc, id: u32) -> List[CapabilitySummary] {
     out
 }
 
-fn jd_ListCapabilitiesResponse(d: json.Doc, id: u32) -> ListCapabilitiesResponse {
+private fn jd_ListCapabilitiesResponse(d: json.Doc, id: u32) -> ListCapabilitiesResponse {
     ListCapabilitiesResponse(
         match codec.member(d, id, "capabilities") { Some(n) => jd_CCapabilityList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListPartnershipsRequest(inout w: json.Writer, v: ListPartnershipsRequest) {
+private fn js_ListPartnershipsRequest(inout w: json.Writer, v: ListPartnershipsRequest) {
     w.begin_object()
     match v.profile_id {
         Some(x) => {
@@ -2168,7 +2168,7 @@ fn js_ListPartnershipsRequest(inout w: json.Writer, v: ListPartnershipsRequest) 
     w.end_object()
 }
 
-fn jd_PartnershipSummary(d: json.Doc, id: u32) -> PartnershipSummary {
+private fn jd_PartnershipSummary(d: json.Doc, id: u32) -> PartnershipSummary {
     PartnershipSummary(
         match codec.member(d, id, "profileId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "partnershipId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2181,7 +2181,7 @@ fn jd_PartnershipSummary(d: json.Doc, id: u32) -> PartnershipSummary {
     )
 }
 
-fn jd_CPartnershipList(d: json.Doc, id: u32) -> List[PartnershipSummary] {
+private fn jd_CPartnershipList(d: json.Doc, id: u32) -> List[PartnershipSummary] {
     let mut out: List[PartnershipSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2190,14 +2190,14 @@ fn jd_CPartnershipList(d: json.Doc, id: u32) -> List[PartnershipSummary] {
     out
 }
 
-fn jd_ListPartnershipsResponse(d: json.Doc, id: u32) -> ListPartnershipsResponse {
+private fn jd_ListPartnershipsResponse(d: json.Doc, id: u32) -> ListPartnershipsResponse {
     ListPartnershipsResponse(
         match codec.member(d, id, "partnerships") { Some(n) => jd_CPartnershipList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListProfilesRequest(inout w: json.Writer, v: ListProfilesRequest) {
+private fn js_ListProfilesRequest(inout w: json.Writer, v: ListProfilesRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -2216,7 +2216,7 @@ fn js_ListProfilesRequest(inout w: json.Writer, v: ListProfilesRequest) {
     w.end_object()
 }
 
-fn jd_ProfileSummary(d: json.Doc, id: u32) -> ProfileSummary {
+private fn jd_ProfileSummary(d: json.Doc, id: u32) -> ProfileSummary {
     ProfileSummary(
         match codec.member(d, id, "profileId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2228,7 +2228,7 @@ fn jd_ProfileSummary(d: json.Doc, id: u32) -> ProfileSummary {
     )
 }
 
-fn jd_CProfileList(d: json.Doc, id: u32) -> List[ProfileSummary] {
+private fn jd_CProfileList(d: json.Doc, id: u32) -> List[ProfileSummary] {
     let mut out: List[ProfileSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2237,27 +2237,27 @@ fn jd_CProfileList(d: json.Doc, id: u32) -> List[ProfileSummary] {
     out
 }
 
-fn jd_ListProfilesResponse(d: json.Doc, id: u32) -> ListProfilesResponse {
+private fn jd_ListProfilesResponse(d: json.Doc, id: u32) -> ListProfilesResponse {
     ListProfilesResponse(
         match codec.member(d, id, "profiles") { Some(n) => jd_CProfileList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagList(d, n)), None => None }
     )
 }
 
-fn js_ListTransformersRequest(inout w: json.Writer, v: ListTransformersRequest) {
+private fn js_ListTransformersRequest(inout w: json.Writer, v: ListTransformersRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -2276,7 +2276,7 @@ fn js_ListTransformersRequest(inout w: json.Writer, v: ListTransformersRequest) 
     w.end_object()
 }
 
-fn jd_TransformerSummary(d: json.Doc, id: u32) -> TransformerSummary {
+private fn jd_TransformerSummary(d: json.Doc, id: u32) -> TransformerSummary {
     TransformerSummary(
         match codec.member(d, id, "transformerId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2294,7 +2294,7 @@ fn jd_TransformerSummary(d: json.Doc, id: u32) -> TransformerSummary {
     )
 }
 
-fn jd_CTransformerList(d: json.Doc, id: u32) -> List[TransformerSummary] {
+private fn jd_CTransformerList(d: json.Doc, id: u32) -> List[TransformerSummary] {
     let mut out: List[TransformerSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2303,14 +2303,14 @@ fn jd_CTransformerList(d: json.Doc, id: u32) -> List[TransformerSummary] {
     out
 }
 
-fn jd_ListTransformersResponse(d: json.Doc, id: u32) -> ListTransformersResponse {
+private fn jd_ListTransformersResponse(d: json.Doc, id: u32) -> ListTransformersResponse {
     ListTransformersResponse(
         match codec.member(d, id, "transformers") { Some(n) => jd_CTransformerList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_StartTransformerJobRequest(inout w: json.Writer, v: StartTransformerJobRequest) {
+private fn js_StartTransformerJobRequest(inout w: json.Writer, v: StartTransformerJobRequest) {
     w.begin_object()
     w.key(sys.lit("inputFile"))
     js_S3Location(inout w, v.input_file)
@@ -2328,13 +2328,13 @@ fn js_StartTransformerJobRequest(inout w: json.Writer, v: StartTransformerJobReq
     w.end_object()
 }
 
-fn jd_StartTransformerJobResponse(d: json.Doc, id: u32) -> StartTransformerJobResponse {
+private fn jd_StartTransformerJobResponse(d: json.Doc, id: u32) -> StartTransformerJobResponse {
     StartTransformerJobResponse(
         match codec.member(d, id, "transformerJobId") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
@@ -2343,7 +2343,7 @@ fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.end_object()
 }
 
-fn js_InputFileSource(inout w: json.Writer, v: InputFileSource) {
+private fn js_InputFileSource(inout w: json.Writer, v: InputFileSource) {
     w.begin_object()
     match v {
         InputFileSource_fileContent(x) => {
@@ -2355,7 +2355,7 @@ fn js_InputFileSource(inout w: json.Writer, v: InputFileSource) {
     w.end_object()
 }
 
-fn js_ConversionSource(inout w: json.Writer, v: ConversionSource) {
+private fn js_ConversionSource(inout w: json.Writer, v: ConversionSource) {
     w.begin_object()
     w.key(sys.lit("fileFormat"))
     w.string(v.file_format.bytes())
@@ -2364,7 +2364,7 @@ fn js_ConversionSource(inout w: json.Writer, v: ConversionSource) {
     w.end_object()
 }
 
-fn js_ConversionTargetFormatDetails(inout w: json.Writer, v: ConversionTargetFormatDetails) {
+private fn js_ConversionTargetFormatDetails(inout w: json.Writer, v: ConversionTargetFormatDetails) {
     w.begin_object()
     match v {
         ConversionTargetFormatDetails_x12(x) => {
@@ -2376,7 +2376,7 @@ fn js_ConversionTargetFormatDetails(inout w: json.Writer, v: ConversionTargetFor
     w.end_object()
 }
 
-fn js_OutputSampleFileSource(inout w: json.Writer, v: OutputSampleFileSource) {
+private fn js_OutputSampleFileSource(inout w: json.Writer, v: OutputSampleFileSource) {
     w.begin_object()
     match v {
         OutputSampleFileSource_fileLocation(x) => {
@@ -2388,7 +2388,7 @@ fn js_OutputSampleFileSource(inout w: json.Writer, v: OutputSampleFileSource) {
     w.end_object()
 }
 
-fn js_ConversionTarget(inout w: json.Writer, v: ConversionTarget) {
+private fn js_ConversionTarget(inout w: json.Writer, v: ConversionTarget) {
     w.begin_object()
     w.key(sys.lit("fileFormat"))
     w.string(v.file_format.bytes())
@@ -2416,7 +2416,7 @@ fn js_ConversionTarget(inout w: json.Writer, v: ConversionTarget) {
     w.end_object()
 }
 
-fn js_TestConversionRequest(inout w: json.Writer, v: TestConversionRequest) {
+private fn js_TestConversionRequest(inout w: json.Writer, v: TestConversionRequest) {
     w.begin_object()
     w.key(sys.lit("source"))
     js_ConversionSource(inout w, v.source)
@@ -2425,7 +2425,7 @@ fn js_TestConversionRequest(inout w: json.Writer, v: TestConversionRequest) {
     w.end_object()
 }
 
-fn jd_CValidationMessages(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CValidationMessages(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2434,14 +2434,14 @@ fn jd_CValidationMessages(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_TestConversionResponse(d: json.Doc, id: u32) -> TestConversionResponse {
+private fn jd_TestConversionResponse(d: json.Doc, id: u32) -> TestConversionResponse {
     TestConversionResponse(
         match codec.member(d, id, "convertedFileContent") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "validationMessages") { Some(n) => Some(jd_CValidationMessages(d, n)), None => None }
     )
 }
 
-fn js_TestMappingRequest(inout w: json.Writer, v: TestMappingRequest) {
+private fn js_TestMappingRequest(inout w: json.Writer, v: TestMappingRequest) {
     w.begin_object()
     w.key(sys.lit("inputFileContent"))
     w.string(v.input_file_content.bytes())
@@ -2452,13 +2452,13 @@ fn js_TestMappingRequest(inout w: json.Writer, v: TestMappingRequest) {
     w.end_object()
 }
 
-fn jd_TestMappingResponse(d: json.Doc, id: u32) -> TestMappingResponse {
+private fn jd_TestMappingResponse(d: json.Doc, id: u32) -> TestMappingResponse {
     TestMappingResponse(
         match codec.member(d, id, "mappedFileContent") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_TestParsingRequest(inout w: json.Writer, v: TestParsingRequest) {
+private fn js_TestParsingRequest(inout w: json.Writer, v: TestParsingRequest) {
     w.begin_object()
     w.key(sys.lit("inputFile"))
     js_S3Location(inout w, v.input_file)
@@ -2476,7 +2476,7 @@ fn js_TestParsingRequest(inout w: json.Writer, v: TestParsingRequest) {
     w.end_object()
 }
 
-fn jd_CParsedSplitFileContentsList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CParsedSplitFileContentsList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2485,7 +2485,7 @@ fn jd_CParsedSplitFileContentsList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_TestParsingResponse(d: json.Doc, id: u32) -> TestParsingResponse {
+private fn jd_TestParsingResponse(d: json.Doc, id: u32) -> TestParsingResponse {
     TestParsingResponse(
         match codec.member(d, id, "parsedFileContent") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "parsedSplitFileContents") { Some(n) => Some(jd_CParsedSplitFileContentsList(d, n)), None => None },
@@ -2493,7 +2493,7 @@ fn jd_TestParsingResponse(d: json.Doc, id: u32) -> TestParsingResponse {
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2501,7 +2501,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("ResourceARN"))
     w.string(v.resource_arn.bytes())
@@ -2510,7 +2510,7 @@ fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.end_object()
 }
 
-fn js_UpdateCapabilityRequest(inout w: json.Writer, v: UpdateCapabilityRequest) {
+private fn js_UpdateCapabilityRequest(inout w: json.Writer, v: UpdateCapabilityRequest) {
     w.begin_object()
     w.key(sys.lit("capabilityId"))
     w.string(v.capability_id.bytes())
@@ -2538,7 +2538,7 @@ fn js_UpdateCapabilityRequest(inout w: json.Writer, v: UpdateCapabilityRequest) 
     w.end_object()
 }
 
-fn jd_UpdateCapabilityResponse(d: json.Doc, id: u32) -> UpdateCapabilityResponse {
+private fn jd_UpdateCapabilityResponse(d: json.Doc, id: u32) -> UpdateCapabilityResponse {
     UpdateCapabilityResponse(
         match codec.member(d, id, "capabilityId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "capabilityArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2551,7 +2551,7 @@ fn jd_UpdateCapabilityResponse(d: json.Doc, id: u32) -> UpdateCapabilityResponse
     )
 }
 
-fn js_UpdatePartnershipRequest(inout w: json.Writer, v: UpdatePartnershipRequest) {
+private fn js_UpdatePartnershipRequest(inout w: json.Writer, v: UpdatePartnershipRequest) {
     w.begin_object()
     w.key(sys.lit("partnershipId"))
     w.string(v.partnership_id.bytes())
@@ -2579,7 +2579,7 @@ fn js_UpdatePartnershipRequest(inout w: json.Writer, v: UpdatePartnershipRequest
     w.end_object()
 }
 
-fn jd_UpdatePartnershipResponse(d: json.Doc, id: u32) -> UpdatePartnershipResponse {
+private fn jd_UpdatePartnershipResponse(d: json.Doc, id: u32) -> UpdatePartnershipResponse {
     UpdatePartnershipResponse(
         match codec.member(d, id, "profileId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "partnershipId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2595,7 +2595,7 @@ fn jd_UpdatePartnershipResponse(d: json.Doc, id: u32) -> UpdatePartnershipRespon
     )
 }
 
-fn js_UpdateProfileRequest(inout w: json.Writer, v: UpdateProfileRequest) {
+private fn js_UpdateProfileRequest(inout w: json.Writer, v: UpdateProfileRequest) {
     w.begin_object()
     w.key(sys.lit("profileId"))
     w.string(v.profile_id.bytes())
@@ -2630,7 +2630,7 @@ fn js_UpdateProfileRequest(inout w: json.Writer, v: UpdateProfileRequest) {
     w.end_object()
 }
 
-fn jd_UpdateProfileResponse(d: json.Doc, id: u32) -> UpdateProfileResponse {
+private fn jd_UpdateProfileResponse(d: json.Doc, id: u32) -> UpdateProfileResponse {
     UpdateProfileResponse(
         match codec.member(d, id, "profileId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "profileArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2645,7 +2645,7 @@ fn jd_UpdateProfileResponse(d: json.Doc, id: u32) -> UpdateProfileResponse {
     )
 }
 
-fn js_UpdateTransformerRequest(inout w: json.Writer, v: UpdateTransformerRequest) {
+private fn js_UpdateTransformerRequest(inout w: json.Writer, v: UpdateTransformerRequest) {
     w.begin_object()
     w.key(sys.lit("transformerId"))
     w.string(v.transformer_id.bytes())
@@ -2722,7 +2722,7 @@ fn js_UpdateTransformerRequest(inout w: json.Writer, v: UpdateTransformerRequest
     w.end_object()
 }
 
-fn jd_UpdateTransformerResponse(d: json.Doc, id: u32) -> UpdateTransformerResponse {
+private fn jd_UpdateTransformerResponse(d: json.Doc, id: u32) -> UpdateTransformerResponse {
     UpdateTransformerResponse(
         match codec.member(d, id, "transformerId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "transformerArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2742,7 +2742,7 @@ fn jd_UpdateTransformerResponse(d: json.Doc, id: u32) -> UpdateTransformerRespon
 }
 
 /// Instantiates a capability based on the specified parameters.
-pub fn create_capability(c: Client, input: CreateCapabilityRequest) -> Result[CreateCapabilityResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_capability(c: Client, input: CreateCapabilityRequest) -> Result[CreateCapabilityResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCapability")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2760,7 +2760,7 @@ pub fn create_capability(c: Client, input: CreateCapabilityRequest) -> Result[Cr
 }
 
 /// Creates a partnership between a customer and a trading partner, based on the supplied parameters.
-pub fn create_partnership(c: Client, input: CreatePartnershipRequest) -> Result[CreatePartnershipResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_partnership(c: Client, input: CreatePartnershipRequest) -> Result[CreatePartnershipResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreatePartnership")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2778,7 +2778,7 @@ pub fn create_partnership(c: Client, input: CreatePartnershipRequest) -> Result[
 }
 
 /// Creates a customer profile.
-pub fn create_profile(c: Client, input: CreateProfileRequest) -> Result[CreateProfileResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_profile(c: Client, input: CreateProfileRequest) -> Result[CreateProfileResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateProfile")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2796,7 +2796,7 @@ pub fn create_profile(c: Client, input: CreateProfileRequest) -> Result[CreatePr
 }
 
 /// Amazon Web Services B2B Data Interchange uses a mapping template in JSONata or XSLT format to transform a customer input file into a JSON or XML file that can be converted to EDI.
-pub fn create_starter_mapping_template(c: Client, input: CreateStarterMappingTemplateRequest) -> Result[CreateStarterMappingTemplateResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_starter_mapping_template(c: Client, input: CreateStarterMappingTemplateRequest) -> Result[CreateStarterMappingTemplateResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateStarterMappingTemplate")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.CreateStarterMappingTemplate"))
@@ -2812,7 +2812,7 @@ pub fn create_starter_mapping_template(c: Client, input: CreateStarterMappingTem
 }
 
 /// Creates a transformer.
-pub fn create_transformer(c: Client, input: CreateTransformerRequest) -> Result[CreateTransformerResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_transformer(c: Client, input: CreateTransformerRequest) -> Result[CreateTransformerResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateTransformer")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2830,7 +2830,7 @@ pub fn create_transformer(c: Client, input: CreateTransformerRequest) -> Result[
 }
 
 /// Deletes the specified capability.
-pub fn delete_capability(c: Client, input: DeleteCapabilityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_capability(c: Client, input: DeleteCapabilityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteCapability")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.DeleteCapability"))
@@ -2843,7 +2843,7 @@ pub fn delete_capability(c: Client, input: DeleteCapabilityRequest) -> Result[()
 }
 
 /// Deletes the specified partnership.
-pub fn delete_partnership(c: Client, input: DeletePartnershipRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_partnership(c: Client, input: DeletePartnershipRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePartnership")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.DeletePartnership"))
@@ -2856,7 +2856,7 @@ pub fn delete_partnership(c: Client, input: DeletePartnershipRequest) -> Result[
 }
 
 /// Deletes the specified profile.
-pub fn delete_profile(c: Client, input: DeleteProfileRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_profile(c: Client, input: DeleteProfileRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteProfile")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.DeleteProfile"))
@@ -2869,7 +2869,7 @@ pub fn delete_profile(c: Client, input: DeleteProfileRequest) -> Result[(), clie
 }
 
 /// Deletes the specified transformer.
-pub fn delete_transformer(c: Client, input: DeleteTransformerRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_transformer(c: Client, input: DeleteTransformerRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteTransformer")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.DeleteTransformer"))
@@ -2882,7 +2882,7 @@ pub fn delete_transformer(c: Client, input: DeleteTransformerRequest) -> Result[
 }
 
 /// Takes sample input and output documents and uses Amazon Bedrock to generate a mapping automatically.
-pub fn generate_mapping(c: Client, input: GenerateMappingRequest) -> Result[GenerateMappingResponse, client.Error] uses net, io, clock, threads, fs {
+fn generate_mapping(c: Client, input: GenerateMappingRequest) -> Result[GenerateMappingResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GenerateMapping")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.GenerateMapping"))
@@ -2898,7 +2898,7 @@ pub fn generate_mapping(c: Client, input: GenerateMappingRequest) -> Result[Gene
 }
 
 /// Retrieves the details for the specified capability.
-pub fn get_capability(c: Client, input: GetCapabilityRequest) -> Result[GetCapabilityResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_capability(c: Client, input: GetCapabilityRequest) -> Result[GetCapabilityResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCapability")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.GetCapability"))
@@ -2914,7 +2914,7 @@ pub fn get_capability(c: Client, input: GetCapabilityRequest) -> Result[GetCapab
 }
 
 /// Retrieves the details for a partnership, based on the partner and profile IDs specified.
-pub fn get_partnership(c: Client, input: GetPartnershipRequest) -> Result[GetPartnershipResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_partnership(c: Client, input: GetPartnershipRequest) -> Result[GetPartnershipResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPartnership")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.GetPartnership"))
@@ -2930,7 +2930,7 @@ pub fn get_partnership(c: Client, input: GetPartnershipRequest) -> Result[GetPar
 }
 
 /// Retrieves the details for the profile specified by the profile ID.
-pub fn get_profile(c: Client, input: GetProfileRequest) -> Result[GetProfileResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_profile(c: Client, input: GetProfileRequest) -> Result[GetProfileResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetProfile")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.GetProfile"))
@@ -2946,7 +2946,7 @@ pub fn get_profile(c: Client, input: GetProfileRequest) -> Result[GetProfileResp
 }
 
 /// Retrieves the details for the transformer specified by the transformer ID.
-pub fn get_transformer(c: Client, input: GetTransformerRequest) -> Result[GetTransformerResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_transformer(c: Client, input: GetTransformerRequest) -> Result[GetTransformerResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetTransformer")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.GetTransformer"))
@@ -2962,7 +2962,7 @@ pub fn get_transformer(c: Client, input: GetTransformerRequest) -> Result[GetTra
 }
 
 /// Returns the details of the transformer run, based on the Transformer job ID.
-pub fn get_transformer_job(c: Client, input: GetTransformerJobRequest) -> Result[GetTransformerJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_transformer_job(c: Client, input: GetTransformerJobRequest) -> Result[GetTransformerJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetTransformerJob")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.GetTransformerJob"))
@@ -2978,7 +2978,7 @@ pub fn get_transformer_job(c: Client, input: GetTransformerJobRequest) -> Result
 }
 
 /// Lists the capabilities associated with your Amazon Web Services account for your current or specified region.
-pub fn list_capabilities(c: Client, input: ListCapabilitiesRequest) -> Result[ListCapabilitiesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_capabilities(c: Client, input: ListCapabilitiesRequest) -> Result[ListCapabilitiesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListCapabilities")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.ListCapabilities"))
@@ -2994,7 +2994,7 @@ pub fn list_capabilities(c: Client, input: ListCapabilitiesRequest) -> Result[Li
 }
 
 /// Every page of `list_capabilities`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_capabilities_pages(c: Client, input: ListCapabilitiesRequest, max_pages: usize) -> Result[List[ListCapabilitiesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_capabilities_pages(c: Client, input: ListCapabilitiesRequest, max_pages: usize) -> Result[List[ListCapabilitiesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListCapabilitiesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3017,7 +3017,7 @@ pub fn list_capabilities_pages(c: Client, input: ListCapabilitiesRequest, max_pa
 }
 
 /// Lists the partnerships associated with your Amazon Web Services account for your current or specified region.
-pub fn list_partnerships(c: Client, input: ListPartnershipsRequest) -> Result[ListPartnershipsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_partnerships(c: Client, input: ListPartnershipsRequest) -> Result[ListPartnershipsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPartnerships")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.ListPartnerships"))
@@ -3033,7 +3033,7 @@ pub fn list_partnerships(c: Client, input: ListPartnershipsRequest) -> Result[Li
 }
 
 /// Every page of `list_partnerships`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_partnerships_pages(c: Client, input: ListPartnershipsRequest, max_pages: usize) -> Result[List[ListPartnershipsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_partnerships_pages(c: Client, input: ListPartnershipsRequest, max_pages: usize) -> Result[List[ListPartnershipsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPartnershipsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3056,7 +3056,7 @@ pub fn list_partnerships_pages(c: Client, input: ListPartnershipsRequest, max_pa
 }
 
 /// Lists the profiles associated with your Amazon Web Services account for your current or specified region.
-pub fn list_profiles(c: Client, input: ListProfilesRequest) -> Result[ListProfilesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_profiles(c: Client, input: ListProfilesRequest) -> Result[ListProfilesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListProfiles")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.ListProfiles"))
@@ -3072,7 +3072,7 @@ pub fn list_profiles(c: Client, input: ListProfilesRequest) -> Result[ListProfil
 }
 
 /// Every page of `list_profiles`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_profiles_pages(c: Client, input: ListProfilesRequest, max_pages: usize) -> Result[List[ListProfilesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_profiles_pages(c: Client, input: ListProfilesRequest, max_pages: usize) -> Result[List[ListProfilesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListProfilesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3095,7 +3095,7 @@ pub fn list_profiles_pages(c: Client, input: ListProfilesRequest, max_pages: usi
 }
 
 /// Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.ListTagsForResource"))
@@ -3111,7 +3111,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Lists the available transformers.
-pub fn list_transformers(c: Client, input: ListTransformersRequest) -> Result[ListTransformersResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_transformers(c: Client, input: ListTransformersRequest) -> Result[ListTransformersResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTransformers")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.ListTransformers"))
@@ -3127,7 +3127,7 @@ pub fn list_transformers(c: Client, input: ListTransformersRequest) -> Result[Li
 }
 
 /// Every page of `list_transformers`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_transformers_pages(c: Client, input: ListTransformersRequest, max_pages: usize) -> Result[List[ListTransformersResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_transformers_pages(c: Client, input: ListTransformersRequest, max_pages: usize) -> Result[List[ListTransformersResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTransformersResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3150,7 +3150,7 @@ pub fn list_transformers_pages(c: Client, input: ListTransformersRequest, max_pa
 }
 
 /// Runs a job, using a transformer, to parse input EDI (electronic data interchange) file into the output structures used by Amazon Web Services B2B Data Interchange.
-pub fn start_transformer_job(c: Client, input: StartTransformerJobRequest) -> Result[StartTransformerJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_transformer_job(c: Client, input: StartTransformerJobRequest) -> Result[StartTransformerJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartTransformerJob")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -3168,7 +3168,7 @@ pub fn start_transformer_job(c: Client, input: StartTransformerJobRequest) -> Re
 }
 
 /// Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN).
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.TagResource"))
@@ -3181,7 +3181,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[(), client.E
 }
 
 /// This operation mimics the latter half of a typical Outbound EDI request.
-pub fn test_conversion(c: Client, input: TestConversionRequest) -> Result[TestConversionResponse, client.Error] uses net, io, clock, threads, fs {
+fn test_conversion(c: Client, input: TestConversionRequest) -> Result[TestConversionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TestConversion")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.TestConversion"))
@@ -3197,7 +3197,7 @@ pub fn test_conversion(c: Client, input: TestConversionRequest) -> Result[TestCo
 }
 
 /// Maps the input file according to the provided template file.
-pub fn test_mapping(c: Client, input: TestMappingRequest) -> Result[TestMappingResponse, client.Error] uses net, io, clock, threads, fs {
+fn test_mapping(c: Client, input: TestMappingRequest) -> Result[TestMappingResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TestMapping")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.TestMapping"))
@@ -3213,7 +3213,7 @@ pub fn test_mapping(c: Client, input: TestMappingRequest) -> Result[TestMappingR
 }
 
 /// Parses the input EDI (electronic data interchange) file.
-pub fn test_parsing(c: Client, input: TestParsingRequest) -> Result[TestParsingResponse, client.Error] uses net, io, clock, threads, fs {
+fn test_parsing(c: Client, input: TestParsingRequest) -> Result[TestParsingResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TestParsing")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.TestParsing"))
@@ -3229,7 +3229,7 @@ pub fn test_parsing(c: Client, input: TestParsingRequest) -> Result[TestParsingR
 }
 
 /// Detaches a key-value pair from the specified resource, as identified by its Amazon Resource Name (ARN).
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.UntagResource"))
@@ -3242,7 +3242,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[(), clie
 }
 
 /// Updates some of the parameters for a capability, based on the specified parameters.
-pub fn update_capability(c: Client, input: UpdateCapabilityRequest) -> Result[UpdateCapabilityResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_capability(c: Client, input: UpdateCapabilityRequest) -> Result[UpdateCapabilityResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateCapability")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.UpdateCapability"))
@@ -3258,7 +3258,7 @@ pub fn update_capability(c: Client, input: UpdateCapabilityRequest) -> Result[Up
 }
 
 /// Updates some of the parameters for a partnership between a customer and trading partner.
-pub fn update_partnership(c: Client, input: UpdatePartnershipRequest) -> Result[UpdatePartnershipResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_partnership(c: Client, input: UpdatePartnershipRequest) -> Result[UpdatePartnershipResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdatePartnership")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.UpdatePartnership"))
@@ -3274,7 +3274,7 @@ pub fn update_partnership(c: Client, input: UpdatePartnershipRequest) -> Result[
 }
 
 /// Updates the specified parameters for a profile.
-pub fn update_profile(c: Client, input: UpdateProfileRequest) -> Result[UpdateProfileResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_profile(c: Client, input: UpdateProfileRequest) -> Result[UpdateProfileResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateProfile")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.UpdateProfile"))
@@ -3290,7 +3290,7 @@ pub fn update_profile(c: Client, input: UpdateProfileRequest) -> Result[UpdatePr
 }
 
 /// Updates the specified parameters for a transformer.
-pub fn update_transformer(c: Client, input: UpdateTransformerRequest) -> Result[UpdateTransformerResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_transformer(c: Client, input: UpdateTransformerRequest) -> Result[UpdateTransformerResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateTransformer")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("B2BI.UpdateTransformer"))
@@ -3305,16 +3305,16 @@ pub fn update_transformer(c: Client, input: UpdateTransformerRequest) -> Result[
     Ok(jd_UpdateTransformerResponse(d, d.root))
 }
 
-fn wp0(v: GetTransformerJobResponse) -> Option[String] {
+private fn wp0(v: GetTransformerJobResponse) -> Option[String] {
     Some(v.status.copy())
 }
 
-fn wp1(v: GetTransformerJobResponse) -> Option[String] {
+private fn wp1(v: GetTransformerJobResponse) -> Option[String] {
     Some(v.status.copy())
 }
 
 /// Waits for TransformerJobSucceeded. Polls `get_transformer_job` (10 to 120 s apart) for at most `max_wait_secs`.
-pub fn wait_transformer_job_succeeded(c: Client, input: GetTransformerJobRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn wait_transformer_job_succeeded(c: Client, input: GetTransformerJobRequest, max_wait_secs: i64) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let started = time.now_utc()
     let mut attempt: u32 = 0
     while true {
@@ -3349,4 +3349,4 @@ pub fn wait_transformer_job_succeeded(c: Client, input: GetTransformerJobRequest
     Err(client.Waiter(String.from("unreachable")))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://b2bi-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://b2bi-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://b2bi.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://b2bi.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://b2bi-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://b2bi-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://b2bi.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://b2bi.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

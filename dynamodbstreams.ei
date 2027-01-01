@@ -15,154 +15,154 @@ import aws.client as runtime
 import aws.partitions
 
 /// A DynamoDB Streams client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("DynamoDB Streams"), String.from("dynamodb"), client.AwsJson1_0, String.from("2012-08-10"), rules, String.from("DynamoDBStreams_20120810"), false)))
 }
 
 /// This optional field contains the filter definition for the DescribeStream API.
-pub type ShardFilter = { type_: Option[String], shard_id: Option[String] }
+type ShardFilter = { type_: Option[String], shard_id: Option[String] }
 
 /// Represents the input of a DescribeStream operation.
-pub type DescribeStreamInput = { stream_arn: String, limit: Option[i32], exclusive_start_shard_id: Option[String], shard_filter: Option[ShardFilter] }
+type DescribeStreamInput = { stream_arn: String, limit: Option[i32], exclusive_start_shard_id: Option[String], shard_filter: Option[ShardFilter] }
 
 /// Represents a single element of a key schema.
-pub type KeySchemaElement = { attribute_name: String, key_type: String }
+type KeySchemaElement = { attribute_name: String, key_type: String }
 
 /// The beginning and ending sequence numbers for the stream records contained within a shard.
-pub type SequenceNumberRange = { starting_sequence_number: Option[String], ending_sequence_number: Option[String] }
+type SequenceNumberRange = { starting_sequence_number: Option[String], ending_sequence_number: Option[String] }
 
 /// A uniquely identified group of stream records within a stream.
-pub type Shard = { shard_id: Option[String], sequence_number_range: Option[SequenceNumberRange], parent_shard_id: Option[String] }
+type Shard = { shard_id: Option[String], sequence_number_range: Option[SequenceNumberRange], parent_shard_id: Option[String] }
 
 /// Represents all of the data describing a particular stream.
-pub type StreamDescription = { stream_arn: Option[String], stream_label: Option[String], stream_status: Option[String], stream_view_type: Option[String], creation_request_date_time: Option[time.Timestamp], table_name: Option[String], key_schema: Option[List[KeySchemaElement]], shards: Option[List[Shard]], last_evaluated_shard_id: Option[String] }
+type StreamDescription = { stream_arn: Option[String], stream_label: Option[String], stream_status: Option[String], stream_view_type: Option[String], creation_request_date_time: Option[time.Timestamp], table_name: Option[String], key_schema: Option[List[KeySchemaElement]], shards: Option[List[Shard]], last_evaluated_shard_id: Option[String] }
 
 /// Represents the output of a DescribeStream operation.
-pub type DescribeStreamOutput = { stream_description: Option[StreamDescription] }
+type DescribeStreamOutput = { stream_description: Option[StreamDescription] }
 
 /// Represents the input of a GetRecords operation.
-pub type GetRecordsInput = { shard_iterator: String, limit: Option[i32] }
+type GetRecordsInput = { shard_iterator: String, limit: Option[i32] }
 
 /// Represents the data for an attribute.
-pub type AttributeValue = | AttributeValue_S(v: String) | AttributeValue_N(v: String) | AttributeValue_B(v: List[u8]) | AttributeValue_SS(v: List[String]) | AttributeValue_NS(v: List[String]) | AttributeValue_BS(v: List[List[u8]]) | AttributeValue_M(v: Map[String, AttributeValue]) | AttributeValue_L(v: List[AttributeValue]) | AttributeValue_NULL(v: bool) | AttributeValue_BOOL(v: bool) | AttributeValue_Unknown(name: String)
+type AttributeValue = | AttributeValue_S(v: String) | AttributeValue_N(v: String) | AttributeValue_B(v: List[u8]) | AttributeValue_SS(v: List[String]) | AttributeValue_NS(v: List[String]) | AttributeValue_BS(v: List[List[u8]]) | AttributeValue_M(v: Map[String, AttributeValue]) | AttributeValue_L(v: List[AttributeValue]) | AttributeValue_NULL(v: bool) | AttributeValue_BOOL(v: bool) | AttributeValue_Unknown(name: String)
 
 /// A description of a single data modification that was performed on an item in a DynamoDB table.
-pub type StreamRecord = { approximate_creation_date_time: Option[time.Timestamp], keys: Option[Map[String, AttributeValue]], new_image: Option[Map[String, AttributeValue]], old_image: Option[Map[String, AttributeValue]], sequence_number: Option[String], size_bytes: Option[i64], stream_view_type: Option[String] }
+type StreamRecord = { approximate_creation_date_time: Option[time.Timestamp], keys: Option[Map[String, AttributeValue]], new_image: Option[Map[String, AttributeValue]], old_image: Option[Map[String, AttributeValue]], sequence_number: Option[String], size_bytes: Option[i64], stream_view_type: Option[String] }
 
 /// Contains details about the type of identity that made the request.
-pub type Identity = { principal_id: Option[String], type_: Option[String] }
+type Identity = { principal_id: Option[String], type_: Option[String] }
 
 /// A description of a unique event within a stream.
-pub type Record = { event_id: Option[String], event_name: Option[String], event_version: Option[String], event_source: Option[String], aws_region: Option[String], dynamodb: Option[StreamRecord], user_identity: Option[Identity] }
+type Record = { event_id: Option[String], event_name: Option[String], event_version: Option[String], event_source: Option[String], aws_region: Option[String], dynamodb: Option[StreamRecord], user_identity: Option[Identity] }
 
 /// Represents the output of a GetRecords operation.
-pub type GetRecordsOutput = { records: Option[List[Record]], next_shard_iterator: Option[String] }
+type GetRecordsOutput = { records: Option[List[Record]], next_shard_iterator: Option[String] }
 
 /// Represents the input of a GetShardIterator operation.
-pub type GetShardIteratorInput = { stream_arn: String, shard_id: String, shard_iterator_type: String, sequence_number: Option[String], timestamp: Option[time.Timestamp] }
+type GetShardIteratorInput = { stream_arn: String, shard_id: String, shard_iterator_type: String, sequence_number: Option[String], timestamp: Option[time.Timestamp] }
 
 /// Represents the output of a GetShardIterator operation.
-pub type GetShardIteratorOutput = { shard_iterator: Option[String] }
+type GetShardIteratorOutput = { shard_iterator: Option[String] }
 
 /// Represents the input of a ListStreams operation.
-pub type ListStreamsInput = { table_name: Option[String], limit: Option[i32], exclusive_start_stream_arn: Option[String] }
+type ListStreamsInput = { table_name: Option[String], limit: Option[i32], exclusive_start_stream_arn: Option[String] }
 
 /// Represents all of the data describing a particular stream.
-pub type Stream = { stream_arn: Option[String], table_name: Option[String], stream_label: Option[String] }
+type Stream = { stream_arn: Option[String], table_name: Option[String], stream_label: Option[String] }
 
 /// Represents the output of a ListStreams operation.
-pub type ListStreamsOutput = { streams: Option[List[Stream]], last_evaluated_stream_arn: Option[String] }
+type ListStreamsOutput = { streams: Option[List[Stream]], last_evaluated_stream_arn: Option[String] }
 
 /// A ShardFilter with its required members, the others unset.
-pub fn new_shard_filter() -> ShardFilter { ShardFilter(None, None) }
+fn new_shard_filter() -> ShardFilter { ShardFilter(None, None) }
 
-fn zero_ShardFilter() -> ShardFilter { ShardFilter(None, None) }
+private fn zero_ShardFilter() -> ShardFilter { ShardFilter(None, None) }
 
 /// A DescribeStreamInput with its required members, the others unset.
-pub fn new_describe_stream_input(stream_arn: String) -> DescribeStreamInput { DescribeStreamInput(stream_arn, None, None, None) }
+fn new_describe_stream_input(stream_arn: String) -> DescribeStreamInput { DescribeStreamInput(stream_arn, None, None, None) }
 
-fn zero_DescribeStreamInput() -> DescribeStreamInput { DescribeStreamInput(String.from(""), None, None, None) }
+private fn zero_DescribeStreamInput() -> DescribeStreamInput { DescribeStreamInput(String.from(""), None, None, None) }
 
 /// A KeySchemaElement with its required members, the others unset.
-pub fn new_key_schema_element(attribute_name: String, key_type: String) -> KeySchemaElement { KeySchemaElement(attribute_name, key_type) }
+fn new_key_schema_element(attribute_name: String, key_type: String) -> KeySchemaElement { KeySchemaElement(attribute_name, key_type) }
 
-fn zero_KeySchemaElement() -> KeySchemaElement { KeySchemaElement(String.from(""), String.from("")) }
+private fn zero_KeySchemaElement() -> KeySchemaElement { KeySchemaElement(String.from(""), String.from("")) }
 
 /// A SequenceNumberRange with its required members, the others unset.
-pub fn new_sequence_number_range() -> SequenceNumberRange { SequenceNumberRange(None, None) }
+fn new_sequence_number_range() -> SequenceNumberRange { SequenceNumberRange(None, None) }
 
-fn zero_SequenceNumberRange() -> SequenceNumberRange { SequenceNumberRange(None, None) }
+private fn zero_SequenceNumberRange() -> SequenceNumberRange { SequenceNumberRange(None, None) }
 
 /// A Shard with its required members, the others unset.
-pub fn new_shard() -> Shard { Shard(None, None, None) }
+fn new_shard() -> Shard { Shard(None, None, None) }
 
-fn zero_Shard() -> Shard { Shard(None, None, None) }
+private fn zero_Shard() -> Shard { Shard(None, None, None) }
 
 /// A StreamDescription with its required members, the others unset.
-pub fn new_stream_description() -> StreamDescription { StreamDescription(None, None, None, None, None, None, None, None, None) }
+fn new_stream_description() -> StreamDescription { StreamDescription(None, None, None, None, None, None, None, None, None) }
 
-fn zero_StreamDescription() -> StreamDescription { StreamDescription(None, None, None, None, None, None, None, None, None) }
+private fn zero_StreamDescription() -> StreamDescription { StreamDescription(None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeStreamOutput with its required members, the others unset.
-pub fn new_describe_stream_output() -> DescribeStreamOutput { DescribeStreamOutput(None) }
+fn new_describe_stream_output() -> DescribeStreamOutput { DescribeStreamOutput(None) }
 
-fn zero_DescribeStreamOutput() -> DescribeStreamOutput { DescribeStreamOutput(None) }
+private fn zero_DescribeStreamOutput() -> DescribeStreamOutput { DescribeStreamOutput(None) }
 
 /// A GetRecordsInput with its required members, the others unset.
-pub fn new_get_records_input(shard_iterator: String) -> GetRecordsInput { GetRecordsInput(shard_iterator, None) }
+fn new_get_records_input(shard_iterator: String) -> GetRecordsInput { GetRecordsInput(shard_iterator, None) }
 
-fn zero_GetRecordsInput() -> GetRecordsInput { GetRecordsInput(String.from(""), None) }
+private fn zero_GetRecordsInput() -> GetRecordsInput { GetRecordsInput(String.from(""), None) }
 
 /// A StreamRecord with its required members, the others unset.
-pub fn new_stream_record() -> StreamRecord { StreamRecord(None, None, None, None, None, None, None) }
+fn new_stream_record() -> StreamRecord { StreamRecord(None, None, None, None, None, None, None) }
 
-fn zero_StreamRecord() -> StreamRecord { StreamRecord(None, None, None, None, None, None, None) }
+private fn zero_StreamRecord() -> StreamRecord { StreamRecord(None, None, None, None, None, None, None) }
 
 /// A Identity with its required members, the others unset.
-pub fn new_identity() -> Identity { Identity(None, None) }
+fn new_identity() -> Identity { Identity(None, None) }
 
-fn zero_Identity() -> Identity { Identity(None, None) }
+private fn zero_Identity() -> Identity { Identity(None, None) }
 
 /// A Record with its required members, the others unset.
-pub fn new_record() -> Record { Record(None, None, None, None, None, None, None) }
+fn new_record() -> Record { Record(None, None, None, None, None, None, None) }
 
-fn zero_Record() -> Record { Record(None, None, None, None, None, None, None) }
+private fn zero_Record() -> Record { Record(None, None, None, None, None, None, None) }
 
 /// A GetRecordsOutput with its required members, the others unset.
-pub fn new_get_records_output() -> GetRecordsOutput { GetRecordsOutput(None, None) }
+fn new_get_records_output() -> GetRecordsOutput { GetRecordsOutput(None, None) }
 
-fn zero_GetRecordsOutput() -> GetRecordsOutput { GetRecordsOutput(None, None) }
+private fn zero_GetRecordsOutput() -> GetRecordsOutput { GetRecordsOutput(None, None) }
 
 /// A GetShardIteratorInput with its required members, the others unset.
-pub fn new_get_shard_iterator_input(stream_arn: String, shard_id: String, shard_iterator_type: String) -> GetShardIteratorInput { GetShardIteratorInput(stream_arn, shard_id, shard_iterator_type, None, None) }
+fn new_get_shard_iterator_input(stream_arn: String, shard_id: String, shard_iterator_type: String) -> GetShardIteratorInput { GetShardIteratorInput(stream_arn, shard_id, shard_iterator_type, None, None) }
 
-fn zero_GetShardIteratorInput() -> GetShardIteratorInput { GetShardIteratorInput(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_GetShardIteratorInput() -> GetShardIteratorInput { GetShardIteratorInput(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A GetShardIteratorOutput with its required members, the others unset.
-pub fn new_get_shard_iterator_output() -> GetShardIteratorOutput { GetShardIteratorOutput(None) }
+fn new_get_shard_iterator_output() -> GetShardIteratorOutput { GetShardIteratorOutput(None) }
 
-fn zero_GetShardIteratorOutput() -> GetShardIteratorOutput { GetShardIteratorOutput(None) }
+private fn zero_GetShardIteratorOutput() -> GetShardIteratorOutput { GetShardIteratorOutput(None) }
 
 /// A ListStreamsInput with its required members, the others unset.
-pub fn new_list_streams_input() -> ListStreamsInput { ListStreamsInput(None, None, None) }
+fn new_list_streams_input() -> ListStreamsInput { ListStreamsInput(None, None, None) }
 
-fn zero_ListStreamsInput() -> ListStreamsInput { ListStreamsInput(None, None, None) }
+private fn zero_ListStreamsInput() -> ListStreamsInput { ListStreamsInput(None, None, None) }
 
 /// A Stream with its required members, the others unset.
-pub fn new_stream() -> Stream { Stream(None, None, None) }
+fn new_stream() -> Stream { Stream(None, None, None) }
 
-fn zero_Stream() -> Stream { Stream(None, None, None) }
+private fn zero_Stream() -> Stream { Stream(None, None, None) }
 
 /// A ListStreamsOutput with its required members, the others unset.
-pub fn new_list_streams_output() -> ListStreamsOutput { ListStreamsOutput(None, None) }
+fn new_list_streams_output() -> ListStreamsOutput { ListStreamsOutput(None, None) }
 
-fn zero_ListStreamsOutput() -> ListStreamsOutput { ListStreamsOutput(None, None) }
+private fn zero_ListStreamsOutput() -> ListStreamsOutput { ListStreamsOutput(None, None) }
 
-fn js_ShardFilter(inout w: json.Writer, v: ShardFilter) {
+private fn js_ShardFilter(inout w: json.Writer, v: ShardFilter) {
     w.begin_object()
     match v.type_ {
         Some(x) => {
@@ -181,7 +181,7 @@ fn js_ShardFilter(inout w: json.Writer, v: ShardFilter) {
     w.end_object()
 }
 
-fn js_DescribeStreamInput(inout w: json.Writer, v: DescribeStreamInput) {
+private fn js_DescribeStreamInput(inout w: json.Writer, v: DescribeStreamInput) {
     w.begin_object()
     w.key(sys.lit("StreamArn"))
     w.string(v.stream_arn.bytes())
@@ -209,14 +209,14 @@ fn js_DescribeStreamInput(inout w: json.Writer, v: DescribeStreamInput) {
     w.end_object()
 }
 
-fn jd_KeySchemaElement(d: json.Doc, id: u32) -> KeySchemaElement {
+private fn jd_KeySchemaElement(d: json.Doc, id: u32) -> KeySchemaElement {
     KeySchemaElement(
         match codec.member(d, id, "AttributeName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "KeyType") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CKeySchema(d: json.Doc, id: u32) -> List[KeySchemaElement] {
+private fn jd_CKeySchema(d: json.Doc, id: u32) -> List[KeySchemaElement] {
     let mut out: List[KeySchemaElement] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -225,14 +225,14 @@ fn jd_CKeySchema(d: json.Doc, id: u32) -> List[KeySchemaElement] {
     out
 }
 
-fn jd_SequenceNumberRange(d: json.Doc, id: u32) -> SequenceNumberRange {
+private fn jd_SequenceNumberRange(d: json.Doc, id: u32) -> SequenceNumberRange {
     SequenceNumberRange(
         match codec.member(d, id, "StartingSequenceNumber") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "EndingSequenceNumber") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_Shard(d: json.Doc, id: u32) -> Shard {
+private fn jd_Shard(d: json.Doc, id: u32) -> Shard {
     Shard(
         match codec.member(d, id, "ShardId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "SequenceNumberRange") { Some(n) => Some(jd_SequenceNumberRange(d, n)), None => None },
@@ -240,7 +240,7 @@ fn jd_Shard(d: json.Doc, id: u32) -> Shard {
     )
 }
 
-fn jd_CShardDescriptionList(d: json.Doc, id: u32) -> List[Shard] {
+private fn jd_CShardDescriptionList(d: json.Doc, id: u32) -> List[Shard] {
     let mut out: List[Shard] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -249,7 +249,7 @@ fn jd_CShardDescriptionList(d: json.Doc, id: u32) -> List[Shard] {
     out
 }
 
-fn jd_StreamDescription(d: json.Doc, id: u32) -> StreamDescription {
+private fn jd_StreamDescription(d: json.Doc, id: u32) -> StreamDescription {
     StreamDescription(
         match codec.member(d, id, "StreamArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "StreamLabel") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -263,13 +263,13 @@ fn jd_StreamDescription(d: json.Doc, id: u32) -> StreamDescription {
     )
 }
 
-fn jd_DescribeStreamOutput(d: json.Doc, id: u32) -> DescribeStreamOutput {
+private fn jd_DescribeStreamOutput(d: json.Doc, id: u32) -> DescribeStreamOutput {
     DescribeStreamOutput(
         match codec.member(d, id, "StreamDescription") { Some(n) => Some(jd_StreamDescription(d, n)), None => None }
     )
 }
 
-fn js_GetRecordsInput(inout w: json.Writer, v: GetRecordsInput) {
+private fn js_GetRecordsInput(inout w: json.Writer, v: GetRecordsInput) {
     w.begin_object()
     w.key(sys.lit("ShardIterator"))
     w.string(v.shard_iterator.bytes())
@@ -283,7 +283,7 @@ fn js_GetRecordsInput(inout w: json.Writer, v: GetRecordsInput) {
     w.end_object()
 }
 
-fn jd_CStringSetAttributeValue(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CStringSetAttributeValue(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -292,7 +292,7 @@ fn jd_CStringSetAttributeValue(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CNumberSetAttributeValue(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CNumberSetAttributeValue(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -301,7 +301,7 @@ fn jd_CNumberSetAttributeValue(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_CBinarySetAttributeValue(d: json.Doc, id: u32) -> List[List[u8]] {
+private fn jd_CBinarySetAttributeValue(d: json.Doc, id: u32) -> List[List[u8]] {
     let mut out: List[List[u8]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -310,7 +310,7 @@ fn jd_CBinarySetAttributeValue(d: json.Doc, id: u32) -> List[List[u8]] {
     out
 }
 
-fn jd_CMapAttributeValue(d: json.Doc, id: u32) -> Map[String, AttributeValue] {
+private fn jd_CMapAttributeValue(d: json.Doc, id: u32) -> Map[String, AttributeValue] {
     let mut out: Map[String, AttributeValue] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -322,7 +322,7 @@ fn jd_CMapAttributeValue(d: json.Doc, id: u32) -> Map[String, AttributeValue] {
     out
 }
 
-fn jd_CListAttributeValue(d: json.Doc, id: u32) -> List[AttributeValue] {
+private fn jd_CListAttributeValue(d: json.Doc, id: u32) -> List[AttributeValue] {
     let mut out: List[AttributeValue] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -331,7 +331,7 @@ fn jd_CListAttributeValue(d: json.Doc, id: u32) -> List[AttributeValue] {
     out
 }
 
-fn jd_AttributeValue(d: json.Doc, id: u32) -> AttributeValue {
+private fn jd_AttributeValue(d: json.Doc, id: u32) -> AttributeValue {
     match codec.member(d, id, "S") {
         Some(n) => return AttributeValue_S(codec.j_string(d, n))
         None => {}
@@ -381,7 +381,7 @@ fn jd_AttributeValue(d: json.Doc, id: u32) -> AttributeValue {
     AttributeValue_Unknown(String.from(""))
 }
 
-fn jd_CAttributeMap(d: json.Doc, id: u32) -> Map[String, AttributeValue] {
+private fn jd_CAttributeMap(d: json.Doc, id: u32) -> Map[String, AttributeValue] {
     let mut out: Map[String, AttributeValue] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -393,7 +393,7 @@ fn jd_CAttributeMap(d: json.Doc, id: u32) -> Map[String, AttributeValue] {
     out
 }
 
-fn jd_StreamRecord(d: json.Doc, id: u32) -> StreamRecord {
+private fn jd_StreamRecord(d: json.Doc, id: u32) -> StreamRecord {
     StreamRecord(
         match codec.member(d, id, "ApproximateCreationDateTime") { Some(n) => Some(codec.j_ts(d, n)), None => None },
         match codec.member(d, id, "Keys") { Some(n) => Some(jd_CAttributeMap(d, n)), None => None },
@@ -405,14 +405,14 @@ fn jd_StreamRecord(d: json.Doc, id: u32) -> StreamRecord {
     )
 }
 
-fn jd_Identity(d: json.Doc, id: u32) -> Identity {
+private fn jd_Identity(d: json.Doc, id: u32) -> Identity {
     Identity(
         match codec.member(d, id, "PrincipalId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_Record(d: json.Doc, id: u32) -> Record {
+private fn jd_Record(d: json.Doc, id: u32) -> Record {
     Record(
         match codec.member(d, id, "eventID") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "eventName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -424,7 +424,7 @@ fn jd_Record(d: json.Doc, id: u32) -> Record {
     )
 }
 
-fn jd_CRecordList(d: json.Doc, id: u32) -> List[Record] {
+private fn jd_CRecordList(d: json.Doc, id: u32) -> List[Record] {
     let mut out: List[Record] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -433,14 +433,14 @@ fn jd_CRecordList(d: json.Doc, id: u32) -> List[Record] {
     out
 }
 
-fn jd_GetRecordsOutput(d: json.Doc, id: u32) -> GetRecordsOutput {
+private fn jd_GetRecordsOutput(d: json.Doc, id: u32) -> GetRecordsOutput {
     GetRecordsOutput(
         match codec.member(d, id, "Records") { Some(n) => Some(jd_CRecordList(d, n)), None => None },
         match codec.member(d, id, "NextShardIterator") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_GetShardIteratorInput(inout w: json.Writer, v: GetShardIteratorInput) {
+private fn js_GetShardIteratorInput(inout w: json.Writer, v: GetShardIteratorInput) {
     w.begin_object()
     w.key(sys.lit("StreamArn"))
     w.string(v.stream_arn.bytes())
@@ -465,13 +465,13 @@ fn js_GetShardIteratorInput(inout w: json.Writer, v: GetShardIteratorInput) {
     w.end_object()
 }
 
-fn jd_GetShardIteratorOutput(d: json.Doc, id: u32) -> GetShardIteratorOutput {
+private fn jd_GetShardIteratorOutput(d: json.Doc, id: u32) -> GetShardIteratorOutput {
     GetShardIteratorOutput(
         match codec.member(d, id, "ShardIterator") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListStreamsInput(inout w: json.Writer, v: ListStreamsInput) {
+private fn js_ListStreamsInput(inout w: json.Writer, v: ListStreamsInput) {
     w.begin_object()
     match v.table_name {
         Some(x) => {
@@ -497,7 +497,7 @@ fn js_ListStreamsInput(inout w: json.Writer, v: ListStreamsInput) {
     w.end_object()
 }
 
-fn jd_Stream(d: json.Doc, id: u32) -> Stream {
+private fn jd_Stream(d: json.Doc, id: u32) -> Stream {
     Stream(
         match codec.member(d, id, "StreamArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TableName") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -505,7 +505,7 @@ fn jd_Stream(d: json.Doc, id: u32) -> Stream {
     )
 }
 
-fn jd_CStreamList(d: json.Doc, id: u32) -> List[Stream] {
+private fn jd_CStreamList(d: json.Doc, id: u32) -> List[Stream] {
     let mut out: List[Stream] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -514,7 +514,7 @@ fn jd_CStreamList(d: json.Doc, id: u32) -> List[Stream] {
     out
 }
 
-fn jd_ListStreamsOutput(d: json.Doc, id: u32) -> ListStreamsOutput {
+private fn jd_ListStreamsOutput(d: json.Doc, id: u32) -> ListStreamsOutput {
     ListStreamsOutput(
         match codec.member(d, id, "Streams") { Some(n) => Some(jd_CStreamList(d, n)), None => None },
         match codec.member(d, id, "LastEvaluatedStreamArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
@@ -522,7 +522,7 @@ fn jd_ListStreamsOutput(d: json.Doc, id: u32) -> ListStreamsOutput {
 }
 
 /// Returns information about a stream, including the current status of the stream, its Amazon Resource Name (ARN), the composition of its shards, and its corresponding DynamoDB table.
-pub fn describe_stream(c: Client, input: DescribeStreamInput) -> Result[DescribeStreamOutput, client.Error] uses net, io, clock, threads, fs {
+fn describe_stream(c: Client, input: DescribeStreamInput) -> Result[DescribeStreamOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeStream")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("DynamoDBStreams_20120810.DescribeStream"))
@@ -539,7 +539,7 @@ pub fn describe_stream(c: Client, input: DescribeStreamInput) -> Result[Describe
 }
 
 /// Retrieves the stream records from a given shard.
-pub fn get_records(c: Client, input: GetRecordsInput) -> Result[GetRecordsOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_records(c: Client, input: GetRecordsInput) -> Result[GetRecordsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetRecords")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("DynamoDBStreams_20120810.GetRecords"))
@@ -556,7 +556,7 @@ pub fn get_records(c: Client, input: GetRecordsInput) -> Result[GetRecordsOutput
 }
 
 /// Returns a shard iterator.
-pub fn get_shard_iterator(c: Client, input: GetShardIteratorInput) -> Result[GetShardIteratorOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_shard_iterator(c: Client, input: GetShardIteratorInput) -> Result[GetShardIteratorOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetShardIterator")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("DynamoDBStreams_20120810.GetShardIterator"))
@@ -573,7 +573,7 @@ pub fn get_shard_iterator(c: Client, input: GetShardIteratorInput) -> Result[Get
 }
 
 /// Returns an array of stream ARNs associated with the current account and endpoint.
-pub fn list_streams(c: Client, input: ListStreamsInput) -> Result[ListStreamsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_streams(c: Client, input: ListStreamsInput) -> Result[ListStreamsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListStreams")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("DynamoDBStreams_20120810.ListStreams"))
@@ -588,4 +588,4 @@ pub fn list_streams(c: Client, input: ListStreamsInput) -> Result[ListStreamsOut
     Ok(jd_ListStreamsOutput(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"AccountId\":{{\"builtIn\":\"AWS::Auth::AccountId\",\"required\":false,\"documentation\":\"The AWS AccountId used for the request.\",\"type\":\"string\"}},\"AccountIdEndpointMode\":{{\"builtIn\":\"AWS::Auth::AccountIdEndpointMode\",\"required\":false,\"documentation\":\"The AccountId Endpoint Mode.\",\"type\":\"string\"}},\"StreamArn\":{{\"required\":false,\"documentation\":\"The ARN of the stream for the request.\",\"type\":\"string\"}},\"ShardIterator\":{{\"required\":false,\"documentation\":\"The shard iterator for the GetRecords request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"{{Endpoint}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"AccountId\":{{\"builtIn\":\"AWS::Auth::AccountId\",\"required\":false,\"documentation\":\"The AWS AccountId used for the request.\",\"type\":\"string\"}},\"AccountIdEndpointMode\":{{\"builtIn\":\"AWS::Auth::AccountIdEndpointMode\",\"required\":false,\"documentation\":\"The AccountId Endpoint Mode.\",\"type\":\"string\"}},\"StreamArn\":{{\"required\":false,\"documentation\":\"The ARN of the stream for the request.\",\"type\":\"string\"}},\"ShardIterator\":{{\"required\":false,\"documentation\":\"The shard iterator for the GetRecords request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"{{Endpoint}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams-dynamodb.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-cn\"]}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-central-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"me-south-1\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"Invalid Configuration: AccountIdEndpointMode is required but account endpoints are not supported in this region\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"StreamArn\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"StreamArn\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"ShardIterator\"}}]}},{{\"fn\":\"aws.parseArn\",\"argv\":[{{\"ref\":\"ShardIterator\"}}],\"assign\":\"ParsedArn\"}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"service\"]}},\"dynamodb\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},false]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"region\"]}},\"{{Region}}\"]}},{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"ParsedArn\"}},\"accountId\"]}},false]}}],\"endpoint\":{{\"url\":\"https://{{ParsedArn#accountId}}.streams-ddb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"not\",\"argv\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"disabled\"]}}]}},{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountId\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"isValidHostLabel\",\"argv\":[{{\"ref\":\"AccountId\"}},false]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://{{AccountId}}.streams-ddb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Credentials-sourced account ID parameter is invalid\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}}]}},{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"AccountIdEndpointMode\"}},\"required\"]}}],\"error\":\"AccountIdEndpointMode is required but no AccountID was provided or able to be loaded\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://streams.dynamodb.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

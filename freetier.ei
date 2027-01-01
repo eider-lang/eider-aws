@@ -15,128 +15,128 @@ import aws.client as runtime
 import aws.partitions
 
 /// A FreeTier client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("FreeTier"), String.from("freetier"), client.AwsJson1_0, String.from("2023-09-07"), rules, String.from("AWSFreeTierService"), false)))
 }
 
-pub type GetAccountActivityRequest = { activity_id: String, language_code: Option[String] }
+type GetAccountActivityRequest = { activity_id: String, language_code: Option[String] }
 
 /// The monetary amount of the credit.
-pub type MonetaryAmount = { amount: f64, unit: String }
+type MonetaryAmount = { amount: f64, unit: String }
 
 /// The summary of the rewards granted as a result of activities completed.
-pub type ActivityReward = | ActivityReward_credit(v: MonetaryAmount) | ActivityReward_Unknown(name: String)
+type ActivityReward = | ActivityReward_credit(v: MonetaryAmount) | ActivityReward_Unknown(name: String)
 
-pub type GetAccountActivityResponse = { activity_id: String, title: String, description: String, status: String, instructions_url: String, reward: ActivityReward, estimated_time_to_complete_in_minutes: Option[i32], expires_at: Option[time.Timestamp], started_at: Option[time.Timestamp], completed_at: Option[time.Timestamp] }
+type GetAccountActivityResponse = { activity_id: String, title: String, description: String, status: String, instructions_url: String, reward: ActivityReward, estimated_time_to_complete_in_minutes: Option[i32], expires_at: Option[time.Timestamp], started_at: Option[time.Timestamp], completed_at: Option[time.Timestamp] }
 
-pub type GetAccountPlanStateRequest = { unused_: bool }
+type GetAccountPlanStateRequest = { unused_: bool }
 
-pub type GetAccountPlanStateResponse = { account_id: String, account_plan_type: String, account_plan_status: String, account_plan_remaining_credits: Option[MonetaryAmount], account_plan_expiration_date: Option[time.Timestamp] }
+type GetAccountPlanStateResponse = { account_id: String, account_plan_type: String, account_plan_status: String, account_plan_remaining_credits: Option[MonetaryAmount], account_plan_expiration_date: Option[time.Timestamp] }
 
 /// Contains the specifications for the filters to use for your request.
-pub type DimensionValues = { key: String, values: List[String], match_options: List[String] }
+type DimensionValues = { key: String, values: List[String], match_options: List[String] }
 
 /// Use Expression to filter in the GetFreeTierUsage API operation.
-pub type Expression = { or: Option[List[Expression]], and: Option[List[Expression]], not: List[Expression], dimensions: Option[DimensionValues] }
+type Expression = { or: Option[List[Expression]], and: Option[List[Expression]], not: List[Expression], dimensions: Option[DimensionValues] }
 
-pub type GetFreeTierUsageRequest = { filter: Option[Expression], max_results: Option[i32], next_token: Option[String] }
+type GetFreeTierUsageRequest = { filter: Option[Expression], max_results: Option[i32], next_token: Option[String] }
 
 /// Consists of a Amazon Web Services Free Tier offer’s metadata and your data usage for the offer.
-pub type FreeTierUsage = { service: Option[String], operation: Option[String], usage_type: Option[String], region: Option[String], actual_usage_amount: f64, forecasted_usage_amount: f64, limit: f64, unit: Option[String], description: Option[String], free_tier_type: Option[String] }
+type FreeTierUsage = { service: Option[String], operation: Option[String], usage_type: Option[String], region: Option[String], actual_usage_amount: f64, forecasted_usage_amount: f64, limit: f64, unit: Option[String], description: Option[String], free_tier_type: Option[String] }
 
-pub type GetFreeTierUsageResponse = { free_tier_usages: List[FreeTierUsage], next_token: Option[String] }
+type GetFreeTierUsageResponse = { free_tier_usages: List[FreeTierUsage], next_token: Option[String] }
 
-pub type ListAccountActivitiesRequest = { filter_activity_statuses: Option[List[String]], next_token: Option[String], max_results: Option[i32], language_code: Option[String] }
+type ListAccountActivitiesRequest = { filter_activity_statuses: Option[List[String]], next_token: Option[String], max_results: Option[i32], language_code: Option[String] }
 
 /// The summary of activities.
-pub type ActivitySummary = { activity_id: String, title: String, reward: ActivityReward, status: String }
+type ActivitySummary = { activity_id: String, title: String, reward: ActivityReward, status: String }
 
-pub type ListAccountActivitiesResponse = { activities: List[ActivitySummary], next_token: Option[String] }
+type ListAccountActivitiesResponse = { activities: List[ActivitySummary], next_token: Option[String] }
 
-pub type UpgradeAccountPlanRequest = { account_plan_type: String }
+type UpgradeAccountPlanRequest = { account_plan_type: String }
 
-pub type UpgradeAccountPlanResponse = { account_id: String, account_plan_type: String, account_plan_status: String }
+type UpgradeAccountPlanResponse = { account_id: String, account_plan_type: String, account_plan_status: String }
 
 /// A GetAccountActivityRequest with its required members, the others unset.
-pub fn new_get_account_activity_request(activity_id: String) -> GetAccountActivityRequest { GetAccountActivityRequest(activity_id, None) }
+fn new_get_account_activity_request(activity_id: String) -> GetAccountActivityRequest { GetAccountActivityRequest(activity_id, None) }
 
-fn zero_GetAccountActivityRequest() -> GetAccountActivityRequest { GetAccountActivityRequest(String.from(""), None) }
+private fn zero_GetAccountActivityRequest() -> GetAccountActivityRequest { GetAccountActivityRequest(String.from(""), None) }
 
 /// A MonetaryAmount with its required members, the others unset.
-pub fn new_monetary_amount(unit: String) -> MonetaryAmount { MonetaryAmount(0.0, unit) }
+fn new_monetary_amount(unit: String) -> MonetaryAmount { MonetaryAmount(0.0, unit) }
 
-fn zero_MonetaryAmount() -> MonetaryAmount { MonetaryAmount(0.0, String.from("")) }
+private fn zero_MonetaryAmount() -> MonetaryAmount { MonetaryAmount(0.0, String.from("")) }
 
 /// A GetAccountActivityResponse with its required members, the others unset.
-pub fn new_get_account_activity_response(activity_id: String, title: String, description: String, status: String, instructions_url: String, reward: ActivityReward) -> GetAccountActivityResponse { GetAccountActivityResponse(activity_id, title, description, status, instructions_url, reward, None, None, None, None) }
+fn new_get_account_activity_response(activity_id: String, title: String, description: String, status: String, instructions_url: String, reward: ActivityReward) -> GetAccountActivityResponse { GetAccountActivityResponse(activity_id, title, description, status, instructions_url, reward, None, None, None, None) }
 
-fn zero_GetAccountActivityResponse() -> GetAccountActivityResponse { GetAccountActivityResponse(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), ActivityReward_Unknown(String.from("")), None, None, None, None) }
+private fn zero_GetAccountActivityResponse() -> GetAccountActivityResponse { GetAccountActivityResponse(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), ActivityReward_Unknown(String.from("")), None, None, None, None) }
 
 /// A GetAccountPlanStateRequest with its required members, the others unset.
-pub fn new_get_account_plan_state_request() -> GetAccountPlanStateRequest { GetAccountPlanStateRequest(false) }
+fn new_get_account_plan_state_request() -> GetAccountPlanStateRequest { GetAccountPlanStateRequest(false) }
 
-fn zero_GetAccountPlanStateRequest() -> GetAccountPlanStateRequest { GetAccountPlanStateRequest(false) }
+private fn zero_GetAccountPlanStateRequest() -> GetAccountPlanStateRequest { GetAccountPlanStateRequest(false) }
 
 /// A GetAccountPlanStateResponse with its required members, the others unset.
-pub fn new_get_account_plan_state_response(account_id: String, account_plan_type: String, account_plan_status: String) -> GetAccountPlanStateResponse { GetAccountPlanStateResponse(account_id, account_plan_type, account_plan_status, None, None) }
+fn new_get_account_plan_state_response(account_id: String, account_plan_type: String, account_plan_status: String) -> GetAccountPlanStateResponse { GetAccountPlanStateResponse(account_id, account_plan_type, account_plan_status, None, None) }
 
-fn zero_GetAccountPlanStateResponse() -> GetAccountPlanStateResponse { GetAccountPlanStateResponse(String.from(""), String.from(""), String.from(""), None, None) }
+private fn zero_GetAccountPlanStateResponse() -> GetAccountPlanStateResponse { GetAccountPlanStateResponse(String.from(""), String.from(""), String.from(""), None, None) }
 
 /// A DimensionValues with its required members, the others unset.
-pub fn new_dimension_values(key: String) -> DimensionValues { DimensionValues(key, List.new(), List.new()) }
+fn new_dimension_values(key: String) -> DimensionValues { DimensionValues(key, List.new(), List.new()) }
 
-fn zero_DimensionValues() -> DimensionValues { DimensionValues(String.from(""), List.new(), List.new()) }
+private fn zero_DimensionValues() -> DimensionValues { DimensionValues(String.from(""), List.new(), List.new()) }
 
 /// A Expression with its required members, the others unset.
-pub fn new_expression() -> Expression { Expression(None, None, List.new(), None) }
+fn new_expression() -> Expression { Expression(None, None, List.new(), None) }
 
-fn zero_Expression() -> Expression { Expression(None, None, List.new(), None) }
+private fn zero_Expression() -> Expression { Expression(None, None, List.new(), None) }
 
 /// A GetFreeTierUsageRequest with its required members, the others unset.
-pub fn new_get_free_tier_usage_request() -> GetFreeTierUsageRequest { GetFreeTierUsageRequest(None, None, None) }
+fn new_get_free_tier_usage_request() -> GetFreeTierUsageRequest { GetFreeTierUsageRequest(None, None, None) }
 
-fn zero_GetFreeTierUsageRequest() -> GetFreeTierUsageRequest { GetFreeTierUsageRequest(None, None, None) }
+private fn zero_GetFreeTierUsageRequest() -> GetFreeTierUsageRequest { GetFreeTierUsageRequest(None, None, None) }
 
 /// A FreeTierUsage with its required members, the others unset.
-pub fn new_free_tier_usage() -> FreeTierUsage { FreeTierUsage(None, None, None, None, 0.0, 0.0, 0.0, None, None, None) }
+fn new_free_tier_usage() -> FreeTierUsage { FreeTierUsage(None, None, None, None, 0.0, 0.0, 0.0, None, None, None) }
 
-fn zero_FreeTierUsage() -> FreeTierUsage { FreeTierUsage(None, None, None, None, 0.0, 0.0, 0.0, None, None, None) }
+private fn zero_FreeTierUsage() -> FreeTierUsage { FreeTierUsage(None, None, None, None, 0.0, 0.0, 0.0, None, None, None) }
 
 /// A GetFreeTierUsageResponse with its required members, the others unset.
-pub fn new_get_free_tier_usage_response() -> GetFreeTierUsageResponse { GetFreeTierUsageResponse(List.new(), None) }
+fn new_get_free_tier_usage_response() -> GetFreeTierUsageResponse { GetFreeTierUsageResponse(List.new(), None) }
 
-fn zero_GetFreeTierUsageResponse() -> GetFreeTierUsageResponse { GetFreeTierUsageResponse(List.new(), None) }
+private fn zero_GetFreeTierUsageResponse() -> GetFreeTierUsageResponse { GetFreeTierUsageResponse(List.new(), None) }
 
 /// A ListAccountActivitiesRequest with its required members, the others unset.
-pub fn new_list_account_activities_request() -> ListAccountActivitiesRequest { ListAccountActivitiesRequest(None, None, None, None) }
+fn new_list_account_activities_request() -> ListAccountActivitiesRequest { ListAccountActivitiesRequest(None, None, None, None) }
 
-fn zero_ListAccountActivitiesRequest() -> ListAccountActivitiesRequest { ListAccountActivitiesRequest(None, None, None, None) }
+private fn zero_ListAccountActivitiesRequest() -> ListAccountActivitiesRequest { ListAccountActivitiesRequest(None, None, None, None) }
 
 /// A ActivitySummary with its required members, the others unset.
-pub fn new_activity_summary(activity_id: String, title: String, reward: ActivityReward, status: String) -> ActivitySummary { ActivitySummary(activity_id, title, reward, status) }
+fn new_activity_summary(activity_id: String, title: String, reward: ActivityReward, status: String) -> ActivitySummary { ActivitySummary(activity_id, title, reward, status) }
 
-fn zero_ActivitySummary() -> ActivitySummary { ActivitySummary(String.from(""), String.from(""), ActivityReward_Unknown(String.from("")), String.from("")) }
+private fn zero_ActivitySummary() -> ActivitySummary { ActivitySummary(String.from(""), String.from(""), ActivityReward_Unknown(String.from("")), String.from("")) }
 
 /// A ListAccountActivitiesResponse with its required members, the others unset.
-pub fn new_list_account_activities_response() -> ListAccountActivitiesResponse { ListAccountActivitiesResponse(List.new(), None) }
+fn new_list_account_activities_response() -> ListAccountActivitiesResponse { ListAccountActivitiesResponse(List.new(), None) }
 
-fn zero_ListAccountActivitiesResponse() -> ListAccountActivitiesResponse { ListAccountActivitiesResponse(List.new(), None) }
+private fn zero_ListAccountActivitiesResponse() -> ListAccountActivitiesResponse { ListAccountActivitiesResponse(List.new(), None) }
 
 /// A UpgradeAccountPlanRequest with its required members, the others unset.
-pub fn new_upgrade_account_plan_request(account_plan_type: String) -> UpgradeAccountPlanRequest { UpgradeAccountPlanRequest(account_plan_type) }
+fn new_upgrade_account_plan_request(account_plan_type: String) -> UpgradeAccountPlanRequest { UpgradeAccountPlanRequest(account_plan_type) }
 
-fn zero_UpgradeAccountPlanRequest() -> UpgradeAccountPlanRequest { UpgradeAccountPlanRequest(String.from("")) }
+private fn zero_UpgradeAccountPlanRequest() -> UpgradeAccountPlanRequest { UpgradeAccountPlanRequest(String.from("")) }
 
 /// A UpgradeAccountPlanResponse with its required members, the others unset.
-pub fn new_upgrade_account_plan_response(account_id: String, account_plan_type: String, account_plan_status: String) -> UpgradeAccountPlanResponse { UpgradeAccountPlanResponse(account_id, account_plan_type, account_plan_status) }
+fn new_upgrade_account_plan_response(account_id: String, account_plan_type: String, account_plan_status: String) -> UpgradeAccountPlanResponse { UpgradeAccountPlanResponse(account_id, account_plan_type, account_plan_status) }
 
-fn zero_UpgradeAccountPlanResponse() -> UpgradeAccountPlanResponse { UpgradeAccountPlanResponse(String.from(""), String.from(""), String.from("")) }
+private fn zero_UpgradeAccountPlanResponse() -> UpgradeAccountPlanResponse { UpgradeAccountPlanResponse(String.from(""), String.from(""), String.from("")) }
 
-fn js_GetAccountActivityRequest(inout w: json.Writer, v: GetAccountActivityRequest) {
+private fn js_GetAccountActivityRequest(inout w: json.Writer, v: GetAccountActivityRequest) {
     w.begin_object()
     w.key(sys.lit("activityId"))
     w.string(v.activity_id.bytes())
@@ -150,14 +150,14 @@ fn js_GetAccountActivityRequest(inout w: json.Writer, v: GetAccountActivityReque
     w.end_object()
 }
 
-fn jd_MonetaryAmount(d: json.Doc, id: u32) -> MonetaryAmount {
+private fn jd_MonetaryAmount(d: json.Doc, id: u32) -> MonetaryAmount {
     MonetaryAmount(
         match codec.member(d, id, "amount") { Some(n) => codec.j_f64(d, n), None => 0.0 },
         match codec.member(d, id, "unit") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_ActivityReward(d: json.Doc, id: u32) -> ActivityReward {
+private fn jd_ActivityReward(d: json.Doc, id: u32) -> ActivityReward {
     match codec.member(d, id, "credit") {
         Some(n) => return ActivityReward_credit(jd_MonetaryAmount(d, n))
         None => {}
@@ -171,7 +171,7 @@ fn jd_ActivityReward(d: json.Doc, id: u32) -> ActivityReward {
     ActivityReward_Unknown(String.from(""))
 }
 
-fn jd_GetAccountActivityResponse(d: json.Doc, id: u32) -> GetAccountActivityResponse {
+private fn jd_GetAccountActivityResponse(d: json.Doc, id: u32) -> GetAccountActivityResponse {
     GetAccountActivityResponse(
         match codec.member(d, id, "activityId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "title") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -186,12 +186,12 @@ fn jd_GetAccountActivityResponse(d: json.Doc, id: u32) -> GetAccountActivityResp
     )
 }
 
-fn js_GetAccountPlanStateRequest(inout w: json.Writer, v: GetAccountPlanStateRequest) {
+private fn js_GetAccountPlanStateRequest(inout w: json.Writer, v: GetAccountPlanStateRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetAccountPlanStateResponse(d: json.Doc, id: u32) -> GetAccountPlanStateResponse {
+private fn jd_GetAccountPlanStateResponse(d: json.Doc, id: u32) -> GetAccountPlanStateResponse {
     GetAccountPlanStateResponse(
         match codec.member(d, id, "accountId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "accountPlanType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -201,7 +201,7 @@ fn jd_GetAccountPlanStateResponse(d: json.Doc, id: u32) -> GetAccountPlanStateRe
     )
 }
 
-fn js_CExpressions(inout w: json.Writer, v: List[Expression]) {
+private fn js_CExpressions(inout w: json.Writer, v: List[Expression]) {
     w.begin_array()
     for x in v {
         js_Expression(inout w, x)
@@ -209,7 +209,7 @@ fn js_CExpressions(inout w: json.Writer, v: List[Expression]) {
     w.end_array()
 }
 
-fn js_CValues(inout w: json.Writer, v: List[String]) {
+private fn js_CValues(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -217,7 +217,7 @@ fn js_CValues(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CMatchOptions(inout w: json.Writer, v: List[String]) {
+private fn js_CMatchOptions(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -225,7 +225,7 @@ fn js_CMatchOptions(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DimensionValues(inout w: json.Writer, v: DimensionValues) {
+private fn js_DimensionValues(inout w: json.Writer, v: DimensionValues) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -236,7 +236,7 @@ fn js_DimensionValues(inout w: json.Writer, v: DimensionValues) {
     w.end_object()
 }
 
-fn js_Expression(inout w: json.Writer, v: Expression) {
+private fn js_Expression(inout w: json.Writer, v: Expression) {
     w.begin_object()
     match v.or {
         Some(x) => {
@@ -266,7 +266,7 @@ fn js_Expression(inout w: json.Writer, v: Expression) {
     w.end_object()
 }
 
-fn js_GetFreeTierUsageRequest(inout w: json.Writer, v: GetFreeTierUsageRequest) {
+private fn js_GetFreeTierUsageRequest(inout w: json.Writer, v: GetFreeTierUsageRequest) {
     w.begin_object()
     match v.filter {
         Some(x) => {
@@ -292,7 +292,7 @@ fn js_GetFreeTierUsageRequest(inout w: json.Writer, v: GetFreeTierUsageRequest) 
     w.end_object()
 }
 
-fn jd_FreeTierUsage(d: json.Doc, id: u32) -> FreeTierUsage {
+private fn jd_FreeTierUsage(d: json.Doc, id: u32) -> FreeTierUsage {
     FreeTierUsage(
         match codec.member(d, id, "service") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "operation") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -307,7 +307,7 @@ fn jd_FreeTierUsage(d: json.Doc, id: u32) -> FreeTierUsage {
     )
 }
 
-fn jd_CFreeTierUsages(d: json.Doc, id: u32) -> List[FreeTierUsage] {
+private fn jd_CFreeTierUsages(d: json.Doc, id: u32) -> List[FreeTierUsage] {
     let mut out: List[FreeTierUsage] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -316,14 +316,14 @@ fn jd_CFreeTierUsages(d: json.Doc, id: u32) -> List[FreeTierUsage] {
     out
 }
 
-fn jd_GetFreeTierUsageResponse(d: json.Doc, id: u32) -> GetFreeTierUsageResponse {
+private fn jd_GetFreeTierUsageResponse(d: json.Doc, id: u32) -> GetFreeTierUsageResponse {
     GetFreeTierUsageResponse(
         match codec.member(d, id, "freeTierUsages") { Some(n) => jd_CFreeTierUsages(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CFilterActivityStatuses(inout w: json.Writer, v: List[String]) {
+private fn js_CFilterActivityStatuses(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -331,7 +331,7 @@ fn js_CFilterActivityStatuses(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ListAccountActivitiesRequest(inout w: json.Writer, v: ListAccountActivitiesRequest) {
+private fn js_ListAccountActivitiesRequest(inout w: json.Writer, v: ListAccountActivitiesRequest) {
     w.begin_object()
     match v.filter_activity_statuses {
         Some(x) => {
@@ -364,7 +364,7 @@ fn js_ListAccountActivitiesRequest(inout w: json.Writer, v: ListAccountActivitie
     w.end_object()
 }
 
-fn jd_ActivitySummary(d: json.Doc, id: u32) -> ActivitySummary {
+private fn jd_ActivitySummary(d: json.Doc, id: u32) -> ActivitySummary {
     ActivitySummary(
         match codec.member(d, id, "activityId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "title") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -373,7 +373,7 @@ fn jd_ActivitySummary(d: json.Doc, id: u32) -> ActivitySummary {
     )
 }
 
-fn jd_CActivities(d: json.Doc, id: u32) -> List[ActivitySummary] {
+private fn jd_CActivities(d: json.Doc, id: u32) -> List[ActivitySummary] {
     let mut out: List[ActivitySummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -382,21 +382,21 @@ fn jd_CActivities(d: json.Doc, id: u32) -> List[ActivitySummary] {
     out
 }
 
-fn jd_ListAccountActivitiesResponse(d: json.Doc, id: u32) -> ListAccountActivitiesResponse {
+private fn jd_ListAccountActivitiesResponse(d: json.Doc, id: u32) -> ListAccountActivitiesResponse {
     ListAccountActivitiesResponse(
         match codec.member(d, id, "activities") { Some(n) => jd_CActivities(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_UpgradeAccountPlanRequest(inout w: json.Writer, v: UpgradeAccountPlanRequest) {
+private fn js_UpgradeAccountPlanRequest(inout w: json.Writer, v: UpgradeAccountPlanRequest) {
     w.begin_object()
     w.key(sys.lit("accountPlanType"))
     w.string(v.account_plan_type.bytes())
     w.end_object()
 }
 
-fn jd_UpgradeAccountPlanResponse(d: json.Doc, id: u32) -> UpgradeAccountPlanResponse {
+private fn jd_UpgradeAccountPlanResponse(d: json.Doc, id: u32) -> UpgradeAccountPlanResponse {
     UpgradeAccountPlanResponse(
         match codec.member(d, id, "accountId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "accountPlanType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -405,7 +405,7 @@ fn jd_UpgradeAccountPlanResponse(d: json.Doc, id: u32) -> UpgradeAccountPlanResp
 }
 
 /// Returns a specific activity record that is available to the customer.
-pub fn get_account_activity(c: Client, input: GetAccountActivityRequest) -> Result[GetAccountActivityResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_account_activity(c: Client, input: GetAccountActivityRequest) -> Result[GetAccountActivityResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetAccountActivity")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AWSFreeTierService.GetAccountActivity"))
@@ -421,7 +421,7 @@ pub fn get_account_activity(c: Client, input: GetAccountActivityRequest) -> Resu
 }
 
 /// This returns all of the information related to the state of the account plan related to Free Tier.
-pub fn get_account_plan_state(c: Client, input: GetAccountPlanStateRequest) -> Result[GetAccountPlanStateResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_account_plan_state(c: Client, input: GetAccountPlanStateRequest) -> Result[GetAccountPlanStateResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetAccountPlanState")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AWSFreeTierService.GetAccountPlanState"))
@@ -437,7 +437,7 @@ pub fn get_account_plan_state(c: Client, input: GetAccountPlanStateRequest) -> R
 }
 
 /// Returns a list of all Free Tier usage objects that match your filters.
-pub fn get_free_tier_usage(c: Client, input: GetFreeTierUsageRequest) -> Result[GetFreeTierUsageResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_free_tier_usage(c: Client, input: GetFreeTierUsageRequest) -> Result[GetFreeTierUsageResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetFreeTierUsage")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AWSFreeTierService.GetFreeTierUsage"))
@@ -453,7 +453,7 @@ pub fn get_free_tier_usage(c: Client, input: GetFreeTierUsageRequest) -> Result[
 }
 
 /// Every page of `get_free_tier_usage`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn get_free_tier_usage_pages(c: Client, input: GetFreeTierUsageRequest, max_pages: usize) -> Result[List[GetFreeTierUsageResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_free_tier_usage_pages(c: Client, input: GetFreeTierUsageRequest, max_pages: usize) -> Result[List[GetFreeTierUsageResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetFreeTierUsageResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -476,7 +476,7 @@ pub fn get_free_tier_usage_pages(c: Client, input: GetFreeTierUsageRequest, max_
 }
 
 /// Returns a list of activities that are available.
-pub fn list_account_activities(c: Client, input: ListAccountActivitiesRequest) -> Result[ListAccountActivitiesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_account_activities(c: Client, input: ListAccountActivitiesRequest) -> Result[ListAccountActivitiesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListAccountActivities")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AWSFreeTierService.ListAccountActivities"))
@@ -492,7 +492,7 @@ pub fn list_account_activities(c: Client, input: ListAccountActivitiesRequest) -
 }
 
 /// Every page of `list_account_activities`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_account_activities_pages(c: Client, input: ListAccountActivitiesRequest, max_pages: usize) -> Result[List[ListAccountActivitiesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_account_activities_pages(c: Client, input: ListAccountActivitiesRequest, max_pages: usize) -> Result[List[ListAccountActivitiesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListAccountActivitiesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -515,7 +515,7 @@ pub fn list_account_activities_pages(c: Client, input: ListAccountActivitiesRequ
 }
 
 /// The account plan type for the Amazon Web Services account.
-pub fn upgrade_account_plan(c: Client, input: UpgradeAccountPlanRequest) -> Result[UpgradeAccountPlanResponse, client.Error] uses net, io, clock, threads, fs {
+fn upgrade_account_plan(c: Client, input: UpgradeAccountPlanRequest) -> Result[UpgradeAccountPlanResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpgradeAccountPlan")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AWSFreeTierService.UpgradeAccountPlan"))
@@ -530,4 +530,4 @@ pub fn upgrade_account_plan(c: Client, input: UpgradeAccountPlanRequest) -> Resu
     Ok(jd_UpgradeAccountPlanResponse(d, d.root))
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier-fips.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier.us-east-1.api.aws\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"freetier\",\"signingRegion\":\"us-east-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"aws-cn-global\"]}}],\"endpoint\":{{\"url\":\"https://freetier.cn-northwest-1.api.amazonwebservices.com.cn\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"freetier\",\"signingRegion\":\"cn-northwest-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"aws-cn-global\"]}}],\"endpoint\":{{\"url\":\"https://freetier.cn-northwest-1.api.amazonwebservices.com.cn\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"freetier\",\"signingRegion\":\"cn-northwest-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws\"]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier-fips.{{Region}}.api.aws\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier.us-east-1.api.aws\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"freetier\",\"signingRegion\":\"us-east-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"aws-cn-global\"]}}],\"endpoint\":{{\"url\":\"https://freetier.cn-northwest-1.api.amazonwebservices.com.cn\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"freetier\",\"signingRegion\":\"cn-northwest-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"ref\":\"Region\"}},\"aws-cn-global\"]}}],\"endpoint\":{{\"url\":\"https://freetier.cn-northwest-1.api.amazonwebservices.com.cn\",\"properties\":{{\"authSchemes\":[{{\"name\":\"sigv4\",\"signingName\":\"freetier\",\"signingRegion\":\"cn-northwest-1\"}}]}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://freetier.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

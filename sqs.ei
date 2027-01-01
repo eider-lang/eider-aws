@@ -16,374 +16,374 @@ import aws.partitions
 import aws.message_md5
 
 /// A SQS client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("SQS"), String.from("sqs"), client.AwsJson1_0, String.from("2012-11-05"), rules, String.from("AmazonSQS"), false)))
 }
 
-pub type AddPermissionRequest = { queue_url: String, label: String, aws_account_ids: List[String], actions: List[String] }
+type AddPermissionRequest = { queue_url: String, label: String, aws_account_ids: List[String], actions: List[String] }
 
-pub type CancelMessageMoveTaskRequest = { task_handle: String }
+type CancelMessageMoveTaskRequest = { task_handle: String }
 
-pub type CancelMessageMoveTaskResult = { approximate_number_of_messages_moved: i64 }
+type CancelMessageMoveTaskResult = { approximate_number_of_messages_moved: i64 }
 
-pub type ChangeMessageVisibilityRequest = { queue_url: String, receipt_handle: String, visibility_timeout: i32 }
+type ChangeMessageVisibilityRequest = { queue_url: String, receipt_handle: String, visibility_timeout: i32 }
 
 /// Encloses a receipt handle and an entry ID for each message in ChangeMessageVisibilityBatch.
-pub type ChangeMessageVisibilityBatchRequestEntry = { id: String, receipt_handle: String, visibility_timeout: Option[i32] }
+type ChangeMessageVisibilityBatchRequestEntry = { id: String, receipt_handle: String, visibility_timeout: Option[i32] }
 
-pub type ChangeMessageVisibilityBatchRequest = { queue_url: String, entries: List[ChangeMessageVisibilityBatchRequestEntry] }
+type ChangeMessageVisibilityBatchRequest = { queue_url: String, entries: List[ChangeMessageVisibilityBatchRequestEntry] }
 
 /// Encloses the Id of an entry in ChangeMessageVisibilityBatch.
-pub type ChangeMessageVisibilityBatchResultEntry = { id: String }
+type ChangeMessageVisibilityBatchResultEntry = { id: String }
 
 /// Gives a detailed description of the result of an action on each entry in the request.
-pub type BatchResultErrorEntry = { id: String, sender_fault: bool, code: String, message: Option[String] }
+type BatchResultErrorEntry = { id: String, sender_fault: bool, code: String, message: Option[String] }
 
 /// For each message in the batch, the response contains a ChangeMessageVisibilityBatchResultEntry tag if the message succeeds or a BatchResultErrorEntry tag if the message fails.
-pub type ChangeMessageVisibilityBatchResult = { successful: List[ChangeMessageVisibilityBatchResultEntry], failed: List[BatchResultErrorEntry] }
+type ChangeMessageVisibilityBatchResult = { successful: List[ChangeMessageVisibilityBatchResultEntry], failed: List[BatchResultErrorEntry] }
 
-pub type CreateQueueRequest = { queue_name: String, attributes: Option[Map[String, String]], tags: Option[Map[String, String]] }
+type CreateQueueRequest = { queue_name: String, attributes: Option[Map[String, String]], tags: Option[Map[String, String]] }
 
 /// Returns the QueueUrl attribute of the created queue.
-pub type CreateQueueResult = { queue_url: Option[String] }
+type CreateQueueResult = { queue_url: Option[String] }
 
-pub type DeleteMessageRequest = { queue_url: String, receipt_handle: String }
+type DeleteMessageRequest = { queue_url: String, receipt_handle: String }
 
 /// Encloses a receipt handle and an identifier for it.
-pub type DeleteMessageBatchRequestEntry = { id: String, receipt_handle: String }
+type DeleteMessageBatchRequestEntry = { id: String, receipt_handle: String }
 
-pub type DeleteMessageBatchRequest = { queue_url: String, entries: List[DeleteMessageBatchRequestEntry] }
+type DeleteMessageBatchRequest = { queue_url: String, entries: List[DeleteMessageBatchRequestEntry] }
 
 /// Encloses the Id of an entry in DeleteMessageBatch.
-pub type DeleteMessageBatchResultEntry = { id: String }
+type DeleteMessageBatchResultEntry = { id: String }
 
 /// For each message in the batch, the response contains a DeleteMessageBatchResultEntry tag if the message is deleted or a BatchResultErrorEntry tag if the message can't be deleted.
-pub type DeleteMessageBatchResult = { successful: List[DeleteMessageBatchResultEntry], failed: List[BatchResultErrorEntry] }
+type DeleteMessageBatchResult = { successful: List[DeleteMessageBatchResultEntry], failed: List[BatchResultErrorEntry] }
 
-pub type DeleteQueueRequest = { queue_url: String }
+type DeleteQueueRequest = { queue_url: String }
 
-pub type GetQueueAttributesRequest = { queue_url: String, attribute_names: Option[List[String]] }
+type GetQueueAttributesRequest = { queue_url: String, attribute_names: Option[List[String]] }
 
 /// A list of returned queue attributes.
-pub type GetQueueAttributesResult = { attributes: Option[Map[String, String]] }
+type GetQueueAttributesResult = { attributes: Option[Map[String, String]] }
 
 /// Retrieves the URL of an existing queue based on its name and, optionally, the Amazon Web Services account ID.
-pub type GetQueueUrlRequest = { queue_name: String, queue_owner_aws_account_id: Option[String] }
+type GetQueueUrlRequest = { queue_name: String, queue_owner_aws_account_id: Option[String] }
 
 /// For more information, see Interpreting Responses in the Amazon SQS Developer Guide.
-pub type GetQueueUrlResult = { queue_url: Option[String] }
+type GetQueueUrlResult = { queue_url: Option[String] }
 
-pub type ListDeadLetterSourceQueuesRequest = { queue_url: String, next_token: Option[String], max_results: Option[i32] }
+type ListDeadLetterSourceQueuesRequest = { queue_url: String, next_token: Option[String], max_results: Option[i32] }
 
 /// A list of your dead letter source queues.
-pub type ListDeadLetterSourceQueuesResult = { queue_urls: List[String], next_token: Option[String] }
+type ListDeadLetterSourceQueuesResult = { queue_urls: List[String], next_token: Option[String] }
 
-pub type ListMessageMoveTasksRequest = { source_arn: String, max_results: Option[i32] }
+type ListMessageMoveTasksRequest = { source_arn: String, max_results: Option[i32] }
 
 /// Contains the details of a message movement task.
-pub type ListMessageMoveTasksResultEntry = { task_handle: Option[String], status: Option[String], source_arn: Option[String], destination_arn: Option[String], max_number_of_messages_per_second: Option[i32], approximate_number_of_messages_moved: i64, approximate_number_of_messages_to_move: Option[i64], failure_reason: Option[String], started_timestamp: i64 }
+type ListMessageMoveTasksResultEntry = { task_handle: Option[String], status: Option[String], source_arn: Option[String], destination_arn: Option[String], max_number_of_messages_per_second: Option[i32], approximate_number_of_messages_moved: i64, approximate_number_of_messages_to_move: Option[i64], failure_reason: Option[String], started_timestamp: i64 }
 
-pub type ListMessageMoveTasksResult = { results: Option[List[ListMessageMoveTasksResultEntry]] }
+type ListMessageMoveTasksResult = { results: Option[List[ListMessageMoveTasksResultEntry]] }
 
-pub type ListQueueTagsRequest = { queue_url: String }
+type ListQueueTagsRequest = { queue_url: String }
 
-pub type ListQueueTagsResult = { tags: Option[Map[String, String]] }
+type ListQueueTagsResult = { tags: Option[Map[String, String]] }
 
-pub type ListQueuesRequest = { queue_name_prefix: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListQueuesRequest = { queue_name_prefix: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// A list of your queues.
-pub type ListQueuesResult = { queue_urls: Option[List[String]], next_token: Option[String] }
+type ListQueuesResult = { queue_urls: Option[List[String]], next_token: Option[String] }
 
-pub type PurgeQueueRequest = { queue_url: String }
+type PurgeQueueRequest = { queue_url: String }
 
 /// Retrieves one or more messages from a specified queue.
-pub type ReceiveMessageRequest = { queue_url: String, attribute_names: Option[List[String]], message_system_attribute_names: Option[List[String]], message_attribute_names: Option[List[String]], max_number_of_messages: Option[i32], visibility_timeout: Option[i32], wait_time_seconds: Option[i32], receive_request_attempt_id: Option[String] }
+type ReceiveMessageRequest = { queue_url: String, attribute_names: Option[List[String]], message_system_attribute_names: Option[List[String]], message_attribute_names: Option[List[String]], max_number_of_messages: Option[i32], visibility_timeout: Option[i32], wait_time_seconds: Option[i32], receive_request_attempt_id: Option[String] }
 
 /// The user-specified message attribute value.
-pub type MessageAttributeValue = { string_value: Option[String], binary_value: Option[List[u8]], string_list_values: Option[List[String]], binary_list_values: Option[List[List[u8]]], data_type: String }
+type MessageAttributeValue = { string_value: Option[String], binary_value: Option[List[u8]], string_list_values: Option[List[String]], binary_list_values: Option[List[List[u8]]], data_type: String }
 
 /// An Amazon SQS message.
-pub type Message = { message_id: Option[String], receipt_handle: Option[String], md5_of_body: Option[String], body: Option[String], attributes: Option[Map[String, String]], md5_of_message_attributes: Option[String], message_attributes: Option[Map[String, MessageAttributeValue]] }
+type Message = { message_id: Option[String], receipt_handle: Option[String], md5_of_body: Option[String], body: Option[String], attributes: Option[Map[String, String]], md5_of_message_attributes: Option[String], message_attributes: Option[Map[String, MessageAttributeValue]] }
 
 /// A list of received messages.
-pub type ReceiveMessageResult = { messages: Option[List[Message]] }
+type ReceiveMessageResult = { messages: Option[List[Message]] }
 
-pub type RemovePermissionRequest = { queue_url: String, label: String }
+type RemovePermissionRequest = { queue_url: String, label: String }
 
 /// The user-specified message system attribute value.
-pub type MessageSystemAttributeValue = { string_value: Option[String], binary_value: Option[List[u8]], string_list_values: Option[List[String]], binary_list_values: Option[List[List[u8]]], data_type: String }
+type MessageSystemAttributeValue = { string_value: Option[String], binary_value: Option[List[u8]], string_list_values: Option[List[String]], binary_list_values: Option[List[List[u8]]], data_type: String }
 
-pub type SendMessageRequest = { queue_url: String, message_body: String, delay_seconds: Option[i32], message_attributes: Option[Map[String, MessageAttributeValue]], message_system_attributes: Option[Map[String, MessageSystemAttributeValue]], message_deduplication_id: Option[String], message_group_id: Option[String] }
+type SendMessageRequest = { queue_url: String, message_body: String, delay_seconds: Option[i32], message_attributes: Option[Map[String, MessageAttributeValue]], message_system_attributes: Option[Map[String, MessageSystemAttributeValue]], message_deduplication_id: Option[String], message_group_id: Option[String] }
 
 /// The MD5OfMessageBody and MessageId elements.
-pub type SendMessageResult = { md5_of_message_body: Option[String], md5_of_message_attributes: Option[String], md5_of_message_system_attributes: Option[String], message_id: Option[String], sequence_number: Option[String] }
+type SendMessageResult = { md5_of_message_body: Option[String], md5_of_message_attributes: Option[String], md5_of_message_system_attributes: Option[String], message_id: Option[String], sequence_number: Option[String] }
 
 /// Contains the details of a single Amazon SQS message along with an Id.
-pub type SendMessageBatchRequestEntry = { id: String, message_body: String, delay_seconds: Option[i32], message_attributes: Option[Map[String, MessageAttributeValue]], message_system_attributes: Option[Map[String, MessageSystemAttributeValue]], message_deduplication_id: Option[String], message_group_id: Option[String] }
+type SendMessageBatchRequestEntry = { id: String, message_body: String, delay_seconds: Option[i32], message_attributes: Option[Map[String, MessageAttributeValue]], message_system_attributes: Option[Map[String, MessageSystemAttributeValue]], message_deduplication_id: Option[String], message_group_id: Option[String] }
 
-pub type SendMessageBatchRequest = { queue_url: String, entries: List[SendMessageBatchRequestEntry] }
+type SendMessageBatchRequest = { queue_url: String, entries: List[SendMessageBatchRequestEntry] }
 
 /// Encloses a MessageId for a successfully-enqueued message in a SendMessageBatch.
-pub type SendMessageBatchResultEntry = { id: String, message_id: String, md5_of_message_body: String, md5_of_message_attributes: Option[String], md5_of_message_system_attributes: Option[String], sequence_number: Option[String] }
+type SendMessageBatchResultEntry = { id: String, message_id: String, md5_of_message_body: String, md5_of_message_attributes: Option[String], md5_of_message_system_attributes: Option[String], sequence_number: Option[String] }
 
 /// For each message in the batch, the response contains a SendMessageBatchResultEntry tag if the message succeeds or a BatchResultErrorEntry tag if the message fails.
-pub type SendMessageBatchResult = { successful: List[SendMessageBatchResultEntry], failed: List[BatchResultErrorEntry] }
+type SendMessageBatchResult = { successful: List[SendMessageBatchResultEntry], failed: List[BatchResultErrorEntry] }
 
-pub type SetQueueAttributesRequest = { queue_url: String, attributes: Map[String, String] }
+type SetQueueAttributesRequest = { queue_url: String, attributes: Map[String, String] }
 
-pub type StartMessageMoveTaskRequest = { source_arn: String, destination_arn: Option[String], max_number_of_messages_per_second: Option[i32] }
+type StartMessageMoveTaskRequest = { source_arn: String, destination_arn: Option[String], max_number_of_messages_per_second: Option[i32] }
 
-pub type StartMessageMoveTaskResult = { task_handle: Option[String] }
+type StartMessageMoveTaskResult = { task_handle: Option[String] }
 
-pub type TagQueueRequest = { queue_url: String, tags: Map[String, String] }
+type TagQueueRequest = { queue_url: String, tags: Map[String, String] }
 
-pub type UntagQueueRequest = { queue_url: String, tag_keys: List[String] }
+type UntagQueueRequest = { queue_url: String, tag_keys: List[String] }
 
 /// A AddPermissionRequest with its required members, the others unset.
-pub fn new_add_permission_request(queue_url: String, label: String) -> AddPermissionRequest { AddPermissionRequest(queue_url, label, List.new(), List.new()) }
+fn new_add_permission_request(queue_url: String, label: String) -> AddPermissionRequest { AddPermissionRequest(queue_url, label, List.new(), List.new()) }
 
-fn zero_AddPermissionRequest() -> AddPermissionRequest { AddPermissionRequest(String.from(""), String.from(""), List.new(), List.new()) }
+private fn zero_AddPermissionRequest() -> AddPermissionRequest { AddPermissionRequest(String.from(""), String.from(""), List.new(), List.new()) }
 
 /// A CancelMessageMoveTaskRequest with its required members, the others unset.
-pub fn new_cancel_message_move_task_request(task_handle: String) -> CancelMessageMoveTaskRequest { CancelMessageMoveTaskRequest(task_handle) }
+fn new_cancel_message_move_task_request(task_handle: String) -> CancelMessageMoveTaskRequest { CancelMessageMoveTaskRequest(task_handle) }
 
-fn zero_CancelMessageMoveTaskRequest() -> CancelMessageMoveTaskRequest { CancelMessageMoveTaskRequest(String.from("")) }
+private fn zero_CancelMessageMoveTaskRequest() -> CancelMessageMoveTaskRequest { CancelMessageMoveTaskRequest(String.from("")) }
 
 /// A CancelMessageMoveTaskResult with its required members, the others unset.
-pub fn new_cancel_message_move_task_result() -> CancelMessageMoveTaskResult { CancelMessageMoveTaskResult(0) }
+fn new_cancel_message_move_task_result() -> CancelMessageMoveTaskResult { CancelMessageMoveTaskResult(0) }
 
-fn zero_CancelMessageMoveTaskResult() -> CancelMessageMoveTaskResult { CancelMessageMoveTaskResult(0) }
+private fn zero_CancelMessageMoveTaskResult() -> CancelMessageMoveTaskResult { CancelMessageMoveTaskResult(0) }
 
 /// A ChangeMessageVisibilityRequest with its required members, the others unset.
-pub fn new_change_message_visibility_request(queue_url: String, receipt_handle: String, visibility_timeout: i32) -> ChangeMessageVisibilityRequest { ChangeMessageVisibilityRequest(queue_url, receipt_handle, visibility_timeout) }
+fn new_change_message_visibility_request(queue_url: String, receipt_handle: String, visibility_timeout: i32) -> ChangeMessageVisibilityRequest { ChangeMessageVisibilityRequest(queue_url, receipt_handle, visibility_timeout) }
 
-fn zero_ChangeMessageVisibilityRequest() -> ChangeMessageVisibilityRequest { ChangeMessageVisibilityRequest(String.from(""), String.from(""), 0) }
+private fn zero_ChangeMessageVisibilityRequest() -> ChangeMessageVisibilityRequest { ChangeMessageVisibilityRequest(String.from(""), String.from(""), 0) }
 
 /// A ChangeMessageVisibilityBatchRequestEntry with its required members, the others unset.
-pub fn new_change_message_visibility_batch_request_entry(id: String, receipt_handle: String) -> ChangeMessageVisibilityBatchRequestEntry { ChangeMessageVisibilityBatchRequestEntry(id, receipt_handle, None) }
+fn new_change_message_visibility_batch_request_entry(id: String, receipt_handle: String) -> ChangeMessageVisibilityBatchRequestEntry { ChangeMessageVisibilityBatchRequestEntry(id, receipt_handle, None) }
 
-fn zero_ChangeMessageVisibilityBatchRequestEntry() -> ChangeMessageVisibilityBatchRequestEntry { ChangeMessageVisibilityBatchRequestEntry(String.from(""), String.from(""), None) }
+private fn zero_ChangeMessageVisibilityBatchRequestEntry() -> ChangeMessageVisibilityBatchRequestEntry { ChangeMessageVisibilityBatchRequestEntry(String.from(""), String.from(""), None) }
 
 /// A ChangeMessageVisibilityBatchRequest with its required members, the others unset.
-pub fn new_change_message_visibility_batch_request(queue_url: String) -> ChangeMessageVisibilityBatchRequest { ChangeMessageVisibilityBatchRequest(queue_url, List.new()) }
+fn new_change_message_visibility_batch_request(queue_url: String) -> ChangeMessageVisibilityBatchRequest { ChangeMessageVisibilityBatchRequest(queue_url, List.new()) }
 
-fn zero_ChangeMessageVisibilityBatchRequest() -> ChangeMessageVisibilityBatchRequest { ChangeMessageVisibilityBatchRequest(String.from(""), List.new()) }
+private fn zero_ChangeMessageVisibilityBatchRequest() -> ChangeMessageVisibilityBatchRequest { ChangeMessageVisibilityBatchRequest(String.from(""), List.new()) }
 
 /// A ChangeMessageVisibilityBatchResultEntry with its required members, the others unset.
-pub fn new_change_message_visibility_batch_result_entry(id: String) -> ChangeMessageVisibilityBatchResultEntry { ChangeMessageVisibilityBatchResultEntry(id) }
+fn new_change_message_visibility_batch_result_entry(id: String) -> ChangeMessageVisibilityBatchResultEntry { ChangeMessageVisibilityBatchResultEntry(id) }
 
-fn zero_ChangeMessageVisibilityBatchResultEntry() -> ChangeMessageVisibilityBatchResultEntry { ChangeMessageVisibilityBatchResultEntry(String.from("")) }
+private fn zero_ChangeMessageVisibilityBatchResultEntry() -> ChangeMessageVisibilityBatchResultEntry { ChangeMessageVisibilityBatchResultEntry(String.from("")) }
 
 /// A BatchResultErrorEntry with its required members, the others unset.
-pub fn new_batch_result_error_entry(id: String, code: String) -> BatchResultErrorEntry { BatchResultErrorEntry(id, false, code, None) }
+fn new_batch_result_error_entry(id: String, code: String) -> BatchResultErrorEntry { BatchResultErrorEntry(id, false, code, None) }
 
-fn zero_BatchResultErrorEntry() -> BatchResultErrorEntry { BatchResultErrorEntry(String.from(""), false, String.from(""), None) }
+private fn zero_BatchResultErrorEntry() -> BatchResultErrorEntry { BatchResultErrorEntry(String.from(""), false, String.from(""), None) }
 
 /// A ChangeMessageVisibilityBatchResult with its required members, the others unset.
-pub fn new_change_message_visibility_batch_result() -> ChangeMessageVisibilityBatchResult { ChangeMessageVisibilityBatchResult(List.new(), List.new()) }
+fn new_change_message_visibility_batch_result() -> ChangeMessageVisibilityBatchResult { ChangeMessageVisibilityBatchResult(List.new(), List.new()) }
 
-fn zero_ChangeMessageVisibilityBatchResult() -> ChangeMessageVisibilityBatchResult { ChangeMessageVisibilityBatchResult(List.new(), List.new()) }
+private fn zero_ChangeMessageVisibilityBatchResult() -> ChangeMessageVisibilityBatchResult { ChangeMessageVisibilityBatchResult(List.new(), List.new()) }
 
 /// A CreateQueueRequest with its required members, the others unset.
-pub fn new_create_queue_request(queue_name: String) -> CreateQueueRequest { CreateQueueRequest(queue_name, None, None) }
+fn new_create_queue_request(queue_name: String) -> CreateQueueRequest { CreateQueueRequest(queue_name, None, None) }
 
-fn zero_CreateQueueRequest() -> CreateQueueRequest { CreateQueueRequest(String.from(""), None, None) }
+private fn zero_CreateQueueRequest() -> CreateQueueRequest { CreateQueueRequest(String.from(""), None, None) }
 
 /// A CreateQueueResult with its required members, the others unset.
-pub fn new_create_queue_result() -> CreateQueueResult { CreateQueueResult(None) }
+fn new_create_queue_result() -> CreateQueueResult { CreateQueueResult(None) }
 
-fn zero_CreateQueueResult() -> CreateQueueResult { CreateQueueResult(None) }
+private fn zero_CreateQueueResult() -> CreateQueueResult { CreateQueueResult(None) }
 
 /// A DeleteMessageRequest with its required members, the others unset.
-pub fn new_delete_message_request(queue_url: String, receipt_handle: String) -> DeleteMessageRequest { DeleteMessageRequest(queue_url, receipt_handle) }
+fn new_delete_message_request(queue_url: String, receipt_handle: String) -> DeleteMessageRequest { DeleteMessageRequest(queue_url, receipt_handle) }
 
-fn zero_DeleteMessageRequest() -> DeleteMessageRequest { DeleteMessageRequest(String.from(""), String.from("")) }
+private fn zero_DeleteMessageRequest() -> DeleteMessageRequest { DeleteMessageRequest(String.from(""), String.from("")) }
 
 /// A DeleteMessageBatchRequestEntry with its required members, the others unset.
-pub fn new_delete_message_batch_request_entry(id: String, receipt_handle: String) -> DeleteMessageBatchRequestEntry { DeleteMessageBatchRequestEntry(id, receipt_handle) }
+fn new_delete_message_batch_request_entry(id: String, receipt_handle: String) -> DeleteMessageBatchRequestEntry { DeleteMessageBatchRequestEntry(id, receipt_handle) }
 
-fn zero_DeleteMessageBatchRequestEntry() -> DeleteMessageBatchRequestEntry { DeleteMessageBatchRequestEntry(String.from(""), String.from("")) }
+private fn zero_DeleteMessageBatchRequestEntry() -> DeleteMessageBatchRequestEntry { DeleteMessageBatchRequestEntry(String.from(""), String.from("")) }
 
 /// A DeleteMessageBatchRequest with its required members, the others unset.
-pub fn new_delete_message_batch_request(queue_url: String) -> DeleteMessageBatchRequest { DeleteMessageBatchRequest(queue_url, List.new()) }
+fn new_delete_message_batch_request(queue_url: String) -> DeleteMessageBatchRequest { DeleteMessageBatchRequest(queue_url, List.new()) }
 
-fn zero_DeleteMessageBatchRequest() -> DeleteMessageBatchRequest { DeleteMessageBatchRequest(String.from(""), List.new()) }
+private fn zero_DeleteMessageBatchRequest() -> DeleteMessageBatchRequest { DeleteMessageBatchRequest(String.from(""), List.new()) }
 
 /// A DeleteMessageBatchResultEntry with its required members, the others unset.
-pub fn new_delete_message_batch_result_entry(id: String) -> DeleteMessageBatchResultEntry { DeleteMessageBatchResultEntry(id) }
+fn new_delete_message_batch_result_entry(id: String) -> DeleteMessageBatchResultEntry { DeleteMessageBatchResultEntry(id) }
 
-fn zero_DeleteMessageBatchResultEntry() -> DeleteMessageBatchResultEntry { DeleteMessageBatchResultEntry(String.from("")) }
+private fn zero_DeleteMessageBatchResultEntry() -> DeleteMessageBatchResultEntry { DeleteMessageBatchResultEntry(String.from("")) }
 
 /// A DeleteMessageBatchResult with its required members, the others unset.
-pub fn new_delete_message_batch_result() -> DeleteMessageBatchResult { DeleteMessageBatchResult(List.new(), List.new()) }
+fn new_delete_message_batch_result() -> DeleteMessageBatchResult { DeleteMessageBatchResult(List.new(), List.new()) }
 
-fn zero_DeleteMessageBatchResult() -> DeleteMessageBatchResult { DeleteMessageBatchResult(List.new(), List.new()) }
+private fn zero_DeleteMessageBatchResult() -> DeleteMessageBatchResult { DeleteMessageBatchResult(List.new(), List.new()) }
 
 /// A DeleteQueueRequest with its required members, the others unset.
-pub fn new_delete_queue_request(queue_url: String) -> DeleteQueueRequest { DeleteQueueRequest(queue_url) }
+fn new_delete_queue_request(queue_url: String) -> DeleteQueueRequest { DeleteQueueRequest(queue_url) }
 
-fn zero_DeleteQueueRequest() -> DeleteQueueRequest { DeleteQueueRequest(String.from("")) }
+private fn zero_DeleteQueueRequest() -> DeleteQueueRequest { DeleteQueueRequest(String.from("")) }
 
 /// A GetQueueAttributesRequest with its required members, the others unset.
-pub fn new_get_queue_attributes_request(queue_url: String) -> GetQueueAttributesRequest { GetQueueAttributesRequest(queue_url, None) }
+fn new_get_queue_attributes_request(queue_url: String) -> GetQueueAttributesRequest { GetQueueAttributesRequest(queue_url, None) }
 
-fn zero_GetQueueAttributesRequest() -> GetQueueAttributesRequest { GetQueueAttributesRequest(String.from(""), None) }
+private fn zero_GetQueueAttributesRequest() -> GetQueueAttributesRequest { GetQueueAttributesRequest(String.from(""), None) }
 
 /// A GetQueueAttributesResult with its required members, the others unset.
-pub fn new_get_queue_attributes_result() -> GetQueueAttributesResult { GetQueueAttributesResult(None) }
+fn new_get_queue_attributes_result() -> GetQueueAttributesResult { GetQueueAttributesResult(None) }
 
-fn zero_GetQueueAttributesResult() -> GetQueueAttributesResult { GetQueueAttributesResult(None) }
+private fn zero_GetQueueAttributesResult() -> GetQueueAttributesResult { GetQueueAttributesResult(None) }
 
 /// A GetQueueUrlRequest with its required members, the others unset.
-pub fn new_get_queue_url_request(queue_name: String) -> GetQueueUrlRequest { GetQueueUrlRequest(queue_name, None) }
+fn new_get_queue_url_request(queue_name: String) -> GetQueueUrlRequest { GetQueueUrlRequest(queue_name, None) }
 
-fn zero_GetQueueUrlRequest() -> GetQueueUrlRequest { GetQueueUrlRequest(String.from(""), None) }
+private fn zero_GetQueueUrlRequest() -> GetQueueUrlRequest { GetQueueUrlRequest(String.from(""), None) }
 
 /// A GetQueueUrlResult with its required members, the others unset.
-pub fn new_get_queue_url_result() -> GetQueueUrlResult { GetQueueUrlResult(None) }
+fn new_get_queue_url_result() -> GetQueueUrlResult { GetQueueUrlResult(None) }
 
-fn zero_GetQueueUrlResult() -> GetQueueUrlResult { GetQueueUrlResult(None) }
+private fn zero_GetQueueUrlResult() -> GetQueueUrlResult { GetQueueUrlResult(None) }
 
 /// A ListDeadLetterSourceQueuesRequest with its required members, the others unset.
-pub fn new_list_dead_letter_source_queues_request(queue_url: String) -> ListDeadLetterSourceQueuesRequest { ListDeadLetterSourceQueuesRequest(queue_url, None, None) }
+fn new_list_dead_letter_source_queues_request(queue_url: String) -> ListDeadLetterSourceQueuesRequest { ListDeadLetterSourceQueuesRequest(queue_url, None, None) }
 
-fn zero_ListDeadLetterSourceQueuesRequest() -> ListDeadLetterSourceQueuesRequest { ListDeadLetterSourceQueuesRequest(String.from(""), None, None) }
+private fn zero_ListDeadLetterSourceQueuesRequest() -> ListDeadLetterSourceQueuesRequest { ListDeadLetterSourceQueuesRequest(String.from(""), None, None) }
 
 /// A ListDeadLetterSourceQueuesResult with its required members, the others unset.
-pub fn new_list_dead_letter_source_queues_result() -> ListDeadLetterSourceQueuesResult { ListDeadLetterSourceQueuesResult(List.new(), None) }
+fn new_list_dead_letter_source_queues_result() -> ListDeadLetterSourceQueuesResult { ListDeadLetterSourceQueuesResult(List.new(), None) }
 
-fn zero_ListDeadLetterSourceQueuesResult() -> ListDeadLetterSourceQueuesResult { ListDeadLetterSourceQueuesResult(List.new(), None) }
+private fn zero_ListDeadLetterSourceQueuesResult() -> ListDeadLetterSourceQueuesResult { ListDeadLetterSourceQueuesResult(List.new(), None) }
 
 /// A ListMessageMoveTasksRequest with its required members, the others unset.
-pub fn new_list_message_move_tasks_request(source_arn: String) -> ListMessageMoveTasksRequest { ListMessageMoveTasksRequest(source_arn, None) }
+fn new_list_message_move_tasks_request(source_arn: String) -> ListMessageMoveTasksRequest { ListMessageMoveTasksRequest(source_arn, None) }
 
-fn zero_ListMessageMoveTasksRequest() -> ListMessageMoveTasksRequest { ListMessageMoveTasksRequest(String.from(""), None) }
+private fn zero_ListMessageMoveTasksRequest() -> ListMessageMoveTasksRequest { ListMessageMoveTasksRequest(String.from(""), None) }
 
 /// A ListMessageMoveTasksResultEntry with its required members, the others unset.
-pub fn new_list_message_move_tasks_result_entry() -> ListMessageMoveTasksResultEntry { ListMessageMoveTasksResultEntry(None, None, None, None, None, 0, None, None, 0) }
+fn new_list_message_move_tasks_result_entry() -> ListMessageMoveTasksResultEntry { ListMessageMoveTasksResultEntry(None, None, None, None, None, 0, None, None, 0) }
 
-fn zero_ListMessageMoveTasksResultEntry() -> ListMessageMoveTasksResultEntry { ListMessageMoveTasksResultEntry(None, None, None, None, None, 0, None, None, 0) }
+private fn zero_ListMessageMoveTasksResultEntry() -> ListMessageMoveTasksResultEntry { ListMessageMoveTasksResultEntry(None, None, None, None, None, 0, None, None, 0) }
 
 /// A ListMessageMoveTasksResult with its required members, the others unset.
-pub fn new_list_message_move_tasks_result() -> ListMessageMoveTasksResult { ListMessageMoveTasksResult(None) }
+fn new_list_message_move_tasks_result() -> ListMessageMoveTasksResult { ListMessageMoveTasksResult(None) }
 
-fn zero_ListMessageMoveTasksResult() -> ListMessageMoveTasksResult { ListMessageMoveTasksResult(None) }
+private fn zero_ListMessageMoveTasksResult() -> ListMessageMoveTasksResult { ListMessageMoveTasksResult(None) }
 
 /// A ListQueueTagsRequest with its required members, the others unset.
-pub fn new_list_queue_tags_request(queue_url: String) -> ListQueueTagsRequest { ListQueueTagsRequest(queue_url) }
+fn new_list_queue_tags_request(queue_url: String) -> ListQueueTagsRequest { ListQueueTagsRequest(queue_url) }
 
-fn zero_ListQueueTagsRequest() -> ListQueueTagsRequest { ListQueueTagsRequest(String.from("")) }
+private fn zero_ListQueueTagsRequest() -> ListQueueTagsRequest { ListQueueTagsRequest(String.from("")) }
 
 /// A ListQueueTagsResult with its required members, the others unset.
-pub fn new_list_queue_tags_result() -> ListQueueTagsResult { ListQueueTagsResult(None) }
+fn new_list_queue_tags_result() -> ListQueueTagsResult { ListQueueTagsResult(None) }
 
-fn zero_ListQueueTagsResult() -> ListQueueTagsResult { ListQueueTagsResult(None) }
+private fn zero_ListQueueTagsResult() -> ListQueueTagsResult { ListQueueTagsResult(None) }
 
 /// A ListQueuesRequest with its required members, the others unset.
-pub fn new_list_queues_request() -> ListQueuesRequest { ListQueuesRequest(None, None, None) }
+fn new_list_queues_request() -> ListQueuesRequest { ListQueuesRequest(None, None, None) }
 
-fn zero_ListQueuesRequest() -> ListQueuesRequest { ListQueuesRequest(None, None, None) }
+private fn zero_ListQueuesRequest() -> ListQueuesRequest { ListQueuesRequest(None, None, None) }
 
 /// A ListQueuesResult with its required members, the others unset.
-pub fn new_list_queues_result() -> ListQueuesResult { ListQueuesResult(None, None) }
+fn new_list_queues_result() -> ListQueuesResult { ListQueuesResult(None, None) }
 
-fn zero_ListQueuesResult() -> ListQueuesResult { ListQueuesResult(None, None) }
+private fn zero_ListQueuesResult() -> ListQueuesResult { ListQueuesResult(None, None) }
 
 /// A PurgeQueueRequest with its required members, the others unset.
-pub fn new_purge_queue_request(queue_url: String) -> PurgeQueueRequest { PurgeQueueRequest(queue_url) }
+fn new_purge_queue_request(queue_url: String) -> PurgeQueueRequest { PurgeQueueRequest(queue_url) }
 
-fn zero_PurgeQueueRequest() -> PurgeQueueRequest { PurgeQueueRequest(String.from("")) }
+private fn zero_PurgeQueueRequest() -> PurgeQueueRequest { PurgeQueueRequest(String.from("")) }
 
 /// A ReceiveMessageRequest with its required members, the others unset.
-pub fn new_receive_message_request(queue_url: String) -> ReceiveMessageRequest { ReceiveMessageRequest(queue_url, None, None, None, None, None, None, None) }
+fn new_receive_message_request(queue_url: String) -> ReceiveMessageRequest { ReceiveMessageRequest(queue_url, None, None, None, None, None, None, None) }
 
-fn zero_ReceiveMessageRequest() -> ReceiveMessageRequest { ReceiveMessageRequest(String.from(""), None, None, None, None, None, None, None) }
+private fn zero_ReceiveMessageRequest() -> ReceiveMessageRequest { ReceiveMessageRequest(String.from(""), None, None, None, None, None, None, None) }
 
 /// A MessageAttributeValue with its required members, the others unset.
-pub fn new_message_attribute_value(data_type: String) -> MessageAttributeValue { MessageAttributeValue(None, None, None, None, data_type) }
+fn new_message_attribute_value(data_type: String) -> MessageAttributeValue { MessageAttributeValue(None, None, None, None, data_type) }
 
-fn zero_MessageAttributeValue() -> MessageAttributeValue { MessageAttributeValue(None, None, None, None, String.from("")) }
+private fn zero_MessageAttributeValue() -> MessageAttributeValue { MessageAttributeValue(None, None, None, None, String.from("")) }
 
 /// A Message with its required members, the others unset.
-pub fn new_message() -> Message { Message(None, None, None, None, None, None, None) }
+fn new_message() -> Message { Message(None, None, None, None, None, None, None) }
 
-fn zero_Message() -> Message { Message(None, None, None, None, None, None, None) }
+private fn zero_Message() -> Message { Message(None, None, None, None, None, None, None) }
 
 /// A ReceiveMessageResult with its required members, the others unset.
-pub fn new_receive_message_result() -> ReceiveMessageResult { ReceiveMessageResult(None) }
+fn new_receive_message_result() -> ReceiveMessageResult { ReceiveMessageResult(None) }
 
-fn zero_ReceiveMessageResult() -> ReceiveMessageResult { ReceiveMessageResult(None) }
+private fn zero_ReceiveMessageResult() -> ReceiveMessageResult { ReceiveMessageResult(None) }
 
 /// A RemovePermissionRequest with its required members, the others unset.
-pub fn new_remove_permission_request(queue_url: String, label: String) -> RemovePermissionRequest { RemovePermissionRequest(queue_url, label) }
+fn new_remove_permission_request(queue_url: String, label: String) -> RemovePermissionRequest { RemovePermissionRequest(queue_url, label) }
 
-fn zero_RemovePermissionRequest() -> RemovePermissionRequest { RemovePermissionRequest(String.from(""), String.from("")) }
+private fn zero_RemovePermissionRequest() -> RemovePermissionRequest { RemovePermissionRequest(String.from(""), String.from("")) }
 
 /// A MessageSystemAttributeValue with its required members, the others unset.
-pub fn new_message_system_attribute_value(data_type: String) -> MessageSystemAttributeValue { MessageSystemAttributeValue(None, None, None, None, data_type) }
+fn new_message_system_attribute_value(data_type: String) -> MessageSystemAttributeValue { MessageSystemAttributeValue(None, None, None, None, data_type) }
 
-fn zero_MessageSystemAttributeValue() -> MessageSystemAttributeValue { MessageSystemAttributeValue(None, None, None, None, String.from("")) }
+private fn zero_MessageSystemAttributeValue() -> MessageSystemAttributeValue { MessageSystemAttributeValue(None, None, None, None, String.from("")) }
 
 /// A SendMessageRequest with its required members, the others unset.
-pub fn new_send_message_request(queue_url: String, message_body: String) -> SendMessageRequest { SendMessageRequest(queue_url, message_body, None, None, None, None, None) }
+fn new_send_message_request(queue_url: String, message_body: String) -> SendMessageRequest { SendMessageRequest(queue_url, message_body, None, None, None, None, None) }
 
-fn zero_SendMessageRequest() -> SendMessageRequest { SendMessageRequest(String.from(""), String.from(""), None, None, None, None, None) }
+private fn zero_SendMessageRequest() -> SendMessageRequest { SendMessageRequest(String.from(""), String.from(""), None, None, None, None, None) }
 
 /// A SendMessageResult with its required members, the others unset.
-pub fn new_send_message_result() -> SendMessageResult { SendMessageResult(None, None, None, None, None) }
+fn new_send_message_result() -> SendMessageResult { SendMessageResult(None, None, None, None, None) }
 
-fn zero_SendMessageResult() -> SendMessageResult { SendMessageResult(None, None, None, None, None) }
+private fn zero_SendMessageResult() -> SendMessageResult { SendMessageResult(None, None, None, None, None) }
 
 /// A SendMessageBatchRequestEntry with its required members, the others unset.
-pub fn new_send_message_batch_request_entry(id: String, message_body: String) -> SendMessageBatchRequestEntry { SendMessageBatchRequestEntry(id, message_body, None, None, None, None, None) }
+fn new_send_message_batch_request_entry(id: String, message_body: String) -> SendMessageBatchRequestEntry { SendMessageBatchRequestEntry(id, message_body, None, None, None, None, None) }
 
-fn zero_SendMessageBatchRequestEntry() -> SendMessageBatchRequestEntry { SendMessageBatchRequestEntry(String.from(""), String.from(""), None, None, None, None, None) }
+private fn zero_SendMessageBatchRequestEntry() -> SendMessageBatchRequestEntry { SendMessageBatchRequestEntry(String.from(""), String.from(""), None, None, None, None, None) }
 
 /// A SendMessageBatchRequest with its required members, the others unset.
-pub fn new_send_message_batch_request(queue_url: String) -> SendMessageBatchRequest { SendMessageBatchRequest(queue_url, List.new()) }
+fn new_send_message_batch_request(queue_url: String) -> SendMessageBatchRequest { SendMessageBatchRequest(queue_url, List.new()) }
 
-fn zero_SendMessageBatchRequest() -> SendMessageBatchRequest { SendMessageBatchRequest(String.from(""), List.new()) }
+private fn zero_SendMessageBatchRequest() -> SendMessageBatchRequest { SendMessageBatchRequest(String.from(""), List.new()) }
 
 /// A SendMessageBatchResultEntry with its required members, the others unset.
-pub fn new_send_message_batch_result_entry(id: String, message_id: String, md5_of_message_body: String) -> SendMessageBatchResultEntry { SendMessageBatchResultEntry(id, message_id, md5_of_message_body, None, None, None) }
+fn new_send_message_batch_result_entry(id: String, message_id: String, md5_of_message_body: String) -> SendMessageBatchResultEntry { SendMessageBatchResultEntry(id, message_id, md5_of_message_body, None, None, None) }
 
-fn zero_SendMessageBatchResultEntry() -> SendMessageBatchResultEntry { SendMessageBatchResultEntry(String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_SendMessageBatchResultEntry() -> SendMessageBatchResultEntry { SendMessageBatchResultEntry(String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A SendMessageBatchResult with its required members, the others unset.
-pub fn new_send_message_batch_result() -> SendMessageBatchResult { SendMessageBatchResult(List.new(), List.new()) }
+fn new_send_message_batch_result() -> SendMessageBatchResult { SendMessageBatchResult(List.new(), List.new()) }
 
-fn zero_SendMessageBatchResult() -> SendMessageBatchResult { SendMessageBatchResult(List.new(), List.new()) }
+private fn zero_SendMessageBatchResult() -> SendMessageBatchResult { SendMessageBatchResult(List.new(), List.new()) }
 
 /// A SetQueueAttributesRequest with its required members, the others unset.
-pub fn new_set_queue_attributes_request(queue_url: String) -> SetQueueAttributesRequest { SetQueueAttributesRequest(queue_url, Map.deterministic()) }
+fn new_set_queue_attributes_request(queue_url: String) -> SetQueueAttributesRequest { SetQueueAttributesRequest(queue_url, Map.deterministic()) }
 
-fn zero_SetQueueAttributesRequest() -> SetQueueAttributesRequest { SetQueueAttributesRequest(String.from(""), Map.deterministic()) }
+private fn zero_SetQueueAttributesRequest() -> SetQueueAttributesRequest { SetQueueAttributesRequest(String.from(""), Map.deterministic()) }
 
 /// A StartMessageMoveTaskRequest with its required members, the others unset.
-pub fn new_start_message_move_task_request(source_arn: String) -> StartMessageMoveTaskRequest { StartMessageMoveTaskRequest(source_arn, None, None) }
+fn new_start_message_move_task_request(source_arn: String) -> StartMessageMoveTaskRequest { StartMessageMoveTaskRequest(source_arn, None, None) }
 
-fn zero_StartMessageMoveTaskRequest() -> StartMessageMoveTaskRequest { StartMessageMoveTaskRequest(String.from(""), None, None) }
+private fn zero_StartMessageMoveTaskRequest() -> StartMessageMoveTaskRequest { StartMessageMoveTaskRequest(String.from(""), None, None) }
 
 /// A StartMessageMoveTaskResult with its required members, the others unset.
-pub fn new_start_message_move_task_result() -> StartMessageMoveTaskResult { StartMessageMoveTaskResult(None) }
+fn new_start_message_move_task_result() -> StartMessageMoveTaskResult { StartMessageMoveTaskResult(None) }
 
-fn zero_StartMessageMoveTaskResult() -> StartMessageMoveTaskResult { StartMessageMoveTaskResult(None) }
+private fn zero_StartMessageMoveTaskResult() -> StartMessageMoveTaskResult { StartMessageMoveTaskResult(None) }
 
 /// A TagQueueRequest with its required members, the others unset.
-pub fn new_tag_queue_request(queue_url: String) -> TagQueueRequest { TagQueueRequest(queue_url, Map.deterministic()) }
+fn new_tag_queue_request(queue_url: String) -> TagQueueRequest { TagQueueRequest(queue_url, Map.deterministic()) }
 
-fn zero_TagQueueRequest() -> TagQueueRequest { TagQueueRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagQueueRequest() -> TagQueueRequest { TagQueueRequest(String.from(""), Map.deterministic()) }
 
 /// A UntagQueueRequest with its required members, the others unset.
-pub fn new_untag_queue_request(queue_url: String) -> UntagQueueRequest { UntagQueueRequest(queue_url, List.new()) }
+fn new_untag_queue_request(queue_url: String) -> UntagQueueRequest { UntagQueueRequest(queue_url, List.new()) }
 
-fn zero_UntagQueueRequest() -> UntagQueueRequest { UntagQueueRequest(String.from(""), List.new()) }
+private fn zero_UntagQueueRequest() -> UntagQueueRequest { UntagQueueRequest(String.from(""), List.new()) }
 
-fn js_CAWSAccountIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CAWSAccountIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -391,7 +391,7 @@ fn js_CAWSAccountIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CActionNameList(inout w: json.Writer, v: List[String]) {
+private fn js_CActionNameList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -399,7 +399,7 @@ fn js_CActionNameList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_AddPermissionRequest(inout w: json.Writer, v: AddPermissionRequest) {
+private fn js_AddPermissionRequest(inout w: json.Writer, v: AddPermissionRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -412,20 +412,20 @@ fn js_AddPermissionRequest(inout w: json.Writer, v: AddPermissionRequest) {
     w.end_object()
 }
 
-fn js_CancelMessageMoveTaskRequest(inout w: json.Writer, v: CancelMessageMoveTaskRequest) {
+private fn js_CancelMessageMoveTaskRequest(inout w: json.Writer, v: CancelMessageMoveTaskRequest) {
     w.begin_object()
     w.key(sys.lit("TaskHandle"))
     w.string(v.task_handle.bytes())
     w.end_object()
 }
 
-fn jd_CancelMessageMoveTaskResult(d: json.Doc, id: u32) -> CancelMessageMoveTaskResult {
+private fn jd_CancelMessageMoveTaskResult(d: json.Doc, id: u32) -> CancelMessageMoveTaskResult {
     CancelMessageMoveTaskResult(
         match codec.member(d, id, "ApproximateNumberOfMessagesMoved") { Some(n) => codec.j_i64(d, n), None => 0 }
     )
 }
 
-fn js_ChangeMessageVisibilityRequest(inout w: json.Writer, v: ChangeMessageVisibilityRequest) {
+private fn js_ChangeMessageVisibilityRequest(inout w: json.Writer, v: ChangeMessageVisibilityRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -436,7 +436,7 @@ fn js_ChangeMessageVisibilityRequest(inout w: json.Writer, v: ChangeMessageVisib
     w.end_object()
 }
 
-fn js_ChangeMessageVisibilityBatchRequestEntry(inout w: json.Writer, v: ChangeMessageVisibilityBatchRequestEntry) {
+private fn js_ChangeMessageVisibilityBatchRequestEntry(inout w: json.Writer, v: ChangeMessageVisibilityBatchRequestEntry) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
@@ -452,7 +452,7 @@ fn js_ChangeMessageVisibilityBatchRequestEntry(inout w: json.Writer, v: ChangeMe
     w.end_object()
 }
 
-fn js_CChangeMessageVisibilityBatchRequestEntryList(inout w: json.Writer, v: List[ChangeMessageVisibilityBatchRequestEntry]) {
+private fn js_CChangeMessageVisibilityBatchRequestEntryList(inout w: json.Writer, v: List[ChangeMessageVisibilityBatchRequestEntry]) {
     w.begin_array()
     for x in v {
         js_ChangeMessageVisibilityBatchRequestEntry(inout w, x)
@@ -460,7 +460,7 @@ fn js_CChangeMessageVisibilityBatchRequestEntryList(inout w: json.Writer, v: Lis
     w.end_array()
 }
 
-fn js_ChangeMessageVisibilityBatchRequest(inout w: json.Writer, v: ChangeMessageVisibilityBatchRequest) {
+private fn js_ChangeMessageVisibilityBatchRequest(inout w: json.Writer, v: ChangeMessageVisibilityBatchRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -469,13 +469,13 @@ fn js_ChangeMessageVisibilityBatchRequest(inout w: json.Writer, v: ChangeMessage
     w.end_object()
 }
 
-fn jd_ChangeMessageVisibilityBatchResultEntry(d: json.Doc, id: u32) -> ChangeMessageVisibilityBatchResultEntry {
+private fn jd_ChangeMessageVisibilityBatchResultEntry(d: json.Doc, id: u32) -> ChangeMessageVisibilityBatchResultEntry {
     ChangeMessageVisibilityBatchResultEntry(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CChangeMessageVisibilityBatchResultEntryList(d: json.Doc, id: u32) -> List[ChangeMessageVisibilityBatchResultEntry] {
+private fn jd_CChangeMessageVisibilityBatchResultEntryList(d: json.Doc, id: u32) -> List[ChangeMessageVisibilityBatchResultEntry] {
     let mut out: List[ChangeMessageVisibilityBatchResultEntry] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -484,7 +484,7 @@ fn jd_CChangeMessageVisibilityBatchResultEntryList(d: json.Doc, id: u32) -> List
     out
 }
 
-fn jd_BatchResultErrorEntry(d: json.Doc, id: u32) -> BatchResultErrorEntry {
+private fn jd_BatchResultErrorEntry(d: json.Doc, id: u32) -> BatchResultErrorEntry {
     BatchResultErrorEntry(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "SenderFault") { Some(n) => codec.j_bool(d, n), None => false },
@@ -493,7 +493,7 @@ fn jd_BatchResultErrorEntry(d: json.Doc, id: u32) -> BatchResultErrorEntry {
     )
 }
 
-fn jd_CBatchResultErrorEntryList(d: json.Doc, id: u32) -> List[BatchResultErrorEntry] {
+private fn jd_CBatchResultErrorEntryList(d: json.Doc, id: u32) -> List[BatchResultErrorEntry] {
     let mut out: List[BatchResultErrorEntry] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -502,14 +502,14 @@ fn jd_CBatchResultErrorEntryList(d: json.Doc, id: u32) -> List[BatchResultErrorE
     out
 }
 
-fn jd_ChangeMessageVisibilityBatchResult(d: json.Doc, id: u32) -> ChangeMessageVisibilityBatchResult {
+private fn jd_ChangeMessageVisibilityBatchResult(d: json.Doc, id: u32) -> ChangeMessageVisibilityBatchResult {
     ChangeMessageVisibilityBatchResult(
         match codec.member(d, id, "Successful") { Some(n) => jd_CChangeMessageVisibilityBatchResultEntryList(d, n), None => List.new() },
         match codec.member(d, id, "Failed") { Some(n) => jd_CBatchResultErrorEntryList(d, n), None => List.new() }
     )
 }
 
-fn js_CQueueAttributeMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CQueueAttributeMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -518,7 +518,7 @@ fn js_CQueueAttributeMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CQueueAttributeMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CQueueAttributeMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -530,7 +530,7 @@ fn jd_CQueueAttributeMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -539,7 +539,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -551,7 +551,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateQueueRequest(inout w: json.Writer, v: CreateQueueRequest) {
+private fn js_CreateQueueRequest(inout w: json.Writer, v: CreateQueueRequest) {
     w.begin_object()
     w.key(sys.lit("QueueName"))
     w.string(v.queue_name.bytes())
@@ -572,13 +572,13 @@ fn js_CreateQueueRequest(inout w: json.Writer, v: CreateQueueRequest) {
     w.end_object()
 }
 
-fn jd_CreateQueueResult(d: json.Doc, id: u32) -> CreateQueueResult {
+private fn jd_CreateQueueResult(d: json.Doc, id: u32) -> CreateQueueResult {
     CreateQueueResult(
         match codec.member(d, id, "QueueUrl") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DeleteMessageRequest(inout w: json.Writer, v: DeleteMessageRequest) {
+private fn js_DeleteMessageRequest(inout w: json.Writer, v: DeleteMessageRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -587,7 +587,7 @@ fn js_DeleteMessageRequest(inout w: json.Writer, v: DeleteMessageRequest) {
     w.end_object()
 }
 
-fn js_DeleteMessageBatchRequestEntry(inout w: json.Writer, v: DeleteMessageBatchRequestEntry) {
+private fn js_DeleteMessageBatchRequestEntry(inout w: json.Writer, v: DeleteMessageBatchRequestEntry) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
@@ -596,7 +596,7 @@ fn js_DeleteMessageBatchRequestEntry(inout w: json.Writer, v: DeleteMessageBatch
     w.end_object()
 }
 
-fn js_CDeleteMessageBatchRequestEntryList(inout w: json.Writer, v: List[DeleteMessageBatchRequestEntry]) {
+private fn js_CDeleteMessageBatchRequestEntryList(inout w: json.Writer, v: List[DeleteMessageBatchRequestEntry]) {
     w.begin_array()
     for x in v {
         js_DeleteMessageBatchRequestEntry(inout w, x)
@@ -604,7 +604,7 @@ fn js_CDeleteMessageBatchRequestEntryList(inout w: json.Writer, v: List[DeleteMe
     w.end_array()
 }
 
-fn js_DeleteMessageBatchRequest(inout w: json.Writer, v: DeleteMessageBatchRequest) {
+private fn js_DeleteMessageBatchRequest(inout w: json.Writer, v: DeleteMessageBatchRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -613,13 +613,13 @@ fn js_DeleteMessageBatchRequest(inout w: json.Writer, v: DeleteMessageBatchReque
     w.end_object()
 }
 
-fn jd_DeleteMessageBatchResultEntry(d: json.Doc, id: u32) -> DeleteMessageBatchResultEntry {
+private fn jd_DeleteMessageBatchResultEntry(d: json.Doc, id: u32) -> DeleteMessageBatchResultEntry {
     DeleteMessageBatchResultEntry(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CDeleteMessageBatchResultEntryList(d: json.Doc, id: u32) -> List[DeleteMessageBatchResultEntry] {
+private fn jd_CDeleteMessageBatchResultEntryList(d: json.Doc, id: u32) -> List[DeleteMessageBatchResultEntry] {
     let mut out: List[DeleteMessageBatchResultEntry] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -628,21 +628,21 @@ fn jd_CDeleteMessageBatchResultEntryList(d: json.Doc, id: u32) -> List[DeleteMes
     out
 }
 
-fn jd_DeleteMessageBatchResult(d: json.Doc, id: u32) -> DeleteMessageBatchResult {
+private fn jd_DeleteMessageBatchResult(d: json.Doc, id: u32) -> DeleteMessageBatchResult {
     DeleteMessageBatchResult(
         match codec.member(d, id, "Successful") { Some(n) => jd_CDeleteMessageBatchResultEntryList(d, n), None => List.new() },
         match codec.member(d, id, "Failed") { Some(n) => jd_CBatchResultErrorEntryList(d, n), None => List.new() }
     )
 }
 
-fn js_DeleteQueueRequest(inout w: json.Writer, v: DeleteQueueRequest) {
+private fn js_DeleteQueueRequest(inout w: json.Writer, v: DeleteQueueRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
     w.end_object()
 }
 
-fn js_CAttributeNameList(inout w: json.Writer, v: List[String]) {
+private fn js_CAttributeNameList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -650,7 +650,7 @@ fn js_CAttributeNameList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_GetQueueAttributesRequest(inout w: json.Writer, v: GetQueueAttributesRequest) {
+private fn js_GetQueueAttributesRequest(inout w: json.Writer, v: GetQueueAttributesRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -664,13 +664,13 @@ fn js_GetQueueAttributesRequest(inout w: json.Writer, v: GetQueueAttributesReque
     w.end_object()
 }
 
-fn jd_GetQueueAttributesResult(d: json.Doc, id: u32) -> GetQueueAttributesResult {
+private fn jd_GetQueueAttributesResult(d: json.Doc, id: u32) -> GetQueueAttributesResult {
     GetQueueAttributesResult(
         match codec.member(d, id, "Attributes") { Some(n) => Some(jd_CQueueAttributeMap(d, n)), None => None }
     )
 }
 
-fn js_GetQueueUrlRequest(inout w: json.Writer, v: GetQueueUrlRequest) {
+private fn js_GetQueueUrlRequest(inout w: json.Writer, v: GetQueueUrlRequest) {
     w.begin_object()
     w.key(sys.lit("QueueName"))
     w.string(v.queue_name.bytes())
@@ -684,13 +684,13 @@ fn js_GetQueueUrlRequest(inout w: json.Writer, v: GetQueueUrlRequest) {
     w.end_object()
 }
 
-fn jd_GetQueueUrlResult(d: json.Doc, id: u32) -> GetQueueUrlResult {
+private fn jd_GetQueueUrlResult(d: json.Doc, id: u32) -> GetQueueUrlResult {
     GetQueueUrlResult(
         match codec.member(d, id, "QueueUrl") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListDeadLetterSourceQueuesRequest(inout w: json.Writer, v: ListDeadLetterSourceQueuesRequest) {
+private fn js_ListDeadLetterSourceQueuesRequest(inout w: json.Writer, v: ListDeadLetterSourceQueuesRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -711,7 +711,7 @@ fn js_ListDeadLetterSourceQueuesRequest(inout w: json.Writer, v: ListDeadLetterS
     w.end_object()
 }
 
-fn jd_CQueueUrlList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CQueueUrlList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -720,14 +720,14 @@ fn jd_CQueueUrlList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_ListDeadLetterSourceQueuesResult(d: json.Doc, id: u32) -> ListDeadLetterSourceQueuesResult {
+private fn jd_ListDeadLetterSourceQueuesResult(d: json.Doc, id: u32) -> ListDeadLetterSourceQueuesResult {
     ListDeadLetterSourceQueuesResult(
         match codec.member(d, id, "queueUrls") { Some(n) => jd_CQueueUrlList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListMessageMoveTasksRequest(inout w: json.Writer, v: ListMessageMoveTasksRequest) {
+private fn js_ListMessageMoveTasksRequest(inout w: json.Writer, v: ListMessageMoveTasksRequest) {
     w.begin_object()
     w.key(sys.lit("SourceArn"))
     w.string(v.source_arn.bytes())
@@ -741,7 +741,7 @@ fn js_ListMessageMoveTasksRequest(inout w: json.Writer, v: ListMessageMoveTasksR
     w.end_object()
 }
 
-fn jd_ListMessageMoveTasksResultEntry(d: json.Doc, id: u32) -> ListMessageMoveTasksResultEntry {
+private fn jd_ListMessageMoveTasksResultEntry(d: json.Doc, id: u32) -> ListMessageMoveTasksResultEntry {
     ListMessageMoveTasksResultEntry(
         match codec.member(d, id, "TaskHandle") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -755,7 +755,7 @@ fn jd_ListMessageMoveTasksResultEntry(d: json.Doc, id: u32) -> ListMessageMoveTa
     )
 }
 
-fn jd_CListMessageMoveTasksResultEntryList(d: json.Doc, id: u32) -> List[ListMessageMoveTasksResultEntry] {
+private fn jd_CListMessageMoveTasksResultEntryList(d: json.Doc, id: u32) -> List[ListMessageMoveTasksResultEntry] {
     let mut out: List[ListMessageMoveTasksResultEntry] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -764,26 +764,26 @@ fn jd_CListMessageMoveTasksResultEntryList(d: json.Doc, id: u32) -> List[ListMes
     out
 }
 
-fn jd_ListMessageMoveTasksResult(d: json.Doc, id: u32) -> ListMessageMoveTasksResult {
+private fn jd_ListMessageMoveTasksResult(d: json.Doc, id: u32) -> ListMessageMoveTasksResult {
     ListMessageMoveTasksResult(
         match codec.member(d, id, "Results") { Some(n) => Some(jd_CListMessageMoveTasksResultEntryList(d, n)), None => None }
     )
 }
 
-fn js_ListQueueTagsRequest(inout w: json.Writer, v: ListQueueTagsRequest) {
+private fn js_ListQueueTagsRequest(inout w: json.Writer, v: ListQueueTagsRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
     w.end_object()
 }
 
-fn jd_ListQueueTagsResult(d: json.Doc, id: u32) -> ListQueueTagsResult {
+private fn jd_ListQueueTagsResult(d: json.Doc, id: u32) -> ListQueueTagsResult {
     ListQueueTagsResult(
         match codec.member(d, id, "Tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_ListQueuesRequest(inout w: json.Writer, v: ListQueuesRequest) {
+private fn js_ListQueuesRequest(inout w: json.Writer, v: ListQueuesRequest) {
     w.begin_object()
     match v.queue_name_prefix {
         Some(x) => {
@@ -809,21 +809,21 @@ fn js_ListQueuesRequest(inout w: json.Writer, v: ListQueuesRequest) {
     w.end_object()
 }
 
-fn jd_ListQueuesResult(d: json.Doc, id: u32) -> ListQueuesResult {
+private fn jd_ListQueuesResult(d: json.Doc, id: u32) -> ListQueuesResult {
     ListQueuesResult(
         match codec.member(d, id, "QueueUrls") { Some(n) => Some(jd_CQueueUrlList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PurgeQueueRequest(inout w: json.Writer, v: PurgeQueueRequest) {
+private fn js_PurgeQueueRequest(inout w: json.Writer, v: PurgeQueueRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
     w.end_object()
 }
 
-fn js_CMessageSystemAttributeList(inout w: json.Writer, v: List[String]) {
+private fn js_CMessageSystemAttributeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -831,7 +831,7 @@ fn js_CMessageSystemAttributeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CMessageAttributeNameList(inout w: json.Writer, v: List[String]) {
+private fn js_CMessageAttributeNameList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -839,7 +839,7 @@ fn js_CMessageAttributeNameList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_ReceiveMessageRequest(inout w: json.Writer, v: ReceiveMessageRequest) {
+private fn js_ReceiveMessageRequest(inout w: json.Writer, v: ReceiveMessageRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -895,7 +895,7 @@ fn js_ReceiveMessageRequest(inout w: json.Writer, v: ReceiveMessageRequest) {
     w.end_object()
 }
 
-fn jd_CMessageSystemAttributeMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CMessageSystemAttributeMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -907,7 +907,7 @@ fn jd_CMessageSystemAttributeMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CStringList(inout w: json.Writer, v: List[String]) {
+private fn js_CStringList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -915,7 +915,7 @@ fn js_CStringList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -924,7 +924,7 @@ fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CBinaryList(inout w: json.Writer, v: List[List[u8]]) {
+private fn js_CBinaryList(inout w: json.Writer, v: List[List[u8]]) {
     w.begin_array()
     for x in v {
         w.string(codec.blob_text(x.copy()).bytes())
@@ -932,7 +932,7 @@ fn js_CBinaryList(inout w: json.Writer, v: List[List[u8]]) {
     w.end_array()
 }
 
-fn jd_CBinaryList(d: json.Doc, id: u32) -> List[List[u8]] {
+private fn jd_CBinaryList(d: json.Doc, id: u32) -> List[List[u8]] {
     let mut out: List[List[u8]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -941,7 +941,7 @@ fn jd_CBinaryList(d: json.Doc, id: u32) -> List[List[u8]] {
     out
 }
 
-fn js_MessageAttributeValue(inout w: json.Writer, v: MessageAttributeValue) {
+private fn js_MessageAttributeValue(inout w: json.Writer, v: MessageAttributeValue) {
     w.begin_object()
     match v.string_value {
         Some(x) => {
@@ -976,7 +976,7 @@ fn js_MessageAttributeValue(inout w: json.Writer, v: MessageAttributeValue) {
     w.end_object()
 }
 
-fn jd_MessageAttributeValue(d: json.Doc, id: u32) -> MessageAttributeValue {
+private fn jd_MessageAttributeValue(d: json.Doc, id: u32) -> MessageAttributeValue {
     MessageAttributeValue(
         match codec.member(d, id, "StringValue") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "BinaryValue") { Some(n) => Some(codec.j_blob(d, n)), None => None },
@@ -986,7 +986,7 @@ fn jd_MessageAttributeValue(d: json.Doc, id: u32) -> MessageAttributeValue {
     )
 }
 
-fn js_CMessageBodyAttributeMap(inout w: json.Writer, v: Map[String, MessageAttributeValue]) {
+private fn js_CMessageBodyAttributeMap(inout w: json.Writer, v: Map[String, MessageAttributeValue]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -995,7 +995,7 @@ fn js_CMessageBodyAttributeMap(inout w: json.Writer, v: Map[String, MessageAttri
     w.end_object()
 }
 
-fn jd_CMessageBodyAttributeMap(d: json.Doc, id: u32) -> Map[String, MessageAttributeValue] {
+private fn jd_CMessageBodyAttributeMap(d: json.Doc, id: u32) -> Map[String, MessageAttributeValue] {
     let mut out: Map[String, MessageAttributeValue] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1007,7 +1007,7 @@ fn jd_CMessageBodyAttributeMap(d: json.Doc, id: u32) -> Map[String, MessageAttri
     out
 }
 
-fn jd_Message(d: json.Doc, id: u32) -> Message {
+private fn jd_Message(d: json.Doc, id: u32) -> Message {
     Message(
         match codec.member(d, id, "MessageId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ReceiptHandle") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1019,7 +1019,7 @@ fn jd_Message(d: json.Doc, id: u32) -> Message {
     )
 }
 
-fn jd_CMessageList(d: json.Doc, id: u32) -> List[Message] {
+private fn jd_CMessageList(d: json.Doc, id: u32) -> List[Message] {
     let mut out: List[Message] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1028,13 +1028,13 @@ fn jd_CMessageList(d: json.Doc, id: u32) -> List[Message] {
     out
 }
 
-fn jd_ReceiveMessageResult(d: json.Doc, id: u32) -> ReceiveMessageResult {
+private fn jd_ReceiveMessageResult(d: json.Doc, id: u32) -> ReceiveMessageResult {
     ReceiveMessageResult(
         match codec.member(d, id, "Messages") { Some(n) => Some(jd_CMessageList(d, n)), None => None }
     )
 }
 
-fn js_RemovePermissionRequest(inout w: json.Writer, v: RemovePermissionRequest) {
+private fn js_RemovePermissionRequest(inout w: json.Writer, v: RemovePermissionRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -1043,7 +1043,7 @@ fn js_RemovePermissionRequest(inout w: json.Writer, v: RemovePermissionRequest) 
     w.end_object()
 }
 
-fn js_MessageSystemAttributeValue(inout w: json.Writer, v: MessageSystemAttributeValue) {
+private fn js_MessageSystemAttributeValue(inout w: json.Writer, v: MessageSystemAttributeValue) {
     w.begin_object()
     match v.string_value {
         Some(x) => {
@@ -1078,7 +1078,7 @@ fn js_MessageSystemAttributeValue(inout w: json.Writer, v: MessageSystemAttribut
     w.end_object()
 }
 
-fn js_CMessageBodySystemAttributeMap(inout w: json.Writer, v: Map[String, MessageSystemAttributeValue]) {
+private fn js_CMessageBodySystemAttributeMap(inout w: json.Writer, v: Map[String, MessageSystemAttributeValue]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1087,7 +1087,7 @@ fn js_CMessageBodySystemAttributeMap(inout w: json.Writer, v: Map[String, Messag
     w.end_object()
 }
 
-fn js_SendMessageRequest(inout w: json.Writer, v: SendMessageRequest) {
+private fn js_SendMessageRequest(inout w: json.Writer, v: SendMessageRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -1131,7 +1131,7 @@ fn js_SendMessageRequest(inout w: json.Writer, v: SendMessageRequest) {
     w.end_object()
 }
 
-fn jd_SendMessageResult(d: json.Doc, id: u32) -> SendMessageResult {
+private fn jd_SendMessageResult(d: json.Doc, id: u32) -> SendMessageResult {
     SendMessageResult(
         match codec.member(d, id, "MD5OfMessageBody") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "MD5OfMessageAttributes") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1141,7 +1141,7 @@ fn jd_SendMessageResult(d: json.Doc, id: u32) -> SendMessageResult {
     )
 }
 
-fn js_SendMessageBatchRequestEntry(inout w: json.Writer, v: SendMessageBatchRequestEntry) {
+private fn js_SendMessageBatchRequestEntry(inout w: json.Writer, v: SendMessageBatchRequestEntry) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
@@ -1185,7 +1185,7 @@ fn js_SendMessageBatchRequestEntry(inout w: json.Writer, v: SendMessageBatchRequ
     w.end_object()
 }
 
-fn js_CSendMessageBatchRequestEntryList(inout w: json.Writer, v: List[SendMessageBatchRequestEntry]) {
+private fn js_CSendMessageBatchRequestEntryList(inout w: json.Writer, v: List[SendMessageBatchRequestEntry]) {
     w.begin_array()
     for x in v {
         js_SendMessageBatchRequestEntry(inout w, x)
@@ -1193,7 +1193,7 @@ fn js_CSendMessageBatchRequestEntryList(inout w: json.Writer, v: List[SendMessag
     w.end_array()
 }
 
-fn js_SendMessageBatchRequest(inout w: json.Writer, v: SendMessageBatchRequest) {
+private fn js_SendMessageBatchRequest(inout w: json.Writer, v: SendMessageBatchRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -1202,7 +1202,7 @@ fn js_SendMessageBatchRequest(inout w: json.Writer, v: SendMessageBatchRequest) 
     w.end_object()
 }
 
-fn jd_SendMessageBatchResultEntry(d: json.Doc, id: u32) -> SendMessageBatchResultEntry {
+private fn jd_SendMessageBatchResultEntry(d: json.Doc, id: u32) -> SendMessageBatchResultEntry {
     SendMessageBatchResultEntry(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MessageId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1213,7 +1213,7 @@ fn jd_SendMessageBatchResultEntry(d: json.Doc, id: u32) -> SendMessageBatchResul
     )
 }
 
-fn jd_CSendMessageBatchResultEntryList(d: json.Doc, id: u32) -> List[SendMessageBatchResultEntry] {
+private fn jd_CSendMessageBatchResultEntryList(d: json.Doc, id: u32) -> List[SendMessageBatchResultEntry] {
     let mut out: List[SendMessageBatchResultEntry] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1222,14 +1222,14 @@ fn jd_CSendMessageBatchResultEntryList(d: json.Doc, id: u32) -> List[SendMessage
     out
 }
 
-fn jd_SendMessageBatchResult(d: json.Doc, id: u32) -> SendMessageBatchResult {
+private fn jd_SendMessageBatchResult(d: json.Doc, id: u32) -> SendMessageBatchResult {
     SendMessageBatchResult(
         match codec.member(d, id, "Successful") { Some(n) => jd_CSendMessageBatchResultEntryList(d, n), None => List.new() },
         match codec.member(d, id, "Failed") { Some(n) => jd_CBatchResultErrorEntryList(d, n), None => List.new() }
     )
 }
 
-fn js_SetQueueAttributesRequest(inout w: json.Writer, v: SetQueueAttributesRequest) {
+private fn js_SetQueueAttributesRequest(inout w: json.Writer, v: SetQueueAttributesRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -1238,7 +1238,7 @@ fn js_SetQueueAttributesRequest(inout w: json.Writer, v: SetQueueAttributesReque
     w.end_object()
 }
 
-fn js_StartMessageMoveTaskRequest(inout w: json.Writer, v: StartMessageMoveTaskRequest) {
+private fn js_StartMessageMoveTaskRequest(inout w: json.Writer, v: StartMessageMoveTaskRequest) {
     w.begin_object()
     w.key(sys.lit("SourceArn"))
     w.string(v.source_arn.bytes())
@@ -1259,13 +1259,13 @@ fn js_StartMessageMoveTaskRequest(inout w: json.Writer, v: StartMessageMoveTaskR
     w.end_object()
 }
 
-fn jd_StartMessageMoveTaskResult(d: json.Doc, id: u32) -> StartMessageMoveTaskResult {
+private fn jd_StartMessageMoveTaskResult(d: json.Doc, id: u32) -> StartMessageMoveTaskResult {
     StartMessageMoveTaskResult(
         match codec.member(d, id, "TaskHandle") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_TagQueueRequest(inout w: json.Writer, v: TagQueueRequest) {
+private fn js_TagQueueRequest(inout w: json.Writer, v: TagQueueRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -1274,7 +1274,7 @@ fn js_TagQueueRequest(inout w: json.Writer, v: TagQueueRequest) {
     w.end_object()
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1282,7 +1282,7 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagQueueRequest(inout w: json.Writer, v: UntagQueueRequest) {
+private fn js_UntagQueueRequest(inout w: json.Writer, v: UntagQueueRequest) {
     w.begin_object()
     w.key(sys.lit("QueueUrl"))
     w.string(v.queue_url.bytes())
@@ -1292,7 +1292,7 @@ fn js_UntagQueueRequest(inout w: json.Writer, v: UntagQueueRequest) {
 }
 
 /// Adds a permission to a queue for a specific principal.
-pub fn add_permission(c: Client, input: AddPermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn add_permission(c: Client, input: AddPermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AddPermission")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.AddPermission"))
@@ -1305,7 +1305,7 @@ pub fn add_permission(c: Client, input: AddPermissionRequest) -> Result[(), clie
 }
 
 /// Cancels a specified message movement task.
-pub fn cancel_message_move_task(c: Client, input: CancelMessageMoveTaskRequest) -> Result[CancelMessageMoveTaskResult, client.Error] uses net, io, clock, threads, fs {
+fn cancel_message_move_task(c: Client, input: CancelMessageMoveTaskRequest) -> Result[CancelMessageMoveTaskResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CancelMessageMoveTask")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.CancelMessageMoveTask"))
@@ -1321,7 +1321,7 @@ pub fn cancel_message_move_task(c: Client, input: CancelMessageMoveTaskRequest) 
 }
 
 /// Changes the visibility timeout of a specified message in a queue to a new value.
-pub fn change_message_visibility(c: Client, input: ChangeMessageVisibilityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn change_message_visibility(c: Client, input: ChangeMessageVisibilityRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ChangeMessageVisibility")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.ChangeMessageVisibility"))
@@ -1334,7 +1334,7 @@ pub fn change_message_visibility(c: Client, input: ChangeMessageVisibilityReques
 }
 
 /// Changes the visibility timeout of multiple messages.
-pub fn change_message_visibility_batch(c: Client, input: ChangeMessageVisibilityBatchRequest) -> Result[ChangeMessageVisibilityBatchResult, client.Error] uses net, io, clock, threads, fs {
+fn change_message_visibility_batch(c: Client, input: ChangeMessageVisibilityBatchRequest) -> Result[ChangeMessageVisibilityBatchResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ChangeMessageVisibilityBatch")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.ChangeMessageVisibilityBatch"))
@@ -1350,7 +1350,7 @@ pub fn change_message_visibility_batch(c: Client, input: ChangeMessageVisibility
 }
 
 /// Creates a new standard or FIFO queue.
-pub fn create_queue(c: Client, input: CreateQueueRequest) -> Result[CreateQueueResult, client.Error] uses net, io, clock, threads, fs {
+fn create_queue(c: Client, input: CreateQueueRequest) -> Result[CreateQueueResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateQueue")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.CreateQueue"))
@@ -1366,7 +1366,7 @@ pub fn create_queue(c: Client, input: CreateQueueRequest) -> Result[CreateQueueR
 }
 
 /// Deletes the specified message from the specified queue.
-pub fn delete_message(c: Client, input: DeleteMessageRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_message(c: Client, input: DeleteMessageRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteMessage")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.DeleteMessage"))
@@ -1379,7 +1379,7 @@ pub fn delete_message(c: Client, input: DeleteMessageRequest) -> Result[(), clie
 }
 
 /// Deletes up to ten messages from the specified queue.
-pub fn delete_message_batch(c: Client, input: DeleteMessageBatchRequest) -> Result[DeleteMessageBatchResult, client.Error] uses net, io, clock, threads, fs {
+fn delete_message_batch(c: Client, input: DeleteMessageBatchRequest) -> Result[DeleteMessageBatchResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteMessageBatch")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.DeleteMessageBatch"))
@@ -1395,7 +1395,7 @@ pub fn delete_message_batch(c: Client, input: DeleteMessageBatchRequest) -> Resu
 }
 
 /// Deletes the queue specified by the QueueUrl, regardless of the queue's contents.
-pub fn delete_queue(c: Client, input: DeleteQueueRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_queue(c: Client, input: DeleteQueueRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteQueue")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.DeleteQueue"))
@@ -1408,7 +1408,7 @@ pub fn delete_queue(c: Client, input: DeleteQueueRequest) -> Result[(), client.E
 }
 
 /// Gets attributes for the specified queue.
-pub fn get_queue_attributes(c: Client, input: GetQueueAttributesRequest) -> Result[GetQueueAttributesResult, client.Error] uses net, io, clock, threads, fs {
+fn get_queue_attributes(c: Client, input: GetQueueAttributesRequest) -> Result[GetQueueAttributesResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetQueueAttributes")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.GetQueueAttributes"))
@@ -1424,7 +1424,7 @@ pub fn get_queue_attributes(c: Client, input: GetQueueAttributesRequest) -> Resu
 }
 
 /// The GetQueueUrl API returns the URL of an existing Amazon SQS queue.
-pub fn get_queue_url(c: Client, input: GetQueueUrlRequest) -> Result[GetQueueUrlResult, client.Error] uses net, io, clock, threads, fs {
+fn get_queue_url(c: Client, input: GetQueueUrlRequest) -> Result[GetQueueUrlResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetQueueUrl")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.GetQueueUrl"))
@@ -1440,7 +1440,7 @@ pub fn get_queue_url(c: Client, input: GetQueueUrlRequest) -> Result[GetQueueUrl
 }
 
 /// Returns a list of your queues that have the RedrivePolicy queue attribute configured with a dead-letter queue.
-pub fn list_dead_letter_source_queues(c: Client, input: ListDeadLetterSourceQueuesRequest) -> Result[ListDeadLetterSourceQueuesResult, client.Error] uses net, io, clock, threads, fs {
+fn list_dead_letter_source_queues(c: Client, input: ListDeadLetterSourceQueuesRequest) -> Result[ListDeadLetterSourceQueuesResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDeadLetterSourceQueues")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.ListDeadLetterSourceQueues"))
@@ -1456,7 +1456,7 @@ pub fn list_dead_letter_source_queues(c: Client, input: ListDeadLetterSourceQueu
 }
 
 /// Every page of `list_dead_letter_source_queues`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_dead_letter_source_queues_pages(c: Client, input: ListDeadLetterSourceQueuesRequest, max_pages: usize) -> Result[List[ListDeadLetterSourceQueuesResult], client.Error] uses net, io, clock, threads, fs {
+fn list_dead_letter_source_queues_pages(c: Client, input: ListDeadLetterSourceQueuesRequest, max_pages: usize) -> Result[List[ListDeadLetterSourceQueuesResult], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDeadLetterSourceQueuesResult] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1479,7 +1479,7 @@ pub fn list_dead_letter_source_queues_pages(c: Client, input: ListDeadLetterSour
 }
 
 /// Gets the most recent message movement tasks (up to 10) under a specific source queue.
-pub fn list_message_move_tasks(c: Client, input: ListMessageMoveTasksRequest) -> Result[ListMessageMoveTasksResult, client.Error] uses net, io, clock, threads, fs {
+fn list_message_move_tasks(c: Client, input: ListMessageMoveTasksRequest) -> Result[ListMessageMoveTasksResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListMessageMoveTasks")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.ListMessageMoveTasks"))
@@ -1495,7 +1495,7 @@ pub fn list_message_move_tasks(c: Client, input: ListMessageMoveTasksRequest) ->
 }
 
 /// List all cost allocation tags added to the specified Amazon SQS queue.
-pub fn list_queue_tags(c: Client, input: ListQueueTagsRequest) -> Result[ListQueueTagsResult, client.Error] uses net, io, clock, threads, fs {
+fn list_queue_tags(c: Client, input: ListQueueTagsRequest) -> Result[ListQueueTagsResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListQueueTags")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.ListQueueTags"))
@@ -1511,7 +1511,7 @@ pub fn list_queue_tags(c: Client, input: ListQueueTagsRequest) -> Result[ListQue
 }
 
 /// Returns a list of your queues in the current region.
-pub fn list_queues(c: Client, input: ListQueuesRequest) -> Result[ListQueuesResult, client.Error] uses net, io, clock, threads, fs {
+fn list_queues(c: Client, input: ListQueuesRequest) -> Result[ListQueuesResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListQueues")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.ListQueues"))
@@ -1527,7 +1527,7 @@ pub fn list_queues(c: Client, input: ListQueuesRequest) -> Result[ListQueuesResu
 }
 
 /// Every page of `list_queues`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_queues_pages(c: Client, input: ListQueuesRequest, max_pages: usize) -> Result[List[ListQueuesResult], client.Error] uses net, io, clock, threads, fs {
+fn list_queues_pages(c: Client, input: ListQueuesRequest, max_pages: usize) -> Result[List[ListQueuesResult], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListQueuesResult] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1550,7 +1550,7 @@ pub fn list_queues_pages(c: Client, input: ListQueuesRequest, max_pages: usize) 
 }
 
 /// Deletes available messages in a queue (including in-flight messages) specified by the QueueURL parameter.
-pub fn purge_queue(c: Client, input: PurgeQueueRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn purge_queue(c: Client, input: PurgeQueueRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("PurgeQueue")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.PurgeQueue"))
@@ -1563,7 +1563,7 @@ pub fn purge_queue(c: Client, input: PurgeQueueRequest) -> Result[(), client.Err
 }
 
 /// Retrieves one or more messages (up to 10), from the specified queue.
-pub fn receive_message(c: Client, input: ReceiveMessageRequest) -> Result[ReceiveMessageResult, client.Error] uses net, io, clock, threads, fs {
+fn receive_message(c: Client, input: ReceiveMessageRequest) -> Result[ReceiveMessageResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ReceiveMessage")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.ReceiveMessage"))
@@ -1581,7 +1581,7 @@ pub fn receive_message(c: Client, input: ReceiveMessageRequest) -> Result[Receiv
 }
 
 /// Revokes any permissions in the queue policy that matches the specified Label parameter.
-pub fn remove_permission(c: Client, input: RemovePermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn remove_permission(c: Client, input: RemovePermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RemovePermission")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.RemovePermission"))
@@ -1594,7 +1594,7 @@ pub fn remove_permission(c: Client, input: RemovePermissionRequest) -> Result[()
 }
 
 /// Delivers a message to the specified queue.
-pub fn send_message(c: Client, input: SendMessageRequest) -> Result[SendMessageResult, client.Error] uses net, io, clock, threads, fs {
+fn send_message(c: Client, input: SendMessageRequest) -> Result[SendMessageResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SendMessage")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.SendMessage"))
@@ -1612,7 +1612,7 @@ pub fn send_message(c: Client, input: SendMessageRequest) -> Result[SendMessageR
 }
 
 /// You can use SendMessageBatch to send up to 10 messages to the specified queue by assigning either identical or different values to each message (or by not assigning values at all).
-pub fn send_message_batch(c: Client, input: SendMessageBatchRequest) -> Result[SendMessageBatchResult, client.Error] uses net, io, clock, threads, fs {
+fn send_message_batch(c: Client, input: SendMessageBatchRequest) -> Result[SendMessageBatchResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SendMessageBatch")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.SendMessageBatch"))
@@ -1630,7 +1630,7 @@ pub fn send_message_batch(c: Client, input: SendMessageBatchRequest) -> Result[S
 }
 
 /// Sets the value of one or more queue attributes, like a policy.
-pub fn set_queue_attributes(c: Client, input: SetQueueAttributesRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn set_queue_attributes(c: Client, input: SetQueueAttributesRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SetQueueAttributes")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.SetQueueAttributes"))
@@ -1643,7 +1643,7 @@ pub fn set_queue_attributes(c: Client, input: SetQueueAttributesRequest) -> Resu
 }
 
 /// Starts an asynchronous task to move messages from a specified source queue to a specified destination queue.
-pub fn start_message_move_task(c: Client, input: StartMessageMoveTaskRequest) -> Result[StartMessageMoveTaskResult, client.Error] uses net, io, clock, threads, fs {
+fn start_message_move_task(c: Client, input: StartMessageMoveTaskRequest) -> Result[StartMessageMoveTaskResult, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartMessageMoveTask")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.StartMessageMoveTask"))
@@ -1659,7 +1659,7 @@ pub fn start_message_move_task(c: Client, input: StartMessageMoveTaskRequest) ->
 }
 
 /// Add cost allocation tags to the specified Amazon SQS queue.
-pub fn tag_queue(c: Client, input: TagQueueRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_queue(c: Client, input: TagQueueRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagQueue")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.TagQueue"))
@@ -1672,7 +1672,7 @@ pub fn tag_queue(c: Client, input: TagQueueRequest) -> Result[(), client.Error] 
 }
 
 /// Remove cost allocation tags from the specified Amazon SQS queue.
-pub fn untag_queue(c: Client, input: UntagQueueRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_queue(c: Client, input: UntagQueueRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagQueue")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.0"))
     req.header("X-Amz-Target", sys.lit("AmazonSQS.UntagQueue"))
@@ -1686,7 +1686,7 @@ pub fn untag_queue(c: Client, input: UntagQueueRequest) -> Result[(), client.Err
 
 // The MD5 checksums SQS returns against the messages (`Config.with_message_checksums`): what
 // was sent is compared with what SQS says it got, what is received with what came with it.
-fn md5_attributes(m: Option[Map[String, MessageAttributeValue]]) -> List[message_md5.Attribute] {
+private fn md5_attributes(m: Option[Map[String, MessageAttributeValue]]) -> List[message_md5.Attribute] {
     let mut out: List[message_md5.Attribute] = List.new()
     for (k, v) in m.unwrap_or(Map.new()).entries() {
         out.push(message_md5.Attribute(k.copy(), v.data_type.copy(), v.string_value.copy(), v.binary_value.copy(), v.string_list_values.copy().unwrap_or(List.new()), v.binary_list_values.copy().unwrap_or(List.new())))
@@ -1694,7 +1694,7 @@ fn md5_attributes(m: Option[Map[String, MessageAttributeValue]]) -> List[message
     out
 }
 
-fn md5_system_attributes(m: Option[Map[String, MessageSystemAttributeValue]]) -> List[message_md5.Attribute] {
+private fn md5_system_attributes(m: Option[Map[String, MessageSystemAttributeValue]]) -> List[message_md5.Attribute] {
     let mut out: List[message_md5.Attribute] = List.new()
     for (k, v) in m.unwrap_or(Map.new()).entries() {
         out.push(message_md5.Attribute(k.copy(), v.data_type.copy(), v.string_value.copy(), v.binary_value.copy(), v.string_list_values.copy().unwrap_or(List.new()), v.binary_list_values.copy().unwrap_or(List.new())))
@@ -1702,7 +1702,7 @@ fn md5_system_attributes(m: Option[Map[String, MessageSystemAttributeValue]]) ->
     out
 }
 
-fn check_send_message(c: Client, input: SendMessageRequest, out: SendMessageResult) -> Result[(), client.Error] {
+private fn check_send_message(c: Client, input: SendMessageRequest, out: SendMessageResult) -> Result[(), client.Error] {
     if !c.cfg.message_checksums { return Ok(()) }
     let mut bad: List[String] = List.new()
     let id = out.message_id.copy().unwrap_or(String.from("?"))
@@ -1712,7 +1712,7 @@ fn check_send_message(c: Client, input: SendMessageRequest, out: SendMessageResu
     message_md5.result(bad)
 }
 
-fn check_send_message_batch(c: Client, input: SendMessageBatchRequest, out: SendMessageBatchResult) -> Result[(), client.Error] {
+private fn check_send_message_batch(c: Client, input: SendMessageBatchRequest, out: SendMessageBatchResult) -> Result[(), client.Error] {
     if !c.cfg.message_checksums { return Ok(()) }
     let mut bad: List[String] = List.new()
     for r in out.successful {
@@ -1727,7 +1727,7 @@ fn check_send_message_batch(c: Client, input: SendMessageBatchRequest, out: Send
     message_md5.result(bad)
 }
 
-fn check_receive_message(c: Client, _input: ReceiveMessageRequest, out: ReceiveMessageResult) -> Result[(), client.Error] {
+private fn check_receive_message(c: Client, _input: ReceiveMessageRequest, out: ReceiveMessageResult) -> Result[(), client.Error] {
     if !c.cfg.message_checksums { return Ok(()) }
     let mut bad: List[String] = List.new()
     for m in out.messages.copy().unwrap_or(List.new()) {
@@ -1741,4 +1741,4 @@ fn check_receive_message(c: Client, _input: ReceiveMessageRequest, out: ReceiveM
     message_md5.result(bad)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://sqs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://sqs.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://sqs-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://sqs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://sqs.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://sqs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"stringEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"name\"]}},\"aws-us-gov\"]}}],\"endpoint\":{{\"url\":\"https://sqs.{{Region}}.amazonaws.com\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://sqs-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://sqs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://sqs.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

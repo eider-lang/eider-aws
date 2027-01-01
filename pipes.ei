@@ -15,708 +15,708 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Pipes client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Pipes"), String.from("pipes"), client.RestJson1, String.from("2015-10-07"), rules, String.from("Pipes"), false)))
 }
 
 /// Filter events using an event pattern.
-pub type Filter = { pattern: Option[String] }
+type Filter = { pattern: Option[String] }
 
 /// The collection of event patterns used to filter events.
-pub type FilterCriteria = { filters: Option[List[Filter]] }
+type FilterCriteria = { filters: Option[List[Filter]] }
 
 /// A DeadLetterConfig object that contains information about a dead-letter queue configuration.
-pub type DeadLetterConfig = { arn: Option[String] }
+type DeadLetterConfig = { arn: Option[String] }
 
 /// The parameters for using a Kinesis stream as a source.
-pub type PipeSourceKinesisStreamParameters = { batch_size: Option[i32], dead_letter_config: Option[DeadLetterConfig], on_partial_batch_item_failure: Option[String], maximum_batching_window_in_seconds: Option[i32], maximum_record_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32], parallelization_factor: Option[i32], starting_position: String, starting_position_timestamp: Option[time.Timestamp] }
+type PipeSourceKinesisStreamParameters = { batch_size: Option[i32], dead_letter_config: Option[DeadLetterConfig], on_partial_batch_item_failure: Option[String], maximum_batching_window_in_seconds: Option[i32], maximum_record_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32], parallelization_factor: Option[i32], starting_position: String, starting_position_timestamp: Option[time.Timestamp] }
 
 /// The parameters for using a DynamoDB stream as a source.
-pub type PipeSourceDynamoDBStreamParameters = { batch_size: Option[i32], dead_letter_config: Option[DeadLetterConfig], on_partial_batch_item_failure: Option[String], maximum_batching_window_in_seconds: Option[i32], maximum_record_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32], parallelization_factor: Option[i32], starting_position: String }
+type PipeSourceDynamoDBStreamParameters = { batch_size: Option[i32], dead_letter_config: Option[DeadLetterConfig], on_partial_batch_item_failure: Option[String], maximum_batching_window_in_seconds: Option[i32], maximum_record_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32], parallelization_factor: Option[i32], starting_position: String }
 
 /// The parameters for using a Amazon SQS stream as a source.
-pub type PipeSourceSqsQueueParameters = { batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
+type PipeSourceSqsQueueParameters = { batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
 
 /// The Secrets Manager secret that stores your broker credentials.
-pub type MQBrokerAccessCredentials = | MQBrokerAccessCredentials_BasicAuth(v: String) | MQBrokerAccessCredentials_Unknown(name: String)
+type MQBrokerAccessCredentials = | MQBrokerAccessCredentials_BasicAuth(v: String) | MQBrokerAccessCredentials_Unknown(name: String)
 
 /// The parameters for using an Active MQ broker as a source.
-pub type PipeSourceActiveMQBrokerParameters = { credentials: MQBrokerAccessCredentials, queue_name: String, batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
+type PipeSourceActiveMQBrokerParameters = { credentials: MQBrokerAccessCredentials, queue_name: String, batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
 
 /// The parameters for using a Rabbit MQ broker as a source.
-pub type PipeSourceRabbitMQBrokerParameters = { credentials: MQBrokerAccessCredentials, queue_name: String, virtual_host: Option[String], batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
+type PipeSourceRabbitMQBrokerParameters = { credentials: MQBrokerAccessCredentials, queue_name: String, virtual_host: Option[String], batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
 
 /// The Secrets Manager secret that stores your stream credentials.
-pub type MSKAccessCredentials = | MSKAccessCredentials_SaslScram512Auth(v: String) | MSKAccessCredentials_ClientCertificateTlsAuth(v: String) | MSKAccessCredentials_Unknown(name: String)
+type MSKAccessCredentials = | MSKAccessCredentials_SaslScram512Auth(v: String) | MSKAccessCredentials_ClientCertificateTlsAuth(v: String) | MSKAccessCredentials_Unknown(name: String)
 
 /// The parameters for using an MSK stream as a source.
-pub type PipeSourceManagedStreamingKafkaParameters = { topic_name: String, starting_position: Option[String], batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32], consumer_group_id: Option[String], credentials: Option[MSKAccessCredentials] }
+type PipeSourceManagedStreamingKafkaParameters = { topic_name: String, starting_position: Option[String], batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32], consumer_group_id: Option[String], credentials: Option[MSKAccessCredentials] }
 
 /// The Secrets Manager secret that stores your stream credentials.
-pub type SelfManagedKafkaAccessConfigurationCredentials = | SelfManagedKafkaAccessConfigurationCredentials_BasicAuth(v: String) | SelfManagedKafkaAccessConfigurationCredentials_SaslScram512Auth(v: String) | SelfManagedKafkaAccessConfigurationCredentials_SaslScram256Auth(v: String) | SelfManagedKafkaAccessConfigurationCredentials_ClientCertificateTlsAuth(v: String) | SelfManagedKafkaAccessConfigurationCredentials_Unknown(name: String)
+type SelfManagedKafkaAccessConfigurationCredentials = | SelfManagedKafkaAccessConfigurationCredentials_BasicAuth(v: String) | SelfManagedKafkaAccessConfigurationCredentials_SaslScram512Auth(v: String) | SelfManagedKafkaAccessConfigurationCredentials_SaslScram256Auth(v: String) | SelfManagedKafkaAccessConfigurationCredentials_ClientCertificateTlsAuth(v: String) | SelfManagedKafkaAccessConfigurationCredentials_Unknown(name: String)
 
 /// This structure specifies the VPC subnets and security groups for the stream, and whether a public IP address is to be used.
-pub type SelfManagedKafkaAccessConfigurationVpc = { subnets: Option[List[String]], security_group: Option[List[String]] }
+type SelfManagedKafkaAccessConfigurationVpc = { subnets: Option[List[String]], security_group: Option[List[String]] }
 
 /// The parameters for using a self-managed Apache Kafka stream as a source.
-pub type PipeSourceSelfManagedKafkaParameters = { topic_name: String, starting_position: Option[String], additional_bootstrap_servers: Option[List[String]], batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32], consumer_group_id: Option[String], credentials: Option[SelfManagedKafkaAccessConfigurationCredentials], server_root_ca_certificate: Option[String], vpc: Option[SelfManagedKafkaAccessConfigurationVpc] }
+type PipeSourceSelfManagedKafkaParameters = { topic_name: String, starting_position: Option[String], additional_bootstrap_servers: Option[List[String]], batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32], consumer_group_id: Option[String], credentials: Option[SelfManagedKafkaAccessConfigurationCredentials], server_root_ca_certificate: Option[String], vpc: Option[SelfManagedKafkaAccessConfigurationVpc] }
 
 /// The parameters required to set up a source for your pipe.
-pub type PipeSourceParameters = { filter_criteria: Option[FilterCriteria], kinesis_stream_parameters: Option[PipeSourceKinesisStreamParameters], dynamo_db_stream_parameters: Option[PipeSourceDynamoDBStreamParameters], sqs_queue_parameters: Option[PipeSourceSqsQueueParameters], active_mq_broker_parameters: Option[PipeSourceActiveMQBrokerParameters], rabbit_mq_broker_parameters: Option[PipeSourceRabbitMQBrokerParameters], managed_streaming_kafka_parameters: Option[PipeSourceManagedStreamingKafkaParameters], self_managed_kafka_parameters: Option[PipeSourceSelfManagedKafkaParameters] }
+type PipeSourceParameters = { filter_criteria: Option[FilterCriteria], kinesis_stream_parameters: Option[PipeSourceKinesisStreamParameters], dynamo_db_stream_parameters: Option[PipeSourceDynamoDBStreamParameters], sqs_queue_parameters: Option[PipeSourceSqsQueueParameters], active_mq_broker_parameters: Option[PipeSourceActiveMQBrokerParameters], rabbit_mq_broker_parameters: Option[PipeSourceRabbitMQBrokerParameters], managed_streaming_kafka_parameters: Option[PipeSourceManagedStreamingKafkaParameters], self_managed_kafka_parameters: Option[PipeSourceSelfManagedKafkaParameters] }
 
 /// These are custom parameter to be used when the target is an API Gateway REST APIs or EventBridge ApiDestinations.
-pub type PipeEnrichmentHttpParameters = { path_parameter_values: Option[List[String]], header_parameters: Option[Map[String, String]], query_string_parameters: Option[Map[String, String]] }
+type PipeEnrichmentHttpParameters = { path_parameter_values: Option[List[String]], header_parameters: Option[Map[String, String]], query_string_parameters: Option[Map[String, String]] }
 
 /// The parameters required to set up enrichment on your pipe.
-pub type PipeEnrichmentParameters = { input_template: Option[String], http_parameters: Option[PipeEnrichmentHttpParameters] }
+type PipeEnrichmentParameters = { input_template: Option[String], http_parameters: Option[PipeEnrichmentHttpParameters] }
 
 /// The parameters for using a Lambda function as a target.
-pub type PipeTargetLambdaFunctionParameters = { invocation_type: Option[String] }
+type PipeTargetLambdaFunctionParameters = { invocation_type: Option[String] }
 
 /// The parameters for using a Step Functions state machine as a target.
-pub type PipeTargetStateMachineParameters = { invocation_type: Option[String] }
+type PipeTargetStateMachineParameters = { invocation_type: Option[String] }
 
 /// The parameters for using a Kinesis stream as a target.
-pub type PipeTargetKinesisStreamParameters = { partition_key: String }
+type PipeTargetKinesisStreamParameters = { partition_key: String }
 
 /// This structure specifies the VPC subnets and security groups for the task, and whether a public IP address is to be used.
-pub type AwsVpcConfiguration = { subnets: List[String], security_groups: Option[List[String]], assign_public_ip: Option[String] }
+type AwsVpcConfiguration = { subnets: List[String], security_groups: Option[List[String]], assign_public_ip: Option[String] }
 
 /// This structure specifies the network configuration for an Amazon ECS task.
-pub type NetworkConfiguration = { awsvpc_configuration: Option[AwsVpcConfiguration] }
+type NetworkConfiguration = { awsvpc_configuration: Option[AwsVpcConfiguration] }
 
 /// The details of a capacity provider strategy.
-pub type CapacityProviderStrategyItem = { capacity_provider: String, weight: i32, base: i32 }
+type CapacityProviderStrategyItem = { capacity_provider: String, weight: i32, base: i32 }
 
 /// An object representing a constraint on task placement.
-pub type PlacementConstraint = { type_: Option[String], expression: Option[String] }
+type PlacementConstraint = { type_: Option[String], expression: Option[String] }
 
 /// The task placement strategy for a task or service.
-pub type PlacementStrategy = { type_: Option[String], field: Option[String] }
+type PlacementStrategy = { type_: Option[String], field: Option[String] }
 
 /// The environment variables to send to the container.
-pub type EcsEnvironmentVariable = { name: Option[String], value: Option[String] }
+type EcsEnvironmentVariable = { name: Option[String], value: Option[String] }
 
 /// A list of files containing the environment variables to pass to a container.
-pub type EcsEnvironmentFile = { type_: String, value: String }
+type EcsEnvironmentFile = { type_: String, value: String }
 
 /// The type and amount of a resource to assign to a container.
-pub type EcsResourceRequirement = { type_: String, value: String }
+type EcsResourceRequirement = { type_: String, value: String }
 
 /// The overrides that are sent to a container.
-pub type EcsContainerOverride = { command: Option[List[String]], cpu: Option[i32], environment: Option[List[EcsEnvironmentVariable]], environment_files: Option[List[EcsEnvironmentFile]], memory: Option[i32], memory_reservation: Option[i32], name: Option[String], resource_requirements: Option[List[EcsResourceRequirement]] }
+type EcsContainerOverride = { command: Option[List[String]], cpu: Option[i32], environment: Option[List[EcsEnvironmentVariable]], environment_files: Option[List[EcsEnvironmentFile]], memory: Option[i32], memory_reservation: Option[i32], name: Option[String], resource_requirements: Option[List[EcsResourceRequirement]] }
 
 /// The amount of ephemeral storage to allocate for the task.
-pub type EcsEphemeralStorage = { size_in_gi_b: i32 }
+type EcsEphemeralStorage = { size_in_gi_b: i32 }
 
 /// Details on an Elastic Inference accelerator task override.
-pub type EcsInferenceAcceleratorOverride = { device_name: Option[String], device_type: Option[String] }
+type EcsInferenceAcceleratorOverride = { device_name: Option[String], device_type: Option[String] }
 
 /// The overrides that are associated with a task.
-pub type EcsTaskOverride = { container_overrides: Option[List[EcsContainerOverride]], cpu: Option[String], ephemeral_storage: Option[EcsEphemeralStorage], execution_role_arn: Option[String], inference_accelerator_overrides: Option[List[EcsInferenceAcceleratorOverride]], memory: Option[String], task_role_arn: Option[String] }
+type EcsTaskOverride = { container_overrides: Option[List[EcsContainerOverride]], cpu: Option[String], ephemeral_storage: Option[EcsEphemeralStorage], execution_role_arn: Option[String], inference_accelerator_overrides: Option[List[EcsInferenceAcceleratorOverride]], memory: Option[String], task_role_arn: Option[String] }
 
 /// A key-value pair associated with an Amazon Web Services resource.
-pub type Tag = { key: String, value: String }
+type Tag = { key: String, value: String }
 
 /// The parameters for using an Amazon ECS task as a target.
-pub type PipeTargetEcsTaskParameters = { task_definition_arn: String, task_count: Option[i32], launch_type: Option[String], network_configuration: Option[NetworkConfiguration], platform_version: Option[String], group: Option[String], capacity_provider_strategy: Option[List[CapacityProviderStrategyItem]], enable_ecs_managed_tags: bool, enable_execute_command: bool, placement_constraints: Option[List[PlacementConstraint]], placement_strategy: Option[List[PlacementStrategy]], propagate_tags: Option[String], reference_id: Option[String], overrides: Option[EcsTaskOverride], tags: Option[List[Tag]] }
+type PipeTargetEcsTaskParameters = { task_definition_arn: String, task_count: Option[i32], launch_type: Option[String], network_configuration: Option[NetworkConfiguration], platform_version: Option[String], group: Option[String], capacity_provider_strategy: Option[List[CapacityProviderStrategyItem]], enable_ecs_managed_tags: bool, enable_execute_command: bool, placement_constraints: Option[List[PlacementConstraint]], placement_strategy: Option[List[PlacementStrategy]], propagate_tags: Option[String], reference_id: Option[String], overrides: Option[EcsTaskOverride], tags: Option[List[Tag]] }
 
 /// The array properties for the submitted job, such as the size of the array.
-pub type BatchArrayProperties = { size: Option[i32] }
+type BatchArrayProperties = { size: Option[i32] }
 
 /// The retry strategy that's associated with a job.
-pub type BatchRetryStrategy = { attempts: Option[i32] }
+type BatchRetryStrategy = { attempts: Option[i32] }
 
 /// The environment variables to send to the container.
-pub type BatchEnvironmentVariable = { name: Option[String], value: Option[String] }
+type BatchEnvironmentVariable = { name: Option[String], value: Option[String] }
 
 /// The type and amount of a resource to assign to a container.
-pub type BatchResourceRequirement = { type_: String, value: String }
+type BatchResourceRequirement = { type_: String, value: String }
 
 /// The overrides that are sent to a container.
-pub type BatchContainerOverrides = { command: Option[List[String]], environment: Option[List[BatchEnvironmentVariable]], instance_type: Option[String], resource_requirements: Option[List[BatchResourceRequirement]] }
+type BatchContainerOverrides = { command: Option[List[String]], environment: Option[List[BatchEnvironmentVariable]], instance_type: Option[String], resource_requirements: Option[List[BatchResourceRequirement]] }
 
 /// An object that represents an Batch job dependency.
-pub type BatchJobDependency = { job_id: Option[String], type_: Option[String] }
+type BatchJobDependency = { job_id: Option[String], type_: Option[String] }
 
 /// The parameters for using an Batch job as a target.
-pub type PipeTargetBatchJobParameters = { job_definition: String, job_name: String, array_properties: Option[BatchArrayProperties], retry_strategy: Option[BatchRetryStrategy], container_overrides: Option[BatchContainerOverrides], depends_on: Option[List[BatchJobDependency]], parameters: Option[Map[String, String]] }
+type PipeTargetBatchJobParameters = { job_definition: String, job_name: String, array_properties: Option[BatchArrayProperties], retry_strategy: Option[BatchRetryStrategy], container_overrides: Option[BatchContainerOverrides], depends_on: Option[List[BatchJobDependency]], parameters: Option[Map[String, String]] }
 
 /// The parameters for using a Amazon SQS stream as a target.
-pub type PipeTargetSqsQueueParameters = { message_group_id: Option[String], message_deduplication_id: Option[String] }
+type PipeTargetSqsQueueParameters = { message_group_id: Option[String], message_deduplication_id: Option[String] }
 
 /// These are custom parameter to be used when the target is an API Gateway REST APIs or EventBridge ApiDestinations.
-pub type PipeTargetHttpParameters = { path_parameter_values: Option[List[String]], header_parameters: Option[Map[String, String]], query_string_parameters: Option[Map[String, String]] }
+type PipeTargetHttpParameters = { path_parameter_values: Option[List[String]], header_parameters: Option[Map[String, String]], query_string_parameters: Option[Map[String, String]] }
 
 /// These are custom parameters to be used when the target is a Amazon Redshift cluster to invoke the Amazon Redshift Data API BatchExecuteStatement.
-pub type PipeTargetRedshiftDataParameters = { secret_manager_arn: Option[String], database: String, db_user: Option[String], statement_name: Option[String], with_event: bool, sqls: List[String] }
+type PipeTargetRedshiftDataParameters = { secret_manager_arn: Option[String], database: String, db_user: Option[String], statement_name: Option[String], with_event: bool, sqls: List[String] }
 
 /// Name/Value pair of a parameter to start execution of a SageMaker Model Building Pipeline.
-pub type SageMakerPipelineParameter = { name: String, value: String }
+type SageMakerPipelineParameter = { name: String, value: String }
 
 /// The parameters for using a SageMaker pipeline as a target.
-pub type PipeTargetSageMakerPipelineParameters = { pipeline_parameter_list: Option[List[SageMakerPipelineParameter]] }
+type PipeTargetSageMakerPipelineParameters = { pipeline_parameter_list: Option[List[SageMakerPipelineParameter]] }
 
 /// The parameters for using an EventBridge event bus as a target.
-pub type PipeTargetEventBridgeEventBusParameters = { endpoint_id: Option[String], detail_type: Option[String], source: Option[String], resources: Option[List[String]], time: Option[String] }
+type PipeTargetEventBridgeEventBusParameters = { endpoint_id: Option[String], detail_type: Option[String], source: Option[String], resources: Option[List[String]], time: Option[String] }
 
 /// The parameters for using an CloudWatch Logs log stream as a target.
-pub type PipeTargetCloudWatchLogsParameters = { log_stream_name: Option[String], timestamp: Option[String] }
+type PipeTargetCloudWatchLogsParameters = { log_stream_name: Option[String], timestamp: Option[String] }
 
 /// Maps source data to a dimension in the target Timestream for LiveAnalytics table.
-pub type DimensionMapping = { dimension_value: String, dimension_value_type: String, dimension_name: String }
+type DimensionMapping = { dimension_value: String, dimension_value_type: String, dimension_name: String }
 
 /// Maps a single source data field to a single record in the specified Timestream for LiveAnalytics table.
-pub type SingleMeasureMapping = { measure_value: String, measure_value_type: String, measure_name: String }
+type SingleMeasureMapping = { measure_value: String, measure_value_type: String, measure_name: String }
 
 /// A mapping of a source event data field to a measure in a Timestream for LiveAnalytics record.
-pub type MultiMeasureAttributeMapping = { measure_value: String, measure_value_type: String, multi_measure_attribute_name: String }
+type MultiMeasureAttributeMapping = { measure_value: String, measure_value_type: String, multi_measure_attribute_name: String }
 
 /// Maps multiple measures from the source event to the same Timestream for LiveAnalytics record.
-pub type MultiMeasureMapping = { multi_measure_name: String, multi_measure_attribute_mappings: List[MultiMeasureAttributeMapping] }
+type MultiMeasureMapping = { multi_measure_name: String, multi_measure_attribute_mappings: List[MultiMeasureAttributeMapping] }
 
 /// The parameters for using a Timestream for LiveAnalytics table as a target.
-pub type PipeTargetTimestreamParameters = { time_value: String, epoch_time_unit: Option[String], time_field_type: Option[String], timestamp_format: Option[String], version_value: String, dimension_mappings: List[DimensionMapping], single_measure_mappings: Option[List[SingleMeasureMapping]], multi_measure_mappings: Option[List[MultiMeasureMapping]] }
+type PipeTargetTimestreamParameters = { time_value: String, epoch_time_unit: Option[String], time_field_type: Option[String], timestamp_format: Option[String], version_value: String, dimension_mappings: List[DimensionMapping], single_measure_mappings: Option[List[SingleMeasureMapping]], multi_measure_mappings: Option[List[MultiMeasureMapping]] }
 
 /// The parameters required to set up a target for your pipe.
-pub type PipeTargetParameters = { input_template: Option[String], lambda_function_parameters: Option[PipeTargetLambdaFunctionParameters], step_function_state_machine_parameters: Option[PipeTargetStateMachineParameters], kinesis_stream_parameters: Option[PipeTargetKinesisStreamParameters], ecs_task_parameters: Option[PipeTargetEcsTaskParameters], batch_job_parameters: Option[PipeTargetBatchJobParameters], sqs_queue_parameters: Option[PipeTargetSqsQueueParameters], http_parameters: Option[PipeTargetHttpParameters], redshift_data_parameters: Option[PipeTargetRedshiftDataParameters], sage_maker_pipeline_parameters: Option[PipeTargetSageMakerPipelineParameters], event_bridge_event_bus_parameters: Option[PipeTargetEventBridgeEventBusParameters], cloud_watch_logs_parameters: Option[PipeTargetCloudWatchLogsParameters], timestream_parameters: Option[PipeTargetTimestreamParameters] }
+type PipeTargetParameters = { input_template: Option[String], lambda_function_parameters: Option[PipeTargetLambdaFunctionParameters], step_function_state_machine_parameters: Option[PipeTargetStateMachineParameters], kinesis_stream_parameters: Option[PipeTargetKinesisStreamParameters], ecs_task_parameters: Option[PipeTargetEcsTaskParameters], batch_job_parameters: Option[PipeTargetBatchJobParameters], sqs_queue_parameters: Option[PipeTargetSqsQueueParameters], http_parameters: Option[PipeTargetHttpParameters], redshift_data_parameters: Option[PipeTargetRedshiftDataParameters], sage_maker_pipeline_parameters: Option[PipeTargetSageMakerPipelineParameters], event_bridge_event_bus_parameters: Option[PipeTargetEventBridgeEventBusParameters], cloud_watch_logs_parameters: Option[PipeTargetCloudWatchLogsParameters], timestream_parameters: Option[PipeTargetTimestreamParameters] }
 
 /// The Amazon S3 logging configuration settings for the pipe.
-pub type S3LogDestinationParameters = { bucket_name: String, bucket_owner: String, output_format: Option[String], prefix: Option[String] }
+type S3LogDestinationParameters = { bucket_name: String, bucket_owner: String, output_format: Option[String], prefix: Option[String] }
 
 /// The Amazon Data Firehose logging configuration settings for the pipe.
-pub type FirehoseLogDestinationParameters = { delivery_stream_arn: String }
+type FirehoseLogDestinationParameters = { delivery_stream_arn: String }
 
 /// The Amazon CloudWatch Logs logging configuration settings for the pipe.
-pub type CloudwatchLogsLogDestinationParameters = { log_group_arn: String }
+type CloudwatchLogsLogDestinationParameters = { log_group_arn: String }
 
 /// Specifies the logging configuration settings for the pipe.
-pub type PipeLogConfigurationParameters = { s3_log_destination: Option[S3LogDestinationParameters], firehose_log_destination: Option[FirehoseLogDestinationParameters], cloudwatch_logs_log_destination: Option[CloudwatchLogsLogDestinationParameters], level: String, include_execution_data: Option[List[String]] }
+type PipeLogConfigurationParameters = { s3_log_destination: Option[S3LogDestinationParameters], firehose_log_destination: Option[FirehoseLogDestinationParameters], cloudwatch_logs_log_destination: Option[CloudwatchLogsLogDestinationParameters], level: String, include_execution_data: Option[List[String]] }
 
-pub type CreatePipeRequest = { name: String, description: Option[String], desired_state: Option[String], source: String, source_parameters: Option[PipeSourceParameters], enrichment: Option[String], enrichment_parameters: Option[PipeEnrichmentParameters], target: String, target_parameters: Option[PipeTargetParameters], role_arn: String, tags: Option[Map[String, String]], log_configuration: Option[PipeLogConfigurationParameters], kms_key_identifier: Option[String] }
+type CreatePipeRequest = { name: String, description: Option[String], desired_state: Option[String], source: String, source_parameters: Option[PipeSourceParameters], enrichment: Option[String], enrichment_parameters: Option[PipeEnrichmentParameters], target: String, target_parameters: Option[PipeTargetParameters], role_arn: String, tags: Option[Map[String, String]], log_configuration: Option[PipeLogConfigurationParameters], kms_key_identifier: Option[String] }
 
-pub type CreatePipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
+type CreatePipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
 
-pub type DeletePipeRequest = { name: String }
+type DeletePipeRequest = { name: String }
 
-pub type DeletePipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
+type DeletePipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
 
-pub type DescribePipeRequest = { name: String }
+type DescribePipeRequest = { name: String }
 
 /// The Amazon S3 logging configuration settings for the pipe.
-pub type S3LogDestination = { bucket_name: Option[String], prefix: Option[String], bucket_owner: Option[String], output_format: Option[String] }
+type S3LogDestination = { bucket_name: Option[String], prefix: Option[String], bucket_owner: Option[String], output_format: Option[String] }
 
 /// The Amazon Data Firehose logging configuration settings for the pipe.
-pub type FirehoseLogDestination = { delivery_stream_arn: Option[String] }
+type FirehoseLogDestination = { delivery_stream_arn: Option[String] }
 
 /// The Amazon CloudWatch Logs logging configuration settings for the pipe.
-pub type CloudwatchLogsLogDestination = { log_group_arn: Option[String] }
+type CloudwatchLogsLogDestination = { log_group_arn: Option[String] }
 
 /// The logging configuration settings for the pipe.
-pub type PipeLogConfiguration = { s3_log_destination: Option[S3LogDestination], firehose_log_destination: Option[FirehoseLogDestination], cloudwatch_logs_log_destination: Option[CloudwatchLogsLogDestination], level: Option[String], include_execution_data: Option[List[String]] }
+type PipeLogConfiguration = { s3_log_destination: Option[S3LogDestination], firehose_log_destination: Option[FirehoseLogDestination], cloudwatch_logs_log_destination: Option[CloudwatchLogsLogDestination], level: Option[String], include_execution_data: Option[List[String]] }
 
-pub type DescribePipeResponse = { arn: Option[String], name: Option[String], description: Option[String], desired_state: Option[String], current_state: Option[String], state_reason: Option[String], source: Option[String], source_parameters: Option[PipeSourceParameters], enrichment: Option[String], enrichment_parameters: Option[PipeEnrichmentParameters], target: Option[String], target_parameters: Option[PipeTargetParameters], role_arn: Option[String], tags: Option[Map[String, String]], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp], log_configuration: Option[PipeLogConfiguration], kms_key_identifier: Option[String] }
+type DescribePipeResponse = { arn: Option[String], name: Option[String], description: Option[String], desired_state: Option[String], current_state: Option[String], state_reason: Option[String], source: Option[String], source_parameters: Option[PipeSourceParameters], enrichment: Option[String], enrichment_parameters: Option[PipeEnrichmentParameters], target: Option[String], target_parameters: Option[PipeTargetParameters], role_arn: Option[String], tags: Option[Map[String, String]], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp], log_configuration: Option[PipeLogConfiguration], kms_key_identifier: Option[String] }
 
-pub type ListPipesRequest = { name_prefix: Option[String], desired_state: Option[String], current_state: Option[String], source_prefix: Option[String], target_prefix: Option[String], next_token: Option[String], limit: Option[i32] }
+type ListPipesRequest = { name_prefix: Option[String], desired_state: Option[String], current_state: Option[String], source_prefix: Option[String], target_prefix: Option[String], next_token: Option[String], limit: Option[i32] }
 
 /// An object that represents a pipe.
-pub type Pipe = { name: Option[String], arn: Option[String], desired_state: Option[String], current_state: Option[String], state_reason: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp], source: Option[String], target: Option[String], enrichment: Option[String] }
+type Pipe = { name: Option[String], arn: Option[String], desired_state: Option[String], current_state: Option[String], state_reason: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp], source: Option[String], target: Option[String], enrichment: Option[String] }
 
-pub type ListPipesResponse = { pipes: Option[List[Pipe]], next_token: Option[String] }
+type ListPipesResponse = { pipes: Option[List[Pipe]], next_token: Option[String] }
 
-pub type ListTagsForResourceRequest = { resource_arn: String }
+type ListTagsForResourceRequest = { resource_arn: String }
 
-pub type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
+type ListTagsForResourceResponse = { tags: Option[Map[String, String]] }
 
-pub type StartPipeRequest = { name: String }
+type StartPipeRequest = { name: String }
 
-pub type StartPipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
+type StartPipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
 
-pub type StopPipeRequest = { name: String }
+type StopPipeRequest = { name: String }
 
-pub type StopPipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
+type StopPipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
 
-pub type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
+type TagResourceRequest = { resource_arn: String, tags: Map[String, String] }
 
-pub type TagResourceResponse = { unused_: bool }
+type TagResourceResponse = { unused_: bool }
 
-pub type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceRequest = { resource_arn: String, tag_keys: List[String] }
 
-pub type UntagResourceResponse = { unused_: bool }
+type UntagResourceResponse = { unused_: bool }
 
 /// The parameters for using a Kinesis stream as a source.
-pub type UpdatePipeSourceKinesisStreamParameters = { batch_size: Option[i32], dead_letter_config: Option[DeadLetterConfig], on_partial_batch_item_failure: Option[String], maximum_batching_window_in_seconds: Option[i32], maximum_record_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32], parallelization_factor: Option[i32] }
+type UpdatePipeSourceKinesisStreamParameters = { batch_size: Option[i32], dead_letter_config: Option[DeadLetterConfig], on_partial_batch_item_failure: Option[String], maximum_batching_window_in_seconds: Option[i32], maximum_record_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32], parallelization_factor: Option[i32] }
 
 /// The parameters for using a DynamoDB stream as a source.
-pub type UpdatePipeSourceDynamoDBStreamParameters = { batch_size: Option[i32], dead_letter_config: Option[DeadLetterConfig], on_partial_batch_item_failure: Option[String], maximum_batching_window_in_seconds: Option[i32], maximum_record_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32], parallelization_factor: Option[i32] }
+type UpdatePipeSourceDynamoDBStreamParameters = { batch_size: Option[i32], dead_letter_config: Option[DeadLetterConfig], on_partial_batch_item_failure: Option[String], maximum_batching_window_in_seconds: Option[i32], maximum_record_age_in_seconds: Option[i32], maximum_retry_attempts: Option[i32], parallelization_factor: Option[i32] }
 
 /// The parameters for using a Amazon SQS stream as a source.
-pub type UpdatePipeSourceSqsQueueParameters = { batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
+type UpdatePipeSourceSqsQueueParameters = { batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
 
 /// The parameters for using an Active MQ broker as a source.
-pub type UpdatePipeSourceActiveMQBrokerParameters = { credentials: MQBrokerAccessCredentials, batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
+type UpdatePipeSourceActiveMQBrokerParameters = { credentials: MQBrokerAccessCredentials, batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
 
 /// The parameters for using a Rabbit MQ broker as a source.
-pub type UpdatePipeSourceRabbitMQBrokerParameters = { credentials: MQBrokerAccessCredentials, batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
+type UpdatePipeSourceRabbitMQBrokerParameters = { credentials: MQBrokerAccessCredentials, batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32] }
 
 /// The parameters for using an MSK stream as a source.
-pub type UpdatePipeSourceManagedStreamingKafkaParameters = { batch_size: Option[i32], credentials: Option[MSKAccessCredentials], maximum_batching_window_in_seconds: Option[i32] }
+type UpdatePipeSourceManagedStreamingKafkaParameters = { batch_size: Option[i32], credentials: Option[MSKAccessCredentials], maximum_batching_window_in_seconds: Option[i32] }
 
 /// The parameters for using a self-managed Apache Kafka stream as a source.
-pub type UpdatePipeSourceSelfManagedKafkaParameters = { batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32], credentials: Option[SelfManagedKafkaAccessConfigurationCredentials], server_root_ca_certificate: Option[String], vpc: Option[SelfManagedKafkaAccessConfigurationVpc] }
+type UpdatePipeSourceSelfManagedKafkaParameters = { batch_size: Option[i32], maximum_batching_window_in_seconds: Option[i32], credentials: Option[SelfManagedKafkaAccessConfigurationCredentials], server_root_ca_certificate: Option[String], vpc: Option[SelfManagedKafkaAccessConfigurationVpc] }
 
 /// The parameters required to set up a source for your pipe.
-pub type UpdatePipeSourceParameters = { filter_criteria: Option[FilterCriteria], kinesis_stream_parameters: Option[UpdatePipeSourceKinesisStreamParameters], dynamo_db_stream_parameters: Option[UpdatePipeSourceDynamoDBStreamParameters], sqs_queue_parameters: Option[UpdatePipeSourceSqsQueueParameters], active_mq_broker_parameters: Option[UpdatePipeSourceActiveMQBrokerParameters], rabbit_mq_broker_parameters: Option[UpdatePipeSourceRabbitMQBrokerParameters], managed_streaming_kafka_parameters: Option[UpdatePipeSourceManagedStreamingKafkaParameters], self_managed_kafka_parameters: Option[UpdatePipeSourceSelfManagedKafkaParameters] }
+type UpdatePipeSourceParameters = { filter_criteria: Option[FilterCriteria], kinesis_stream_parameters: Option[UpdatePipeSourceKinesisStreamParameters], dynamo_db_stream_parameters: Option[UpdatePipeSourceDynamoDBStreamParameters], sqs_queue_parameters: Option[UpdatePipeSourceSqsQueueParameters], active_mq_broker_parameters: Option[UpdatePipeSourceActiveMQBrokerParameters], rabbit_mq_broker_parameters: Option[UpdatePipeSourceRabbitMQBrokerParameters], managed_streaming_kafka_parameters: Option[UpdatePipeSourceManagedStreamingKafkaParameters], self_managed_kafka_parameters: Option[UpdatePipeSourceSelfManagedKafkaParameters] }
 
-pub type UpdatePipeRequest = { name: String, description: Option[String], desired_state: Option[String], source_parameters: Option[UpdatePipeSourceParameters], enrichment: Option[String], enrichment_parameters: Option[PipeEnrichmentParameters], target: Option[String], target_parameters: Option[PipeTargetParameters], role_arn: String, log_configuration: Option[PipeLogConfigurationParameters], kms_key_identifier: Option[String] }
+type UpdatePipeRequest = { name: String, description: Option[String], desired_state: Option[String], source_parameters: Option[UpdatePipeSourceParameters], enrichment: Option[String], enrichment_parameters: Option[PipeEnrichmentParameters], target: Option[String], target_parameters: Option[PipeTargetParameters], role_arn: String, log_configuration: Option[PipeLogConfigurationParameters], kms_key_identifier: Option[String] }
 
-pub type UpdatePipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
+type UpdatePipeResponse = { arn: Option[String], name: Option[String], desired_state: Option[String], current_state: Option[String], creation_time: Option[time.Timestamp], last_modified_time: Option[time.Timestamp] }
 
 /// A Filter with its required members, the others unset.
-pub fn new_filter() -> Filter { Filter(None) }
+fn new_filter() -> Filter { Filter(None) }
 
-fn zero_Filter() -> Filter { Filter(None) }
+private fn zero_Filter() -> Filter { Filter(None) }
 
 /// A FilterCriteria with its required members, the others unset.
-pub fn new_filter_criteria() -> FilterCriteria { FilterCriteria(None) }
+fn new_filter_criteria() -> FilterCriteria { FilterCriteria(None) }
 
-fn zero_FilterCriteria() -> FilterCriteria { FilterCriteria(None) }
+private fn zero_FilterCriteria() -> FilterCriteria { FilterCriteria(None) }
 
 /// A DeadLetterConfig with its required members, the others unset.
-pub fn new_dead_letter_config() -> DeadLetterConfig { DeadLetterConfig(None) }
+fn new_dead_letter_config() -> DeadLetterConfig { DeadLetterConfig(None) }
 
-fn zero_DeadLetterConfig() -> DeadLetterConfig { DeadLetterConfig(None) }
+private fn zero_DeadLetterConfig() -> DeadLetterConfig { DeadLetterConfig(None) }
 
 /// A PipeSourceKinesisStreamParameters with its required members, the others unset.
-pub fn new_pipe_source_kinesis_stream_parameters(starting_position: String) -> PipeSourceKinesisStreamParameters { PipeSourceKinesisStreamParameters(None, None, None, None, None, None, None, starting_position, None) }
+fn new_pipe_source_kinesis_stream_parameters(starting_position: String) -> PipeSourceKinesisStreamParameters { PipeSourceKinesisStreamParameters(None, None, None, None, None, None, None, starting_position, None) }
 
-fn zero_PipeSourceKinesisStreamParameters() -> PipeSourceKinesisStreamParameters { PipeSourceKinesisStreamParameters(None, None, None, None, None, None, None, String.from(""), None) }
+private fn zero_PipeSourceKinesisStreamParameters() -> PipeSourceKinesisStreamParameters { PipeSourceKinesisStreamParameters(None, None, None, None, None, None, None, String.from(""), None) }
 
 /// A PipeSourceDynamoDBStreamParameters with its required members, the others unset.
-pub fn new_pipe_source_dynamo_db_stream_parameters(starting_position: String) -> PipeSourceDynamoDBStreamParameters { PipeSourceDynamoDBStreamParameters(None, None, None, None, None, None, None, starting_position) }
+fn new_pipe_source_dynamo_db_stream_parameters(starting_position: String) -> PipeSourceDynamoDBStreamParameters { PipeSourceDynamoDBStreamParameters(None, None, None, None, None, None, None, starting_position) }
 
-fn zero_PipeSourceDynamoDBStreamParameters() -> PipeSourceDynamoDBStreamParameters { PipeSourceDynamoDBStreamParameters(None, None, None, None, None, None, None, String.from("")) }
+private fn zero_PipeSourceDynamoDBStreamParameters() -> PipeSourceDynamoDBStreamParameters { PipeSourceDynamoDBStreamParameters(None, None, None, None, None, None, None, String.from("")) }
 
 /// A PipeSourceSqsQueueParameters with its required members, the others unset.
-pub fn new_pipe_source_sqs_queue_parameters() -> PipeSourceSqsQueueParameters { PipeSourceSqsQueueParameters(None, None) }
+fn new_pipe_source_sqs_queue_parameters() -> PipeSourceSqsQueueParameters { PipeSourceSqsQueueParameters(None, None) }
 
-fn zero_PipeSourceSqsQueueParameters() -> PipeSourceSqsQueueParameters { PipeSourceSqsQueueParameters(None, None) }
+private fn zero_PipeSourceSqsQueueParameters() -> PipeSourceSqsQueueParameters { PipeSourceSqsQueueParameters(None, None) }
 
 /// A PipeSourceActiveMQBrokerParameters with its required members, the others unset.
-pub fn new_pipe_source_active_mq_broker_parameters(credentials: MQBrokerAccessCredentials, queue_name: String) -> PipeSourceActiveMQBrokerParameters { PipeSourceActiveMQBrokerParameters(credentials, queue_name, None, None) }
+fn new_pipe_source_active_mq_broker_parameters(credentials: MQBrokerAccessCredentials, queue_name: String) -> PipeSourceActiveMQBrokerParameters { PipeSourceActiveMQBrokerParameters(credentials, queue_name, None, None) }
 
-fn zero_PipeSourceActiveMQBrokerParameters() -> PipeSourceActiveMQBrokerParameters { PipeSourceActiveMQBrokerParameters(MQBrokerAccessCredentials_Unknown(String.from("")), String.from(""), None, None) }
+private fn zero_PipeSourceActiveMQBrokerParameters() -> PipeSourceActiveMQBrokerParameters { PipeSourceActiveMQBrokerParameters(MQBrokerAccessCredentials_Unknown(String.from("")), String.from(""), None, None) }
 
 /// A PipeSourceRabbitMQBrokerParameters with its required members, the others unset.
-pub fn new_pipe_source_rabbit_mq_broker_parameters(credentials: MQBrokerAccessCredentials, queue_name: String) -> PipeSourceRabbitMQBrokerParameters { PipeSourceRabbitMQBrokerParameters(credentials, queue_name, None, None, None) }
+fn new_pipe_source_rabbit_mq_broker_parameters(credentials: MQBrokerAccessCredentials, queue_name: String) -> PipeSourceRabbitMQBrokerParameters { PipeSourceRabbitMQBrokerParameters(credentials, queue_name, None, None, None) }
 
-fn zero_PipeSourceRabbitMQBrokerParameters() -> PipeSourceRabbitMQBrokerParameters { PipeSourceRabbitMQBrokerParameters(MQBrokerAccessCredentials_Unknown(String.from("")), String.from(""), None, None, None) }
+private fn zero_PipeSourceRabbitMQBrokerParameters() -> PipeSourceRabbitMQBrokerParameters { PipeSourceRabbitMQBrokerParameters(MQBrokerAccessCredentials_Unknown(String.from("")), String.from(""), None, None, None) }
 
 /// A PipeSourceManagedStreamingKafkaParameters with its required members, the others unset.
-pub fn new_pipe_source_managed_streaming_kafka_parameters(topic_name: String) -> PipeSourceManagedStreamingKafkaParameters { PipeSourceManagedStreamingKafkaParameters(topic_name, None, None, None, None, None) }
+fn new_pipe_source_managed_streaming_kafka_parameters(topic_name: String) -> PipeSourceManagedStreamingKafkaParameters { PipeSourceManagedStreamingKafkaParameters(topic_name, None, None, None, None, None) }
 
-fn zero_PipeSourceManagedStreamingKafkaParameters() -> PipeSourceManagedStreamingKafkaParameters { PipeSourceManagedStreamingKafkaParameters(String.from(""), None, None, None, None, None) }
+private fn zero_PipeSourceManagedStreamingKafkaParameters() -> PipeSourceManagedStreamingKafkaParameters { PipeSourceManagedStreamingKafkaParameters(String.from(""), None, None, None, None, None) }
 
 /// A SelfManagedKafkaAccessConfigurationVpc with its required members, the others unset.
-pub fn new_self_managed_kafka_access_configuration_vpc() -> SelfManagedKafkaAccessConfigurationVpc { SelfManagedKafkaAccessConfigurationVpc(None, None) }
+fn new_self_managed_kafka_access_configuration_vpc() -> SelfManagedKafkaAccessConfigurationVpc { SelfManagedKafkaAccessConfigurationVpc(None, None) }
 
-fn zero_SelfManagedKafkaAccessConfigurationVpc() -> SelfManagedKafkaAccessConfigurationVpc { SelfManagedKafkaAccessConfigurationVpc(None, None) }
+private fn zero_SelfManagedKafkaAccessConfigurationVpc() -> SelfManagedKafkaAccessConfigurationVpc { SelfManagedKafkaAccessConfigurationVpc(None, None) }
 
 /// A PipeSourceSelfManagedKafkaParameters with its required members, the others unset.
-pub fn new_pipe_source_self_managed_kafka_parameters(topic_name: String) -> PipeSourceSelfManagedKafkaParameters { PipeSourceSelfManagedKafkaParameters(topic_name, None, None, None, None, None, None, None, None) }
+fn new_pipe_source_self_managed_kafka_parameters(topic_name: String) -> PipeSourceSelfManagedKafkaParameters { PipeSourceSelfManagedKafkaParameters(topic_name, None, None, None, None, None, None, None, None) }
 
-fn zero_PipeSourceSelfManagedKafkaParameters() -> PipeSourceSelfManagedKafkaParameters { PipeSourceSelfManagedKafkaParameters(String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_PipeSourceSelfManagedKafkaParameters() -> PipeSourceSelfManagedKafkaParameters { PipeSourceSelfManagedKafkaParameters(String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A PipeSourceParameters with its required members, the others unset.
-pub fn new_pipe_source_parameters() -> PipeSourceParameters { PipeSourceParameters(None, None, None, None, None, None, None, None) }
+fn new_pipe_source_parameters() -> PipeSourceParameters { PipeSourceParameters(None, None, None, None, None, None, None, None) }
 
-fn zero_PipeSourceParameters() -> PipeSourceParameters { PipeSourceParameters(None, None, None, None, None, None, None, None) }
+private fn zero_PipeSourceParameters() -> PipeSourceParameters { PipeSourceParameters(None, None, None, None, None, None, None, None) }
 
 /// A PipeEnrichmentHttpParameters with its required members, the others unset.
-pub fn new_pipe_enrichment_http_parameters() -> PipeEnrichmentHttpParameters { PipeEnrichmentHttpParameters(None, None, None) }
+fn new_pipe_enrichment_http_parameters() -> PipeEnrichmentHttpParameters { PipeEnrichmentHttpParameters(None, None, None) }
 
-fn zero_PipeEnrichmentHttpParameters() -> PipeEnrichmentHttpParameters { PipeEnrichmentHttpParameters(None, None, None) }
+private fn zero_PipeEnrichmentHttpParameters() -> PipeEnrichmentHttpParameters { PipeEnrichmentHttpParameters(None, None, None) }
 
 /// A PipeEnrichmentParameters with its required members, the others unset.
-pub fn new_pipe_enrichment_parameters() -> PipeEnrichmentParameters { PipeEnrichmentParameters(None, None) }
+fn new_pipe_enrichment_parameters() -> PipeEnrichmentParameters { PipeEnrichmentParameters(None, None) }
 
-fn zero_PipeEnrichmentParameters() -> PipeEnrichmentParameters { PipeEnrichmentParameters(None, None) }
+private fn zero_PipeEnrichmentParameters() -> PipeEnrichmentParameters { PipeEnrichmentParameters(None, None) }
 
 /// A PipeTargetLambdaFunctionParameters with its required members, the others unset.
-pub fn new_pipe_target_lambda_function_parameters() -> PipeTargetLambdaFunctionParameters { PipeTargetLambdaFunctionParameters(None) }
+fn new_pipe_target_lambda_function_parameters() -> PipeTargetLambdaFunctionParameters { PipeTargetLambdaFunctionParameters(None) }
 
-fn zero_PipeTargetLambdaFunctionParameters() -> PipeTargetLambdaFunctionParameters { PipeTargetLambdaFunctionParameters(None) }
+private fn zero_PipeTargetLambdaFunctionParameters() -> PipeTargetLambdaFunctionParameters { PipeTargetLambdaFunctionParameters(None) }
 
 /// A PipeTargetStateMachineParameters with its required members, the others unset.
-pub fn new_pipe_target_state_machine_parameters() -> PipeTargetStateMachineParameters { PipeTargetStateMachineParameters(None) }
+fn new_pipe_target_state_machine_parameters() -> PipeTargetStateMachineParameters { PipeTargetStateMachineParameters(None) }
 
-fn zero_PipeTargetStateMachineParameters() -> PipeTargetStateMachineParameters { PipeTargetStateMachineParameters(None) }
+private fn zero_PipeTargetStateMachineParameters() -> PipeTargetStateMachineParameters { PipeTargetStateMachineParameters(None) }
 
 /// A PipeTargetKinesisStreamParameters with its required members, the others unset.
-pub fn new_pipe_target_kinesis_stream_parameters(partition_key: String) -> PipeTargetKinesisStreamParameters { PipeTargetKinesisStreamParameters(partition_key) }
+fn new_pipe_target_kinesis_stream_parameters(partition_key: String) -> PipeTargetKinesisStreamParameters { PipeTargetKinesisStreamParameters(partition_key) }
 
-fn zero_PipeTargetKinesisStreamParameters() -> PipeTargetKinesisStreamParameters { PipeTargetKinesisStreamParameters(String.from("")) }
+private fn zero_PipeTargetKinesisStreamParameters() -> PipeTargetKinesisStreamParameters { PipeTargetKinesisStreamParameters(String.from("")) }
 
 /// A AwsVpcConfiguration with its required members, the others unset.
-pub fn new_aws_vpc_configuration() -> AwsVpcConfiguration { AwsVpcConfiguration(List.new(), None, None) }
+fn new_aws_vpc_configuration() -> AwsVpcConfiguration { AwsVpcConfiguration(List.new(), None, None) }
 
-fn zero_AwsVpcConfiguration() -> AwsVpcConfiguration { AwsVpcConfiguration(List.new(), None, None) }
+private fn zero_AwsVpcConfiguration() -> AwsVpcConfiguration { AwsVpcConfiguration(List.new(), None, None) }
 
 /// A NetworkConfiguration with its required members, the others unset.
-pub fn new_network_configuration() -> NetworkConfiguration { NetworkConfiguration(None) }
+fn new_network_configuration() -> NetworkConfiguration { NetworkConfiguration(None) }
 
-fn zero_NetworkConfiguration() -> NetworkConfiguration { NetworkConfiguration(None) }
+private fn zero_NetworkConfiguration() -> NetworkConfiguration { NetworkConfiguration(None) }
 
 /// A CapacityProviderStrategyItem with its required members, the others unset.
-pub fn new_capacity_provider_strategy_item(capacity_provider: String) -> CapacityProviderStrategyItem { CapacityProviderStrategyItem(capacity_provider, 0, 0) }
+fn new_capacity_provider_strategy_item(capacity_provider: String) -> CapacityProviderStrategyItem { CapacityProviderStrategyItem(capacity_provider, 0, 0) }
 
-fn zero_CapacityProviderStrategyItem() -> CapacityProviderStrategyItem { CapacityProviderStrategyItem(String.from(""), 0, 0) }
+private fn zero_CapacityProviderStrategyItem() -> CapacityProviderStrategyItem { CapacityProviderStrategyItem(String.from(""), 0, 0) }
 
 /// A PlacementConstraint with its required members, the others unset.
-pub fn new_placement_constraint() -> PlacementConstraint { PlacementConstraint(None, None) }
+fn new_placement_constraint() -> PlacementConstraint { PlacementConstraint(None, None) }
 
-fn zero_PlacementConstraint() -> PlacementConstraint { PlacementConstraint(None, None) }
+private fn zero_PlacementConstraint() -> PlacementConstraint { PlacementConstraint(None, None) }
 
 /// A PlacementStrategy with its required members, the others unset.
-pub fn new_placement_strategy() -> PlacementStrategy { PlacementStrategy(None, None) }
+fn new_placement_strategy() -> PlacementStrategy { PlacementStrategy(None, None) }
 
-fn zero_PlacementStrategy() -> PlacementStrategy { PlacementStrategy(None, None) }
+private fn zero_PlacementStrategy() -> PlacementStrategy { PlacementStrategy(None, None) }
 
 /// A EcsEnvironmentVariable with its required members, the others unset.
-pub fn new_ecs_environment_variable() -> EcsEnvironmentVariable { EcsEnvironmentVariable(None, None) }
+fn new_ecs_environment_variable() -> EcsEnvironmentVariable { EcsEnvironmentVariable(None, None) }
 
-fn zero_EcsEnvironmentVariable() -> EcsEnvironmentVariable { EcsEnvironmentVariable(None, None) }
+private fn zero_EcsEnvironmentVariable() -> EcsEnvironmentVariable { EcsEnvironmentVariable(None, None) }
 
 /// A EcsEnvironmentFile with its required members, the others unset.
-pub fn new_ecs_environment_file(type_: String, value: String) -> EcsEnvironmentFile { EcsEnvironmentFile(type_, value) }
+fn new_ecs_environment_file(type_: String, value: String) -> EcsEnvironmentFile { EcsEnvironmentFile(type_, value) }
 
-fn zero_EcsEnvironmentFile() -> EcsEnvironmentFile { EcsEnvironmentFile(String.from(""), String.from("")) }
+private fn zero_EcsEnvironmentFile() -> EcsEnvironmentFile { EcsEnvironmentFile(String.from(""), String.from("")) }
 
 /// A EcsResourceRequirement with its required members, the others unset.
-pub fn new_ecs_resource_requirement(type_: String, value: String) -> EcsResourceRequirement { EcsResourceRequirement(type_, value) }
+fn new_ecs_resource_requirement(type_: String, value: String) -> EcsResourceRequirement { EcsResourceRequirement(type_, value) }
 
-fn zero_EcsResourceRequirement() -> EcsResourceRequirement { EcsResourceRequirement(String.from(""), String.from("")) }
+private fn zero_EcsResourceRequirement() -> EcsResourceRequirement { EcsResourceRequirement(String.from(""), String.from("")) }
 
 /// A EcsContainerOverride with its required members, the others unset.
-pub fn new_ecs_container_override() -> EcsContainerOverride { EcsContainerOverride(None, None, None, None, None, None, None, None) }
+fn new_ecs_container_override() -> EcsContainerOverride { EcsContainerOverride(None, None, None, None, None, None, None, None) }
 
-fn zero_EcsContainerOverride() -> EcsContainerOverride { EcsContainerOverride(None, None, None, None, None, None, None, None) }
+private fn zero_EcsContainerOverride() -> EcsContainerOverride { EcsContainerOverride(None, None, None, None, None, None, None, None) }
 
 /// A EcsEphemeralStorage with its required members, the others unset.
-pub fn new_ecs_ephemeral_storage(size_in_gi_b: i32) -> EcsEphemeralStorage { EcsEphemeralStorage(size_in_gi_b) }
+fn new_ecs_ephemeral_storage(size_in_gi_b: i32) -> EcsEphemeralStorage { EcsEphemeralStorage(size_in_gi_b) }
 
-fn zero_EcsEphemeralStorage() -> EcsEphemeralStorage { EcsEphemeralStorage(0) }
+private fn zero_EcsEphemeralStorage() -> EcsEphemeralStorage { EcsEphemeralStorage(0) }
 
 /// A EcsInferenceAcceleratorOverride with its required members, the others unset.
-pub fn new_ecs_inference_accelerator_override() -> EcsInferenceAcceleratorOverride { EcsInferenceAcceleratorOverride(None, None) }
+fn new_ecs_inference_accelerator_override() -> EcsInferenceAcceleratorOverride { EcsInferenceAcceleratorOverride(None, None) }
 
-fn zero_EcsInferenceAcceleratorOverride() -> EcsInferenceAcceleratorOverride { EcsInferenceAcceleratorOverride(None, None) }
+private fn zero_EcsInferenceAcceleratorOverride() -> EcsInferenceAcceleratorOverride { EcsInferenceAcceleratorOverride(None, None) }
 
 /// A EcsTaskOverride with its required members, the others unset.
-pub fn new_ecs_task_override() -> EcsTaskOverride { EcsTaskOverride(None, None, None, None, None, None, None) }
+fn new_ecs_task_override() -> EcsTaskOverride { EcsTaskOverride(None, None, None, None, None, None, None) }
 
-fn zero_EcsTaskOverride() -> EcsTaskOverride { EcsTaskOverride(None, None, None, None, None, None, None) }
+private fn zero_EcsTaskOverride() -> EcsTaskOverride { EcsTaskOverride(None, None, None, None, None, None, None) }
 
 /// A Tag with its required members, the others unset.
-pub fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
+fn new_tag(key: String, value: String) -> Tag { Tag(key, value) }
 
-fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
+private fn zero_Tag() -> Tag { Tag(String.from(""), String.from("")) }
 
 /// A PipeTargetEcsTaskParameters with its required members, the others unset.
-pub fn new_pipe_target_ecs_task_parameters(task_definition_arn: String) -> PipeTargetEcsTaskParameters { PipeTargetEcsTaskParameters(task_definition_arn, None, None, None, None, None, None, false, false, None, None, None, None, None, None) }
+fn new_pipe_target_ecs_task_parameters(task_definition_arn: String) -> PipeTargetEcsTaskParameters { PipeTargetEcsTaskParameters(task_definition_arn, None, None, None, None, None, None, false, false, None, None, None, None, None, None) }
 
-fn zero_PipeTargetEcsTaskParameters() -> PipeTargetEcsTaskParameters { PipeTargetEcsTaskParameters(String.from(""), None, None, None, None, None, None, false, false, None, None, None, None, None, None) }
+private fn zero_PipeTargetEcsTaskParameters() -> PipeTargetEcsTaskParameters { PipeTargetEcsTaskParameters(String.from(""), None, None, None, None, None, None, false, false, None, None, None, None, None, None) }
 
 /// A BatchArrayProperties with its required members, the others unset.
-pub fn new_batch_array_properties() -> BatchArrayProperties { BatchArrayProperties(None) }
+fn new_batch_array_properties() -> BatchArrayProperties { BatchArrayProperties(None) }
 
-fn zero_BatchArrayProperties() -> BatchArrayProperties { BatchArrayProperties(None) }
+private fn zero_BatchArrayProperties() -> BatchArrayProperties { BatchArrayProperties(None) }
 
 /// A BatchRetryStrategy with its required members, the others unset.
-pub fn new_batch_retry_strategy() -> BatchRetryStrategy { BatchRetryStrategy(None) }
+fn new_batch_retry_strategy() -> BatchRetryStrategy { BatchRetryStrategy(None) }
 
-fn zero_BatchRetryStrategy() -> BatchRetryStrategy { BatchRetryStrategy(None) }
+private fn zero_BatchRetryStrategy() -> BatchRetryStrategy { BatchRetryStrategy(None) }
 
 /// A BatchEnvironmentVariable with its required members, the others unset.
-pub fn new_batch_environment_variable() -> BatchEnvironmentVariable { BatchEnvironmentVariable(None, None) }
+fn new_batch_environment_variable() -> BatchEnvironmentVariable { BatchEnvironmentVariable(None, None) }
 
-fn zero_BatchEnvironmentVariable() -> BatchEnvironmentVariable { BatchEnvironmentVariable(None, None) }
+private fn zero_BatchEnvironmentVariable() -> BatchEnvironmentVariable { BatchEnvironmentVariable(None, None) }
 
 /// A BatchResourceRequirement with its required members, the others unset.
-pub fn new_batch_resource_requirement(type_: String, value: String) -> BatchResourceRequirement { BatchResourceRequirement(type_, value) }
+fn new_batch_resource_requirement(type_: String, value: String) -> BatchResourceRequirement { BatchResourceRequirement(type_, value) }
 
-fn zero_BatchResourceRequirement() -> BatchResourceRequirement { BatchResourceRequirement(String.from(""), String.from("")) }
+private fn zero_BatchResourceRequirement() -> BatchResourceRequirement { BatchResourceRequirement(String.from(""), String.from("")) }
 
 /// A BatchContainerOverrides with its required members, the others unset.
-pub fn new_batch_container_overrides() -> BatchContainerOverrides { BatchContainerOverrides(None, None, None, None) }
+fn new_batch_container_overrides() -> BatchContainerOverrides { BatchContainerOverrides(None, None, None, None) }
 
-fn zero_BatchContainerOverrides() -> BatchContainerOverrides { BatchContainerOverrides(None, None, None, None) }
+private fn zero_BatchContainerOverrides() -> BatchContainerOverrides { BatchContainerOverrides(None, None, None, None) }
 
 /// A BatchJobDependency with its required members, the others unset.
-pub fn new_batch_job_dependency() -> BatchJobDependency { BatchJobDependency(None, None) }
+fn new_batch_job_dependency() -> BatchJobDependency { BatchJobDependency(None, None) }
 
-fn zero_BatchJobDependency() -> BatchJobDependency { BatchJobDependency(None, None) }
+private fn zero_BatchJobDependency() -> BatchJobDependency { BatchJobDependency(None, None) }
 
 /// A PipeTargetBatchJobParameters with its required members, the others unset.
-pub fn new_pipe_target_batch_job_parameters(job_definition: String, job_name: String) -> PipeTargetBatchJobParameters { PipeTargetBatchJobParameters(job_definition, job_name, None, None, None, None, None) }
+fn new_pipe_target_batch_job_parameters(job_definition: String, job_name: String) -> PipeTargetBatchJobParameters { PipeTargetBatchJobParameters(job_definition, job_name, None, None, None, None, None) }
 
-fn zero_PipeTargetBatchJobParameters() -> PipeTargetBatchJobParameters { PipeTargetBatchJobParameters(String.from(""), String.from(""), None, None, None, None, None) }
+private fn zero_PipeTargetBatchJobParameters() -> PipeTargetBatchJobParameters { PipeTargetBatchJobParameters(String.from(""), String.from(""), None, None, None, None, None) }
 
 /// A PipeTargetSqsQueueParameters with its required members, the others unset.
-pub fn new_pipe_target_sqs_queue_parameters() -> PipeTargetSqsQueueParameters { PipeTargetSqsQueueParameters(None, None) }
+fn new_pipe_target_sqs_queue_parameters() -> PipeTargetSqsQueueParameters { PipeTargetSqsQueueParameters(None, None) }
 
-fn zero_PipeTargetSqsQueueParameters() -> PipeTargetSqsQueueParameters { PipeTargetSqsQueueParameters(None, None) }
+private fn zero_PipeTargetSqsQueueParameters() -> PipeTargetSqsQueueParameters { PipeTargetSqsQueueParameters(None, None) }
 
 /// A PipeTargetHttpParameters with its required members, the others unset.
-pub fn new_pipe_target_http_parameters() -> PipeTargetHttpParameters { PipeTargetHttpParameters(None, None, None) }
+fn new_pipe_target_http_parameters() -> PipeTargetHttpParameters { PipeTargetHttpParameters(None, None, None) }
 
-fn zero_PipeTargetHttpParameters() -> PipeTargetHttpParameters { PipeTargetHttpParameters(None, None, None) }
+private fn zero_PipeTargetHttpParameters() -> PipeTargetHttpParameters { PipeTargetHttpParameters(None, None, None) }
 
 /// A PipeTargetRedshiftDataParameters with its required members, the others unset.
-pub fn new_pipe_target_redshift_data_parameters(database: String) -> PipeTargetRedshiftDataParameters { PipeTargetRedshiftDataParameters(None, database, None, None, false, List.new()) }
+fn new_pipe_target_redshift_data_parameters(database: String) -> PipeTargetRedshiftDataParameters { PipeTargetRedshiftDataParameters(None, database, None, None, false, List.new()) }
 
-fn zero_PipeTargetRedshiftDataParameters() -> PipeTargetRedshiftDataParameters { PipeTargetRedshiftDataParameters(None, String.from(""), None, None, false, List.new()) }
+private fn zero_PipeTargetRedshiftDataParameters() -> PipeTargetRedshiftDataParameters { PipeTargetRedshiftDataParameters(None, String.from(""), None, None, false, List.new()) }
 
 /// A SageMakerPipelineParameter with its required members, the others unset.
-pub fn new_sage_maker_pipeline_parameter(name: String, value: String) -> SageMakerPipelineParameter { SageMakerPipelineParameter(name, value) }
+fn new_sage_maker_pipeline_parameter(name: String, value: String) -> SageMakerPipelineParameter { SageMakerPipelineParameter(name, value) }
 
-fn zero_SageMakerPipelineParameter() -> SageMakerPipelineParameter { SageMakerPipelineParameter(String.from(""), String.from("")) }
+private fn zero_SageMakerPipelineParameter() -> SageMakerPipelineParameter { SageMakerPipelineParameter(String.from(""), String.from("")) }
 
 /// A PipeTargetSageMakerPipelineParameters with its required members, the others unset.
-pub fn new_pipe_target_sage_maker_pipeline_parameters() -> PipeTargetSageMakerPipelineParameters { PipeTargetSageMakerPipelineParameters(None) }
+fn new_pipe_target_sage_maker_pipeline_parameters() -> PipeTargetSageMakerPipelineParameters { PipeTargetSageMakerPipelineParameters(None) }
 
-fn zero_PipeTargetSageMakerPipelineParameters() -> PipeTargetSageMakerPipelineParameters { PipeTargetSageMakerPipelineParameters(None) }
+private fn zero_PipeTargetSageMakerPipelineParameters() -> PipeTargetSageMakerPipelineParameters { PipeTargetSageMakerPipelineParameters(None) }
 
 /// A PipeTargetEventBridgeEventBusParameters with its required members, the others unset.
-pub fn new_pipe_target_event_bridge_event_bus_parameters() -> PipeTargetEventBridgeEventBusParameters { PipeTargetEventBridgeEventBusParameters(None, None, None, None, None) }
+fn new_pipe_target_event_bridge_event_bus_parameters() -> PipeTargetEventBridgeEventBusParameters { PipeTargetEventBridgeEventBusParameters(None, None, None, None, None) }
 
-fn zero_PipeTargetEventBridgeEventBusParameters() -> PipeTargetEventBridgeEventBusParameters { PipeTargetEventBridgeEventBusParameters(None, None, None, None, None) }
+private fn zero_PipeTargetEventBridgeEventBusParameters() -> PipeTargetEventBridgeEventBusParameters { PipeTargetEventBridgeEventBusParameters(None, None, None, None, None) }
 
 /// A PipeTargetCloudWatchLogsParameters with its required members, the others unset.
-pub fn new_pipe_target_cloud_watch_logs_parameters() -> PipeTargetCloudWatchLogsParameters { PipeTargetCloudWatchLogsParameters(None, None) }
+fn new_pipe_target_cloud_watch_logs_parameters() -> PipeTargetCloudWatchLogsParameters { PipeTargetCloudWatchLogsParameters(None, None) }
 
-fn zero_PipeTargetCloudWatchLogsParameters() -> PipeTargetCloudWatchLogsParameters { PipeTargetCloudWatchLogsParameters(None, None) }
+private fn zero_PipeTargetCloudWatchLogsParameters() -> PipeTargetCloudWatchLogsParameters { PipeTargetCloudWatchLogsParameters(None, None) }
 
 /// A DimensionMapping with its required members, the others unset.
-pub fn new_dimension_mapping(dimension_value: String, dimension_value_type: String, dimension_name: String) -> DimensionMapping { DimensionMapping(dimension_value, dimension_value_type, dimension_name) }
+fn new_dimension_mapping(dimension_value: String, dimension_value_type: String, dimension_name: String) -> DimensionMapping { DimensionMapping(dimension_value, dimension_value_type, dimension_name) }
 
-fn zero_DimensionMapping() -> DimensionMapping { DimensionMapping(String.from(""), String.from(""), String.from("")) }
+private fn zero_DimensionMapping() -> DimensionMapping { DimensionMapping(String.from(""), String.from(""), String.from("")) }
 
 /// A SingleMeasureMapping with its required members, the others unset.
-pub fn new_single_measure_mapping(measure_value: String, measure_value_type: String, measure_name: String) -> SingleMeasureMapping { SingleMeasureMapping(measure_value, measure_value_type, measure_name) }
+fn new_single_measure_mapping(measure_value: String, measure_value_type: String, measure_name: String) -> SingleMeasureMapping { SingleMeasureMapping(measure_value, measure_value_type, measure_name) }
 
-fn zero_SingleMeasureMapping() -> SingleMeasureMapping { SingleMeasureMapping(String.from(""), String.from(""), String.from("")) }
+private fn zero_SingleMeasureMapping() -> SingleMeasureMapping { SingleMeasureMapping(String.from(""), String.from(""), String.from("")) }
 
 /// A MultiMeasureAttributeMapping with its required members, the others unset.
-pub fn new_multi_measure_attribute_mapping(measure_value: String, measure_value_type: String, multi_measure_attribute_name: String) -> MultiMeasureAttributeMapping { MultiMeasureAttributeMapping(measure_value, measure_value_type, multi_measure_attribute_name) }
+fn new_multi_measure_attribute_mapping(measure_value: String, measure_value_type: String, multi_measure_attribute_name: String) -> MultiMeasureAttributeMapping { MultiMeasureAttributeMapping(measure_value, measure_value_type, multi_measure_attribute_name) }
 
-fn zero_MultiMeasureAttributeMapping() -> MultiMeasureAttributeMapping { MultiMeasureAttributeMapping(String.from(""), String.from(""), String.from("")) }
+private fn zero_MultiMeasureAttributeMapping() -> MultiMeasureAttributeMapping { MultiMeasureAttributeMapping(String.from(""), String.from(""), String.from("")) }
 
 /// A MultiMeasureMapping with its required members, the others unset.
-pub fn new_multi_measure_mapping(multi_measure_name: String) -> MultiMeasureMapping { MultiMeasureMapping(multi_measure_name, List.new()) }
+fn new_multi_measure_mapping(multi_measure_name: String) -> MultiMeasureMapping { MultiMeasureMapping(multi_measure_name, List.new()) }
 
-fn zero_MultiMeasureMapping() -> MultiMeasureMapping { MultiMeasureMapping(String.from(""), List.new()) }
+private fn zero_MultiMeasureMapping() -> MultiMeasureMapping { MultiMeasureMapping(String.from(""), List.new()) }
 
 /// A PipeTargetTimestreamParameters with its required members, the others unset.
-pub fn new_pipe_target_timestream_parameters(time_value: String, version_value: String) -> PipeTargetTimestreamParameters { PipeTargetTimestreamParameters(time_value, None, None, None, version_value, List.new(), None, None) }
+fn new_pipe_target_timestream_parameters(time_value: String, version_value: String) -> PipeTargetTimestreamParameters { PipeTargetTimestreamParameters(time_value, None, None, None, version_value, List.new(), None, None) }
 
-fn zero_PipeTargetTimestreamParameters() -> PipeTargetTimestreamParameters { PipeTargetTimestreamParameters(String.from(""), None, None, None, String.from(""), List.new(), None, None) }
+private fn zero_PipeTargetTimestreamParameters() -> PipeTargetTimestreamParameters { PipeTargetTimestreamParameters(String.from(""), None, None, None, String.from(""), List.new(), None, None) }
 
 /// A PipeTargetParameters with its required members, the others unset.
-pub fn new_pipe_target_parameters() -> PipeTargetParameters { PipeTargetParameters(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_pipe_target_parameters() -> PipeTargetParameters { PipeTargetParameters(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_PipeTargetParameters() -> PipeTargetParameters { PipeTargetParameters(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_PipeTargetParameters() -> PipeTargetParameters { PipeTargetParameters(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A S3LogDestinationParameters with its required members, the others unset.
-pub fn new_s3_log_destination_parameters(bucket_name: String, bucket_owner: String) -> S3LogDestinationParameters { S3LogDestinationParameters(bucket_name, bucket_owner, None, None) }
+fn new_s3_log_destination_parameters(bucket_name: String, bucket_owner: String) -> S3LogDestinationParameters { S3LogDestinationParameters(bucket_name, bucket_owner, None, None) }
 
-fn zero_S3LogDestinationParameters() -> S3LogDestinationParameters { S3LogDestinationParameters(String.from(""), String.from(""), None, None) }
+private fn zero_S3LogDestinationParameters() -> S3LogDestinationParameters { S3LogDestinationParameters(String.from(""), String.from(""), None, None) }
 
 /// A FirehoseLogDestinationParameters with its required members, the others unset.
-pub fn new_firehose_log_destination_parameters(delivery_stream_arn: String) -> FirehoseLogDestinationParameters { FirehoseLogDestinationParameters(delivery_stream_arn) }
+fn new_firehose_log_destination_parameters(delivery_stream_arn: String) -> FirehoseLogDestinationParameters { FirehoseLogDestinationParameters(delivery_stream_arn) }
 
-fn zero_FirehoseLogDestinationParameters() -> FirehoseLogDestinationParameters { FirehoseLogDestinationParameters(String.from("")) }
+private fn zero_FirehoseLogDestinationParameters() -> FirehoseLogDestinationParameters { FirehoseLogDestinationParameters(String.from("")) }
 
 /// A CloudwatchLogsLogDestinationParameters with its required members, the others unset.
-pub fn new_cloudwatch_logs_log_destination_parameters(log_group_arn: String) -> CloudwatchLogsLogDestinationParameters { CloudwatchLogsLogDestinationParameters(log_group_arn) }
+fn new_cloudwatch_logs_log_destination_parameters(log_group_arn: String) -> CloudwatchLogsLogDestinationParameters { CloudwatchLogsLogDestinationParameters(log_group_arn) }
 
-fn zero_CloudwatchLogsLogDestinationParameters() -> CloudwatchLogsLogDestinationParameters { CloudwatchLogsLogDestinationParameters(String.from("")) }
+private fn zero_CloudwatchLogsLogDestinationParameters() -> CloudwatchLogsLogDestinationParameters { CloudwatchLogsLogDestinationParameters(String.from("")) }
 
 /// A PipeLogConfigurationParameters with its required members, the others unset.
-pub fn new_pipe_log_configuration_parameters(level: String) -> PipeLogConfigurationParameters { PipeLogConfigurationParameters(None, None, None, level, None) }
+fn new_pipe_log_configuration_parameters(level: String) -> PipeLogConfigurationParameters { PipeLogConfigurationParameters(None, None, None, level, None) }
 
-fn zero_PipeLogConfigurationParameters() -> PipeLogConfigurationParameters { PipeLogConfigurationParameters(None, None, None, String.from(""), None) }
+private fn zero_PipeLogConfigurationParameters() -> PipeLogConfigurationParameters { PipeLogConfigurationParameters(None, None, None, String.from(""), None) }
 
 /// A CreatePipeRequest with its required members, the others unset.
-pub fn new_create_pipe_request(name: String, source: String, target: String, role_arn: String) -> CreatePipeRequest { CreatePipeRequest(name, None, None, source, None, None, None, target, None, role_arn, None, None, None) }
+fn new_create_pipe_request(name: String, source: String, target: String, role_arn: String) -> CreatePipeRequest { CreatePipeRequest(name, None, None, source, None, None, None, target, None, role_arn, None, None, None) }
 
-fn zero_CreatePipeRequest() -> CreatePipeRequest { CreatePipeRequest(String.from(""), None, None, String.from(""), None, None, None, String.from(""), None, String.from(""), None, None, None) }
+private fn zero_CreatePipeRequest() -> CreatePipeRequest { CreatePipeRequest(String.from(""), None, None, String.from(""), None, None, None, String.from(""), None, String.from(""), None, None, None) }
 
 /// A CreatePipeResponse with its required members, the others unset.
-pub fn new_create_pipe_response() -> CreatePipeResponse { CreatePipeResponse(None, None, None, None, None, None) }
+fn new_create_pipe_response() -> CreatePipeResponse { CreatePipeResponse(None, None, None, None, None, None) }
 
-fn zero_CreatePipeResponse() -> CreatePipeResponse { CreatePipeResponse(None, None, None, None, None, None) }
+private fn zero_CreatePipeResponse() -> CreatePipeResponse { CreatePipeResponse(None, None, None, None, None, None) }
 
 /// A DeletePipeRequest with its required members, the others unset.
-pub fn new_delete_pipe_request(name: String) -> DeletePipeRequest { DeletePipeRequest(name) }
+fn new_delete_pipe_request(name: String) -> DeletePipeRequest { DeletePipeRequest(name) }
 
-fn zero_DeletePipeRequest() -> DeletePipeRequest { DeletePipeRequest(String.from("")) }
+private fn zero_DeletePipeRequest() -> DeletePipeRequest { DeletePipeRequest(String.from("")) }
 
 /// A DeletePipeResponse with its required members, the others unset.
-pub fn new_delete_pipe_response() -> DeletePipeResponse { DeletePipeResponse(None, None, None, None, None, None) }
+fn new_delete_pipe_response() -> DeletePipeResponse { DeletePipeResponse(None, None, None, None, None, None) }
 
-fn zero_DeletePipeResponse() -> DeletePipeResponse { DeletePipeResponse(None, None, None, None, None, None) }
+private fn zero_DeletePipeResponse() -> DeletePipeResponse { DeletePipeResponse(None, None, None, None, None, None) }
 
 /// A DescribePipeRequest with its required members, the others unset.
-pub fn new_describe_pipe_request(name: String) -> DescribePipeRequest { DescribePipeRequest(name) }
+fn new_describe_pipe_request(name: String) -> DescribePipeRequest { DescribePipeRequest(name) }
 
-fn zero_DescribePipeRequest() -> DescribePipeRequest { DescribePipeRequest(String.from("")) }
+private fn zero_DescribePipeRequest() -> DescribePipeRequest { DescribePipeRequest(String.from("")) }
 
 /// A S3LogDestination with its required members, the others unset.
-pub fn new_s3_log_destination() -> S3LogDestination { S3LogDestination(None, None, None, None) }
+fn new_s3_log_destination() -> S3LogDestination { S3LogDestination(None, None, None, None) }
 
-fn zero_S3LogDestination() -> S3LogDestination { S3LogDestination(None, None, None, None) }
+private fn zero_S3LogDestination() -> S3LogDestination { S3LogDestination(None, None, None, None) }
 
 /// A FirehoseLogDestination with its required members, the others unset.
-pub fn new_firehose_log_destination() -> FirehoseLogDestination { FirehoseLogDestination(None) }
+fn new_firehose_log_destination() -> FirehoseLogDestination { FirehoseLogDestination(None) }
 
-fn zero_FirehoseLogDestination() -> FirehoseLogDestination { FirehoseLogDestination(None) }
+private fn zero_FirehoseLogDestination() -> FirehoseLogDestination { FirehoseLogDestination(None) }
 
 /// A CloudwatchLogsLogDestination with its required members, the others unset.
-pub fn new_cloudwatch_logs_log_destination() -> CloudwatchLogsLogDestination { CloudwatchLogsLogDestination(None) }
+fn new_cloudwatch_logs_log_destination() -> CloudwatchLogsLogDestination { CloudwatchLogsLogDestination(None) }
 
-fn zero_CloudwatchLogsLogDestination() -> CloudwatchLogsLogDestination { CloudwatchLogsLogDestination(None) }
+private fn zero_CloudwatchLogsLogDestination() -> CloudwatchLogsLogDestination { CloudwatchLogsLogDestination(None) }
 
 /// A PipeLogConfiguration with its required members, the others unset.
-pub fn new_pipe_log_configuration() -> PipeLogConfiguration { PipeLogConfiguration(None, None, None, None, None) }
+fn new_pipe_log_configuration() -> PipeLogConfiguration { PipeLogConfiguration(None, None, None, None, None) }
 
-fn zero_PipeLogConfiguration() -> PipeLogConfiguration { PipeLogConfiguration(None, None, None, None, None) }
+private fn zero_PipeLogConfiguration() -> PipeLogConfiguration { PipeLogConfiguration(None, None, None, None, None) }
 
 /// A DescribePipeResponse with its required members, the others unset.
-pub fn new_describe_pipe_response() -> DescribePipeResponse { DescribePipeResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_describe_pipe_response() -> DescribePipeResponse { DescribePipeResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribePipeResponse() -> DescribePipeResponse { DescribePipeResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribePipeResponse() -> DescribePipeResponse { DescribePipeResponse(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListPipesRequest with its required members, the others unset.
-pub fn new_list_pipes_request() -> ListPipesRequest { ListPipesRequest(None, None, None, None, None, None, None) }
+fn new_list_pipes_request() -> ListPipesRequest { ListPipesRequest(None, None, None, None, None, None, None) }
 
-fn zero_ListPipesRequest() -> ListPipesRequest { ListPipesRequest(None, None, None, None, None, None, None) }
+private fn zero_ListPipesRequest() -> ListPipesRequest { ListPipesRequest(None, None, None, None, None, None, None) }
 
 /// A Pipe with its required members, the others unset.
-pub fn new_pipe() -> Pipe { Pipe(None, None, None, None, None, None, None, None, None, None) }
+fn new_pipe() -> Pipe { Pipe(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Pipe() -> Pipe { Pipe(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Pipe() -> Pipe { Pipe(None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListPipesResponse with its required members, the others unset.
-pub fn new_list_pipes_response() -> ListPipesResponse { ListPipesResponse(None, None) }
+fn new_list_pipes_response() -> ListPipesResponse { ListPipesResponse(None, None) }
 
-fn zero_ListPipesResponse() -> ListPipesResponse { ListPipesResponse(None, None) }
+private fn zero_ListPipesResponse() -> ListPipesResponse { ListPipesResponse(None, None) }
 
 /// A ListTagsForResourceRequest with its required members, the others unset.
-pub fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
+fn new_list_tags_for_resource_request(resource_arn: String) -> ListTagsForResourceRequest { ListTagsForResourceRequest(resource_arn) }
 
-fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
+private fn zero_ListTagsForResourceRequest() -> ListTagsForResourceRequest { ListTagsForResourceRequest(String.from("")) }
 
 /// A ListTagsForResourceResponse with its required members, the others unset.
-pub fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+fn new_list_tags_for_resource_response() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
-fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
+private fn zero_ListTagsForResourceResponse() -> ListTagsForResourceResponse { ListTagsForResourceResponse(None) }
 
 /// A StartPipeRequest with its required members, the others unset.
-pub fn new_start_pipe_request(name: String) -> StartPipeRequest { StartPipeRequest(name) }
+fn new_start_pipe_request(name: String) -> StartPipeRequest { StartPipeRequest(name) }
 
-fn zero_StartPipeRequest() -> StartPipeRequest { StartPipeRequest(String.from("")) }
+private fn zero_StartPipeRequest() -> StartPipeRequest { StartPipeRequest(String.from("")) }
 
 /// A StartPipeResponse with its required members, the others unset.
-pub fn new_start_pipe_response() -> StartPipeResponse { StartPipeResponse(None, None, None, None, None, None) }
+fn new_start_pipe_response() -> StartPipeResponse { StartPipeResponse(None, None, None, None, None, None) }
 
-fn zero_StartPipeResponse() -> StartPipeResponse { StartPipeResponse(None, None, None, None, None, None) }
+private fn zero_StartPipeResponse() -> StartPipeResponse { StartPipeResponse(None, None, None, None, None, None) }
 
 /// A StopPipeRequest with its required members, the others unset.
-pub fn new_stop_pipe_request(name: String) -> StopPipeRequest { StopPipeRequest(name) }
+fn new_stop_pipe_request(name: String) -> StopPipeRequest { StopPipeRequest(name) }
 
-fn zero_StopPipeRequest() -> StopPipeRequest { StopPipeRequest(String.from("")) }
+private fn zero_StopPipeRequest() -> StopPipeRequest { StopPipeRequest(String.from("")) }
 
 /// A StopPipeResponse with its required members, the others unset.
-pub fn new_stop_pipe_response() -> StopPipeResponse { StopPipeResponse(None, None, None, None, None, None) }
+fn new_stop_pipe_response() -> StopPipeResponse { StopPipeResponse(None, None, None, None, None, None) }
 
-fn zero_StopPipeResponse() -> StopPipeResponse { StopPipeResponse(None, None, None, None, None, None) }
+private fn zero_StopPipeResponse() -> StopPipeResponse { StopPipeResponse(None, None, None, None, None, None) }
 
 /// A TagResourceRequest with its required members, the others unset.
-pub fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
+fn new_tag_resource_request(resource_arn: String) -> TagResourceRequest { TagResourceRequest(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceRequest() -> TagResourceRequest { TagResourceRequest(String.from(""), Map.deterministic()) }
 
 /// A TagResourceResponse with its required members, the others unset.
-pub fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
+fn new_tag_resource_response() -> TagResourceResponse { TagResourceResponse(false) }
 
-fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
+private fn zero_TagResourceResponse() -> TagResourceResponse { TagResourceResponse(false) }
 
 /// A UntagResourceRequest with its required members, the others unset.
-pub fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
+fn new_untag_resource_request(resource_arn: String) -> UntagResourceRequest { UntagResourceRequest(resource_arn, List.new()) }
 
-fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
+private fn zero_UntagResourceRequest() -> UntagResourceRequest { UntagResourceRequest(String.from(""), List.new()) }
 
 /// A UntagResourceResponse with its required members, the others unset.
-pub fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
+fn new_untag_resource_response() -> UntagResourceResponse { UntagResourceResponse(false) }
 
-fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
+private fn zero_UntagResourceResponse() -> UntagResourceResponse { UntagResourceResponse(false) }
 
 /// A UpdatePipeSourceKinesisStreamParameters with its required members, the others unset.
-pub fn new_update_pipe_source_kinesis_stream_parameters() -> UpdatePipeSourceKinesisStreamParameters { UpdatePipeSourceKinesisStreamParameters(None, None, None, None, None, None, None) }
+fn new_update_pipe_source_kinesis_stream_parameters() -> UpdatePipeSourceKinesisStreamParameters { UpdatePipeSourceKinesisStreamParameters(None, None, None, None, None, None, None) }
 
-fn zero_UpdatePipeSourceKinesisStreamParameters() -> UpdatePipeSourceKinesisStreamParameters { UpdatePipeSourceKinesisStreamParameters(None, None, None, None, None, None, None) }
+private fn zero_UpdatePipeSourceKinesisStreamParameters() -> UpdatePipeSourceKinesisStreamParameters { UpdatePipeSourceKinesisStreamParameters(None, None, None, None, None, None, None) }
 
 /// A UpdatePipeSourceDynamoDBStreamParameters with its required members, the others unset.
-pub fn new_update_pipe_source_dynamo_db_stream_parameters() -> UpdatePipeSourceDynamoDBStreamParameters { UpdatePipeSourceDynamoDBStreamParameters(None, None, None, None, None, None, None) }
+fn new_update_pipe_source_dynamo_db_stream_parameters() -> UpdatePipeSourceDynamoDBStreamParameters { UpdatePipeSourceDynamoDBStreamParameters(None, None, None, None, None, None, None) }
 
-fn zero_UpdatePipeSourceDynamoDBStreamParameters() -> UpdatePipeSourceDynamoDBStreamParameters { UpdatePipeSourceDynamoDBStreamParameters(None, None, None, None, None, None, None) }
+private fn zero_UpdatePipeSourceDynamoDBStreamParameters() -> UpdatePipeSourceDynamoDBStreamParameters { UpdatePipeSourceDynamoDBStreamParameters(None, None, None, None, None, None, None) }
 
 /// A UpdatePipeSourceSqsQueueParameters with its required members, the others unset.
-pub fn new_update_pipe_source_sqs_queue_parameters() -> UpdatePipeSourceSqsQueueParameters { UpdatePipeSourceSqsQueueParameters(None, None) }
+fn new_update_pipe_source_sqs_queue_parameters() -> UpdatePipeSourceSqsQueueParameters { UpdatePipeSourceSqsQueueParameters(None, None) }
 
-fn zero_UpdatePipeSourceSqsQueueParameters() -> UpdatePipeSourceSqsQueueParameters { UpdatePipeSourceSqsQueueParameters(None, None) }
+private fn zero_UpdatePipeSourceSqsQueueParameters() -> UpdatePipeSourceSqsQueueParameters { UpdatePipeSourceSqsQueueParameters(None, None) }
 
 /// A UpdatePipeSourceActiveMQBrokerParameters with its required members, the others unset.
-pub fn new_update_pipe_source_active_mq_broker_parameters(credentials: MQBrokerAccessCredentials) -> UpdatePipeSourceActiveMQBrokerParameters { UpdatePipeSourceActiveMQBrokerParameters(credentials, None, None) }
+fn new_update_pipe_source_active_mq_broker_parameters(credentials: MQBrokerAccessCredentials) -> UpdatePipeSourceActiveMQBrokerParameters { UpdatePipeSourceActiveMQBrokerParameters(credentials, None, None) }
 
-fn zero_UpdatePipeSourceActiveMQBrokerParameters() -> UpdatePipeSourceActiveMQBrokerParameters { UpdatePipeSourceActiveMQBrokerParameters(MQBrokerAccessCredentials_Unknown(String.from("")), None, None) }
+private fn zero_UpdatePipeSourceActiveMQBrokerParameters() -> UpdatePipeSourceActiveMQBrokerParameters { UpdatePipeSourceActiveMQBrokerParameters(MQBrokerAccessCredentials_Unknown(String.from("")), None, None) }
 
 /// A UpdatePipeSourceRabbitMQBrokerParameters with its required members, the others unset.
-pub fn new_update_pipe_source_rabbit_mq_broker_parameters(credentials: MQBrokerAccessCredentials) -> UpdatePipeSourceRabbitMQBrokerParameters { UpdatePipeSourceRabbitMQBrokerParameters(credentials, None, None) }
+fn new_update_pipe_source_rabbit_mq_broker_parameters(credentials: MQBrokerAccessCredentials) -> UpdatePipeSourceRabbitMQBrokerParameters { UpdatePipeSourceRabbitMQBrokerParameters(credentials, None, None) }
 
-fn zero_UpdatePipeSourceRabbitMQBrokerParameters() -> UpdatePipeSourceRabbitMQBrokerParameters { UpdatePipeSourceRabbitMQBrokerParameters(MQBrokerAccessCredentials_Unknown(String.from("")), None, None) }
+private fn zero_UpdatePipeSourceRabbitMQBrokerParameters() -> UpdatePipeSourceRabbitMQBrokerParameters { UpdatePipeSourceRabbitMQBrokerParameters(MQBrokerAccessCredentials_Unknown(String.from("")), None, None) }
 
 /// A UpdatePipeSourceManagedStreamingKafkaParameters with its required members, the others unset.
-pub fn new_update_pipe_source_managed_streaming_kafka_parameters() -> UpdatePipeSourceManagedStreamingKafkaParameters { UpdatePipeSourceManagedStreamingKafkaParameters(None, None, None) }
+fn new_update_pipe_source_managed_streaming_kafka_parameters() -> UpdatePipeSourceManagedStreamingKafkaParameters { UpdatePipeSourceManagedStreamingKafkaParameters(None, None, None) }
 
-fn zero_UpdatePipeSourceManagedStreamingKafkaParameters() -> UpdatePipeSourceManagedStreamingKafkaParameters { UpdatePipeSourceManagedStreamingKafkaParameters(None, None, None) }
+private fn zero_UpdatePipeSourceManagedStreamingKafkaParameters() -> UpdatePipeSourceManagedStreamingKafkaParameters { UpdatePipeSourceManagedStreamingKafkaParameters(None, None, None) }
 
 /// A UpdatePipeSourceSelfManagedKafkaParameters with its required members, the others unset.
-pub fn new_update_pipe_source_self_managed_kafka_parameters() -> UpdatePipeSourceSelfManagedKafkaParameters { UpdatePipeSourceSelfManagedKafkaParameters(None, None, None, None, None) }
+fn new_update_pipe_source_self_managed_kafka_parameters() -> UpdatePipeSourceSelfManagedKafkaParameters { UpdatePipeSourceSelfManagedKafkaParameters(None, None, None, None, None) }
 
-fn zero_UpdatePipeSourceSelfManagedKafkaParameters() -> UpdatePipeSourceSelfManagedKafkaParameters { UpdatePipeSourceSelfManagedKafkaParameters(None, None, None, None, None) }
+private fn zero_UpdatePipeSourceSelfManagedKafkaParameters() -> UpdatePipeSourceSelfManagedKafkaParameters { UpdatePipeSourceSelfManagedKafkaParameters(None, None, None, None, None) }
 
 /// A UpdatePipeSourceParameters with its required members, the others unset.
-pub fn new_update_pipe_source_parameters() -> UpdatePipeSourceParameters { UpdatePipeSourceParameters(None, None, None, None, None, None, None, None) }
+fn new_update_pipe_source_parameters() -> UpdatePipeSourceParameters { UpdatePipeSourceParameters(None, None, None, None, None, None, None, None) }
 
-fn zero_UpdatePipeSourceParameters() -> UpdatePipeSourceParameters { UpdatePipeSourceParameters(None, None, None, None, None, None, None, None) }
+private fn zero_UpdatePipeSourceParameters() -> UpdatePipeSourceParameters { UpdatePipeSourceParameters(None, None, None, None, None, None, None, None) }
 
 /// A UpdatePipeRequest with its required members, the others unset.
-pub fn new_update_pipe_request(name: String, role_arn: String) -> UpdatePipeRequest { UpdatePipeRequest(name, None, None, None, None, None, None, None, role_arn, None, None) }
+fn new_update_pipe_request(name: String, role_arn: String) -> UpdatePipeRequest { UpdatePipeRequest(name, None, None, None, None, None, None, None, role_arn, None, None) }
 
-fn zero_UpdatePipeRequest() -> UpdatePipeRequest { UpdatePipeRequest(String.from(""), None, None, None, None, None, None, None, String.from(""), None, None) }
+private fn zero_UpdatePipeRequest() -> UpdatePipeRequest { UpdatePipeRequest(String.from(""), None, None, None, None, None, None, None, String.from(""), None, None) }
 
 /// A UpdatePipeResponse with its required members, the others unset.
-pub fn new_update_pipe_response() -> UpdatePipeResponse { UpdatePipeResponse(None, None, None, None, None, None) }
+fn new_update_pipe_response() -> UpdatePipeResponse { UpdatePipeResponse(None, None, None, None, None, None) }
 
-fn zero_UpdatePipeResponse() -> UpdatePipeResponse { UpdatePipeResponse(None, None, None, None, None, None) }
+private fn zero_UpdatePipeResponse() -> UpdatePipeResponse { UpdatePipeResponse(None, None, None, None, None, None) }
 
-fn js_Filter(inout w: json.Writer, v: Filter) {
+private fn js_Filter(inout w: json.Writer, v: Filter) {
     w.begin_object()
     match v.pattern {
         Some(x) => {
@@ -728,13 +728,13 @@ fn js_Filter(inout w: json.Writer, v: Filter) {
     w.end_object()
 }
 
-fn jd_Filter(d: json.Doc, id: u32) -> Filter {
+private fn jd_Filter(d: json.Doc, id: u32) -> Filter {
     Filter(
         match codec.member(d, id, "Pattern") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CFilterList(inout w: json.Writer, v: List[Filter]) {
+private fn js_CFilterList(inout w: json.Writer, v: List[Filter]) {
     w.begin_array()
     for x in v {
         js_Filter(inout w, x)
@@ -742,7 +742,7 @@ fn js_CFilterList(inout w: json.Writer, v: List[Filter]) {
     w.end_array()
 }
 
-fn jd_CFilterList(d: json.Doc, id: u32) -> List[Filter] {
+private fn jd_CFilterList(d: json.Doc, id: u32) -> List[Filter] {
     let mut out: List[Filter] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -751,7 +751,7 @@ fn jd_CFilterList(d: json.Doc, id: u32) -> List[Filter] {
     out
 }
 
-fn js_FilterCriteria(inout w: json.Writer, v: FilterCriteria) {
+private fn js_FilterCriteria(inout w: json.Writer, v: FilterCriteria) {
     w.begin_object()
     match v.filters {
         Some(x) => {
@@ -763,13 +763,13 @@ fn js_FilterCriteria(inout w: json.Writer, v: FilterCriteria) {
     w.end_object()
 }
 
-fn jd_FilterCriteria(d: json.Doc, id: u32) -> FilterCriteria {
+private fn jd_FilterCriteria(d: json.Doc, id: u32) -> FilterCriteria {
     FilterCriteria(
         match codec.member(d, id, "Filters") { Some(n) => Some(jd_CFilterList(d, n)), None => None }
     )
 }
 
-fn js_DeadLetterConfig(inout w: json.Writer, v: DeadLetterConfig) {
+private fn js_DeadLetterConfig(inout w: json.Writer, v: DeadLetterConfig) {
     w.begin_object()
     match v.arn {
         Some(x) => {
@@ -781,13 +781,13 @@ fn js_DeadLetterConfig(inout w: json.Writer, v: DeadLetterConfig) {
     w.end_object()
 }
 
-fn jd_DeadLetterConfig(d: json.Doc, id: u32) -> DeadLetterConfig {
+private fn jd_DeadLetterConfig(d: json.Doc, id: u32) -> DeadLetterConfig {
     DeadLetterConfig(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PipeSourceKinesisStreamParameters(inout w: json.Writer, v: PipeSourceKinesisStreamParameters) {
+private fn js_PipeSourceKinesisStreamParameters(inout w: json.Writer, v: PipeSourceKinesisStreamParameters) {
     w.begin_object()
     match v.batch_size {
         Some(x) => {
@@ -850,7 +850,7 @@ fn js_PipeSourceKinesisStreamParameters(inout w: json.Writer, v: PipeSourceKines
     w.end_object()
 }
 
-fn jd_PipeSourceKinesisStreamParameters(d: json.Doc, id: u32) -> PipeSourceKinesisStreamParameters {
+private fn jd_PipeSourceKinesisStreamParameters(d: json.Doc, id: u32) -> PipeSourceKinesisStreamParameters {
     PipeSourceKinesisStreamParameters(
         match codec.member(d, id, "BatchSize") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "DeadLetterConfig") { Some(n) => Some(jd_DeadLetterConfig(d, n)), None => None },
@@ -864,7 +864,7 @@ fn jd_PipeSourceKinesisStreamParameters(d: json.Doc, id: u32) -> PipeSourceKines
     )
 }
 
-fn js_PipeSourceDynamoDBStreamParameters(inout w: json.Writer, v: PipeSourceDynamoDBStreamParameters) {
+private fn js_PipeSourceDynamoDBStreamParameters(inout w: json.Writer, v: PipeSourceDynamoDBStreamParameters) {
     w.begin_object()
     match v.batch_size {
         Some(x) => {
@@ -920,7 +920,7 @@ fn js_PipeSourceDynamoDBStreamParameters(inout w: json.Writer, v: PipeSourceDyna
     w.end_object()
 }
 
-fn jd_PipeSourceDynamoDBStreamParameters(d: json.Doc, id: u32) -> PipeSourceDynamoDBStreamParameters {
+private fn jd_PipeSourceDynamoDBStreamParameters(d: json.Doc, id: u32) -> PipeSourceDynamoDBStreamParameters {
     PipeSourceDynamoDBStreamParameters(
         match codec.member(d, id, "BatchSize") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "DeadLetterConfig") { Some(n) => Some(jd_DeadLetterConfig(d, n)), None => None },
@@ -933,7 +933,7 @@ fn jd_PipeSourceDynamoDBStreamParameters(d: json.Doc, id: u32) -> PipeSourceDyna
     )
 }
 
-fn js_PipeSourceSqsQueueParameters(inout w: json.Writer, v: PipeSourceSqsQueueParameters) {
+private fn js_PipeSourceSqsQueueParameters(inout w: json.Writer, v: PipeSourceSqsQueueParameters) {
     w.begin_object()
     match v.batch_size {
         Some(x) => {
@@ -952,14 +952,14 @@ fn js_PipeSourceSqsQueueParameters(inout w: json.Writer, v: PipeSourceSqsQueuePa
     w.end_object()
 }
 
-fn jd_PipeSourceSqsQueueParameters(d: json.Doc, id: u32) -> PipeSourceSqsQueueParameters {
+private fn jd_PipeSourceSqsQueueParameters(d: json.Doc, id: u32) -> PipeSourceSqsQueueParameters {
     PipeSourceSqsQueueParameters(
         match codec.member(d, id, "BatchSize") { Some(n) => Some(codec.j_i32(d, n)), None => None },
         match codec.member(d, id, "MaximumBatchingWindowInSeconds") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_MQBrokerAccessCredentials(inout w: json.Writer, v: MQBrokerAccessCredentials) {
+private fn js_MQBrokerAccessCredentials(inout w: json.Writer, v: MQBrokerAccessCredentials) {
     w.begin_object()
     match v {
         MQBrokerAccessCredentials_BasicAuth(x) => {
@@ -971,7 +971,7 @@ fn js_MQBrokerAccessCredentials(inout w: json.Writer, v: MQBrokerAccessCredentia
     w.end_object()
 }
 
-fn jd_MQBrokerAccessCredentials(d: json.Doc, id: u32) -> MQBrokerAccessCredentials {
+private fn jd_MQBrokerAccessCredentials(d: json.Doc, id: u32) -> MQBrokerAccessCredentials {
     match codec.member(d, id, "BasicAuth") {
         Some(n) => return MQBrokerAccessCredentials_BasicAuth(codec.j_string(d, n))
         None => {}
@@ -985,7 +985,7 @@ fn jd_MQBrokerAccessCredentials(d: json.Doc, id: u32) -> MQBrokerAccessCredentia
     MQBrokerAccessCredentials_Unknown(String.from(""))
 }
 
-fn js_PipeSourceActiveMQBrokerParameters(inout w: json.Writer, v: PipeSourceActiveMQBrokerParameters) {
+private fn js_PipeSourceActiveMQBrokerParameters(inout w: json.Writer, v: PipeSourceActiveMQBrokerParameters) {
     w.begin_object()
     w.key(sys.lit("Credentials"))
     js_MQBrokerAccessCredentials(inout w, v.credentials)
@@ -1008,7 +1008,7 @@ fn js_PipeSourceActiveMQBrokerParameters(inout w: json.Writer, v: PipeSourceActi
     w.end_object()
 }
 
-fn jd_PipeSourceActiveMQBrokerParameters(d: json.Doc, id: u32) -> PipeSourceActiveMQBrokerParameters {
+private fn jd_PipeSourceActiveMQBrokerParameters(d: json.Doc, id: u32) -> PipeSourceActiveMQBrokerParameters {
     PipeSourceActiveMQBrokerParameters(
         match codec.member(d, id, "Credentials") { Some(n) => jd_MQBrokerAccessCredentials(d, n), None => MQBrokerAccessCredentials_Unknown(String.from("")) },
         match codec.member(d, id, "QueueName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1017,7 +1017,7 @@ fn jd_PipeSourceActiveMQBrokerParameters(d: json.Doc, id: u32) -> PipeSourceActi
     )
 }
 
-fn js_PipeSourceRabbitMQBrokerParameters(inout w: json.Writer, v: PipeSourceRabbitMQBrokerParameters) {
+private fn js_PipeSourceRabbitMQBrokerParameters(inout w: json.Writer, v: PipeSourceRabbitMQBrokerParameters) {
     w.begin_object()
     w.key(sys.lit("Credentials"))
     js_MQBrokerAccessCredentials(inout w, v.credentials)
@@ -1047,7 +1047,7 @@ fn js_PipeSourceRabbitMQBrokerParameters(inout w: json.Writer, v: PipeSourceRabb
     w.end_object()
 }
 
-fn jd_PipeSourceRabbitMQBrokerParameters(d: json.Doc, id: u32) -> PipeSourceRabbitMQBrokerParameters {
+private fn jd_PipeSourceRabbitMQBrokerParameters(d: json.Doc, id: u32) -> PipeSourceRabbitMQBrokerParameters {
     PipeSourceRabbitMQBrokerParameters(
         match codec.member(d, id, "Credentials") { Some(n) => jd_MQBrokerAccessCredentials(d, n), None => MQBrokerAccessCredentials_Unknown(String.from("")) },
         match codec.member(d, id, "QueueName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1057,7 +1057,7 @@ fn jd_PipeSourceRabbitMQBrokerParameters(d: json.Doc, id: u32) -> PipeSourceRabb
     )
 }
 
-fn js_MSKAccessCredentials(inout w: json.Writer, v: MSKAccessCredentials) {
+private fn js_MSKAccessCredentials(inout w: json.Writer, v: MSKAccessCredentials) {
     w.begin_object()
     match v {
         MSKAccessCredentials_SaslScram512Auth(x) => {
@@ -1073,7 +1073,7 @@ fn js_MSKAccessCredentials(inout w: json.Writer, v: MSKAccessCredentials) {
     w.end_object()
 }
 
-fn jd_MSKAccessCredentials(d: json.Doc, id: u32) -> MSKAccessCredentials {
+private fn jd_MSKAccessCredentials(d: json.Doc, id: u32) -> MSKAccessCredentials {
     match codec.member(d, id, "SaslScram512Auth") {
         Some(n) => return MSKAccessCredentials_SaslScram512Auth(codec.j_string(d, n))
         None => {}
@@ -1091,7 +1091,7 @@ fn jd_MSKAccessCredentials(d: json.Doc, id: u32) -> MSKAccessCredentials {
     MSKAccessCredentials_Unknown(String.from(""))
 }
 
-fn js_PipeSourceManagedStreamingKafkaParameters(inout w: json.Writer, v: PipeSourceManagedStreamingKafkaParameters) {
+private fn js_PipeSourceManagedStreamingKafkaParameters(inout w: json.Writer, v: PipeSourceManagedStreamingKafkaParameters) {
     w.begin_object()
     w.key(sys.lit("TopicName"))
     w.string(v.topic_name.bytes())
@@ -1133,7 +1133,7 @@ fn js_PipeSourceManagedStreamingKafkaParameters(inout w: json.Writer, v: PipeSou
     w.end_object()
 }
 
-fn jd_PipeSourceManagedStreamingKafkaParameters(d: json.Doc, id: u32) -> PipeSourceManagedStreamingKafkaParameters {
+private fn jd_PipeSourceManagedStreamingKafkaParameters(d: json.Doc, id: u32) -> PipeSourceManagedStreamingKafkaParameters {
     PipeSourceManagedStreamingKafkaParameters(
         match codec.member(d, id, "TopicName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "StartingPosition") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1144,7 +1144,7 @@ fn jd_PipeSourceManagedStreamingKafkaParameters(d: json.Doc, id: u32) -> PipeSou
     )
 }
 
-fn js_CKafkaBootstrapServers(inout w: json.Writer, v: List[String]) {
+private fn js_CKafkaBootstrapServers(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1152,7 +1152,7 @@ fn js_CKafkaBootstrapServers(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CKafkaBootstrapServers(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CKafkaBootstrapServers(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1161,7 +1161,7 @@ fn jd_CKafkaBootstrapServers(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_SelfManagedKafkaAccessConfigurationCredentials(inout w: json.Writer, v: SelfManagedKafkaAccessConfigurationCredentials) {
+private fn js_SelfManagedKafkaAccessConfigurationCredentials(inout w: json.Writer, v: SelfManagedKafkaAccessConfigurationCredentials) {
     w.begin_object()
     match v {
         SelfManagedKafkaAccessConfigurationCredentials_BasicAuth(x) => {
@@ -1185,7 +1185,7 @@ fn js_SelfManagedKafkaAccessConfigurationCredentials(inout w: json.Writer, v: Se
     w.end_object()
 }
 
-fn jd_SelfManagedKafkaAccessConfigurationCredentials(d: json.Doc, id: u32) -> SelfManagedKafkaAccessConfigurationCredentials {
+private fn jd_SelfManagedKafkaAccessConfigurationCredentials(d: json.Doc, id: u32) -> SelfManagedKafkaAccessConfigurationCredentials {
     match codec.member(d, id, "BasicAuth") {
         Some(n) => return SelfManagedKafkaAccessConfigurationCredentials_BasicAuth(codec.j_string(d, n))
         None => {}
@@ -1211,7 +1211,7 @@ fn jd_SelfManagedKafkaAccessConfigurationCredentials(d: json.Doc, id: u32) -> Se
     SelfManagedKafkaAccessConfigurationCredentials_Unknown(String.from(""))
 }
 
-fn js_CSubnetIds(inout w: json.Writer, v: List[String]) {
+private fn js_CSubnetIds(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1219,7 +1219,7 @@ fn js_CSubnetIds(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSubnetIds(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSubnetIds(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1228,7 +1228,7 @@ fn jd_CSubnetIds(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CSecurityGroupIds(inout w: json.Writer, v: List[String]) {
+private fn js_CSecurityGroupIds(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1236,7 +1236,7 @@ fn js_CSecurityGroupIds(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSecurityGroupIds(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSecurityGroupIds(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1245,7 +1245,7 @@ fn jd_CSecurityGroupIds(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_SelfManagedKafkaAccessConfigurationVpc(inout w: json.Writer, v: SelfManagedKafkaAccessConfigurationVpc) {
+private fn js_SelfManagedKafkaAccessConfigurationVpc(inout w: json.Writer, v: SelfManagedKafkaAccessConfigurationVpc) {
     w.begin_object()
     match v.subnets {
         Some(x) => {
@@ -1264,14 +1264,14 @@ fn js_SelfManagedKafkaAccessConfigurationVpc(inout w: json.Writer, v: SelfManage
     w.end_object()
 }
 
-fn jd_SelfManagedKafkaAccessConfigurationVpc(d: json.Doc, id: u32) -> SelfManagedKafkaAccessConfigurationVpc {
+private fn jd_SelfManagedKafkaAccessConfigurationVpc(d: json.Doc, id: u32) -> SelfManagedKafkaAccessConfigurationVpc {
     SelfManagedKafkaAccessConfigurationVpc(
         match codec.member(d, id, "Subnets") { Some(n) => Some(jd_CSubnetIds(d, n)), None => None },
         match codec.member(d, id, "SecurityGroup") { Some(n) => Some(jd_CSecurityGroupIds(d, n)), None => None }
     )
 }
 
-fn js_PipeSourceSelfManagedKafkaParameters(inout w: json.Writer, v: PipeSourceSelfManagedKafkaParameters) {
+private fn js_PipeSourceSelfManagedKafkaParameters(inout w: json.Writer, v: PipeSourceSelfManagedKafkaParameters) {
     w.begin_object()
     w.key(sys.lit("TopicName"))
     w.string(v.topic_name.bytes())
@@ -1334,7 +1334,7 @@ fn js_PipeSourceSelfManagedKafkaParameters(inout w: json.Writer, v: PipeSourceSe
     w.end_object()
 }
 
-fn jd_PipeSourceSelfManagedKafkaParameters(d: json.Doc, id: u32) -> PipeSourceSelfManagedKafkaParameters {
+private fn jd_PipeSourceSelfManagedKafkaParameters(d: json.Doc, id: u32) -> PipeSourceSelfManagedKafkaParameters {
     PipeSourceSelfManagedKafkaParameters(
         match codec.member(d, id, "TopicName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "StartingPosition") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1348,7 +1348,7 @@ fn jd_PipeSourceSelfManagedKafkaParameters(d: json.Doc, id: u32) -> PipeSourceSe
     )
 }
 
-fn js_PipeSourceParameters(inout w: json.Writer, v: PipeSourceParameters) {
+private fn js_PipeSourceParameters(inout w: json.Writer, v: PipeSourceParameters) {
     w.begin_object()
     match v.filter_criteria {
         Some(x) => {
@@ -1409,7 +1409,7 @@ fn js_PipeSourceParameters(inout w: json.Writer, v: PipeSourceParameters) {
     w.end_object()
 }
 
-fn jd_PipeSourceParameters(d: json.Doc, id: u32) -> PipeSourceParameters {
+private fn jd_PipeSourceParameters(d: json.Doc, id: u32) -> PipeSourceParameters {
     PipeSourceParameters(
         match codec.member(d, id, "FilterCriteria") { Some(n) => Some(jd_FilterCriteria(d, n)), None => None },
         match codec.member(d, id, "KinesisStreamParameters") { Some(n) => Some(jd_PipeSourceKinesisStreamParameters(d, n)), None => None },
@@ -1422,7 +1422,7 @@ fn jd_PipeSourceParameters(d: json.Doc, id: u32) -> PipeSourceParameters {
     )
 }
 
-fn js_CPathParameterList(inout w: json.Writer, v: List[String]) {
+private fn js_CPathParameterList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1430,7 +1430,7 @@ fn js_CPathParameterList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CPathParameterList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPathParameterList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1439,7 +1439,7 @@ fn jd_CPathParameterList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CHeaderParametersMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CHeaderParametersMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1448,7 +1448,7 @@ fn js_CHeaderParametersMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CHeaderParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CHeaderParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1460,7 +1460,7 @@ fn jd_CHeaderParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CQueryStringParametersMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CQueryStringParametersMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -1469,7 +1469,7 @@ fn js_CQueryStringParametersMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CQueryStringParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CQueryStringParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1481,7 +1481,7 @@ fn jd_CQueryStringParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_PipeEnrichmentHttpParameters(inout w: json.Writer, v: PipeEnrichmentHttpParameters) {
+private fn js_PipeEnrichmentHttpParameters(inout w: json.Writer, v: PipeEnrichmentHttpParameters) {
     w.begin_object()
     match v.path_parameter_values {
         Some(x) => {
@@ -1507,7 +1507,7 @@ fn js_PipeEnrichmentHttpParameters(inout w: json.Writer, v: PipeEnrichmentHttpPa
     w.end_object()
 }
 
-fn jd_PipeEnrichmentHttpParameters(d: json.Doc, id: u32) -> PipeEnrichmentHttpParameters {
+private fn jd_PipeEnrichmentHttpParameters(d: json.Doc, id: u32) -> PipeEnrichmentHttpParameters {
     PipeEnrichmentHttpParameters(
         match codec.member(d, id, "PathParameterValues") { Some(n) => Some(jd_CPathParameterList(d, n)), None => None },
         match codec.member(d, id, "HeaderParameters") { Some(n) => Some(jd_CHeaderParametersMap(d, n)), None => None },
@@ -1515,7 +1515,7 @@ fn jd_PipeEnrichmentHttpParameters(d: json.Doc, id: u32) -> PipeEnrichmentHttpPa
     )
 }
 
-fn js_PipeEnrichmentParameters(inout w: json.Writer, v: PipeEnrichmentParameters) {
+private fn js_PipeEnrichmentParameters(inout w: json.Writer, v: PipeEnrichmentParameters) {
     w.begin_object()
     match v.input_template {
         Some(x) => {
@@ -1534,14 +1534,14 @@ fn js_PipeEnrichmentParameters(inout w: json.Writer, v: PipeEnrichmentParameters
     w.end_object()
 }
 
-fn jd_PipeEnrichmentParameters(d: json.Doc, id: u32) -> PipeEnrichmentParameters {
+private fn jd_PipeEnrichmentParameters(d: json.Doc, id: u32) -> PipeEnrichmentParameters {
     PipeEnrichmentParameters(
         match codec.member(d, id, "InputTemplate") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "HttpParameters") { Some(n) => Some(jd_PipeEnrichmentHttpParameters(d, n)), None => None }
     )
 }
 
-fn js_PipeTargetLambdaFunctionParameters(inout w: json.Writer, v: PipeTargetLambdaFunctionParameters) {
+private fn js_PipeTargetLambdaFunctionParameters(inout w: json.Writer, v: PipeTargetLambdaFunctionParameters) {
     w.begin_object()
     match v.invocation_type {
         Some(x) => {
@@ -1553,13 +1553,13 @@ fn js_PipeTargetLambdaFunctionParameters(inout w: json.Writer, v: PipeTargetLamb
     w.end_object()
 }
 
-fn jd_PipeTargetLambdaFunctionParameters(d: json.Doc, id: u32) -> PipeTargetLambdaFunctionParameters {
+private fn jd_PipeTargetLambdaFunctionParameters(d: json.Doc, id: u32) -> PipeTargetLambdaFunctionParameters {
     PipeTargetLambdaFunctionParameters(
         match codec.member(d, id, "InvocationType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PipeTargetStateMachineParameters(inout w: json.Writer, v: PipeTargetStateMachineParameters) {
+private fn js_PipeTargetStateMachineParameters(inout w: json.Writer, v: PipeTargetStateMachineParameters) {
     w.begin_object()
     match v.invocation_type {
         Some(x) => {
@@ -1571,26 +1571,26 @@ fn js_PipeTargetStateMachineParameters(inout w: json.Writer, v: PipeTargetStateM
     w.end_object()
 }
 
-fn jd_PipeTargetStateMachineParameters(d: json.Doc, id: u32) -> PipeTargetStateMachineParameters {
+private fn jd_PipeTargetStateMachineParameters(d: json.Doc, id: u32) -> PipeTargetStateMachineParameters {
     PipeTargetStateMachineParameters(
         match codec.member(d, id, "InvocationType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PipeTargetKinesisStreamParameters(inout w: json.Writer, v: PipeTargetKinesisStreamParameters) {
+private fn js_PipeTargetKinesisStreamParameters(inout w: json.Writer, v: PipeTargetKinesisStreamParameters) {
     w.begin_object()
     w.key(sys.lit("PartitionKey"))
     w.string(v.partition_key.bytes())
     w.end_object()
 }
 
-fn jd_PipeTargetKinesisStreamParameters(d: json.Doc, id: u32) -> PipeTargetKinesisStreamParameters {
+private fn jd_PipeTargetKinesisStreamParameters(d: json.Doc, id: u32) -> PipeTargetKinesisStreamParameters {
     PipeTargetKinesisStreamParameters(
         match codec.member(d, id, "PartitionKey") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CSubnets(inout w: json.Writer, v: List[String]) {
+private fn js_CSubnets(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1598,7 +1598,7 @@ fn js_CSubnets(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSubnets(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSubnets(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1607,7 +1607,7 @@ fn jd_CSubnets(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
+private fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1615,7 +1615,7 @@ fn js_CSecurityGroups(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1624,7 +1624,7 @@ fn jd_CSecurityGroups(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_AwsVpcConfiguration(inout w: json.Writer, v: AwsVpcConfiguration) {
+private fn js_AwsVpcConfiguration(inout w: json.Writer, v: AwsVpcConfiguration) {
     w.begin_object()
     w.key(sys.lit("Subnets"))
     js_CSubnets(inout w, v.subnets)
@@ -1645,7 +1645,7 @@ fn js_AwsVpcConfiguration(inout w: json.Writer, v: AwsVpcConfiguration) {
     w.end_object()
 }
 
-fn jd_AwsVpcConfiguration(d: json.Doc, id: u32) -> AwsVpcConfiguration {
+private fn jd_AwsVpcConfiguration(d: json.Doc, id: u32) -> AwsVpcConfiguration {
     AwsVpcConfiguration(
         match codec.member(d, id, "Subnets") { Some(n) => jd_CSubnets(d, n), None => List.new() },
         match codec.member(d, id, "SecurityGroups") { Some(n) => Some(jd_CSecurityGroups(d, n)), None => None },
@@ -1653,7 +1653,7 @@ fn jd_AwsVpcConfiguration(d: json.Doc, id: u32) -> AwsVpcConfiguration {
     )
 }
 
-fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
+private fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
     w.begin_object()
     match v.awsvpc_configuration {
         Some(x) => {
@@ -1665,13 +1665,13 @@ fn js_NetworkConfiguration(inout w: json.Writer, v: NetworkConfiguration) {
     w.end_object()
 }
 
-fn jd_NetworkConfiguration(d: json.Doc, id: u32) -> NetworkConfiguration {
+private fn jd_NetworkConfiguration(d: json.Doc, id: u32) -> NetworkConfiguration {
     NetworkConfiguration(
         match codec.member(d, id, "awsvpcConfiguration") { Some(n) => Some(jd_AwsVpcConfiguration(d, n)), None => None }
     )
 }
 
-fn js_CapacityProviderStrategyItem(inout w: json.Writer, v: CapacityProviderStrategyItem) {
+private fn js_CapacityProviderStrategyItem(inout w: json.Writer, v: CapacityProviderStrategyItem) {
     w.begin_object()
     w.key(sys.lit("capacityProvider"))
     w.string(v.capacity_provider.bytes())
@@ -1682,7 +1682,7 @@ fn js_CapacityProviderStrategyItem(inout w: json.Writer, v: CapacityProviderStra
     w.end_object()
 }
 
-fn jd_CapacityProviderStrategyItem(d: json.Doc, id: u32) -> CapacityProviderStrategyItem {
+private fn jd_CapacityProviderStrategyItem(d: json.Doc, id: u32) -> CapacityProviderStrategyItem {
     CapacityProviderStrategyItem(
         match codec.member(d, id, "capacityProvider") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "weight") { Some(n) => codec.j_i32(d, n), None => 0 },
@@ -1690,7 +1690,7 @@ fn jd_CapacityProviderStrategyItem(d: json.Doc, id: u32) -> CapacityProviderStra
     )
 }
 
-fn js_CCapacityProviderStrategy(inout w: json.Writer, v: List[CapacityProviderStrategyItem]) {
+private fn js_CCapacityProviderStrategy(inout w: json.Writer, v: List[CapacityProviderStrategyItem]) {
     w.begin_array()
     for x in v {
         js_CapacityProviderStrategyItem(inout w, x)
@@ -1698,7 +1698,7 @@ fn js_CCapacityProviderStrategy(inout w: json.Writer, v: List[CapacityProviderSt
     w.end_array()
 }
 
-fn jd_CCapacityProviderStrategy(d: json.Doc, id: u32) -> List[CapacityProviderStrategyItem] {
+private fn jd_CCapacityProviderStrategy(d: json.Doc, id: u32) -> List[CapacityProviderStrategyItem] {
     let mut out: List[CapacityProviderStrategyItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1707,7 +1707,7 @@ fn jd_CCapacityProviderStrategy(d: json.Doc, id: u32) -> List[CapacityProviderSt
     out
 }
 
-fn js_PlacementConstraint(inout w: json.Writer, v: PlacementConstraint) {
+private fn js_PlacementConstraint(inout w: json.Writer, v: PlacementConstraint) {
     w.begin_object()
     match v.type_ {
         Some(x) => {
@@ -1726,14 +1726,14 @@ fn js_PlacementConstraint(inout w: json.Writer, v: PlacementConstraint) {
     w.end_object()
 }
 
-fn jd_PlacementConstraint(d: json.Doc, id: u32) -> PlacementConstraint {
+private fn jd_PlacementConstraint(d: json.Doc, id: u32) -> PlacementConstraint {
     PlacementConstraint(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "expression") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CPlacementConstraints(inout w: json.Writer, v: List[PlacementConstraint]) {
+private fn js_CPlacementConstraints(inout w: json.Writer, v: List[PlacementConstraint]) {
     w.begin_array()
     for x in v {
         js_PlacementConstraint(inout w, x)
@@ -1741,7 +1741,7 @@ fn js_CPlacementConstraints(inout w: json.Writer, v: List[PlacementConstraint]) 
     w.end_array()
 }
 
-fn jd_CPlacementConstraints(d: json.Doc, id: u32) -> List[PlacementConstraint] {
+private fn jd_CPlacementConstraints(d: json.Doc, id: u32) -> List[PlacementConstraint] {
     let mut out: List[PlacementConstraint] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1750,7 +1750,7 @@ fn jd_CPlacementConstraints(d: json.Doc, id: u32) -> List[PlacementConstraint] {
     out
 }
 
-fn js_PlacementStrategy(inout w: json.Writer, v: PlacementStrategy) {
+private fn js_PlacementStrategy(inout w: json.Writer, v: PlacementStrategy) {
     w.begin_object()
     match v.type_ {
         Some(x) => {
@@ -1769,14 +1769,14 @@ fn js_PlacementStrategy(inout w: json.Writer, v: PlacementStrategy) {
     w.end_object()
 }
 
-fn jd_PlacementStrategy(d: json.Doc, id: u32) -> PlacementStrategy {
+private fn jd_PlacementStrategy(d: json.Doc, id: u32) -> PlacementStrategy {
     PlacementStrategy(
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "field") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CPlacementStrategies(inout w: json.Writer, v: List[PlacementStrategy]) {
+private fn js_CPlacementStrategies(inout w: json.Writer, v: List[PlacementStrategy]) {
     w.begin_array()
     for x in v {
         js_PlacementStrategy(inout w, x)
@@ -1784,7 +1784,7 @@ fn js_CPlacementStrategies(inout w: json.Writer, v: List[PlacementStrategy]) {
     w.end_array()
 }
 
-fn jd_CPlacementStrategies(d: json.Doc, id: u32) -> List[PlacementStrategy] {
+private fn jd_CPlacementStrategies(d: json.Doc, id: u32) -> List[PlacementStrategy] {
     let mut out: List[PlacementStrategy] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1793,7 +1793,7 @@ fn jd_CPlacementStrategies(d: json.Doc, id: u32) -> List[PlacementStrategy] {
     out
 }
 
-fn js_CStringList(inout w: json.Writer, v: List[String]) {
+private fn js_CStringList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1801,7 +1801,7 @@ fn js_CStringList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1810,7 +1810,7 @@ fn jd_CStringList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_EcsEnvironmentVariable(inout w: json.Writer, v: EcsEnvironmentVariable) {
+private fn js_EcsEnvironmentVariable(inout w: json.Writer, v: EcsEnvironmentVariable) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1829,14 +1829,14 @@ fn js_EcsEnvironmentVariable(inout w: json.Writer, v: EcsEnvironmentVariable) {
     w.end_object()
 }
 
-fn jd_EcsEnvironmentVariable(d: json.Doc, id: u32) -> EcsEnvironmentVariable {
+private fn jd_EcsEnvironmentVariable(d: json.Doc, id: u32) -> EcsEnvironmentVariable {
     EcsEnvironmentVariable(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "value") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CEcsEnvironmentVariableList(inout w: json.Writer, v: List[EcsEnvironmentVariable]) {
+private fn js_CEcsEnvironmentVariableList(inout w: json.Writer, v: List[EcsEnvironmentVariable]) {
     w.begin_array()
     for x in v {
         js_EcsEnvironmentVariable(inout w, x)
@@ -1844,7 +1844,7 @@ fn js_CEcsEnvironmentVariableList(inout w: json.Writer, v: List[EcsEnvironmentVa
     w.end_array()
 }
 
-fn jd_CEcsEnvironmentVariableList(d: json.Doc, id: u32) -> List[EcsEnvironmentVariable] {
+private fn jd_CEcsEnvironmentVariableList(d: json.Doc, id: u32) -> List[EcsEnvironmentVariable] {
     let mut out: List[EcsEnvironmentVariable] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1853,7 +1853,7 @@ fn jd_CEcsEnvironmentVariableList(d: json.Doc, id: u32) -> List[EcsEnvironmentVa
     out
 }
 
-fn js_EcsEnvironmentFile(inout w: json.Writer, v: EcsEnvironmentFile) {
+private fn js_EcsEnvironmentFile(inout w: json.Writer, v: EcsEnvironmentFile) {
     w.begin_object()
     w.key(sys.lit("type"))
     w.string(v.type_.bytes())
@@ -1862,14 +1862,14 @@ fn js_EcsEnvironmentFile(inout w: json.Writer, v: EcsEnvironmentFile) {
     w.end_object()
 }
 
-fn jd_EcsEnvironmentFile(d: json.Doc, id: u32) -> EcsEnvironmentFile {
+private fn jd_EcsEnvironmentFile(d: json.Doc, id: u32) -> EcsEnvironmentFile {
     EcsEnvironmentFile(
         match codec.member(d, id, "type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CEcsEnvironmentFileList(inout w: json.Writer, v: List[EcsEnvironmentFile]) {
+private fn js_CEcsEnvironmentFileList(inout w: json.Writer, v: List[EcsEnvironmentFile]) {
     w.begin_array()
     for x in v {
         js_EcsEnvironmentFile(inout w, x)
@@ -1877,7 +1877,7 @@ fn js_CEcsEnvironmentFileList(inout w: json.Writer, v: List[EcsEnvironmentFile])
     w.end_array()
 }
 
-fn jd_CEcsEnvironmentFileList(d: json.Doc, id: u32) -> List[EcsEnvironmentFile] {
+private fn jd_CEcsEnvironmentFileList(d: json.Doc, id: u32) -> List[EcsEnvironmentFile] {
     let mut out: List[EcsEnvironmentFile] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1886,7 +1886,7 @@ fn jd_CEcsEnvironmentFileList(d: json.Doc, id: u32) -> List[EcsEnvironmentFile] 
     out
 }
 
-fn js_EcsResourceRequirement(inout w: json.Writer, v: EcsResourceRequirement) {
+private fn js_EcsResourceRequirement(inout w: json.Writer, v: EcsResourceRequirement) {
     w.begin_object()
     w.key(sys.lit("type"))
     w.string(v.type_.bytes())
@@ -1895,14 +1895,14 @@ fn js_EcsResourceRequirement(inout w: json.Writer, v: EcsResourceRequirement) {
     w.end_object()
 }
 
-fn jd_EcsResourceRequirement(d: json.Doc, id: u32) -> EcsResourceRequirement {
+private fn jd_EcsResourceRequirement(d: json.Doc, id: u32) -> EcsResourceRequirement {
     EcsResourceRequirement(
         match codec.member(d, id, "type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CEcsResourceRequirementsList(inout w: json.Writer, v: List[EcsResourceRequirement]) {
+private fn js_CEcsResourceRequirementsList(inout w: json.Writer, v: List[EcsResourceRequirement]) {
     w.begin_array()
     for x in v {
         js_EcsResourceRequirement(inout w, x)
@@ -1910,7 +1910,7 @@ fn js_CEcsResourceRequirementsList(inout w: json.Writer, v: List[EcsResourceRequ
     w.end_array()
 }
 
-fn jd_CEcsResourceRequirementsList(d: json.Doc, id: u32) -> List[EcsResourceRequirement] {
+private fn jd_CEcsResourceRequirementsList(d: json.Doc, id: u32) -> List[EcsResourceRequirement] {
     let mut out: List[EcsResourceRequirement] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1919,7 +1919,7 @@ fn jd_CEcsResourceRequirementsList(d: json.Doc, id: u32) -> List[EcsResourceRequ
     out
 }
 
-fn js_EcsContainerOverride(inout w: json.Writer, v: EcsContainerOverride) {
+private fn js_EcsContainerOverride(inout w: json.Writer, v: EcsContainerOverride) {
     w.begin_object()
     match v.command {
         Some(x) => {
@@ -1980,7 +1980,7 @@ fn js_EcsContainerOverride(inout w: json.Writer, v: EcsContainerOverride) {
     w.end_object()
 }
 
-fn jd_EcsContainerOverride(d: json.Doc, id: u32) -> EcsContainerOverride {
+private fn jd_EcsContainerOverride(d: json.Doc, id: u32) -> EcsContainerOverride {
     EcsContainerOverride(
         match codec.member(d, id, "Command") { Some(n) => Some(jd_CStringList(d, n)), None => None },
         match codec.member(d, id, "Cpu") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1993,7 +1993,7 @@ fn jd_EcsContainerOverride(d: json.Doc, id: u32) -> EcsContainerOverride {
     )
 }
 
-fn js_CEcsContainerOverrideList(inout w: json.Writer, v: List[EcsContainerOverride]) {
+private fn js_CEcsContainerOverrideList(inout w: json.Writer, v: List[EcsContainerOverride]) {
     w.begin_array()
     for x in v {
         js_EcsContainerOverride(inout w, x)
@@ -2001,7 +2001,7 @@ fn js_CEcsContainerOverrideList(inout w: json.Writer, v: List[EcsContainerOverri
     w.end_array()
 }
 
-fn jd_CEcsContainerOverrideList(d: json.Doc, id: u32) -> List[EcsContainerOverride] {
+private fn jd_CEcsContainerOverrideList(d: json.Doc, id: u32) -> List[EcsContainerOverride] {
     let mut out: List[EcsContainerOverride] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2010,20 +2010,20 @@ fn jd_CEcsContainerOverrideList(d: json.Doc, id: u32) -> List[EcsContainerOverri
     out
 }
 
-fn js_EcsEphemeralStorage(inout w: json.Writer, v: EcsEphemeralStorage) {
+private fn js_EcsEphemeralStorage(inout w: json.Writer, v: EcsEphemeralStorage) {
     w.begin_object()
     w.key(sys.lit("sizeInGiB"))
     w.int(v.size_in_gi_b as i64)
     w.end_object()
 }
 
-fn jd_EcsEphemeralStorage(d: json.Doc, id: u32) -> EcsEphemeralStorage {
+private fn jd_EcsEphemeralStorage(d: json.Doc, id: u32) -> EcsEphemeralStorage {
     EcsEphemeralStorage(
         match codec.member(d, id, "sizeInGiB") { Some(n) => codec.j_i32(d, n), None => 0 }
     )
 }
 
-fn js_EcsInferenceAcceleratorOverride(inout w: json.Writer, v: EcsInferenceAcceleratorOverride) {
+private fn js_EcsInferenceAcceleratorOverride(inout w: json.Writer, v: EcsInferenceAcceleratorOverride) {
     w.begin_object()
     match v.device_name {
         Some(x) => {
@@ -2042,14 +2042,14 @@ fn js_EcsInferenceAcceleratorOverride(inout w: json.Writer, v: EcsInferenceAccel
     w.end_object()
 }
 
-fn jd_EcsInferenceAcceleratorOverride(d: json.Doc, id: u32) -> EcsInferenceAcceleratorOverride {
+private fn jd_EcsInferenceAcceleratorOverride(d: json.Doc, id: u32) -> EcsInferenceAcceleratorOverride {
     EcsInferenceAcceleratorOverride(
         match codec.member(d, id, "deviceName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "deviceType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CEcsInferenceAcceleratorOverrideList(inout w: json.Writer, v: List[EcsInferenceAcceleratorOverride]) {
+private fn js_CEcsInferenceAcceleratorOverrideList(inout w: json.Writer, v: List[EcsInferenceAcceleratorOverride]) {
     w.begin_array()
     for x in v {
         js_EcsInferenceAcceleratorOverride(inout w, x)
@@ -2057,7 +2057,7 @@ fn js_CEcsInferenceAcceleratorOverrideList(inout w: json.Writer, v: List[EcsInfe
     w.end_array()
 }
 
-fn jd_CEcsInferenceAcceleratorOverrideList(d: json.Doc, id: u32) -> List[EcsInferenceAcceleratorOverride] {
+private fn jd_CEcsInferenceAcceleratorOverrideList(d: json.Doc, id: u32) -> List[EcsInferenceAcceleratorOverride] {
     let mut out: List[EcsInferenceAcceleratorOverride] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2066,7 +2066,7 @@ fn jd_CEcsInferenceAcceleratorOverrideList(d: json.Doc, id: u32) -> List[EcsInfe
     out
 }
 
-fn js_EcsTaskOverride(inout w: json.Writer, v: EcsTaskOverride) {
+private fn js_EcsTaskOverride(inout w: json.Writer, v: EcsTaskOverride) {
     w.begin_object()
     match v.container_overrides {
         Some(x) => {
@@ -2120,7 +2120,7 @@ fn js_EcsTaskOverride(inout w: json.Writer, v: EcsTaskOverride) {
     w.end_object()
 }
 
-fn jd_EcsTaskOverride(d: json.Doc, id: u32) -> EcsTaskOverride {
+private fn jd_EcsTaskOverride(d: json.Doc, id: u32) -> EcsTaskOverride {
     EcsTaskOverride(
         match codec.member(d, id, "ContainerOverrides") { Some(n) => Some(jd_CEcsContainerOverrideList(d, n)), None => None },
         match codec.member(d, id, "Cpu") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2132,7 +2132,7 @@ fn jd_EcsTaskOverride(d: json.Doc, id: u32) -> EcsTaskOverride {
     )
 }
 
-fn js_Tag(inout w: json.Writer, v: Tag) {
+private fn js_Tag(inout w: json.Writer, v: Tag) {
     w.begin_object()
     w.key(sys.lit("Key"))
     w.string(v.key.bytes())
@@ -2141,14 +2141,14 @@ fn js_Tag(inout w: json.Writer, v: Tag) {
     w.end_object()
 }
 
-fn jd_Tag(d: json.Doc, id: u32) -> Tag {
+private fn jd_Tag(d: json.Doc, id: u32) -> Tag {
     Tag(
         match codec.member(d, id, "Key") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
+private fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.begin_array()
     for x in v {
         js_Tag(inout w, x)
@@ -2156,7 +2156,7 @@ fn js_CTagList(inout w: json.Writer, v: List[Tag]) {
     w.end_array()
 }
 
-fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
+private fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     let mut out: List[Tag] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2165,7 +2165,7 @@ fn jd_CTagList(d: json.Doc, id: u32) -> List[Tag] {
     out
 }
 
-fn js_PipeTargetEcsTaskParameters(inout w: json.Writer, v: PipeTargetEcsTaskParameters) {
+private fn js_PipeTargetEcsTaskParameters(inout w: json.Writer, v: PipeTargetEcsTaskParameters) {
     w.begin_object()
     w.key(sys.lit("TaskDefinitionArn"))
     w.string(v.task_definition_arn.bytes())
@@ -2260,7 +2260,7 @@ fn js_PipeTargetEcsTaskParameters(inout w: json.Writer, v: PipeTargetEcsTaskPara
     w.end_object()
 }
 
-fn jd_PipeTargetEcsTaskParameters(d: json.Doc, id: u32) -> PipeTargetEcsTaskParameters {
+private fn jd_PipeTargetEcsTaskParameters(d: json.Doc, id: u32) -> PipeTargetEcsTaskParameters {
     PipeTargetEcsTaskParameters(
         match codec.member(d, id, "TaskDefinitionArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "TaskCount") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -2280,7 +2280,7 @@ fn jd_PipeTargetEcsTaskParameters(d: json.Doc, id: u32) -> PipeTargetEcsTaskPara
     )
 }
 
-fn js_BatchArrayProperties(inout w: json.Writer, v: BatchArrayProperties) {
+private fn js_BatchArrayProperties(inout w: json.Writer, v: BatchArrayProperties) {
     w.begin_object()
     match v.size {
         Some(x) => {
@@ -2292,13 +2292,13 @@ fn js_BatchArrayProperties(inout w: json.Writer, v: BatchArrayProperties) {
     w.end_object()
 }
 
-fn jd_BatchArrayProperties(d: json.Doc, id: u32) -> BatchArrayProperties {
+private fn jd_BatchArrayProperties(d: json.Doc, id: u32) -> BatchArrayProperties {
     BatchArrayProperties(
         match codec.member(d, id, "Size") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_BatchRetryStrategy(inout w: json.Writer, v: BatchRetryStrategy) {
+private fn js_BatchRetryStrategy(inout w: json.Writer, v: BatchRetryStrategy) {
     w.begin_object()
     match v.attempts {
         Some(x) => {
@@ -2310,13 +2310,13 @@ fn js_BatchRetryStrategy(inout w: json.Writer, v: BatchRetryStrategy) {
     w.end_object()
 }
 
-fn jd_BatchRetryStrategy(d: json.Doc, id: u32) -> BatchRetryStrategy {
+private fn jd_BatchRetryStrategy(d: json.Doc, id: u32) -> BatchRetryStrategy {
     BatchRetryStrategy(
         match codec.member(d, id, "Attempts") { Some(n) => Some(codec.j_i32(d, n)), None => None }
     )
 }
 
-fn js_BatchEnvironmentVariable(inout w: json.Writer, v: BatchEnvironmentVariable) {
+private fn js_BatchEnvironmentVariable(inout w: json.Writer, v: BatchEnvironmentVariable) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -2335,14 +2335,14 @@ fn js_BatchEnvironmentVariable(inout w: json.Writer, v: BatchEnvironmentVariable
     w.end_object()
 }
 
-fn jd_BatchEnvironmentVariable(d: json.Doc, id: u32) -> BatchEnvironmentVariable {
+private fn jd_BatchEnvironmentVariable(d: json.Doc, id: u32) -> BatchEnvironmentVariable {
     BatchEnvironmentVariable(
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Value") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CBatchEnvironmentVariableList(inout w: json.Writer, v: List[BatchEnvironmentVariable]) {
+private fn js_CBatchEnvironmentVariableList(inout w: json.Writer, v: List[BatchEnvironmentVariable]) {
     w.begin_array()
     for x in v {
         js_BatchEnvironmentVariable(inout w, x)
@@ -2350,7 +2350,7 @@ fn js_CBatchEnvironmentVariableList(inout w: json.Writer, v: List[BatchEnvironme
     w.end_array()
 }
 
-fn jd_CBatchEnvironmentVariableList(d: json.Doc, id: u32) -> List[BatchEnvironmentVariable] {
+private fn jd_CBatchEnvironmentVariableList(d: json.Doc, id: u32) -> List[BatchEnvironmentVariable] {
     let mut out: List[BatchEnvironmentVariable] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2359,7 +2359,7 @@ fn jd_CBatchEnvironmentVariableList(d: json.Doc, id: u32) -> List[BatchEnvironme
     out
 }
 
-fn js_BatchResourceRequirement(inout w: json.Writer, v: BatchResourceRequirement) {
+private fn js_BatchResourceRequirement(inout w: json.Writer, v: BatchResourceRequirement) {
     w.begin_object()
     w.key(sys.lit("Type"))
     w.string(v.type_.bytes())
@@ -2368,14 +2368,14 @@ fn js_BatchResourceRequirement(inout w: json.Writer, v: BatchResourceRequirement
     w.end_object()
 }
 
-fn jd_BatchResourceRequirement(d: json.Doc, id: u32) -> BatchResourceRequirement {
+private fn jd_BatchResourceRequirement(d: json.Doc, id: u32) -> BatchResourceRequirement {
     BatchResourceRequirement(
         match codec.member(d, id, "Type") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CBatchResourceRequirementsList(inout w: json.Writer, v: List[BatchResourceRequirement]) {
+private fn js_CBatchResourceRequirementsList(inout w: json.Writer, v: List[BatchResourceRequirement]) {
     w.begin_array()
     for x in v {
         js_BatchResourceRequirement(inout w, x)
@@ -2383,7 +2383,7 @@ fn js_CBatchResourceRequirementsList(inout w: json.Writer, v: List[BatchResource
     w.end_array()
 }
 
-fn jd_CBatchResourceRequirementsList(d: json.Doc, id: u32) -> List[BatchResourceRequirement] {
+private fn jd_CBatchResourceRequirementsList(d: json.Doc, id: u32) -> List[BatchResourceRequirement] {
     let mut out: List[BatchResourceRequirement] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2392,7 +2392,7 @@ fn jd_CBatchResourceRequirementsList(d: json.Doc, id: u32) -> List[BatchResource
     out
 }
 
-fn js_BatchContainerOverrides(inout w: json.Writer, v: BatchContainerOverrides) {
+private fn js_BatchContainerOverrides(inout w: json.Writer, v: BatchContainerOverrides) {
     w.begin_object()
     match v.command {
         Some(x) => {
@@ -2425,7 +2425,7 @@ fn js_BatchContainerOverrides(inout w: json.Writer, v: BatchContainerOverrides) 
     w.end_object()
 }
 
-fn jd_BatchContainerOverrides(d: json.Doc, id: u32) -> BatchContainerOverrides {
+private fn jd_BatchContainerOverrides(d: json.Doc, id: u32) -> BatchContainerOverrides {
     BatchContainerOverrides(
         match codec.member(d, id, "Command") { Some(n) => Some(jd_CStringList(d, n)), None => None },
         match codec.member(d, id, "Environment") { Some(n) => Some(jd_CBatchEnvironmentVariableList(d, n)), None => None },
@@ -2434,7 +2434,7 @@ fn jd_BatchContainerOverrides(d: json.Doc, id: u32) -> BatchContainerOverrides {
     )
 }
 
-fn js_BatchJobDependency(inout w: json.Writer, v: BatchJobDependency) {
+private fn js_BatchJobDependency(inout w: json.Writer, v: BatchJobDependency) {
     w.begin_object()
     match v.job_id {
         Some(x) => {
@@ -2453,14 +2453,14 @@ fn js_BatchJobDependency(inout w: json.Writer, v: BatchJobDependency) {
     w.end_object()
 }
 
-fn jd_BatchJobDependency(d: json.Doc, id: u32) -> BatchJobDependency {
+private fn jd_BatchJobDependency(d: json.Doc, id: u32) -> BatchJobDependency {
     BatchJobDependency(
         match codec.member(d, id, "JobId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_CBatchDependsOn(inout w: json.Writer, v: List[BatchJobDependency]) {
+private fn js_CBatchDependsOn(inout w: json.Writer, v: List[BatchJobDependency]) {
     w.begin_array()
     for x in v {
         js_BatchJobDependency(inout w, x)
@@ -2468,7 +2468,7 @@ fn js_CBatchDependsOn(inout w: json.Writer, v: List[BatchJobDependency]) {
     w.end_array()
 }
 
-fn jd_CBatchDependsOn(d: json.Doc, id: u32) -> List[BatchJobDependency] {
+private fn jd_CBatchDependsOn(d: json.Doc, id: u32) -> List[BatchJobDependency] {
     let mut out: List[BatchJobDependency] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2477,7 +2477,7 @@ fn jd_CBatchDependsOn(d: json.Doc, id: u32) -> List[BatchJobDependency] {
     out
 }
 
-fn js_CBatchParametersMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CBatchParametersMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -2486,7 +2486,7 @@ fn js_CBatchParametersMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CBatchParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CBatchParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -2498,7 +2498,7 @@ fn jd_CBatchParametersMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_PipeTargetBatchJobParameters(inout w: json.Writer, v: PipeTargetBatchJobParameters) {
+private fn js_PipeTargetBatchJobParameters(inout w: json.Writer, v: PipeTargetBatchJobParameters) {
     w.begin_object()
     w.key(sys.lit("JobDefinition"))
     w.string(v.job_definition.bytes())
@@ -2542,7 +2542,7 @@ fn js_PipeTargetBatchJobParameters(inout w: json.Writer, v: PipeTargetBatchJobPa
     w.end_object()
 }
 
-fn jd_PipeTargetBatchJobParameters(d: json.Doc, id: u32) -> PipeTargetBatchJobParameters {
+private fn jd_PipeTargetBatchJobParameters(d: json.Doc, id: u32) -> PipeTargetBatchJobParameters {
     PipeTargetBatchJobParameters(
         match codec.member(d, id, "JobDefinition") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "JobName") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2554,7 +2554,7 @@ fn jd_PipeTargetBatchJobParameters(d: json.Doc, id: u32) -> PipeTargetBatchJobPa
     )
 }
 
-fn js_PipeTargetSqsQueueParameters(inout w: json.Writer, v: PipeTargetSqsQueueParameters) {
+private fn js_PipeTargetSqsQueueParameters(inout w: json.Writer, v: PipeTargetSqsQueueParameters) {
     w.begin_object()
     match v.message_group_id {
         Some(x) => {
@@ -2573,14 +2573,14 @@ fn js_PipeTargetSqsQueueParameters(inout w: json.Writer, v: PipeTargetSqsQueuePa
     w.end_object()
 }
 
-fn jd_PipeTargetSqsQueueParameters(d: json.Doc, id: u32) -> PipeTargetSqsQueueParameters {
+private fn jd_PipeTargetSqsQueueParameters(d: json.Doc, id: u32) -> PipeTargetSqsQueueParameters {
     PipeTargetSqsQueueParameters(
         match codec.member(d, id, "MessageGroupId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "MessageDeduplicationId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_PipeTargetHttpParameters(inout w: json.Writer, v: PipeTargetHttpParameters) {
+private fn js_PipeTargetHttpParameters(inout w: json.Writer, v: PipeTargetHttpParameters) {
     w.begin_object()
     match v.path_parameter_values {
         Some(x) => {
@@ -2606,7 +2606,7 @@ fn js_PipeTargetHttpParameters(inout w: json.Writer, v: PipeTargetHttpParameters
     w.end_object()
 }
 
-fn jd_PipeTargetHttpParameters(d: json.Doc, id: u32) -> PipeTargetHttpParameters {
+private fn jd_PipeTargetHttpParameters(d: json.Doc, id: u32) -> PipeTargetHttpParameters {
     PipeTargetHttpParameters(
         match codec.member(d, id, "PathParameterValues") { Some(n) => Some(jd_CPathParameterList(d, n)), None => None },
         match codec.member(d, id, "HeaderParameters") { Some(n) => Some(jd_CHeaderParametersMap(d, n)), None => None },
@@ -2614,7 +2614,7 @@ fn jd_PipeTargetHttpParameters(d: json.Doc, id: u32) -> PipeTargetHttpParameters
     )
 }
 
-fn js_CSqls(inout w: json.Writer, v: List[String]) {
+private fn js_CSqls(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2622,7 +2622,7 @@ fn js_CSqls(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSqls(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSqls(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2631,7 +2631,7 @@ fn jd_CSqls(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_PipeTargetRedshiftDataParameters(inout w: json.Writer, v: PipeTargetRedshiftDataParameters) {
+private fn js_PipeTargetRedshiftDataParameters(inout w: json.Writer, v: PipeTargetRedshiftDataParameters) {
     w.begin_object()
     match v.secret_manager_arn {
         Some(x) => {
@@ -2663,7 +2663,7 @@ fn js_PipeTargetRedshiftDataParameters(inout w: json.Writer, v: PipeTargetRedshi
     w.end_object()
 }
 
-fn jd_PipeTargetRedshiftDataParameters(d: json.Doc, id: u32) -> PipeTargetRedshiftDataParameters {
+private fn jd_PipeTargetRedshiftDataParameters(d: json.Doc, id: u32) -> PipeTargetRedshiftDataParameters {
     PipeTargetRedshiftDataParameters(
         match codec.member(d, id, "SecretManagerArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Database") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2674,7 +2674,7 @@ fn jd_PipeTargetRedshiftDataParameters(d: json.Doc, id: u32) -> PipeTargetRedshi
     )
 }
 
-fn js_SageMakerPipelineParameter(inout w: json.Writer, v: SageMakerPipelineParameter) {
+private fn js_SageMakerPipelineParameter(inout w: json.Writer, v: SageMakerPipelineParameter) {
     w.begin_object()
     w.key(sys.lit("Name"))
     w.string(v.name.bytes())
@@ -2683,14 +2683,14 @@ fn js_SageMakerPipelineParameter(inout w: json.Writer, v: SageMakerPipelineParam
     w.end_object()
 }
 
-fn jd_SageMakerPipelineParameter(d: json.Doc, id: u32) -> SageMakerPipelineParameter {
+private fn jd_SageMakerPipelineParameter(d: json.Doc, id: u32) -> SageMakerPipelineParameter {
     SageMakerPipelineParameter(
         match codec.member(d, id, "Name") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CSageMakerPipelineParameterList(inout w: json.Writer, v: List[SageMakerPipelineParameter]) {
+private fn js_CSageMakerPipelineParameterList(inout w: json.Writer, v: List[SageMakerPipelineParameter]) {
     w.begin_array()
     for x in v {
         js_SageMakerPipelineParameter(inout w, x)
@@ -2698,7 +2698,7 @@ fn js_CSageMakerPipelineParameterList(inout w: json.Writer, v: List[SageMakerPip
     w.end_array()
 }
 
-fn jd_CSageMakerPipelineParameterList(d: json.Doc, id: u32) -> List[SageMakerPipelineParameter] {
+private fn jd_CSageMakerPipelineParameterList(d: json.Doc, id: u32) -> List[SageMakerPipelineParameter] {
     let mut out: List[SageMakerPipelineParameter] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2707,7 +2707,7 @@ fn jd_CSageMakerPipelineParameterList(d: json.Doc, id: u32) -> List[SageMakerPip
     out
 }
 
-fn js_PipeTargetSageMakerPipelineParameters(inout w: json.Writer, v: PipeTargetSageMakerPipelineParameters) {
+private fn js_PipeTargetSageMakerPipelineParameters(inout w: json.Writer, v: PipeTargetSageMakerPipelineParameters) {
     w.begin_object()
     match v.pipeline_parameter_list {
         Some(x) => {
@@ -2719,13 +2719,13 @@ fn js_PipeTargetSageMakerPipelineParameters(inout w: json.Writer, v: PipeTargetS
     w.end_object()
 }
 
-fn jd_PipeTargetSageMakerPipelineParameters(d: json.Doc, id: u32) -> PipeTargetSageMakerPipelineParameters {
+private fn jd_PipeTargetSageMakerPipelineParameters(d: json.Doc, id: u32) -> PipeTargetSageMakerPipelineParameters {
     PipeTargetSageMakerPipelineParameters(
         match codec.member(d, id, "PipelineParameterList") { Some(n) => Some(jd_CSageMakerPipelineParameterList(d, n)), None => None }
     )
 }
 
-fn js_CEventBridgeEventResourceList(inout w: json.Writer, v: List[String]) {
+private fn js_CEventBridgeEventResourceList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2733,7 +2733,7 @@ fn js_CEventBridgeEventResourceList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CEventBridgeEventResourceList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CEventBridgeEventResourceList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2742,7 +2742,7 @@ fn jd_CEventBridgeEventResourceList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_PipeTargetEventBridgeEventBusParameters(inout w: json.Writer, v: PipeTargetEventBridgeEventBusParameters) {
+private fn js_PipeTargetEventBridgeEventBusParameters(inout w: json.Writer, v: PipeTargetEventBridgeEventBusParameters) {
     w.begin_object()
     match v.endpoint_id {
         Some(x) => {
@@ -2782,7 +2782,7 @@ fn js_PipeTargetEventBridgeEventBusParameters(inout w: json.Writer, v: PipeTarge
     w.end_object()
 }
 
-fn jd_PipeTargetEventBridgeEventBusParameters(d: json.Doc, id: u32) -> PipeTargetEventBridgeEventBusParameters {
+private fn jd_PipeTargetEventBridgeEventBusParameters(d: json.Doc, id: u32) -> PipeTargetEventBridgeEventBusParameters {
     PipeTargetEventBridgeEventBusParameters(
         match codec.member(d, id, "EndpointId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "DetailType") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2792,7 +2792,7 @@ fn jd_PipeTargetEventBridgeEventBusParameters(d: json.Doc, id: u32) -> PipeTarge
     )
 }
 
-fn js_PipeTargetCloudWatchLogsParameters(inout w: json.Writer, v: PipeTargetCloudWatchLogsParameters) {
+private fn js_PipeTargetCloudWatchLogsParameters(inout w: json.Writer, v: PipeTargetCloudWatchLogsParameters) {
     w.begin_object()
     match v.log_stream_name {
         Some(x) => {
@@ -2811,14 +2811,14 @@ fn js_PipeTargetCloudWatchLogsParameters(inout w: json.Writer, v: PipeTargetClou
     w.end_object()
 }
 
-fn jd_PipeTargetCloudWatchLogsParameters(d: json.Doc, id: u32) -> PipeTargetCloudWatchLogsParameters {
+private fn jd_PipeTargetCloudWatchLogsParameters(d: json.Doc, id: u32) -> PipeTargetCloudWatchLogsParameters {
     PipeTargetCloudWatchLogsParameters(
         match codec.member(d, id, "LogStreamName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Timestamp") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DimensionMapping(inout w: json.Writer, v: DimensionMapping) {
+private fn js_DimensionMapping(inout w: json.Writer, v: DimensionMapping) {
     w.begin_object()
     w.key(sys.lit("DimensionValue"))
     w.string(v.dimension_value.bytes())
@@ -2829,7 +2829,7 @@ fn js_DimensionMapping(inout w: json.Writer, v: DimensionMapping) {
     w.end_object()
 }
 
-fn jd_DimensionMapping(d: json.Doc, id: u32) -> DimensionMapping {
+private fn jd_DimensionMapping(d: json.Doc, id: u32) -> DimensionMapping {
     DimensionMapping(
         match codec.member(d, id, "DimensionValue") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "DimensionValueType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2837,7 +2837,7 @@ fn jd_DimensionMapping(d: json.Doc, id: u32) -> DimensionMapping {
     )
 }
 
-fn js_CDimensionMappings(inout w: json.Writer, v: List[DimensionMapping]) {
+private fn js_CDimensionMappings(inout w: json.Writer, v: List[DimensionMapping]) {
     w.begin_array()
     for x in v {
         js_DimensionMapping(inout w, x)
@@ -2845,7 +2845,7 @@ fn js_CDimensionMappings(inout w: json.Writer, v: List[DimensionMapping]) {
     w.end_array()
 }
 
-fn jd_CDimensionMappings(d: json.Doc, id: u32) -> List[DimensionMapping] {
+private fn jd_CDimensionMappings(d: json.Doc, id: u32) -> List[DimensionMapping] {
     let mut out: List[DimensionMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2854,7 +2854,7 @@ fn jd_CDimensionMappings(d: json.Doc, id: u32) -> List[DimensionMapping] {
     out
 }
 
-fn js_SingleMeasureMapping(inout w: json.Writer, v: SingleMeasureMapping) {
+private fn js_SingleMeasureMapping(inout w: json.Writer, v: SingleMeasureMapping) {
     w.begin_object()
     w.key(sys.lit("MeasureValue"))
     w.string(v.measure_value.bytes())
@@ -2865,7 +2865,7 @@ fn js_SingleMeasureMapping(inout w: json.Writer, v: SingleMeasureMapping) {
     w.end_object()
 }
 
-fn jd_SingleMeasureMapping(d: json.Doc, id: u32) -> SingleMeasureMapping {
+private fn jd_SingleMeasureMapping(d: json.Doc, id: u32) -> SingleMeasureMapping {
     SingleMeasureMapping(
         match codec.member(d, id, "MeasureValue") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MeasureValueType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2873,7 +2873,7 @@ fn jd_SingleMeasureMapping(d: json.Doc, id: u32) -> SingleMeasureMapping {
     )
 }
 
-fn js_CSingleMeasureMappings(inout w: json.Writer, v: List[SingleMeasureMapping]) {
+private fn js_CSingleMeasureMappings(inout w: json.Writer, v: List[SingleMeasureMapping]) {
     w.begin_array()
     for x in v {
         js_SingleMeasureMapping(inout w, x)
@@ -2881,7 +2881,7 @@ fn js_CSingleMeasureMappings(inout w: json.Writer, v: List[SingleMeasureMapping]
     w.end_array()
 }
 
-fn jd_CSingleMeasureMappings(d: json.Doc, id: u32) -> List[SingleMeasureMapping] {
+private fn jd_CSingleMeasureMappings(d: json.Doc, id: u32) -> List[SingleMeasureMapping] {
     let mut out: List[SingleMeasureMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2890,7 +2890,7 @@ fn jd_CSingleMeasureMappings(d: json.Doc, id: u32) -> List[SingleMeasureMapping]
     out
 }
 
-fn js_MultiMeasureAttributeMapping(inout w: json.Writer, v: MultiMeasureAttributeMapping) {
+private fn js_MultiMeasureAttributeMapping(inout w: json.Writer, v: MultiMeasureAttributeMapping) {
     w.begin_object()
     w.key(sys.lit("MeasureValue"))
     w.string(v.measure_value.bytes())
@@ -2901,7 +2901,7 @@ fn js_MultiMeasureAttributeMapping(inout w: json.Writer, v: MultiMeasureAttribut
     w.end_object()
 }
 
-fn jd_MultiMeasureAttributeMapping(d: json.Doc, id: u32) -> MultiMeasureAttributeMapping {
+private fn jd_MultiMeasureAttributeMapping(d: json.Doc, id: u32) -> MultiMeasureAttributeMapping {
     MultiMeasureAttributeMapping(
         match codec.member(d, id, "MeasureValue") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MeasureValueType") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2909,7 +2909,7 @@ fn jd_MultiMeasureAttributeMapping(d: json.Doc, id: u32) -> MultiMeasureAttribut
     )
 }
 
-fn js_CMultiMeasureAttributeMappings(inout w: json.Writer, v: List[MultiMeasureAttributeMapping]) {
+private fn js_CMultiMeasureAttributeMappings(inout w: json.Writer, v: List[MultiMeasureAttributeMapping]) {
     w.begin_array()
     for x in v {
         js_MultiMeasureAttributeMapping(inout w, x)
@@ -2917,7 +2917,7 @@ fn js_CMultiMeasureAttributeMappings(inout w: json.Writer, v: List[MultiMeasureA
     w.end_array()
 }
 
-fn jd_CMultiMeasureAttributeMappings(d: json.Doc, id: u32) -> List[MultiMeasureAttributeMapping] {
+private fn jd_CMultiMeasureAttributeMappings(d: json.Doc, id: u32) -> List[MultiMeasureAttributeMapping] {
     let mut out: List[MultiMeasureAttributeMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2926,7 +2926,7 @@ fn jd_CMultiMeasureAttributeMappings(d: json.Doc, id: u32) -> List[MultiMeasureA
     out
 }
 
-fn js_MultiMeasureMapping(inout w: json.Writer, v: MultiMeasureMapping) {
+private fn js_MultiMeasureMapping(inout w: json.Writer, v: MultiMeasureMapping) {
     w.begin_object()
     w.key(sys.lit("MultiMeasureName"))
     w.string(v.multi_measure_name.bytes())
@@ -2935,14 +2935,14 @@ fn js_MultiMeasureMapping(inout w: json.Writer, v: MultiMeasureMapping) {
     w.end_object()
 }
 
-fn jd_MultiMeasureMapping(d: json.Doc, id: u32) -> MultiMeasureMapping {
+private fn jd_MultiMeasureMapping(d: json.Doc, id: u32) -> MultiMeasureMapping {
     MultiMeasureMapping(
         match codec.member(d, id, "MultiMeasureName") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "MultiMeasureAttributeMappings") { Some(n) => jd_CMultiMeasureAttributeMappings(d, n), None => List.new() }
     )
 }
 
-fn js_CMultiMeasureMappings(inout w: json.Writer, v: List[MultiMeasureMapping]) {
+private fn js_CMultiMeasureMappings(inout w: json.Writer, v: List[MultiMeasureMapping]) {
     w.begin_array()
     for x in v {
         js_MultiMeasureMapping(inout w, x)
@@ -2950,7 +2950,7 @@ fn js_CMultiMeasureMappings(inout w: json.Writer, v: List[MultiMeasureMapping]) 
     w.end_array()
 }
 
-fn jd_CMultiMeasureMappings(d: json.Doc, id: u32) -> List[MultiMeasureMapping] {
+private fn jd_CMultiMeasureMappings(d: json.Doc, id: u32) -> List[MultiMeasureMapping] {
     let mut out: List[MultiMeasureMapping] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2959,7 +2959,7 @@ fn jd_CMultiMeasureMappings(d: json.Doc, id: u32) -> List[MultiMeasureMapping] {
     out
 }
 
-fn js_PipeTargetTimestreamParameters(inout w: json.Writer, v: PipeTargetTimestreamParameters) {
+private fn js_PipeTargetTimestreamParameters(inout w: json.Writer, v: PipeTargetTimestreamParameters) {
     w.begin_object()
     w.key(sys.lit("TimeValue"))
     w.string(v.time_value.bytes())
@@ -3005,7 +3005,7 @@ fn js_PipeTargetTimestreamParameters(inout w: json.Writer, v: PipeTargetTimestre
     w.end_object()
 }
 
-fn jd_PipeTargetTimestreamParameters(d: json.Doc, id: u32) -> PipeTargetTimestreamParameters {
+private fn jd_PipeTargetTimestreamParameters(d: json.Doc, id: u32) -> PipeTargetTimestreamParameters {
     PipeTargetTimestreamParameters(
         match codec.member(d, id, "TimeValue") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "EpochTimeUnit") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3018,7 +3018,7 @@ fn jd_PipeTargetTimestreamParameters(d: json.Doc, id: u32) -> PipeTargetTimestre
     )
 }
 
-fn js_PipeTargetParameters(inout w: json.Writer, v: PipeTargetParameters) {
+private fn js_PipeTargetParameters(inout w: json.Writer, v: PipeTargetParameters) {
     w.begin_object()
     match v.input_template {
         Some(x) => {
@@ -3114,7 +3114,7 @@ fn js_PipeTargetParameters(inout w: json.Writer, v: PipeTargetParameters) {
     w.end_object()
 }
 
-fn jd_PipeTargetParameters(d: json.Doc, id: u32) -> PipeTargetParameters {
+private fn jd_PipeTargetParameters(d: json.Doc, id: u32) -> PipeTargetParameters {
     PipeTargetParameters(
         match codec.member(d, id, "InputTemplate") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "LambdaFunctionParameters") { Some(n) => Some(jd_PipeTargetLambdaFunctionParameters(d, n)), None => None },
@@ -3132,7 +3132,7 @@ fn jd_PipeTargetParameters(d: json.Doc, id: u32) -> PipeTargetParameters {
     )
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -3141,7 +3141,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -3153,7 +3153,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_S3LogDestinationParameters(inout w: json.Writer, v: S3LogDestinationParameters) {
+private fn js_S3LogDestinationParameters(inout w: json.Writer, v: S3LogDestinationParameters) {
     w.begin_object()
     w.key(sys.lit("BucketName"))
     w.string(v.bucket_name.bytes())
@@ -3176,21 +3176,21 @@ fn js_S3LogDestinationParameters(inout w: json.Writer, v: S3LogDestinationParame
     w.end_object()
 }
 
-fn js_FirehoseLogDestinationParameters(inout w: json.Writer, v: FirehoseLogDestinationParameters) {
+private fn js_FirehoseLogDestinationParameters(inout w: json.Writer, v: FirehoseLogDestinationParameters) {
     w.begin_object()
     w.key(sys.lit("DeliveryStreamArn"))
     w.string(v.delivery_stream_arn.bytes())
     w.end_object()
 }
 
-fn js_CloudwatchLogsLogDestinationParameters(inout w: json.Writer, v: CloudwatchLogsLogDestinationParameters) {
+private fn js_CloudwatchLogsLogDestinationParameters(inout w: json.Writer, v: CloudwatchLogsLogDestinationParameters) {
     w.begin_object()
     w.key(sys.lit("LogGroupArn"))
     w.string(v.log_group_arn.bytes())
     w.end_object()
 }
 
-fn js_CIncludeExecutionData(inout w: json.Writer, v: List[String]) {
+private fn js_CIncludeExecutionData(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -3198,7 +3198,7 @@ fn js_CIncludeExecutionData(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CIncludeExecutionData(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CIncludeExecutionData(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -3207,7 +3207,7 @@ fn jd_CIncludeExecutionData(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn js_PipeLogConfigurationParameters(inout w: json.Writer, v: PipeLogConfigurationParameters) {
+private fn js_PipeLogConfigurationParameters(inout w: json.Writer, v: PipeLogConfigurationParameters) {
     w.begin_object()
     match v.s3_log_destination {
         Some(x) => {
@@ -3242,7 +3242,7 @@ fn js_PipeLogConfigurationParameters(inout w: json.Writer, v: PipeLogConfigurati
     w.end_object()
 }
 
-fn js_CreatePipeRequest(inout w: json.Writer, v: CreatePipeRequest) {
+private fn js_CreatePipeRequest(inout w: json.Writer, v: CreatePipeRequest) {
     w.begin_object()
     match v.description {
         Some(x) => {
@@ -3316,7 +3316,7 @@ fn js_CreatePipeRequest(inout w: json.Writer, v: CreatePipeRequest) {
     w.end_object()
 }
 
-fn jd_CreatePipeResponse(d: json.Doc, id: u32) -> CreatePipeResponse {
+private fn jd_CreatePipeResponse(d: json.Doc, id: u32) -> CreatePipeResponse {
     CreatePipeResponse(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3327,12 +3327,12 @@ fn jd_CreatePipeResponse(d: json.Doc, id: u32) -> CreatePipeResponse {
     )
 }
 
-fn js_DeletePipeRequest(inout w: json.Writer, v: DeletePipeRequest) {
+private fn js_DeletePipeRequest(inout w: json.Writer, v: DeletePipeRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeletePipeResponse(d: json.Doc, id: u32) -> DeletePipeResponse {
+private fn jd_DeletePipeResponse(d: json.Doc, id: u32) -> DeletePipeResponse {
     DeletePipeResponse(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3343,12 +3343,12 @@ fn jd_DeletePipeResponse(d: json.Doc, id: u32) -> DeletePipeResponse {
     )
 }
 
-fn js_DescribePipeRequest(inout w: json.Writer, v: DescribePipeRequest) {
+private fn js_DescribePipeRequest(inout w: json.Writer, v: DescribePipeRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_S3LogDestination(d: json.Doc, id: u32) -> S3LogDestination {
+private fn jd_S3LogDestination(d: json.Doc, id: u32) -> S3LogDestination {
     S3LogDestination(
         match codec.member(d, id, "BucketName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Prefix") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3357,19 +3357,19 @@ fn jd_S3LogDestination(d: json.Doc, id: u32) -> S3LogDestination {
     )
 }
 
-fn jd_FirehoseLogDestination(d: json.Doc, id: u32) -> FirehoseLogDestination {
+private fn jd_FirehoseLogDestination(d: json.Doc, id: u32) -> FirehoseLogDestination {
     FirehoseLogDestination(
         match codec.member(d, id, "DeliveryStreamArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CloudwatchLogsLogDestination(d: json.Doc, id: u32) -> CloudwatchLogsLogDestination {
+private fn jd_CloudwatchLogsLogDestination(d: json.Doc, id: u32) -> CloudwatchLogsLogDestination {
     CloudwatchLogsLogDestination(
         match codec.member(d, id, "LogGroupArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_PipeLogConfiguration(d: json.Doc, id: u32) -> PipeLogConfiguration {
+private fn jd_PipeLogConfiguration(d: json.Doc, id: u32) -> PipeLogConfiguration {
     PipeLogConfiguration(
         match codec.member(d, id, "S3LogDestination") { Some(n) => Some(jd_S3LogDestination(d, n)), None => None },
         match codec.member(d, id, "FirehoseLogDestination") { Some(n) => Some(jd_FirehoseLogDestination(d, n)), None => None },
@@ -3379,7 +3379,7 @@ fn jd_PipeLogConfiguration(d: json.Doc, id: u32) -> PipeLogConfiguration {
     )
 }
 
-fn jd_DescribePipeResponse(d: json.Doc, id: u32) -> DescribePipeResponse {
+private fn jd_DescribePipeResponse(d: json.Doc, id: u32) -> DescribePipeResponse {
     DescribePipeResponse(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3402,12 +3402,12 @@ fn jd_DescribePipeResponse(d: json.Doc, id: u32) -> DescribePipeResponse {
     )
 }
 
-fn js_ListPipesRequest(inout w: json.Writer, v: ListPipesRequest) {
+private fn js_ListPipesRequest(inout w: json.Writer, v: ListPipesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_Pipe(d: json.Doc, id: u32) -> Pipe {
+private fn jd_Pipe(d: json.Doc, id: u32) -> Pipe {
     Pipe(
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3422,7 +3422,7 @@ fn jd_Pipe(d: json.Doc, id: u32) -> Pipe {
     )
 }
 
-fn jd_CPipeList(d: json.Doc, id: u32) -> List[Pipe] {
+private fn jd_CPipeList(d: json.Doc, id: u32) -> List[Pipe] {
     let mut out: List[Pipe] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -3431,30 +3431,30 @@ fn jd_CPipeList(d: json.Doc, id: u32) -> List[Pipe] {
     out
 }
 
-fn jd_ListPipesResponse(d: json.Doc, id: u32) -> ListPipesResponse {
+private fn jd_ListPipesResponse(d: json.Doc, id: u32) -> ListPipesResponse {
     ListPipesResponse(
         match codec.member(d, id, "Pipes") { Some(n) => Some(jd_CPipeList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
+private fn js_ListTagsForResourceRequest(inout w: json.Writer, v: ListTagsForResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
+private fn jd_ListTagsForResourceResponse(d: json.Doc, id: u32) -> ListTagsForResourceResponse {
     ListTagsForResourceResponse(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_StartPipeRequest(inout w: json.Writer, v: StartPipeRequest) {
+private fn js_StartPipeRequest(inout w: json.Writer, v: StartPipeRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_StartPipeResponse(d: json.Doc, id: u32) -> StartPipeResponse {
+private fn jd_StartPipeResponse(d: json.Doc, id: u32) -> StartPipeResponse {
     StartPipeResponse(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3465,12 +3465,12 @@ fn jd_StartPipeResponse(d: json.Doc, id: u32) -> StartPipeResponse {
     )
 }
 
-fn js_StopPipeRequest(inout w: json.Writer, v: StopPipeRequest) {
+private fn js_StopPipeRequest(inout w: json.Writer, v: StopPipeRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_StopPipeResponse(d: json.Doc, id: u32) -> StopPipeResponse {
+private fn jd_StopPipeResponse(d: json.Doc, id: u32) -> StopPipeResponse {
     StopPipeResponse(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3481,20 +3481,20 @@ fn jd_StopPipeResponse(d: json.Doc, id: u32) -> StopPipeResponse {
     )
 }
 
-fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
+private fn js_TagResourceRequest(inout w: json.Writer, v: TagResourceRequest) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
+private fn jd_TagResourceResponse(d: json.Doc, id: u32) -> TagResourceResponse {
     TagResourceResponse(
         false
     )
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -3502,18 +3502,18 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
+private fn js_UntagResourceRequest(inout w: json.Writer, v: UntagResourceRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
+private fn jd_UntagResourceResponse(d: json.Doc, id: u32) -> UntagResourceResponse {
     UntagResourceResponse(
         false
     )
 }
 
-fn js_UpdatePipeSourceKinesisStreamParameters(inout w: json.Writer, v: UpdatePipeSourceKinesisStreamParameters) {
+private fn js_UpdatePipeSourceKinesisStreamParameters(inout w: json.Writer, v: UpdatePipeSourceKinesisStreamParameters) {
     w.begin_object()
     match v.batch_size {
         Some(x) => {
@@ -3567,7 +3567,7 @@ fn js_UpdatePipeSourceKinesisStreamParameters(inout w: json.Writer, v: UpdatePip
     w.end_object()
 }
 
-fn js_UpdatePipeSourceDynamoDBStreamParameters(inout w: json.Writer, v: UpdatePipeSourceDynamoDBStreamParameters) {
+private fn js_UpdatePipeSourceDynamoDBStreamParameters(inout w: json.Writer, v: UpdatePipeSourceDynamoDBStreamParameters) {
     w.begin_object()
     match v.batch_size {
         Some(x) => {
@@ -3621,7 +3621,7 @@ fn js_UpdatePipeSourceDynamoDBStreamParameters(inout w: json.Writer, v: UpdatePi
     w.end_object()
 }
 
-fn js_UpdatePipeSourceSqsQueueParameters(inout w: json.Writer, v: UpdatePipeSourceSqsQueueParameters) {
+private fn js_UpdatePipeSourceSqsQueueParameters(inout w: json.Writer, v: UpdatePipeSourceSqsQueueParameters) {
     w.begin_object()
     match v.batch_size {
         Some(x) => {
@@ -3640,28 +3640,7 @@ fn js_UpdatePipeSourceSqsQueueParameters(inout w: json.Writer, v: UpdatePipeSour
     w.end_object()
 }
 
-fn js_UpdatePipeSourceActiveMQBrokerParameters(inout w: json.Writer, v: UpdatePipeSourceActiveMQBrokerParameters) {
-    w.begin_object()
-    w.key(sys.lit("Credentials"))
-    js_MQBrokerAccessCredentials(inout w, v.credentials)
-    match v.batch_size {
-        Some(x) => {
-            w.key(sys.lit("BatchSize"))
-            w.int(x as i64)
-        }
-        None => {}
-    }
-    match v.maximum_batching_window_in_seconds {
-        Some(x) => {
-            w.key(sys.lit("MaximumBatchingWindowInSeconds"))
-            w.int(x as i64)
-        }
-        None => {}
-    }
-    w.end_object()
-}
-
-fn js_UpdatePipeSourceRabbitMQBrokerParameters(inout w: json.Writer, v: UpdatePipeSourceRabbitMQBrokerParameters) {
+private fn js_UpdatePipeSourceActiveMQBrokerParameters(inout w: json.Writer, v: UpdatePipeSourceActiveMQBrokerParameters) {
     w.begin_object()
     w.key(sys.lit("Credentials"))
     js_MQBrokerAccessCredentials(inout w, v.credentials)
@@ -3682,7 +3661,28 @@ fn js_UpdatePipeSourceRabbitMQBrokerParameters(inout w: json.Writer, v: UpdatePi
     w.end_object()
 }
 
-fn js_UpdatePipeSourceManagedStreamingKafkaParameters(inout w: json.Writer, v: UpdatePipeSourceManagedStreamingKafkaParameters) {
+private fn js_UpdatePipeSourceRabbitMQBrokerParameters(inout w: json.Writer, v: UpdatePipeSourceRabbitMQBrokerParameters) {
+    w.begin_object()
+    w.key(sys.lit("Credentials"))
+    js_MQBrokerAccessCredentials(inout w, v.credentials)
+    match v.batch_size {
+        Some(x) => {
+            w.key(sys.lit("BatchSize"))
+            w.int(x as i64)
+        }
+        None => {}
+    }
+    match v.maximum_batching_window_in_seconds {
+        Some(x) => {
+            w.key(sys.lit("MaximumBatchingWindowInSeconds"))
+            w.int(x as i64)
+        }
+        None => {}
+    }
+    w.end_object()
+}
+
+private fn js_UpdatePipeSourceManagedStreamingKafkaParameters(inout w: json.Writer, v: UpdatePipeSourceManagedStreamingKafkaParameters) {
     w.begin_object()
     match v.batch_size {
         Some(x) => {
@@ -3708,7 +3708,7 @@ fn js_UpdatePipeSourceManagedStreamingKafkaParameters(inout w: json.Writer, v: U
     w.end_object()
 }
 
-fn js_UpdatePipeSourceSelfManagedKafkaParameters(inout w: json.Writer, v: UpdatePipeSourceSelfManagedKafkaParameters) {
+private fn js_UpdatePipeSourceSelfManagedKafkaParameters(inout w: json.Writer, v: UpdatePipeSourceSelfManagedKafkaParameters) {
     w.begin_object()
     match v.batch_size {
         Some(x) => {
@@ -3748,7 +3748,7 @@ fn js_UpdatePipeSourceSelfManagedKafkaParameters(inout w: json.Writer, v: Update
     w.end_object()
 }
 
-fn js_UpdatePipeSourceParameters(inout w: json.Writer, v: UpdatePipeSourceParameters) {
+private fn js_UpdatePipeSourceParameters(inout w: json.Writer, v: UpdatePipeSourceParameters) {
     w.begin_object()
     match v.filter_criteria {
         Some(x) => {
@@ -3809,7 +3809,7 @@ fn js_UpdatePipeSourceParameters(inout w: json.Writer, v: UpdatePipeSourceParame
     w.end_object()
 }
 
-fn js_UpdatePipeRequest(inout w: json.Writer, v: UpdatePipeRequest) {
+private fn js_UpdatePipeRequest(inout w: json.Writer, v: UpdatePipeRequest) {
     w.begin_object()
     match v.description {
         Some(x) => {
@@ -3879,7 +3879,7 @@ fn js_UpdatePipeRequest(inout w: json.Writer, v: UpdatePipeRequest) {
     w.end_object()
 }
 
-fn jd_UpdatePipeResponse(d: json.Doc, id: u32) -> UpdatePipeResponse {
+private fn jd_UpdatePipeResponse(d: json.Doc, id: u32) -> UpdatePipeResponse {
     UpdatePipeResponse(
         match codec.member(d, id, "Arn") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -3891,7 +3891,7 @@ fn jd_UpdatePipeResponse(d: json.Doc, id: u32) -> UpdatePipeResponse {
 }
 
 /// Create a pipe.
-pub fn create_pipe(c: Client, input: CreatePipeRequest) -> Result[CreatePipeResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_pipe(c: Client, input: CreatePipeRequest) -> Result[CreatePipeResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreatePipe")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3912,7 +3912,7 @@ pub fn create_pipe(c: Client, input: CreatePipeRequest) -> Result[CreatePipeResp
 }
 
 /// Delete an existing pipe.
-pub fn delete_pipe(c: Client, input: DeletePipeRequest) -> Result[DeletePipeResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_pipe(c: Client, input: DeletePipeRequest) -> Result[DeletePipeResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeletePipe")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -3929,7 +3929,7 @@ pub fn delete_pipe(c: Client, input: DeletePipeRequest) -> Result[DeletePipeResp
 }
 
 /// Get the information about an existing pipe.
-pub fn describe_pipe(c: Client, input: DescribePipeRequest) -> Result[DescribePipeResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_pipe(c: Client, input: DescribePipeRequest) -> Result[DescribePipeResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribePipe")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3946,7 +3946,7 @@ pub fn describe_pipe(c: Client, input: DescribePipeRequest) -> Result[DescribePi
 }
 
 /// Get the pipes associated with this account.
-pub fn list_pipes(c: Client, input: ListPipesRequest) -> Result[ListPipesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_pipes(c: Client, input: ListPipesRequest) -> Result[ListPipesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListPipes")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3990,7 +3990,7 @@ pub fn list_pipes(c: Client, input: ListPipesRequest) -> Result[ListPipesRespons
 }
 
 /// Every page of `list_pipes`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_pipes_pages(c: Client, input: ListPipesRequest, max_pages: usize) -> Result[List[ListPipesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_pipes_pages(c: Client, input: ListPipesRequest, max_pages: usize) -> Result[List[ListPipesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListPipesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -4013,7 +4013,7 @@ pub fn list_pipes_pages(c: Client, input: ListPipesRequest, max_pages: usize) ->
 }
 
 /// Displays the tags associated with a pipe.
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> Result[ListTagsForResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -4030,7 +4030,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceRequest) -> R
 }
 
 /// Start an existing pipe.
-pub fn start_pipe(c: Client, input: StartPipeRequest) -> Result[StartPipeResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_pipe(c: Client, input: StartPipeRequest) -> Result[StartPipeResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartPipe")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -4048,7 +4048,7 @@ pub fn start_pipe(c: Client, input: StartPipeRequest) -> Result[StartPipeRespons
 }
 
 /// Stop an existing pipe.
-pub fn stop_pipe(c: Client, input: StopPipeRequest) -> Result[StopPipeResponse, client.Error] uses net, io, clock, threads, fs {
+fn stop_pipe(c: Client, input: StopPipeRequest) -> Result[StopPipeResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StopPipe")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -4066,7 +4066,7 @@ pub fn stop_pipe(c: Client, input: StopPipeRequest) -> Result[StopPipeResponse, 
 }
 
 /// Assigns one or more tags (key-value pairs) to the specified pipe.
-pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -4083,7 +4083,7 @@ pub fn tag_resource(c: Client, input: TagResourceRequest) -> Result[TagResourceR
 }
 
 /// Removes one or more tags from the specified pipes.
-pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagResourceResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -4099,7 +4099,7 @@ pub fn untag_resource(c: Client, input: UntagResourceRequest) -> Result[UntagRes
 }
 
 /// Update an existing pipe.
-pub fn update_pipe(c: Client, input: UpdatePipeRequest) -> Result[UpdatePipeResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_pipe(c: Client, input: UpdatePipeRequest) -> Result[UpdatePipeResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdatePipe")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -4119,4 +4119,4 @@ pub fn update_pipe(c: Client, input: UpdatePipeRequest) -> Result[UpdatePipeResp
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pipes-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pipes-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pipes.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pipes.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pipes-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pipes-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pipes.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://pipes.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

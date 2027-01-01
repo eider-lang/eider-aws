@@ -15,237 +15,237 @@ import aws.client as runtime
 import aws.partitions
 
 /// A Redshift Data client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("Redshift Data"), String.from("redshift-data"), client.AwsJson1_1, String.from("2019-12-20"), rules, String.from("RedshiftData"), false)))
 }
 
 /// A parameter used in a SQL statement.
-pub type SqlParameter = { name: String, value: String }
+type SqlParameter = { name: String, value: String }
 
-pub type BatchExecuteStatementInput = { sqls: List[String], cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: Option[String], with_event: Option[bool], statement_name: Option[String], parameters: Option[List[SqlParameter]], workgroup_name: Option[String], client_token: Option[String], result_format: Option[String], session_keep_alive_seconds: Option[i32], session_id: Option[String], execution_mode: Option[String], wait_time_seconds: Option[i32] }
+type BatchExecuteStatementInput = { sqls: List[String], cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: Option[String], with_event: Option[bool], statement_name: Option[String], parameters: Option[List[SqlParameter]], workgroup_name: Option[String], client_token: Option[String], result_format: Option[String], session_keep_alive_seconds: Option[i32], session_id: Option[String], execution_mode: Option[String], wait_time_seconds: Option[i32] }
 
-pub type BatchExecuteStatementOutput = { id: Option[String], created_at: Option[time.Timestamp], cluster_identifier: Option[String], db_user: Option[String], db_groups: Option[List[String]], database: Option[String], secret_arn: Option[String], workgroup_name: Option[String], session_id: Option[String], status: Option[String], redshift_pid: Option[i64], has_result_set: Option[bool] }
+type BatchExecuteStatementOutput = { id: Option[String], created_at: Option[time.Timestamp], cluster_identifier: Option[String], db_user: Option[String], db_groups: Option[List[String]], database: Option[String], secret_arn: Option[String], workgroup_name: Option[String], session_id: Option[String], status: Option[String], redshift_pid: Option[i64], has_result_set: Option[bool] }
 
-pub type CancelStatementRequest = { id: String }
+type CancelStatementRequest = { id: String }
 
-pub type CancelStatementResponse = { status: Option[bool] }
+type CancelStatementResponse = { status: Option[bool] }
 
-pub type DescribeStatementRequest = { id: String, wait_time_seconds: Option[i32] }
+type DescribeStatementRequest = { id: String, wait_time_seconds: Option[i32] }
 
 /// Information about an SQL statement.
-pub type SubStatementData = { id: String, duration: i64, error: Option[String], status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], query_string: Option[String], result_rows: i64, result_size: i64, redshift_query_id: i64, redshift_query_uuid: Option[String], has_result_set: Option[bool] }
+type SubStatementData = { id: String, duration: i64, error: Option[String], status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], query_string: Option[String], result_rows: i64, result_size: i64, redshift_query_id: i64, redshift_query_uuid: Option[String], has_result_set: Option[bool] }
 
-pub type DescribeStatementResponse = { id: String, secret_arn: Option[String], db_user: Option[String], database: Option[String], cluster_identifier: Option[String], duration: i64, error: Option[String], status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], redshift_pid: i64, has_result_set: Option[bool], query_string: Option[String], result_rows: i64, result_size: i64, redshift_query_id: i64, redshift_query_uuid: Option[String], query_parameters: Option[List[SqlParameter]], sub_statements: Option[List[SubStatementData]], workgroup_name: Option[String], result_format: Option[String], session_id: Option[String], execution_mode: Option[String] }
+type DescribeStatementResponse = { id: String, secret_arn: Option[String], db_user: Option[String], database: Option[String], cluster_identifier: Option[String], duration: i64, error: Option[String], status: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], redshift_pid: i64, has_result_set: Option[bool], query_string: Option[String], result_rows: i64, result_size: i64, redshift_query_id: i64, redshift_query_uuid: Option[String], query_parameters: Option[List[SqlParameter]], sub_statements: Option[List[SubStatementData]], workgroup_name: Option[String], result_format: Option[String], session_id: Option[String], execution_mode: Option[String] }
 
-pub type DescribeTableRequest = { cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: String, connected_database: Option[String], schema: Option[String], table: Option[String], next_token: Option[String], max_results: Option[i32], workgroup_name: Option[String] }
+type DescribeTableRequest = { cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: String, connected_database: Option[String], schema: Option[String], table: Option[String], next_token: Option[String], max_results: Option[i32], workgroup_name: Option[String] }
 
 /// The properties (metadata) of a column.
-pub type ColumnMetadata = { is_case_sensitive: bool, is_currency: bool, is_signed: bool, label: Option[String], name: Option[String], nullable: i32, precision: i32, scale: i32, schema_name: Option[String], table_name: Option[String], type_name: Option[String], length: i32, column_default: Option[String] }
+type ColumnMetadata = { is_case_sensitive: bool, is_currency: bool, is_signed: bool, label: Option[String], name: Option[String], nullable: i32, precision: i32, scale: i32, schema_name: Option[String], table_name: Option[String], type_name: Option[String], length: i32, column_default: Option[String] }
 
-pub type DescribeTableResponse = { table_name: Option[String], column_list: Option[List[ColumnMetadata]], next_token: Option[String] }
+type DescribeTableResponse = { table_name: Option[String], column_list: Option[List[ColumnMetadata]], next_token: Option[String] }
 
-pub type ExecuteStatementInput = { sql: String, cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: Option[String], with_event: Option[bool], statement_name: Option[String], parameters: Option[List[SqlParameter]], workgroup_name: Option[String], client_token: Option[String], result_format: Option[String], session_keep_alive_seconds: Option[i32], session_id: Option[String], wait_time_seconds: Option[i32] }
+type ExecuteStatementInput = { sql: String, cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: Option[String], with_event: Option[bool], statement_name: Option[String], parameters: Option[List[SqlParameter]], workgroup_name: Option[String], client_token: Option[String], result_format: Option[String], session_keep_alive_seconds: Option[i32], session_id: Option[String], wait_time_seconds: Option[i32] }
 
-pub type ExecuteStatementOutput = { id: Option[String], created_at: Option[time.Timestamp], cluster_identifier: Option[String], db_user: Option[String], db_groups: Option[List[String]], database: Option[String], secret_arn: Option[String], workgroup_name: Option[String], session_id: Option[String], status: Option[String], redshift_pid: Option[i64], has_result_set: Option[bool] }
+type ExecuteStatementOutput = { id: Option[String], created_at: Option[time.Timestamp], cluster_identifier: Option[String], db_user: Option[String], db_groups: Option[List[String]], database: Option[String], secret_arn: Option[String], workgroup_name: Option[String], session_id: Option[String], status: Option[String], redshift_pid: Option[i64], has_result_set: Option[bool] }
 
-pub type GetStatementResultRequest = { id: String, next_token: Option[String], wait_time_seconds: Option[i32] }
+type GetStatementResultRequest = { id: String, next_token: Option[String], wait_time_seconds: Option[i32] }
 
 /// A data value in a column.
-pub type Field = | Field_isNull(v: bool) | Field_booleanValue(v: bool) | Field_longValue(v: i64) | Field_doubleValue(v: f64) | Field_stringValue(v: String) | Field_blobValue(v: List[u8]) | Field_Unknown(name: String)
+type Field = | Field_isNull(v: bool) | Field_booleanValue(v: bool) | Field_longValue(v: i64) | Field_doubleValue(v: f64) | Field_stringValue(v: String) | Field_blobValue(v: List[u8]) | Field_Unknown(name: String)
 
-pub type GetStatementResultResponse = { records: List[List[Field]], column_metadata: Option[List[ColumnMetadata]], total_num_rows: i64, next_token: Option[String] }
+type GetStatementResultResponse = { records: List[List[Field]], column_metadata: Option[List[ColumnMetadata]], total_num_rows: i64, next_token: Option[String] }
 
-pub type GetStatementResultV2Request = { id: String, next_token: Option[String], wait_time_seconds: Option[i32] }
+type GetStatementResultV2Request = { id: String, next_token: Option[String], wait_time_seconds: Option[i32] }
 
 /// The results of the SQL statement.
-pub type QueryRecords = | QueryRecords_CSVRecords(v: String) | QueryRecords_Unknown(name: String)
+type QueryRecords = | QueryRecords_CSVRecords(v: String) | QueryRecords_Unknown(name: String)
 
-pub type GetStatementResultV2Response = { records: List[QueryRecords], column_metadata: Option[List[ColumnMetadata]], total_num_rows: i64, result_format: Option[String], next_token: Option[String] }
+type GetStatementResultV2Response = { records: List[QueryRecords], column_metadata: Option[List[ColumnMetadata]], total_num_rows: i64, result_format: Option[String], next_token: Option[String] }
 
-pub type ListDatabasesRequest = { cluster_identifier: Option[String], database: Option[String], secret_arn: Option[String], db_user: Option[String], next_token: Option[String], max_results: Option[i32], workgroup_name: Option[String] }
+type ListDatabasesRequest = { cluster_identifier: Option[String], database: Option[String], secret_arn: Option[String], db_user: Option[String], next_token: Option[String], max_results: Option[i32], workgroup_name: Option[String] }
 
-pub type ListDatabasesResponse = { databases: Option[List[String]], next_token: Option[String] }
+type ListDatabasesResponse = { databases: Option[List[String]], next_token: Option[String] }
 
-pub type ListSchemasRequest = { cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: String, connected_database: Option[String], schema_pattern: Option[String], next_token: Option[String], max_results: Option[i32], workgroup_name: Option[String] }
+type ListSchemasRequest = { cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: String, connected_database: Option[String], schema_pattern: Option[String], next_token: Option[String], max_results: Option[i32], workgroup_name: Option[String] }
 
-pub type ListSchemasResponse = { schemas: Option[List[String]], next_token: Option[String] }
+type ListSchemasResponse = { schemas: Option[List[String]], next_token: Option[String] }
 
-pub type ListSessionsRequest = { next_token: Option[String], max_results: Option[i32], session_id: Option[String], status: Option[String], role_level: Option[bool], cluster_identifier: Option[String], workgroup_name: Option[String], database: Option[String] }
+type ListSessionsRequest = { next_token: Option[String], max_results: Option[i32], session_id: Option[String], status: Option[String], role_level: Option[bool], cluster_identifier: Option[String], workgroup_name: Option[String], database: Option[String] }
 
 /// Contains the metadata for a session returned by ListSessions, including its status, compute target, database connection, and lifecycle timestamps.
-pub type SessionData = { session_id: String, status: String, created_at: time.Timestamp, updated_at: Option[time.Timestamp], database: Option[String], db_user: Option[String], cluster_identifier: Option[String], workgroup_name: Option[String], session_alive_seconds: Option[i32], session_ttl: Option[time.Timestamp], current_statement_id: Option[String] }
+type SessionData = { session_id: String, status: String, created_at: time.Timestamp, updated_at: Option[time.Timestamp], database: Option[String], db_user: Option[String], cluster_identifier: Option[String], workgroup_name: Option[String], session_alive_seconds: Option[i32], session_ttl: Option[time.Timestamp], current_statement_id: Option[String] }
 
-pub type ListSessionsResponse = { sessions: List[SessionData], next_token: Option[String] }
+type ListSessionsResponse = { sessions: List[SessionData], next_token: Option[String] }
 
-pub type ListStatementsRequest = { next_token: Option[String], max_results: Option[i32], statement_name: Option[String], status: Option[String], role_level: Option[bool], database: Option[String], cluster_identifier: Option[String], workgroup_name: Option[String] }
+type ListStatementsRequest = { next_token: Option[String], max_results: Option[i32], statement_name: Option[String], status: Option[String], role_level: Option[bool], database: Option[String], cluster_identifier: Option[String], workgroup_name: Option[String] }
 
 /// The SQL statement to run.
-pub type StatementData = { id: String, query_string: Option[String], query_strings: Option[List[String]], secret_arn: Option[String], status: Option[String], statement_name: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], query_parameters: Option[List[SqlParameter]], is_batch_statement: Option[bool], result_format: Option[String], session_id: Option[String] }
+type StatementData = { id: String, query_string: Option[String], query_strings: Option[List[String]], secret_arn: Option[String], status: Option[String], statement_name: Option[String], created_at: Option[time.Timestamp], updated_at: Option[time.Timestamp], query_parameters: Option[List[SqlParameter]], is_batch_statement: Option[bool], result_format: Option[String], session_id: Option[String] }
 
-pub type ListStatementsResponse = { statements: List[StatementData], next_token: Option[String] }
+type ListStatementsResponse = { statements: List[StatementData], next_token: Option[String] }
 
-pub type ListTablesRequest = { cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: String, connected_database: Option[String], schema_pattern: Option[String], table_pattern: Option[String], next_token: Option[String], max_results: Option[i32], workgroup_name: Option[String] }
+type ListTablesRequest = { cluster_identifier: Option[String], secret_arn: Option[String], db_user: Option[String], database: String, connected_database: Option[String], schema_pattern: Option[String], table_pattern: Option[String], next_token: Option[String], max_results: Option[i32], workgroup_name: Option[String] }
 
 /// The properties of a table.
-pub type TableMember = { name: Option[String], type_: Option[String], schema: Option[String] }
+type TableMember = { name: Option[String], type_: Option[String], schema: Option[String] }
 
-pub type ListTablesResponse = { tables: Option[List[TableMember]], next_token: Option[String] }
+type ListTablesResponse = { tables: Option[List[TableMember]], next_token: Option[String] }
 
 /// A SqlParameter with its required members, the others unset.
-pub fn new_sql_parameter(name: String, value: String) -> SqlParameter { SqlParameter(name, value) }
+fn new_sql_parameter(name: String, value: String) -> SqlParameter { SqlParameter(name, value) }
 
-fn zero_SqlParameter() -> SqlParameter { SqlParameter(String.from(""), String.from("")) }
+private fn zero_SqlParameter() -> SqlParameter { SqlParameter(String.from(""), String.from("")) }
 
 /// A BatchExecuteStatementInput with its required members, the others unset.
-pub fn new_batch_execute_statement_input() -> BatchExecuteStatementInput { BatchExecuteStatementInput(List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_batch_execute_statement_input() -> BatchExecuteStatementInput { BatchExecuteStatementInput(List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_BatchExecuteStatementInput() -> BatchExecuteStatementInput { BatchExecuteStatementInput(List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_BatchExecuteStatementInput() -> BatchExecuteStatementInput { BatchExecuteStatementInput(List.new(), None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A BatchExecuteStatementOutput with its required members, the others unset.
-pub fn new_batch_execute_statement_output() -> BatchExecuteStatementOutput { BatchExecuteStatementOutput(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_batch_execute_statement_output() -> BatchExecuteStatementOutput { BatchExecuteStatementOutput(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_BatchExecuteStatementOutput() -> BatchExecuteStatementOutput { BatchExecuteStatementOutput(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_BatchExecuteStatementOutput() -> BatchExecuteStatementOutput { BatchExecuteStatementOutput(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CancelStatementRequest with its required members, the others unset.
-pub fn new_cancel_statement_request(id: String) -> CancelStatementRequest { CancelStatementRequest(id) }
+fn new_cancel_statement_request(id: String) -> CancelStatementRequest { CancelStatementRequest(id) }
 
-fn zero_CancelStatementRequest() -> CancelStatementRequest { CancelStatementRequest(String.from("")) }
+private fn zero_CancelStatementRequest() -> CancelStatementRequest { CancelStatementRequest(String.from("")) }
 
 /// A CancelStatementResponse with its required members, the others unset.
-pub fn new_cancel_statement_response() -> CancelStatementResponse { CancelStatementResponse(None) }
+fn new_cancel_statement_response() -> CancelStatementResponse { CancelStatementResponse(None) }
 
-fn zero_CancelStatementResponse() -> CancelStatementResponse { CancelStatementResponse(None) }
+private fn zero_CancelStatementResponse() -> CancelStatementResponse { CancelStatementResponse(None) }
 
 /// A DescribeStatementRequest with its required members, the others unset.
-pub fn new_describe_statement_request(id: String) -> DescribeStatementRequest { DescribeStatementRequest(id, None) }
+fn new_describe_statement_request(id: String) -> DescribeStatementRequest { DescribeStatementRequest(id, None) }
 
-fn zero_DescribeStatementRequest() -> DescribeStatementRequest { DescribeStatementRequest(String.from(""), None) }
+private fn zero_DescribeStatementRequest() -> DescribeStatementRequest { DescribeStatementRequest(String.from(""), None) }
 
 /// A SubStatementData with its required members, the others unset.
-pub fn new_sub_statement_data(id: String) -> SubStatementData { SubStatementData(id, 0, None, None, None, None, None, 0, 0, 0, None, None) }
+fn new_sub_statement_data(id: String) -> SubStatementData { SubStatementData(id, 0, None, None, None, None, None, 0, 0, 0, None, None) }
 
-fn zero_SubStatementData() -> SubStatementData { SubStatementData(String.from(""), 0, None, None, None, None, None, 0, 0, 0, None, None) }
+private fn zero_SubStatementData() -> SubStatementData { SubStatementData(String.from(""), 0, None, None, None, None, None, 0, 0, 0, None, None) }
 
 /// A DescribeStatementResponse with its required members, the others unset.
-pub fn new_describe_statement_response(id: String) -> DescribeStatementResponse { DescribeStatementResponse(id, None, None, None, None, 0, None, None, None, None, 0, None, None, 0, 0, 0, None, None, None, None, None, None, None) }
+fn new_describe_statement_response(id: String) -> DescribeStatementResponse { DescribeStatementResponse(id, None, None, None, None, 0, None, None, None, None, 0, None, None, 0, 0, 0, None, None, None, None, None, None, None) }
 
-fn zero_DescribeStatementResponse() -> DescribeStatementResponse { DescribeStatementResponse(String.from(""), None, None, None, None, 0, None, None, None, None, 0, None, None, 0, 0, 0, None, None, None, None, None, None, None) }
+private fn zero_DescribeStatementResponse() -> DescribeStatementResponse { DescribeStatementResponse(String.from(""), None, None, None, None, 0, None, None, None, None, 0, None, None, 0, 0, 0, None, None, None, None, None, None, None) }
 
 /// A DescribeTableRequest with its required members, the others unset.
-pub fn new_describe_table_request(database: String) -> DescribeTableRequest { DescribeTableRequest(None, None, None, database, None, None, None, None, None, None) }
+fn new_describe_table_request(database: String) -> DescribeTableRequest { DescribeTableRequest(None, None, None, database, None, None, None, None, None, None) }
 
-fn zero_DescribeTableRequest() -> DescribeTableRequest { DescribeTableRequest(None, None, None, String.from(""), None, None, None, None, None, None) }
+private fn zero_DescribeTableRequest() -> DescribeTableRequest { DescribeTableRequest(None, None, None, String.from(""), None, None, None, None, None, None) }
 
 /// A ColumnMetadata with its required members, the others unset.
-pub fn new_column_metadata() -> ColumnMetadata { ColumnMetadata(false, false, false, None, None, 0, 0, 0, None, None, None, 0, None) }
+fn new_column_metadata() -> ColumnMetadata { ColumnMetadata(false, false, false, None, None, 0, 0, 0, None, None, None, 0, None) }
 
-fn zero_ColumnMetadata() -> ColumnMetadata { ColumnMetadata(false, false, false, None, None, 0, 0, 0, None, None, None, 0, None) }
+private fn zero_ColumnMetadata() -> ColumnMetadata { ColumnMetadata(false, false, false, None, None, 0, 0, 0, None, None, None, 0, None) }
 
 /// A DescribeTableResponse with its required members, the others unset.
-pub fn new_describe_table_response() -> DescribeTableResponse { DescribeTableResponse(None, None, None) }
+fn new_describe_table_response() -> DescribeTableResponse { DescribeTableResponse(None, None, None) }
 
-fn zero_DescribeTableResponse() -> DescribeTableResponse { DescribeTableResponse(None, None, None) }
+private fn zero_DescribeTableResponse() -> DescribeTableResponse { DescribeTableResponse(None, None, None) }
 
 /// A ExecuteStatementInput with its required members, the others unset.
-pub fn new_execute_statement_input(sql: String) -> ExecuteStatementInput { ExecuteStatementInput(sql, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_execute_statement_input(sql: String) -> ExecuteStatementInput { ExecuteStatementInput(sql, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ExecuteStatementInput() -> ExecuteStatementInput { ExecuteStatementInput(String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ExecuteStatementInput() -> ExecuteStatementInput { ExecuteStatementInput(String.from(""), None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ExecuteStatementOutput with its required members, the others unset.
-pub fn new_execute_statement_output() -> ExecuteStatementOutput { ExecuteStatementOutput(None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_execute_statement_output() -> ExecuteStatementOutput { ExecuteStatementOutput(None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_ExecuteStatementOutput() -> ExecuteStatementOutput { ExecuteStatementOutput(None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_ExecuteStatementOutput() -> ExecuteStatementOutput { ExecuteStatementOutput(None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetStatementResultRequest with its required members, the others unset.
-pub fn new_get_statement_result_request(id: String) -> GetStatementResultRequest { GetStatementResultRequest(id, None, None) }
+fn new_get_statement_result_request(id: String) -> GetStatementResultRequest { GetStatementResultRequest(id, None, None) }
 
-fn zero_GetStatementResultRequest() -> GetStatementResultRequest { GetStatementResultRequest(String.from(""), None, None) }
+private fn zero_GetStatementResultRequest() -> GetStatementResultRequest { GetStatementResultRequest(String.from(""), None, None) }
 
 /// A GetStatementResultResponse with its required members, the others unset.
-pub fn new_get_statement_result_response() -> GetStatementResultResponse { GetStatementResultResponse(List.new(), None, 0, None) }
+fn new_get_statement_result_response() -> GetStatementResultResponse { GetStatementResultResponse(List.new(), None, 0, None) }
 
-fn zero_GetStatementResultResponse() -> GetStatementResultResponse { GetStatementResultResponse(List.new(), None, 0, None) }
+private fn zero_GetStatementResultResponse() -> GetStatementResultResponse { GetStatementResultResponse(List.new(), None, 0, None) }
 
 /// A GetStatementResultV2Request with its required members, the others unset.
-pub fn new_get_statement_result_v2_request(id: String) -> GetStatementResultV2Request { GetStatementResultV2Request(id, None, None) }
+fn new_get_statement_result_v2_request(id: String) -> GetStatementResultV2Request { GetStatementResultV2Request(id, None, None) }
 
-fn zero_GetStatementResultV2Request() -> GetStatementResultV2Request { GetStatementResultV2Request(String.from(""), None, None) }
+private fn zero_GetStatementResultV2Request() -> GetStatementResultV2Request { GetStatementResultV2Request(String.from(""), None, None) }
 
 /// A GetStatementResultV2Response with its required members, the others unset.
-pub fn new_get_statement_result_v2_response() -> GetStatementResultV2Response { GetStatementResultV2Response(List.new(), None, 0, None, None) }
+fn new_get_statement_result_v2_response() -> GetStatementResultV2Response { GetStatementResultV2Response(List.new(), None, 0, None, None) }
 
-fn zero_GetStatementResultV2Response() -> GetStatementResultV2Response { GetStatementResultV2Response(List.new(), None, 0, None, None) }
+private fn zero_GetStatementResultV2Response() -> GetStatementResultV2Response { GetStatementResultV2Response(List.new(), None, 0, None, None) }
 
 /// A ListDatabasesRequest with its required members, the others unset.
-pub fn new_list_databases_request() -> ListDatabasesRequest { ListDatabasesRequest(None, None, None, None, None, None, None) }
+fn new_list_databases_request() -> ListDatabasesRequest { ListDatabasesRequest(None, None, None, None, None, None, None) }
 
-fn zero_ListDatabasesRequest() -> ListDatabasesRequest { ListDatabasesRequest(None, None, None, None, None, None, None) }
+private fn zero_ListDatabasesRequest() -> ListDatabasesRequest { ListDatabasesRequest(None, None, None, None, None, None, None) }
 
 /// A ListDatabasesResponse with its required members, the others unset.
-pub fn new_list_databases_response() -> ListDatabasesResponse { ListDatabasesResponse(None, None) }
+fn new_list_databases_response() -> ListDatabasesResponse { ListDatabasesResponse(None, None) }
 
-fn zero_ListDatabasesResponse() -> ListDatabasesResponse { ListDatabasesResponse(None, None) }
+private fn zero_ListDatabasesResponse() -> ListDatabasesResponse { ListDatabasesResponse(None, None) }
 
 /// A ListSchemasRequest with its required members, the others unset.
-pub fn new_list_schemas_request(database: String) -> ListSchemasRequest { ListSchemasRequest(None, None, None, database, None, None, None, None, None) }
+fn new_list_schemas_request(database: String) -> ListSchemasRequest { ListSchemasRequest(None, None, None, database, None, None, None, None, None) }
 
-fn zero_ListSchemasRequest() -> ListSchemasRequest { ListSchemasRequest(None, None, None, String.from(""), None, None, None, None, None) }
+private fn zero_ListSchemasRequest() -> ListSchemasRequest { ListSchemasRequest(None, None, None, String.from(""), None, None, None, None, None) }
 
 /// A ListSchemasResponse with its required members, the others unset.
-pub fn new_list_schemas_response() -> ListSchemasResponse { ListSchemasResponse(None, None) }
+fn new_list_schemas_response() -> ListSchemasResponse { ListSchemasResponse(None, None) }
 
-fn zero_ListSchemasResponse() -> ListSchemasResponse { ListSchemasResponse(None, None) }
+private fn zero_ListSchemasResponse() -> ListSchemasResponse { ListSchemasResponse(None, None) }
 
 /// A ListSessionsRequest with its required members, the others unset.
-pub fn new_list_sessions_request() -> ListSessionsRequest { ListSessionsRequest(None, None, None, None, None, None, None, None) }
+fn new_list_sessions_request() -> ListSessionsRequest { ListSessionsRequest(None, None, None, None, None, None, None, None) }
 
-fn zero_ListSessionsRequest() -> ListSessionsRequest { ListSessionsRequest(None, None, None, None, None, None, None, None) }
+private fn zero_ListSessionsRequest() -> ListSessionsRequest { ListSessionsRequest(None, None, None, None, None, None, None, None) }
 
 /// A SessionData with its required members, the others unset.
-pub fn new_session_data(session_id: String, status: String, created_at: time.Timestamp) -> SessionData { SessionData(session_id, status, created_at, None, None, None, None, None, None, None, None) }
+fn new_session_data(session_id: String, status: String, created_at: time.Timestamp) -> SessionData { SessionData(session_id, status, created_at, None, None, None, None, None, None, None, None) }
 
-fn zero_SessionData() -> SessionData { SessionData(String.from(""), String.from(""), time.unix(0), None, None, None, None, None, None, None, None) }
+private fn zero_SessionData() -> SessionData { SessionData(String.from(""), String.from(""), time.unix(0), None, None, None, None, None, None, None, None) }
 
 /// A ListSessionsResponse with its required members, the others unset.
-pub fn new_list_sessions_response() -> ListSessionsResponse { ListSessionsResponse(List.new(), None) }
+fn new_list_sessions_response() -> ListSessionsResponse { ListSessionsResponse(List.new(), None) }
 
-fn zero_ListSessionsResponse() -> ListSessionsResponse { ListSessionsResponse(List.new(), None) }
+private fn zero_ListSessionsResponse() -> ListSessionsResponse { ListSessionsResponse(List.new(), None) }
 
 /// A ListStatementsRequest with its required members, the others unset.
-pub fn new_list_statements_request() -> ListStatementsRequest { ListStatementsRequest(None, None, None, None, None, None, None, None) }
+fn new_list_statements_request() -> ListStatementsRequest { ListStatementsRequest(None, None, None, None, None, None, None, None) }
 
-fn zero_ListStatementsRequest() -> ListStatementsRequest { ListStatementsRequest(None, None, None, None, None, None, None, None) }
+private fn zero_ListStatementsRequest() -> ListStatementsRequest { ListStatementsRequest(None, None, None, None, None, None, None, None) }
 
 /// A StatementData with its required members, the others unset.
-pub fn new_statement_data(id: String) -> StatementData { StatementData(id, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_statement_data(id: String) -> StatementData { StatementData(id, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_StatementData() -> StatementData { StatementData(String.from(""), None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_StatementData() -> StatementData { StatementData(String.from(""), None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ListStatementsResponse with its required members, the others unset.
-pub fn new_list_statements_response() -> ListStatementsResponse { ListStatementsResponse(List.new(), None) }
+fn new_list_statements_response() -> ListStatementsResponse { ListStatementsResponse(List.new(), None) }
 
-fn zero_ListStatementsResponse() -> ListStatementsResponse { ListStatementsResponse(List.new(), None) }
+private fn zero_ListStatementsResponse() -> ListStatementsResponse { ListStatementsResponse(List.new(), None) }
 
 /// A ListTablesRequest with its required members, the others unset.
-pub fn new_list_tables_request(database: String) -> ListTablesRequest { ListTablesRequest(None, None, None, database, None, None, None, None, None, None) }
+fn new_list_tables_request(database: String) -> ListTablesRequest { ListTablesRequest(None, None, None, database, None, None, None, None, None, None) }
 
-fn zero_ListTablesRequest() -> ListTablesRequest { ListTablesRequest(None, None, None, String.from(""), None, None, None, None, None, None) }
+private fn zero_ListTablesRequest() -> ListTablesRequest { ListTablesRequest(None, None, None, String.from(""), None, None, None, None, None, None) }
 
 /// A TableMember with its required members, the others unset.
-pub fn new_table_member() -> TableMember { TableMember(None, None, None) }
+fn new_table_member() -> TableMember { TableMember(None, None, None) }
 
-fn zero_TableMember() -> TableMember { TableMember(None, None, None) }
+private fn zero_TableMember() -> TableMember { TableMember(None, None, None) }
 
 /// A ListTablesResponse with its required members, the others unset.
-pub fn new_list_tables_response() -> ListTablesResponse { ListTablesResponse(None, None) }
+fn new_list_tables_response() -> ListTablesResponse { ListTablesResponse(None, None) }
 
-fn zero_ListTablesResponse() -> ListTablesResponse { ListTablesResponse(None, None) }
+private fn zero_ListTablesResponse() -> ListTablesResponse { ListTablesResponse(None, None) }
 
-fn js_CSqlList(inout w: json.Writer, v: List[String]) {
+private fn js_CSqlList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -253,7 +253,7 @@ fn js_CSqlList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_SqlParameter(inout w: json.Writer, v: SqlParameter) {
+private fn js_SqlParameter(inout w: json.Writer, v: SqlParameter) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -262,14 +262,14 @@ fn js_SqlParameter(inout w: json.Writer, v: SqlParameter) {
     w.end_object()
 }
 
-fn jd_SqlParameter(d: json.Doc, id: u32) -> SqlParameter {
+private fn jd_SqlParameter(d: json.Doc, id: u32) -> SqlParameter {
     SqlParameter(
         match codec.member(d, id, "name") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "value") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CSqlParametersList(inout w: json.Writer, v: List[SqlParameter]) {
+private fn js_CSqlParametersList(inout w: json.Writer, v: List[SqlParameter]) {
     w.begin_array()
     for x in v {
         js_SqlParameter(inout w, x)
@@ -277,7 +277,7 @@ fn js_CSqlParametersList(inout w: json.Writer, v: List[SqlParameter]) {
     w.end_array()
 }
 
-fn jd_CSqlParametersList(d: json.Doc, id: u32) -> List[SqlParameter] {
+private fn jd_CSqlParametersList(d: json.Doc, id: u32) -> List[SqlParameter] {
     let mut out: List[SqlParameter] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -286,7 +286,7 @@ fn jd_CSqlParametersList(d: json.Doc, id: u32) -> List[SqlParameter] {
     out
 }
 
-fn js_BatchExecuteStatementInput(inout w: json.Writer, v: BatchExecuteStatementInput) {
+private fn js_BatchExecuteStatementInput(inout w: json.Writer, v: BatchExecuteStatementInput) {
     w.begin_object()
     w.key(sys.lit("Sqls"))
     js_CSqlList(inout w, v.sqls)
@@ -391,7 +391,7 @@ fn js_BatchExecuteStatementInput(inout w: json.Writer, v: BatchExecuteStatementI
     w.end_object()
 }
 
-fn jd_CDbGroupList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CDbGroupList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -400,7 +400,7 @@ fn jd_CDbGroupList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_BatchExecuteStatementOutput(d: json.Doc, id: u32) -> BatchExecuteStatementOutput {
+private fn jd_BatchExecuteStatementOutput(d: json.Doc, id: u32) -> BatchExecuteStatementOutput {
     BatchExecuteStatementOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CreatedAt") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -417,20 +417,20 @@ fn jd_BatchExecuteStatementOutput(d: json.Doc, id: u32) -> BatchExecuteStatement
     )
 }
 
-fn js_CancelStatementRequest(inout w: json.Writer, v: CancelStatementRequest) {
+private fn js_CancelStatementRequest(inout w: json.Writer, v: CancelStatementRequest) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
     w.end_object()
 }
 
-fn jd_CancelStatementResponse(d: json.Doc, id: u32) -> CancelStatementResponse {
+private fn jd_CancelStatementResponse(d: json.Doc, id: u32) -> CancelStatementResponse {
     CancelStatementResponse(
         match codec.member(d, id, "Status") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn js_DescribeStatementRequest(inout w: json.Writer, v: DescribeStatementRequest) {
+private fn js_DescribeStatementRequest(inout w: json.Writer, v: DescribeStatementRequest) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
@@ -444,7 +444,7 @@ fn js_DescribeStatementRequest(inout w: json.Writer, v: DescribeStatementRequest
     w.end_object()
 }
 
-fn jd_SubStatementData(d: json.Doc, id: u32) -> SubStatementData {
+private fn jd_SubStatementData(d: json.Doc, id: u32) -> SubStatementData {
     SubStatementData(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Duration") { Some(n) => codec.j_i64(d, n), None => 0 },
@@ -461,7 +461,7 @@ fn jd_SubStatementData(d: json.Doc, id: u32) -> SubStatementData {
     )
 }
 
-fn jd_CSubStatementList(d: json.Doc, id: u32) -> List[SubStatementData] {
+private fn jd_CSubStatementList(d: json.Doc, id: u32) -> List[SubStatementData] {
     let mut out: List[SubStatementData] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -470,7 +470,7 @@ fn jd_CSubStatementList(d: json.Doc, id: u32) -> List[SubStatementData] {
     out
 }
 
-fn jd_DescribeStatementResponse(d: json.Doc, id: u32) -> DescribeStatementResponse {
+private fn jd_DescribeStatementResponse(d: json.Doc, id: u32) -> DescribeStatementResponse {
     DescribeStatementResponse(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "SecretArn") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -498,7 +498,7 @@ fn jd_DescribeStatementResponse(d: json.Doc, id: u32) -> DescribeStatementRespon
     )
 }
 
-fn js_DescribeTableRequest(inout w: json.Writer, v: DescribeTableRequest) {
+private fn js_DescribeTableRequest(inout w: json.Writer, v: DescribeTableRequest) {
     w.begin_object()
     match v.cluster_identifier {
         Some(x) => {
@@ -568,7 +568,7 @@ fn js_DescribeTableRequest(inout w: json.Writer, v: DescribeTableRequest) {
     w.end_object()
 }
 
-fn jd_ColumnMetadata(d: json.Doc, id: u32) -> ColumnMetadata {
+private fn jd_ColumnMetadata(d: json.Doc, id: u32) -> ColumnMetadata {
     ColumnMetadata(
         match codec.member(d, id, "isCaseSensitive") { Some(n) => codec.j_bool(d, n), None => false },
         match codec.member(d, id, "isCurrency") { Some(n) => codec.j_bool(d, n), None => false },
@@ -586,7 +586,7 @@ fn jd_ColumnMetadata(d: json.Doc, id: u32) -> ColumnMetadata {
     )
 }
 
-fn jd_CColumnList(d: json.Doc, id: u32) -> List[ColumnMetadata] {
+private fn jd_CColumnList(d: json.Doc, id: u32) -> List[ColumnMetadata] {
     let mut out: List[ColumnMetadata] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -595,7 +595,7 @@ fn jd_CColumnList(d: json.Doc, id: u32) -> List[ColumnMetadata] {
     out
 }
 
-fn jd_DescribeTableResponse(d: json.Doc, id: u32) -> DescribeTableResponse {
+private fn jd_DescribeTableResponse(d: json.Doc, id: u32) -> DescribeTableResponse {
     DescribeTableResponse(
         match codec.member(d, id, "TableName") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "ColumnList") { Some(n) => Some(jd_CColumnList(d, n)), None => None },
@@ -603,7 +603,7 @@ fn jd_DescribeTableResponse(d: json.Doc, id: u32) -> DescribeTableResponse {
     )
 }
 
-fn js_ExecuteStatementInput(inout w: json.Writer, v: ExecuteStatementInput) {
+private fn js_ExecuteStatementInput(inout w: json.Writer, v: ExecuteStatementInput) {
     w.begin_object()
     w.key(sys.lit("Sql"))
     w.string(v.sql.bytes())
@@ -701,7 +701,7 @@ fn js_ExecuteStatementInput(inout w: json.Writer, v: ExecuteStatementInput) {
     w.end_object()
 }
 
-fn jd_ExecuteStatementOutput(d: json.Doc, id: u32) -> ExecuteStatementOutput {
+private fn jd_ExecuteStatementOutput(d: json.Doc, id: u32) -> ExecuteStatementOutput {
     ExecuteStatementOutput(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CreatedAt") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -718,7 +718,7 @@ fn jd_ExecuteStatementOutput(d: json.Doc, id: u32) -> ExecuteStatementOutput {
     )
 }
 
-fn js_GetStatementResultRequest(inout w: json.Writer, v: GetStatementResultRequest) {
+private fn js_GetStatementResultRequest(inout w: json.Writer, v: GetStatementResultRequest) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
@@ -739,7 +739,7 @@ fn js_GetStatementResultRequest(inout w: json.Writer, v: GetStatementResultReque
     w.end_object()
 }
 
-fn jd_Field(d: json.Doc, id: u32) -> Field {
+private fn jd_Field(d: json.Doc, id: u32) -> Field {
     match codec.member(d, id, "isNull") {
         Some(n) => return Field_isNull(codec.j_bool(d, n))
         None => {}
@@ -773,7 +773,7 @@ fn jd_Field(d: json.Doc, id: u32) -> Field {
     Field_Unknown(String.from(""))
 }
 
-fn jd_CFieldList(d: json.Doc, id: u32) -> List[Field] {
+private fn jd_CFieldList(d: json.Doc, id: u32) -> List[Field] {
     let mut out: List[Field] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -782,7 +782,7 @@ fn jd_CFieldList(d: json.Doc, id: u32) -> List[Field] {
     out
 }
 
-fn jd_CSqlRecords(d: json.Doc, id: u32) -> List[List[Field]] {
+private fn jd_CSqlRecords(d: json.Doc, id: u32) -> List[List[Field]] {
     let mut out: List[List[Field]] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -791,7 +791,7 @@ fn jd_CSqlRecords(d: json.Doc, id: u32) -> List[List[Field]] {
     out
 }
 
-fn jd_CColumnMetadataList(d: json.Doc, id: u32) -> List[ColumnMetadata] {
+private fn jd_CColumnMetadataList(d: json.Doc, id: u32) -> List[ColumnMetadata] {
     let mut out: List[ColumnMetadata] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -800,7 +800,7 @@ fn jd_CColumnMetadataList(d: json.Doc, id: u32) -> List[ColumnMetadata] {
     out
 }
 
-fn jd_GetStatementResultResponse(d: json.Doc, id: u32) -> GetStatementResultResponse {
+private fn jd_GetStatementResultResponse(d: json.Doc, id: u32) -> GetStatementResultResponse {
     GetStatementResultResponse(
         match codec.member(d, id, "Records") { Some(n) => jd_CSqlRecords(d, n), None => List.new() },
         match codec.member(d, id, "ColumnMetadata") { Some(n) => Some(jd_CColumnMetadataList(d, n)), None => None },
@@ -809,7 +809,7 @@ fn jd_GetStatementResultResponse(d: json.Doc, id: u32) -> GetStatementResultResp
     )
 }
 
-fn js_GetStatementResultV2Request(inout w: json.Writer, v: GetStatementResultV2Request) {
+private fn js_GetStatementResultV2Request(inout w: json.Writer, v: GetStatementResultV2Request) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
@@ -830,7 +830,7 @@ fn js_GetStatementResultV2Request(inout w: json.Writer, v: GetStatementResultV2R
     w.end_object()
 }
 
-fn jd_QueryRecords(d: json.Doc, id: u32) -> QueryRecords {
+private fn jd_QueryRecords(d: json.Doc, id: u32) -> QueryRecords {
     match codec.member(d, id, "CSVRecords") {
         Some(n) => return QueryRecords_CSVRecords(codec.j_string(d, n))
         None => {}
@@ -844,7 +844,7 @@ fn jd_QueryRecords(d: json.Doc, id: u32) -> QueryRecords {
     QueryRecords_Unknown(String.from(""))
 }
 
-fn jd_CFormattedSqlRecords(d: json.Doc, id: u32) -> List[QueryRecords] {
+private fn jd_CFormattedSqlRecords(d: json.Doc, id: u32) -> List[QueryRecords] {
     let mut out: List[QueryRecords] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -853,7 +853,7 @@ fn jd_CFormattedSqlRecords(d: json.Doc, id: u32) -> List[QueryRecords] {
     out
 }
 
-fn jd_GetStatementResultV2Response(d: json.Doc, id: u32) -> GetStatementResultV2Response {
+private fn jd_GetStatementResultV2Response(d: json.Doc, id: u32) -> GetStatementResultV2Response {
     GetStatementResultV2Response(
         match codec.member(d, id, "Records") { Some(n) => jd_CFormattedSqlRecords(d, n), None => List.new() },
         match codec.member(d, id, "ColumnMetadata") { Some(n) => Some(jd_CColumnMetadataList(d, n)), None => None },
@@ -863,7 +863,7 @@ fn jd_GetStatementResultV2Response(d: json.Doc, id: u32) -> GetStatementResultV2
     )
 }
 
-fn js_ListDatabasesRequest(inout w: json.Writer, v: ListDatabasesRequest) {
+private fn js_ListDatabasesRequest(inout w: json.Writer, v: ListDatabasesRequest) {
     w.begin_object()
     match v.cluster_identifier {
         Some(x) => {
@@ -917,7 +917,7 @@ fn js_ListDatabasesRequest(inout w: json.Writer, v: ListDatabasesRequest) {
     w.end_object()
 }
 
-fn jd_CDatabaseList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CDatabaseList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -926,14 +926,14 @@ fn jd_CDatabaseList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_ListDatabasesResponse(d: json.Doc, id: u32) -> ListDatabasesResponse {
+private fn jd_ListDatabasesResponse(d: json.Doc, id: u32) -> ListDatabasesResponse {
     ListDatabasesResponse(
         match codec.member(d, id, "Databases") { Some(n) => Some(jd_CDatabaseList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListSchemasRequest(inout w: json.Writer, v: ListSchemasRequest) {
+private fn js_ListSchemasRequest(inout w: json.Writer, v: ListSchemasRequest) {
     w.begin_object()
     match v.cluster_identifier {
         Some(x) => {
@@ -996,7 +996,7 @@ fn js_ListSchemasRequest(inout w: json.Writer, v: ListSchemasRequest) {
     w.end_object()
 }
 
-fn jd_CSchemaList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSchemaList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1005,14 +1005,14 @@ fn jd_CSchemaList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_ListSchemasResponse(d: json.Doc, id: u32) -> ListSchemasResponse {
+private fn jd_ListSchemasResponse(d: json.Doc, id: u32) -> ListSchemasResponse {
     ListSchemasResponse(
         match codec.member(d, id, "Schemas") { Some(n) => Some(jd_CSchemaList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListSessionsRequest(inout w: json.Writer, v: ListSessionsRequest) {
+private fn js_ListSessionsRequest(inout w: json.Writer, v: ListSessionsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1073,7 +1073,7 @@ fn js_ListSessionsRequest(inout w: json.Writer, v: ListSessionsRequest) {
     w.end_object()
 }
 
-fn jd_SessionData(d: json.Doc, id: u32) -> SessionData {
+private fn jd_SessionData(d: json.Doc, id: u32) -> SessionData {
     SessionData(
         match codec.member(d, id, "SessionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "Status") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1089,7 +1089,7 @@ fn jd_SessionData(d: json.Doc, id: u32) -> SessionData {
     )
 }
 
-fn jd_CSessionList(d: json.Doc, id: u32) -> List[SessionData] {
+private fn jd_CSessionList(d: json.Doc, id: u32) -> List[SessionData] {
     let mut out: List[SessionData] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1098,14 +1098,14 @@ fn jd_CSessionList(d: json.Doc, id: u32) -> List[SessionData] {
     out
 }
 
-fn jd_ListSessionsResponse(d: json.Doc, id: u32) -> ListSessionsResponse {
+private fn jd_ListSessionsResponse(d: json.Doc, id: u32) -> ListSessionsResponse {
     ListSessionsResponse(
         match codec.member(d, id, "Sessions") { Some(n) => jd_CSessionList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListStatementsRequest(inout w: json.Writer, v: ListStatementsRequest) {
+private fn js_ListStatementsRequest(inout w: json.Writer, v: ListStatementsRequest) {
     w.begin_object()
     match v.next_token {
         Some(x) => {
@@ -1166,7 +1166,7 @@ fn js_ListStatementsRequest(inout w: json.Writer, v: ListStatementsRequest) {
     w.end_object()
 }
 
-fn jd_CStatementStringList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CStatementStringList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1175,7 +1175,7 @@ fn jd_CStatementStringList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_StatementData(d: json.Doc, id: u32) -> StatementData {
+private fn jd_StatementData(d: json.Doc, id: u32) -> StatementData {
     StatementData(
         match codec.member(d, id, "Id") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "QueryString") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1192,7 +1192,7 @@ fn jd_StatementData(d: json.Doc, id: u32) -> StatementData {
     )
 }
 
-fn jd_CStatementList(d: json.Doc, id: u32) -> List[StatementData] {
+private fn jd_CStatementList(d: json.Doc, id: u32) -> List[StatementData] {
     let mut out: List[StatementData] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1201,14 +1201,14 @@ fn jd_CStatementList(d: json.Doc, id: u32) -> List[StatementData] {
     out
 }
 
-fn jd_ListStatementsResponse(d: json.Doc, id: u32) -> ListStatementsResponse {
+private fn jd_ListStatementsResponse(d: json.Doc, id: u32) -> ListStatementsResponse {
     ListStatementsResponse(
         match codec.member(d, id, "Statements") { Some(n) => jd_CStatementList(d, n), None => List.new() },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTablesRequest(inout w: json.Writer, v: ListTablesRequest) {
+private fn js_ListTablesRequest(inout w: json.Writer, v: ListTablesRequest) {
     w.begin_object()
     match v.cluster_identifier {
         Some(x) => {
@@ -1278,7 +1278,7 @@ fn js_ListTablesRequest(inout w: json.Writer, v: ListTablesRequest) {
     w.end_object()
 }
 
-fn jd_TableMember(d: json.Doc, id: u32) -> TableMember {
+private fn jd_TableMember(d: json.Doc, id: u32) -> TableMember {
     TableMember(
         match codec.member(d, id, "name") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "type") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1286,7 +1286,7 @@ fn jd_TableMember(d: json.Doc, id: u32) -> TableMember {
     )
 }
 
-fn jd_CTableList(d: json.Doc, id: u32) -> List[TableMember] {
+private fn jd_CTableList(d: json.Doc, id: u32) -> List[TableMember] {
     let mut out: List[TableMember] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1295,7 +1295,7 @@ fn jd_CTableList(d: json.Doc, id: u32) -> List[TableMember] {
     out
 }
 
-fn jd_ListTablesResponse(d: json.Doc, id: u32) -> ListTablesResponse {
+private fn jd_ListTablesResponse(d: json.Doc, id: u32) -> ListTablesResponse {
     ListTablesResponse(
         match codec.member(d, id, "Tables") { Some(n) => Some(jd_CTableList(d, n)), None => None },
         match codec.member(d, id, "NextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
@@ -1303,7 +1303,7 @@ fn jd_ListTablesResponse(d: json.Doc, id: u32) -> ListTablesResponse {
 }
 
 /// Runs one or more SQL statements, which can be data manipulation language (DML) or data definition language (DDL).
-pub fn batch_execute_statement(c: Client, input: BatchExecuteStatementInput) -> Result[BatchExecuteStatementOutput, client.Error] uses net, io, clock, threads, fs {
+fn batch_execute_statement(c: Client, input: BatchExecuteStatementInput) -> Result[BatchExecuteStatementOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("BatchExecuteStatement")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1321,7 +1321,7 @@ pub fn batch_execute_statement(c: Client, input: BatchExecuteStatementInput) -> 
 }
 
 /// Cancels a running query.
-pub fn cancel_statement(c: Client, input: CancelStatementRequest) -> Result[CancelStatementResponse, client.Error] uses net, io, clock, threads, fs {
+fn cancel_statement(c: Client, input: CancelStatementRequest) -> Result[CancelStatementResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CancelStatement")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.CancelStatement"))
@@ -1337,7 +1337,7 @@ pub fn cancel_statement(c: Client, input: CancelStatementRequest) -> Result[Canc
 }
 
 /// Describes the details about a specific instance when a query was run by the Amazon Redshift Data API.
-pub fn describe_statement(c: Client, input: DescribeStatementRequest) -> Result[DescribeStatementResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_statement(c: Client, input: DescribeStatementRequest) -> Result[DescribeStatementResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeStatement")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.DescribeStatement"))
@@ -1353,7 +1353,7 @@ pub fn describe_statement(c: Client, input: DescribeStatementRequest) -> Result[
 }
 
 /// Describes the detailed information about a table from metadata in the cluster.
-pub fn describe_table(c: Client, input: DescribeTableRequest) -> Result[DescribeTableResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_table(c: Client, input: DescribeTableRequest) -> Result[DescribeTableResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeTable")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.DescribeTable"))
@@ -1369,7 +1369,7 @@ pub fn describe_table(c: Client, input: DescribeTableRequest) -> Result[Describe
 }
 
 /// Every page of `describe_table`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn describe_table_pages(c: Client, input: DescribeTableRequest, max_pages: usize) -> Result[List[DescribeTableResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_table_pages(c: Client, input: DescribeTableRequest, max_pages: usize) -> Result[List[DescribeTableResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeTableResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1392,7 +1392,7 @@ pub fn describe_table_pages(c: Client, input: DescribeTableRequest, max_pages: u
 }
 
 /// Runs an SQL statement, which can be data manipulation language (DML) or data definition language (DDL).
-pub fn execute_statement(c: Client, input: ExecuteStatementInput) -> Result[ExecuteStatementOutput, client.Error] uses net, io, clock, threads, fs {
+fn execute_statement(c: Client, input: ExecuteStatementInput) -> Result[ExecuteStatementOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ExecuteStatement")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -1410,7 +1410,7 @@ pub fn execute_statement(c: Client, input: ExecuteStatementInput) -> Result[Exec
 }
 
 /// Fetches the temporarily cached result of an SQL statement in JSON format.
-pub fn get_statement_result(c: Client, input: GetStatementResultRequest) -> Result[GetStatementResultResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_statement_result(c: Client, input: GetStatementResultRequest) -> Result[GetStatementResultResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetStatementResult")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.GetStatementResult"))
@@ -1426,7 +1426,7 @@ pub fn get_statement_result(c: Client, input: GetStatementResultRequest) -> Resu
 }
 
 /// Every page of `get_statement_result`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn get_statement_result_pages(c: Client, input: GetStatementResultRequest, max_pages: usize) -> Result[List[GetStatementResultResponse], client.Error] uses net, io, clock, threads, fs {
+fn get_statement_result_pages(c: Client, input: GetStatementResultRequest, max_pages: usize) -> Result[List[GetStatementResultResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetStatementResultResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1449,7 +1449,7 @@ pub fn get_statement_result_pages(c: Client, input: GetStatementResultRequest, m
 }
 
 /// Fetches the temporarily cached result of an SQL statement in CSV format.
-pub fn get_statement_result_v2(c: Client, input: GetStatementResultV2Request) -> Result[GetStatementResultV2Response, client.Error] uses net, io, clock, threads, fs {
+fn get_statement_result_v2(c: Client, input: GetStatementResultV2Request) -> Result[GetStatementResultV2Response, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetStatementResultV2")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.GetStatementResultV2"))
@@ -1465,7 +1465,7 @@ pub fn get_statement_result_v2(c: Client, input: GetStatementResultV2Request) ->
 }
 
 /// Every page of `get_statement_result_v2`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn get_statement_result_v2_pages(c: Client, input: GetStatementResultV2Request, max_pages: usize) -> Result[List[GetStatementResultV2Response], client.Error] uses net, io, clock, threads, fs {
+fn get_statement_result_v2_pages(c: Client, input: GetStatementResultV2Request, max_pages: usize) -> Result[List[GetStatementResultV2Response], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[GetStatementResultV2Response] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1488,7 +1488,7 @@ pub fn get_statement_result_v2_pages(c: Client, input: GetStatementResultV2Reque
 }
 
 /// List the databases in a cluster.
-pub fn list_databases(c: Client, input: ListDatabasesRequest) -> Result[ListDatabasesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_databases(c: Client, input: ListDatabasesRequest) -> Result[ListDatabasesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDatabases")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.ListDatabases"))
@@ -1504,7 +1504,7 @@ pub fn list_databases(c: Client, input: ListDatabasesRequest) -> Result[ListData
 }
 
 /// Every page of `list_databases`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_databases_pages(c: Client, input: ListDatabasesRequest, max_pages: usize) -> Result[List[ListDatabasesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_databases_pages(c: Client, input: ListDatabasesRequest, max_pages: usize) -> Result[List[ListDatabasesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDatabasesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1527,7 +1527,7 @@ pub fn list_databases_pages(c: Client, input: ListDatabasesRequest, max_pages: u
 }
 
 /// Lists the schemas in a database.
-pub fn list_schemas(c: Client, input: ListSchemasRequest) -> Result[ListSchemasResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_schemas(c: Client, input: ListSchemasRequest) -> Result[ListSchemasResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSchemas")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.ListSchemas"))
@@ -1543,7 +1543,7 @@ pub fn list_schemas(c: Client, input: ListSchemasRequest) -> Result[ListSchemasR
 }
 
 /// Every page of `list_schemas`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_schemas_pages(c: Client, input: ListSchemasRequest, max_pages: usize) -> Result[List[ListSchemasResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_schemas_pages(c: Client, input: ListSchemasRequest, max_pages: usize) -> Result[List[ListSchemasResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSchemasResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1566,7 +1566,7 @@ pub fn list_schemas_pages(c: Client, input: ListSchemasRequest, max_pages: usize
 }
 
 /// Lists the sessions that the caller created in the last 24 hours.
-pub fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSessions")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.ListSessions"))
@@ -1582,7 +1582,7 @@ pub fn list_sessions(c: Client, input: ListSessionsRequest) -> Result[ListSessio
 }
 
 /// Every page of `list_sessions`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usize) -> Result[List[ListSessionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usize) -> Result[List[ListSessionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSessionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1605,7 +1605,7 @@ pub fn list_sessions_pages(c: Client, input: ListSessionsRequest, max_pages: usi
 }
 
 /// List of SQL statements.
-pub fn list_statements(c: Client, input: ListStatementsRequest) -> Result[ListStatementsResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_statements(c: Client, input: ListStatementsRequest) -> Result[ListStatementsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListStatements")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.ListStatements"))
@@ -1621,7 +1621,7 @@ pub fn list_statements(c: Client, input: ListStatementsRequest) -> Result[ListSt
 }
 
 /// Every page of `list_statements`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_statements_pages(c: Client, input: ListStatementsRequest, max_pages: usize) -> Result[List[ListStatementsResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_statements_pages(c: Client, input: ListStatementsRequest, max_pages: usize) -> Result[List[ListStatementsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListStatementsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1644,7 +1644,7 @@ pub fn list_statements_pages(c: Client, input: ListStatementsRequest, max_pages:
 }
 
 /// List the tables in a database.
-pub fn list_tables(c: Client, input: ListTablesRequest) -> Result[ListTablesResponse, client.Error] uses net, io, clock, threads, fs {
+fn list_tables(c: Client, input: ListTablesRequest) -> Result[ListTablesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTables")
     req.header("Content-Type", sys.lit("application/x-amz-json-1.1"))
     req.header("X-Amz-Target", sys.lit("RedshiftData.ListTables"))
@@ -1660,7 +1660,7 @@ pub fn list_tables(c: Client, input: ListTablesRequest) -> Result[ListTablesResp
 }
 
 /// Every page of `list_tables`: calls it again with each page's `NextToken` until there is none (at most `max_pages`).
-pub fn list_tables_pages(c: Client, input: ListTablesRequest, max_pages: usize) -> Result[List[ListTablesResponse], client.Error] uses net, io, clock, threads, fs {
+fn list_tables_pages(c: Client, input: ListTablesRequest, max_pages: usize) -> Result[List[ListTablesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListTablesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -1682,4 +1682,4 @@ pub fn list_tables_pages(c: Client, input: ListTablesRequest, max_pages: usize) 
     Ok(pages)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://redshift-data-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://redshift-data-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://redshift-data.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://redshift-data.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://redshift-data-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://redshift-data-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://redshift-data.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://redshift-data.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"

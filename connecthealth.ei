@@ -17,786 +17,786 @@ import smithy.eventstream
 import aws.streaming
 
 /// A ConnectHealth client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("ConnectHealth"), String.from("health-agent"), client.RestJson1, String.from("2025-01-29"), rules, String.from("ConnectHealth"), false)))
 }
 
-pub type ActivateSubscriptionInput = { domain_id: String, subscription_id: String }
+type ActivateSubscriptionInput = { domain_id: String, subscription_id: String }
 
 /// Complete subscription resource data.
-pub type SubscriptionDescription = { domain_id: String, subscription_id: String, arn: String, status: String, created_at: time.Timestamp, last_updated_at: time.Timestamp, activated_at: Option[time.Timestamp], deactivated_at: Option[time.Timestamp] }
+type SubscriptionDescription = { domain_id: String, subscription_id: String, arn: String, status: String, created_at: time.Timestamp, last_updated_at: time.Timestamp, activated_at: Option[time.Timestamp], deactivated_at: Option[time.Timestamp] }
 
-pub type ActivateSubscriptionOutput = { subscription: Option[SubscriptionDescription] }
+type ActivateSubscriptionOutput = { subscription: Option[SubscriptionDescription] }
 
 /// The configuration of a medical coding dataset.
-pub type MedicalCodingDatasetConfig = { s3_input_path: String, s3_output_path: String }
+type MedicalCodingDatasetConfig = { s3_input_path: String, s3_output_path: String }
 
 /// The configuration of a Dataset.
-pub type DatasetConfig = | DatasetConfig_medicalCoding(v: MedicalCodingDatasetConfig) | DatasetConfig_Unknown(name: String)
+type DatasetConfig = | DatasetConfig_medicalCoding(v: MedicalCodingDatasetConfig) | DatasetConfig_Unknown(name: String)
 
-pub type CreateDatasetInput = { domain_id: String, name: String, config: DatasetConfig, client_token: Option[String] }
+type CreateDatasetInput = { domain_id: String, name: String, config: DatasetConfig, client_token: Option[String] }
 
-pub type CreateDatasetOutput = { arn: String, dataset_id: String, type_: String, status: String, created_at: time.Timestamp }
+type CreateDatasetOutput = { arn: String, dataset_id: String, type_: String, status: String, created_at: time.Timestamp }
 
 /// Input configuration for creating a web application.
-pub type CreateWebAppConfiguration = { ehr_role: String, idc_instance_id: String, idc_region: String }
+type CreateWebAppConfiguration = { ehr_role: String, idc_instance_id: String, idc_region: String }
 
-pub type CreateDomainInput = { name: String, kms_key_arn: Option[String], web_app_setup_configuration: Option[CreateWebAppConfiguration], tags: Option[Map[String, String]] }
+type CreateDomainInput = { name: String, kms_key_arn: Option[String], web_app_setup_configuration: Option[CreateWebAppConfiguration], tags: Option[Map[String, String]] }
 
 /// Encryption context for a Domain.
-pub type EncryptionContext = { encryption_type: String, kms_key_arn: Option[String] }
+type EncryptionContext = { encryption_type: String, kms_key_arn: Option[String] }
 
 /// Configuration for the Domain web application, including Identity Center settings.
-pub type WebAppConfiguration = { ehr_role: String, idc_application_id: String, idc_region: String }
+type WebAppConfiguration = { ehr_role: String, idc_application_id: String, idc_region: String }
 
-pub type CreateDomainOutput = { domain_id: String, arn: String, name: String, kms_key_arn: Option[String], encryption_context: Option[EncryptionContext], status: String, web_app_url: Option[String], web_app_configuration: Option[WebAppConfiguration], created_at: time.Timestamp }
+type CreateDomainOutput = { domain_id: String, arn: String, name: String, kms_key_arn: Option[String], encryption_context: Option[EncryptionContext], status: String, web_app_url: Option[String], web_app_configuration: Option[WebAppConfiguration], created_at: time.Timestamp }
 
-pub type CreateSubscriptionInput = { domain_id: String }
+type CreateSubscriptionInput = { domain_id: String }
 
-pub type CreateSubscriptionOutput = { domain_id: String, subscription_id: String, arn: String, status: String, created_at: time.Timestamp, last_updated_at: time.Timestamp, activated_at: Option[time.Timestamp], deactivated_at: Option[time.Timestamp] }
+type CreateSubscriptionOutput = { domain_id: String, subscription_id: String, arn: String, status: String, created_at: time.Timestamp, last_updated_at: time.Timestamp, activated_at: Option[time.Timestamp], deactivated_at: Option[time.Timestamp] }
 
-pub type DeactivateSubscriptionInput = { domain_id: String, subscription_id: String }
+type DeactivateSubscriptionInput = { domain_id: String, subscription_id: String }
 
-pub type DeactivateSubscriptionOutput = { subscription: Option[SubscriptionDescription] }
+type DeactivateSubscriptionOutput = { subscription: Option[SubscriptionDescription] }
 
-pub type DeleteDatasetInput = { domain_id: String, dataset_id: String }
+type DeleteDatasetInput = { domain_id: String, dataset_id: String }
 
-pub type DeleteDatasetOutput = { arn: String, dataset_id: String, status: String }
+type DeleteDatasetOutput = { arn: String, dataset_id: String, status: String }
 
-pub type DeleteDomainInput = { domain_id: String }
+type DeleteDomainInput = { domain_id: String }
 
-pub type DeleteDomainOutput = { domain_id: String, arn: String, status: String }
+type DeleteDomainOutput = { domain_id: String, arn: String, status: String }
 
-pub type GetDatasetInput = { domain_id: String, dataset_id: String }
+type GetDatasetInput = { domain_id: String, dataset_id: String }
 
 /// The results of building a medical coding dataset.
-pub type MedicalCodingDatasetArtifacts = { evaluation_s3_uri: Option[String] }
+type MedicalCodingDatasetArtifacts = { evaluation_s3_uri: Option[String] }
 
 /// The results of building a Dataset, by dataset type.
-pub type DatasetArtifacts = | DatasetArtifacts_medicalCoding(v: MedicalCodingDatasetArtifacts) | DatasetArtifacts_Unknown(name: String)
+type DatasetArtifacts = | DatasetArtifacts_medicalCoding(v: MedicalCodingDatasetArtifacts) | DatasetArtifacts_Unknown(name: String)
 
-pub type GetDatasetOutput = { arn: String, dataset_id: String, name: String, type_: String, config: DatasetConfig, status: String, status_details: Option[String], artifacts: Option[DatasetArtifacts], created_at: time.Timestamp, updated_at: time.Timestamp }
+type GetDatasetOutput = { arn: String, dataset_id: String, name: String, type_: String, config: DatasetConfig, status: String, status_details: Option[String], artifacts: Option[DatasetArtifacts], created_at: time.Timestamp, updated_at: time.Timestamp }
 
-pub type GetDomainInput = { domain_id: String }
+type GetDomainInput = { domain_id: String }
 
-pub type GetDomainOutput = { domain_id: String, arn: String, name: String, kms_key_arn: Option[String], encryption_context: Option[EncryptionContext], status: String, web_app_url: Option[String], web_app_configuration: Option[WebAppConfiguration], created_at: time.Timestamp, tags: Option[Map[String, String]] }
+type GetDomainOutput = { domain_id: String, arn: String, name: String, kms_key_arn: Option[String], encryption_context: Option[EncryptionContext], status: String, web_app_url: Option[String], web_app_configuration: Option[WebAppConfiguration], created_at: time.Timestamp, tags: Option[Map[String, String]] }
 
-pub type GetMedicalCodingJobRequest = { domain_id: String, job_id: String }
+type GetMedicalCodingJobRequest = { domain_id: String, job_id: String }
 
 /// Patient context for a medical coding job.
-pub type MedicalCodesPatientContext = { sex: Option[String], status: Option[String], date_of_birth: Option[String], insurance: Option[String] }
+type MedicalCodesPatientContext = { sex: Option[String], status: Option[String], date_of_birth: Option[String], insurance: Option[String] }
 
 /// Encounter context for a medical coding job.
-pub type MedicalCodesEncounterContext = { encounter_type: Option[String], encounter_reason: Option[String], after_hours: Option[bool], encounter_date: Option[String], encounter_duration_minutes: Option[i32] }
+type MedicalCodesEncounterContext = { encounter_type: Option[String], encounter_reason: Option[String], after_hours: Option[bool], encounter_date: Option[String], encounter_duration_minutes: Option[i32] }
 
 /// The output configuration for a medical coding job.
-pub type MedicalCodingOutputDataConfig = { s3_output_path: String }
+type MedicalCodingOutputDataConfig = { s3_output_path: String }
 
 /// The location of the results of a medical coding job.
-pub type MedicalCodingOutput = { uri: String }
+type MedicalCodingOutput = { uri: String }
 
-pub type GetMedicalCodingJobResponse = { job_id: String, job_arn: String, job_status: String, creation_time: Option[time.Timestamp], updated_time: Option[time.Timestamp], text: String, patient_context: Option[MedicalCodesPatientContext], encounter_context: Option[MedicalCodesEncounterContext], output_data_config: MedicalCodingOutputDataConfig, dataset_id: Option[String], medical_coding_output: Option[MedicalCodingOutput], status_details: Option[String] }
+type GetMedicalCodingJobResponse = { job_id: String, job_arn: String, job_status: String, creation_time: Option[time.Timestamp], updated_time: Option[time.Timestamp], text: String, patient_context: Option[MedicalCodesPatientContext], encounter_context: Option[MedicalCodesEncounterContext], output_data_config: MedicalCodingOutputDataConfig, dataset_id: Option[String], medical_coding_output: Option[MedicalCodingOutput], status_details: Option[String] }
 
-pub type GetMedicalScribeListeningSessionInput = { session_id: String, domain_id: String, subscription_id: String }
+type GetMedicalScribeListeningSessionInput = { session_id: String, domain_id: String, subscription_id: String }
 
 /// Defines a channel in the audio stream
-pub type MedicalScribeChannelDefinition = { channel_id: i32, participant_role: String }
+type MedicalScribeChannelDefinition = { channel_id: i32, participant_role: String }
 
 /// Response containing managed template information
-pub type ManagedTemplateResponse = { template_type: Option[String] }
+type ManagedTemplateResponse = { template_type: Option[String] }
 
 /// Response containing custom template information
-pub type CustomTemplateResponse = { template_type: Option[String] }
+type CustomTemplateResponse = { template_type: Option[String] }
 
 /// Response containing note template settings
-pub type NoteTemplateSettingsResponse = | NoteTemplateSettingsResponse_managedTemplate(v: ManagedTemplateResponse) | NoteTemplateSettingsResponse_customTemplate(v: CustomTemplateResponse) | NoteTemplateSettingsResponse_Unknown(name: String)
+type NoteTemplateSettingsResponse = | NoteTemplateSettingsResponse_managedTemplate(v: ManagedTemplateResponse) | NoteTemplateSettingsResponse_customTemplate(v: CustomTemplateResponse) | NoteTemplateSettingsResponse_Unknown(name: String)
 
 /// Response containing settings for clinical note generation
-pub type ClinicalNoteGenerationSettingsResponse = { note_template_settings: Option[NoteTemplateSettingsResponse] }
+type ClinicalNoteGenerationSettingsResponse = { note_template_settings: Option[NoteTemplateSettingsResponse] }
 
 /// Response containing settings for medical code generation.
-pub type MedicalCodeGenerationSettingsResponse = { enabled: Option[bool] }
+type MedicalCodeGenerationSettingsResponse = { enabled: Option[bool] }
 
 /// Response containing settings for post-stream actions
-pub type MedicalScribePostStreamActionSettingsResponse = { output_s3_uri: String, clinical_note_generation_settings: ClinicalNoteGenerationSettingsResponse, medical_code_generation_settings: Option[MedicalCodeGenerationSettingsResponse] }
+type MedicalScribePostStreamActionSettingsResponse = { output_s3_uri: String, clinical_note_generation_settings: ClinicalNoteGenerationSettingsResponse, medical_code_generation_settings: Option[MedicalCodeGenerationSettingsResponse] }
 
 /// Details about a generated artifact including location and status
-pub type ArtifactDetails = { output_location: Option[String], status: Option[String], failure_reason: Option[String] }
+type ArtifactDetails = { output_location: Option[String], status: Option[String], failure_reason: Option[String] }
 
 /// Results of clinical note generation including note, transcript, and summary
-pub type ClinicalNoteGenerationResult = { note_result: Option[ArtifactDetails], transcript_result: Option[ArtifactDetails], after_visit_summary_result: Option[ArtifactDetails] }
+type ClinicalNoteGenerationResult = { note_result: Option[ArtifactDetails], transcript_result: Option[ArtifactDetails], after_visit_summary_result: Option[ArtifactDetails] }
 
 /// Results of medical code generation, including the medical codes and the medical coding job.
-pub type MedicalCodeGenerationResult = { medical_codes_result: Option[ArtifactDetails], job_id: Option[String] }
+type MedicalCodeGenerationResult = { medical_codes_result: Option[ArtifactDetails], job_id: Option[String] }
 
 /// Results of post-stream actions performed after the audio stream ended
-pub type MedicalScribePostStreamActionsResult = { clinical_note_generation_result: Option[ClinicalNoteGenerationResult], medical_code_generation_result: Option[MedicalCodeGenerationResult] }
+type MedicalScribePostStreamActionsResult = { clinical_note_generation_result: Option[ClinicalNoteGenerationResult], medical_code_generation_result: Option[MedicalCodeGenerationResult] }
 
 /// Detailed information about a Medical Scribe listening session
-pub type MedicalScribeListeningSessionDetails = { session_id: Option[String], domain_id: Option[String], subscription_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], channel_definitions: Option[List[MedicalScribeChannelDefinition]], post_stream_action_settings: Option[MedicalScribePostStreamActionSettingsResponse], post_stream_action_result: Option[MedicalScribePostStreamActionsResult], encounter_context_provided: Option[bool], medical_coding_context_provided: Option[bool], stream_status: Option[String], stream_creation_time: Option[time.Timestamp], stream_end_time: Option[time.Timestamp] }
+type MedicalScribeListeningSessionDetails = { session_id: Option[String], domain_id: Option[String], subscription_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], channel_definitions: Option[List[MedicalScribeChannelDefinition]], post_stream_action_settings: Option[MedicalScribePostStreamActionSettingsResponse], post_stream_action_result: Option[MedicalScribePostStreamActionsResult], encounter_context_provided: Option[bool], medical_coding_context_provided: Option[bool], stream_status: Option[String], stream_creation_time: Option[time.Timestamp], stream_end_time: Option[time.Timestamp] }
 
-pub type GetMedicalScribeListeningSessionOutput = { medical_scribe_listening_session_details: Option[MedicalScribeListeningSessionDetails] }
+type GetMedicalScribeListeningSessionOutput = { medical_scribe_listening_session_details: Option[MedicalScribeListeningSessionDetails] }
 
-pub type GetPatientInsightsJobRequest = { domain_id: String, job_id: String }
+type GetPatientInsightsJobRequest = { domain_id: String, job_id: String }
 
 /// Output of patient insights job
-pub type InsightsOutput = { uri: String }
+type InsightsOutput = { uri: String }
 
 /// Details for a patient
-pub type PatientInsightsPatientContext = { patient_id: String, date_of_birth: Option[String], pronouns: Option[String] }
+type PatientInsightsPatientContext = { patient_id: String, date_of_birth: Option[String], pronouns: Option[String] }
 
 /// Details for insights that user wants to generate
-pub type InsightsContext = { insights_type: String }
+type InsightsContext = { insights_type: String }
 
 /// Details for an encounter
-pub type PatientInsightsEncounterContext = { encounter_reason: String }
+type PatientInsightsEncounterContext = { encounter_reason: String }
 
 /// Details for user initiating insights job
-pub type UserContext = { role: String, user_id: String, specialty: Option[String] }
+type UserContext = { role: String, user_id: String, specialty: Option[String] }
 
 /// FHIR server configuration for input data source
-pub type FHIRServer = { fhir_endpoint: String, oauth_token: Option[String] }
+type FHIRServer = { fhir_endpoint: String, oauth_token: Option[String] }
 
 /// S3 uri for input data source
-pub type S3Source = { uri: String }
+type S3Source = { uri: String }
 
 /// Configuration details for input patient data
-pub type InputDataConfig = { fhir_server: Option[FHIRServer], s3_sources: Option[List[S3Source]] }
+type InputDataConfig = { fhir_server: Option[FHIRServer], s3_sources: Option[List[S3Source]] }
 
 /// Configuration details for insights output.
-pub type OutputDataConfig = { s3_output_path: String }
+type OutputDataConfig = { s3_output_path: String }
 
-pub type GetPatientInsightsJobResponse = { job_id: String, job_arn: String, job_status: String, creation_time: Option[time.Timestamp], updated_time: Option[time.Timestamp], insights_output: Option[InsightsOutput], status_details: Option[String], patient_context: PatientInsightsPatientContext, insights_context: InsightsContext, encounter_context: PatientInsightsEncounterContext, user_context: UserContext, input_data_config: InputDataConfig, output_data_config: OutputDataConfig }
+type GetPatientInsightsJobResponse = { job_id: String, job_arn: String, job_status: String, creation_time: Option[time.Timestamp], updated_time: Option[time.Timestamp], insights_output: Option[InsightsOutput], status_details: Option[String], patient_context: PatientInsightsPatientContext, insights_context: InsightsContext, encounter_context: PatientInsightsEncounterContext, user_context: UserContext, input_data_config: InputDataConfig, output_data_config: OutputDataConfig }
 
-pub type GetSubscriptionInput = { domain_id: String, subscription_id: String }
+type GetSubscriptionInput = { domain_id: String, subscription_id: String }
 
-pub type GetSubscriptionOutput = { subscription: Option[SubscriptionDescription] }
+type GetSubscriptionOutput = { subscription: Option[SubscriptionDescription] }
 
-pub type ListDatasetsInput = { domain_id: String, type_: Option[String], next_token: Option[String], max_results: Option[i32] }
+type ListDatasetsInput = { domain_id: String, type_: Option[String], next_token: Option[String], max_results: Option[i32] }
 
 /// Summary information about a Dataset.
-pub type DatasetSummary = { arn: String, dataset_id: String, name: String, type_: String, status: String, status_details: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp }
+type DatasetSummary = { arn: String, dataset_id: String, name: String, type_: String, status: String, status_details: Option[String], created_at: time.Timestamp, updated_at: time.Timestamp }
 
-pub type ListDatasetsOutput = { items: List[DatasetSummary], next_token: Option[String] }
+type ListDatasetsOutput = { items: List[DatasetSummary], next_token: Option[String] }
 
-pub type ListDomainsInput = { status: Option[String], max_results: Option[i32], next_token: Option[String] }
+type ListDomainsInput = { status: Option[String], max_results: Option[i32], next_token: Option[String] }
 
 /// Summary information about a Domain.
-pub type DomainSummary = { domain_id: String, arn: String, name: String, status: String, created_at: time.Timestamp }
+type DomainSummary = { domain_id: String, arn: String, name: String, status: String, created_at: time.Timestamp }
 
-pub type ListDomainsOutput = { domains: List[DomainSummary], next_token: Option[String] }
+type ListDomainsOutput = { domains: List[DomainSummary], next_token: Option[String] }
 
-pub type ListSubscriptionsInput = { domain_id: String, max_results: Option[i32], next_token: Option[String] }
+type ListSubscriptionsInput = { domain_id: String, max_results: Option[i32], next_token: Option[String] }
 
-pub type ListSubscriptionsOutput = { subscriptions: List[SubscriptionDescription], next_token: Option[String] }
+type ListSubscriptionsOutput = { subscriptions: List[SubscriptionDescription], next_token: Option[String] }
 
-pub type ListTagsForResourceInput = { resource_arn: String }
+type ListTagsForResourceInput = { resource_arn: String }
 
-pub type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
+type ListTagsForResourceOutput = { tags: Option[Map[String, String]] }
 
-pub type StartMedicalCodingJobRequest = { domain_id: String, text: String, patient_context: Option[MedicalCodesPatientContext], encounter_context: Option[MedicalCodesEncounterContext], output_data_config: MedicalCodingOutputDataConfig, dataset_id: Option[String], client_token: Option[String] }
+type StartMedicalCodingJobRequest = { domain_id: String, text: String, patient_context: Option[MedicalCodesPatientContext], encounter_context: Option[MedicalCodesEncounterContext], output_data_config: MedicalCodingOutputDataConfig, dataset_id: Option[String], client_token: Option[String] }
 
-pub type StartMedicalCodingJobResponse = { job_arn: String, job_id: String, creation_time: Option[time.Timestamp] }
+type StartMedicalCodingJobResponse = { job_arn: String, job_id: String, creation_time: Option[time.Timestamp] }
 
 /// An event containing audio data for the Medical Scribe stream
-pub type MedicalScribeAudioEvent = { audio_chunk: List[u8] }
+type MedicalScribeAudioEvent = { audio_chunk: List[u8] }
 
 /// An event containing raw binary audio data for the Medical Scribe stream.
-pub type MedicalScribeBinaryAudioEvent = { audio_chunk: List[u8] }
+type MedicalScribeBinaryAudioEvent = { audio_chunk: List[u8] }
 
 /// An event for controlling the Medical Scribe session
-pub type MedicalScribeSessionControlEvent = { type_: Option[String] }
+type MedicalScribeSessionControlEvent = { type_: Option[String] }
 
 /// Configuration for using a managed note template
-pub type ManagedTemplate = { template_type: String }
+type ManagedTemplate = { template_type: String }
 
 /// Instructions for generating a specific section of a clinical note
-pub type TemplateSectionInstruction = { section_header: String, section_instruction: String }
+type TemplateSectionInstruction = { section_header: String, section_instruction: String }
 
 /// Configuration for using a custom note template with specific instructions
-pub type CustomTemplate = { template_type: String, template_instructions: List[TemplateSectionInstruction] }
+type CustomTemplate = { template_type: String, template_instructions: List[TemplateSectionInstruction] }
 
 /// Settings for the note template to use for clinical note generation
-pub type NoteTemplateSettings = | NoteTemplateSettings_managedTemplate(v: ManagedTemplate) | NoteTemplateSettings_customTemplate(v: CustomTemplate) | NoteTemplateSettings_Unknown(name: String)
+type NoteTemplateSettings = | NoteTemplateSettings_managedTemplate(v: ManagedTemplate) | NoteTemplateSettings_customTemplate(v: CustomTemplate) | NoteTemplateSettings_Unknown(name: String)
 
 /// Settings for generating clinical notes from the audio stream
-pub type ClinicalNoteGenerationSettings = { note_template_settings: NoteTemplateSettings }
+type ClinicalNoteGenerationSettings = { note_template_settings: NoteTemplateSettings }
 
 /// Settings for generating medical codes from the clinical note after the session ends.
-pub type MedicalCodeGenerationSettings = { enabled: bool }
+type MedicalCodeGenerationSettings = { enabled: bool }
 
 /// Settings for actions to perform after the audio stream ends
-pub type MedicalScribePostStreamActionSettings = { output_s3_uri: String, clinical_note_generation_settings: ClinicalNoteGenerationSettings, medical_code_generation_settings: Option[MedicalCodeGenerationSettings] }
+type MedicalScribePostStreamActionSettings = { output_s3_uri: String, clinical_note_generation_settings: ClinicalNoteGenerationSettings, medical_code_generation_settings: Option[MedicalCodeGenerationSettings] }
 
 /// Patient and encounter context for medical code generation.
-pub type MedicalCodingContext = { sex: Option[String], status: Option[String], date_of_birth: Option[String], encounter_type: Option[String], encounter_reason: Option[String], after_hours: Option[bool], encounter_date: Option[String] }
+type MedicalCodingContext = { sex: Option[String], status: Option[String], date_of_birth: Option[String], encounter_type: Option[String], encounter_reason: Option[String], after_hours: Option[bool], encounter_date: Option[String] }
 
 /// Context information about the clinical encounter
-pub type EncounterContext = { unstructured_context: Option[String], medical_coding_context: Option[MedicalCodingContext] }
+type EncounterContext = { unstructured_context: Option[String], medical_coding_context: Option[MedicalCodingContext] }
 
 /// An event containing configuration for the Medical Scribe session
-pub type MedicalScribeConfigurationEvent = { post_stream_action_settings: MedicalScribePostStreamActionSettings, channel_definitions: Option[List[MedicalScribeChannelDefinition]], encounter_context: Option[EncounterContext] }
+type MedicalScribeConfigurationEvent = { post_stream_action_settings: MedicalScribePostStreamActionSettings, channel_definitions: Option[List[MedicalScribeChannelDefinition]], encounter_context: Option[EncounterContext] }
 
 /// Input stream for Medical Scribe containing audio and configuration events
-pub type MedicalScribeInputStream = | MedicalScribeInputStream_audioEvent(v: MedicalScribeAudioEvent) | MedicalScribeInputStream_binaryAudioEvent(v: MedicalScribeBinaryAudioEvent) | MedicalScribeInputStream_sessionControlEvent(v: MedicalScribeSessionControlEvent) | MedicalScribeInputStream_configurationEvent(v: MedicalScribeConfigurationEvent) | MedicalScribeInputStream_Unknown(name: String)
+type MedicalScribeInputStream = | MedicalScribeInputStream_audioEvent(v: MedicalScribeAudioEvent) | MedicalScribeInputStream_binaryAudioEvent(v: MedicalScribeBinaryAudioEvent) | MedicalScribeInputStream_sessionControlEvent(v: MedicalScribeSessionControlEvent) | MedicalScribeInputStream_configurationEvent(v: MedicalScribeConfigurationEvent) | MedicalScribeInputStream_Unknown(name: String)
 
-pub type StartMedicalScribeListeningSessionInput = { session_id: String, domain_id: String, subscription_id: String, language_code: String, media_sample_rate_hertz: i32, media_encoding: String, input_stream: List[MedicalScribeInputStream] }
+type StartMedicalScribeListeningSessionInput = { session_id: String, domain_id: String, subscription_id: String, language_code: String, media_sample_rate_hertz: i32, media_encoding: String, input_stream: List[MedicalScribeInputStream] }
 
 /// A segment of transcript text with timing and channel information
-pub type MedicalScribeTranscriptSegment = { segment_id: Option[String], audio_begin_offset: Option[f64], audio_end_offset: Option[f64], is_partial: Option[bool], channel_id: Option[String], content: Option[String] }
+type MedicalScribeTranscriptSegment = { segment_id: Option[String], audio_begin_offset: Option[f64], audio_end_offset: Option[f64], is_partial: Option[bool], channel_id: Option[String], content: Option[String] }
 
 /// An event containing transcript data from the Medical Scribe stream
-pub type MedicalScribeTranscriptEvent = { transcript_segment: Option[MedicalScribeTranscriptSegment] }
+type MedicalScribeTranscriptEvent = { transcript_segment: Option[MedicalScribeTranscriptSegment] }
 
 /// This error is thrown when a transient error causes our API to fail.
-pub type InternalServerException = { message: Option[String] }
+type InternalServerException = { message: Option[String] }
 
 /// This error is thrown when the client supplies invalid input to the API.
-pub type ValidationException = { message: Option[String] }
+type ValidationException = { message: Option[String] }
 
 /// The measurements at one probing site of a tooth.
-pub type PeriodontalSite = { site: String, probing_depth: Option[i32], recession: Option[i32], bleeding: Option[bool], suppuration: Option[bool] }
+type PeriodontalSite = { site: String, probing_depth: Option[i32], recession: Option[i32], bleeding: Option[bool], suppuration: Option[bool] }
 
 /// The chart for one tooth.
-pub type PeriodontalTooth = { tooth_number: i32, missing: bool, mobility: Option[i32], furcation: Option[i32], sites: Option[List[PeriodontalSite]] }
+type PeriodontalTooth = { tooth_number: i32, missing: bool, mobility: Option[i32], furcation: Option[i32], sites: Option[List[PeriodontalSite]] }
 
 /// An item of the periodontal chart that needs the clinician's confirmation.
-pub type PeriodontalReview = { reason: String, tooth_number: Option[i32], sites: Option[List[String]] }
+type PeriodontalReview = { reason: String, tooth_number: Option[i32], sites: Option[List[String]] }
 
 /// Real-time extraction is in preview release for Amazon Connect Health and is subject to change.
-pub type MedicalScribePeriodontalChartEvent = { snapshot_version: i64, teeth: List[PeriodontalTooth], review_items: Option[List[PeriodontalReview]] }
+type MedicalScribePeriodontalChartEvent = { snapshot_version: i64, teeth: List[PeriodontalTooth], review_items: Option[List[PeriodontalReview]] }
 
 /// Contains a checklist item and its discussion status.
-pub type ChecklistItem = { item_key: String, status: String }
+type ChecklistItem = { item_key: String, status: String }
 
 /// Contains the sections of a note template checklist and the discussion status of each section.
-pub type Checklist = { checklist_id: String, items: List[ChecklistItem] }
+type Checklist = { checklist_id: String, items: List[ChecklistItem] }
 
 /// Real-time extraction is in preview release for Amazon Connect Health and is subject to change.
-pub type MedicalScribeChecklistEvent = { snapshot_version: i64, checklists: List[Checklist] }
+type MedicalScribeChecklistEvent = { snapshot_version: i64, checklists: List[Checklist] }
 
 /// The output stream of a listening session.
-pub type MedicalScribeOutputStream = | MedicalScribeOutputStream_transcriptEvent(v: MedicalScribeTranscriptEvent) | MedicalScribeOutputStream_internalFailureException(v: InternalServerException) | MedicalScribeOutputStream_validationException(v: ValidationException) | MedicalScribeOutputStream_periodontalChartEvent(v: MedicalScribePeriodontalChartEvent) | MedicalScribeOutputStream_checklistEvent(v: MedicalScribeChecklistEvent) | MedicalScribeOutputStream_Unknown(name: String)
+type MedicalScribeOutputStream = | MedicalScribeOutputStream_transcriptEvent(v: MedicalScribeTranscriptEvent) | MedicalScribeOutputStream_internalFailureException(v: InternalServerException) | MedicalScribeOutputStream_validationException(v: ValidationException) | MedicalScribeOutputStream_periodontalChartEvent(v: MedicalScribePeriodontalChartEvent) | MedicalScribeOutputStream_checklistEvent(v: MedicalScribeChecklistEvent) | MedicalScribeOutputStream_Unknown(name: String)
 
-pub type StartMedicalScribeListeningSessionOutput = { session_id: Option[String], domain_id: Option[String], subscription_id: Option[String], request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], response_stream: List[MedicalScribeOutputStream] }
+type StartMedicalScribeListeningSessionOutput = { session_id: Option[String], domain_id: Option[String], subscription_id: Option[String], request_id: Option[String], language_code: Option[String], media_sample_rate_hertz: Option[i32], media_encoding: Option[String], response_stream: List[MedicalScribeOutputStream] }
 
-pub type StartPatientInsightsJobRequest = { domain_id: String, patient_context: PatientInsightsPatientContext, insights_context: InsightsContext, encounter_context: PatientInsightsEncounterContext, user_context: UserContext, input_data_config: InputDataConfig, output_data_config: OutputDataConfig, client_token: Option[String] }
+type StartPatientInsightsJobRequest = { domain_id: String, patient_context: PatientInsightsPatientContext, insights_context: InsightsContext, encounter_context: PatientInsightsEncounterContext, user_context: UserContext, input_data_config: InputDataConfig, output_data_config: OutputDataConfig, client_token: Option[String] }
 
-pub type StartPatientInsightsJobResponse = { job_arn: String, job_id: String, creation_time: Option[time.Timestamp] }
+type StartPatientInsightsJobResponse = { job_arn: String, job_id: String, creation_time: Option[time.Timestamp] }
 
-pub type SubmitFeedbackRequest = { domain_id: String, artifact_source_id: String, subscription_id: Option[String], artifact_type: String, signed_artifact_s3_uri: String, generated_artifact_s3_uri: Option[String], comments: Option[String], client_token: Option[String] }
+type SubmitFeedbackRequest = { domain_id: String, artifact_source_id: String, subscription_id: Option[String], artifact_type: String, signed_artifact_s3_uri: String, generated_artifact_s3_uri: Option[String], comments: Option[String], client_token: Option[String] }
 
-pub type SubmitFeedbackResponse = { unused_: bool }
+type SubmitFeedbackResponse = { unused_: bool }
 
-pub type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
+type TagResourceInput = { resource_arn: String, tags: Map[String, String] }
 
-pub type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
+type UntagResourceInput = { resource_arn: String, tag_keys: List[String] }
 
 /// A ActivateSubscriptionInput with its required members, the others unset.
-pub fn new_activate_subscription_input(domain_id: String, subscription_id: String) -> ActivateSubscriptionInput { ActivateSubscriptionInput(domain_id, subscription_id) }
+fn new_activate_subscription_input(domain_id: String, subscription_id: String) -> ActivateSubscriptionInput { ActivateSubscriptionInput(domain_id, subscription_id) }
 
-fn zero_ActivateSubscriptionInput() -> ActivateSubscriptionInput { ActivateSubscriptionInput(String.from(""), String.from("")) }
+private fn zero_ActivateSubscriptionInput() -> ActivateSubscriptionInput { ActivateSubscriptionInput(String.from(""), String.from("")) }
 
 /// A SubscriptionDescription with its required members, the others unset.
-pub fn new_subscription_description(domain_id: String, subscription_id: String, arn: String, status: String, created_at: time.Timestamp, last_updated_at: time.Timestamp) -> SubscriptionDescription { SubscriptionDescription(domain_id, subscription_id, arn, status, created_at, last_updated_at, None, None) }
+fn new_subscription_description(domain_id: String, subscription_id: String, arn: String, status: String, created_at: time.Timestamp, last_updated_at: time.Timestamp) -> SubscriptionDescription { SubscriptionDescription(domain_id, subscription_id, arn, status, created_at, last_updated_at, None, None) }
 
-fn zero_SubscriptionDescription() -> SubscriptionDescription { SubscriptionDescription(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), None, None) }
+private fn zero_SubscriptionDescription() -> SubscriptionDescription { SubscriptionDescription(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), None, None) }
 
 /// A ActivateSubscriptionOutput with its required members, the others unset.
-pub fn new_activate_subscription_output() -> ActivateSubscriptionOutput { ActivateSubscriptionOutput(None) }
+fn new_activate_subscription_output() -> ActivateSubscriptionOutput { ActivateSubscriptionOutput(None) }
 
-fn zero_ActivateSubscriptionOutput() -> ActivateSubscriptionOutput { ActivateSubscriptionOutput(None) }
+private fn zero_ActivateSubscriptionOutput() -> ActivateSubscriptionOutput { ActivateSubscriptionOutput(None) }
 
 /// A MedicalCodingDatasetConfig with its required members, the others unset.
-pub fn new_medical_coding_dataset_config(s3_input_path: String, s3_output_path: String) -> MedicalCodingDatasetConfig { MedicalCodingDatasetConfig(s3_input_path, s3_output_path) }
+fn new_medical_coding_dataset_config(s3_input_path: String, s3_output_path: String) -> MedicalCodingDatasetConfig { MedicalCodingDatasetConfig(s3_input_path, s3_output_path) }
 
-fn zero_MedicalCodingDatasetConfig() -> MedicalCodingDatasetConfig { MedicalCodingDatasetConfig(String.from(""), String.from("")) }
+private fn zero_MedicalCodingDatasetConfig() -> MedicalCodingDatasetConfig { MedicalCodingDatasetConfig(String.from(""), String.from("")) }
 
 /// A CreateDatasetInput with its required members, the others unset.
-pub fn new_create_dataset_input(domain_id: String, name: String, config: DatasetConfig) -> CreateDatasetInput { CreateDatasetInput(domain_id, name, config, None) }
+fn new_create_dataset_input(domain_id: String, name: String, config: DatasetConfig) -> CreateDatasetInput { CreateDatasetInput(domain_id, name, config, None) }
 
-fn zero_CreateDatasetInput() -> CreateDatasetInput { CreateDatasetInput(String.from(""), String.from(""), DatasetConfig_Unknown(String.from("")), None) }
+private fn zero_CreateDatasetInput() -> CreateDatasetInput { CreateDatasetInput(String.from(""), String.from(""), DatasetConfig_Unknown(String.from("")), None) }
 
 /// A CreateDatasetOutput with its required members, the others unset.
-pub fn new_create_dataset_output(arn: String, dataset_id: String, type_: String, status: String, created_at: time.Timestamp) -> CreateDatasetOutput { CreateDatasetOutput(arn, dataset_id, type_, status, created_at) }
+fn new_create_dataset_output(arn: String, dataset_id: String, type_: String, status: String, created_at: time.Timestamp) -> CreateDatasetOutput { CreateDatasetOutput(arn, dataset_id, type_, status, created_at) }
 
-fn zero_CreateDatasetOutput() -> CreateDatasetOutput { CreateDatasetOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_CreateDatasetOutput() -> CreateDatasetOutput { CreateDatasetOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
 /// A CreateWebAppConfiguration with its required members, the others unset.
-pub fn new_create_web_app_configuration(ehr_role: String, idc_instance_id: String, idc_region: String) -> CreateWebAppConfiguration { CreateWebAppConfiguration(ehr_role, idc_instance_id, idc_region) }
+fn new_create_web_app_configuration(ehr_role: String, idc_instance_id: String, idc_region: String) -> CreateWebAppConfiguration { CreateWebAppConfiguration(ehr_role, idc_instance_id, idc_region) }
 
-fn zero_CreateWebAppConfiguration() -> CreateWebAppConfiguration { CreateWebAppConfiguration(String.from(""), String.from(""), String.from("")) }
+private fn zero_CreateWebAppConfiguration() -> CreateWebAppConfiguration { CreateWebAppConfiguration(String.from(""), String.from(""), String.from("")) }
 
 /// A CreateDomainInput with its required members, the others unset.
-pub fn new_create_domain_input(name: String) -> CreateDomainInput { CreateDomainInput(name, None, None, None) }
+fn new_create_domain_input(name: String) -> CreateDomainInput { CreateDomainInput(name, None, None, None) }
 
-fn zero_CreateDomainInput() -> CreateDomainInput { CreateDomainInput(String.from(""), None, None, None) }
+private fn zero_CreateDomainInput() -> CreateDomainInput { CreateDomainInput(String.from(""), None, None, None) }
 
 /// A EncryptionContext with its required members, the others unset.
-pub fn new_encryption_context(encryption_type: String) -> EncryptionContext { EncryptionContext(encryption_type, None) }
+fn new_encryption_context(encryption_type: String) -> EncryptionContext { EncryptionContext(encryption_type, None) }
 
-fn zero_EncryptionContext() -> EncryptionContext { EncryptionContext(String.from(""), None) }
+private fn zero_EncryptionContext() -> EncryptionContext { EncryptionContext(String.from(""), None) }
 
 /// A WebAppConfiguration with its required members, the others unset.
-pub fn new_web_app_configuration(ehr_role: String, idc_application_id: String, idc_region: String) -> WebAppConfiguration { WebAppConfiguration(ehr_role, idc_application_id, idc_region) }
+fn new_web_app_configuration(ehr_role: String, idc_application_id: String, idc_region: String) -> WebAppConfiguration { WebAppConfiguration(ehr_role, idc_application_id, idc_region) }
 
-fn zero_WebAppConfiguration() -> WebAppConfiguration { WebAppConfiguration(String.from(""), String.from(""), String.from("")) }
+private fn zero_WebAppConfiguration() -> WebAppConfiguration { WebAppConfiguration(String.from(""), String.from(""), String.from("")) }
 
 /// A CreateDomainOutput with its required members, the others unset.
-pub fn new_create_domain_output(domain_id: String, arn: String, name: String, status: String, created_at: time.Timestamp) -> CreateDomainOutput { CreateDomainOutput(domain_id, arn, name, None, None, status, None, None, created_at) }
+fn new_create_domain_output(domain_id: String, arn: String, name: String, status: String, created_at: time.Timestamp) -> CreateDomainOutput { CreateDomainOutput(domain_id, arn, name, None, None, status, None, None, created_at) }
 
-fn zero_CreateDomainOutput() -> CreateDomainOutput { CreateDomainOutput(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None, None, time.unix(0)) }
+private fn zero_CreateDomainOutput() -> CreateDomainOutput { CreateDomainOutput(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None, None, time.unix(0)) }
 
 /// A CreateSubscriptionInput with its required members, the others unset.
-pub fn new_create_subscription_input(domain_id: String) -> CreateSubscriptionInput { CreateSubscriptionInput(domain_id) }
+fn new_create_subscription_input(domain_id: String) -> CreateSubscriptionInput { CreateSubscriptionInput(domain_id) }
 
-fn zero_CreateSubscriptionInput() -> CreateSubscriptionInput { CreateSubscriptionInput(String.from("")) }
+private fn zero_CreateSubscriptionInput() -> CreateSubscriptionInput { CreateSubscriptionInput(String.from("")) }
 
 /// A CreateSubscriptionOutput with its required members, the others unset.
-pub fn new_create_subscription_output(domain_id: String, subscription_id: String, arn: String, status: String, created_at: time.Timestamp, last_updated_at: time.Timestamp) -> CreateSubscriptionOutput { CreateSubscriptionOutput(domain_id, subscription_id, arn, status, created_at, last_updated_at, None, None) }
+fn new_create_subscription_output(domain_id: String, subscription_id: String, arn: String, status: String, created_at: time.Timestamp, last_updated_at: time.Timestamp) -> CreateSubscriptionOutput { CreateSubscriptionOutput(domain_id, subscription_id, arn, status, created_at, last_updated_at, None, None) }
 
-fn zero_CreateSubscriptionOutput() -> CreateSubscriptionOutput { CreateSubscriptionOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), None, None) }
+private fn zero_CreateSubscriptionOutput() -> CreateSubscriptionOutput { CreateSubscriptionOutput(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0), time.unix(0), None, None) }
 
 /// A DeactivateSubscriptionInput with its required members, the others unset.
-pub fn new_deactivate_subscription_input(domain_id: String, subscription_id: String) -> DeactivateSubscriptionInput { DeactivateSubscriptionInput(domain_id, subscription_id) }
+fn new_deactivate_subscription_input(domain_id: String, subscription_id: String) -> DeactivateSubscriptionInput { DeactivateSubscriptionInput(domain_id, subscription_id) }
 
-fn zero_DeactivateSubscriptionInput() -> DeactivateSubscriptionInput { DeactivateSubscriptionInput(String.from(""), String.from("")) }
+private fn zero_DeactivateSubscriptionInput() -> DeactivateSubscriptionInput { DeactivateSubscriptionInput(String.from(""), String.from("")) }
 
 /// A DeactivateSubscriptionOutput with its required members, the others unset.
-pub fn new_deactivate_subscription_output() -> DeactivateSubscriptionOutput { DeactivateSubscriptionOutput(None) }
+fn new_deactivate_subscription_output() -> DeactivateSubscriptionOutput { DeactivateSubscriptionOutput(None) }
 
-fn zero_DeactivateSubscriptionOutput() -> DeactivateSubscriptionOutput { DeactivateSubscriptionOutput(None) }
+private fn zero_DeactivateSubscriptionOutput() -> DeactivateSubscriptionOutput { DeactivateSubscriptionOutput(None) }
 
 /// A DeleteDatasetInput with its required members, the others unset.
-pub fn new_delete_dataset_input(domain_id: String, dataset_id: String) -> DeleteDatasetInput { DeleteDatasetInput(domain_id, dataset_id) }
+fn new_delete_dataset_input(domain_id: String, dataset_id: String) -> DeleteDatasetInput { DeleteDatasetInput(domain_id, dataset_id) }
 
-fn zero_DeleteDatasetInput() -> DeleteDatasetInput { DeleteDatasetInput(String.from(""), String.from("")) }
+private fn zero_DeleteDatasetInput() -> DeleteDatasetInput { DeleteDatasetInput(String.from(""), String.from("")) }
 
 /// A DeleteDatasetOutput with its required members, the others unset.
-pub fn new_delete_dataset_output(arn: String, dataset_id: String, status: String) -> DeleteDatasetOutput { DeleteDatasetOutput(arn, dataset_id, status) }
+fn new_delete_dataset_output(arn: String, dataset_id: String, status: String) -> DeleteDatasetOutput { DeleteDatasetOutput(arn, dataset_id, status) }
 
-fn zero_DeleteDatasetOutput() -> DeleteDatasetOutput { DeleteDatasetOutput(String.from(""), String.from(""), String.from("")) }
+private fn zero_DeleteDatasetOutput() -> DeleteDatasetOutput { DeleteDatasetOutput(String.from(""), String.from(""), String.from("")) }
 
 /// A DeleteDomainInput with its required members, the others unset.
-pub fn new_delete_domain_input(domain_id: String) -> DeleteDomainInput { DeleteDomainInput(domain_id) }
+fn new_delete_domain_input(domain_id: String) -> DeleteDomainInput { DeleteDomainInput(domain_id) }
 
-fn zero_DeleteDomainInput() -> DeleteDomainInput { DeleteDomainInput(String.from("")) }
+private fn zero_DeleteDomainInput() -> DeleteDomainInput { DeleteDomainInput(String.from("")) }
 
 /// A DeleteDomainOutput with its required members, the others unset.
-pub fn new_delete_domain_output(domain_id: String, arn: String, status: String) -> DeleteDomainOutput { DeleteDomainOutput(domain_id, arn, status) }
+fn new_delete_domain_output(domain_id: String, arn: String, status: String) -> DeleteDomainOutput { DeleteDomainOutput(domain_id, arn, status) }
 
-fn zero_DeleteDomainOutput() -> DeleteDomainOutput { DeleteDomainOutput(String.from(""), String.from(""), String.from("")) }
+private fn zero_DeleteDomainOutput() -> DeleteDomainOutput { DeleteDomainOutput(String.from(""), String.from(""), String.from("")) }
 
 /// A GetDatasetInput with its required members, the others unset.
-pub fn new_get_dataset_input(domain_id: String, dataset_id: String) -> GetDatasetInput { GetDatasetInput(domain_id, dataset_id) }
+fn new_get_dataset_input(domain_id: String, dataset_id: String) -> GetDatasetInput { GetDatasetInput(domain_id, dataset_id) }
 
-fn zero_GetDatasetInput() -> GetDatasetInput { GetDatasetInput(String.from(""), String.from("")) }
+private fn zero_GetDatasetInput() -> GetDatasetInput { GetDatasetInput(String.from(""), String.from("")) }
 
 /// A MedicalCodingDatasetArtifacts with its required members, the others unset.
-pub fn new_medical_coding_dataset_artifacts() -> MedicalCodingDatasetArtifacts { MedicalCodingDatasetArtifacts(None) }
+fn new_medical_coding_dataset_artifacts() -> MedicalCodingDatasetArtifacts { MedicalCodingDatasetArtifacts(None) }
 
-fn zero_MedicalCodingDatasetArtifacts() -> MedicalCodingDatasetArtifacts { MedicalCodingDatasetArtifacts(None) }
+private fn zero_MedicalCodingDatasetArtifacts() -> MedicalCodingDatasetArtifacts { MedicalCodingDatasetArtifacts(None) }
 
 /// A GetDatasetOutput with its required members, the others unset.
-pub fn new_get_dataset_output(arn: String, dataset_id: String, name: String, type_: String, config: DatasetConfig, status: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> GetDatasetOutput { GetDatasetOutput(arn, dataset_id, name, type_, config, status, None, None, created_at, updated_at) }
+fn new_get_dataset_output(arn: String, dataset_id: String, name: String, type_: String, config: DatasetConfig, status: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> GetDatasetOutput { GetDatasetOutput(arn, dataset_id, name, type_, config, status, None, None, created_at, updated_at) }
 
-fn zero_GetDatasetOutput() -> GetDatasetOutput { GetDatasetOutput(String.from(""), String.from(""), String.from(""), String.from(""), DatasetConfig_Unknown(String.from("")), String.from(""), None, None, time.unix(0), time.unix(0)) }
+private fn zero_GetDatasetOutput() -> GetDatasetOutput { GetDatasetOutput(String.from(""), String.from(""), String.from(""), String.from(""), DatasetConfig_Unknown(String.from("")), String.from(""), None, None, time.unix(0), time.unix(0)) }
 
 /// A GetDomainInput with its required members, the others unset.
-pub fn new_get_domain_input(domain_id: String) -> GetDomainInput { GetDomainInput(domain_id) }
+fn new_get_domain_input(domain_id: String) -> GetDomainInput { GetDomainInput(domain_id) }
 
-fn zero_GetDomainInput() -> GetDomainInput { GetDomainInput(String.from("")) }
+private fn zero_GetDomainInput() -> GetDomainInput { GetDomainInput(String.from("")) }
 
 /// A GetDomainOutput with its required members, the others unset.
-pub fn new_get_domain_output(domain_id: String, arn: String, name: String, status: String, created_at: time.Timestamp) -> GetDomainOutput { GetDomainOutput(domain_id, arn, name, None, None, status, None, None, created_at, None) }
+fn new_get_domain_output(domain_id: String, arn: String, name: String, status: String, created_at: time.Timestamp) -> GetDomainOutput { GetDomainOutput(domain_id, arn, name, None, None, status, None, None, created_at, None) }
 
-fn zero_GetDomainOutput() -> GetDomainOutput { GetDomainOutput(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None, None, time.unix(0), None) }
+private fn zero_GetDomainOutput() -> GetDomainOutput { GetDomainOutput(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None, None, time.unix(0), None) }
 
 /// A GetMedicalCodingJobRequest with its required members, the others unset.
-pub fn new_get_medical_coding_job_request(domain_id: String, job_id: String) -> GetMedicalCodingJobRequest { GetMedicalCodingJobRequest(domain_id, job_id) }
+fn new_get_medical_coding_job_request(domain_id: String, job_id: String) -> GetMedicalCodingJobRequest { GetMedicalCodingJobRequest(domain_id, job_id) }
 
-fn zero_GetMedicalCodingJobRequest() -> GetMedicalCodingJobRequest { GetMedicalCodingJobRequest(String.from(""), String.from("")) }
+private fn zero_GetMedicalCodingJobRequest() -> GetMedicalCodingJobRequest { GetMedicalCodingJobRequest(String.from(""), String.from("")) }
 
 /// A MedicalCodesPatientContext with its required members, the others unset.
-pub fn new_medical_codes_patient_context() -> MedicalCodesPatientContext { MedicalCodesPatientContext(None, None, None, None) }
+fn new_medical_codes_patient_context() -> MedicalCodesPatientContext { MedicalCodesPatientContext(None, None, None, None) }
 
-fn zero_MedicalCodesPatientContext() -> MedicalCodesPatientContext { MedicalCodesPatientContext(None, None, None, None) }
+private fn zero_MedicalCodesPatientContext() -> MedicalCodesPatientContext { MedicalCodesPatientContext(None, None, None, None) }
 
 /// A MedicalCodesEncounterContext with its required members, the others unset.
-pub fn new_medical_codes_encounter_context() -> MedicalCodesEncounterContext { MedicalCodesEncounterContext(None, None, None, None, None) }
+fn new_medical_codes_encounter_context() -> MedicalCodesEncounterContext { MedicalCodesEncounterContext(None, None, None, None, None) }
 
-fn zero_MedicalCodesEncounterContext() -> MedicalCodesEncounterContext { MedicalCodesEncounterContext(None, None, None, None, None) }
+private fn zero_MedicalCodesEncounterContext() -> MedicalCodesEncounterContext { MedicalCodesEncounterContext(None, None, None, None, None) }
 
 /// A MedicalCodingOutputDataConfig with its required members, the others unset.
-pub fn new_medical_coding_output_data_config(s3_output_path: String) -> MedicalCodingOutputDataConfig { MedicalCodingOutputDataConfig(s3_output_path) }
+fn new_medical_coding_output_data_config(s3_output_path: String) -> MedicalCodingOutputDataConfig { MedicalCodingOutputDataConfig(s3_output_path) }
 
-fn zero_MedicalCodingOutputDataConfig() -> MedicalCodingOutputDataConfig { MedicalCodingOutputDataConfig(String.from("")) }
+private fn zero_MedicalCodingOutputDataConfig() -> MedicalCodingOutputDataConfig { MedicalCodingOutputDataConfig(String.from("")) }
 
 /// A MedicalCodingOutput with its required members, the others unset.
-pub fn new_medical_coding_output(uri: String) -> MedicalCodingOutput { MedicalCodingOutput(uri) }
+fn new_medical_coding_output(uri: String) -> MedicalCodingOutput { MedicalCodingOutput(uri) }
 
-fn zero_MedicalCodingOutput() -> MedicalCodingOutput { MedicalCodingOutput(String.from("")) }
+private fn zero_MedicalCodingOutput() -> MedicalCodingOutput { MedicalCodingOutput(String.from("")) }
 
 /// A GetMedicalCodingJobResponse with its required members, the others unset.
-pub fn new_get_medical_coding_job_response(job_id: String, job_arn: String, job_status: String, text: String, output_data_config: MedicalCodingOutputDataConfig) -> GetMedicalCodingJobResponse { GetMedicalCodingJobResponse(job_id, job_arn, job_status, None, None, text, None, None, output_data_config, None, None, None) }
+fn new_get_medical_coding_job_response(job_id: String, job_arn: String, job_status: String, text: String, output_data_config: MedicalCodingOutputDataConfig) -> GetMedicalCodingJobResponse { GetMedicalCodingJobResponse(job_id, job_arn, job_status, None, None, text, None, None, output_data_config, None, None, None) }
 
-fn zero_GetMedicalCodingJobResponse() -> GetMedicalCodingJobResponse { GetMedicalCodingJobResponse(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None, None, zero_MedicalCodingOutputDataConfig(), None, None, None) }
+private fn zero_GetMedicalCodingJobResponse() -> GetMedicalCodingJobResponse { GetMedicalCodingJobResponse(String.from(""), String.from(""), String.from(""), None, None, String.from(""), None, None, zero_MedicalCodingOutputDataConfig(), None, None, None) }
 
 /// A GetMedicalScribeListeningSessionInput with its required members, the others unset.
-pub fn new_get_medical_scribe_listening_session_input(session_id: String, domain_id: String, subscription_id: String) -> GetMedicalScribeListeningSessionInput { GetMedicalScribeListeningSessionInput(session_id, domain_id, subscription_id) }
+fn new_get_medical_scribe_listening_session_input(session_id: String, domain_id: String, subscription_id: String) -> GetMedicalScribeListeningSessionInput { GetMedicalScribeListeningSessionInput(session_id, domain_id, subscription_id) }
 
-fn zero_GetMedicalScribeListeningSessionInput() -> GetMedicalScribeListeningSessionInput { GetMedicalScribeListeningSessionInput(String.from(""), String.from(""), String.from("")) }
+private fn zero_GetMedicalScribeListeningSessionInput() -> GetMedicalScribeListeningSessionInput { GetMedicalScribeListeningSessionInput(String.from(""), String.from(""), String.from("")) }
 
 /// A MedicalScribeChannelDefinition with its required members, the others unset.
-pub fn new_medical_scribe_channel_definition(channel_id: i32, participant_role: String) -> MedicalScribeChannelDefinition { MedicalScribeChannelDefinition(channel_id, participant_role) }
+fn new_medical_scribe_channel_definition(channel_id: i32, participant_role: String) -> MedicalScribeChannelDefinition { MedicalScribeChannelDefinition(channel_id, participant_role) }
 
-fn zero_MedicalScribeChannelDefinition() -> MedicalScribeChannelDefinition { MedicalScribeChannelDefinition(0, String.from("")) }
+private fn zero_MedicalScribeChannelDefinition() -> MedicalScribeChannelDefinition { MedicalScribeChannelDefinition(0, String.from("")) }
 
 /// A ManagedTemplateResponse with its required members, the others unset.
-pub fn new_managed_template_response() -> ManagedTemplateResponse { ManagedTemplateResponse(None) }
+fn new_managed_template_response() -> ManagedTemplateResponse { ManagedTemplateResponse(None) }
 
-fn zero_ManagedTemplateResponse() -> ManagedTemplateResponse { ManagedTemplateResponse(None) }
+private fn zero_ManagedTemplateResponse() -> ManagedTemplateResponse { ManagedTemplateResponse(None) }
 
 /// A CustomTemplateResponse with its required members, the others unset.
-pub fn new_custom_template_response() -> CustomTemplateResponse { CustomTemplateResponse(None) }
+fn new_custom_template_response() -> CustomTemplateResponse { CustomTemplateResponse(None) }
 
-fn zero_CustomTemplateResponse() -> CustomTemplateResponse { CustomTemplateResponse(None) }
+private fn zero_CustomTemplateResponse() -> CustomTemplateResponse { CustomTemplateResponse(None) }
 
 /// A ClinicalNoteGenerationSettingsResponse with its required members, the others unset.
-pub fn new_clinical_note_generation_settings_response() -> ClinicalNoteGenerationSettingsResponse { ClinicalNoteGenerationSettingsResponse(None) }
+fn new_clinical_note_generation_settings_response() -> ClinicalNoteGenerationSettingsResponse { ClinicalNoteGenerationSettingsResponse(None) }
 
-fn zero_ClinicalNoteGenerationSettingsResponse() -> ClinicalNoteGenerationSettingsResponse { ClinicalNoteGenerationSettingsResponse(None) }
+private fn zero_ClinicalNoteGenerationSettingsResponse() -> ClinicalNoteGenerationSettingsResponse { ClinicalNoteGenerationSettingsResponse(None) }
 
 /// A MedicalCodeGenerationSettingsResponse with its required members, the others unset.
-pub fn new_medical_code_generation_settings_response() -> MedicalCodeGenerationSettingsResponse { MedicalCodeGenerationSettingsResponse(None) }
+fn new_medical_code_generation_settings_response() -> MedicalCodeGenerationSettingsResponse { MedicalCodeGenerationSettingsResponse(None) }
 
-fn zero_MedicalCodeGenerationSettingsResponse() -> MedicalCodeGenerationSettingsResponse { MedicalCodeGenerationSettingsResponse(None) }
+private fn zero_MedicalCodeGenerationSettingsResponse() -> MedicalCodeGenerationSettingsResponse { MedicalCodeGenerationSettingsResponse(None) }
 
 /// A MedicalScribePostStreamActionSettingsResponse with its required members, the others unset.
-pub fn new_medical_scribe_post_stream_action_settings_response(output_s3_uri: String, clinical_note_generation_settings: ClinicalNoteGenerationSettingsResponse) -> MedicalScribePostStreamActionSettingsResponse { MedicalScribePostStreamActionSettingsResponse(output_s3_uri, clinical_note_generation_settings, None) }
+fn new_medical_scribe_post_stream_action_settings_response(output_s3_uri: String, clinical_note_generation_settings: ClinicalNoteGenerationSettingsResponse) -> MedicalScribePostStreamActionSettingsResponse { MedicalScribePostStreamActionSettingsResponse(output_s3_uri, clinical_note_generation_settings, None) }
 
-fn zero_MedicalScribePostStreamActionSettingsResponse() -> MedicalScribePostStreamActionSettingsResponse { MedicalScribePostStreamActionSettingsResponse(String.from(""), zero_ClinicalNoteGenerationSettingsResponse(), None) }
+private fn zero_MedicalScribePostStreamActionSettingsResponse() -> MedicalScribePostStreamActionSettingsResponse { MedicalScribePostStreamActionSettingsResponse(String.from(""), zero_ClinicalNoteGenerationSettingsResponse(), None) }
 
 /// A ArtifactDetails with its required members, the others unset.
-pub fn new_artifact_details() -> ArtifactDetails { ArtifactDetails(None, None, None) }
+fn new_artifact_details() -> ArtifactDetails { ArtifactDetails(None, None, None) }
 
-fn zero_ArtifactDetails() -> ArtifactDetails { ArtifactDetails(None, None, None) }
+private fn zero_ArtifactDetails() -> ArtifactDetails { ArtifactDetails(None, None, None) }
 
 /// A ClinicalNoteGenerationResult with its required members, the others unset.
-pub fn new_clinical_note_generation_result() -> ClinicalNoteGenerationResult { ClinicalNoteGenerationResult(None, None, None) }
+fn new_clinical_note_generation_result() -> ClinicalNoteGenerationResult { ClinicalNoteGenerationResult(None, None, None) }
 
-fn zero_ClinicalNoteGenerationResult() -> ClinicalNoteGenerationResult { ClinicalNoteGenerationResult(None, None, None) }
+private fn zero_ClinicalNoteGenerationResult() -> ClinicalNoteGenerationResult { ClinicalNoteGenerationResult(None, None, None) }
 
 /// A MedicalCodeGenerationResult with its required members, the others unset.
-pub fn new_medical_code_generation_result() -> MedicalCodeGenerationResult { MedicalCodeGenerationResult(None, None) }
+fn new_medical_code_generation_result() -> MedicalCodeGenerationResult { MedicalCodeGenerationResult(None, None) }
 
-fn zero_MedicalCodeGenerationResult() -> MedicalCodeGenerationResult { MedicalCodeGenerationResult(None, None) }
+private fn zero_MedicalCodeGenerationResult() -> MedicalCodeGenerationResult { MedicalCodeGenerationResult(None, None) }
 
 /// A MedicalScribePostStreamActionsResult with its required members, the others unset.
-pub fn new_medical_scribe_post_stream_actions_result() -> MedicalScribePostStreamActionsResult { MedicalScribePostStreamActionsResult(None, None) }
+fn new_medical_scribe_post_stream_actions_result() -> MedicalScribePostStreamActionsResult { MedicalScribePostStreamActionsResult(None, None) }
 
-fn zero_MedicalScribePostStreamActionsResult() -> MedicalScribePostStreamActionsResult { MedicalScribePostStreamActionsResult(None, None) }
+private fn zero_MedicalScribePostStreamActionsResult() -> MedicalScribePostStreamActionsResult { MedicalScribePostStreamActionsResult(None, None) }
 
 /// A MedicalScribeListeningSessionDetails with its required members, the others unset.
-pub fn new_medical_scribe_listening_session_details() -> MedicalScribeListeningSessionDetails { MedicalScribeListeningSessionDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_medical_scribe_listening_session_details() -> MedicalScribeListeningSessionDetails { MedicalScribeListeningSessionDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_MedicalScribeListeningSessionDetails() -> MedicalScribeListeningSessionDetails { MedicalScribeListeningSessionDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_MedicalScribeListeningSessionDetails() -> MedicalScribeListeningSessionDetails { MedicalScribeListeningSessionDetails(None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A GetMedicalScribeListeningSessionOutput with its required members, the others unset.
-pub fn new_get_medical_scribe_listening_session_output() -> GetMedicalScribeListeningSessionOutput { GetMedicalScribeListeningSessionOutput(None) }
+fn new_get_medical_scribe_listening_session_output() -> GetMedicalScribeListeningSessionOutput { GetMedicalScribeListeningSessionOutput(None) }
 
-fn zero_GetMedicalScribeListeningSessionOutput() -> GetMedicalScribeListeningSessionOutput { GetMedicalScribeListeningSessionOutput(None) }
+private fn zero_GetMedicalScribeListeningSessionOutput() -> GetMedicalScribeListeningSessionOutput { GetMedicalScribeListeningSessionOutput(None) }
 
 /// A GetPatientInsightsJobRequest with its required members, the others unset.
-pub fn new_get_patient_insights_job_request(domain_id: String, job_id: String) -> GetPatientInsightsJobRequest { GetPatientInsightsJobRequest(domain_id, job_id) }
+fn new_get_patient_insights_job_request(domain_id: String, job_id: String) -> GetPatientInsightsJobRequest { GetPatientInsightsJobRequest(domain_id, job_id) }
 
-fn zero_GetPatientInsightsJobRequest() -> GetPatientInsightsJobRequest { GetPatientInsightsJobRequest(String.from(""), String.from("")) }
+private fn zero_GetPatientInsightsJobRequest() -> GetPatientInsightsJobRequest { GetPatientInsightsJobRequest(String.from(""), String.from("")) }
 
 /// A InsightsOutput with its required members, the others unset.
-pub fn new_insights_output(uri: String) -> InsightsOutput { InsightsOutput(uri) }
+fn new_insights_output(uri: String) -> InsightsOutput { InsightsOutput(uri) }
 
-fn zero_InsightsOutput() -> InsightsOutput { InsightsOutput(String.from("")) }
+private fn zero_InsightsOutput() -> InsightsOutput { InsightsOutput(String.from("")) }
 
 /// A PatientInsightsPatientContext with its required members, the others unset.
-pub fn new_patient_insights_patient_context(patient_id: String) -> PatientInsightsPatientContext { PatientInsightsPatientContext(patient_id, None, None) }
+fn new_patient_insights_patient_context(patient_id: String) -> PatientInsightsPatientContext { PatientInsightsPatientContext(patient_id, None, None) }
 
-fn zero_PatientInsightsPatientContext() -> PatientInsightsPatientContext { PatientInsightsPatientContext(String.from(""), None, None) }
+private fn zero_PatientInsightsPatientContext() -> PatientInsightsPatientContext { PatientInsightsPatientContext(String.from(""), None, None) }
 
 /// A InsightsContext with its required members, the others unset.
-pub fn new_insights_context(insights_type: String) -> InsightsContext { InsightsContext(insights_type) }
+fn new_insights_context(insights_type: String) -> InsightsContext { InsightsContext(insights_type) }
 
-fn zero_InsightsContext() -> InsightsContext { InsightsContext(String.from("")) }
+private fn zero_InsightsContext() -> InsightsContext { InsightsContext(String.from("")) }
 
 /// A PatientInsightsEncounterContext with its required members, the others unset.
-pub fn new_patient_insights_encounter_context(encounter_reason: String) -> PatientInsightsEncounterContext { PatientInsightsEncounterContext(encounter_reason) }
+fn new_patient_insights_encounter_context(encounter_reason: String) -> PatientInsightsEncounterContext { PatientInsightsEncounterContext(encounter_reason) }
 
-fn zero_PatientInsightsEncounterContext() -> PatientInsightsEncounterContext { PatientInsightsEncounterContext(String.from("")) }
+private fn zero_PatientInsightsEncounterContext() -> PatientInsightsEncounterContext { PatientInsightsEncounterContext(String.from("")) }
 
 /// A UserContext with its required members, the others unset.
-pub fn new_user_context(role: String, user_id: String) -> UserContext { UserContext(role, user_id, None) }
+fn new_user_context(role: String, user_id: String) -> UserContext { UserContext(role, user_id, None) }
 
-fn zero_UserContext() -> UserContext { UserContext(String.from(""), String.from(""), None) }
+private fn zero_UserContext() -> UserContext { UserContext(String.from(""), String.from(""), None) }
 
 /// A FHIRServer with its required members, the others unset.
-pub fn new_fhir_server(fhir_endpoint: String) -> FHIRServer { FHIRServer(fhir_endpoint, None) }
+fn new_fhir_server(fhir_endpoint: String) -> FHIRServer { FHIRServer(fhir_endpoint, None) }
 
-fn zero_FHIRServer() -> FHIRServer { FHIRServer(String.from(""), None) }
+private fn zero_FHIRServer() -> FHIRServer { FHIRServer(String.from(""), None) }
 
 /// A S3Source with its required members, the others unset.
-pub fn new_s3_source(uri: String) -> S3Source { S3Source(uri) }
+fn new_s3_source(uri: String) -> S3Source { S3Source(uri) }
 
-fn zero_S3Source() -> S3Source { S3Source(String.from("")) }
+private fn zero_S3Source() -> S3Source { S3Source(String.from("")) }
 
 /// A InputDataConfig with its required members, the others unset.
-pub fn new_input_data_config() -> InputDataConfig { InputDataConfig(None, None) }
+fn new_input_data_config() -> InputDataConfig { InputDataConfig(None, None) }
 
-fn zero_InputDataConfig() -> InputDataConfig { InputDataConfig(None, None) }
+private fn zero_InputDataConfig() -> InputDataConfig { InputDataConfig(None, None) }
 
 /// A OutputDataConfig with its required members, the others unset.
-pub fn new_output_data_config(s3_output_path: String) -> OutputDataConfig { OutputDataConfig(s3_output_path) }
+fn new_output_data_config(s3_output_path: String) -> OutputDataConfig { OutputDataConfig(s3_output_path) }
 
-fn zero_OutputDataConfig() -> OutputDataConfig { OutputDataConfig(String.from("")) }
+private fn zero_OutputDataConfig() -> OutputDataConfig { OutputDataConfig(String.from("")) }
 
 /// A GetPatientInsightsJobResponse with its required members, the others unset.
-pub fn new_get_patient_insights_job_response(job_id: String, job_arn: String, job_status: String, patient_context: PatientInsightsPatientContext, insights_context: InsightsContext, encounter_context: PatientInsightsEncounterContext, user_context: UserContext, input_data_config: InputDataConfig, output_data_config: OutputDataConfig) -> GetPatientInsightsJobResponse { GetPatientInsightsJobResponse(job_id, job_arn, job_status, None, None, None, None, patient_context, insights_context, encounter_context, user_context, input_data_config, output_data_config) }
+fn new_get_patient_insights_job_response(job_id: String, job_arn: String, job_status: String, patient_context: PatientInsightsPatientContext, insights_context: InsightsContext, encounter_context: PatientInsightsEncounterContext, user_context: UserContext, input_data_config: InputDataConfig, output_data_config: OutputDataConfig) -> GetPatientInsightsJobResponse { GetPatientInsightsJobResponse(job_id, job_arn, job_status, None, None, None, None, patient_context, insights_context, encounter_context, user_context, input_data_config, output_data_config) }
 
-fn zero_GetPatientInsightsJobResponse() -> GetPatientInsightsJobResponse { GetPatientInsightsJobResponse(String.from(""), String.from(""), String.from(""), None, None, None, None, zero_PatientInsightsPatientContext(), zero_InsightsContext(), zero_PatientInsightsEncounterContext(), zero_UserContext(), zero_InputDataConfig(), zero_OutputDataConfig()) }
+private fn zero_GetPatientInsightsJobResponse() -> GetPatientInsightsJobResponse { GetPatientInsightsJobResponse(String.from(""), String.from(""), String.from(""), None, None, None, None, zero_PatientInsightsPatientContext(), zero_InsightsContext(), zero_PatientInsightsEncounterContext(), zero_UserContext(), zero_InputDataConfig(), zero_OutputDataConfig()) }
 
 /// A GetSubscriptionInput with its required members, the others unset.
-pub fn new_get_subscription_input(domain_id: String, subscription_id: String) -> GetSubscriptionInput { GetSubscriptionInput(domain_id, subscription_id) }
+fn new_get_subscription_input(domain_id: String, subscription_id: String) -> GetSubscriptionInput { GetSubscriptionInput(domain_id, subscription_id) }
 
-fn zero_GetSubscriptionInput() -> GetSubscriptionInput { GetSubscriptionInput(String.from(""), String.from("")) }
+private fn zero_GetSubscriptionInput() -> GetSubscriptionInput { GetSubscriptionInput(String.from(""), String.from("")) }
 
 /// A GetSubscriptionOutput with its required members, the others unset.
-pub fn new_get_subscription_output() -> GetSubscriptionOutput { GetSubscriptionOutput(None) }
+fn new_get_subscription_output() -> GetSubscriptionOutput { GetSubscriptionOutput(None) }
 
-fn zero_GetSubscriptionOutput() -> GetSubscriptionOutput { GetSubscriptionOutput(None) }
+private fn zero_GetSubscriptionOutput() -> GetSubscriptionOutput { GetSubscriptionOutput(None) }
 
 /// A ListDatasetsInput with its required members, the others unset.
-pub fn new_list_datasets_input(domain_id: String) -> ListDatasetsInput { ListDatasetsInput(domain_id, None, None, None) }
+fn new_list_datasets_input(domain_id: String) -> ListDatasetsInput { ListDatasetsInput(domain_id, None, None, None) }
 
-fn zero_ListDatasetsInput() -> ListDatasetsInput { ListDatasetsInput(String.from(""), None, None, None) }
+private fn zero_ListDatasetsInput() -> ListDatasetsInput { ListDatasetsInput(String.from(""), None, None, None) }
 
 /// A DatasetSummary with its required members, the others unset.
-pub fn new_dataset_summary(arn: String, dataset_id: String, name: String, type_: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> DatasetSummary { DatasetSummary(arn, dataset_id, name, type_, status, None, created_at, updated_at) }
+fn new_dataset_summary(arn: String, dataset_id: String, name: String, type_: String, status: String, created_at: time.Timestamp, updated_at: time.Timestamp) -> DatasetSummary { DatasetSummary(arn, dataset_id, name, type_, status, None, created_at, updated_at) }
 
-fn zero_DatasetSummary() -> DatasetSummary { DatasetSummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, time.unix(0), time.unix(0)) }
+private fn zero_DatasetSummary() -> DatasetSummary { DatasetSummary(String.from(""), String.from(""), String.from(""), String.from(""), String.from(""), None, time.unix(0), time.unix(0)) }
 
 /// A ListDatasetsOutput with its required members, the others unset.
-pub fn new_list_datasets_output() -> ListDatasetsOutput { ListDatasetsOutput(List.new(), None) }
+fn new_list_datasets_output() -> ListDatasetsOutput { ListDatasetsOutput(List.new(), None) }
 
-fn zero_ListDatasetsOutput() -> ListDatasetsOutput { ListDatasetsOutput(List.new(), None) }
+private fn zero_ListDatasetsOutput() -> ListDatasetsOutput { ListDatasetsOutput(List.new(), None) }
 
 /// A ListDomainsInput with its required members, the others unset.
-pub fn new_list_domains_input() -> ListDomainsInput { ListDomainsInput(None, None, None) }
+fn new_list_domains_input() -> ListDomainsInput { ListDomainsInput(None, None, None) }
 
-fn zero_ListDomainsInput() -> ListDomainsInput { ListDomainsInput(None, None, None) }
+private fn zero_ListDomainsInput() -> ListDomainsInput { ListDomainsInput(None, None, None) }
 
 /// A DomainSummary with its required members, the others unset.
-pub fn new_domain_summary(domain_id: String, arn: String, name: String, status: String, created_at: time.Timestamp) -> DomainSummary { DomainSummary(domain_id, arn, name, status, created_at) }
+fn new_domain_summary(domain_id: String, arn: String, name: String, status: String, created_at: time.Timestamp) -> DomainSummary { DomainSummary(domain_id, arn, name, status, created_at) }
 
-fn zero_DomainSummary() -> DomainSummary { DomainSummary(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
+private fn zero_DomainSummary() -> DomainSummary { DomainSummary(String.from(""), String.from(""), String.from(""), String.from(""), time.unix(0)) }
 
 /// A ListDomainsOutput with its required members, the others unset.
-pub fn new_list_domains_output() -> ListDomainsOutput { ListDomainsOutput(List.new(), None) }
+fn new_list_domains_output() -> ListDomainsOutput { ListDomainsOutput(List.new(), None) }
 
-fn zero_ListDomainsOutput() -> ListDomainsOutput { ListDomainsOutput(List.new(), None) }
+private fn zero_ListDomainsOutput() -> ListDomainsOutput { ListDomainsOutput(List.new(), None) }
 
 /// A ListSubscriptionsInput with its required members, the others unset.
-pub fn new_list_subscriptions_input(domain_id: String) -> ListSubscriptionsInput { ListSubscriptionsInput(domain_id, None, None) }
+fn new_list_subscriptions_input(domain_id: String) -> ListSubscriptionsInput { ListSubscriptionsInput(domain_id, None, None) }
 
-fn zero_ListSubscriptionsInput() -> ListSubscriptionsInput { ListSubscriptionsInput(String.from(""), None, None) }
+private fn zero_ListSubscriptionsInput() -> ListSubscriptionsInput { ListSubscriptionsInput(String.from(""), None, None) }
 
 /// A ListSubscriptionsOutput with its required members, the others unset.
-pub fn new_list_subscriptions_output() -> ListSubscriptionsOutput { ListSubscriptionsOutput(List.new(), None) }
+fn new_list_subscriptions_output() -> ListSubscriptionsOutput { ListSubscriptionsOutput(List.new(), None) }
 
-fn zero_ListSubscriptionsOutput() -> ListSubscriptionsOutput { ListSubscriptionsOutput(List.new(), None) }
+private fn zero_ListSubscriptionsOutput() -> ListSubscriptionsOutput { ListSubscriptionsOutput(List.new(), None) }
 
 /// A ListTagsForResourceInput with its required members, the others unset.
-pub fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
+fn new_list_tags_for_resource_input(resource_arn: String) -> ListTagsForResourceInput { ListTagsForResourceInput(resource_arn) }
 
-fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
+private fn zero_ListTagsForResourceInput() -> ListTagsForResourceInput { ListTagsForResourceInput(String.from("")) }
 
 /// A ListTagsForResourceOutput with its required members, the others unset.
-pub fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+fn new_list_tags_for_resource_output() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
-fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
+private fn zero_ListTagsForResourceOutput() -> ListTagsForResourceOutput { ListTagsForResourceOutput(None) }
 
 /// A StartMedicalCodingJobRequest with its required members, the others unset.
-pub fn new_start_medical_coding_job_request(domain_id: String, text: String, output_data_config: MedicalCodingOutputDataConfig) -> StartMedicalCodingJobRequest { StartMedicalCodingJobRequest(domain_id, text, None, None, output_data_config, None, None) }
+fn new_start_medical_coding_job_request(domain_id: String, text: String, output_data_config: MedicalCodingOutputDataConfig) -> StartMedicalCodingJobRequest { StartMedicalCodingJobRequest(domain_id, text, None, None, output_data_config, None, None) }
 
-fn zero_StartMedicalCodingJobRequest() -> StartMedicalCodingJobRequest { StartMedicalCodingJobRequest(String.from(""), String.from(""), None, None, zero_MedicalCodingOutputDataConfig(), None, None) }
+private fn zero_StartMedicalCodingJobRequest() -> StartMedicalCodingJobRequest { StartMedicalCodingJobRequest(String.from(""), String.from(""), None, None, zero_MedicalCodingOutputDataConfig(), None, None) }
 
 /// A StartMedicalCodingJobResponse with its required members, the others unset.
-pub fn new_start_medical_coding_job_response(job_arn: String, job_id: String) -> StartMedicalCodingJobResponse { StartMedicalCodingJobResponse(job_arn, job_id, None) }
+fn new_start_medical_coding_job_response(job_arn: String, job_id: String) -> StartMedicalCodingJobResponse { StartMedicalCodingJobResponse(job_arn, job_id, None) }
 
-fn zero_StartMedicalCodingJobResponse() -> StartMedicalCodingJobResponse { StartMedicalCodingJobResponse(String.from(""), String.from(""), None) }
+private fn zero_StartMedicalCodingJobResponse() -> StartMedicalCodingJobResponse { StartMedicalCodingJobResponse(String.from(""), String.from(""), None) }
 
 /// A MedicalScribeAudioEvent with its required members, the others unset.
-pub fn new_medical_scribe_audio_event(audio_chunk: List[u8]) -> MedicalScribeAudioEvent { MedicalScribeAudioEvent(audio_chunk) }
+fn new_medical_scribe_audio_event(audio_chunk: List[u8]) -> MedicalScribeAudioEvent { MedicalScribeAudioEvent(audio_chunk) }
 
-fn zero_MedicalScribeAudioEvent() -> MedicalScribeAudioEvent { MedicalScribeAudioEvent(List.new()) }
+private fn zero_MedicalScribeAudioEvent() -> MedicalScribeAudioEvent { MedicalScribeAudioEvent(List.new()) }
 
 /// A MedicalScribeBinaryAudioEvent with its required members, the others unset.
-pub fn new_medical_scribe_binary_audio_event(audio_chunk: List[u8]) -> MedicalScribeBinaryAudioEvent { MedicalScribeBinaryAudioEvent(audio_chunk) }
+fn new_medical_scribe_binary_audio_event(audio_chunk: List[u8]) -> MedicalScribeBinaryAudioEvent { MedicalScribeBinaryAudioEvent(audio_chunk) }
 
-fn zero_MedicalScribeBinaryAudioEvent() -> MedicalScribeBinaryAudioEvent { MedicalScribeBinaryAudioEvent(List.new()) }
+private fn zero_MedicalScribeBinaryAudioEvent() -> MedicalScribeBinaryAudioEvent { MedicalScribeBinaryAudioEvent(List.new()) }
 
 /// A MedicalScribeSessionControlEvent with its required members, the others unset.
-pub fn new_medical_scribe_session_control_event() -> MedicalScribeSessionControlEvent { MedicalScribeSessionControlEvent(None) }
+fn new_medical_scribe_session_control_event() -> MedicalScribeSessionControlEvent { MedicalScribeSessionControlEvent(None) }
 
-fn zero_MedicalScribeSessionControlEvent() -> MedicalScribeSessionControlEvent { MedicalScribeSessionControlEvent(None) }
+private fn zero_MedicalScribeSessionControlEvent() -> MedicalScribeSessionControlEvent { MedicalScribeSessionControlEvent(None) }
 
 /// A ManagedTemplate with its required members, the others unset.
-pub fn new_managed_template(template_type: String) -> ManagedTemplate { ManagedTemplate(template_type) }
+fn new_managed_template(template_type: String) -> ManagedTemplate { ManagedTemplate(template_type) }
 
-fn zero_ManagedTemplate() -> ManagedTemplate { ManagedTemplate(String.from("")) }
+private fn zero_ManagedTemplate() -> ManagedTemplate { ManagedTemplate(String.from("")) }
 
 /// A TemplateSectionInstruction with its required members, the others unset.
-pub fn new_template_section_instruction(section_header: String, section_instruction: String) -> TemplateSectionInstruction { TemplateSectionInstruction(section_header, section_instruction) }
+fn new_template_section_instruction(section_header: String, section_instruction: String) -> TemplateSectionInstruction { TemplateSectionInstruction(section_header, section_instruction) }
 
-fn zero_TemplateSectionInstruction() -> TemplateSectionInstruction { TemplateSectionInstruction(String.from(""), String.from("")) }
+private fn zero_TemplateSectionInstruction() -> TemplateSectionInstruction { TemplateSectionInstruction(String.from(""), String.from("")) }
 
 /// A CustomTemplate with its required members, the others unset.
-pub fn new_custom_template(template_type: String) -> CustomTemplate { CustomTemplate(template_type, List.new()) }
+fn new_custom_template(template_type: String) -> CustomTemplate { CustomTemplate(template_type, List.new()) }
 
-fn zero_CustomTemplate() -> CustomTemplate { CustomTemplate(String.from(""), List.new()) }
+private fn zero_CustomTemplate() -> CustomTemplate { CustomTemplate(String.from(""), List.new()) }
 
 /// A ClinicalNoteGenerationSettings with its required members, the others unset.
-pub fn new_clinical_note_generation_settings(note_template_settings: NoteTemplateSettings) -> ClinicalNoteGenerationSettings { ClinicalNoteGenerationSettings(note_template_settings) }
+fn new_clinical_note_generation_settings(note_template_settings: NoteTemplateSettings) -> ClinicalNoteGenerationSettings { ClinicalNoteGenerationSettings(note_template_settings) }
 
-fn zero_ClinicalNoteGenerationSettings() -> ClinicalNoteGenerationSettings { ClinicalNoteGenerationSettings(NoteTemplateSettings_Unknown(String.from(""))) }
+private fn zero_ClinicalNoteGenerationSettings() -> ClinicalNoteGenerationSettings { ClinicalNoteGenerationSettings(NoteTemplateSettings_Unknown(String.from(""))) }
 
 /// A MedicalCodeGenerationSettings with its required members, the others unset.
-pub fn new_medical_code_generation_settings(enabled: bool) -> MedicalCodeGenerationSettings { MedicalCodeGenerationSettings(enabled) }
+fn new_medical_code_generation_settings(enabled: bool) -> MedicalCodeGenerationSettings { MedicalCodeGenerationSettings(enabled) }
 
-fn zero_MedicalCodeGenerationSettings() -> MedicalCodeGenerationSettings { MedicalCodeGenerationSettings(false) }
+private fn zero_MedicalCodeGenerationSettings() -> MedicalCodeGenerationSettings { MedicalCodeGenerationSettings(false) }
 
 /// A MedicalScribePostStreamActionSettings with its required members, the others unset.
-pub fn new_medical_scribe_post_stream_action_settings(output_s3_uri: String, clinical_note_generation_settings: ClinicalNoteGenerationSettings) -> MedicalScribePostStreamActionSettings { MedicalScribePostStreamActionSettings(output_s3_uri, clinical_note_generation_settings, None) }
+fn new_medical_scribe_post_stream_action_settings(output_s3_uri: String, clinical_note_generation_settings: ClinicalNoteGenerationSettings) -> MedicalScribePostStreamActionSettings { MedicalScribePostStreamActionSettings(output_s3_uri, clinical_note_generation_settings, None) }
 
-fn zero_MedicalScribePostStreamActionSettings() -> MedicalScribePostStreamActionSettings { MedicalScribePostStreamActionSettings(String.from(""), zero_ClinicalNoteGenerationSettings(), None) }
+private fn zero_MedicalScribePostStreamActionSettings() -> MedicalScribePostStreamActionSettings { MedicalScribePostStreamActionSettings(String.from(""), zero_ClinicalNoteGenerationSettings(), None) }
 
 /// A MedicalCodingContext with its required members, the others unset.
-pub fn new_medical_coding_context() -> MedicalCodingContext { MedicalCodingContext(None, None, None, None, None, None, None) }
+fn new_medical_coding_context() -> MedicalCodingContext { MedicalCodingContext(None, None, None, None, None, None, None) }
 
-fn zero_MedicalCodingContext() -> MedicalCodingContext { MedicalCodingContext(None, None, None, None, None, None, None) }
+private fn zero_MedicalCodingContext() -> MedicalCodingContext { MedicalCodingContext(None, None, None, None, None, None, None) }
 
 /// A EncounterContext with its required members, the others unset.
-pub fn new_encounter_context() -> EncounterContext { EncounterContext(None, None) }
+fn new_encounter_context() -> EncounterContext { EncounterContext(None, None) }
 
-fn zero_EncounterContext() -> EncounterContext { EncounterContext(None, None) }
+private fn zero_EncounterContext() -> EncounterContext { EncounterContext(None, None) }
 
 /// A MedicalScribeConfigurationEvent with its required members, the others unset.
-pub fn new_medical_scribe_configuration_event(post_stream_action_settings: MedicalScribePostStreamActionSettings) -> MedicalScribeConfigurationEvent { MedicalScribeConfigurationEvent(post_stream_action_settings, None, None) }
+fn new_medical_scribe_configuration_event(post_stream_action_settings: MedicalScribePostStreamActionSettings) -> MedicalScribeConfigurationEvent { MedicalScribeConfigurationEvent(post_stream_action_settings, None, None) }
 
-fn zero_MedicalScribeConfigurationEvent() -> MedicalScribeConfigurationEvent { MedicalScribeConfigurationEvent(zero_MedicalScribePostStreamActionSettings(), None, None) }
+private fn zero_MedicalScribeConfigurationEvent() -> MedicalScribeConfigurationEvent { MedicalScribeConfigurationEvent(zero_MedicalScribePostStreamActionSettings(), None, None) }
 
 /// A StartMedicalScribeListeningSessionInput with its required members, the others unset.
-pub fn new_start_medical_scribe_listening_session_input(session_id: String, domain_id: String, subscription_id: String, language_code: String, media_sample_rate_hertz: i32, media_encoding: String) -> StartMedicalScribeListeningSessionInput { StartMedicalScribeListeningSessionInput(session_id, domain_id, subscription_id, language_code, media_sample_rate_hertz, media_encoding, List.new()) }
+fn new_start_medical_scribe_listening_session_input(session_id: String, domain_id: String, subscription_id: String, language_code: String, media_sample_rate_hertz: i32, media_encoding: String) -> StartMedicalScribeListeningSessionInput { StartMedicalScribeListeningSessionInput(session_id, domain_id, subscription_id, language_code, media_sample_rate_hertz, media_encoding, List.new()) }
 
-fn zero_StartMedicalScribeListeningSessionInput() -> StartMedicalScribeListeningSessionInput { StartMedicalScribeListeningSessionInput(String.from(""), String.from(""), String.from(""), String.from(""), 0, String.from(""), List.new()) }
+private fn zero_StartMedicalScribeListeningSessionInput() -> StartMedicalScribeListeningSessionInput { StartMedicalScribeListeningSessionInput(String.from(""), String.from(""), String.from(""), String.from(""), 0, String.from(""), List.new()) }
 
 /// A MedicalScribeTranscriptSegment with its required members, the others unset.
-pub fn new_medical_scribe_transcript_segment() -> MedicalScribeTranscriptSegment { MedicalScribeTranscriptSegment(None, None, None, None, None, None) }
+fn new_medical_scribe_transcript_segment() -> MedicalScribeTranscriptSegment { MedicalScribeTranscriptSegment(None, None, None, None, None, None) }
 
-fn zero_MedicalScribeTranscriptSegment() -> MedicalScribeTranscriptSegment { MedicalScribeTranscriptSegment(None, None, None, None, None, None) }
+private fn zero_MedicalScribeTranscriptSegment() -> MedicalScribeTranscriptSegment { MedicalScribeTranscriptSegment(None, None, None, None, None, None) }
 
 /// A MedicalScribeTranscriptEvent with its required members, the others unset.
-pub fn new_medical_scribe_transcript_event() -> MedicalScribeTranscriptEvent { MedicalScribeTranscriptEvent(None) }
+fn new_medical_scribe_transcript_event() -> MedicalScribeTranscriptEvent { MedicalScribeTranscriptEvent(None) }
 
-fn zero_MedicalScribeTranscriptEvent() -> MedicalScribeTranscriptEvent { MedicalScribeTranscriptEvent(None) }
+private fn zero_MedicalScribeTranscriptEvent() -> MedicalScribeTranscriptEvent { MedicalScribeTranscriptEvent(None) }
 
 /// A InternalServerException with its required members, the others unset.
-pub fn new_internal_server_exception() -> InternalServerException { InternalServerException(None) }
+fn new_internal_server_exception() -> InternalServerException { InternalServerException(None) }
 
-fn zero_InternalServerException() -> InternalServerException { InternalServerException(None) }
+private fn zero_InternalServerException() -> InternalServerException { InternalServerException(None) }
 
 /// A ValidationException with its required members, the others unset.
-pub fn new_validation_exception() -> ValidationException { ValidationException(None) }
+fn new_validation_exception() -> ValidationException { ValidationException(None) }
 
-fn zero_ValidationException() -> ValidationException { ValidationException(None) }
+private fn zero_ValidationException() -> ValidationException { ValidationException(None) }
 
 /// A PeriodontalSite with its required members, the others unset.
-pub fn new_periodontal_site(site: String) -> PeriodontalSite { PeriodontalSite(site, None, None, None, None) }
+fn new_periodontal_site(site: String) -> PeriodontalSite { PeriodontalSite(site, None, None, None, None) }
 
-fn zero_PeriodontalSite() -> PeriodontalSite { PeriodontalSite(String.from(""), None, None, None, None) }
+private fn zero_PeriodontalSite() -> PeriodontalSite { PeriodontalSite(String.from(""), None, None, None, None) }
 
 /// A PeriodontalTooth with its required members, the others unset.
-pub fn new_periodontal_tooth(tooth_number: i32, missing: bool) -> PeriodontalTooth { PeriodontalTooth(tooth_number, missing, None, None, None) }
+fn new_periodontal_tooth(tooth_number: i32, missing: bool) -> PeriodontalTooth { PeriodontalTooth(tooth_number, missing, None, None, None) }
 
-fn zero_PeriodontalTooth() -> PeriodontalTooth { PeriodontalTooth(0, false, None, None, None) }
+private fn zero_PeriodontalTooth() -> PeriodontalTooth { PeriodontalTooth(0, false, None, None, None) }
 
 /// A PeriodontalReview with its required members, the others unset.
-pub fn new_periodontal_review(reason: String) -> PeriodontalReview { PeriodontalReview(reason, None, None) }
+fn new_periodontal_review(reason: String) -> PeriodontalReview { PeriodontalReview(reason, None, None) }
 
-fn zero_PeriodontalReview() -> PeriodontalReview { PeriodontalReview(String.from(""), None, None) }
+private fn zero_PeriodontalReview() -> PeriodontalReview { PeriodontalReview(String.from(""), None, None) }
 
 /// A MedicalScribePeriodontalChartEvent with its required members, the others unset.
-pub fn new_medical_scribe_periodontal_chart_event(snapshot_version: i64) -> MedicalScribePeriodontalChartEvent { MedicalScribePeriodontalChartEvent(snapshot_version, List.new(), None) }
+fn new_medical_scribe_periodontal_chart_event(snapshot_version: i64) -> MedicalScribePeriodontalChartEvent { MedicalScribePeriodontalChartEvent(snapshot_version, List.new(), None) }
 
-fn zero_MedicalScribePeriodontalChartEvent() -> MedicalScribePeriodontalChartEvent { MedicalScribePeriodontalChartEvent(0, List.new(), None) }
+private fn zero_MedicalScribePeriodontalChartEvent() -> MedicalScribePeriodontalChartEvent { MedicalScribePeriodontalChartEvent(0, List.new(), None) }
 
 /// A ChecklistItem with its required members, the others unset.
-pub fn new_checklist_item(item_key: String, status: String) -> ChecklistItem { ChecklistItem(item_key, status) }
+fn new_checklist_item(item_key: String, status: String) -> ChecklistItem { ChecklistItem(item_key, status) }
 
-fn zero_ChecklistItem() -> ChecklistItem { ChecklistItem(String.from(""), String.from("")) }
+private fn zero_ChecklistItem() -> ChecklistItem { ChecklistItem(String.from(""), String.from("")) }
 
 /// A Checklist with its required members, the others unset.
-pub fn new_checklist(checklist_id: String) -> Checklist { Checklist(checklist_id, List.new()) }
+fn new_checklist(checklist_id: String) -> Checklist { Checklist(checklist_id, List.new()) }
 
-fn zero_Checklist() -> Checklist { Checklist(String.from(""), List.new()) }
+private fn zero_Checklist() -> Checklist { Checklist(String.from(""), List.new()) }
 
 /// A MedicalScribeChecklistEvent with its required members, the others unset.
-pub fn new_medical_scribe_checklist_event(snapshot_version: i64) -> MedicalScribeChecklistEvent { MedicalScribeChecklistEvent(snapshot_version, List.new()) }
+fn new_medical_scribe_checklist_event(snapshot_version: i64) -> MedicalScribeChecklistEvent { MedicalScribeChecklistEvent(snapshot_version, List.new()) }
 
-fn zero_MedicalScribeChecklistEvent() -> MedicalScribeChecklistEvent { MedicalScribeChecklistEvent(0, List.new()) }
+private fn zero_MedicalScribeChecklistEvent() -> MedicalScribeChecklistEvent { MedicalScribeChecklistEvent(0, List.new()) }
 
 /// A StartMedicalScribeListeningSessionOutput with its required members, the others unset.
-pub fn new_start_medical_scribe_listening_session_output() -> StartMedicalScribeListeningSessionOutput { StartMedicalScribeListeningSessionOutput(None, None, None, None, None, None, None, List.new()) }
+fn new_start_medical_scribe_listening_session_output() -> StartMedicalScribeListeningSessionOutput { StartMedicalScribeListeningSessionOutput(None, None, None, None, None, None, None, List.new()) }
 
-fn zero_StartMedicalScribeListeningSessionOutput() -> StartMedicalScribeListeningSessionOutput { StartMedicalScribeListeningSessionOutput(None, None, None, None, None, None, None, List.new()) }
+private fn zero_StartMedicalScribeListeningSessionOutput() -> StartMedicalScribeListeningSessionOutput { StartMedicalScribeListeningSessionOutput(None, None, None, None, None, None, None, List.new()) }
 
 /// A StartPatientInsightsJobRequest with its required members, the others unset.
-pub fn new_start_patient_insights_job_request(domain_id: String, patient_context: PatientInsightsPatientContext, insights_context: InsightsContext, encounter_context: PatientInsightsEncounterContext, user_context: UserContext, input_data_config: InputDataConfig, output_data_config: OutputDataConfig) -> StartPatientInsightsJobRequest { StartPatientInsightsJobRequest(domain_id, patient_context, insights_context, encounter_context, user_context, input_data_config, output_data_config, None) }
+fn new_start_patient_insights_job_request(domain_id: String, patient_context: PatientInsightsPatientContext, insights_context: InsightsContext, encounter_context: PatientInsightsEncounterContext, user_context: UserContext, input_data_config: InputDataConfig, output_data_config: OutputDataConfig) -> StartPatientInsightsJobRequest { StartPatientInsightsJobRequest(domain_id, patient_context, insights_context, encounter_context, user_context, input_data_config, output_data_config, None) }
 
-fn zero_StartPatientInsightsJobRequest() -> StartPatientInsightsJobRequest { StartPatientInsightsJobRequest(String.from(""), zero_PatientInsightsPatientContext(), zero_InsightsContext(), zero_PatientInsightsEncounterContext(), zero_UserContext(), zero_InputDataConfig(), zero_OutputDataConfig(), None) }
+private fn zero_StartPatientInsightsJobRequest() -> StartPatientInsightsJobRequest { StartPatientInsightsJobRequest(String.from(""), zero_PatientInsightsPatientContext(), zero_InsightsContext(), zero_PatientInsightsEncounterContext(), zero_UserContext(), zero_InputDataConfig(), zero_OutputDataConfig(), None) }
 
 /// A StartPatientInsightsJobResponse with its required members, the others unset.
-pub fn new_start_patient_insights_job_response(job_arn: String, job_id: String) -> StartPatientInsightsJobResponse { StartPatientInsightsJobResponse(job_arn, job_id, None) }
+fn new_start_patient_insights_job_response(job_arn: String, job_id: String) -> StartPatientInsightsJobResponse { StartPatientInsightsJobResponse(job_arn, job_id, None) }
 
-fn zero_StartPatientInsightsJobResponse() -> StartPatientInsightsJobResponse { StartPatientInsightsJobResponse(String.from(""), String.from(""), None) }
+private fn zero_StartPatientInsightsJobResponse() -> StartPatientInsightsJobResponse { StartPatientInsightsJobResponse(String.from(""), String.from(""), None) }
 
 /// A SubmitFeedbackRequest with its required members, the others unset.
-pub fn new_submit_feedback_request(domain_id: String, artifact_source_id: String, artifact_type: String, signed_artifact_s3_uri: String) -> SubmitFeedbackRequest { SubmitFeedbackRequest(domain_id, artifact_source_id, None, artifact_type, signed_artifact_s3_uri, None, None, None) }
+fn new_submit_feedback_request(domain_id: String, artifact_source_id: String, artifact_type: String, signed_artifact_s3_uri: String) -> SubmitFeedbackRequest { SubmitFeedbackRequest(domain_id, artifact_source_id, None, artifact_type, signed_artifact_s3_uri, None, None, None) }
 
-fn zero_SubmitFeedbackRequest() -> SubmitFeedbackRequest { SubmitFeedbackRequest(String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, None) }
+private fn zero_SubmitFeedbackRequest() -> SubmitFeedbackRequest { SubmitFeedbackRequest(String.from(""), String.from(""), None, String.from(""), String.from(""), None, None, None) }
 
 /// A SubmitFeedbackResponse with its required members, the others unset.
-pub fn new_submit_feedback_response() -> SubmitFeedbackResponse { SubmitFeedbackResponse(false) }
+fn new_submit_feedback_response() -> SubmitFeedbackResponse { SubmitFeedbackResponse(false) }
 
-fn zero_SubmitFeedbackResponse() -> SubmitFeedbackResponse { SubmitFeedbackResponse(false) }
+private fn zero_SubmitFeedbackResponse() -> SubmitFeedbackResponse { SubmitFeedbackResponse(false) }
 
 /// A TagResourceInput with its required members, the others unset.
-pub fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
+fn new_tag_resource_input(resource_arn: String) -> TagResourceInput { TagResourceInput(resource_arn, Map.deterministic()) }
 
-fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
+private fn zero_TagResourceInput() -> TagResourceInput { TagResourceInput(String.from(""), Map.deterministic()) }
 
 /// A UntagResourceInput with its required members, the others unset.
-pub fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
+fn new_untag_resource_input(resource_arn: String) -> UntagResourceInput { UntagResourceInput(resource_arn, List.new()) }
 
-fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
+private fn zero_UntagResourceInput() -> UntagResourceInput { UntagResourceInput(String.from(""), List.new()) }
 
-fn js_ActivateSubscriptionInput(inout w: json.Writer, v: ActivateSubscriptionInput) {
+private fn js_ActivateSubscriptionInput(inout w: json.Writer, v: ActivateSubscriptionInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_SubscriptionDescription(d: json.Doc, id: u32) -> SubscriptionDescription {
+private fn jd_SubscriptionDescription(d: json.Doc, id: u32) -> SubscriptionDescription {
     SubscriptionDescription(
         match codec.member(d, id, "domainId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "subscriptionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -809,13 +809,13 @@ fn jd_SubscriptionDescription(d: json.Doc, id: u32) -> SubscriptionDescription {
     )
 }
 
-fn jd_ActivateSubscriptionOutput(d: json.Doc, id: u32) -> ActivateSubscriptionOutput {
+private fn jd_ActivateSubscriptionOutput(d: json.Doc, id: u32) -> ActivateSubscriptionOutput {
     ActivateSubscriptionOutput(
         match codec.member(d, id, "subscription") { Some(n) => Some(jd_SubscriptionDescription(d, n)), None => None }
     )
 }
 
-fn js_MedicalCodingDatasetConfig(inout w: json.Writer, v: MedicalCodingDatasetConfig) {
+private fn js_MedicalCodingDatasetConfig(inout w: json.Writer, v: MedicalCodingDatasetConfig) {
     w.begin_object()
     w.key(sys.lit("s3InputPath"))
     w.string(v.s3_input_path.bytes())
@@ -824,14 +824,14 @@ fn js_MedicalCodingDatasetConfig(inout w: json.Writer, v: MedicalCodingDatasetCo
     w.end_object()
 }
 
-fn jd_MedicalCodingDatasetConfig(d: json.Doc, id: u32) -> MedicalCodingDatasetConfig {
+private fn jd_MedicalCodingDatasetConfig(d: json.Doc, id: u32) -> MedicalCodingDatasetConfig {
     MedicalCodingDatasetConfig(
         match codec.member(d, id, "s3InputPath") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "s3OutputPath") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_DatasetConfig(inout w: json.Writer, v: DatasetConfig) {
+private fn js_DatasetConfig(inout w: json.Writer, v: DatasetConfig) {
     w.begin_object()
     match v {
         DatasetConfig_medicalCoding(x) => {
@@ -843,7 +843,7 @@ fn js_DatasetConfig(inout w: json.Writer, v: DatasetConfig) {
     w.end_object()
 }
 
-fn jd_DatasetConfig(d: json.Doc, id: u32) -> DatasetConfig {
+private fn jd_DatasetConfig(d: json.Doc, id: u32) -> DatasetConfig {
     match codec.member(d, id, "medicalCoding") {
         Some(n) => return DatasetConfig_medicalCoding(jd_MedicalCodingDatasetConfig(d, n))
         None => {}
@@ -857,7 +857,7 @@ fn jd_DatasetConfig(d: json.Doc, id: u32) -> DatasetConfig {
     DatasetConfig_Unknown(String.from(""))
 }
 
-fn js_CreateDatasetInput(inout w: json.Writer, v: CreateDatasetInput) {
+private fn js_CreateDatasetInput(inout w: json.Writer, v: CreateDatasetInput) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -873,7 +873,7 @@ fn js_CreateDatasetInput(inout w: json.Writer, v: CreateDatasetInput) {
     w.end_object()
 }
 
-fn jd_CreateDatasetOutput(d: json.Doc, id: u32) -> CreateDatasetOutput {
+private fn jd_CreateDatasetOutput(d: json.Doc, id: u32) -> CreateDatasetOutput {
     CreateDatasetOutput(
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "datasetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -883,7 +883,7 @@ fn jd_CreateDatasetOutput(d: json.Doc, id: u32) -> CreateDatasetOutput {
     )
 }
 
-fn js_CreateWebAppConfiguration(inout w: json.Writer, v: CreateWebAppConfiguration) {
+private fn js_CreateWebAppConfiguration(inout w: json.Writer, v: CreateWebAppConfiguration) {
     w.begin_object()
     w.key(sys.lit("ehrRole"))
     w.string(v.ehr_role.bytes())
@@ -894,7 +894,7 @@ fn js_CreateWebAppConfiguration(inout w: json.Writer, v: CreateWebAppConfigurati
     w.end_object()
 }
 
-fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -903,7 +903,7 @@ fn js_CTagMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -915,7 +915,7 @@ fn jd_CTagMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateDomainInput(inout w: json.Writer, v: CreateDomainInput) {
+private fn js_CreateDomainInput(inout w: json.Writer, v: CreateDomainInput) {
     w.begin_object()
     w.key(sys.lit("name"))
     w.string(v.name.bytes())
@@ -943,14 +943,14 @@ fn js_CreateDomainInput(inout w: json.Writer, v: CreateDomainInput) {
     w.end_object()
 }
 
-fn jd_EncryptionContext(d: json.Doc, id: u32) -> EncryptionContext {
+private fn jd_EncryptionContext(d: json.Doc, id: u32) -> EncryptionContext {
     EncryptionContext(
         match codec.member(d, id, "encryptionType") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "kmsKeyArn") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_WebAppConfiguration(d: json.Doc, id: u32) -> WebAppConfiguration {
+private fn jd_WebAppConfiguration(d: json.Doc, id: u32) -> WebAppConfiguration {
     WebAppConfiguration(
         match codec.member(d, id, "ehrRole") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "idcApplicationId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -958,7 +958,7 @@ fn jd_WebAppConfiguration(d: json.Doc, id: u32) -> WebAppConfiguration {
     )
 }
 
-fn jd_CreateDomainOutput(d: json.Doc, id: u32) -> CreateDomainOutput {
+private fn jd_CreateDomainOutput(d: json.Doc, id: u32) -> CreateDomainOutput {
     CreateDomainOutput(
         match codec.member(d, id, "domainId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -972,12 +972,12 @@ fn jd_CreateDomainOutput(d: json.Doc, id: u32) -> CreateDomainOutput {
     )
 }
 
-fn js_CreateSubscriptionInput(inout w: json.Writer, v: CreateSubscriptionInput) {
+private fn js_CreateSubscriptionInput(inout w: json.Writer, v: CreateSubscriptionInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CreateSubscriptionOutput(d: json.Doc, id: u32) -> CreateSubscriptionOutput {
+private fn jd_CreateSubscriptionOutput(d: json.Doc, id: u32) -> CreateSubscriptionOutput {
     CreateSubscriptionOutput(
         match codec.member(d, id, "domainId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "subscriptionId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -990,23 +990,23 @@ fn jd_CreateSubscriptionOutput(d: json.Doc, id: u32) -> CreateSubscriptionOutput
     )
 }
 
-fn js_DeactivateSubscriptionInput(inout w: json.Writer, v: DeactivateSubscriptionInput) {
+private fn js_DeactivateSubscriptionInput(inout w: json.Writer, v: DeactivateSubscriptionInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeactivateSubscriptionOutput(d: json.Doc, id: u32) -> DeactivateSubscriptionOutput {
+private fn jd_DeactivateSubscriptionOutput(d: json.Doc, id: u32) -> DeactivateSubscriptionOutput {
     DeactivateSubscriptionOutput(
         match codec.member(d, id, "subscription") { Some(n) => Some(jd_SubscriptionDescription(d, n)), None => None }
     )
 }
 
-fn js_DeleteDatasetInput(inout w: json.Writer, v: DeleteDatasetInput) {
+private fn js_DeleteDatasetInput(inout w: json.Writer, v: DeleteDatasetInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteDatasetOutput(d: json.Doc, id: u32) -> DeleteDatasetOutput {
+private fn jd_DeleteDatasetOutput(d: json.Doc, id: u32) -> DeleteDatasetOutput {
     DeleteDatasetOutput(
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "datasetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1014,12 +1014,12 @@ fn jd_DeleteDatasetOutput(d: json.Doc, id: u32) -> DeleteDatasetOutput {
     )
 }
 
-fn js_DeleteDomainInput(inout w: json.Writer, v: DeleteDomainInput) {
+private fn js_DeleteDomainInput(inout w: json.Writer, v: DeleteDomainInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteDomainOutput(d: json.Doc, id: u32) -> DeleteDomainOutput {
+private fn jd_DeleteDomainOutput(d: json.Doc, id: u32) -> DeleteDomainOutput {
     DeleteDomainOutput(
         match codec.member(d, id, "domainId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1027,18 +1027,18 @@ fn jd_DeleteDomainOutput(d: json.Doc, id: u32) -> DeleteDomainOutput {
     )
 }
 
-fn js_GetDatasetInput(inout w: json.Writer, v: GetDatasetInput) {
+private fn js_GetDatasetInput(inout w: json.Writer, v: GetDatasetInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_MedicalCodingDatasetArtifacts(d: json.Doc, id: u32) -> MedicalCodingDatasetArtifacts {
+private fn jd_MedicalCodingDatasetArtifacts(d: json.Doc, id: u32) -> MedicalCodingDatasetArtifacts {
     MedicalCodingDatasetArtifacts(
         match codec.member(d, id, "evaluationS3Uri") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_DatasetArtifacts(d: json.Doc, id: u32) -> DatasetArtifacts {
+private fn jd_DatasetArtifacts(d: json.Doc, id: u32) -> DatasetArtifacts {
     match codec.member(d, id, "medicalCoding") {
         Some(n) => return DatasetArtifacts_medicalCoding(jd_MedicalCodingDatasetArtifacts(d, n))
         None => {}
@@ -1052,7 +1052,7 @@ fn jd_DatasetArtifacts(d: json.Doc, id: u32) -> DatasetArtifacts {
     DatasetArtifacts_Unknown(String.from(""))
 }
 
-fn jd_GetDatasetOutput(d: json.Doc, id: u32) -> GetDatasetOutput {
+private fn jd_GetDatasetOutput(d: json.Doc, id: u32) -> GetDatasetOutput {
     GetDatasetOutput(
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "datasetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1067,12 +1067,12 @@ fn jd_GetDatasetOutput(d: json.Doc, id: u32) -> GetDatasetOutput {
     )
 }
 
-fn js_GetDomainInput(inout w: json.Writer, v: GetDomainInput) {
+private fn js_GetDomainInput(inout w: json.Writer, v: GetDomainInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetDomainOutput(d: json.Doc, id: u32) -> GetDomainOutput {
+private fn jd_GetDomainOutput(d: json.Doc, id: u32) -> GetDomainOutput {
     GetDomainOutput(
         match codec.member(d, id, "domainId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1087,12 +1087,12 @@ fn jd_GetDomainOutput(d: json.Doc, id: u32) -> GetDomainOutput {
     )
 }
 
-fn js_GetMedicalCodingJobRequest(inout w: json.Writer, v: GetMedicalCodingJobRequest) {
+private fn js_GetMedicalCodingJobRequest(inout w: json.Writer, v: GetMedicalCodingJobRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_MedicalCodesPatientContext(inout w: json.Writer, v: MedicalCodesPatientContext) {
+private fn js_MedicalCodesPatientContext(inout w: json.Writer, v: MedicalCodesPatientContext) {
     w.begin_object()
     match v.sex {
         Some(x) => {
@@ -1125,7 +1125,7 @@ fn js_MedicalCodesPatientContext(inout w: json.Writer, v: MedicalCodesPatientCon
     w.end_object()
 }
 
-fn jd_MedicalCodesPatientContext(d: json.Doc, id: u32) -> MedicalCodesPatientContext {
+private fn jd_MedicalCodesPatientContext(d: json.Doc, id: u32) -> MedicalCodesPatientContext {
     MedicalCodesPatientContext(
         match codec.member(d, id, "sex") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1134,7 +1134,7 @@ fn jd_MedicalCodesPatientContext(d: json.Doc, id: u32) -> MedicalCodesPatientCon
     )
 }
 
-fn js_MedicalCodesEncounterContext(inout w: json.Writer, v: MedicalCodesEncounterContext) {
+private fn js_MedicalCodesEncounterContext(inout w: json.Writer, v: MedicalCodesEncounterContext) {
     w.begin_object()
     match v.encounter_type {
         Some(x) => {
@@ -1174,7 +1174,7 @@ fn js_MedicalCodesEncounterContext(inout w: json.Writer, v: MedicalCodesEncounte
     w.end_object()
 }
 
-fn jd_MedicalCodesEncounterContext(d: json.Doc, id: u32) -> MedicalCodesEncounterContext {
+private fn jd_MedicalCodesEncounterContext(d: json.Doc, id: u32) -> MedicalCodesEncounterContext {
     MedicalCodesEncounterContext(
         match codec.member(d, id, "encounterType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "encounterReason") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1184,26 +1184,26 @@ fn jd_MedicalCodesEncounterContext(d: json.Doc, id: u32) -> MedicalCodesEncounte
     )
 }
 
-fn js_MedicalCodingOutputDataConfig(inout w: json.Writer, v: MedicalCodingOutputDataConfig) {
+private fn js_MedicalCodingOutputDataConfig(inout w: json.Writer, v: MedicalCodingOutputDataConfig) {
     w.begin_object()
     w.key(sys.lit("s3OutputPath"))
     w.string(v.s3_output_path.bytes())
     w.end_object()
 }
 
-fn jd_MedicalCodingOutputDataConfig(d: json.Doc, id: u32) -> MedicalCodingOutputDataConfig {
+private fn jd_MedicalCodingOutputDataConfig(d: json.Doc, id: u32) -> MedicalCodingOutputDataConfig {
     MedicalCodingOutputDataConfig(
         match codec.member(d, id, "s3OutputPath") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_MedicalCodingOutput(d: json.Doc, id: u32) -> MedicalCodingOutput {
+private fn jd_MedicalCodingOutput(d: json.Doc, id: u32) -> MedicalCodingOutput {
     MedicalCodingOutput(
         match codec.member(d, id, "uri") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_GetMedicalCodingJobResponse(d: json.Doc, id: u32) -> GetMedicalCodingJobResponse {
+private fn jd_GetMedicalCodingJobResponse(d: json.Doc, id: u32) -> GetMedicalCodingJobResponse {
     GetMedicalCodingJobResponse(
         match codec.member(d, id, "jobId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1220,12 +1220,12 @@ fn jd_GetMedicalCodingJobResponse(d: json.Doc, id: u32) -> GetMedicalCodingJobRe
     )
 }
 
-fn js_GetMedicalScribeListeningSessionInput(inout w: json.Writer, v: GetMedicalScribeListeningSessionInput) {
+private fn js_GetMedicalScribeListeningSessionInput(inout w: json.Writer, v: GetMedicalScribeListeningSessionInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_MedicalScribeChannelDefinition(inout w: json.Writer, v: MedicalScribeChannelDefinition) {
+private fn js_MedicalScribeChannelDefinition(inout w: json.Writer, v: MedicalScribeChannelDefinition) {
     w.begin_object()
     w.key(sys.lit("channelId"))
     w.int(v.channel_id as i64)
@@ -1234,14 +1234,14 @@ fn js_MedicalScribeChannelDefinition(inout w: json.Writer, v: MedicalScribeChann
     w.end_object()
 }
 
-fn jd_MedicalScribeChannelDefinition(d: json.Doc, id: u32) -> MedicalScribeChannelDefinition {
+private fn jd_MedicalScribeChannelDefinition(d: json.Doc, id: u32) -> MedicalScribeChannelDefinition {
     MedicalScribeChannelDefinition(
         match codec.member(d, id, "channelId") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "participantRole") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CMedicalScribeChannelDefinitions(inout w: json.Writer, v: List[MedicalScribeChannelDefinition]) {
+private fn js_CMedicalScribeChannelDefinitions(inout w: json.Writer, v: List[MedicalScribeChannelDefinition]) {
     w.begin_array()
     for x in v {
         js_MedicalScribeChannelDefinition(inout w, x)
@@ -1249,7 +1249,7 @@ fn js_CMedicalScribeChannelDefinitions(inout w: json.Writer, v: List[MedicalScri
     w.end_array()
 }
 
-fn jd_CMedicalScribeChannelDefinitions(d: json.Doc, id: u32) -> List[MedicalScribeChannelDefinition] {
+private fn jd_CMedicalScribeChannelDefinitions(d: json.Doc, id: u32) -> List[MedicalScribeChannelDefinition] {
     let mut out: List[MedicalScribeChannelDefinition] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1258,19 +1258,19 @@ fn jd_CMedicalScribeChannelDefinitions(d: json.Doc, id: u32) -> List[MedicalScri
     out
 }
 
-fn jd_ManagedTemplateResponse(d: json.Doc, id: u32) -> ManagedTemplateResponse {
+private fn jd_ManagedTemplateResponse(d: json.Doc, id: u32) -> ManagedTemplateResponse {
     ManagedTemplateResponse(
         match codec.member(d, id, "templateType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CustomTemplateResponse(d: json.Doc, id: u32) -> CustomTemplateResponse {
+private fn jd_CustomTemplateResponse(d: json.Doc, id: u32) -> CustomTemplateResponse {
     CustomTemplateResponse(
         match codec.member(d, id, "templateType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_NoteTemplateSettingsResponse(d: json.Doc, id: u32) -> NoteTemplateSettingsResponse {
+private fn jd_NoteTemplateSettingsResponse(d: json.Doc, id: u32) -> NoteTemplateSettingsResponse {
     match codec.member(d, id, "managedTemplate") {
         Some(n) => return NoteTemplateSettingsResponse_managedTemplate(jd_ManagedTemplateResponse(d, n))
         None => {}
@@ -1288,19 +1288,19 @@ fn jd_NoteTemplateSettingsResponse(d: json.Doc, id: u32) -> NoteTemplateSettings
     NoteTemplateSettingsResponse_Unknown(String.from(""))
 }
 
-fn jd_ClinicalNoteGenerationSettingsResponse(d: json.Doc, id: u32) -> ClinicalNoteGenerationSettingsResponse {
+private fn jd_ClinicalNoteGenerationSettingsResponse(d: json.Doc, id: u32) -> ClinicalNoteGenerationSettingsResponse {
     ClinicalNoteGenerationSettingsResponse(
         match codec.member(d, id, "noteTemplateSettings") { Some(n) => Some(jd_NoteTemplateSettingsResponse(d, n)), None => None }
     )
 }
 
-fn jd_MedicalCodeGenerationSettingsResponse(d: json.Doc, id: u32) -> MedicalCodeGenerationSettingsResponse {
+private fn jd_MedicalCodeGenerationSettingsResponse(d: json.Doc, id: u32) -> MedicalCodeGenerationSettingsResponse {
     MedicalCodeGenerationSettingsResponse(
         match codec.member(d, id, "enabled") { Some(n) => Some(codec.j_bool(d, n)), None => None }
     )
 }
 
-fn jd_MedicalScribePostStreamActionSettingsResponse(d: json.Doc, id: u32) -> MedicalScribePostStreamActionSettingsResponse {
+private fn jd_MedicalScribePostStreamActionSettingsResponse(d: json.Doc, id: u32) -> MedicalScribePostStreamActionSettingsResponse {
     MedicalScribePostStreamActionSettingsResponse(
         match codec.member(d, id, "outputS3Uri") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "clinicalNoteGenerationSettings") { Some(n) => jd_ClinicalNoteGenerationSettingsResponse(d, n), None => zero_ClinicalNoteGenerationSettingsResponse() },
@@ -1308,7 +1308,7 @@ fn jd_MedicalScribePostStreamActionSettingsResponse(d: json.Doc, id: u32) -> Med
     )
 }
 
-fn jd_ArtifactDetails(d: json.Doc, id: u32) -> ArtifactDetails {
+private fn jd_ArtifactDetails(d: json.Doc, id: u32) -> ArtifactDetails {
     ArtifactDetails(
         match codec.member(d, id, "outputLocation") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "status") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1316,7 +1316,7 @@ fn jd_ArtifactDetails(d: json.Doc, id: u32) -> ArtifactDetails {
     )
 }
 
-fn jd_ClinicalNoteGenerationResult(d: json.Doc, id: u32) -> ClinicalNoteGenerationResult {
+private fn jd_ClinicalNoteGenerationResult(d: json.Doc, id: u32) -> ClinicalNoteGenerationResult {
     ClinicalNoteGenerationResult(
         match codec.member(d, id, "noteResult") { Some(n) => Some(jd_ArtifactDetails(d, n)), None => None },
         match codec.member(d, id, "transcriptResult") { Some(n) => Some(jd_ArtifactDetails(d, n)), None => None },
@@ -1324,21 +1324,21 @@ fn jd_ClinicalNoteGenerationResult(d: json.Doc, id: u32) -> ClinicalNoteGenerati
     )
 }
 
-fn jd_MedicalCodeGenerationResult(d: json.Doc, id: u32) -> MedicalCodeGenerationResult {
+private fn jd_MedicalCodeGenerationResult(d: json.Doc, id: u32) -> MedicalCodeGenerationResult {
     MedicalCodeGenerationResult(
         match codec.member(d, id, "medicalCodesResult") { Some(n) => Some(jd_ArtifactDetails(d, n)), None => None },
         match codec.member(d, id, "jobId") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_MedicalScribePostStreamActionsResult(d: json.Doc, id: u32) -> MedicalScribePostStreamActionsResult {
+private fn jd_MedicalScribePostStreamActionsResult(d: json.Doc, id: u32) -> MedicalScribePostStreamActionsResult {
     MedicalScribePostStreamActionsResult(
         match codec.member(d, id, "clinicalNoteGenerationResult") { Some(n) => Some(jd_ClinicalNoteGenerationResult(d, n)), None => None },
         match codec.member(d, id, "medicalCodeGenerationResult") { Some(n) => Some(jd_MedicalCodeGenerationResult(d, n)), None => None }
     )
 }
 
-fn jd_MedicalScribeListeningSessionDetails(d: json.Doc, id: u32) -> MedicalScribeListeningSessionDetails {
+private fn jd_MedicalScribeListeningSessionDetails(d: json.Doc, id: u32) -> MedicalScribeListeningSessionDetails {
     MedicalScribeListeningSessionDetails(
         match codec.member(d, id, "sessionId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "domainId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1357,24 +1357,24 @@ fn jd_MedicalScribeListeningSessionDetails(d: json.Doc, id: u32) -> MedicalScrib
     )
 }
 
-fn jd_GetMedicalScribeListeningSessionOutput(d: json.Doc, id: u32) -> GetMedicalScribeListeningSessionOutput {
+private fn jd_GetMedicalScribeListeningSessionOutput(d: json.Doc, id: u32) -> GetMedicalScribeListeningSessionOutput {
     GetMedicalScribeListeningSessionOutput(
         match codec.member(d, id, "medicalScribeListeningSessionDetails") { Some(n) => Some(jd_MedicalScribeListeningSessionDetails(d, n)), None => None }
     )
 }
 
-fn js_GetPatientInsightsJobRequest(inout w: json.Writer, v: GetPatientInsightsJobRequest) {
+private fn js_GetPatientInsightsJobRequest(inout w: json.Writer, v: GetPatientInsightsJobRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_InsightsOutput(d: json.Doc, id: u32) -> InsightsOutput {
+private fn jd_InsightsOutput(d: json.Doc, id: u32) -> InsightsOutput {
     InsightsOutput(
         match codec.member(d, id, "uri") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_PatientInsightsPatientContext(inout w: json.Writer, v: PatientInsightsPatientContext) {
+private fn js_PatientInsightsPatientContext(inout w: json.Writer, v: PatientInsightsPatientContext) {
     w.begin_object()
     w.key(sys.lit("patientId"))
     w.string(v.patient_id.bytes())
@@ -1395,7 +1395,7 @@ fn js_PatientInsightsPatientContext(inout w: json.Writer, v: PatientInsightsPati
     w.end_object()
 }
 
-fn jd_PatientInsightsPatientContext(d: json.Doc, id: u32) -> PatientInsightsPatientContext {
+private fn jd_PatientInsightsPatientContext(d: json.Doc, id: u32) -> PatientInsightsPatientContext {
     PatientInsightsPatientContext(
         match codec.member(d, id, "patientId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "dateOfBirth") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1403,33 +1403,33 @@ fn jd_PatientInsightsPatientContext(d: json.Doc, id: u32) -> PatientInsightsPati
     )
 }
 
-fn js_InsightsContext(inout w: json.Writer, v: InsightsContext) {
+private fn js_InsightsContext(inout w: json.Writer, v: InsightsContext) {
     w.begin_object()
     w.key(sys.lit("insightsType"))
     w.string(v.insights_type.bytes())
     w.end_object()
 }
 
-fn jd_InsightsContext(d: json.Doc, id: u32) -> InsightsContext {
+private fn jd_InsightsContext(d: json.Doc, id: u32) -> InsightsContext {
     InsightsContext(
         match codec.member(d, id, "insightsType") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_PatientInsightsEncounterContext(inout w: json.Writer, v: PatientInsightsEncounterContext) {
+private fn js_PatientInsightsEncounterContext(inout w: json.Writer, v: PatientInsightsEncounterContext) {
     w.begin_object()
     w.key(sys.lit("encounterReason"))
     w.string(v.encounter_reason.bytes())
     w.end_object()
 }
 
-fn jd_PatientInsightsEncounterContext(d: json.Doc, id: u32) -> PatientInsightsEncounterContext {
+private fn jd_PatientInsightsEncounterContext(d: json.Doc, id: u32) -> PatientInsightsEncounterContext {
     PatientInsightsEncounterContext(
         match codec.member(d, id, "encounterReason") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_UserContext(inout w: json.Writer, v: UserContext) {
+private fn js_UserContext(inout w: json.Writer, v: UserContext) {
     w.begin_object()
     w.key(sys.lit("role"))
     w.string(v.role.bytes())
@@ -1445,7 +1445,7 @@ fn js_UserContext(inout w: json.Writer, v: UserContext) {
     w.end_object()
 }
 
-fn jd_UserContext(d: json.Doc, id: u32) -> UserContext {
+private fn jd_UserContext(d: json.Doc, id: u32) -> UserContext {
     UserContext(
         match codec.member(d, id, "role") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "userId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1453,7 +1453,7 @@ fn jd_UserContext(d: json.Doc, id: u32) -> UserContext {
     )
 }
 
-fn js_FHIRServer(inout w: json.Writer, v: FHIRServer) {
+private fn js_FHIRServer(inout w: json.Writer, v: FHIRServer) {
     w.begin_object()
     w.key(sys.lit("fhirEndpoint"))
     w.string(v.fhir_endpoint.bytes())
@@ -1467,27 +1467,27 @@ fn js_FHIRServer(inout w: json.Writer, v: FHIRServer) {
     w.end_object()
 }
 
-fn jd_FHIRServer(d: json.Doc, id: u32) -> FHIRServer {
+private fn jd_FHIRServer(d: json.Doc, id: u32) -> FHIRServer {
     FHIRServer(
         match codec.member(d, id, "fhirEndpoint") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "oauthToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_S3Source(inout w: json.Writer, v: S3Source) {
+private fn js_S3Source(inout w: json.Writer, v: S3Source) {
     w.begin_object()
     w.key(sys.lit("uri"))
     w.string(v.uri.bytes())
     w.end_object()
 }
 
-fn jd_S3Source(d: json.Doc, id: u32) -> S3Source {
+private fn jd_S3Source(d: json.Doc, id: u32) -> S3Source {
     S3Source(
         match codec.member(d, id, "uri") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn js_CS3Sources(inout w: json.Writer, v: List[S3Source]) {
+private fn js_CS3Sources(inout w: json.Writer, v: List[S3Source]) {
     w.begin_array()
     for x in v {
         js_S3Source(inout w, x)
@@ -1495,7 +1495,7 @@ fn js_CS3Sources(inout w: json.Writer, v: List[S3Source]) {
     w.end_array()
 }
 
-fn jd_CS3Sources(d: json.Doc, id: u32) -> List[S3Source] {
+private fn jd_CS3Sources(d: json.Doc, id: u32) -> List[S3Source] {
     let mut out: List[S3Source] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1504,7 +1504,7 @@ fn jd_CS3Sources(d: json.Doc, id: u32) -> List[S3Source] {
     out
 }
 
-fn js_InputDataConfig(inout w: json.Writer, v: InputDataConfig) {
+private fn js_InputDataConfig(inout w: json.Writer, v: InputDataConfig) {
     w.begin_object()
     match v.fhir_server {
         Some(x) => {
@@ -1523,27 +1523,27 @@ fn js_InputDataConfig(inout w: json.Writer, v: InputDataConfig) {
     w.end_object()
 }
 
-fn jd_InputDataConfig(d: json.Doc, id: u32) -> InputDataConfig {
+private fn jd_InputDataConfig(d: json.Doc, id: u32) -> InputDataConfig {
     InputDataConfig(
         match codec.member(d, id, "fhirServer") { Some(n) => Some(jd_FHIRServer(d, n)), None => None },
         match codec.member(d, id, "s3Sources") { Some(n) => Some(jd_CS3Sources(d, n)), None => None }
     )
 }
 
-fn js_OutputDataConfig(inout w: json.Writer, v: OutputDataConfig) {
+private fn js_OutputDataConfig(inout w: json.Writer, v: OutputDataConfig) {
     w.begin_object()
     w.key(sys.lit("s3OutputPath"))
     w.string(v.s3_output_path.bytes())
     w.end_object()
 }
 
-fn jd_OutputDataConfig(d: json.Doc, id: u32) -> OutputDataConfig {
+private fn jd_OutputDataConfig(d: json.Doc, id: u32) -> OutputDataConfig {
     OutputDataConfig(
         match codec.member(d, id, "s3OutputPath") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_GetPatientInsightsJobResponse(d: json.Doc, id: u32) -> GetPatientInsightsJobResponse {
+private fn jd_GetPatientInsightsJobResponse(d: json.Doc, id: u32) -> GetPatientInsightsJobResponse {
     GetPatientInsightsJobResponse(
         match codec.member(d, id, "jobId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1561,23 +1561,23 @@ fn jd_GetPatientInsightsJobResponse(d: json.Doc, id: u32) -> GetPatientInsightsJ
     )
 }
 
-fn js_GetSubscriptionInput(inout w: json.Writer, v: GetSubscriptionInput) {
+private fn js_GetSubscriptionInput(inout w: json.Writer, v: GetSubscriptionInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetSubscriptionOutput(d: json.Doc, id: u32) -> GetSubscriptionOutput {
+private fn jd_GetSubscriptionOutput(d: json.Doc, id: u32) -> GetSubscriptionOutput {
     GetSubscriptionOutput(
         match codec.member(d, id, "subscription") { Some(n) => Some(jd_SubscriptionDescription(d, n)), None => None }
     )
 }
 
-fn js_ListDatasetsInput(inout w: json.Writer, v: ListDatasetsInput) {
+private fn js_ListDatasetsInput(inout w: json.Writer, v: ListDatasetsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DatasetSummary(d: json.Doc, id: u32) -> DatasetSummary {
+private fn jd_DatasetSummary(d: json.Doc, id: u32) -> DatasetSummary {
     DatasetSummary(
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "datasetId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1590,7 +1590,7 @@ fn jd_DatasetSummary(d: json.Doc, id: u32) -> DatasetSummary {
     )
 }
 
-fn jd_CDatasetSummaryList(d: json.Doc, id: u32) -> List[DatasetSummary] {
+private fn jd_CDatasetSummaryList(d: json.Doc, id: u32) -> List[DatasetSummary] {
     let mut out: List[DatasetSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1599,19 +1599,19 @@ fn jd_CDatasetSummaryList(d: json.Doc, id: u32) -> List[DatasetSummary] {
     out
 }
 
-fn jd_ListDatasetsOutput(d: json.Doc, id: u32) -> ListDatasetsOutput {
+private fn jd_ListDatasetsOutput(d: json.Doc, id: u32) -> ListDatasetsOutput {
     ListDatasetsOutput(
         match codec.member(d, id, "items") { Some(n) => jd_CDatasetSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListDomainsInput(inout w: json.Writer, v: ListDomainsInput) {
+private fn js_ListDomainsInput(inout w: json.Writer, v: ListDomainsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DomainSummary(d: json.Doc, id: u32) -> DomainSummary {
+private fn jd_DomainSummary(d: json.Doc, id: u32) -> DomainSummary {
     DomainSummary(
         match codec.member(d, id, "domainId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "arn") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1621,7 +1621,7 @@ fn jd_DomainSummary(d: json.Doc, id: u32) -> DomainSummary {
     )
 }
 
-fn jd_CDomainSummaryList(d: json.Doc, id: u32) -> List[DomainSummary] {
+private fn jd_CDomainSummaryList(d: json.Doc, id: u32) -> List[DomainSummary] {
     let mut out: List[DomainSummary] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1630,19 +1630,19 @@ fn jd_CDomainSummaryList(d: json.Doc, id: u32) -> List[DomainSummary] {
     out
 }
 
-fn jd_ListDomainsOutput(d: json.Doc, id: u32) -> ListDomainsOutput {
+private fn jd_ListDomainsOutput(d: json.Doc, id: u32) -> ListDomainsOutput {
     ListDomainsOutput(
         match codec.member(d, id, "domains") { Some(n) => jd_CDomainSummaryList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListSubscriptionsInput(inout w: json.Writer, v: ListSubscriptionsInput) {
+private fn js_ListSubscriptionsInput(inout w: json.Writer, v: ListSubscriptionsInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CSubscriptionList(d: json.Doc, id: u32) -> List[SubscriptionDescription] {
+private fn jd_CSubscriptionList(d: json.Doc, id: u32) -> List[SubscriptionDescription] {
     let mut out: List[SubscriptionDescription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1651,25 +1651,25 @@ fn jd_CSubscriptionList(d: json.Doc, id: u32) -> List[SubscriptionDescription] {
     out
 }
 
-fn jd_ListSubscriptionsOutput(d: json.Doc, id: u32) -> ListSubscriptionsOutput {
+private fn jd_ListSubscriptionsOutput(d: json.Doc, id: u32) -> ListSubscriptionsOutput {
     ListSubscriptionsOutput(
         match codec.member(d, id, "subscriptions") { Some(n) => jd_CSubscriptionList(d, n), None => List.new() },
         match codec.member(d, id, "nextToken") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
+private fn js_ListTagsForResourceInput(inout w: json.Writer, v: ListTagsForResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
+private fn jd_ListTagsForResourceOutput(d: json.Doc, id: u32) -> ListTagsForResourceOutput {
     ListTagsForResourceOutput(
         match codec.member(d, id, "tags") { Some(n) => Some(jd_CTagMap(d, n)), None => None }
     )
 }
 
-fn js_StartMedicalCodingJobRequest(inout w: json.Writer, v: StartMedicalCodingJobRequest) {
+private fn js_StartMedicalCodingJobRequest(inout w: json.Writer, v: StartMedicalCodingJobRequest) {
     w.begin_object()
     w.key(sys.lit("text"))
     w.string(v.text.bytes())
@@ -1706,7 +1706,7 @@ fn js_StartMedicalCodingJobRequest(inout w: json.Writer, v: StartMedicalCodingJo
     w.end_object()
 }
 
-fn jd_StartMedicalCodingJobResponse(d: json.Doc, id: u32) -> StartMedicalCodingJobResponse {
+private fn jd_StartMedicalCodingJobResponse(d: json.Doc, id: u32) -> StartMedicalCodingJobResponse {
     StartMedicalCodingJobResponse(
         match codec.member(d, id, "jobArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -1714,21 +1714,21 @@ fn jd_StartMedicalCodingJobResponse(d: json.Doc, id: u32) -> StartMedicalCodingJ
     )
 }
 
-fn js_MedicalScribeAudioEvent(inout w: json.Writer, v: MedicalScribeAudioEvent) {
+private fn js_MedicalScribeAudioEvent(inout w: json.Writer, v: MedicalScribeAudioEvent) {
     w.begin_object()
     w.key(sys.lit("audioChunk"))
     w.string(codec.blob_text(v.audio_chunk.copy()).bytes())
     w.end_object()
 }
 
-fn js_MedicalScribeBinaryAudioEvent(inout w: json.Writer, v: MedicalScribeBinaryAudioEvent) {
+private fn js_MedicalScribeBinaryAudioEvent(inout w: json.Writer, v: MedicalScribeBinaryAudioEvent) {
     w.begin_object()
     w.key(sys.lit("audioChunk"))
     w.string(codec.blob_text(v.audio_chunk.copy()).bytes())
     w.end_object()
 }
 
-fn js_MedicalScribeSessionControlEvent(inout w: json.Writer, v: MedicalScribeSessionControlEvent) {
+private fn js_MedicalScribeSessionControlEvent(inout w: json.Writer, v: MedicalScribeSessionControlEvent) {
     w.begin_object()
     match v.type_ {
         Some(x) => {
@@ -1740,14 +1740,14 @@ fn js_MedicalScribeSessionControlEvent(inout w: json.Writer, v: MedicalScribeSes
     w.end_object()
 }
 
-fn js_ManagedTemplate(inout w: json.Writer, v: ManagedTemplate) {
+private fn js_ManagedTemplate(inout w: json.Writer, v: ManagedTemplate) {
     w.begin_object()
     w.key(sys.lit("templateType"))
     w.string(v.template_type.bytes())
     w.end_object()
 }
 
-fn js_TemplateSectionInstruction(inout w: json.Writer, v: TemplateSectionInstruction) {
+private fn js_TemplateSectionInstruction(inout w: json.Writer, v: TemplateSectionInstruction) {
     w.begin_object()
     w.key(sys.lit("sectionHeader"))
     w.string(v.section_header.bytes())
@@ -1756,7 +1756,7 @@ fn js_TemplateSectionInstruction(inout w: json.Writer, v: TemplateSectionInstruc
     w.end_object()
 }
 
-fn js_CTemplateInstructions(inout w: json.Writer, v: List[TemplateSectionInstruction]) {
+private fn js_CTemplateInstructions(inout w: json.Writer, v: List[TemplateSectionInstruction]) {
     w.begin_array()
     for x in v {
         js_TemplateSectionInstruction(inout w, x)
@@ -1764,7 +1764,7 @@ fn js_CTemplateInstructions(inout w: json.Writer, v: List[TemplateSectionInstruc
     w.end_array()
 }
 
-fn js_CustomTemplate(inout w: json.Writer, v: CustomTemplate) {
+private fn js_CustomTemplate(inout w: json.Writer, v: CustomTemplate) {
     w.begin_object()
     w.key(sys.lit("templateType"))
     w.string(v.template_type.bytes())
@@ -1773,7 +1773,7 @@ fn js_CustomTemplate(inout w: json.Writer, v: CustomTemplate) {
     w.end_object()
 }
 
-fn js_NoteTemplateSettings(inout w: json.Writer, v: NoteTemplateSettings) {
+private fn js_NoteTemplateSettings(inout w: json.Writer, v: NoteTemplateSettings) {
     w.begin_object()
     match v {
         NoteTemplateSettings_managedTemplate(x) => {
@@ -1789,21 +1789,21 @@ fn js_NoteTemplateSettings(inout w: json.Writer, v: NoteTemplateSettings) {
     w.end_object()
 }
 
-fn js_ClinicalNoteGenerationSettings(inout w: json.Writer, v: ClinicalNoteGenerationSettings) {
+private fn js_ClinicalNoteGenerationSettings(inout w: json.Writer, v: ClinicalNoteGenerationSettings) {
     w.begin_object()
     w.key(sys.lit("noteTemplateSettings"))
     js_NoteTemplateSettings(inout w, v.note_template_settings)
     w.end_object()
 }
 
-fn js_MedicalCodeGenerationSettings(inout w: json.Writer, v: MedicalCodeGenerationSettings) {
+private fn js_MedicalCodeGenerationSettings(inout w: json.Writer, v: MedicalCodeGenerationSettings) {
     w.begin_object()
     w.key(sys.lit("enabled"))
     w.bool(v.enabled)
     w.end_object()
 }
 
-fn js_MedicalScribePostStreamActionSettings(inout w: json.Writer, v: MedicalScribePostStreamActionSettings) {
+private fn js_MedicalScribePostStreamActionSettings(inout w: json.Writer, v: MedicalScribePostStreamActionSettings) {
     w.begin_object()
     w.key(sys.lit("outputS3Uri"))
     w.string(v.output_s3_uri.bytes())
@@ -1819,7 +1819,7 @@ fn js_MedicalScribePostStreamActionSettings(inout w: json.Writer, v: MedicalScri
     w.end_object()
 }
 
-fn js_MedicalCodingContext(inout w: json.Writer, v: MedicalCodingContext) {
+private fn js_MedicalCodingContext(inout w: json.Writer, v: MedicalCodingContext) {
     w.begin_object()
     match v.sex {
         Some(x) => {
@@ -1873,7 +1873,7 @@ fn js_MedicalCodingContext(inout w: json.Writer, v: MedicalCodingContext) {
     w.end_object()
 }
 
-fn js_EncounterContext(inout w: json.Writer, v: EncounterContext) {
+private fn js_EncounterContext(inout w: json.Writer, v: EncounterContext) {
     w.begin_object()
     match v.unstructured_context {
         Some(x) => {
@@ -1892,7 +1892,7 @@ fn js_EncounterContext(inout w: json.Writer, v: EncounterContext) {
     w.end_object()
 }
 
-fn js_MedicalScribeConfigurationEvent(inout w: json.Writer, v: MedicalScribeConfigurationEvent) {
+private fn js_MedicalScribeConfigurationEvent(inout w: json.Writer, v: MedicalScribeConfigurationEvent) {
     w.begin_object()
     w.key(sys.lit("postStreamActionSettings"))
     js_MedicalScribePostStreamActionSettings(inout w, v.post_stream_action_settings)
@@ -1913,7 +1913,7 @@ fn js_MedicalScribeConfigurationEvent(inout w: json.Writer, v: MedicalScribeConf
     w.end_object()
 }
 
-fn js_MedicalScribeInputStream(inout w: json.Writer, v: MedicalScribeInputStream) {
+private fn js_MedicalScribeInputStream(inout w: json.Writer, v: MedicalScribeInputStream) {
     w.begin_object()
     match v {
         MedicalScribeInputStream_audioEvent(x) => {
@@ -1937,12 +1937,12 @@ fn js_MedicalScribeInputStream(inout w: json.Writer, v: MedicalScribeInputStream
     w.end_object()
 }
 
-fn js_StartMedicalScribeListeningSessionInput(inout w: json.Writer, v: StartMedicalScribeListeningSessionInput) {
+private fn js_StartMedicalScribeListeningSessionInput(inout w: json.Writer, v: StartMedicalScribeListeningSessionInput) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_MedicalScribeTranscriptSegment(d: json.Doc, id: u32) -> MedicalScribeTranscriptSegment {
+private fn jd_MedicalScribeTranscriptSegment(d: json.Doc, id: u32) -> MedicalScribeTranscriptSegment {
     MedicalScribeTranscriptSegment(
         match codec.member(d, id, "segmentId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "audioBeginOffset") { Some(n) => Some(codec.j_f64(d, n)), None => None },
@@ -1953,25 +1953,25 @@ fn jd_MedicalScribeTranscriptSegment(d: json.Doc, id: u32) -> MedicalScribeTrans
     )
 }
 
-fn jd_MedicalScribeTranscriptEvent(d: json.Doc, id: u32) -> MedicalScribeTranscriptEvent {
+private fn jd_MedicalScribeTranscriptEvent(d: json.Doc, id: u32) -> MedicalScribeTranscriptEvent {
     MedicalScribeTranscriptEvent(
         match codec.member(d, id, "transcriptSegment") { Some(n) => Some(jd_MedicalScribeTranscriptSegment(d, n)), None => None }
     )
 }
 
-fn jd_InternalServerException(d: json.Doc, id: u32) -> InternalServerException {
+private fn jd_InternalServerException(d: json.Doc, id: u32) -> InternalServerException {
     InternalServerException(
         match codec.member(d, id, "message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_ValidationException(d: json.Doc, id: u32) -> ValidationException {
+private fn jd_ValidationException(d: json.Doc, id: u32) -> ValidationException {
     ValidationException(
         match codec.member(d, id, "message") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_PeriodontalSite(d: json.Doc, id: u32) -> PeriodontalSite {
+private fn jd_PeriodontalSite(d: json.Doc, id: u32) -> PeriodontalSite {
     PeriodontalSite(
         match codec.member(d, id, "site") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "probingDepth") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -1981,7 +1981,7 @@ fn jd_PeriodontalSite(d: json.Doc, id: u32) -> PeriodontalSite {
     )
 }
 
-fn jd_CPeriodontalSiteList(d: json.Doc, id: u32) -> List[PeriodontalSite] {
+private fn jd_CPeriodontalSiteList(d: json.Doc, id: u32) -> List[PeriodontalSite] {
     let mut out: List[PeriodontalSite] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1990,7 +1990,7 @@ fn jd_CPeriodontalSiteList(d: json.Doc, id: u32) -> List[PeriodontalSite] {
     out
 }
 
-fn jd_PeriodontalTooth(d: json.Doc, id: u32) -> PeriodontalTooth {
+private fn jd_PeriodontalTooth(d: json.Doc, id: u32) -> PeriodontalTooth {
     PeriodontalTooth(
         match codec.member(d, id, "toothNumber") { Some(n) => codec.j_i32(d, n), None => 0 },
         match codec.member(d, id, "missing") { Some(n) => codec.j_bool(d, n), None => false },
@@ -2000,7 +2000,7 @@ fn jd_PeriodontalTooth(d: json.Doc, id: u32) -> PeriodontalTooth {
     )
 }
 
-fn jd_CPeriodontalToothList(d: json.Doc, id: u32) -> List[PeriodontalTooth] {
+private fn jd_CPeriodontalToothList(d: json.Doc, id: u32) -> List[PeriodontalTooth] {
     let mut out: List[PeriodontalTooth] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2009,7 +2009,7 @@ fn jd_CPeriodontalToothList(d: json.Doc, id: u32) -> List[PeriodontalTooth] {
     out
 }
 
-fn jd_CPeriodontalSiteNameList(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CPeriodontalSiteNameList(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2018,7 +2018,7 @@ fn jd_CPeriodontalSiteNameList(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_PeriodontalReview(d: json.Doc, id: u32) -> PeriodontalReview {
+private fn jd_PeriodontalReview(d: json.Doc, id: u32) -> PeriodontalReview {
     PeriodontalReview(
         match codec.member(d, id, "reason") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "toothNumber") { Some(n) => Some(codec.j_i32(d, n)), None => None },
@@ -2026,7 +2026,7 @@ fn jd_PeriodontalReview(d: json.Doc, id: u32) -> PeriodontalReview {
     )
 }
 
-fn jd_CPeriodontalReviewList(d: json.Doc, id: u32) -> List[PeriodontalReview] {
+private fn jd_CPeriodontalReviewList(d: json.Doc, id: u32) -> List[PeriodontalReview] {
     let mut out: List[PeriodontalReview] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2035,7 +2035,7 @@ fn jd_CPeriodontalReviewList(d: json.Doc, id: u32) -> List[PeriodontalReview] {
     out
 }
 
-fn jd_MedicalScribePeriodontalChartEvent(d: json.Doc, id: u32) -> MedicalScribePeriodontalChartEvent {
+private fn jd_MedicalScribePeriodontalChartEvent(d: json.Doc, id: u32) -> MedicalScribePeriodontalChartEvent {
     MedicalScribePeriodontalChartEvent(
         match codec.member(d, id, "snapshotVersion") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "teeth") { Some(n) => jd_CPeriodontalToothList(d, n), None => List.new() },
@@ -2043,14 +2043,14 @@ fn jd_MedicalScribePeriodontalChartEvent(d: json.Doc, id: u32) -> MedicalScribeP
     )
 }
 
-fn jd_ChecklistItem(d: json.Doc, id: u32) -> ChecklistItem {
+private fn jd_ChecklistItem(d: json.Doc, id: u32) -> ChecklistItem {
     ChecklistItem(
         match codec.member(d, id, "itemKey") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "status") { Some(n) => codec.j_string(d, n), None => String.from("") }
     )
 }
 
-fn jd_CChecklistItemList(d: json.Doc, id: u32) -> List[ChecklistItem] {
+private fn jd_CChecklistItemList(d: json.Doc, id: u32) -> List[ChecklistItem] {
     let mut out: List[ChecklistItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2059,14 +2059,14 @@ fn jd_CChecklistItemList(d: json.Doc, id: u32) -> List[ChecklistItem] {
     out
 }
 
-fn jd_Checklist(d: json.Doc, id: u32) -> Checklist {
+private fn jd_Checklist(d: json.Doc, id: u32) -> Checklist {
     Checklist(
         match codec.member(d, id, "checklistId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "items") { Some(n) => jd_CChecklistItemList(d, n), None => List.new() }
     )
 }
 
-fn jd_CChecklistList(d: json.Doc, id: u32) -> List[Checklist] {
+private fn jd_CChecklistList(d: json.Doc, id: u32) -> List[Checklist] {
     let mut out: List[Checklist] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2075,14 +2075,14 @@ fn jd_CChecklistList(d: json.Doc, id: u32) -> List[Checklist] {
     out
 }
 
-fn jd_MedicalScribeChecklistEvent(d: json.Doc, id: u32) -> MedicalScribeChecklistEvent {
+private fn jd_MedicalScribeChecklistEvent(d: json.Doc, id: u32) -> MedicalScribeChecklistEvent {
     MedicalScribeChecklistEvent(
         match codec.member(d, id, "snapshotVersion") { Some(n) => codec.j_i64(d, n), None => 0 },
         match codec.member(d, id, "checklists") { Some(n) => jd_CChecklistList(d, n), None => List.new() }
     )
 }
 
-fn jd_MedicalScribeOutputStream(d: json.Doc, id: u32) -> MedicalScribeOutputStream {
+private fn jd_MedicalScribeOutputStream(d: json.Doc, id: u32) -> MedicalScribeOutputStream {
     match codec.member(d, id, "transcriptEvent") {
         Some(n) => return MedicalScribeOutputStream_transcriptEvent(jd_MedicalScribeTranscriptEvent(d, n))
         None => {}
@@ -2112,7 +2112,7 @@ fn jd_MedicalScribeOutputStream(d: json.Doc, id: u32) -> MedicalScribeOutputStre
     MedicalScribeOutputStream_Unknown(String.from(""))
 }
 
-fn jd_StartMedicalScribeListeningSessionOutput(d: json.Doc, id: u32) -> StartMedicalScribeListeningSessionOutput {
+private fn jd_StartMedicalScribeListeningSessionOutput(d: json.Doc, id: u32) -> StartMedicalScribeListeningSessionOutput {
     StartMedicalScribeListeningSessionOutput(
         match codec.member(d, id, "sessionId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "domainId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2125,7 +2125,7 @@ fn jd_StartMedicalScribeListeningSessionOutput(d: json.Doc, id: u32) -> StartMed
     )
 }
 
-fn js_StartPatientInsightsJobRequest(inout w: json.Writer, v: StartPatientInsightsJobRequest) {
+private fn js_StartPatientInsightsJobRequest(inout w: json.Writer, v: StartPatientInsightsJobRequest) {
     w.begin_object()
     w.key(sys.lit("patientContext"))
     js_PatientInsightsPatientContext(inout w, v.patient_context)
@@ -2149,7 +2149,7 @@ fn js_StartPatientInsightsJobRequest(inout w: json.Writer, v: StartPatientInsigh
     w.end_object()
 }
 
-fn jd_StartPatientInsightsJobResponse(d: json.Doc, id: u32) -> StartPatientInsightsJobResponse {
+private fn jd_StartPatientInsightsJobResponse(d: json.Doc, id: u32) -> StartPatientInsightsJobResponse {
     StartPatientInsightsJobResponse(
         match codec.member(d, id, "jobArn") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "jobId") { Some(n) => codec.j_string(d, n), None => String.from("") },
@@ -2157,7 +2157,7 @@ fn jd_StartPatientInsightsJobResponse(d: json.Doc, id: u32) -> StartPatientInsig
     )
 }
 
-fn js_SubmitFeedbackRequest(inout w: json.Writer, v: SubmitFeedbackRequest) {
+private fn js_SubmitFeedbackRequest(inout w: json.Writer, v: SubmitFeedbackRequest) {
     w.begin_object()
     w.key(sys.lit("artifactSourceId"))
     w.string(v.artifact_source_id.bytes())
@@ -2196,20 +2196,20 @@ fn js_SubmitFeedbackRequest(inout w: json.Writer, v: SubmitFeedbackRequest) {
     w.end_object()
 }
 
-fn jd_SubmitFeedbackResponse(d: json.Doc, id: u32) -> SubmitFeedbackResponse {
+private fn jd_SubmitFeedbackResponse(d: json.Doc, id: u32) -> SubmitFeedbackResponse {
     SubmitFeedbackResponse(
         false
     )
 }
 
-fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
+private fn js_TagResourceInput(inout w: json.Writer, v: TagResourceInput) {
     w.begin_object()
     w.key(sys.lit("tags"))
     js_CTagMap(inout w, v.tags)
     w.end_object()
 }
 
-fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -2217,13 +2217,13 @@ fn js_CTagKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
+private fn js_UntagResourceInput(inout w: json.Writer, v: UntagResourceInput) {
     w.begin_object()
     w.end_object()
 }
 
 /// Activates a Subscription to enable billing for a user.
-pub fn activate_subscription(c: Client, input: ActivateSubscriptionInput) -> Result[ActivateSubscriptionOutput, client.Error] uses net, io, clock, threads, fs {
+fn activate_subscription(c: Client, input: ActivateSubscriptionInput) -> Result[ActivateSubscriptionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ActivateSubscription")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2243,7 +2243,7 @@ pub fn activate_subscription(c: Client, input: ActivateSubscriptionInput) -> Res
 }
 
 /// Creates a Dataset in a Domain and starts building it.
-pub fn create_dataset(c: Client, input: CreateDatasetInput) -> Result[CreateDatasetOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_dataset(c: Client, input: CreateDatasetInput) -> Result[CreateDatasetOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDataset")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2267,7 +2267,7 @@ pub fn create_dataset(c: Client, input: CreateDatasetInput) -> Result[CreateData
 }
 
 /// Creates a new Domain for managing HealthAgent resources.
-pub fn create_domain(c: Client, input: CreateDomainInput) -> Result[CreateDomainOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_domain(c: Client, input: CreateDomainInput) -> Result[CreateDomainOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateDomain")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2287,7 +2287,7 @@ pub fn create_domain(c: Client, input: CreateDomainInput) -> Result[CreateDomain
 }
 
 /// Creates a new Subscription within a Domain for billing and user management.
-pub fn create_subscription(c: Client, input: CreateSubscriptionInput) -> Result[CreateSubscriptionOutput, client.Error] uses net, io, clock, threads, fs {
+fn create_subscription(c: Client, input: CreateSubscriptionInput) -> Result[CreateSubscriptionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateSubscription")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2305,7 +2305,7 @@ pub fn create_subscription(c: Client, input: CreateSubscriptionInput) -> Result[
 }
 
 /// Deactivates a Subscription to stop billing for a user.
-pub fn deactivate_subscription(c: Client, input: DeactivateSubscriptionInput) -> Result[DeactivateSubscriptionOutput, client.Error] uses net, io, clock, threads, fs {
+fn deactivate_subscription(c: Client, input: DeactivateSubscriptionInput) -> Result[DeactivateSubscriptionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeactivateSubscription")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2325,7 +2325,7 @@ pub fn deactivate_subscription(c: Client, input: DeactivateSubscriptionInput) ->
 }
 
 /// Starts deleting a Dataset and the resources that Amazon Connect Health built for it.
-pub fn delete_dataset(c: Client, input: DeleteDatasetInput) -> Result[DeleteDatasetOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_dataset(c: Client, input: DeleteDatasetInput) -> Result[DeleteDatasetOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDataset")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2344,7 +2344,7 @@ pub fn delete_dataset(c: Client, input: DeleteDatasetInput) -> Result[DeleteData
 }
 
 /// Deletes a Domain and all associated resources.
-pub fn delete_domain(c: Client, input: DeleteDomainInput) -> Result[DeleteDomainOutput, client.Error] uses net, io, clock, threads, fs {
+fn delete_domain(c: Client, input: DeleteDomainInput) -> Result[DeleteDomainOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDomain")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2361,7 +2361,7 @@ pub fn delete_domain(c: Client, input: DeleteDomainInput) -> Result[DeleteDomain
 }
 
 /// Retrieves information about a Dataset, including its status and, after it is built, its results.
-pub fn get_dataset(c: Client, input: GetDatasetInput) -> Result[GetDatasetOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_dataset(c: Client, input: GetDatasetInput) -> Result[GetDatasetOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDataset")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2380,7 +2380,7 @@ pub fn get_dataset(c: Client, input: GetDatasetInput) -> Result[GetDatasetOutput
 }
 
 /// Retrieves information about a Domain.
-pub fn get_domain(c: Client, input: GetDomainInput) -> Result[GetDomainOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_domain(c: Client, input: GetDomainInput) -> Result[GetDomainOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDomain")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2397,7 +2397,7 @@ pub fn get_domain(c: Client, input: GetDomainInput) -> Result[GetDomainOutput, c
 }
 
 /// Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results.
-pub fn get_medical_coding_job(c: Client, input: GetMedicalCodingJobRequest) -> Result[GetMedicalCodingJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_medical_coding_job(c: Client, input: GetMedicalCodingJobRequest) -> Result[GetMedicalCodingJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetMedicalCodingJob")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2419,7 +2419,7 @@ pub fn get_medical_coding_job(c: Client, input: GetMedicalCodingJobRequest) -> R
 }
 
 /// Retrieves details about an existing Medical Scribe listening session
-pub fn get_medical_scribe_listening_session(c: Client, input: GetMedicalScribeListeningSessionInput) -> Result[GetMedicalScribeListeningSessionOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_medical_scribe_listening_session(c: Client, input: GetMedicalScribeListeningSessionInput) -> Result[GetMedicalScribeListeningSessionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetMedicalScribeListeningSession")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2443,7 +2443,7 @@ pub fn get_medical_scribe_listening_session(c: Client, input: GetMedicalScribeLi
 }
 
 /// Get details of a started patient insights job.
-pub fn get_patient_insights_job(c: Client, input: GetPatientInsightsJobRequest) -> Result[GetPatientInsightsJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_patient_insights_job(c: Client, input: GetPatientInsightsJobRequest) -> Result[GetPatientInsightsJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetPatientInsightsJob")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2465,7 +2465,7 @@ pub fn get_patient_insights_job(c: Client, input: GetPatientInsightsJobRequest) 
 }
 
 /// Retrieves information about a Subscription.
-pub fn get_subscription(c: Client, input: GetSubscriptionInput) -> Result[GetSubscriptionOutput, client.Error] uses net, io, clock, threads, fs {
+fn get_subscription(c: Client, input: GetSubscriptionInput) -> Result[GetSubscriptionOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetSubscription")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2484,7 +2484,7 @@ pub fn get_subscription(c: Client, input: GetSubscriptionInput) -> Result[GetSub
 }
 
 /// Lists the Datasets in a Domain.
-pub fn list_datasets(c: Client, input: ListDatasetsInput) -> Result[ListDatasetsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_datasets(c: Client, input: ListDatasetsInput) -> Result[ListDatasetsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDatasets")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2514,7 +2514,7 @@ pub fn list_datasets(c: Client, input: ListDatasetsInput) -> Result[ListDatasets
 }
 
 /// Every page of `list_datasets`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_datasets_pages(c: Client, input: ListDatasetsInput, max_pages: usize) -> Result[List[ListDatasetsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_datasets_pages(c: Client, input: ListDatasetsInput, max_pages: usize) -> Result[List[ListDatasetsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDatasetsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2537,7 +2537,7 @@ pub fn list_datasets_pages(c: Client, input: ListDatasetsInput, max_pages: usize
 }
 
 /// Lists Domains for a given account.
-pub fn list_domains(c: Client, input: ListDomainsInput) -> Result[ListDomainsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_domains(c: Client, input: ListDomainsInput) -> Result[ListDomainsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListDomains")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2565,7 +2565,7 @@ pub fn list_domains(c: Client, input: ListDomainsInput) -> Result[ListDomainsOut
 }
 
 /// Every page of `list_domains`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_domains_pages(c: Client, input: ListDomainsInput, max_pages: usize) -> Result[List[ListDomainsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_domains_pages(c: Client, input: ListDomainsInput, max_pages: usize) -> Result[List[ListDomainsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListDomainsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2588,7 +2588,7 @@ pub fn list_domains_pages(c: Client, input: ListDomainsInput, max_pages: usize) 
 }
 
 /// Lists all Subscriptions within a Domain.
-pub fn list_subscriptions(c: Client, input: ListSubscriptionsInput) -> Result[ListSubscriptionsOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_subscriptions(c: Client, input: ListSubscriptionsInput) -> Result[ListSubscriptionsOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListSubscriptions")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2614,7 +2614,7 @@ pub fn list_subscriptions(c: Client, input: ListSubscriptionsInput) -> Result[Li
 }
 
 /// Every page of `list_subscriptions`: calls it again with each page's `nextToken` until there is none (at most `max_pages`).
-pub fn list_subscriptions_pages(c: Client, input: ListSubscriptionsInput, max_pages: usize) -> Result[List[ListSubscriptionsOutput], client.Error] uses net, io, clock, threads, fs {
+fn list_subscriptions_pages(c: Client, input: ListSubscriptionsInput, max_pages: usize) -> Result[List[ListSubscriptionsOutput], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[ListSubscriptionsOutput] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2637,7 +2637,7 @@ pub fn list_subscriptions_pages(c: Client, input: ListSubscriptionsInput, max_pa
 }
 
 /// Lists the tags associated with the specified resource
-pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
+fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Result[ListTagsForResourceOutput, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ListTagsForResource")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2654,7 +2654,7 @@ pub fn list_tags_for_resource(c: Client, input: ListTagsForResourceInput) -> Res
 }
 
 /// Starts an asynchronous job that generates medical codes (ICD-10 and CPT) for clinical text.
-pub fn start_medical_coding_job(c: Client, input: StartMedicalCodingJobRequest) -> Result[StartMedicalCodingJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_medical_coding_job(c: Client, input: StartMedicalCodingJobRequest) -> Result[StartMedicalCodingJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartMedicalCodingJob")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2680,7 +2680,7 @@ pub fn start_medical_coding_job(c: Client, input: StartMedicalCodingJobRequest) 
     Ok(out)
 }
 
-fn rq_start_medical_scribe_listening_session(input: StartMedicalScribeListeningSessionInput) -> client.Request uses io {
+private fn rq_start_medical_scribe_listening_session(input: StartMedicalScribeListeningSessionInput) -> client.Request uses io {
     let mut req = client.request("StartMedicalScribeListeningSession")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2701,7 +2701,7 @@ fn rq_start_medical_scribe_listening_session(input: StartMedicalScribeListeningS
 
 /// An open `start_medical_scribe_listening_session`: events go out through `sender` (or `send`) and come back from `next`, at the
 /// same time if two tasks do it. Keep it for as long as either: dropping its last copy ends the connection.
-pub type StartMedicalScribeListeningSessionStream = { sender: MedicalScribeInputStreamSender, two: streaming.Duplex }
+type StartMedicalScribeListeningSessionStream = { sender: MedicalScribeInputStreamSender, two: streaming.Duplex }
 
 impl StartMedicalScribeListeningSessionStream {
     /// Sends one event (`sender.send`).
@@ -2772,7 +2772,7 @@ impl StartMedicalScribeListeningSessionStream {
 ///
 /// Opens the stream and sends the events `input.input_stream` holds, which may be none; `aws.streaming`'s
 /// `Duplex` says how it behaves.
-pub fn start_medical_scribe_listening_session(c: Client, input: StartMedicalScribeListeningSessionInput) -> Result[StartMedicalScribeListeningSessionStream, client.Error] uses net, io, clock, threads, fs {
+fn start_medical_scribe_listening_session(c: Client, input: StartMedicalScribeListeningSessionInput) -> Result[StartMedicalScribeListeningSessionStream, client.Error] uses net, io, clock, threads, fs {
     let two = runtime.duplex(c.cfg, c.svc, rq_start_medical_scribe_listening_session(input))?
     let st = StartMedicalScribeListeningSessionStream(MedicalScribeInputStreamSender(two.sender), two)
     for e in input.input_stream { st.send(e)? }
@@ -2780,7 +2780,7 @@ pub fn start_medical_scribe_listening_session(c: Client, input: StartMedicalScri
 }
 
 /// Starts a new patient insights job.
-pub fn start_patient_insights_job(c: Client, input: StartPatientInsightsJobRequest) -> Result[StartPatientInsightsJobResponse, client.Error] uses net, io, clock, threads, fs {
+fn start_patient_insights_job(c: Client, input: StartPatientInsightsJobRequest) -> Result[StartPatientInsightsJobResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("StartPatientInsightsJob")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2807,7 +2807,7 @@ pub fn start_patient_insights_job(c: Client, input: StartPatientInsightsJobReque
 }
 
 /// Submits feedback on a clinical document or a set of medical codes that Amazon Connect Health generated.
-pub fn submit_feedback(c: Client, input: SubmitFeedbackRequest) -> Result[SubmitFeedbackResponse, client.Error] uses net, io, clock, threads, fs {
+fn submit_feedback(c: Client, input: SubmitFeedbackRequest) -> Result[SubmitFeedbackResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SubmitFeedback")
     let mut input = input.copy()
     if input.client_token.is_none() { input.client_token = Some(client.token()) }
@@ -2830,7 +2830,7 @@ pub fn submit_feedback(c: Client, input: SubmitFeedbackRequest) -> Result[Submit
 }
 
 /// Associates the specified tags with the specified resource
-pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("TagResource")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2847,7 +2847,7 @@ pub fn tag_resource(c: Client, input: TagResourceInput) -> Result[(), client.Err
 }
 
 /// Removes the specified tags from the specified resource
-pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UntagResource")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2862,7 +2862,7 @@ pub fn untag_resource(c: Client, input: UntagResourceInput) -> Result[(), client
     Ok(())
 }
 
-fn es_MedicalScribeOutputStream(body: List[u8]) -> Result[List[MedicalScribeOutputStream], client.Error] {
+private fn es_MedicalScribeOutputStream(body: List[u8]) -> Result[List[MedicalScribeOutputStream], client.Error] {
     let msgs = match eventstream.decode(body) {
         Ok(x) => x
         Err(m) => return Err(client.Decode(m))
@@ -2882,7 +2882,7 @@ fn es_MedicalScribeOutputStream(body: List[u8]) -> Result[List[MedicalScribeOutp
     Ok(out)
 }
 
-fn ev_MedicalScribeOutputStream(m: eventstream.Message) -> Result[MedicalScribeOutputStream, client.Error] {
+private fn ev_MedicalScribeOutputStream(m: eventstream.Message) -> Result[MedicalScribeOutputStream, client.Error] {
     let et = eventstream.header_text(m, ":event-type")
     if et == String.from("transcriptEvent") {
         let d = match codec.j_parse(m.payload.copy()) {
@@ -2911,7 +2911,7 @@ fn ev_MedicalScribeOutputStream(m: eventstream.Message) -> Result[MedicalScribeO
     Ok(MedicalScribeOutputStream_Unknown(et))
 }
 
-fn en_MedicalScribeInputStream(e: MedicalScribeInputStream) -> Result[eventstream.Message, client.Error] {
+private fn en_MedicalScribeInputStream(e: MedicalScribeInputStream) -> Result[eventstream.Message, client.Error] {
     let mut hs = List[eventstream.string_header(":message-type", sys.lit("event"))]
     let mut body: List[u8] = List.new()
     match e {
@@ -2947,7 +2947,7 @@ fn en_MedicalScribeInputStream(e: MedicalScribeInputStream) -> Result[eventstrea
 }
 
 /// Sends `MedicalScribeInputStream` events, from any task, one after the other. A copy sends on the same stream.
-pub type MedicalScribeInputStreamSender = { out: streaming.Sender }
+type MedicalScribeInputStreamSender = { out: streaming.Sender }
 
 impl MedicalScribeInputStreamSender {
     /// Signs and sends one event, waiting at most the client's timeout for the service to take it.
@@ -2957,4 +2957,4 @@ impl MedicalScribeInputStreamSender {
     fn finish(self) -> Result[(), client.Error] uses io, clock, threads { self.out.finish() }
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://health-agent-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health-agent.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}},\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"endpoint\":{{\"url\":\"https://health-agent-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://health-agent.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}],\"type\":\"tree\"}}]}}"

@@ -15,760 +15,760 @@ import aws.client as runtime
 import aws.partitions
 
 /// A WorkDocs client: the shared configuration and the service's endpoint rules.
-pub type Client = { cfg: runtime.Config, svc: runtime.Service }
+type Client = { cfg: runtime.Config, svc: runtime.Service }
 
 /// A client with the settings in `cfg`.
-pub fn new(cfg: runtime.Config) -> Result[Client, String] {
+fn new(cfg: runtime.Config) -> Result[Client, String] {
     let rules = partitions.ruleset(sys.lit(RULES))?
     Ok(Client(cfg, runtime.Service(String.from("WorkDocs"), String.from("workdocs"), client.RestJson1, String.from("2016-05-01"), rules, String.from("AWSGorillaBoyService"), false)))
 }
 
-pub type AbortDocumentVersionUploadRequest = { authentication_token: Option[String], document_id: String, version_id: String }
+type AbortDocumentVersionUploadRequest = { authentication_token: Option[String], document_id: String, version_id: String }
 
-pub type ActivateUserRequest = { user_id: String, authentication_token: Option[String] }
-
-/// Describes the storage for a user.
-pub type StorageRuleType = { storage_allocated_in_bytes: Option[i64], storage_type: Option[String] }
+type ActivateUserRequest = { user_id: String, authentication_token: Option[String] }
 
 /// Describes the storage for a user.
-pub type UserStorageMetadata = { storage_utilized_in_bytes: Option[i64], storage_rule: Option[StorageRuleType] }
+type StorageRuleType = { storage_allocated_in_bytes: Option[i64], storage_type: Option[String] }
+
+/// Describes the storage for a user.
+type UserStorageMetadata = { storage_utilized_in_bytes: Option[i64], storage_rule: Option[StorageRuleType] }
 
 /// Describes a user.
-pub type User = { id: Option[String], username: Option[String], email_address: Option[String], given_name: Option[String], surname: Option[String], organization_id: Option[String], root_folder_id: Option[String], recycle_bin_folder_id: Option[String], status: Option[String], type_: Option[String], created_timestamp: Option[time.Timestamp], modified_timestamp: Option[time.Timestamp], time_zone_id: Option[String], locale: Option[String], storage: Option[UserStorageMetadata] }
+type User = { id: Option[String], username: Option[String], email_address: Option[String], given_name: Option[String], surname: Option[String], organization_id: Option[String], root_folder_id: Option[String], recycle_bin_folder_id: Option[String], status: Option[String], type_: Option[String], created_timestamp: Option[time.Timestamp], modified_timestamp: Option[time.Timestamp], time_zone_id: Option[String], locale: Option[String], storage: Option[UserStorageMetadata] }
 
-pub type ActivateUserResponse = { user: Option[User] }
+type ActivateUserResponse = { user: Option[User] }
 
 /// Describes the recipient type and ID, if available.
-pub type SharePrincipal = { id: String, type_: String, role: String }
+type SharePrincipal = { id: String, type_: String, role: String }
 
 /// Set of options which defines notification preferences of given action.
-pub type NotificationOptions = { send_email: bool, email_message: Option[String] }
+type NotificationOptions = { send_email: bool, email_message: Option[String] }
 
-pub type AddResourcePermissionsRequest = { authentication_token: Option[String], resource_id: String, principals: List[SharePrincipal], notification_options: Option[NotificationOptions] }
+type AddResourcePermissionsRequest = { authentication_token: Option[String], resource_id: String, principals: List[SharePrincipal], notification_options: Option[NotificationOptions] }
 
 /// Describes the share results of a resource.
-pub type ShareResult = { principal_id: Option[String], invitee_principal_id: Option[String], role: Option[String], status: Option[String], share_id: Option[String], status_message: Option[String] }
+type ShareResult = { principal_id: Option[String], invitee_principal_id: Option[String], role: Option[String], status: Option[String], share_id: Option[String], status_message: Option[String] }
 
-pub type AddResourcePermissionsResponse = { share_results: Option[List[ShareResult]] }
+type AddResourcePermissionsResponse = { share_results: Option[List[ShareResult]] }
 
-pub type CreateCommentRequest = { authentication_token: Option[String], document_id: String, version_id: String, parent_id: Option[String], thread_id: Option[String], text: String, visibility: Option[String], notify_collaborators: Option[bool] }
+type CreateCommentRequest = { authentication_token: Option[String], document_id: String, version_id: String, parent_id: Option[String], thread_id: Option[String], text: String, visibility: Option[String], notify_collaborators: Option[bool] }
 
 /// Describes a comment.
-pub type Comment = { comment_id: String, parent_id: Option[String], thread_id: Option[String], text: Option[String], contributor: Option[User], created_timestamp: Option[time.Timestamp], status: Option[String], visibility: Option[String], recipient_id: Option[String] }
+type Comment = { comment_id: String, parent_id: Option[String], thread_id: Option[String], text: Option[String], contributor: Option[User], created_timestamp: Option[time.Timestamp], status: Option[String], visibility: Option[String], recipient_id: Option[String] }
 
-pub type CreateCommentResponse = { comment: Option[Comment] }
+type CreateCommentResponse = { comment: Option[Comment] }
 
-pub type CreateCustomMetadataRequest = { authentication_token: Option[String], resource_id: String, version_id: Option[String], custom_metadata: Map[String, String] }
+type CreateCustomMetadataRequest = { authentication_token: Option[String], resource_id: String, version_id: Option[String], custom_metadata: Map[String, String] }
 
-pub type CreateCustomMetadataResponse = { unused_: bool }
+type CreateCustomMetadataResponse = { unused_: bool }
 
-pub type CreateFolderRequest = { authentication_token: Option[String], name: Option[String], parent_folder_id: String }
+type CreateFolderRequest = { authentication_token: Option[String], name: Option[String], parent_folder_id: String }
 
 /// Describes a folder.
-pub type FolderMetadata = { id: Option[String], name: Option[String], creator_id: Option[String], parent_folder_id: Option[String], created_timestamp: Option[time.Timestamp], modified_timestamp: Option[time.Timestamp], resource_state: Option[String], signature: Option[String], labels: Option[List[String]], size: Option[i64], latest_version_size: Option[i64] }
+type FolderMetadata = { id: Option[String], name: Option[String], creator_id: Option[String], parent_folder_id: Option[String], created_timestamp: Option[time.Timestamp], modified_timestamp: Option[time.Timestamp], resource_state: Option[String], signature: Option[String], labels: Option[List[String]], size: Option[i64], latest_version_size: Option[i64] }
 
-pub type CreateFolderResponse = { metadata: Option[FolderMetadata] }
+type CreateFolderResponse = { metadata: Option[FolderMetadata] }
 
-pub type CreateLabelsRequest = { resource_id: String, labels: List[String], authentication_token: Option[String] }
+type CreateLabelsRequest = { resource_id: String, labels: List[String], authentication_token: Option[String] }
 
-pub type CreateLabelsResponse = { unused_: bool }
+type CreateLabelsResponse = { unused_: bool }
 
-pub type CreateNotificationSubscriptionRequest = { organization_id: String, endpoint: String, protocol: String, subscription_type: String }
+type CreateNotificationSubscriptionRequest = { organization_id: String, endpoint: String, protocol: String, subscription_type: String }
 
 /// Describes a subscription.
-pub type Subscription = { subscription_id: Option[String], end_point: Option[String], protocol: Option[String] }
+type Subscription = { subscription_id: Option[String], end_point: Option[String], protocol: Option[String] }
 
-pub type CreateNotificationSubscriptionResponse = { subscription: Option[Subscription] }
+type CreateNotificationSubscriptionResponse = { subscription: Option[Subscription] }
 
-pub type CreateUserRequest = { organization_id: Option[String], username: String, email_address: Option[String], given_name: String, surname: String, password: String, time_zone_id: Option[String], storage_rule: Option[StorageRuleType], authentication_token: Option[String] }
+type CreateUserRequest = { organization_id: Option[String], username: String, email_address: Option[String], given_name: String, surname: String, password: String, time_zone_id: Option[String], storage_rule: Option[StorageRuleType], authentication_token: Option[String] }
 
-pub type CreateUserResponse = { user: Option[User] }
+type CreateUserResponse = { user: Option[User] }
 
-pub type DeactivateUserRequest = { user_id: String, authentication_token: Option[String] }
+type DeactivateUserRequest = { user_id: String, authentication_token: Option[String] }
 
-pub type DeleteCommentRequest = { authentication_token: Option[String], document_id: String, version_id: String, comment_id: String }
+type DeleteCommentRequest = { authentication_token: Option[String], document_id: String, version_id: String, comment_id: String }
 
-pub type DeleteCustomMetadataRequest = { authentication_token: Option[String], resource_id: String, version_id: Option[String], keys: Option[List[String]], delete_all: Option[bool] }
+type DeleteCustomMetadataRequest = { authentication_token: Option[String], resource_id: String, version_id: Option[String], keys: Option[List[String]], delete_all: Option[bool] }
 
-pub type DeleteCustomMetadataResponse = { unused_: bool }
+type DeleteCustomMetadataResponse = { unused_: bool }
 
-pub type DeleteDocumentRequest = { authentication_token: Option[String], document_id: String }
+type DeleteDocumentRequest = { authentication_token: Option[String], document_id: String }
 
-pub type DeleteDocumentVersionRequest = { authentication_token: Option[String], document_id: String, version_id: String, delete_prior_versions: bool }
+type DeleteDocumentVersionRequest = { authentication_token: Option[String], document_id: String, version_id: String, delete_prior_versions: bool }
 
-pub type DeleteFolderRequest = { authentication_token: Option[String], folder_id: String }
+type DeleteFolderRequest = { authentication_token: Option[String], folder_id: String }
 
-pub type DeleteFolderContentsRequest = { authentication_token: Option[String], folder_id: String }
+type DeleteFolderContentsRequest = { authentication_token: Option[String], folder_id: String }
 
-pub type DeleteLabelsRequest = { resource_id: String, authentication_token: Option[String], labels: Option[List[String]], delete_all: Option[bool] }
+type DeleteLabelsRequest = { resource_id: String, authentication_token: Option[String], labels: Option[List[String]], delete_all: Option[bool] }
 
-pub type DeleteLabelsResponse = { unused_: bool }
+type DeleteLabelsResponse = { unused_: bool }
 
-pub type DeleteNotificationSubscriptionRequest = { subscription_id: String, organization_id: String }
+type DeleteNotificationSubscriptionRequest = { subscription_id: String, organization_id: String }
 
-pub type DeleteUserRequest = { authentication_token: Option[String], user_id: String }
+type DeleteUserRequest = { authentication_token: Option[String], user_id: String }
 
-pub type DescribeActivitiesRequest = { authentication_token: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], organization_id: Option[String], activity_types: Option[String], resource_id: Option[String], user_id: Option[String], include_indirect_activities: Option[bool], limit: Option[i32], marker: Option[String] }
+type DescribeActivitiesRequest = { authentication_token: Option[String], start_time: Option[time.Timestamp], end_time: Option[time.Timestamp], organization_id: Option[String], activity_types: Option[String], resource_id: Option[String], user_id: Option[String], include_indirect_activities: Option[bool], limit: Option[i32], marker: Option[String] }
 
 /// Describes the metadata of the user.
-pub type UserMetadata = { id: Option[String], username: Option[String], given_name: Option[String], surname: Option[String], email_address: Option[String] }
+type UserMetadata = { id: Option[String], username: Option[String], given_name: Option[String], surname: Option[String], email_address: Option[String] }
 
 /// Describes the metadata of a user group.
-pub type GroupMetadata = { id: Option[String], name: Option[String] }
+type GroupMetadata = { id: Option[String], name: Option[String] }
 
 /// Describes the users or user groups.
-pub type Participants = { users: Option[List[UserMetadata]], groups: Option[List[GroupMetadata]] }
+type Participants = { users: Option[List[UserMetadata]], groups: Option[List[GroupMetadata]] }
 
 /// Describes the metadata of a resource.
-pub type ResourceMetadata = { type_: Option[String], name: Option[String], original_name: Option[String], id: Option[String], version_id: Option[String], owner: Option[UserMetadata], parent_id: Option[String] }
+type ResourceMetadata = { type_: Option[String], name: Option[String], original_name: Option[String], id: Option[String], version_id: Option[String], owner: Option[UserMetadata], parent_id: Option[String] }
 
 /// Describes the metadata of a comment.
-pub type CommentMetadata = { comment_id: Option[String], contributor: Option[User], created_timestamp: Option[time.Timestamp], comment_status: Option[String], recipient_id: Option[String], contributor_id: Option[String] }
+type CommentMetadata = { comment_id: Option[String], contributor: Option[User], created_timestamp: Option[time.Timestamp], comment_status: Option[String], recipient_id: Option[String], contributor_id: Option[String] }
 
 /// Describes the activity information.
-pub type Activity = { type_: Option[String], time_stamp: Option[time.Timestamp], is_indirect_activity: bool, organization_id: Option[String], initiator: Option[UserMetadata], participants: Option[Participants], resource_metadata: Option[ResourceMetadata], original_parent: Option[ResourceMetadata], comment_metadata: Option[CommentMetadata] }
+type Activity = { type_: Option[String], time_stamp: Option[time.Timestamp], is_indirect_activity: bool, organization_id: Option[String], initiator: Option[UserMetadata], participants: Option[Participants], resource_metadata: Option[ResourceMetadata], original_parent: Option[ResourceMetadata], comment_metadata: Option[CommentMetadata] }
 
-pub type DescribeActivitiesResponse = { user_activities: Option[List[Activity]], marker: Option[String] }
+type DescribeActivitiesResponse = { user_activities: Option[List[Activity]], marker: Option[String] }
 
-pub type DescribeCommentsRequest = { authentication_token: Option[String], document_id: String, version_id: String, limit: Option[i32], marker: Option[String] }
+type DescribeCommentsRequest = { authentication_token: Option[String], document_id: String, version_id: String, limit: Option[i32], marker: Option[String] }
 
-pub type DescribeCommentsResponse = { comments: Option[List[Comment]], marker: Option[String] }
+type DescribeCommentsResponse = { comments: Option[List[Comment]], marker: Option[String] }
 
-pub type DescribeDocumentVersionsRequest = { authentication_token: Option[String], document_id: String, marker: Option[String], limit: Option[i32], include: Option[String], fields: Option[String] }
+type DescribeDocumentVersionsRequest = { authentication_token: Option[String], document_id: String, marker: Option[String], limit: Option[i32], include: Option[String], fields: Option[String] }
 
 /// Describes a version of a document.
-pub type DocumentVersionMetadata = { id: Option[String], name: Option[String], content_type: Option[String], size: Option[i64], signature: Option[String], status: Option[String], created_timestamp: Option[time.Timestamp], modified_timestamp: Option[time.Timestamp], content_created_timestamp: Option[time.Timestamp], content_modified_timestamp: Option[time.Timestamp], creator_id: Option[String], thumbnail: Option[Map[String, String]], source: Option[Map[String, String]] }
+type DocumentVersionMetadata = { id: Option[String], name: Option[String], content_type: Option[String], size: Option[i64], signature: Option[String], status: Option[String], created_timestamp: Option[time.Timestamp], modified_timestamp: Option[time.Timestamp], content_created_timestamp: Option[time.Timestamp], content_modified_timestamp: Option[time.Timestamp], creator_id: Option[String], thumbnail: Option[Map[String, String]], source: Option[Map[String, String]] }
 
-pub type DescribeDocumentVersionsResponse = { document_versions: Option[List[DocumentVersionMetadata]], marker: Option[String] }
+type DescribeDocumentVersionsResponse = { document_versions: Option[List[DocumentVersionMetadata]], marker: Option[String] }
 
-pub type DescribeFolderContentsRequest = { authentication_token: Option[String], folder_id: String, sort: Option[String], order: Option[String], limit: Option[i32], marker: Option[String], type_: Option[String], include: Option[String] }
+type DescribeFolderContentsRequest = { authentication_token: Option[String], folder_id: String, sort: Option[String], order: Option[String], limit: Option[i32], marker: Option[String], type_: Option[String], include: Option[String] }
 
 /// Describes the document.
-pub type DocumentMetadata = { id: Option[String], creator_id: Option[String], parent_folder_id: Option[String], created_timestamp: Option[time.Timestamp], modified_timestamp: Option[time.Timestamp], latest_version_metadata: Option[DocumentVersionMetadata], resource_state: Option[String], labels: Option[List[String]] }
+type DocumentMetadata = { id: Option[String], creator_id: Option[String], parent_folder_id: Option[String], created_timestamp: Option[time.Timestamp], modified_timestamp: Option[time.Timestamp], latest_version_metadata: Option[DocumentVersionMetadata], resource_state: Option[String], labels: Option[List[String]] }
 
-pub type DescribeFolderContentsResponse = { folders: Option[List[FolderMetadata]], documents: Option[List[DocumentMetadata]], marker: Option[String] }
+type DescribeFolderContentsResponse = { folders: Option[List[FolderMetadata]], documents: Option[List[DocumentMetadata]], marker: Option[String] }
 
-pub type DescribeGroupsRequest = { authentication_token: Option[String], search_query: String, organization_id: Option[String], marker: Option[String], limit: Option[i32] }
+type DescribeGroupsRequest = { authentication_token: Option[String], search_query: String, organization_id: Option[String], marker: Option[String], limit: Option[i32] }
 
-pub type DescribeGroupsResponse = { groups: Option[List[GroupMetadata]], marker: Option[String] }
+type DescribeGroupsResponse = { groups: Option[List[GroupMetadata]], marker: Option[String] }
 
-pub type DescribeNotificationSubscriptionsRequest = { organization_id: String, marker: Option[String], limit: Option[i32] }
+type DescribeNotificationSubscriptionsRequest = { organization_id: String, marker: Option[String], limit: Option[i32] }
 
-pub type DescribeNotificationSubscriptionsResponse = { subscriptions: Option[List[Subscription]], marker: Option[String] }
+type DescribeNotificationSubscriptionsResponse = { subscriptions: Option[List[Subscription]], marker: Option[String] }
 
-pub type DescribeResourcePermissionsRequest = { authentication_token: Option[String], resource_id: String, principal_id: Option[String], limit: Option[i32], marker: Option[String] }
+type DescribeResourcePermissionsRequest = { authentication_token: Option[String], resource_id: String, principal_id: Option[String], limit: Option[i32], marker: Option[String] }
 
 /// Describes the permissions.
-pub type PermissionInfo = { role: Option[String], type_: Option[String] }
+type PermissionInfo = { role: Option[String], type_: Option[String] }
 
 /// Describes a resource.
-pub type Principal = { id: Option[String], type_: Option[String], roles: Option[List[PermissionInfo]] }
+type Principal = { id: Option[String], type_: Option[String], roles: Option[List[PermissionInfo]] }
 
-pub type DescribeResourcePermissionsResponse = { principals: Option[List[Principal]], marker: Option[String] }
+type DescribeResourcePermissionsResponse = { principals: Option[List[Principal]], marker: Option[String] }
 
-pub type DescribeRootFoldersRequest = { authentication_token: String, limit: Option[i32], marker: Option[String] }
+type DescribeRootFoldersRequest = { authentication_token: String, limit: Option[i32], marker: Option[String] }
 
-pub type DescribeRootFoldersResponse = { folders: Option[List[FolderMetadata]], marker: Option[String] }
+type DescribeRootFoldersResponse = { folders: Option[List[FolderMetadata]], marker: Option[String] }
 
-pub type DescribeUsersRequest = { authentication_token: Option[String], organization_id: Option[String], user_ids: Option[String], query: Option[String], include: Option[String], order: Option[String], sort: Option[String], marker: Option[String], limit: Option[i32], fields: Option[String] }
+type DescribeUsersRequest = { authentication_token: Option[String], organization_id: Option[String], user_ids: Option[String], query: Option[String], include: Option[String], order: Option[String], sort: Option[String], marker: Option[String], limit: Option[i32], fields: Option[String] }
 
-pub type DescribeUsersResponse = { users: Option[List[User]], total_number_of_users: Option[i64], marker: Option[String] }
+type DescribeUsersResponse = { users: Option[List[User]], total_number_of_users: Option[i64], marker: Option[String] }
 
-pub type GetCurrentUserRequest = { authentication_token: String }
+type GetCurrentUserRequest = { authentication_token: String }
 
-pub type GetCurrentUserResponse = { user: Option[User] }
+type GetCurrentUserResponse = { user: Option[User] }
 
-pub type GetDocumentRequest = { authentication_token: Option[String], document_id: String, include_custom_metadata: Option[bool] }
+type GetDocumentRequest = { authentication_token: Option[String], document_id: String, include_custom_metadata: Option[bool] }
 
-pub type GetDocumentResponse = { metadata: Option[DocumentMetadata], custom_metadata: Option[Map[String, String]] }
+type GetDocumentResponse = { metadata: Option[DocumentMetadata], custom_metadata: Option[Map[String, String]] }
 
-pub type GetDocumentPathRequest = { authentication_token: Option[String], document_id: String, limit: Option[i32], fields: Option[String], marker: Option[String] }
+type GetDocumentPathRequest = { authentication_token: Option[String], document_id: String, limit: Option[i32], fields: Option[String], marker: Option[String] }
 
 /// Describes the resource path.
-pub type ResourcePathComponent = { id: Option[String], name: Option[String] }
+type ResourcePathComponent = { id: Option[String], name: Option[String] }
 
 /// Describes the path information of a resource.
-pub type ResourcePath = { components: Option[List[ResourcePathComponent]] }
+type ResourcePath = { components: Option[List[ResourcePathComponent]] }
 
-pub type GetDocumentPathResponse = { path: Option[ResourcePath] }
+type GetDocumentPathResponse = { path: Option[ResourcePath] }
 
-pub type GetDocumentVersionRequest = { authentication_token: Option[String], document_id: String, version_id: String, fields: Option[String], include_custom_metadata: Option[bool] }
+type GetDocumentVersionRequest = { authentication_token: Option[String], document_id: String, version_id: String, fields: Option[String], include_custom_metadata: Option[bool] }
 
-pub type GetDocumentVersionResponse = { metadata: Option[DocumentVersionMetadata], custom_metadata: Option[Map[String, String]] }
+type GetDocumentVersionResponse = { metadata: Option[DocumentVersionMetadata], custom_metadata: Option[Map[String, String]] }
 
-pub type GetFolderRequest = { authentication_token: Option[String], folder_id: String, include_custom_metadata: Option[bool] }
+type GetFolderRequest = { authentication_token: Option[String], folder_id: String, include_custom_metadata: Option[bool] }
 
-pub type GetFolderResponse = { metadata: Option[FolderMetadata], custom_metadata: Option[Map[String, String]] }
+type GetFolderResponse = { metadata: Option[FolderMetadata], custom_metadata: Option[Map[String, String]] }
 
-pub type GetFolderPathRequest = { authentication_token: Option[String], folder_id: String, limit: Option[i32], fields: Option[String], marker: Option[String] }
+type GetFolderPathRequest = { authentication_token: Option[String], folder_id: String, limit: Option[i32], fields: Option[String], marker: Option[String] }
 
-pub type GetFolderPathResponse = { path: Option[ResourcePath] }
+type GetFolderPathResponse = { path: Option[ResourcePath] }
 
-pub type GetResourcesRequest = { authentication_token: Option[String], user_id: Option[String], collection_type: Option[String], limit: Option[i32], marker: Option[String] }
+type GetResourcesRequest = { authentication_token: Option[String], user_id: Option[String], collection_type: Option[String], limit: Option[i32], marker: Option[String] }
 
-pub type GetResourcesResponse = { folders: Option[List[FolderMetadata]], documents: Option[List[DocumentMetadata]], marker: Option[String] }
+type GetResourcesResponse = { folders: Option[List[FolderMetadata]], documents: Option[List[DocumentMetadata]], marker: Option[String] }
 
-pub type InitiateDocumentVersionUploadRequest = { authentication_token: Option[String], id: Option[String], name: Option[String], content_created_timestamp: Option[time.Timestamp], content_modified_timestamp: Option[time.Timestamp], content_type: Option[String], document_size_in_bytes: Option[i64], parent_folder_id: Option[String] }
+type InitiateDocumentVersionUploadRequest = { authentication_token: Option[String], id: Option[String], name: Option[String], content_created_timestamp: Option[time.Timestamp], content_modified_timestamp: Option[time.Timestamp], content_type: Option[String], document_size_in_bytes: Option[i64], parent_folder_id: Option[String] }
 
 /// Describes the upload.
-pub type UploadMetadata = { upload_url: Option[String], signed_headers: Option[Map[String, String]] }
+type UploadMetadata = { upload_url: Option[String], signed_headers: Option[Map[String, String]] }
 
-pub type InitiateDocumentVersionUploadResponse = { metadata: Option[DocumentMetadata], upload_metadata: Option[UploadMetadata] }
+type InitiateDocumentVersionUploadResponse = { metadata: Option[DocumentMetadata], upload_metadata: Option[UploadMetadata] }
 
-pub type RemoveAllResourcePermissionsRequest = { authentication_token: Option[String], resource_id: String }
+type RemoveAllResourcePermissionsRequest = { authentication_token: Option[String], resource_id: String }
 
-pub type RemoveResourcePermissionRequest = { authentication_token: Option[String], resource_id: String, principal_id: String, principal_type: Option[String] }
+type RemoveResourcePermissionRequest = { authentication_token: Option[String], resource_id: String, principal_id: String, principal_type: Option[String] }
 
-pub type RestoreDocumentVersionsRequest = { authentication_token: Option[String], document_id: String }
+type RestoreDocumentVersionsRequest = { authentication_token: Option[String], document_id: String }
 
 /// Filter based on UserIds or GroupIds.
-pub type SearchPrincipalType = { id: String, roles: Option[List[String]] }
+type SearchPrincipalType = { id: String, roles: Option[List[String]] }
 
 /// Filter based on size (in bytes).
-pub type LongRangeType = { start_value: Option[i64], end_value: Option[i64] }
+type LongRangeType = { start_value: Option[i64], end_value: Option[i64] }
 
 /// Filters results based on timestamp range (in epochs).
-pub type DateRangeType = { start_value: Option[time.Timestamp], end_value: Option[time.Timestamp] }
+type DateRangeType = { start_value: Option[time.Timestamp], end_value: Option[time.Timestamp] }
 
 /// Filters results based on entity metadata.
-pub type Filters = { text_locales: Option[List[String]], content_categories: Option[List[String]], resource_types: Option[List[String]], labels: Option[List[String]], principals: Option[List[SearchPrincipalType]], ancestor_ids: Option[List[String]], search_collection_types: Option[List[String]], size_range: Option[LongRangeType], created_range: Option[DateRangeType], modified_range: Option[DateRangeType] }
+type Filters = { text_locales: Option[List[String]], content_categories: Option[List[String]], resource_types: Option[List[String]], labels: Option[List[String]], principals: Option[List[SearchPrincipalType]], ancestor_ids: Option[List[String]], search_collection_types: Option[List[String]], size_range: Option[LongRangeType], created_range: Option[DateRangeType], modified_range: Option[DateRangeType] }
 
 /// The result of the sort operation.
-pub type SearchSortResult = { field: Option[String], order: Option[String] }
+type SearchSortResult = { field: Option[String], order: Option[String] }
 
-pub type SearchResourcesRequest = { authentication_token: Option[String], query_text: Option[String], query_scopes: Option[List[String]], organization_id: Option[String], additional_response_fields: Option[List[String]], filters: Option[Filters], order_by: Option[List[SearchSortResult]], limit: Option[i32], marker: Option[String] }
+type SearchResourcesRequest = { authentication_token: Option[String], query_text: Option[String], query_scopes: Option[List[String]], organization_id: Option[String], additional_response_fields: Option[List[String]], filters: Option[Filters], order_by: Option[List[SearchSortResult]], limit: Option[i32], marker: Option[String] }
 
 /// List of Documents, Folders, Comments, and Document Versions matching the query.
-pub type ResponseItem = { resource_type: Option[String], web_url: Option[String], document_metadata: Option[DocumentMetadata], folder_metadata: Option[FolderMetadata], comment_metadata: Option[CommentMetadata], document_version_metadata: Option[DocumentVersionMetadata] }
+type ResponseItem = { resource_type: Option[String], web_url: Option[String], document_metadata: Option[DocumentMetadata], folder_metadata: Option[FolderMetadata], comment_metadata: Option[CommentMetadata], document_version_metadata: Option[DocumentVersionMetadata] }
 
-pub type SearchResourcesResponse = { items: Option[List[ResponseItem]], marker: Option[String] }
+type SearchResourcesResponse = { items: Option[List[ResponseItem]], marker: Option[String] }
 
-pub type UpdateDocumentRequest = { authentication_token: Option[String], document_id: String, name: Option[String], parent_folder_id: Option[String], resource_state: Option[String] }
+type UpdateDocumentRequest = { authentication_token: Option[String], document_id: String, name: Option[String], parent_folder_id: Option[String], resource_state: Option[String] }
 
-pub type UpdateDocumentVersionRequest = { authentication_token: Option[String], document_id: String, version_id: String, version_status: Option[String] }
+type UpdateDocumentVersionRequest = { authentication_token: Option[String], document_id: String, version_id: String, version_status: Option[String] }
 
-pub type UpdateFolderRequest = { authentication_token: Option[String], folder_id: String, name: Option[String], parent_folder_id: Option[String], resource_state: Option[String] }
+type UpdateFolderRequest = { authentication_token: Option[String], folder_id: String, name: Option[String], parent_folder_id: Option[String], resource_state: Option[String] }
 
-pub type UpdateUserRequest = { authentication_token: Option[String], user_id: String, given_name: Option[String], surname: Option[String], type_: Option[String], storage_rule: Option[StorageRuleType], time_zone_id: Option[String], locale: Option[String], grant_poweruser_privileges: Option[String] }
+type UpdateUserRequest = { authentication_token: Option[String], user_id: String, given_name: Option[String], surname: Option[String], type_: Option[String], storage_rule: Option[StorageRuleType], time_zone_id: Option[String], locale: Option[String], grant_poweruser_privileges: Option[String] }
 
-pub type UpdateUserResponse = { user: Option[User] }
+type UpdateUserResponse = { user: Option[User] }
 
 /// A AbortDocumentVersionUploadRequest with its required members, the others unset.
-pub fn new_abort_document_version_upload_request(document_id: String, version_id: String) -> AbortDocumentVersionUploadRequest { AbortDocumentVersionUploadRequest(None, document_id, version_id) }
+fn new_abort_document_version_upload_request(document_id: String, version_id: String) -> AbortDocumentVersionUploadRequest { AbortDocumentVersionUploadRequest(None, document_id, version_id) }
 
-fn zero_AbortDocumentVersionUploadRequest() -> AbortDocumentVersionUploadRequest { AbortDocumentVersionUploadRequest(None, String.from(""), String.from("")) }
+private fn zero_AbortDocumentVersionUploadRequest() -> AbortDocumentVersionUploadRequest { AbortDocumentVersionUploadRequest(None, String.from(""), String.from("")) }
 
 /// A ActivateUserRequest with its required members, the others unset.
-pub fn new_activate_user_request(user_id: String) -> ActivateUserRequest { ActivateUserRequest(user_id, None) }
+fn new_activate_user_request(user_id: String) -> ActivateUserRequest { ActivateUserRequest(user_id, None) }
 
-fn zero_ActivateUserRequest() -> ActivateUserRequest { ActivateUserRequest(String.from(""), None) }
+private fn zero_ActivateUserRequest() -> ActivateUserRequest { ActivateUserRequest(String.from(""), None) }
 
 /// A StorageRuleType with its required members, the others unset.
-pub fn new_storage_rule_type() -> StorageRuleType { StorageRuleType(None, None) }
+fn new_storage_rule_type() -> StorageRuleType { StorageRuleType(None, None) }
 
-fn zero_StorageRuleType() -> StorageRuleType { StorageRuleType(None, None) }
+private fn zero_StorageRuleType() -> StorageRuleType { StorageRuleType(None, None) }
 
 /// A UserStorageMetadata with its required members, the others unset.
-pub fn new_user_storage_metadata() -> UserStorageMetadata { UserStorageMetadata(None, None) }
+fn new_user_storage_metadata() -> UserStorageMetadata { UserStorageMetadata(None, None) }
 
-fn zero_UserStorageMetadata() -> UserStorageMetadata { UserStorageMetadata(None, None) }
+private fn zero_UserStorageMetadata() -> UserStorageMetadata { UserStorageMetadata(None, None) }
 
 /// A User with its required members, the others unset.
-pub fn new_user() -> User { User(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_user() -> User { User(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_User() -> User { User(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_User() -> User { User(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A ActivateUserResponse with its required members, the others unset.
-pub fn new_activate_user_response() -> ActivateUserResponse { ActivateUserResponse(None) }
+fn new_activate_user_response() -> ActivateUserResponse { ActivateUserResponse(None) }
 
-fn zero_ActivateUserResponse() -> ActivateUserResponse { ActivateUserResponse(None) }
+private fn zero_ActivateUserResponse() -> ActivateUserResponse { ActivateUserResponse(None) }
 
 /// A SharePrincipal with its required members, the others unset.
-pub fn new_share_principal(id: String, type_: String, role: String) -> SharePrincipal { SharePrincipal(id, type_, role) }
+fn new_share_principal(id: String, type_: String, role: String) -> SharePrincipal { SharePrincipal(id, type_, role) }
 
-fn zero_SharePrincipal() -> SharePrincipal { SharePrincipal(String.from(""), String.from(""), String.from("")) }
+private fn zero_SharePrincipal() -> SharePrincipal { SharePrincipal(String.from(""), String.from(""), String.from("")) }
 
 /// A NotificationOptions with its required members, the others unset.
-pub fn new_notification_options() -> NotificationOptions { NotificationOptions(false, None) }
+fn new_notification_options() -> NotificationOptions { NotificationOptions(false, None) }
 
-fn zero_NotificationOptions() -> NotificationOptions { NotificationOptions(false, None) }
+private fn zero_NotificationOptions() -> NotificationOptions { NotificationOptions(false, None) }
 
 /// A AddResourcePermissionsRequest with its required members, the others unset.
-pub fn new_add_resource_permissions_request(resource_id: String) -> AddResourcePermissionsRequest { AddResourcePermissionsRequest(None, resource_id, List.new(), None) }
+fn new_add_resource_permissions_request(resource_id: String) -> AddResourcePermissionsRequest { AddResourcePermissionsRequest(None, resource_id, List.new(), None) }
 
-fn zero_AddResourcePermissionsRequest() -> AddResourcePermissionsRequest { AddResourcePermissionsRequest(None, String.from(""), List.new(), None) }
+private fn zero_AddResourcePermissionsRequest() -> AddResourcePermissionsRequest { AddResourcePermissionsRequest(None, String.from(""), List.new(), None) }
 
 /// A ShareResult with its required members, the others unset.
-pub fn new_share_result() -> ShareResult { ShareResult(None, None, None, None, None, None) }
+fn new_share_result() -> ShareResult { ShareResult(None, None, None, None, None, None) }
 
-fn zero_ShareResult() -> ShareResult { ShareResult(None, None, None, None, None, None) }
+private fn zero_ShareResult() -> ShareResult { ShareResult(None, None, None, None, None, None) }
 
 /// A AddResourcePermissionsResponse with its required members, the others unset.
-pub fn new_add_resource_permissions_response() -> AddResourcePermissionsResponse { AddResourcePermissionsResponse(None) }
+fn new_add_resource_permissions_response() -> AddResourcePermissionsResponse { AddResourcePermissionsResponse(None) }
 
-fn zero_AddResourcePermissionsResponse() -> AddResourcePermissionsResponse { AddResourcePermissionsResponse(None) }
+private fn zero_AddResourcePermissionsResponse() -> AddResourcePermissionsResponse { AddResourcePermissionsResponse(None) }
 
 /// A CreateCommentRequest with its required members, the others unset.
-pub fn new_create_comment_request(document_id: String, version_id: String, text: String) -> CreateCommentRequest { CreateCommentRequest(None, document_id, version_id, None, None, text, None, None) }
+fn new_create_comment_request(document_id: String, version_id: String, text: String) -> CreateCommentRequest { CreateCommentRequest(None, document_id, version_id, None, None, text, None, None) }
 
-fn zero_CreateCommentRequest() -> CreateCommentRequest { CreateCommentRequest(None, String.from(""), String.from(""), None, None, String.from(""), None, None) }
+private fn zero_CreateCommentRequest() -> CreateCommentRequest { CreateCommentRequest(None, String.from(""), String.from(""), None, None, String.from(""), None, None) }
 
 /// A Comment with its required members, the others unset.
-pub fn new_comment(comment_id: String) -> Comment { Comment(comment_id, None, None, None, None, None, None, None, None) }
+fn new_comment(comment_id: String) -> Comment { Comment(comment_id, None, None, None, None, None, None, None, None) }
 
-fn zero_Comment() -> Comment { Comment(String.from(""), None, None, None, None, None, None, None, None) }
+private fn zero_Comment() -> Comment { Comment(String.from(""), None, None, None, None, None, None, None, None) }
 
 /// A CreateCommentResponse with its required members, the others unset.
-pub fn new_create_comment_response() -> CreateCommentResponse { CreateCommentResponse(None) }
+fn new_create_comment_response() -> CreateCommentResponse { CreateCommentResponse(None) }
 
-fn zero_CreateCommentResponse() -> CreateCommentResponse { CreateCommentResponse(None) }
+private fn zero_CreateCommentResponse() -> CreateCommentResponse { CreateCommentResponse(None) }
 
 /// A CreateCustomMetadataRequest with its required members, the others unset.
-pub fn new_create_custom_metadata_request(resource_id: String) -> CreateCustomMetadataRequest { CreateCustomMetadataRequest(None, resource_id, None, Map.deterministic()) }
+fn new_create_custom_metadata_request(resource_id: String) -> CreateCustomMetadataRequest { CreateCustomMetadataRequest(None, resource_id, None, Map.deterministic()) }
 
-fn zero_CreateCustomMetadataRequest() -> CreateCustomMetadataRequest { CreateCustomMetadataRequest(None, String.from(""), None, Map.deterministic()) }
+private fn zero_CreateCustomMetadataRequest() -> CreateCustomMetadataRequest { CreateCustomMetadataRequest(None, String.from(""), None, Map.deterministic()) }
 
 /// A CreateCustomMetadataResponse with its required members, the others unset.
-pub fn new_create_custom_metadata_response() -> CreateCustomMetadataResponse { CreateCustomMetadataResponse(false) }
+fn new_create_custom_metadata_response() -> CreateCustomMetadataResponse { CreateCustomMetadataResponse(false) }
 
-fn zero_CreateCustomMetadataResponse() -> CreateCustomMetadataResponse { CreateCustomMetadataResponse(false) }
+private fn zero_CreateCustomMetadataResponse() -> CreateCustomMetadataResponse { CreateCustomMetadataResponse(false) }
 
 /// A CreateFolderRequest with its required members, the others unset.
-pub fn new_create_folder_request(parent_folder_id: String) -> CreateFolderRequest { CreateFolderRequest(None, None, parent_folder_id) }
+fn new_create_folder_request(parent_folder_id: String) -> CreateFolderRequest { CreateFolderRequest(None, None, parent_folder_id) }
 
-fn zero_CreateFolderRequest() -> CreateFolderRequest { CreateFolderRequest(None, None, String.from("")) }
+private fn zero_CreateFolderRequest() -> CreateFolderRequest { CreateFolderRequest(None, None, String.from("")) }
 
 /// A FolderMetadata with its required members, the others unset.
-pub fn new_folder_metadata() -> FolderMetadata { FolderMetadata(None, None, None, None, None, None, None, None, None, None, None) }
+fn new_folder_metadata() -> FolderMetadata { FolderMetadata(None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_FolderMetadata() -> FolderMetadata { FolderMetadata(None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_FolderMetadata() -> FolderMetadata { FolderMetadata(None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A CreateFolderResponse with its required members, the others unset.
-pub fn new_create_folder_response() -> CreateFolderResponse { CreateFolderResponse(None) }
+fn new_create_folder_response() -> CreateFolderResponse { CreateFolderResponse(None) }
 
-fn zero_CreateFolderResponse() -> CreateFolderResponse { CreateFolderResponse(None) }
+private fn zero_CreateFolderResponse() -> CreateFolderResponse { CreateFolderResponse(None) }
 
 /// A CreateLabelsRequest with its required members, the others unset.
-pub fn new_create_labels_request(resource_id: String) -> CreateLabelsRequest { CreateLabelsRequest(resource_id, List.new(), None) }
+fn new_create_labels_request(resource_id: String) -> CreateLabelsRequest { CreateLabelsRequest(resource_id, List.new(), None) }
 
-fn zero_CreateLabelsRequest() -> CreateLabelsRequest { CreateLabelsRequest(String.from(""), List.new(), None) }
+private fn zero_CreateLabelsRequest() -> CreateLabelsRequest { CreateLabelsRequest(String.from(""), List.new(), None) }
 
 /// A CreateLabelsResponse with its required members, the others unset.
-pub fn new_create_labels_response() -> CreateLabelsResponse { CreateLabelsResponse(false) }
+fn new_create_labels_response() -> CreateLabelsResponse { CreateLabelsResponse(false) }
 
-fn zero_CreateLabelsResponse() -> CreateLabelsResponse { CreateLabelsResponse(false) }
+private fn zero_CreateLabelsResponse() -> CreateLabelsResponse { CreateLabelsResponse(false) }
 
 /// A CreateNotificationSubscriptionRequest with its required members, the others unset.
-pub fn new_create_notification_subscription_request(organization_id: String, endpoint: String, protocol: String, subscription_type: String) -> CreateNotificationSubscriptionRequest { CreateNotificationSubscriptionRequest(organization_id, endpoint, protocol, subscription_type) }
+fn new_create_notification_subscription_request(organization_id: String, endpoint: String, protocol: String, subscription_type: String) -> CreateNotificationSubscriptionRequest { CreateNotificationSubscriptionRequest(organization_id, endpoint, protocol, subscription_type) }
 
-fn zero_CreateNotificationSubscriptionRequest() -> CreateNotificationSubscriptionRequest { CreateNotificationSubscriptionRequest(String.from(""), String.from(""), String.from(""), String.from("")) }
+private fn zero_CreateNotificationSubscriptionRequest() -> CreateNotificationSubscriptionRequest { CreateNotificationSubscriptionRequest(String.from(""), String.from(""), String.from(""), String.from("")) }
 
 /// A Subscription with its required members, the others unset.
-pub fn new_subscription() -> Subscription { Subscription(None, None, None) }
+fn new_subscription() -> Subscription { Subscription(None, None, None) }
 
-fn zero_Subscription() -> Subscription { Subscription(None, None, None) }
+private fn zero_Subscription() -> Subscription { Subscription(None, None, None) }
 
 /// A CreateNotificationSubscriptionResponse with its required members, the others unset.
-pub fn new_create_notification_subscription_response() -> CreateNotificationSubscriptionResponse { CreateNotificationSubscriptionResponse(None) }
+fn new_create_notification_subscription_response() -> CreateNotificationSubscriptionResponse { CreateNotificationSubscriptionResponse(None) }
 
-fn zero_CreateNotificationSubscriptionResponse() -> CreateNotificationSubscriptionResponse { CreateNotificationSubscriptionResponse(None) }
+private fn zero_CreateNotificationSubscriptionResponse() -> CreateNotificationSubscriptionResponse { CreateNotificationSubscriptionResponse(None) }
 
 /// A CreateUserRequest with its required members, the others unset.
-pub fn new_create_user_request(username: String, given_name: String, surname: String, password: String) -> CreateUserRequest { CreateUserRequest(None, username, None, given_name, surname, password, None, None, None) }
+fn new_create_user_request(username: String, given_name: String, surname: String, password: String) -> CreateUserRequest { CreateUserRequest(None, username, None, given_name, surname, password, None, None, None) }
 
-fn zero_CreateUserRequest() -> CreateUserRequest { CreateUserRequest(None, String.from(""), None, String.from(""), String.from(""), String.from(""), None, None, None) }
+private fn zero_CreateUserRequest() -> CreateUserRequest { CreateUserRequest(None, String.from(""), None, String.from(""), String.from(""), String.from(""), None, None, None) }
 
 /// A CreateUserResponse with its required members, the others unset.
-pub fn new_create_user_response() -> CreateUserResponse { CreateUserResponse(None) }
+fn new_create_user_response() -> CreateUserResponse { CreateUserResponse(None) }
 
-fn zero_CreateUserResponse() -> CreateUserResponse { CreateUserResponse(None) }
+private fn zero_CreateUserResponse() -> CreateUserResponse { CreateUserResponse(None) }
 
 /// A DeactivateUserRequest with its required members, the others unset.
-pub fn new_deactivate_user_request(user_id: String) -> DeactivateUserRequest { DeactivateUserRequest(user_id, None) }
+fn new_deactivate_user_request(user_id: String) -> DeactivateUserRequest { DeactivateUserRequest(user_id, None) }
 
-fn zero_DeactivateUserRequest() -> DeactivateUserRequest { DeactivateUserRequest(String.from(""), None) }
+private fn zero_DeactivateUserRequest() -> DeactivateUserRequest { DeactivateUserRequest(String.from(""), None) }
 
 /// A DeleteCommentRequest with its required members, the others unset.
-pub fn new_delete_comment_request(document_id: String, version_id: String, comment_id: String) -> DeleteCommentRequest { DeleteCommentRequest(None, document_id, version_id, comment_id) }
+fn new_delete_comment_request(document_id: String, version_id: String, comment_id: String) -> DeleteCommentRequest { DeleteCommentRequest(None, document_id, version_id, comment_id) }
 
-fn zero_DeleteCommentRequest() -> DeleteCommentRequest { DeleteCommentRequest(None, String.from(""), String.from(""), String.from("")) }
+private fn zero_DeleteCommentRequest() -> DeleteCommentRequest { DeleteCommentRequest(None, String.from(""), String.from(""), String.from("")) }
 
 /// A DeleteCustomMetadataRequest with its required members, the others unset.
-pub fn new_delete_custom_metadata_request(resource_id: String) -> DeleteCustomMetadataRequest { DeleteCustomMetadataRequest(None, resource_id, None, None, None) }
+fn new_delete_custom_metadata_request(resource_id: String) -> DeleteCustomMetadataRequest { DeleteCustomMetadataRequest(None, resource_id, None, None, None) }
 
-fn zero_DeleteCustomMetadataRequest() -> DeleteCustomMetadataRequest { DeleteCustomMetadataRequest(None, String.from(""), None, None, None) }
+private fn zero_DeleteCustomMetadataRequest() -> DeleteCustomMetadataRequest { DeleteCustomMetadataRequest(None, String.from(""), None, None, None) }
 
 /// A DeleteCustomMetadataResponse with its required members, the others unset.
-pub fn new_delete_custom_metadata_response() -> DeleteCustomMetadataResponse { DeleteCustomMetadataResponse(false) }
+fn new_delete_custom_metadata_response() -> DeleteCustomMetadataResponse { DeleteCustomMetadataResponse(false) }
 
-fn zero_DeleteCustomMetadataResponse() -> DeleteCustomMetadataResponse { DeleteCustomMetadataResponse(false) }
+private fn zero_DeleteCustomMetadataResponse() -> DeleteCustomMetadataResponse { DeleteCustomMetadataResponse(false) }
 
 /// A DeleteDocumentRequest with its required members, the others unset.
-pub fn new_delete_document_request(document_id: String) -> DeleteDocumentRequest { DeleteDocumentRequest(None, document_id) }
+fn new_delete_document_request(document_id: String) -> DeleteDocumentRequest { DeleteDocumentRequest(None, document_id) }
 
-fn zero_DeleteDocumentRequest() -> DeleteDocumentRequest { DeleteDocumentRequest(None, String.from("")) }
+private fn zero_DeleteDocumentRequest() -> DeleteDocumentRequest { DeleteDocumentRequest(None, String.from("")) }
 
 /// A DeleteDocumentVersionRequest with its required members, the others unset.
-pub fn new_delete_document_version_request(document_id: String, version_id: String, delete_prior_versions: bool) -> DeleteDocumentVersionRequest { DeleteDocumentVersionRequest(None, document_id, version_id, delete_prior_versions) }
+fn new_delete_document_version_request(document_id: String, version_id: String, delete_prior_versions: bool) -> DeleteDocumentVersionRequest { DeleteDocumentVersionRequest(None, document_id, version_id, delete_prior_versions) }
 
-fn zero_DeleteDocumentVersionRequest() -> DeleteDocumentVersionRequest { DeleteDocumentVersionRequest(None, String.from(""), String.from(""), false) }
+private fn zero_DeleteDocumentVersionRequest() -> DeleteDocumentVersionRequest { DeleteDocumentVersionRequest(None, String.from(""), String.from(""), false) }
 
 /// A DeleteFolderRequest with its required members, the others unset.
-pub fn new_delete_folder_request(folder_id: String) -> DeleteFolderRequest { DeleteFolderRequest(None, folder_id) }
+fn new_delete_folder_request(folder_id: String) -> DeleteFolderRequest { DeleteFolderRequest(None, folder_id) }
 
-fn zero_DeleteFolderRequest() -> DeleteFolderRequest { DeleteFolderRequest(None, String.from("")) }
+private fn zero_DeleteFolderRequest() -> DeleteFolderRequest { DeleteFolderRequest(None, String.from("")) }
 
 /// A DeleteFolderContentsRequest with its required members, the others unset.
-pub fn new_delete_folder_contents_request(folder_id: String) -> DeleteFolderContentsRequest { DeleteFolderContentsRequest(None, folder_id) }
+fn new_delete_folder_contents_request(folder_id: String) -> DeleteFolderContentsRequest { DeleteFolderContentsRequest(None, folder_id) }
 
-fn zero_DeleteFolderContentsRequest() -> DeleteFolderContentsRequest { DeleteFolderContentsRequest(None, String.from("")) }
+private fn zero_DeleteFolderContentsRequest() -> DeleteFolderContentsRequest { DeleteFolderContentsRequest(None, String.from("")) }
 
 /// A DeleteLabelsRequest with its required members, the others unset.
-pub fn new_delete_labels_request(resource_id: String) -> DeleteLabelsRequest { DeleteLabelsRequest(resource_id, None, None, None) }
+fn new_delete_labels_request(resource_id: String) -> DeleteLabelsRequest { DeleteLabelsRequest(resource_id, None, None, None) }
 
-fn zero_DeleteLabelsRequest() -> DeleteLabelsRequest { DeleteLabelsRequest(String.from(""), None, None, None) }
+private fn zero_DeleteLabelsRequest() -> DeleteLabelsRequest { DeleteLabelsRequest(String.from(""), None, None, None) }
 
 /// A DeleteLabelsResponse with its required members, the others unset.
-pub fn new_delete_labels_response() -> DeleteLabelsResponse { DeleteLabelsResponse(false) }
+fn new_delete_labels_response() -> DeleteLabelsResponse { DeleteLabelsResponse(false) }
 
-fn zero_DeleteLabelsResponse() -> DeleteLabelsResponse { DeleteLabelsResponse(false) }
+private fn zero_DeleteLabelsResponse() -> DeleteLabelsResponse { DeleteLabelsResponse(false) }
 
 /// A DeleteNotificationSubscriptionRequest with its required members, the others unset.
-pub fn new_delete_notification_subscription_request(subscription_id: String, organization_id: String) -> DeleteNotificationSubscriptionRequest { DeleteNotificationSubscriptionRequest(subscription_id, organization_id) }
+fn new_delete_notification_subscription_request(subscription_id: String, organization_id: String) -> DeleteNotificationSubscriptionRequest { DeleteNotificationSubscriptionRequest(subscription_id, organization_id) }
 
-fn zero_DeleteNotificationSubscriptionRequest() -> DeleteNotificationSubscriptionRequest { DeleteNotificationSubscriptionRequest(String.from(""), String.from("")) }
+private fn zero_DeleteNotificationSubscriptionRequest() -> DeleteNotificationSubscriptionRequest { DeleteNotificationSubscriptionRequest(String.from(""), String.from("")) }
 
 /// A DeleteUserRequest with its required members, the others unset.
-pub fn new_delete_user_request(user_id: String) -> DeleteUserRequest { DeleteUserRequest(None, user_id) }
+fn new_delete_user_request(user_id: String) -> DeleteUserRequest { DeleteUserRequest(None, user_id) }
 
-fn zero_DeleteUserRequest() -> DeleteUserRequest { DeleteUserRequest(None, String.from("")) }
+private fn zero_DeleteUserRequest() -> DeleteUserRequest { DeleteUserRequest(None, String.from("")) }
 
 /// A DescribeActivitiesRequest with its required members, the others unset.
-pub fn new_describe_activities_request() -> DescribeActivitiesRequest { DescribeActivitiesRequest(None, None, None, None, None, None, None, None, None, None) }
+fn new_describe_activities_request() -> DescribeActivitiesRequest { DescribeActivitiesRequest(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribeActivitiesRequest() -> DescribeActivitiesRequest { DescribeActivitiesRequest(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribeActivitiesRequest() -> DescribeActivitiesRequest { DescribeActivitiesRequest(None, None, None, None, None, None, None, None, None, None) }
 
 /// A UserMetadata with its required members, the others unset.
-pub fn new_user_metadata() -> UserMetadata { UserMetadata(None, None, None, None, None) }
+fn new_user_metadata() -> UserMetadata { UserMetadata(None, None, None, None, None) }
 
-fn zero_UserMetadata() -> UserMetadata { UserMetadata(None, None, None, None, None) }
+private fn zero_UserMetadata() -> UserMetadata { UserMetadata(None, None, None, None, None) }
 
 /// A GroupMetadata with its required members, the others unset.
-pub fn new_group_metadata() -> GroupMetadata { GroupMetadata(None, None) }
+fn new_group_metadata() -> GroupMetadata { GroupMetadata(None, None) }
 
-fn zero_GroupMetadata() -> GroupMetadata { GroupMetadata(None, None) }
+private fn zero_GroupMetadata() -> GroupMetadata { GroupMetadata(None, None) }
 
 /// A Participants with its required members, the others unset.
-pub fn new_participants() -> Participants { Participants(None, None) }
+fn new_participants() -> Participants { Participants(None, None) }
 
-fn zero_Participants() -> Participants { Participants(None, None) }
+private fn zero_Participants() -> Participants { Participants(None, None) }
 
 /// A ResourceMetadata with its required members, the others unset.
-pub fn new_resource_metadata() -> ResourceMetadata { ResourceMetadata(None, None, None, None, None, None, None) }
+fn new_resource_metadata() -> ResourceMetadata { ResourceMetadata(None, None, None, None, None, None, None) }
 
-fn zero_ResourceMetadata() -> ResourceMetadata { ResourceMetadata(None, None, None, None, None, None, None) }
+private fn zero_ResourceMetadata() -> ResourceMetadata { ResourceMetadata(None, None, None, None, None, None, None) }
 
 /// A CommentMetadata with its required members, the others unset.
-pub fn new_comment_metadata() -> CommentMetadata { CommentMetadata(None, None, None, None, None, None) }
+fn new_comment_metadata() -> CommentMetadata { CommentMetadata(None, None, None, None, None, None) }
 
-fn zero_CommentMetadata() -> CommentMetadata { CommentMetadata(None, None, None, None, None, None) }
+private fn zero_CommentMetadata() -> CommentMetadata { CommentMetadata(None, None, None, None, None, None) }
 
 /// A Activity with its required members, the others unset.
-pub fn new_activity() -> Activity { Activity(None, None, false, None, None, None, None, None, None) }
+fn new_activity() -> Activity { Activity(None, None, false, None, None, None, None, None, None) }
 
-fn zero_Activity() -> Activity { Activity(None, None, false, None, None, None, None, None, None) }
+private fn zero_Activity() -> Activity { Activity(None, None, false, None, None, None, None, None, None) }
 
 /// A DescribeActivitiesResponse with its required members, the others unset.
-pub fn new_describe_activities_response() -> DescribeActivitiesResponse { DescribeActivitiesResponse(None, None) }
+fn new_describe_activities_response() -> DescribeActivitiesResponse { DescribeActivitiesResponse(None, None) }
 
-fn zero_DescribeActivitiesResponse() -> DescribeActivitiesResponse { DescribeActivitiesResponse(None, None) }
+private fn zero_DescribeActivitiesResponse() -> DescribeActivitiesResponse { DescribeActivitiesResponse(None, None) }
 
 /// A DescribeCommentsRequest with its required members, the others unset.
-pub fn new_describe_comments_request(document_id: String, version_id: String) -> DescribeCommentsRequest { DescribeCommentsRequest(None, document_id, version_id, None, None) }
+fn new_describe_comments_request(document_id: String, version_id: String) -> DescribeCommentsRequest { DescribeCommentsRequest(None, document_id, version_id, None, None) }
 
-fn zero_DescribeCommentsRequest() -> DescribeCommentsRequest { DescribeCommentsRequest(None, String.from(""), String.from(""), None, None) }
+private fn zero_DescribeCommentsRequest() -> DescribeCommentsRequest { DescribeCommentsRequest(None, String.from(""), String.from(""), None, None) }
 
 /// A DescribeCommentsResponse with its required members, the others unset.
-pub fn new_describe_comments_response() -> DescribeCommentsResponse { DescribeCommentsResponse(None, None) }
+fn new_describe_comments_response() -> DescribeCommentsResponse { DescribeCommentsResponse(None, None) }
 
-fn zero_DescribeCommentsResponse() -> DescribeCommentsResponse { DescribeCommentsResponse(None, None) }
+private fn zero_DescribeCommentsResponse() -> DescribeCommentsResponse { DescribeCommentsResponse(None, None) }
 
 /// A DescribeDocumentVersionsRequest with its required members, the others unset.
-pub fn new_describe_document_versions_request(document_id: String) -> DescribeDocumentVersionsRequest { DescribeDocumentVersionsRequest(None, document_id, None, None, None, None) }
+fn new_describe_document_versions_request(document_id: String) -> DescribeDocumentVersionsRequest { DescribeDocumentVersionsRequest(None, document_id, None, None, None, None) }
 
-fn zero_DescribeDocumentVersionsRequest() -> DescribeDocumentVersionsRequest { DescribeDocumentVersionsRequest(None, String.from(""), None, None, None, None) }
+private fn zero_DescribeDocumentVersionsRequest() -> DescribeDocumentVersionsRequest { DescribeDocumentVersionsRequest(None, String.from(""), None, None, None, None) }
 
 /// A DocumentVersionMetadata with its required members, the others unset.
-pub fn new_document_version_metadata() -> DocumentVersionMetadata { DocumentVersionMetadata(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+fn new_document_version_metadata() -> DocumentVersionMetadata { DocumentVersionMetadata(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DocumentVersionMetadata() -> DocumentVersionMetadata { DocumentVersionMetadata(None, None, None, None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DocumentVersionMetadata() -> DocumentVersionMetadata { DocumentVersionMetadata(None, None, None, None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeDocumentVersionsResponse with its required members, the others unset.
-pub fn new_describe_document_versions_response() -> DescribeDocumentVersionsResponse { DescribeDocumentVersionsResponse(None, None) }
+fn new_describe_document_versions_response() -> DescribeDocumentVersionsResponse { DescribeDocumentVersionsResponse(None, None) }
 
-fn zero_DescribeDocumentVersionsResponse() -> DescribeDocumentVersionsResponse { DescribeDocumentVersionsResponse(None, None) }
+private fn zero_DescribeDocumentVersionsResponse() -> DescribeDocumentVersionsResponse { DescribeDocumentVersionsResponse(None, None) }
 
 /// A DescribeFolderContentsRequest with its required members, the others unset.
-pub fn new_describe_folder_contents_request(folder_id: String) -> DescribeFolderContentsRequest { DescribeFolderContentsRequest(None, folder_id, None, None, None, None, None, None) }
+fn new_describe_folder_contents_request(folder_id: String) -> DescribeFolderContentsRequest { DescribeFolderContentsRequest(None, folder_id, None, None, None, None, None, None) }
 
-fn zero_DescribeFolderContentsRequest() -> DescribeFolderContentsRequest { DescribeFolderContentsRequest(None, String.from(""), None, None, None, None, None, None) }
+private fn zero_DescribeFolderContentsRequest() -> DescribeFolderContentsRequest { DescribeFolderContentsRequest(None, String.from(""), None, None, None, None, None, None) }
 
 /// A DocumentMetadata with its required members, the others unset.
-pub fn new_document_metadata() -> DocumentMetadata { DocumentMetadata(None, None, None, None, None, None, None, None) }
+fn new_document_metadata() -> DocumentMetadata { DocumentMetadata(None, None, None, None, None, None, None, None) }
 
-fn zero_DocumentMetadata() -> DocumentMetadata { DocumentMetadata(None, None, None, None, None, None, None, None) }
+private fn zero_DocumentMetadata() -> DocumentMetadata { DocumentMetadata(None, None, None, None, None, None, None, None) }
 
 /// A DescribeFolderContentsResponse with its required members, the others unset.
-pub fn new_describe_folder_contents_response() -> DescribeFolderContentsResponse { DescribeFolderContentsResponse(None, None, None) }
+fn new_describe_folder_contents_response() -> DescribeFolderContentsResponse { DescribeFolderContentsResponse(None, None, None) }
 
-fn zero_DescribeFolderContentsResponse() -> DescribeFolderContentsResponse { DescribeFolderContentsResponse(None, None, None) }
+private fn zero_DescribeFolderContentsResponse() -> DescribeFolderContentsResponse { DescribeFolderContentsResponse(None, None, None) }
 
 /// A DescribeGroupsRequest with its required members, the others unset.
-pub fn new_describe_groups_request(search_query: String) -> DescribeGroupsRequest { DescribeGroupsRequest(None, search_query, None, None, None) }
+fn new_describe_groups_request(search_query: String) -> DescribeGroupsRequest { DescribeGroupsRequest(None, search_query, None, None, None) }
 
-fn zero_DescribeGroupsRequest() -> DescribeGroupsRequest { DescribeGroupsRequest(None, String.from(""), None, None, None) }
+private fn zero_DescribeGroupsRequest() -> DescribeGroupsRequest { DescribeGroupsRequest(None, String.from(""), None, None, None) }
 
 /// A DescribeGroupsResponse with its required members, the others unset.
-pub fn new_describe_groups_response() -> DescribeGroupsResponse { DescribeGroupsResponse(None, None) }
+fn new_describe_groups_response() -> DescribeGroupsResponse { DescribeGroupsResponse(None, None) }
 
-fn zero_DescribeGroupsResponse() -> DescribeGroupsResponse { DescribeGroupsResponse(None, None) }
+private fn zero_DescribeGroupsResponse() -> DescribeGroupsResponse { DescribeGroupsResponse(None, None) }
 
 /// A DescribeNotificationSubscriptionsRequest with its required members, the others unset.
-pub fn new_describe_notification_subscriptions_request(organization_id: String) -> DescribeNotificationSubscriptionsRequest { DescribeNotificationSubscriptionsRequest(organization_id, None, None) }
+fn new_describe_notification_subscriptions_request(organization_id: String) -> DescribeNotificationSubscriptionsRequest { DescribeNotificationSubscriptionsRequest(organization_id, None, None) }
 
-fn zero_DescribeNotificationSubscriptionsRequest() -> DescribeNotificationSubscriptionsRequest { DescribeNotificationSubscriptionsRequest(String.from(""), None, None) }
+private fn zero_DescribeNotificationSubscriptionsRequest() -> DescribeNotificationSubscriptionsRequest { DescribeNotificationSubscriptionsRequest(String.from(""), None, None) }
 
 /// A DescribeNotificationSubscriptionsResponse with its required members, the others unset.
-pub fn new_describe_notification_subscriptions_response() -> DescribeNotificationSubscriptionsResponse { DescribeNotificationSubscriptionsResponse(None, None) }
+fn new_describe_notification_subscriptions_response() -> DescribeNotificationSubscriptionsResponse { DescribeNotificationSubscriptionsResponse(None, None) }
 
-fn zero_DescribeNotificationSubscriptionsResponse() -> DescribeNotificationSubscriptionsResponse { DescribeNotificationSubscriptionsResponse(None, None) }
+private fn zero_DescribeNotificationSubscriptionsResponse() -> DescribeNotificationSubscriptionsResponse { DescribeNotificationSubscriptionsResponse(None, None) }
 
 /// A DescribeResourcePermissionsRequest with its required members, the others unset.
-pub fn new_describe_resource_permissions_request(resource_id: String) -> DescribeResourcePermissionsRequest { DescribeResourcePermissionsRequest(None, resource_id, None, None, None) }
+fn new_describe_resource_permissions_request(resource_id: String) -> DescribeResourcePermissionsRequest { DescribeResourcePermissionsRequest(None, resource_id, None, None, None) }
 
-fn zero_DescribeResourcePermissionsRequest() -> DescribeResourcePermissionsRequest { DescribeResourcePermissionsRequest(None, String.from(""), None, None, None) }
+private fn zero_DescribeResourcePermissionsRequest() -> DescribeResourcePermissionsRequest { DescribeResourcePermissionsRequest(None, String.from(""), None, None, None) }
 
 /// A PermissionInfo with its required members, the others unset.
-pub fn new_permission_info() -> PermissionInfo { PermissionInfo(None, None) }
+fn new_permission_info() -> PermissionInfo { PermissionInfo(None, None) }
 
-fn zero_PermissionInfo() -> PermissionInfo { PermissionInfo(None, None) }
+private fn zero_PermissionInfo() -> PermissionInfo { PermissionInfo(None, None) }
 
 /// A Principal with its required members, the others unset.
-pub fn new_principal() -> Principal { Principal(None, None, None) }
+fn new_principal() -> Principal { Principal(None, None, None) }
 
-fn zero_Principal() -> Principal { Principal(None, None, None) }
+private fn zero_Principal() -> Principal { Principal(None, None, None) }
 
 /// A DescribeResourcePermissionsResponse with its required members, the others unset.
-pub fn new_describe_resource_permissions_response() -> DescribeResourcePermissionsResponse { DescribeResourcePermissionsResponse(None, None) }
+fn new_describe_resource_permissions_response() -> DescribeResourcePermissionsResponse { DescribeResourcePermissionsResponse(None, None) }
 
-fn zero_DescribeResourcePermissionsResponse() -> DescribeResourcePermissionsResponse { DescribeResourcePermissionsResponse(None, None) }
+private fn zero_DescribeResourcePermissionsResponse() -> DescribeResourcePermissionsResponse { DescribeResourcePermissionsResponse(None, None) }
 
 /// A DescribeRootFoldersRequest with its required members, the others unset.
-pub fn new_describe_root_folders_request(authentication_token: String) -> DescribeRootFoldersRequest { DescribeRootFoldersRequest(authentication_token, None, None) }
+fn new_describe_root_folders_request(authentication_token: String) -> DescribeRootFoldersRequest { DescribeRootFoldersRequest(authentication_token, None, None) }
 
-fn zero_DescribeRootFoldersRequest() -> DescribeRootFoldersRequest { DescribeRootFoldersRequest(String.from(""), None, None) }
+private fn zero_DescribeRootFoldersRequest() -> DescribeRootFoldersRequest { DescribeRootFoldersRequest(String.from(""), None, None) }
 
 /// A DescribeRootFoldersResponse with its required members, the others unset.
-pub fn new_describe_root_folders_response() -> DescribeRootFoldersResponse { DescribeRootFoldersResponse(None, None) }
+fn new_describe_root_folders_response() -> DescribeRootFoldersResponse { DescribeRootFoldersResponse(None, None) }
 
-fn zero_DescribeRootFoldersResponse() -> DescribeRootFoldersResponse { DescribeRootFoldersResponse(None, None) }
+private fn zero_DescribeRootFoldersResponse() -> DescribeRootFoldersResponse { DescribeRootFoldersResponse(None, None) }
 
 /// A DescribeUsersRequest with its required members, the others unset.
-pub fn new_describe_users_request() -> DescribeUsersRequest { DescribeUsersRequest(None, None, None, None, None, None, None, None, None, None) }
+fn new_describe_users_request() -> DescribeUsersRequest { DescribeUsersRequest(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_DescribeUsersRequest() -> DescribeUsersRequest { DescribeUsersRequest(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_DescribeUsersRequest() -> DescribeUsersRequest { DescribeUsersRequest(None, None, None, None, None, None, None, None, None, None) }
 
 /// A DescribeUsersResponse with its required members, the others unset.
-pub fn new_describe_users_response() -> DescribeUsersResponse { DescribeUsersResponse(None, None, None) }
+fn new_describe_users_response() -> DescribeUsersResponse { DescribeUsersResponse(None, None, None) }
 
-fn zero_DescribeUsersResponse() -> DescribeUsersResponse { DescribeUsersResponse(None, None, None) }
+private fn zero_DescribeUsersResponse() -> DescribeUsersResponse { DescribeUsersResponse(None, None, None) }
 
 /// A GetCurrentUserRequest with its required members, the others unset.
-pub fn new_get_current_user_request(authentication_token: String) -> GetCurrentUserRequest { GetCurrentUserRequest(authentication_token) }
+fn new_get_current_user_request(authentication_token: String) -> GetCurrentUserRequest { GetCurrentUserRequest(authentication_token) }
 
-fn zero_GetCurrentUserRequest() -> GetCurrentUserRequest { GetCurrentUserRequest(String.from("")) }
+private fn zero_GetCurrentUserRequest() -> GetCurrentUserRequest { GetCurrentUserRequest(String.from("")) }
 
 /// A GetCurrentUserResponse with its required members, the others unset.
-pub fn new_get_current_user_response() -> GetCurrentUserResponse { GetCurrentUserResponse(None) }
+fn new_get_current_user_response() -> GetCurrentUserResponse { GetCurrentUserResponse(None) }
 
-fn zero_GetCurrentUserResponse() -> GetCurrentUserResponse { GetCurrentUserResponse(None) }
+private fn zero_GetCurrentUserResponse() -> GetCurrentUserResponse { GetCurrentUserResponse(None) }
 
 /// A GetDocumentRequest with its required members, the others unset.
-pub fn new_get_document_request(document_id: String) -> GetDocumentRequest { GetDocumentRequest(None, document_id, None) }
+fn new_get_document_request(document_id: String) -> GetDocumentRequest { GetDocumentRequest(None, document_id, None) }
 
-fn zero_GetDocumentRequest() -> GetDocumentRequest { GetDocumentRequest(None, String.from(""), None) }
+private fn zero_GetDocumentRequest() -> GetDocumentRequest { GetDocumentRequest(None, String.from(""), None) }
 
 /// A GetDocumentResponse with its required members, the others unset.
-pub fn new_get_document_response() -> GetDocumentResponse { GetDocumentResponse(None, None) }
+fn new_get_document_response() -> GetDocumentResponse { GetDocumentResponse(None, None) }
 
-fn zero_GetDocumentResponse() -> GetDocumentResponse { GetDocumentResponse(None, None) }
+private fn zero_GetDocumentResponse() -> GetDocumentResponse { GetDocumentResponse(None, None) }
 
 /// A GetDocumentPathRequest with its required members, the others unset.
-pub fn new_get_document_path_request(document_id: String) -> GetDocumentPathRequest { GetDocumentPathRequest(None, document_id, None, None, None) }
+fn new_get_document_path_request(document_id: String) -> GetDocumentPathRequest { GetDocumentPathRequest(None, document_id, None, None, None) }
 
-fn zero_GetDocumentPathRequest() -> GetDocumentPathRequest { GetDocumentPathRequest(None, String.from(""), None, None, None) }
+private fn zero_GetDocumentPathRequest() -> GetDocumentPathRequest { GetDocumentPathRequest(None, String.from(""), None, None, None) }
 
 /// A ResourcePathComponent with its required members, the others unset.
-pub fn new_resource_path_component() -> ResourcePathComponent { ResourcePathComponent(None, None) }
+fn new_resource_path_component() -> ResourcePathComponent { ResourcePathComponent(None, None) }
 
-fn zero_ResourcePathComponent() -> ResourcePathComponent { ResourcePathComponent(None, None) }
+private fn zero_ResourcePathComponent() -> ResourcePathComponent { ResourcePathComponent(None, None) }
 
 /// A ResourcePath with its required members, the others unset.
-pub fn new_resource_path() -> ResourcePath { ResourcePath(None) }
+fn new_resource_path() -> ResourcePath { ResourcePath(None) }
 
-fn zero_ResourcePath() -> ResourcePath { ResourcePath(None) }
+private fn zero_ResourcePath() -> ResourcePath { ResourcePath(None) }
 
 /// A GetDocumentPathResponse with its required members, the others unset.
-pub fn new_get_document_path_response() -> GetDocumentPathResponse { GetDocumentPathResponse(None) }
+fn new_get_document_path_response() -> GetDocumentPathResponse { GetDocumentPathResponse(None) }
 
-fn zero_GetDocumentPathResponse() -> GetDocumentPathResponse { GetDocumentPathResponse(None) }
+private fn zero_GetDocumentPathResponse() -> GetDocumentPathResponse { GetDocumentPathResponse(None) }
 
 /// A GetDocumentVersionRequest with its required members, the others unset.
-pub fn new_get_document_version_request(document_id: String, version_id: String) -> GetDocumentVersionRequest { GetDocumentVersionRequest(None, document_id, version_id, None, None) }
+fn new_get_document_version_request(document_id: String, version_id: String) -> GetDocumentVersionRequest { GetDocumentVersionRequest(None, document_id, version_id, None, None) }
 
-fn zero_GetDocumentVersionRequest() -> GetDocumentVersionRequest { GetDocumentVersionRequest(None, String.from(""), String.from(""), None, None) }
+private fn zero_GetDocumentVersionRequest() -> GetDocumentVersionRequest { GetDocumentVersionRequest(None, String.from(""), String.from(""), None, None) }
 
 /// A GetDocumentVersionResponse with its required members, the others unset.
-pub fn new_get_document_version_response() -> GetDocumentVersionResponse { GetDocumentVersionResponse(None, None) }
+fn new_get_document_version_response() -> GetDocumentVersionResponse { GetDocumentVersionResponse(None, None) }
 
-fn zero_GetDocumentVersionResponse() -> GetDocumentVersionResponse { GetDocumentVersionResponse(None, None) }
+private fn zero_GetDocumentVersionResponse() -> GetDocumentVersionResponse { GetDocumentVersionResponse(None, None) }
 
 /// A GetFolderRequest with its required members, the others unset.
-pub fn new_get_folder_request(folder_id: String) -> GetFolderRequest { GetFolderRequest(None, folder_id, None) }
+fn new_get_folder_request(folder_id: String) -> GetFolderRequest { GetFolderRequest(None, folder_id, None) }
 
-fn zero_GetFolderRequest() -> GetFolderRequest { GetFolderRequest(None, String.from(""), None) }
+private fn zero_GetFolderRequest() -> GetFolderRequest { GetFolderRequest(None, String.from(""), None) }
 
 /// A GetFolderResponse with its required members, the others unset.
-pub fn new_get_folder_response() -> GetFolderResponse { GetFolderResponse(None, None) }
+fn new_get_folder_response() -> GetFolderResponse { GetFolderResponse(None, None) }
 
-fn zero_GetFolderResponse() -> GetFolderResponse { GetFolderResponse(None, None) }
+private fn zero_GetFolderResponse() -> GetFolderResponse { GetFolderResponse(None, None) }
 
 /// A GetFolderPathRequest with its required members, the others unset.
-pub fn new_get_folder_path_request(folder_id: String) -> GetFolderPathRequest { GetFolderPathRequest(None, folder_id, None, None, None) }
+fn new_get_folder_path_request(folder_id: String) -> GetFolderPathRequest { GetFolderPathRequest(None, folder_id, None, None, None) }
 
-fn zero_GetFolderPathRequest() -> GetFolderPathRequest { GetFolderPathRequest(None, String.from(""), None, None, None) }
+private fn zero_GetFolderPathRequest() -> GetFolderPathRequest { GetFolderPathRequest(None, String.from(""), None, None, None) }
 
 /// A GetFolderPathResponse with its required members, the others unset.
-pub fn new_get_folder_path_response() -> GetFolderPathResponse { GetFolderPathResponse(None) }
+fn new_get_folder_path_response() -> GetFolderPathResponse { GetFolderPathResponse(None) }
 
-fn zero_GetFolderPathResponse() -> GetFolderPathResponse { GetFolderPathResponse(None) }
+private fn zero_GetFolderPathResponse() -> GetFolderPathResponse { GetFolderPathResponse(None) }
 
 /// A GetResourcesRequest with its required members, the others unset.
-pub fn new_get_resources_request() -> GetResourcesRequest { GetResourcesRequest(None, None, None, None, None) }
+fn new_get_resources_request() -> GetResourcesRequest { GetResourcesRequest(None, None, None, None, None) }
 
-fn zero_GetResourcesRequest() -> GetResourcesRequest { GetResourcesRequest(None, None, None, None, None) }
+private fn zero_GetResourcesRequest() -> GetResourcesRequest { GetResourcesRequest(None, None, None, None, None) }
 
 /// A GetResourcesResponse with its required members, the others unset.
-pub fn new_get_resources_response() -> GetResourcesResponse { GetResourcesResponse(None, None, None) }
+fn new_get_resources_response() -> GetResourcesResponse { GetResourcesResponse(None, None, None) }
 
-fn zero_GetResourcesResponse() -> GetResourcesResponse { GetResourcesResponse(None, None, None) }
+private fn zero_GetResourcesResponse() -> GetResourcesResponse { GetResourcesResponse(None, None, None) }
 
 /// A InitiateDocumentVersionUploadRequest with its required members, the others unset.
-pub fn new_initiate_document_version_upload_request() -> InitiateDocumentVersionUploadRequest { InitiateDocumentVersionUploadRequest(None, None, None, None, None, None, None, None) }
+fn new_initiate_document_version_upload_request() -> InitiateDocumentVersionUploadRequest { InitiateDocumentVersionUploadRequest(None, None, None, None, None, None, None, None) }
 
-fn zero_InitiateDocumentVersionUploadRequest() -> InitiateDocumentVersionUploadRequest { InitiateDocumentVersionUploadRequest(None, None, None, None, None, None, None, None) }
+private fn zero_InitiateDocumentVersionUploadRequest() -> InitiateDocumentVersionUploadRequest { InitiateDocumentVersionUploadRequest(None, None, None, None, None, None, None, None) }
 
 /// A UploadMetadata with its required members, the others unset.
-pub fn new_upload_metadata() -> UploadMetadata { UploadMetadata(None, None) }
+fn new_upload_metadata() -> UploadMetadata { UploadMetadata(None, None) }
 
-fn zero_UploadMetadata() -> UploadMetadata { UploadMetadata(None, None) }
+private fn zero_UploadMetadata() -> UploadMetadata { UploadMetadata(None, None) }
 
 /// A InitiateDocumentVersionUploadResponse with its required members, the others unset.
-pub fn new_initiate_document_version_upload_response() -> InitiateDocumentVersionUploadResponse { InitiateDocumentVersionUploadResponse(None, None) }
+fn new_initiate_document_version_upload_response() -> InitiateDocumentVersionUploadResponse { InitiateDocumentVersionUploadResponse(None, None) }
 
-fn zero_InitiateDocumentVersionUploadResponse() -> InitiateDocumentVersionUploadResponse { InitiateDocumentVersionUploadResponse(None, None) }
+private fn zero_InitiateDocumentVersionUploadResponse() -> InitiateDocumentVersionUploadResponse { InitiateDocumentVersionUploadResponse(None, None) }
 
 /// A RemoveAllResourcePermissionsRequest with its required members, the others unset.
-pub fn new_remove_all_resource_permissions_request(resource_id: String) -> RemoveAllResourcePermissionsRequest { RemoveAllResourcePermissionsRequest(None, resource_id) }
+fn new_remove_all_resource_permissions_request(resource_id: String) -> RemoveAllResourcePermissionsRequest { RemoveAllResourcePermissionsRequest(None, resource_id) }
 
-fn zero_RemoveAllResourcePermissionsRequest() -> RemoveAllResourcePermissionsRequest { RemoveAllResourcePermissionsRequest(None, String.from("")) }
+private fn zero_RemoveAllResourcePermissionsRequest() -> RemoveAllResourcePermissionsRequest { RemoveAllResourcePermissionsRequest(None, String.from("")) }
 
 /// A RemoveResourcePermissionRequest with its required members, the others unset.
-pub fn new_remove_resource_permission_request(resource_id: String, principal_id: String) -> RemoveResourcePermissionRequest { RemoveResourcePermissionRequest(None, resource_id, principal_id, None) }
+fn new_remove_resource_permission_request(resource_id: String, principal_id: String) -> RemoveResourcePermissionRequest { RemoveResourcePermissionRequest(None, resource_id, principal_id, None) }
 
-fn zero_RemoveResourcePermissionRequest() -> RemoveResourcePermissionRequest { RemoveResourcePermissionRequest(None, String.from(""), String.from(""), None) }
+private fn zero_RemoveResourcePermissionRequest() -> RemoveResourcePermissionRequest { RemoveResourcePermissionRequest(None, String.from(""), String.from(""), None) }
 
 /// A RestoreDocumentVersionsRequest with its required members, the others unset.
-pub fn new_restore_document_versions_request(document_id: String) -> RestoreDocumentVersionsRequest { RestoreDocumentVersionsRequest(None, document_id) }
+fn new_restore_document_versions_request(document_id: String) -> RestoreDocumentVersionsRequest { RestoreDocumentVersionsRequest(None, document_id) }
 
-fn zero_RestoreDocumentVersionsRequest() -> RestoreDocumentVersionsRequest { RestoreDocumentVersionsRequest(None, String.from("")) }
+private fn zero_RestoreDocumentVersionsRequest() -> RestoreDocumentVersionsRequest { RestoreDocumentVersionsRequest(None, String.from("")) }
 
 /// A SearchPrincipalType with its required members, the others unset.
-pub fn new_search_principal_type(id: String) -> SearchPrincipalType { SearchPrincipalType(id, None) }
+fn new_search_principal_type(id: String) -> SearchPrincipalType { SearchPrincipalType(id, None) }
 
-fn zero_SearchPrincipalType() -> SearchPrincipalType { SearchPrincipalType(String.from(""), None) }
+private fn zero_SearchPrincipalType() -> SearchPrincipalType { SearchPrincipalType(String.from(""), None) }
 
 /// A LongRangeType with its required members, the others unset.
-pub fn new_long_range_type() -> LongRangeType { LongRangeType(None, None) }
+fn new_long_range_type() -> LongRangeType { LongRangeType(None, None) }
 
-fn zero_LongRangeType() -> LongRangeType { LongRangeType(None, None) }
+private fn zero_LongRangeType() -> LongRangeType { LongRangeType(None, None) }
 
 /// A DateRangeType with its required members, the others unset.
-pub fn new_date_range_type() -> DateRangeType { DateRangeType(None, None) }
+fn new_date_range_type() -> DateRangeType { DateRangeType(None, None) }
 
-fn zero_DateRangeType() -> DateRangeType { DateRangeType(None, None) }
+private fn zero_DateRangeType() -> DateRangeType { DateRangeType(None, None) }
 
 /// A Filters with its required members, the others unset.
-pub fn new_filters() -> Filters { Filters(None, None, None, None, None, None, None, None, None, None) }
+fn new_filters() -> Filters { Filters(None, None, None, None, None, None, None, None, None, None) }
 
-fn zero_Filters() -> Filters { Filters(None, None, None, None, None, None, None, None, None, None) }
+private fn zero_Filters() -> Filters { Filters(None, None, None, None, None, None, None, None, None, None) }
 
 /// A SearchSortResult with its required members, the others unset.
-pub fn new_search_sort_result() -> SearchSortResult { SearchSortResult(None, None) }
+fn new_search_sort_result() -> SearchSortResult { SearchSortResult(None, None) }
 
-fn zero_SearchSortResult() -> SearchSortResult { SearchSortResult(None, None) }
+private fn zero_SearchSortResult() -> SearchSortResult { SearchSortResult(None, None) }
 
 /// A SearchResourcesRequest with its required members, the others unset.
-pub fn new_search_resources_request() -> SearchResourcesRequest { SearchResourcesRequest(None, None, None, None, None, None, None, None, None) }
+fn new_search_resources_request() -> SearchResourcesRequest { SearchResourcesRequest(None, None, None, None, None, None, None, None, None) }
 
-fn zero_SearchResourcesRequest() -> SearchResourcesRequest { SearchResourcesRequest(None, None, None, None, None, None, None, None, None) }
+private fn zero_SearchResourcesRequest() -> SearchResourcesRequest { SearchResourcesRequest(None, None, None, None, None, None, None, None, None) }
 
 /// A ResponseItem with its required members, the others unset.
-pub fn new_response_item() -> ResponseItem { ResponseItem(None, None, None, None, None, None) }
+fn new_response_item() -> ResponseItem { ResponseItem(None, None, None, None, None, None) }
 
-fn zero_ResponseItem() -> ResponseItem { ResponseItem(None, None, None, None, None, None) }
+private fn zero_ResponseItem() -> ResponseItem { ResponseItem(None, None, None, None, None, None) }
 
 /// A SearchResourcesResponse with its required members, the others unset.
-pub fn new_search_resources_response() -> SearchResourcesResponse { SearchResourcesResponse(None, None) }
+fn new_search_resources_response() -> SearchResourcesResponse { SearchResourcesResponse(None, None) }
 
-fn zero_SearchResourcesResponse() -> SearchResourcesResponse { SearchResourcesResponse(None, None) }
+private fn zero_SearchResourcesResponse() -> SearchResourcesResponse { SearchResourcesResponse(None, None) }
 
 /// A UpdateDocumentRequest with its required members, the others unset.
-pub fn new_update_document_request(document_id: String) -> UpdateDocumentRequest { UpdateDocumentRequest(None, document_id, None, None, None) }
+fn new_update_document_request(document_id: String) -> UpdateDocumentRequest { UpdateDocumentRequest(None, document_id, None, None, None) }
 
-fn zero_UpdateDocumentRequest() -> UpdateDocumentRequest { UpdateDocumentRequest(None, String.from(""), None, None, None) }
+private fn zero_UpdateDocumentRequest() -> UpdateDocumentRequest { UpdateDocumentRequest(None, String.from(""), None, None, None) }
 
 /// A UpdateDocumentVersionRequest with its required members, the others unset.
-pub fn new_update_document_version_request(document_id: String, version_id: String) -> UpdateDocumentVersionRequest { UpdateDocumentVersionRequest(None, document_id, version_id, None) }
+fn new_update_document_version_request(document_id: String, version_id: String) -> UpdateDocumentVersionRequest { UpdateDocumentVersionRequest(None, document_id, version_id, None) }
 
-fn zero_UpdateDocumentVersionRequest() -> UpdateDocumentVersionRequest { UpdateDocumentVersionRequest(None, String.from(""), String.from(""), None) }
+private fn zero_UpdateDocumentVersionRequest() -> UpdateDocumentVersionRequest { UpdateDocumentVersionRequest(None, String.from(""), String.from(""), None) }
 
 /// A UpdateFolderRequest with its required members, the others unset.
-pub fn new_update_folder_request(folder_id: String) -> UpdateFolderRequest { UpdateFolderRequest(None, folder_id, None, None, None) }
+fn new_update_folder_request(folder_id: String) -> UpdateFolderRequest { UpdateFolderRequest(None, folder_id, None, None, None) }
 
-fn zero_UpdateFolderRequest() -> UpdateFolderRequest { UpdateFolderRequest(None, String.from(""), None, None, None) }
+private fn zero_UpdateFolderRequest() -> UpdateFolderRequest { UpdateFolderRequest(None, String.from(""), None, None, None) }
 
 /// A UpdateUserRequest with its required members, the others unset.
-pub fn new_update_user_request(user_id: String) -> UpdateUserRequest { UpdateUserRequest(None, user_id, None, None, None, None, None, None, None) }
+fn new_update_user_request(user_id: String) -> UpdateUserRequest { UpdateUserRequest(None, user_id, None, None, None, None, None, None, None) }
 
-fn zero_UpdateUserRequest() -> UpdateUserRequest { UpdateUserRequest(None, String.from(""), None, None, None, None, None, None, None) }
+private fn zero_UpdateUserRequest() -> UpdateUserRequest { UpdateUserRequest(None, String.from(""), None, None, None, None, None, None, None) }
 
 /// A UpdateUserResponse with its required members, the others unset.
-pub fn new_update_user_response() -> UpdateUserResponse { UpdateUserResponse(None) }
+fn new_update_user_response() -> UpdateUserResponse { UpdateUserResponse(None) }
 
-fn zero_UpdateUserResponse() -> UpdateUserResponse { UpdateUserResponse(None) }
+private fn zero_UpdateUserResponse() -> UpdateUserResponse { UpdateUserResponse(None) }
 
-fn js_AbortDocumentVersionUploadRequest(inout w: json.Writer, v: AbortDocumentVersionUploadRequest) {
+private fn js_AbortDocumentVersionUploadRequest(inout w: json.Writer, v: AbortDocumentVersionUploadRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_ActivateUserRequest(inout w: json.Writer, v: ActivateUserRequest) {
+private fn js_ActivateUserRequest(inout w: json.Writer, v: ActivateUserRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_StorageRuleType(inout w: json.Writer, v: StorageRuleType) {
+private fn js_StorageRuleType(inout w: json.Writer, v: StorageRuleType) {
     w.begin_object()
     match v.storage_allocated_in_bytes {
         Some(x) => {
@@ -787,21 +787,21 @@ fn js_StorageRuleType(inout w: json.Writer, v: StorageRuleType) {
     w.end_object()
 }
 
-fn jd_StorageRuleType(d: json.Doc, id: u32) -> StorageRuleType {
+private fn jd_StorageRuleType(d: json.Doc, id: u32) -> StorageRuleType {
     StorageRuleType(
         match codec.member(d, id, "StorageAllocatedInBytes") { Some(n) => Some(codec.j_i64(d, n)), None => None },
         match codec.member(d, id, "StorageType") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_UserStorageMetadata(d: json.Doc, id: u32) -> UserStorageMetadata {
+private fn jd_UserStorageMetadata(d: json.Doc, id: u32) -> UserStorageMetadata {
     UserStorageMetadata(
         match codec.member(d, id, "StorageUtilizedInBytes") { Some(n) => Some(codec.j_i64(d, n)), None => None },
         match codec.member(d, id, "StorageRule") { Some(n) => Some(jd_StorageRuleType(d, n)), None => None }
     )
 }
 
-fn jd_User(d: json.Doc, id: u32) -> User {
+private fn jd_User(d: json.Doc, id: u32) -> User {
     User(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Username") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -821,13 +821,13 @@ fn jd_User(d: json.Doc, id: u32) -> User {
     )
 }
 
-fn jd_ActivateUserResponse(d: json.Doc, id: u32) -> ActivateUserResponse {
+private fn jd_ActivateUserResponse(d: json.Doc, id: u32) -> ActivateUserResponse {
     ActivateUserResponse(
         match codec.member(d, id, "User") { Some(n) => Some(jd_User(d, n)), None => None }
     )
 }
 
-fn js_SharePrincipal(inout w: json.Writer, v: SharePrincipal) {
+private fn js_SharePrincipal(inout w: json.Writer, v: SharePrincipal) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
@@ -838,7 +838,7 @@ fn js_SharePrincipal(inout w: json.Writer, v: SharePrincipal) {
     w.end_object()
 }
 
-fn js_CSharePrincipalList(inout w: json.Writer, v: List[SharePrincipal]) {
+private fn js_CSharePrincipalList(inout w: json.Writer, v: List[SharePrincipal]) {
     w.begin_array()
     for x in v {
         js_SharePrincipal(inout w, x)
@@ -846,7 +846,7 @@ fn js_CSharePrincipalList(inout w: json.Writer, v: List[SharePrincipal]) {
     w.end_array()
 }
 
-fn js_NotificationOptions(inout w: json.Writer, v: NotificationOptions) {
+private fn js_NotificationOptions(inout w: json.Writer, v: NotificationOptions) {
     w.begin_object()
     w.key(sys.lit("SendEmail"))
     w.bool(v.send_email)
@@ -860,7 +860,7 @@ fn js_NotificationOptions(inout w: json.Writer, v: NotificationOptions) {
     w.end_object()
 }
 
-fn js_AddResourcePermissionsRequest(inout w: json.Writer, v: AddResourcePermissionsRequest) {
+private fn js_AddResourcePermissionsRequest(inout w: json.Writer, v: AddResourcePermissionsRequest) {
     w.begin_object()
     w.key(sys.lit("Principals"))
     js_CSharePrincipalList(inout w, v.principals)
@@ -874,7 +874,7 @@ fn js_AddResourcePermissionsRequest(inout w: json.Writer, v: AddResourcePermissi
     w.end_object()
 }
 
-fn jd_ShareResult(d: json.Doc, id: u32) -> ShareResult {
+private fn jd_ShareResult(d: json.Doc, id: u32) -> ShareResult {
     ShareResult(
         match codec.member(d, id, "PrincipalId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "InviteePrincipalId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -885,7 +885,7 @@ fn jd_ShareResult(d: json.Doc, id: u32) -> ShareResult {
     )
 }
 
-fn jd_CShareResultsList(d: json.Doc, id: u32) -> List[ShareResult] {
+private fn jd_CShareResultsList(d: json.Doc, id: u32) -> List[ShareResult] {
     let mut out: List[ShareResult] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -894,13 +894,13 @@ fn jd_CShareResultsList(d: json.Doc, id: u32) -> List[ShareResult] {
     out
 }
 
-fn jd_AddResourcePermissionsResponse(d: json.Doc, id: u32) -> AddResourcePermissionsResponse {
+private fn jd_AddResourcePermissionsResponse(d: json.Doc, id: u32) -> AddResourcePermissionsResponse {
     AddResourcePermissionsResponse(
         match codec.member(d, id, "ShareResults") { Some(n) => Some(jd_CShareResultsList(d, n)), None => None }
     )
 }
 
-fn js_CreateCommentRequest(inout w: json.Writer, v: CreateCommentRequest) {
+private fn js_CreateCommentRequest(inout w: json.Writer, v: CreateCommentRequest) {
     w.begin_object()
     match v.parent_id {
         Some(x) => {
@@ -935,7 +935,7 @@ fn js_CreateCommentRequest(inout w: json.Writer, v: CreateCommentRequest) {
     w.end_object()
 }
 
-fn jd_Comment(d: json.Doc, id: u32) -> Comment {
+private fn jd_Comment(d: json.Doc, id: u32) -> Comment {
     Comment(
         match codec.member(d, id, "CommentId") { Some(n) => codec.j_string(d, n), None => String.from("") },
         match codec.member(d, id, "ParentId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -949,13 +949,13 @@ fn jd_Comment(d: json.Doc, id: u32) -> Comment {
     )
 }
 
-fn jd_CreateCommentResponse(d: json.Doc, id: u32) -> CreateCommentResponse {
+private fn jd_CreateCommentResponse(d: json.Doc, id: u32) -> CreateCommentResponse {
     CreateCommentResponse(
         match codec.member(d, id, "Comment") { Some(n) => Some(jd_Comment(d, n)), None => None }
     )
 }
 
-fn js_CCustomMetadataMap(inout w: json.Writer, v: Map[String, String]) {
+private fn js_CCustomMetadataMap(inout w: json.Writer, v: Map[String, String]) {
     w.begin_object()
     for (k, x) in v.entries() {
         w.key(k.bytes())
@@ -964,7 +964,7 @@ fn js_CCustomMetadataMap(inout w: json.Writer, v: Map[String, String]) {
     w.end_object()
 }
 
-fn jd_CCustomMetadataMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CCustomMetadataMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -976,20 +976,20 @@ fn jd_CCustomMetadataMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn js_CreateCustomMetadataRequest(inout w: json.Writer, v: CreateCustomMetadataRequest) {
+private fn js_CreateCustomMetadataRequest(inout w: json.Writer, v: CreateCustomMetadataRequest) {
     w.begin_object()
     w.key(sys.lit("CustomMetadata"))
     js_CCustomMetadataMap(inout w, v.custom_metadata)
     w.end_object()
 }
 
-fn jd_CreateCustomMetadataResponse(d: json.Doc, id: u32) -> CreateCustomMetadataResponse {
+private fn jd_CreateCustomMetadataResponse(d: json.Doc, id: u32) -> CreateCustomMetadataResponse {
     CreateCustomMetadataResponse(
         false
     )
 }
 
-fn js_CreateFolderRequest(inout w: json.Writer, v: CreateFolderRequest) {
+private fn js_CreateFolderRequest(inout w: json.Writer, v: CreateFolderRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -1003,7 +1003,7 @@ fn js_CreateFolderRequest(inout w: json.Writer, v: CreateFolderRequest) {
     w.end_object()
 }
 
-fn js_CSharedLabels(inout w: json.Writer, v: List[String]) {
+private fn js_CSharedLabels(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1011,7 +1011,7 @@ fn js_CSharedLabels(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn jd_CSharedLabels(d: json.Doc, id: u32) -> List[String] {
+private fn jd_CSharedLabels(d: json.Doc, id: u32) -> List[String] {
     let mut out: List[String] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1020,7 +1020,7 @@ fn jd_CSharedLabels(d: json.Doc, id: u32) -> List[String] {
     out
 }
 
-fn jd_FolderMetadata(d: json.Doc, id: u32) -> FolderMetadata {
+private fn jd_FolderMetadata(d: json.Doc, id: u32) -> FolderMetadata {
     FolderMetadata(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1036,26 +1036,26 @@ fn jd_FolderMetadata(d: json.Doc, id: u32) -> FolderMetadata {
     )
 }
 
-fn jd_CreateFolderResponse(d: json.Doc, id: u32) -> CreateFolderResponse {
+private fn jd_CreateFolderResponse(d: json.Doc, id: u32) -> CreateFolderResponse {
     CreateFolderResponse(
         match codec.member(d, id, "Metadata") { Some(n) => Some(jd_FolderMetadata(d, n)), None => None }
     )
 }
 
-fn js_CreateLabelsRequest(inout w: json.Writer, v: CreateLabelsRequest) {
+private fn js_CreateLabelsRequest(inout w: json.Writer, v: CreateLabelsRequest) {
     w.begin_object()
     w.key(sys.lit("Labels"))
     js_CSharedLabels(inout w, v.labels)
     w.end_object()
 }
 
-fn jd_CreateLabelsResponse(d: json.Doc, id: u32) -> CreateLabelsResponse {
+private fn jd_CreateLabelsResponse(d: json.Doc, id: u32) -> CreateLabelsResponse {
     CreateLabelsResponse(
         false
     )
 }
 
-fn js_CreateNotificationSubscriptionRequest(inout w: json.Writer, v: CreateNotificationSubscriptionRequest) {
+private fn js_CreateNotificationSubscriptionRequest(inout w: json.Writer, v: CreateNotificationSubscriptionRequest) {
     w.begin_object()
     w.key(sys.lit("Endpoint"))
     w.string(v.endpoint.bytes())
@@ -1066,7 +1066,7 @@ fn js_CreateNotificationSubscriptionRequest(inout w: json.Writer, v: CreateNotif
     w.end_object()
 }
 
-fn jd_Subscription(d: json.Doc, id: u32) -> Subscription {
+private fn jd_Subscription(d: json.Doc, id: u32) -> Subscription {
     Subscription(
         match codec.member(d, id, "SubscriptionId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "EndPoint") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1074,13 +1074,13 @@ fn jd_Subscription(d: json.Doc, id: u32) -> Subscription {
     )
 }
 
-fn jd_CreateNotificationSubscriptionResponse(d: json.Doc, id: u32) -> CreateNotificationSubscriptionResponse {
+private fn jd_CreateNotificationSubscriptionResponse(d: json.Doc, id: u32) -> CreateNotificationSubscriptionResponse {
     CreateNotificationSubscriptionResponse(
         match codec.member(d, id, "Subscription") { Some(n) => Some(jd_Subscription(d, n)), None => None }
     )
 }
 
-fn js_CreateUserRequest(inout w: json.Writer, v: CreateUserRequest) {
+private fn js_CreateUserRequest(inout w: json.Writer, v: CreateUserRequest) {
     w.begin_object()
     match v.organization_id {
         Some(x) => {
@@ -1121,23 +1121,23 @@ fn js_CreateUserRequest(inout w: json.Writer, v: CreateUserRequest) {
     w.end_object()
 }
 
-fn jd_CreateUserResponse(d: json.Doc, id: u32) -> CreateUserResponse {
+private fn jd_CreateUserResponse(d: json.Doc, id: u32) -> CreateUserResponse {
     CreateUserResponse(
         match codec.member(d, id, "User") { Some(n) => Some(jd_User(d, n)), None => None }
     )
 }
 
-fn js_DeactivateUserRequest(inout w: json.Writer, v: DeactivateUserRequest) {
+private fn js_DeactivateUserRequest(inout w: json.Writer, v: DeactivateUserRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteCommentRequest(inout w: json.Writer, v: DeleteCommentRequest) {
+private fn js_DeleteCommentRequest(inout w: json.Writer, v: DeleteCommentRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CCustomMetadataKeyList(inout w: json.Writer, v: List[String]) {
+private fn js_CCustomMetadataKeyList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1145,64 +1145,64 @@ fn js_CCustomMetadataKeyList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_DeleteCustomMetadataRequest(inout w: json.Writer, v: DeleteCustomMetadataRequest) {
+private fn js_DeleteCustomMetadataRequest(inout w: json.Writer, v: DeleteCustomMetadataRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteCustomMetadataResponse(d: json.Doc, id: u32) -> DeleteCustomMetadataResponse {
+private fn jd_DeleteCustomMetadataResponse(d: json.Doc, id: u32) -> DeleteCustomMetadataResponse {
     DeleteCustomMetadataResponse(
         false
     )
 }
 
-fn js_DeleteDocumentRequest(inout w: json.Writer, v: DeleteDocumentRequest) {
+private fn js_DeleteDocumentRequest(inout w: json.Writer, v: DeleteDocumentRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteDocumentVersionRequest(inout w: json.Writer, v: DeleteDocumentVersionRequest) {
+private fn js_DeleteDocumentVersionRequest(inout w: json.Writer, v: DeleteDocumentVersionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteFolderRequest(inout w: json.Writer, v: DeleteFolderRequest) {
+private fn js_DeleteFolderRequest(inout w: json.Writer, v: DeleteFolderRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteFolderContentsRequest(inout w: json.Writer, v: DeleteFolderContentsRequest) {
+private fn js_DeleteFolderContentsRequest(inout w: json.Writer, v: DeleteFolderContentsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteLabelsRequest(inout w: json.Writer, v: DeleteLabelsRequest) {
+private fn js_DeleteLabelsRequest(inout w: json.Writer, v: DeleteLabelsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DeleteLabelsResponse(d: json.Doc, id: u32) -> DeleteLabelsResponse {
+private fn jd_DeleteLabelsResponse(d: json.Doc, id: u32) -> DeleteLabelsResponse {
     DeleteLabelsResponse(
         false
     )
 }
 
-fn js_DeleteNotificationSubscriptionRequest(inout w: json.Writer, v: DeleteNotificationSubscriptionRequest) {
+private fn js_DeleteNotificationSubscriptionRequest(inout w: json.Writer, v: DeleteNotificationSubscriptionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DeleteUserRequest(inout w: json.Writer, v: DeleteUserRequest) {
+private fn js_DeleteUserRequest(inout w: json.Writer, v: DeleteUserRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_DescribeActivitiesRequest(inout w: json.Writer, v: DescribeActivitiesRequest) {
+private fn js_DescribeActivitiesRequest(inout w: json.Writer, v: DescribeActivitiesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_UserMetadata(d: json.Doc, id: u32) -> UserMetadata {
+private fn jd_UserMetadata(d: json.Doc, id: u32) -> UserMetadata {
     UserMetadata(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Username") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1212,7 +1212,7 @@ fn jd_UserMetadata(d: json.Doc, id: u32) -> UserMetadata {
     )
 }
 
-fn jd_CUserMetadataList(d: json.Doc, id: u32) -> List[UserMetadata] {
+private fn jd_CUserMetadataList(d: json.Doc, id: u32) -> List[UserMetadata] {
     let mut out: List[UserMetadata] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1221,14 +1221,14 @@ fn jd_CUserMetadataList(d: json.Doc, id: u32) -> List[UserMetadata] {
     out
 }
 
-fn jd_GroupMetadata(d: json.Doc, id: u32) -> GroupMetadata {
+private fn jd_GroupMetadata(d: json.Doc, id: u32) -> GroupMetadata {
     GroupMetadata(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CGroupMetadataList(d: json.Doc, id: u32) -> List[GroupMetadata] {
+private fn jd_CGroupMetadataList(d: json.Doc, id: u32) -> List[GroupMetadata] {
     let mut out: List[GroupMetadata] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1237,14 +1237,14 @@ fn jd_CGroupMetadataList(d: json.Doc, id: u32) -> List[GroupMetadata] {
     out
 }
 
-fn jd_Participants(d: json.Doc, id: u32) -> Participants {
+private fn jd_Participants(d: json.Doc, id: u32) -> Participants {
     Participants(
         match codec.member(d, id, "Users") { Some(n) => Some(jd_CUserMetadataList(d, n)), None => None },
         match codec.member(d, id, "Groups") { Some(n) => Some(jd_CGroupMetadataList(d, n)), None => None }
     )
 }
 
-fn jd_ResourceMetadata(d: json.Doc, id: u32) -> ResourceMetadata {
+private fn jd_ResourceMetadata(d: json.Doc, id: u32) -> ResourceMetadata {
     ResourceMetadata(
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1256,7 +1256,7 @@ fn jd_ResourceMetadata(d: json.Doc, id: u32) -> ResourceMetadata {
     )
 }
 
-fn jd_CommentMetadata(d: json.Doc, id: u32) -> CommentMetadata {
+private fn jd_CommentMetadata(d: json.Doc, id: u32) -> CommentMetadata {
     CommentMetadata(
         match codec.member(d, id, "CommentId") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Contributor") { Some(n) => Some(jd_User(d, n)), None => None },
@@ -1267,7 +1267,7 @@ fn jd_CommentMetadata(d: json.Doc, id: u32) -> CommentMetadata {
     )
 }
 
-fn jd_Activity(d: json.Doc, id: u32) -> Activity {
+private fn jd_Activity(d: json.Doc, id: u32) -> Activity {
     Activity(
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "TimeStamp") { Some(n) => Some(codec.j_ts(d, n)), None => None },
@@ -1281,7 +1281,7 @@ fn jd_Activity(d: json.Doc, id: u32) -> Activity {
     )
 }
 
-fn jd_CUserActivities(d: json.Doc, id: u32) -> List[Activity] {
+private fn jd_CUserActivities(d: json.Doc, id: u32) -> List[Activity] {
     let mut out: List[Activity] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1290,19 +1290,19 @@ fn jd_CUserActivities(d: json.Doc, id: u32) -> List[Activity] {
     out
 }
 
-fn jd_DescribeActivitiesResponse(d: json.Doc, id: u32) -> DescribeActivitiesResponse {
+private fn jd_DescribeActivitiesResponse(d: json.Doc, id: u32) -> DescribeActivitiesResponse {
     DescribeActivitiesResponse(
         match codec.member(d, id, "UserActivities") { Some(n) => Some(jd_CUserActivities(d, n)), None => None },
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeCommentsRequest(inout w: json.Writer, v: DescribeCommentsRequest) {
+private fn js_DescribeCommentsRequest(inout w: json.Writer, v: DescribeCommentsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CCommentList(d: json.Doc, id: u32) -> List[Comment] {
+private fn jd_CCommentList(d: json.Doc, id: u32) -> List[Comment] {
     let mut out: List[Comment] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1311,19 +1311,19 @@ fn jd_CCommentList(d: json.Doc, id: u32) -> List[Comment] {
     out
 }
 
-fn jd_DescribeCommentsResponse(d: json.Doc, id: u32) -> DescribeCommentsResponse {
+private fn jd_DescribeCommentsResponse(d: json.Doc, id: u32) -> DescribeCommentsResponse {
     DescribeCommentsResponse(
         match codec.member(d, id, "Comments") { Some(n) => Some(jd_CCommentList(d, n)), None => None },
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeDocumentVersionsRequest(inout w: json.Writer, v: DescribeDocumentVersionsRequest) {
+private fn js_DescribeDocumentVersionsRequest(inout w: json.Writer, v: DescribeDocumentVersionsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CDocumentThumbnailUrlMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CDocumentThumbnailUrlMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1335,7 +1335,7 @@ fn jd_CDocumentThumbnailUrlMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_CDocumentSourceUrlMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CDocumentSourceUrlMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1347,7 +1347,7 @@ fn jd_CDocumentSourceUrlMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_DocumentVersionMetadata(d: json.Doc, id: u32) -> DocumentVersionMetadata {
+private fn jd_DocumentVersionMetadata(d: json.Doc, id: u32) -> DocumentVersionMetadata {
     DocumentVersionMetadata(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1365,7 +1365,7 @@ fn jd_DocumentVersionMetadata(d: json.Doc, id: u32) -> DocumentVersionMetadata {
     )
 }
 
-fn jd_CDocumentVersionMetadataList(d: json.Doc, id: u32) -> List[DocumentVersionMetadata] {
+private fn jd_CDocumentVersionMetadataList(d: json.Doc, id: u32) -> List[DocumentVersionMetadata] {
     let mut out: List[DocumentVersionMetadata] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1374,19 +1374,19 @@ fn jd_CDocumentVersionMetadataList(d: json.Doc, id: u32) -> List[DocumentVersion
     out
 }
 
-fn jd_DescribeDocumentVersionsResponse(d: json.Doc, id: u32) -> DescribeDocumentVersionsResponse {
+private fn jd_DescribeDocumentVersionsResponse(d: json.Doc, id: u32) -> DescribeDocumentVersionsResponse {
     DescribeDocumentVersionsResponse(
         match codec.member(d, id, "DocumentVersions") { Some(n) => Some(jd_CDocumentVersionMetadataList(d, n)), None => None },
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeFolderContentsRequest(inout w: json.Writer, v: DescribeFolderContentsRequest) {
+private fn js_DescribeFolderContentsRequest(inout w: json.Writer, v: DescribeFolderContentsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CFolderMetadataList(d: json.Doc, id: u32) -> List[FolderMetadata] {
+private fn jd_CFolderMetadataList(d: json.Doc, id: u32) -> List[FolderMetadata] {
     let mut out: List[FolderMetadata] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1395,7 +1395,7 @@ fn jd_CFolderMetadataList(d: json.Doc, id: u32) -> List[FolderMetadata] {
     out
 }
 
-fn jd_DocumentMetadata(d: json.Doc, id: u32) -> DocumentMetadata {
+private fn jd_DocumentMetadata(d: json.Doc, id: u32) -> DocumentMetadata {
     DocumentMetadata(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "CreatorId") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1408,7 +1408,7 @@ fn jd_DocumentMetadata(d: json.Doc, id: u32) -> DocumentMetadata {
     )
 }
 
-fn jd_CDocumentMetadataList(d: json.Doc, id: u32) -> List[DocumentMetadata] {
+private fn jd_CDocumentMetadataList(d: json.Doc, id: u32) -> List[DocumentMetadata] {
     let mut out: List[DocumentMetadata] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1417,7 +1417,7 @@ fn jd_CDocumentMetadataList(d: json.Doc, id: u32) -> List[DocumentMetadata] {
     out
 }
 
-fn jd_DescribeFolderContentsResponse(d: json.Doc, id: u32) -> DescribeFolderContentsResponse {
+private fn jd_DescribeFolderContentsResponse(d: json.Doc, id: u32) -> DescribeFolderContentsResponse {
     DescribeFolderContentsResponse(
         match codec.member(d, id, "Folders") { Some(n) => Some(jd_CFolderMetadataList(d, n)), None => None },
         match codec.member(d, id, "Documents") { Some(n) => Some(jd_CDocumentMetadataList(d, n)), None => None },
@@ -1425,24 +1425,24 @@ fn jd_DescribeFolderContentsResponse(d: json.Doc, id: u32) -> DescribeFolderCont
     )
 }
 
-fn js_DescribeGroupsRequest(inout w: json.Writer, v: DescribeGroupsRequest) {
+private fn js_DescribeGroupsRequest(inout w: json.Writer, v: DescribeGroupsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeGroupsResponse(d: json.Doc, id: u32) -> DescribeGroupsResponse {
+private fn jd_DescribeGroupsResponse(d: json.Doc, id: u32) -> DescribeGroupsResponse {
     DescribeGroupsResponse(
         match codec.member(d, id, "Groups") { Some(n) => Some(jd_CGroupMetadataList(d, n)), None => None },
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeNotificationSubscriptionsRequest(inout w: json.Writer, v: DescribeNotificationSubscriptionsRequest) {
+private fn js_DescribeNotificationSubscriptionsRequest(inout w: json.Writer, v: DescribeNotificationSubscriptionsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_CSubscriptionList(d: json.Doc, id: u32) -> List[Subscription] {
+private fn jd_CSubscriptionList(d: json.Doc, id: u32) -> List[Subscription] {
     let mut out: List[Subscription] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1451,26 +1451,26 @@ fn jd_CSubscriptionList(d: json.Doc, id: u32) -> List[Subscription] {
     out
 }
 
-fn jd_DescribeNotificationSubscriptionsResponse(d: json.Doc, id: u32) -> DescribeNotificationSubscriptionsResponse {
+private fn jd_DescribeNotificationSubscriptionsResponse(d: json.Doc, id: u32) -> DescribeNotificationSubscriptionsResponse {
     DescribeNotificationSubscriptionsResponse(
         match codec.member(d, id, "Subscriptions") { Some(n) => Some(jd_CSubscriptionList(d, n)), None => None },
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeResourcePermissionsRequest(inout w: json.Writer, v: DescribeResourcePermissionsRequest) {
+private fn js_DescribeResourcePermissionsRequest(inout w: json.Writer, v: DescribeResourcePermissionsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_PermissionInfo(d: json.Doc, id: u32) -> PermissionInfo {
+private fn jd_PermissionInfo(d: json.Doc, id: u32) -> PermissionInfo {
     PermissionInfo(
         match codec.member(d, id, "Role") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CPermissionInfoList(d: json.Doc, id: u32) -> List[PermissionInfo] {
+private fn jd_CPermissionInfoList(d: json.Doc, id: u32) -> List[PermissionInfo] {
     let mut out: List[PermissionInfo] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1479,7 +1479,7 @@ fn jd_CPermissionInfoList(d: json.Doc, id: u32) -> List[PermissionInfo] {
     out
 }
 
-fn jd_Principal(d: json.Doc, id: u32) -> Principal {
+private fn jd_Principal(d: json.Doc, id: u32) -> Principal {
     Principal(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Type") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -1487,7 +1487,7 @@ fn jd_Principal(d: json.Doc, id: u32) -> Principal {
     )
 }
 
-fn jd_CPrincipalList(d: json.Doc, id: u32) -> List[Principal] {
+private fn jd_CPrincipalList(d: json.Doc, id: u32) -> List[Principal] {
     let mut out: List[Principal] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1496,31 +1496,31 @@ fn jd_CPrincipalList(d: json.Doc, id: u32) -> List[Principal] {
     out
 }
 
-fn jd_DescribeResourcePermissionsResponse(d: json.Doc, id: u32) -> DescribeResourcePermissionsResponse {
+private fn jd_DescribeResourcePermissionsResponse(d: json.Doc, id: u32) -> DescribeResourcePermissionsResponse {
     DescribeResourcePermissionsResponse(
         match codec.member(d, id, "Principals") { Some(n) => Some(jd_CPrincipalList(d, n)), None => None },
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeRootFoldersRequest(inout w: json.Writer, v: DescribeRootFoldersRequest) {
+private fn js_DescribeRootFoldersRequest(inout w: json.Writer, v: DescribeRootFoldersRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_DescribeRootFoldersResponse(d: json.Doc, id: u32) -> DescribeRootFoldersResponse {
+private fn jd_DescribeRootFoldersResponse(d: json.Doc, id: u32) -> DescribeRootFoldersResponse {
     DescribeRootFoldersResponse(
         match codec.member(d, id, "Folders") { Some(n) => Some(jd_CFolderMetadataList(d, n)), None => None },
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_DescribeUsersRequest(inout w: json.Writer, v: DescribeUsersRequest) {
+private fn js_DescribeUsersRequest(inout w: json.Writer, v: DescribeUsersRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_COrganizationUserList(d: json.Doc, id: u32) -> List[User] {
+private fn jd_COrganizationUserList(d: json.Doc, id: u32) -> List[User] {
     let mut out: List[User] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1529,7 +1529,7 @@ fn jd_COrganizationUserList(d: json.Doc, id: u32) -> List[User] {
     out
 }
 
-fn jd_DescribeUsersResponse(d: json.Doc, id: u32) -> DescribeUsersResponse {
+private fn jd_DescribeUsersResponse(d: json.Doc, id: u32) -> DescribeUsersResponse {
     DescribeUsersResponse(
         match codec.member(d, id, "Users") { Some(n) => Some(jd_COrganizationUserList(d, n)), None => None },
         match codec.member(d, id, "TotalNumberOfUsers") { Some(n) => Some(codec.j_i64(d, n)), None => None },
@@ -1537,42 +1537,42 @@ fn jd_DescribeUsersResponse(d: json.Doc, id: u32) -> DescribeUsersResponse {
     )
 }
 
-fn js_GetCurrentUserRequest(inout w: json.Writer, v: GetCurrentUserRequest) {
+private fn js_GetCurrentUserRequest(inout w: json.Writer, v: GetCurrentUserRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetCurrentUserResponse(d: json.Doc, id: u32) -> GetCurrentUserResponse {
+private fn jd_GetCurrentUserResponse(d: json.Doc, id: u32) -> GetCurrentUserResponse {
     GetCurrentUserResponse(
         match codec.member(d, id, "User") { Some(n) => Some(jd_User(d, n)), None => None }
     )
 }
 
-fn js_GetDocumentRequest(inout w: json.Writer, v: GetDocumentRequest) {
+private fn js_GetDocumentRequest(inout w: json.Writer, v: GetDocumentRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetDocumentResponse(d: json.Doc, id: u32) -> GetDocumentResponse {
+private fn jd_GetDocumentResponse(d: json.Doc, id: u32) -> GetDocumentResponse {
     GetDocumentResponse(
         match codec.member(d, id, "Metadata") { Some(n) => Some(jd_DocumentMetadata(d, n)), None => None },
         match codec.member(d, id, "CustomMetadata") { Some(n) => Some(jd_CCustomMetadataMap(d, n)), None => None }
     )
 }
 
-fn js_GetDocumentPathRequest(inout w: json.Writer, v: GetDocumentPathRequest) {
+private fn js_GetDocumentPathRequest(inout w: json.Writer, v: GetDocumentPathRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_ResourcePathComponent(d: json.Doc, id: u32) -> ResourcePathComponent {
+private fn jd_ResourcePathComponent(d: json.Doc, id: u32) -> ResourcePathComponent {
     ResourcePathComponent(
         match codec.member(d, id, "Id") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "Name") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn jd_CResourcePathComponentList(d: json.Doc, id: u32) -> List[ResourcePathComponent] {
+private fn jd_CResourcePathComponentList(d: json.Doc, id: u32) -> List[ResourcePathComponent] {
     let mut out: List[ResourcePathComponent] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -1581,59 +1581,59 @@ fn jd_CResourcePathComponentList(d: json.Doc, id: u32) -> List[ResourcePathCompo
     out
 }
 
-fn jd_ResourcePath(d: json.Doc, id: u32) -> ResourcePath {
+private fn jd_ResourcePath(d: json.Doc, id: u32) -> ResourcePath {
     ResourcePath(
         match codec.member(d, id, "Components") { Some(n) => Some(jd_CResourcePathComponentList(d, n)), None => None }
     )
 }
 
-fn jd_GetDocumentPathResponse(d: json.Doc, id: u32) -> GetDocumentPathResponse {
+private fn jd_GetDocumentPathResponse(d: json.Doc, id: u32) -> GetDocumentPathResponse {
     GetDocumentPathResponse(
         match codec.member(d, id, "Path") { Some(n) => Some(jd_ResourcePath(d, n)), None => None }
     )
 }
 
-fn js_GetDocumentVersionRequest(inout w: json.Writer, v: GetDocumentVersionRequest) {
+private fn js_GetDocumentVersionRequest(inout w: json.Writer, v: GetDocumentVersionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetDocumentVersionResponse(d: json.Doc, id: u32) -> GetDocumentVersionResponse {
+private fn jd_GetDocumentVersionResponse(d: json.Doc, id: u32) -> GetDocumentVersionResponse {
     GetDocumentVersionResponse(
         match codec.member(d, id, "Metadata") { Some(n) => Some(jd_DocumentVersionMetadata(d, n)), None => None },
         match codec.member(d, id, "CustomMetadata") { Some(n) => Some(jd_CCustomMetadataMap(d, n)), None => None }
     )
 }
 
-fn js_GetFolderRequest(inout w: json.Writer, v: GetFolderRequest) {
+private fn js_GetFolderRequest(inout w: json.Writer, v: GetFolderRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetFolderResponse(d: json.Doc, id: u32) -> GetFolderResponse {
+private fn jd_GetFolderResponse(d: json.Doc, id: u32) -> GetFolderResponse {
     GetFolderResponse(
         match codec.member(d, id, "Metadata") { Some(n) => Some(jd_FolderMetadata(d, n)), None => None },
         match codec.member(d, id, "CustomMetadata") { Some(n) => Some(jd_CCustomMetadataMap(d, n)), None => None }
     )
 }
 
-fn js_GetFolderPathRequest(inout w: json.Writer, v: GetFolderPathRequest) {
+private fn js_GetFolderPathRequest(inout w: json.Writer, v: GetFolderPathRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetFolderPathResponse(d: json.Doc, id: u32) -> GetFolderPathResponse {
+private fn jd_GetFolderPathResponse(d: json.Doc, id: u32) -> GetFolderPathResponse {
     GetFolderPathResponse(
         match codec.member(d, id, "Path") { Some(n) => Some(jd_ResourcePath(d, n)), None => None }
     )
 }
 
-fn js_GetResourcesRequest(inout w: json.Writer, v: GetResourcesRequest) {
+private fn js_GetResourcesRequest(inout w: json.Writer, v: GetResourcesRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn jd_GetResourcesResponse(d: json.Doc, id: u32) -> GetResourcesResponse {
+private fn jd_GetResourcesResponse(d: json.Doc, id: u32) -> GetResourcesResponse {
     GetResourcesResponse(
         match codec.member(d, id, "Folders") { Some(n) => Some(jd_CFolderMetadataList(d, n)), None => None },
         match codec.member(d, id, "Documents") { Some(n) => Some(jd_CDocumentMetadataList(d, n)), None => None },
@@ -1641,7 +1641,7 @@ fn jd_GetResourcesResponse(d: json.Doc, id: u32) -> GetResourcesResponse {
     )
 }
 
-fn js_InitiateDocumentVersionUploadRequest(inout w: json.Writer, v: InitiateDocumentVersionUploadRequest) {
+private fn js_InitiateDocumentVersionUploadRequest(inout w: json.Writer, v: InitiateDocumentVersionUploadRequest) {
     w.begin_object()
     match v.id {
         Some(x) => {
@@ -1695,7 +1695,7 @@ fn js_InitiateDocumentVersionUploadRequest(inout w: json.Writer, v: InitiateDocu
     w.end_object()
 }
 
-fn jd_CSignedHeaderMap(d: json.Doc, id: u32) -> Map[String, String] {
+private fn jd_CSignedHeaderMap(d: json.Doc, id: u32) -> Map[String, String] {
     let mut out: Map[String, String] = Map.deterministic()
     for i in 0..json.len(d, id) {
         let n = json.val_at(d, id, i).unwrap()
@@ -1707,36 +1707,36 @@ fn jd_CSignedHeaderMap(d: json.Doc, id: u32) -> Map[String, String] {
     out
 }
 
-fn jd_UploadMetadata(d: json.Doc, id: u32) -> UploadMetadata {
+private fn jd_UploadMetadata(d: json.Doc, id: u32) -> UploadMetadata {
     UploadMetadata(
         match codec.member(d, id, "UploadUrl") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "SignedHeaders") { Some(n) => Some(jd_CSignedHeaderMap(d, n)), None => None }
     )
 }
 
-fn jd_InitiateDocumentVersionUploadResponse(d: json.Doc, id: u32) -> InitiateDocumentVersionUploadResponse {
+private fn jd_InitiateDocumentVersionUploadResponse(d: json.Doc, id: u32) -> InitiateDocumentVersionUploadResponse {
     InitiateDocumentVersionUploadResponse(
         match codec.member(d, id, "Metadata") { Some(n) => Some(jd_DocumentMetadata(d, n)), None => None },
         match codec.member(d, id, "UploadMetadata") { Some(n) => Some(jd_UploadMetadata(d, n)), None => None }
     )
 }
 
-fn js_RemoveAllResourcePermissionsRequest(inout w: json.Writer, v: RemoveAllResourcePermissionsRequest) {
+private fn js_RemoveAllResourcePermissionsRequest(inout w: json.Writer, v: RemoveAllResourcePermissionsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_RemoveResourcePermissionRequest(inout w: json.Writer, v: RemoveResourcePermissionRequest) {
+private fn js_RemoveResourcePermissionRequest(inout w: json.Writer, v: RemoveResourcePermissionRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_RestoreDocumentVersionsRequest(inout w: json.Writer, v: RestoreDocumentVersionsRequest) {
+private fn js_RestoreDocumentVersionsRequest(inout w: json.Writer, v: RestoreDocumentVersionsRequest) {
     w.begin_object()
     w.end_object()
 }
 
-fn js_CSearchQueryScopeTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CSearchQueryScopeTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1744,7 +1744,7 @@ fn js_CSearchQueryScopeTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CAdditionalResponseFieldsList(inout w: json.Writer, v: List[String]) {
+private fn js_CAdditionalResponseFieldsList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1752,7 +1752,7 @@ fn js_CAdditionalResponseFieldsList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CTextLocaleTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CTextLocaleTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1760,7 +1760,7 @@ fn js_CTextLocaleTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CSearchContentCategoryTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CSearchContentCategoryTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1768,7 +1768,7 @@ fn js_CSearchContentCategoryTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CSearchResourceTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CSearchResourceTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1776,7 +1776,7 @@ fn js_CSearchResourceTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CSearchLabelList(inout w: json.Writer, v: List[String]) {
+private fn js_CSearchLabelList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1784,7 +1784,7 @@ fn js_CSearchLabelList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CSearchPrincipalRoleList(inout w: json.Writer, v: List[String]) {
+private fn js_CSearchPrincipalRoleList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1792,7 +1792,7 @@ fn js_CSearchPrincipalRoleList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_SearchPrincipalType(inout w: json.Writer, v: SearchPrincipalType) {
+private fn js_SearchPrincipalType(inout w: json.Writer, v: SearchPrincipalType) {
     w.begin_object()
     w.key(sys.lit("Id"))
     w.string(v.id.bytes())
@@ -1806,7 +1806,7 @@ fn js_SearchPrincipalType(inout w: json.Writer, v: SearchPrincipalType) {
     w.end_object()
 }
 
-fn js_CSearchPrincipalTypeList(inout w: json.Writer, v: List[SearchPrincipalType]) {
+private fn js_CSearchPrincipalTypeList(inout w: json.Writer, v: List[SearchPrincipalType]) {
     w.begin_array()
     for x in v {
         js_SearchPrincipalType(inout w, x)
@@ -1814,7 +1814,7 @@ fn js_CSearchPrincipalTypeList(inout w: json.Writer, v: List[SearchPrincipalType
     w.end_array()
 }
 
-fn js_CSearchAncestorIdList(inout w: json.Writer, v: List[String]) {
+private fn js_CSearchAncestorIdList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1822,7 +1822,7 @@ fn js_CSearchAncestorIdList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_CSearchCollectionTypeList(inout w: json.Writer, v: List[String]) {
+private fn js_CSearchCollectionTypeList(inout w: json.Writer, v: List[String]) {
     w.begin_array()
     for x in v {
         w.string(x.bytes())
@@ -1830,7 +1830,7 @@ fn js_CSearchCollectionTypeList(inout w: json.Writer, v: List[String]) {
     w.end_array()
 }
 
-fn js_LongRangeType(inout w: json.Writer, v: LongRangeType) {
+private fn js_LongRangeType(inout w: json.Writer, v: LongRangeType) {
     w.begin_object()
     match v.start_value {
         Some(x) => {
@@ -1849,7 +1849,7 @@ fn js_LongRangeType(inout w: json.Writer, v: LongRangeType) {
     w.end_object()
 }
 
-fn js_DateRangeType(inout w: json.Writer, v: DateRangeType) {
+private fn js_DateRangeType(inout w: json.Writer, v: DateRangeType) {
     w.begin_object()
     match v.start_value {
         Some(x) => {
@@ -1868,7 +1868,7 @@ fn js_DateRangeType(inout w: json.Writer, v: DateRangeType) {
     w.end_object()
 }
 
-fn js_Filters(inout w: json.Writer, v: Filters) {
+private fn js_Filters(inout w: json.Writer, v: Filters) {
     w.begin_object()
     match v.text_locales {
         Some(x) => {
@@ -1943,7 +1943,7 @@ fn js_Filters(inout w: json.Writer, v: Filters) {
     w.end_object()
 }
 
-fn js_SearchSortResult(inout w: json.Writer, v: SearchSortResult) {
+private fn js_SearchSortResult(inout w: json.Writer, v: SearchSortResult) {
     w.begin_object()
     match v.field {
         Some(x) => {
@@ -1962,7 +1962,7 @@ fn js_SearchSortResult(inout w: json.Writer, v: SearchSortResult) {
     w.end_object()
 }
 
-fn js_CSearchResultSortList(inout w: json.Writer, v: List[SearchSortResult]) {
+private fn js_CSearchResultSortList(inout w: json.Writer, v: List[SearchSortResult]) {
     w.begin_array()
     for x in v {
         js_SearchSortResult(inout w, x)
@@ -1970,7 +1970,7 @@ fn js_CSearchResultSortList(inout w: json.Writer, v: List[SearchSortResult]) {
     w.end_array()
 }
 
-fn js_SearchResourcesRequest(inout w: json.Writer, v: SearchResourcesRequest) {
+private fn js_SearchResourcesRequest(inout w: json.Writer, v: SearchResourcesRequest) {
     w.begin_object()
     match v.query_text {
         Some(x) => {
@@ -2031,7 +2031,7 @@ fn js_SearchResourcesRequest(inout w: json.Writer, v: SearchResourcesRequest) {
     w.end_object()
 }
 
-fn jd_ResponseItem(d: json.Doc, id: u32) -> ResponseItem {
+private fn jd_ResponseItem(d: json.Doc, id: u32) -> ResponseItem {
     ResponseItem(
         match codec.member(d, id, "ResourceType") { Some(n) => Some(codec.j_string(d, n)), None => None },
         match codec.member(d, id, "WebUrl") { Some(n) => Some(codec.j_string(d, n)), None => None },
@@ -2042,7 +2042,7 @@ fn jd_ResponseItem(d: json.Doc, id: u32) -> ResponseItem {
     )
 }
 
-fn jd_CResponseItemsList(d: json.Doc, id: u32) -> List[ResponseItem] {
+private fn jd_CResponseItemsList(d: json.Doc, id: u32) -> List[ResponseItem] {
     let mut out: List[ResponseItem] = List.new()
     for i in 0..json.len(d, id) {
         let n = json.at(d, id, i).unwrap()
@@ -2051,14 +2051,14 @@ fn jd_CResponseItemsList(d: json.Doc, id: u32) -> List[ResponseItem] {
     out
 }
 
-fn jd_SearchResourcesResponse(d: json.Doc, id: u32) -> SearchResourcesResponse {
+private fn jd_SearchResourcesResponse(d: json.Doc, id: u32) -> SearchResourcesResponse {
     SearchResourcesResponse(
         match codec.member(d, id, "Items") { Some(n) => Some(jd_CResponseItemsList(d, n)), None => None },
         match codec.member(d, id, "Marker") { Some(n) => Some(codec.j_string(d, n)), None => None }
     )
 }
 
-fn js_UpdateDocumentRequest(inout w: json.Writer, v: UpdateDocumentRequest) {
+private fn js_UpdateDocumentRequest(inout w: json.Writer, v: UpdateDocumentRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -2084,7 +2084,7 @@ fn js_UpdateDocumentRequest(inout w: json.Writer, v: UpdateDocumentRequest) {
     w.end_object()
 }
 
-fn js_UpdateDocumentVersionRequest(inout w: json.Writer, v: UpdateDocumentVersionRequest) {
+private fn js_UpdateDocumentVersionRequest(inout w: json.Writer, v: UpdateDocumentVersionRequest) {
     w.begin_object()
     match v.version_status {
         Some(x) => {
@@ -2096,7 +2096,7 @@ fn js_UpdateDocumentVersionRequest(inout w: json.Writer, v: UpdateDocumentVersio
     w.end_object()
 }
 
-fn js_UpdateFolderRequest(inout w: json.Writer, v: UpdateFolderRequest) {
+private fn js_UpdateFolderRequest(inout w: json.Writer, v: UpdateFolderRequest) {
     w.begin_object()
     match v.name {
         Some(x) => {
@@ -2122,7 +2122,7 @@ fn js_UpdateFolderRequest(inout w: json.Writer, v: UpdateFolderRequest) {
     w.end_object()
 }
 
-fn js_UpdateUserRequest(inout w: json.Writer, v: UpdateUserRequest) {
+private fn js_UpdateUserRequest(inout w: json.Writer, v: UpdateUserRequest) {
     w.begin_object()
     match v.given_name {
         Some(x) => {
@@ -2176,14 +2176,14 @@ fn js_UpdateUserRequest(inout w: json.Writer, v: UpdateUserRequest) {
     w.end_object()
 }
 
-fn jd_UpdateUserResponse(d: json.Doc, id: u32) -> UpdateUserResponse {
+private fn jd_UpdateUserResponse(d: json.Doc, id: u32) -> UpdateUserResponse {
     UpdateUserResponse(
         match codec.member(d, id, "User") { Some(n) => Some(jd_User(d, n)), None => None }
     )
 }
 
 /// Aborts the upload of the specified document version that was previously initiated by InitiateDocumentVersionUpload.
-pub fn abort_document_version_upload(c: Client, input: AbortDocumentVersionUploadRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn abort_document_version_upload(c: Client, input: AbortDocumentVersionUploadRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AbortDocumentVersionUpload")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2202,7 +2202,7 @@ pub fn abort_document_version_upload(c: Client, input: AbortDocumentVersionUploa
 }
 
 /// Activates the specified user.
-pub fn activate_user(c: Client, input: ActivateUserRequest) -> Result[ActivateUserResponse, client.Error] uses net, io, clock, threads, fs {
+fn activate_user(c: Client, input: ActivateUserRequest) -> Result[ActivateUserResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("ActivateUser")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2224,7 +2224,7 @@ pub fn activate_user(c: Client, input: ActivateUserRequest) -> Result[ActivateUs
 }
 
 /// Creates a set of permissions for the specified folder or document.
-pub fn add_resource_permissions(c: Client, input: AddResourcePermissionsRequest) -> Result[AddResourcePermissionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn add_resource_permissions(c: Client, input: AddResourcePermissionsRequest) -> Result[AddResourcePermissionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("AddResourcePermissions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2250,7 +2250,7 @@ pub fn add_resource_permissions(c: Client, input: AddResourcePermissionsRequest)
 }
 
 /// Adds a new comment to the specified document version.
-pub fn create_comment(c: Client, input: CreateCommentRequest) -> Result[CreateCommentResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_comment(c: Client, input: CreateCommentRequest) -> Result[CreateCommentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateComment")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2278,7 +2278,7 @@ pub fn create_comment(c: Client, input: CreateCommentRequest) -> Result[CreateCo
 }
 
 /// Adds one or more custom properties to the specified resource (a folder, document, or version).
-pub fn create_custom_metadata(c: Client, input: CreateCustomMetadataRequest) -> Result[CreateCustomMetadataResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_custom_metadata(c: Client, input: CreateCustomMetadataRequest) -> Result[CreateCustomMetadataResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateCustomMetadata")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2304,7 +2304,7 @@ pub fn create_custom_metadata(c: Client, input: CreateCustomMetadataRequest) -> 
 }
 
 /// Creates a folder with the specified name and parent folder.
-pub fn create_folder(c: Client, input: CreateFolderRequest) -> Result[CreateFolderResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_folder(c: Client, input: CreateFolderRequest) -> Result[CreateFolderResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateFolder")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2328,7 +2328,7 @@ pub fn create_folder(c: Client, input: CreateFolderRequest) -> Result[CreateFold
 }
 
 /// Adds the specified list of labels to the given resource (a document or folder)
-pub fn create_labels(c: Client, input: CreateLabelsRequest) -> Result[CreateLabelsResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_labels(c: Client, input: CreateLabelsRequest) -> Result[CreateLabelsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateLabels")
     req.method = String.from("PUT")
     let mut path = String.from("")
@@ -2350,7 +2350,7 @@ pub fn create_labels(c: Client, input: CreateLabelsRequest) -> Result[CreateLabe
 }
 
 /// Configure Amazon WorkDocs to use Amazon SNS notifications.
-pub fn create_notification_subscription(c: Client, input: CreateNotificationSubscriptionRequest) -> Result[CreateNotificationSubscriptionResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_notification_subscription(c: Client, input: CreateNotificationSubscriptionRequest) -> Result[CreateNotificationSubscriptionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateNotificationSubscription")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2372,7 +2372,7 @@ pub fn create_notification_subscription(c: Client, input: CreateNotificationSubs
 }
 
 /// Creates a user in a Simple AD or Microsoft AD directory.
-pub fn create_user(c: Client, input: CreateUserRequest) -> Result[CreateUserResponse, client.Error] uses net, io, clock, threads, fs {
+fn create_user(c: Client, input: CreateUserRequest) -> Result[CreateUserResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("CreateUser")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -2396,7 +2396,7 @@ pub fn create_user(c: Client, input: CreateUserRequest) -> Result[CreateUserResp
 }
 
 /// Deactivates the specified user, which revokes the user's access to Amazon WorkDocs.
-pub fn deactivate_user(c: Client, input: DeactivateUserRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn deactivate_user(c: Client, input: DeactivateUserRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeactivateUser")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2414,7 +2414,7 @@ pub fn deactivate_user(c: Client, input: DeactivateUserRequest) -> Result[(), cl
 }
 
 /// Deletes the specified comment from the document version.
-pub fn delete_comment(c: Client, input: DeleteCommentRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_comment(c: Client, input: DeleteCommentRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteComment")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2435,7 +2435,7 @@ pub fn delete_comment(c: Client, input: DeleteCommentRequest) -> Result[(), clie
 }
 
 /// Deletes custom metadata from the specified resource.
-pub fn delete_custom_metadata(c: Client, input: DeleteCustomMetadataRequest) -> Result[DeleteCustomMetadataResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_custom_metadata(c: Client, input: DeleteCustomMetadataRequest) -> Result[DeleteCustomMetadataResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteCustomMetadata")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2469,7 +2469,7 @@ pub fn delete_custom_metadata(c: Client, input: DeleteCustomMetadataRequest) -> 
 }
 
 /// Permanently deletes the specified document and its associated metadata.
-pub fn delete_document(c: Client, input: DeleteDocumentRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_document(c: Client, input: DeleteDocumentRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDocument")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2486,7 +2486,7 @@ pub fn delete_document(c: Client, input: DeleteDocumentRequest) -> Result[(), cl
 }
 
 /// Deletes a specific version of a document.
-pub fn delete_document_version(c: Client, input: DeleteDocumentVersionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_document_version(c: Client, input: DeleteDocumentVersionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteDocumentVersion")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2506,7 +2506,7 @@ pub fn delete_document_version(c: Client, input: DeleteDocumentVersionRequest) -
 }
 
 /// Permanently deletes the specified folder and its contents.
-pub fn delete_folder(c: Client, input: DeleteFolderRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_folder(c: Client, input: DeleteFolderRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteFolder")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2523,7 +2523,7 @@ pub fn delete_folder(c: Client, input: DeleteFolderRequest) -> Result[(), client
 }
 
 /// Deletes the contents of the specified folder.
-pub fn delete_folder_contents(c: Client, input: DeleteFolderContentsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_folder_contents(c: Client, input: DeleteFolderContentsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteFolderContents")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2541,7 +2541,7 @@ pub fn delete_folder_contents(c: Client, input: DeleteFolderContentsRequest) -> 
 }
 
 /// Deletes the specified list of labels from a resource.
-pub fn delete_labels(c: Client, input: DeleteLabelsRequest) -> Result[DeleteLabelsResponse, client.Error] uses net, io, clock, threads, fs {
+fn delete_labels(c: Client, input: DeleteLabelsRequest) -> Result[DeleteLabelsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteLabels")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2571,7 +2571,7 @@ pub fn delete_labels(c: Client, input: DeleteLabelsRequest) -> Result[DeleteLabe
 }
 
 /// Deletes the specified subscription from the specified organization.
-pub fn delete_notification_subscription(c: Client, input: DeleteNotificationSubscriptionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_notification_subscription(c: Client, input: DeleteNotificationSubscriptionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteNotificationSubscription")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2586,7 +2586,7 @@ pub fn delete_notification_subscription(c: Client, input: DeleteNotificationSubs
 }
 
 /// Deletes the specified user from a Simple AD or Microsoft AD directory.
-pub fn delete_user(c: Client, input: DeleteUserRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn delete_user(c: Client, input: DeleteUserRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DeleteUser")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -2603,7 +2603,7 @@ pub fn delete_user(c: Client, input: DeleteUserRequest) -> Result[(), client.Err
 }
 
 /// Describes the user activities in a specified time period.
-pub fn describe_activities(c: Client, input: DescribeActivitiesRequest) -> Result[DescribeActivitiesResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_activities(c: Client, input: DescribeActivitiesRequest) -> Result[DescribeActivitiesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeActivities")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2659,7 +2659,7 @@ pub fn describe_activities(c: Client, input: DescribeActivitiesRequest) -> Resul
 }
 
 /// Every page of `describe_activities`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_activities_pages(c: Client, input: DescribeActivitiesRequest, max_pages: usize) -> Result[List[DescribeActivitiesResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_activities_pages(c: Client, input: DescribeActivitiesRequest, max_pages: usize) -> Result[List[DescribeActivitiesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeActivitiesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2682,7 +2682,7 @@ pub fn describe_activities_pages(c: Client, input: DescribeActivitiesRequest, ma
 }
 
 /// List all the comments for the specified document version.
-pub fn describe_comments(c: Client, input: DescribeCommentsRequest) -> Result[DescribeCommentsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_comments(c: Client, input: DescribeCommentsRequest) -> Result[DescribeCommentsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeComments")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2714,7 +2714,7 @@ pub fn describe_comments(c: Client, input: DescribeCommentsRequest) -> Result[De
 }
 
 /// Every page of `describe_comments`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_comments_pages(c: Client, input: DescribeCommentsRequest, max_pages: usize) -> Result[List[DescribeCommentsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_comments_pages(c: Client, input: DescribeCommentsRequest, max_pages: usize) -> Result[List[DescribeCommentsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeCommentsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2737,7 +2737,7 @@ pub fn describe_comments_pages(c: Client, input: DescribeCommentsRequest, max_pa
 }
 
 /// Retrieves the document versions for the specified document.
-pub fn describe_document_versions(c: Client, input: DescribeDocumentVersionsRequest) -> Result[DescribeDocumentVersionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_document_versions(c: Client, input: DescribeDocumentVersionsRequest) -> Result[DescribeDocumentVersionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeDocumentVersions")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2775,7 +2775,7 @@ pub fn describe_document_versions(c: Client, input: DescribeDocumentVersionsRequ
 }
 
 /// Every page of `describe_document_versions`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_document_versions_pages(c: Client, input: DescribeDocumentVersionsRequest, max_pages: usize) -> Result[List[DescribeDocumentVersionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_document_versions_pages(c: Client, input: DescribeDocumentVersionsRequest, max_pages: usize) -> Result[List[DescribeDocumentVersionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeDocumentVersionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2798,7 +2798,7 @@ pub fn describe_document_versions_pages(c: Client, input: DescribeDocumentVersio
 }
 
 /// Describes the contents of the specified folder, including its documents and subfolders.
-pub fn describe_folder_contents(c: Client, input: DescribeFolderContentsRequest) -> Result[DescribeFolderContentsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_folder_contents(c: Client, input: DescribeFolderContentsRequest) -> Result[DescribeFolderContentsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeFolderContents")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2844,7 +2844,7 @@ pub fn describe_folder_contents(c: Client, input: DescribeFolderContentsRequest)
 }
 
 /// Every page of `describe_folder_contents`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_folder_contents_pages(c: Client, input: DescribeFolderContentsRequest, max_pages: usize) -> Result[List[DescribeFolderContentsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_folder_contents_pages(c: Client, input: DescribeFolderContentsRequest, max_pages: usize) -> Result[List[DescribeFolderContentsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeFolderContentsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2867,7 +2867,7 @@ pub fn describe_folder_contents_pages(c: Client, input: DescribeFolderContentsRe
 }
 
 /// Describes the groups specified by the query.
-pub fn describe_groups(c: Client, input: DescribeGroupsRequest) -> Result[DescribeGroupsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_groups(c: Client, input: DescribeGroupsRequest) -> Result[DescribeGroupsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeGroups")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2900,7 +2900,7 @@ pub fn describe_groups(c: Client, input: DescribeGroupsRequest) -> Result[Descri
 }
 
 /// Every page of `describe_groups`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_groups_pages(c: Client, input: DescribeGroupsRequest, max_pages: usize) -> Result[List[DescribeGroupsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_groups_pages(c: Client, input: DescribeGroupsRequest, max_pages: usize) -> Result[List[DescribeGroupsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeGroupsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2923,7 +2923,7 @@ pub fn describe_groups_pages(c: Client, input: DescribeGroupsRequest, max_pages:
 }
 
 /// Lists the specified notification subscriptions.
-pub fn describe_notification_subscriptions(c: Client, input: DescribeNotificationSubscriptionsRequest) -> Result[DescribeNotificationSubscriptionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_notification_subscriptions(c: Client, input: DescribeNotificationSubscriptionsRequest) -> Result[DescribeNotificationSubscriptionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeNotificationSubscriptions")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -2949,7 +2949,7 @@ pub fn describe_notification_subscriptions(c: Client, input: DescribeNotificatio
 }
 
 /// Every page of `describe_notification_subscriptions`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_notification_subscriptions_pages(c: Client, input: DescribeNotificationSubscriptionsRequest, max_pages: usize) -> Result[List[DescribeNotificationSubscriptionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_notification_subscriptions_pages(c: Client, input: DescribeNotificationSubscriptionsRequest, max_pages: usize) -> Result[List[DescribeNotificationSubscriptionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeNotificationSubscriptionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -2972,7 +2972,7 @@ pub fn describe_notification_subscriptions_pages(c: Client, input: DescribeNotif
 }
 
 /// Describes the permissions of a specified resource.
-pub fn describe_resource_permissions(c: Client, input: DescribeResourcePermissionsRequest) -> Result[DescribeResourcePermissionsResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_resource_permissions(c: Client, input: DescribeResourcePermissionsRequest) -> Result[DescribeResourcePermissionsResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeResourcePermissions")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3006,7 +3006,7 @@ pub fn describe_resource_permissions(c: Client, input: DescribeResourcePermissio
 }
 
 /// Every page of `describe_resource_permissions`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_resource_permissions_pages(c: Client, input: DescribeResourcePermissionsRequest, max_pages: usize) -> Result[List[DescribeResourcePermissionsResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_resource_permissions_pages(c: Client, input: DescribeResourcePermissionsRequest, max_pages: usize) -> Result[List[DescribeResourcePermissionsResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeResourcePermissionsResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3029,7 +3029,7 @@ pub fn describe_resource_permissions_pages(c: Client, input: DescribeResourcePer
 }
 
 /// Describes the current user's special folders; the RootFolder and the RecycleBin.
-pub fn describe_root_folders(c: Client, input: DescribeRootFoldersRequest) -> Result[DescribeRootFoldersResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_root_folders(c: Client, input: DescribeRootFoldersRequest) -> Result[DescribeRootFoldersResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeRootFolders")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3054,7 +3054,7 @@ pub fn describe_root_folders(c: Client, input: DescribeRootFoldersRequest) -> Re
 }
 
 /// Every page of `describe_root_folders`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_root_folders_pages(c: Client, input: DescribeRootFoldersRequest, max_pages: usize) -> Result[List[DescribeRootFoldersResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_root_folders_pages(c: Client, input: DescribeRootFoldersRequest, max_pages: usize) -> Result[List[DescribeRootFoldersResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeRootFoldersResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3077,7 +3077,7 @@ pub fn describe_root_folders_pages(c: Client, input: DescribeRootFoldersRequest,
 }
 
 /// Describes the specified users.
-pub fn describe_users(c: Client, input: DescribeUsersRequest) -> Result[DescribeUsersResponse, client.Error] uses net, io, clock, threads, fs {
+fn describe_users(c: Client, input: DescribeUsersRequest) -> Result[DescribeUsersResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("DescribeUsers")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3133,7 +3133,7 @@ pub fn describe_users(c: Client, input: DescribeUsersRequest) -> Result[Describe
 }
 
 /// Every page of `describe_users`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn describe_users_pages(c: Client, input: DescribeUsersRequest, max_pages: usize) -> Result[List[DescribeUsersResponse], client.Error] uses net, io, clock, threads, fs {
+fn describe_users_pages(c: Client, input: DescribeUsersRequest, max_pages: usize) -> Result[List[DescribeUsersResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[DescribeUsersResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3156,7 +3156,7 @@ pub fn describe_users_pages(c: Client, input: DescribeUsersRequest, max_pages: u
 }
 
 /// Retrieves details of the current user for whom the authentication token was generated.
-pub fn get_current_user(c: Client, input: GetCurrentUserRequest) -> Result[GetCurrentUserResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_current_user(c: Client, input: GetCurrentUserRequest) -> Result[GetCurrentUserResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetCurrentUser")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3173,7 +3173,7 @@ pub fn get_current_user(c: Client, input: GetCurrentUserRequest) -> Result[GetCu
 }
 
 /// Retrieves details of a document.
-pub fn get_document(c: Client, input: GetDocumentRequest) -> Result[GetDocumentResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_document(c: Client, input: GetDocumentRequest) -> Result[GetDocumentResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDocument")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3198,7 +3198,7 @@ pub fn get_document(c: Client, input: GetDocumentRequest) -> Result[GetDocumentR
 }
 
 /// Retrieves the path information (the hierarchy from the root folder) for the requested document.
-pub fn get_document_path(c: Client, input: GetDocumentPathRequest) -> Result[GetDocumentPathResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_document_path(c: Client, input: GetDocumentPathRequest) -> Result[GetDocumentPathResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDocumentPath")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3232,7 +3232,7 @@ pub fn get_document_path(c: Client, input: GetDocumentPathRequest) -> Result[Get
 }
 
 /// Retrieves version metadata for the specified document.
-pub fn get_document_version(c: Client, input: GetDocumentVersionRequest) -> Result[GetDocumentVersionResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_document_version(c: Client, input: GetDocumentVersionRequest) -> Result[GetDocumentVersionResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetDocumentVersion")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3263,7 +3263,7 @@ pub fn get_document_version(c: Client, input: GetDocumentVersionRequest) -> Resu
 }
 
 /// Retrieves the metadata of the specified folder.
-pub fn get_folder(c: Client, input: GetFolderRequest) -> Result[GetFolderResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_folder(c: Client, input: GetFolderRequest) -> Result[GetFolderResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetFolder")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3288,7 +3288,7 @@ pub fn get_folder(c: Client, input: GetFolderRequest) -> Result[GetFolderRespons
 }
 
 /// Retrieves the path information (the hierarchy from the root folder) for the specified folder.
-pub fn get_folder_path(c: Client, input: GetFolderPathRequest) -> Result[GetFolderPathResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_folder_path(c: Client, input: GetFolderPathRequest) -> Result[GetFolderPathResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetFolderPath")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3322,7 +3322,7 @@ pub fn get_folder_path(c: Client, input: GetFolderPathRequest) -> Result[GetFold
 }
 
 /// Retrieves a collection of resources, including folders and documents.
-pub fn get_resources(c: Client, input: GetResourcesRequest) -> Result[GetResourcesResponse, client.Error] uses net, io, clock, threads, fs {
+fn get_resources(c: Client, input: GetResourcesRequest) -> Result[GetResourcesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("GetResources")
     req.method = String.from("GET")
     let mut path = String.from("")
@@ -3358,7 +3358,7 @@ pub fn get_resources(c: Client, input: GetResourcesRequest) -> Result[GetResourc
 }
 
 /// Creates a new document object and version object.
-pub fn initiate_document_version_upload(c: Client, input: InitiateDocumentVersionUploadRequest) -> Result[InitiateDocumentVersionUploadResponse, client.Error] uses net, io, clock, threads, fs {
+fn initiate_document_version_upload(c: Client, input: InitiateDocumentVersionUploadRequest) -> Result[InitiateDocumentVersionUploadResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("InitiateDocumentVersionUpload")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3382,7 +3382,7 @@ pub fn initiate_document_version_upload(c: Client, input: InitiateDocumentVersio
 }
 
 /// Removes all the permissions from the specified resource.
-pub fn remove_all_resource_permissions(c: Client, input: RemoveAllResourcePermissionsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn remove_all_resource_permissions(c: Client, input: RemoveAllResourcePermissionsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RemoveAllResourcePermissions")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -3400,7 +3400,7 @@ pub fn remove_all_resource_permissions(c: Client, input: RemoveAllResourcePermis
 }
 
 /// Removes the permission for the specified principal from the specified resource.
-pub fn remove_resource_permission(c: Client, input: RemoveResourcePermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn remove_resource_permission(c: Client, input: RemoveResourcePermissionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RemoveResourcePermission")
     req.method = String.from("DELETE")
     let mut path = String.from("")
@@ -3423,7 +3423,7 @@ pub fn remove_resource_permission(c: Client, input: RemoveResourcePermissionRequ
 }
 
 /// Recovers a deleted version of an Amazon WorkDocs document.
-pub fn restore_document_versions(c: Client, input: RestoreDocumentVersionsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn restore_document_versions(c: Client, input: RestoreDocumentVersionsRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("RestoreDocumentVersions")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3440,7 +3440,7 @@ pub fn restore_document_versions(c: Client, input: RestoreDocumentVersionsReques
 }
 
 /// Searches metadata and the content of folders, documents, document versions, and comments.
-pub fn search_resources(c: Client, input: SearchResourcesRequest) -> Result[SearchResourcesResponse, client.Error] uses net, io, clock, threads, fs {
+fn search_resources(c: Client, input: SearchResourcesRequest) -> Result[SearchResourcesResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("SearchResources")
     req.method = String.from("POST")
     let mut path = String.from("")
@@ -3464,7 +3464,7 @@ pub fn search_resources(c: Client, input: SearchResourcesRequest) -> Result[Sear
 }
 
 /// Every page of `search_resources`: calls it again with each page's `Marker` until there is none (at most `max_pages`).
-pub fn search_resources_pages(c: Client, input: SearchResourcesRequest, max_pages: usize) -> Result[List[SearchResourcesResponse], client.Error] uses net, io, clock, threads, fs {
+fn search_resources_pages(c: Client, input: SearchResourcesRequest, max_pages: usize) -> Result[List[SearchResourcesResponse], client.Error] uses net, io, clock, threads, fs {
     let mut pages: List[SearchResourcesResponse] = List.new()
     let mut next = input.copy()
     while pages.len() < max_pages {
@@ -3487,7 +3487,7 @@ pub fn search_resources_pages(c: Client, input: SearchResourcesRequest, max_page
 }
 
 /// Updates the specified attributes of a document.
-pub fn update_document(c: Client, input: UpdateDocumentRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn update_document(c: Client, input: UpdateDocumentRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateDocument")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -3508,7 +3508,7 @@ pub fn update_document(c: Client, input: UpdateDocumentRequest) -> Result[(), cl
 }
 
 /// Changes the status of the document version to ACTIVE.
-pub fn update_document_version(c: Client, input: UpdateDocumentVersionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn update_document_version(c: Client, input: UpdateDocumentVersionRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateDocumentVersion")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -3531,7 +3531,7 @@ pub fn update_document_version(c: Client, input: UpdateDocumentVersionRequest) -
 }
 
 /// Updates the specified attributes of the specified folder.
-pub fn update_folder(c: Client, input: UpdateFolderRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
+fn update_folder(c: Client, input: UpdateFolderRequest) -> Result[(), client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateFolder")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -3552,7 +3552,7 @@ pub fn update_folder(c: Client, input: UpdateFolderRequest) -> Result[(), client
 }
 
 /// Updates the specified attributes of the specified user, and grants or revokes administrative privileges to the Amazon WorkDocs site.
-pub fn update_user(c: Client, input: UpdateUserRequest) -> Result[UpdateUserResponse, client.Error] uses net, io, clock, threads, fs {
+fn update_user(c: Client, input: UpdateUserRequest) -> Result[UpdateUserResponse, client.Error] uses net, io, clock, threads, fs {
     let mut req = client.request("UpdateUser")
     req.method = String.from("PATCH")
     let mut path = String.from("")
@@ -3576,4 +3576,4 @@ pub fn update_user(c: Client, input: UpdateUserRequest) -> Result[UpdateUserResp
     Ok(out)
 }
 
-const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workdocs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workdocs-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workdocs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workdocs.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
+private const RULES: str = "{{\"version\":\"1.0\",\"parameters\":{{\"Region\":{{\"builtIn\":\"AWS::Region\",\"required\":false,\"documentation\":\"The AWS region used to dispatch the request.\",\"type\":\"string\"}},\"UseDualStack\":{{\"builtIn\":\"AWS::UseDualStack\",\"required\":true,\"default\":false,\"documentation\":\"When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.\",\"type\":\"boolean\"}},\"UseFIPS\":{{\"builtIn\":\"AWS::UseFIPS\",\"required\":true,\"default\":false,\"documentation\":\"When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.\",\"type\":\"boolean\"}},\"Endpoint\":{{\"builtIn\":\"SDK::Endpoint\",\"required\":false,\"documentation\":\"Override the endpoint used to send this request\",\"type\":\"string\"}}}},\"rules\":[{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Endpoint\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"error\":\"Invalid Configuration: FIPS and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"error\":\"Invalid Configuration: Dualstack and custom endpoint are not supported\",\"type\":\"error\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":{{\"ref\":\"Endpoint\"}},\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"isSet\",\"argv\":[{{\"ref\":\"Region\"}}]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"aws.partition\",\"argv\":[{{\"ref\":\"Region\"}}],\"assign\":\"PartitionResult\"}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}},{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}}]}},{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workdocs-fips.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS and DualStack are enabled, but this partition does not support one or both\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseFIPS\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsFIPS\"]}},true]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workdocs-fips.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"FIPS is enabled but this partition does not support FIPS\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[{{\"ref\":\"UseDualStack\"}},true]}}],\"rules\":[{{\"conditions\":[{{\"fn\":\"booleanEquals\",\"argv\":[true,{{\"fn\":\"getAttr\",\"argv\":[{{\"ref\":\"PartitionResult\"}},\"supportsDualStack\"]}}]}}],\"rules\":[{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workdocs.{{Region}}.{{PartitionResult#dualStackDnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"DualStack is enabled but this partition does not support DualStack\",\"type\":\"error\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"endpoint\":{{\"url\":\"https://workdocs.{{Region}}.{{PartitionResult#dnsSuffix}}\",\"properties\":{{}},\"headers\":{{}}}},\"type\":\"endpoint\"}}],\"type\":\"tree\"}}],\"type\":\"tree\"}},{{\"conditions\":[],\"error\":\"Invalid Configuration: Missing Region\",\"type\":\"error\"}}]}}"
