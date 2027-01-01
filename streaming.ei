@@ -17,6 +17,7 @@ import std.bytes
 import std.ioerror
 import std.stream
 import std.sync
+import std.task
 import std.time
 import http
 import http.h2
@@ -56,7 +57,10 @@ pub fn once(r: http.Body, size: u64) -> Source { pool.once_source(r, Some(size))
 /// 100 ms and the connection (or h2 stream) is given up.
 pub type Cancel = pool.Cancel
 
-pub fn canceller() -> Cancel { pool.canceller() }
+// how often a two-way stream that waits looks for a stop
+const CANCEL_STEP_MS: i64 = 100
+
+pub fn canceller() -> Cancel { pool.Cancel(task.root()) }
 
 /// A response body read as it arrives, a `stream.Reader`: 1 to `max` bytes a read, empty at the
 /// end. A read waits at most the client's timeout; one that timed out (`ioerror.TimedOut`) can be
@@ -324,7 +328,7 @@ pub fn duplex(t: transport.TwoWay, proto: sc.Protocol, wait: time.Duration) -> D
         let limit = dl.earlier(time.after(wait))
         while true {
             if stop.cancelled() { return Err(ioerror.new(ioerror.NotConnected, "the read was cancelled")) }
-            match st.read(max, limit.earlier(time.after_ms(pool.CANCEL_STEP_MS))) {
+            match st.read(max, limit.earlier(time.after_ms(CANCEL_STEP_MS))) {
                 Ok(b) => return Ok(b)
                 Err(e) => {
                     if e.kind != h2.ERR_TIMEOUT { return Err(ioerror.new(ioerror.ConnectionReset, e.why)) }
@@ -370,7 +374,7 @@ impl Duplex {
                 None => {}
             }
             if self.events.stop.cancelled() { return Err(broken(ioerror.Interrupted, "cancelled")) }
-            let fields = match st.headers(limit.earlier(time.after_ms(pool.CANCEL_STEP_MS))) {
+            let fields = match st.headers(limit.earlier(time.after_ms(CANCEL_STEP_MS))) {
                 Ok(x) => x
                 Err(e) => {
                     if e.kind == h2.ERR_TIMEOUT {

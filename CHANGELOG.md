@@ -5,7 +5,9 @@ with (`eider` in eider.toml), the PATCH its own.
 
 ## 0.13.0
 
-For Eider 0.13: the version and the `eider` series move to 0.13 with the toolchain; no source changes.
+For Eider 0.13: the version and the `eider` series move to 0.13 with the toolchain.
+
+- Works with eider-http 0.12.1 and later. Version 0.12.0 didn't compile with it (`unknown name pool.CANCEL_STEP_MS`).
 
 ## 0.12.0
 
