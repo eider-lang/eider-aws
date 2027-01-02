@@ -19,7 +19,6 @@
 //!
 //! Tested against every case of AWS's SigV4 test suite (tests/sigv4_suite_test.ei).
 
-import core.sys
 import std.bytes
 import std.encoding
 import std.sort
@@ -65,7 +64,7 @@ const STREAMING_EVENTS: str = "STREAMING-AWS4-HMAC-SHA256-EVENTS"
 
 /// A request with no headers or body.
 fn request(method: str, path: str, query: str) -> Request {
-    Request(sys.lit(method), sys.lit(path), sys.lit(query), List.new(), List.new())
+    Request(method.bytes(), path.bytes(), query.bytes(), List.new(), List.new())
 }
 
 /// Parameters for every service but S3: path normalized and double-encoded, the body hashed,
@@ -136,15 +135,15 @@ fn uri_decode(s: List[u8]) -> List[u8] {
 fn normalize_path(path: List[u8]) -> List[u8] {
     let mut kept: List[List[u8]] = List.new()
     for seg in bytes.split(path, 47) {
-        if seg.len() == 0 || bytes.eq(seg, sys.lit(".")) { continue }
-        if bytes.eq(seg, sys.lit("..")) {
+        if seg.len() == 0 || bytes.eq(seg, ".".bytes()) { continue }
+        if bytes.eq(seg, "..".bytes()) {
             if kept.len() > 0 { kept.pop() }
         } else {
             kept.push(seg)
         }
     }
     let ends_with_slash = path.len() > 0 && path[path.len() - 1] == 47
-    let mut out = sys.lit("/")
+    let mut out = "/".bytes()
     for i in 0..kept.len() {
         bytes.append(inout out, kept[i])
         if i + 1 < kept.len() || ends_with_slash { out.push(47) }
@@ -155,7 +154,7 @@ fn normalize_path(path: List[u8]) -> List[u8] {
 private fn canonical_uri(path: List[u8], p: Params) -> List[u8] {
     let mut u = path.copy()
     if p.normalize_path { u = normalize_path(u) }
-    if u.len() == 0 { u = sys.lit("/") }
+    if u.len() == 0 { u = "/".bytes() }
     if p.double_encode { return uri_encode(u, true) }
     u
 }
@@ -229,11 +228,11 @@ private fn header_value(v: List[u8]) -> List[u8] {
 }
 
 private fn is_skipped(n: List[u8]) -> bool {
-    bytes.eq(n, sys.lit("user-agent")) || bytes.eq(n, sys.lit("x-amzn-trace-id")) || bytes.eq(n, sys.lit("connection")) || bytes.eq(n, sys.lit("expect")) || bytes.eq(n, sys.lit("transfer-encoding")) || bytes.eq(n, sys.lit("upgrade")) || bytes.starts_with(n, sys.lit("sec-websocket-"))
+    bytes.eq(n, "user-agent".bytes()) || bytes.eq(n, "x-amzn-trace-id".bytes()) || bytes.eq(n, "connection".bytes()) || bytes.eq(n, "expect".bytes()) || bytes.eq(n, "transfer-encoding".bytes()) || bytes.eq(n, "upgrade".bytes()) || bytes.starts_with(n, "sec-websocket-".bytes())
 }
 
 private fn is_replaced(n: List[u8]) -> bool {
-    bytes.eq(n, sys.lit("authorization")) || bytes.eq(n, sys.lit("x-amz-date")) || bytes.eq(n, sys.lit("x-amz-security-token")) || bytes.eq(n, sys.lit("x-amz-content-sha256"))
+    bytes.eq(n, "authorization".bytes()) || bytes.eq(n, "x-amz-date".bytes()) || bytes.eq(n, "x-amz-security-token".bytes()) || bytes.eq(n, "x-amz-content-sha256".bytes())
 }
 
 private fn order_headers(a: Header, b: Header) -> Ordering {
@@ -309,12 +308,12 @@ private fn hmac(key: List[u8], msg: List[u8]) -> List[u8] {
 
 /// The signing key for a day, region and service (`date` is `YYYYMMDD`).
 fn signing_key(secret: List[u8], date: List[u8], region: List[u8], service: List[u8]) -> List[u8] {
-    let mut k = sys.lit("AWS4")
+    let mut k = "AWS4".bytes()
     bytes.append(inout k, secret)
     let k_date = hmac(k, date)
     let k_region = hmac(k_date, region)
     let k_service = hmac(k_region, service)
-    hmac(k_service, sys.lit("aws4_request"))
+    hmac(k_service, "aws4_request".bytes())
 }
 
 private fn scope(p: Params, date: List[u8]) -> List[u8] {
@@ -323,7 +322,7 @@ private fn scope(p: Params, date: List[u8]) -> List[u8] {
     bytes.append(inout s, p.region)
     s.push(47)
     bytes.append(inout s, p.service)
-    bytes.append(inout s, sys.lit("/aws4_request"))
+    bytes.append(inout s, "/aws4_request".bytes())
     s
 }
 
@@ -348,7 +347,7 @@ private fn canonical_request(req: Request, p: Params, query: List[u8], canon_hea
 }
 
 private fn string_to_sign(stamp: List[u8], sc: List[u8], canonical: List[u8]) -> List[u8] {
-    let mut s = sys.lit(ALGORITHM)
+    let mut s = ALGORITHM.bytes()
     s.push(10)
     bytes.append(inout s, stamp)
     s.push(10)
@@ -378,35 +377,35 @@ fn sign(req: Request, p: Params) -> Signed {
     let hash = payload_hash(req, p)
     let base = without_replaced(req.headers)
     let mut extra: List[Header] = List.new()
-    extra.push(Header(sys.lit("X-Amz-Date"), stamp.copy()))
+    extra.push(Header("X-Amz-Date".bytes(), stamp.copy()))
     let has_token = p.session_token.len() > 0
-    if has_token && !p.omit_session_token { extra.push(Header(sys.lit("X-Amz-Security-Token"), p.session_token.copy())) }
-    if p.content_sha256_header { extra.push(Header(sys.lit("x-amz-content-sha256"), hash.copy())) }
+    if has_token && !p.omit_session_token { extra.push(Header("X-Amz-Security-Token".bytes(), p.session_token.copy())) }
+    if p.content_sha256_header { extra.push(Header("x-amz-content-sha256".bytes(), hash.copy())) }
     let (canon, signed) = canonical_headers(base, extra)
     let cr = canonical_request(req, p, canonical_query(query_params(req.query)), canon, signed, hash)
     let sc = scope(p, date)
     let sts = string_to_sign(stamp, sc, cr)
     let sig = signature(p, date, sts)
-    let mut auth = sys.lit(ALGORITHM)
-    bytes.append(inout auth, sys.lit(" Credential="))
+    let mut auth = ALGORITHM.bytes()
+    bytes.append(inout auth, " Credential=".bytes())
     bytes.append(inout auth, p.access_key_id)
     auth.push(47)
     bytes.append(inout auth, sc)
-    bytes.append(inout auth, sys.lit(", SignedHeaders="))
+    bytes.append(inout auth, ", SignedHeaders=".bytes())
     bytes.append(inout auth, signed)
-    bytes.append(inout auth, sys.lit(", Signature="))
+    bytes.append(inout auth, ", Signature=".bytes())
     bytes.append(inout auth, sig)
     let mut out = req.copy()
     out.headers = base
     for h in extra { out.headers.push(h.copy()) }
-    if has_token && p.omit_session_token { out.headers.push(Header(sys.lit("X-Amz-Security-Token"), p.session_token.copy())) }
-    out.headers.push(Header(sys.lit("Authorization"), auth))
+    if has_token && p.omit_session_token { out.headers.push(Header("X-Amz-Security-Token".bytes(), p.session_token.copy())) }
+    out.headers.push(Header("Authorization".bytes(), auth))
     Signed(out, cr, sts, sig)
 }
 
 private fn add_param(inout q: List[u8], k: str, v: List[u8]) {
     if q.len() > 0 { q.push(38) }
-    bytes.append(inout q, uri_encode(sys.lit(k), false))
+    bytes.append(inout q, uri_encode(k.bytes(), false))
     q.push(61)
     bytes.append(inout q, uri_encode(v, false))
 }
@@ -426,17 +425,17 @@ fn presign(req: Request, p: Params) -> Signed {
     bytes.append(inout cred, sc)
     let has_token = p.session_token.len() > 0
     let mut ps = query_params(req.query)
-    ps.push(Param(sys.lit("X-Amz-Algorithm"), sys.lit(ALGORITHM)))
-    ps.push(Param(sys.lit("X-Amz-Credential"), cred.copy()))
-    ps.push(Param(sys.lit("X-Amz-Date"), stamp.copy()))
-    ps.push(Param(sys.lit("X-Amz-Expires"), bytes.from_i64(p.expires_secs)))
-    ps.push(Param(sys.lit("X-Amz-SignedHeaders"), signed.copy()))
-    if has_token && !p.omit_session_token { ps.push(Param(sys.lit("X-Amz-Security-Token"), p.session_token.copy())) }
+    ps.push(Param("X-Amz-Algorithm".bytes(), ALGORITHM.bytes()))
+    ps.push(Param("X-Amz-Credential".bytes(), cred.copy()))
+    ps.push(Param("X-Amz-Date".bytes(), stamp.copy()))
+    ps.push(Param("X-Amz-Expires".bytes(), bytes.from_i64(p.expires_secs)))
+    ps.push(Param("X-Amz-SignedHeaders".bytes(), signed.copy()))
+    if has_token && !p.omit_session_token { ps.push(Param("X-Amz-Security-Token".bytes(), p.session_token.copy())) }
     let cr = canonical_request(req, p, canonical_query(ps), canon, signed, hash)
     let sts = string_to_sign(stamp, sc, cr)
     let sig = signature(p, date, sts)
     let mut q = req.query.copy()
-    add_param(inout q, "X-Amz-Algorithm", sys.lit(ALGORITHM))
+    add_param(inout q, "X-Amz-Algorithm", ALGORITHM.bytes())
     add_param(inout q, "X-Amz-Credential", cred)
     add_param(inout q, "X-Amz-Date", stamp)
     add_param(inout q, "X-Amz-SignedHeaders", signed)
@@ -466,7 +465,7 @@ fn chunks(p: Params, signature: List[u8]) -> Chunks {
 
 impl Chunks {
     fn sign(inout self, algorithm: str, hashes: List[List[u8]]) -> List[u8] {
-        let mut s = sys.lit(algorithm)
+        let mut s = algorithm.bytes()
         for x in List[self.stamp, self.scope, self.previous] {
             s.push(10)
             bytes.append(inout s, x)
@@ -484,34 +483,34 @@ impl Chunks {
     fn chunk(inout self, data: List[u8]) -> List[u8] {
         let sig = self.sign("AWS4-HMAC-SHA256-PAYLOAD", List[List.new(), data])
         let mut out = hex_size(data.len() as u64)
-        bytes.append(inout out, sys.lit(";chunk-signature="))
+        bytes.append(inout out, ";chunk-signature=".bytes())
         bytes.append(inout out, sig)
-        bytes.append(inout out, sys.lit("\r\n"))
+        bytes.append(inout out, "\r\n".bytes())
         bytes.append(inout out, data)
-        bytes.append(inout out, sys.lit("\r\n"))
+        bytes.append(inout out, "\r\n".bytes())
         out
     }
 
     /// The end of the body: the empty chunk and `trailer` (its name in lower case), if there is one.
     fn finish(inout self, trailer: Option[Header]) -> List[u8] {
         let sig = self.sign("AWS4-HMAC-SHA256-PAYLOAD", List[List.new(), List.new()])
-        let mut out = sys.lit("0;chunk-signature=")
+        let mut out = "0;chunk-signature=".bytes()
         bytes.append(inout out, sig)
-        bytes.append(inout out, sys.lit("\r\n"))
+        bytes.append(inout out, "\r\n".bytes())
         match trailer {
             Some(t) => {
                 let mut l = t.name.copy()
                 l.push(58)
                 bytes.append(inout l, t.value)
                 bytes.append(inout out, l)
-                bytes.append(inout out, sys.lit("\r\nx-amz-trailer-signature:"))
+                bytes.append(inout out, "\r\nx-amz-trailer-signature:".bytes())
                 l.push(10)
                 bytes.append(inout out, self.sign("AWS4-HMAC-SHA256-TRAILER", List[l]))
-                bytes.append(inout out, sys.lit("\r\n"))
+                bytes.append(inout out, "\r\n".bytes())
             }
             None => {}
         }
-        bytes.append(inout out, sys.lit("\r\n"))
+        bytes.append(inout out, "\r\n".bytes())
         out
     }
 }
@@ -529,7 +528,7 @@ impl EventSigner {
     fn sign(inout self, at: time.Timestamp, date: List[u8], payload: List[u8]) -> List[u8] {
         let stamp = amz_date(at)
         let day = bytes.slice(stamp, 0, 8)
-        let mut s = sys.lit("AWS4-HMAC-SHA256-PAYLOAD")
+        let mut s = "AWS4-HMAC-SHA256-PAYLOAD".bytes()
         for x in List[stamp, scope(self.p, day), self.previous, encoding.hex(crypto.sha256(date)).bytes(), encoding.hex(crypto.sha256(payload)).bytes()] {
             s.push(10)
             bytes.append(inout s, x)

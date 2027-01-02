@@ -6,7 +6,6 @@
 import std.env
 import std.ioerror
 import std.sync
-import core.sys
 import http
 import http.pool
 import aws.client
@@ -37,7 +36,7 @@ fn main() uses net, io, clock, threads, fs {
     }
     let l = lambda_.new(cfg).unwrap()
     let none = lambda_.new_invoke_async_request(s("eider-aws-test-none"), List.new())
-    let body = sys.lit(r#"{"a":1}"#)
+    let body = r#"{"a":1}"#.bytes()
     show("lambda", lambda_.invoke_async_from(l, none, streaming.from_bytes(body)))
     let sum = s("015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862")
     let mut pk = codeartifact.new_publish_package_version_request(s("eider-aws-test-none"), s("none"), s("generic"), s("p"), s("1.0"), List.new(), s("a.json"), sum)
@@ -48,7 +47,7 @@ fn main() uses net, io, clock, threads, fs {
     show("codeartifact, held whole", codeartifact.publish_package_version(ca, pk))
     let n = sync.lock(0 as i32)
     let first = streaming.from_bytes(body)
-    let then = streaming.from_bytes(sys.lit(r#"{"a":2}"#))
+    let then = streaming.from_bytes(r#"{"a":2}"#.bytes())
     show("lambda, another body than was hashed", lambda_.invoke_async_from(l, none, pool.Source(Some(7), || -> Result[http.Body, ioerror.Error] {
         let i = n.modify(|inout x: i32| -> i32 {
             x += 1

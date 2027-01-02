@@ -5,7 +5,6 @@
 
 import std.bytes
 import std.env
-import core.sys
 import aws.apigateway
 import aws.bedrock
 import aws.client
@@ -39,7 +38,7 @@ fn signed(cfg: client.Config) -> Result[(), String] uses net, io, clock, threads
         Err(e) => print("glacier: {code(e)}")
     }
     let mut up = glacier.new_upload_archive_input(String.from("eider-aws-test-none"), String.from(""))
-    up.body = Some(sys.lit("not kept: there is no such vault"))
+    up.body = Some("not kept: there is no such vault".bytes())
     match glacier.upload_archive(glacier.new(cfg)?, up) {
         Ok(_) => print("glacier: uploaded")
         Err(e) => print("glacier upload: {code(e)}")
@@ -92,7 +91,7 @@ fn main() uses net, io, clock, threads, fs {
     for a in env.args() { mode = a.copy() }
     let r = match client.load() {
         Err(e) => Err(e.message)
-        Ok(cfg) => if bytes.eq(mode, sys.lit("anonymous")) { anonymous(cfg) } else if bytes.eq(mode, sys.lit("token")) { token(cfg) } else { signed(cfg) }
+        Ok(cfg) => if bytes.eq(mode, "anonymous".bytes()) { anonymous(cfg) } else if bytes.eq(mode, "token".bytes()) { token(cfg) } else { signed(cfg) }
     }
     match r {
         Ok(_) => {}

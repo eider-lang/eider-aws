@@ -17,7 +17,6 @@
 //! Credentials and region come from the environment Lambda sets, so `client.load()` works
 //! inside a handler as it does anywhere else.
 
-import core.sys
 import std.bytes
 import std.env
 import std.ioerror
@@ -39,7 +38,7 @@ private fn txt(b: List[u8]) -> String { String.from_bytes(b).unwrap_or(String.fr
 
 /// The runtime API named by `AWS_LAMBDA_RUNTIME_API` (Err outside Lambda).
 fn from_env() -> Result[Runtime, String] uses io {
-    match env.get(sys.lit("AWS_LAMBDA_RUNTIME_API")) {
+    match env.get("AWS_LAMBDA_RUNTIME_API".bytes()) {
         Some(h) => Ok(at(txt(h)))
         None => Err(String.from("AWS_LAMBDA_RUNTIME_API is not set: this is not running in Lambda"))
     }
@@ -55,7 +54,7 @@ fn at(host: String) -> Runtime {
 
 private fn url(rt: Runtime, path: str) -> List[u8] {
     let mut u = rt.base.bytes()
-    bytes.append(inout u, sys.lit(path))
+    bytes.append(inout u, path.bytes())
     u
 }
 
@@ -95,8 +94,8 @@ private fn post(rt: Runtime, path: List[u8], body: List[u8], err_type: Option[St
     call.body = body
     match err_type {
         Some(t) => {
-            call.headers.push(http.Header(sys.lit("Lambda-Runtime-Function-Error-Type"), t.bytes()))
-            call.headers.push(http.Header(sys.lit("Content-Type"), sys.lit("application/json")))
+            call.headers.push(http.Header("Lambda-Runtime-Function-Error-Type".bytes(), t.bytes()))
+            call.headers.push(http.Header("Content-Type".bytes(), "application/json".bytes()))
         }
         None => {}
     }
@@ -112,9 +111,9 @@ private fn post(rt: Runtime, path: List[u8], body: List[u8], err_type: Option[St
 }
 
 private fn inv_path(inv: Invocation, what: str) -> List[u8] {
-    let mut p = sys.lit("/invocation/")
+    let mut p = "/invocation/".bytes()
     bytes.append(inout p, inv.request_id.bytes())
-    bytes.append(inout p, sys.lit(what))
+    bytes.append(inout p, what.bytes())
     p
 }
 
@@ -126,10 +125,10 @@ fn respond(rt: Runtime, inv: Invocation, body: List[u8]) -> Result[(), ioerror.E
 private fn error_doc(err_type: str, msg: String) -> List[u8] {
     let mut w = json.writer()
     w.begin_object()
-    w.key(sys.lit("errorMessage"))
+    w.key("errorMessage".bytes())
     w.string(msg.bytes())
-    w.key(sys.lit("errorType"))
-    w.string(sys.lit(err_type))
+    w.key("errorType".bytes())
+    w.string(err_type.bytes())
     w.end_object()
     w.out
 }
@@ -141,7 +140,7 @@ fn fail(rt: Runtime, inv: Invocation, err_type: str, msg: String) -> Result[(), 
 
 /// Reports that the function could not start (before the first `next`); Lambda then stops it.
 fn init_failed(rt: Runtime, err_type: str, msg: String) -> Result[(), ioerror.Error] uses net, io, clock, threads {
-    post(rt, sys.lit("/init/error"), error_doc(err_type, msg), Some(String.from(err_type)))
+    post(rt, "/init/error".bytes(), error_doc(err_type, msg), Some(String.from(err_type)))
 }
 
 /// Milliseconds left before `inv`'s deadline.

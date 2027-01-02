@@ -116,7 +116,7 @@ for b in range(0,len(picks),B):
             f'        }}',
             f'    }}',
             f'}}','']
-    s+=['fn main() uses net, io, clock, threads, fs {','    for x in env.args() {']+[f'        if bytes.eq(x.copy(), sys.lit("{m}")) {{ call_{m}() }}' for m,_,_ in grp]+['    }','}','']
+    s+=['fn main() uses net, io, clock, threads, fs {','    for x in env.args() {']+[f'        if bytes.eq(x.copy(), "{m}".bytes()) {{ call_{m}() }}' for m,_,_ in grp]+['    }','}','']
     open(f'{out}/list{k:02d}','w').write('\n'.join(m for m,_,_ in grp)+'\n')
     open(f'{out}/batch{k:02d}.ei','w').write('\n'.join(s))
 print(len(picks),'picked;',len(none),'without a no-argument list operation:',' '.join(none))

@@ -173,14 +173,13 @@ download. `put_object_from` and `open_get_object` stream it instead ("Streaming"
 in memory):
 
 ```eider
-import core.sys
 import smithy.client
 import aws.s3
 import aws.s3_transfer
 
 fn backup(c: s3.Client) -> Result[i64, client.Error] uses net, io, clock, threads, fs {
-    s3_transfer.upload_file(c, String.from("my-bucket"), String.from("db.dump"), sys.lit("db.dump"), s3_transfer.PART_SIZE)?
-    s3_transfer.download_file(c, String.from("my-bucket"), String.from("db.dump"), sys.lit("restored.dump"), s3_transfer.PART_SIZE)
+    s3_transfer.upload_file(c, String.from("my-bucket"), String.from("db.dump"), "db.dump".bytes(), s3_transfer.PART_SIZE)?
+    s3_transfer.download_file(c, String.from("my-bucket"), String.from("db.dump"), "restored.dump".bytes(), s3_transfer.PART_SIZE)
 }
 ```
 
@@ -234,8 +233,8 @@ import aws.sigv4
 
 fn signed(at: time.Timestamp) -> sigv4.Request {
     let mut req = sigv4.request("GET", "/", "Action=GetCallerIdentity&Version=2011-06-15")
-    req.headers.push(sigv4.Header(sys.lit("Host"), sys.lit("sts.us-east-1.amazonaws.com")))
-    let p = sigv4.params(sys.lit("AKIDEXAMPLE"), sys.lit("secret"), List.new(), sys.lit("us-east-1"), sys.lit("sts"), at)
+    req.headers.push(sigv4.Header("Host".bytes(), "sts.us-east-1.amazonaws.com".bytes()))
+    let p = sigv4.params("AKIDEXAMPLE".bytes(), "secret".bytes(), List.new(), "us-east-1".bytes(), "sts".bytes(), at)
     sigv4.sign(req, p).request      // with X-Amz-Date and Authorization added
 }
 ```
@@ -309,7 +308,7 @@ resumes from saved positions.
 Bodies can be read and sent a piece at a time, so their size doesn't matter:
 
 ```
-let body = streaming.from_file(sys.lit("db.dump"))?        // or from_bytes, once, source
+let body = streaming.from_file("db.dump".bytes())?        // or from_bytes, once, source
 s3.put_object_from(c, s3.new_put_object_request(bucket, key), body)?
 
 let mut got = s3.open_get_object(c, s3.new_get_object_request(bucket, key))?

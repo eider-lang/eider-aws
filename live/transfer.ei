@@ -1,7 +1,6 @@
 // Live check, not run by scripts/test.sh: aws.s3_transfer's multipart upload and ranged
 // download (an 11 MiB object, three parts) and an in-200 copy, in a bucket named
 // eider-aws-test-<id> that is deleted at the end.
-import core.sys
 import std.fs
 import aws.client
 import aws.s3
@@ -26,8 +25,8 @@ fn main() uses io, fs, net, clock, threads {
     }
     let mut body: List[u8] = List.new()
     for i in (0 as usize)..11534336 { body.push((i % 251) as u8) }
-    let path = sys.lit("target/live_transfer.bin")
-    let back = sys.lit("target/live_transfer.back")
+    let path = "target/live_transfer.bin".bytes()
+    let back = "target/live_transfer.back".bytes()
     fs.write(path, body.copy()).unwrap()
     match s3_transfer.upload_file(s, name.copy(), String.from("big"), path, s3_transfer.MIN_PART_SIZE) {
         Ok(etag) => print("ok    multipart upload (etag {etag})")

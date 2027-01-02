@@ -3,7 +3,6 @@
 //! ranged parts. Parts move one at a time, and each is held in memory while it does, so memory
 //! use is about one part for the file forms. A part is retried by the client like any request.
 
-import core.sys
 import std.bytes
 import std.fs
 import smithy.client
@@ -108,7 +107,7 @@ fn download_file(c: s3.Client, bucket: String, key: String, path: List[u8], part
     let (size, etag) = head(c, bucket.copy(), key.copy())?
     let part = step(part_size)?
     let mut tmp = path.copy()
-    bytes.append(inout tmp, sys.lit(".part"))
+    bytes.append(inout tmp, ".part".bytes())
     match fs.write(tmp, List.new()) {
         Ok(_) => {}
         Err(m) => return Err(client.Invalid(m.message))

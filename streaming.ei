@@ -12,7 +12,6 @@
 //! And both at once: a `Duplex` sends events while it reads others (Transcribe's
 //! `start_stream_transcription`, Bedrock's `invoke_model_with_bidirectional_stream`).
 
-import core.sys
 import std.bytes
 import std.ioerror
 import std.stream
@@ -280,11 +279,11 @@ impl Sender {
             if b.over { return if last { Ok(()) } else { Err(broken(ioerror.BrokenPipe, "closed for sending")) } }
             // to the second, as the signature's own time is
             let at = time.unix(time.now_utc().unix_seconds())
-            let date = eventstream.Header(sys.lit(":date"), 8, at.unix_seconds() * 1000, List.new())
+            let date = eventstream.Header(":date".bytes(), 8, at.unix_seconds() * 1000, List.new())
             let whole = eventstream.encode(eventstream.Message(List[date], List.new()))
             // the header alone: between the 12 bytes of the prelude and the checksum
             let signature = b.signer.sign(at, bytes.slice(whole, 12, whole.len() - 4), event)
-            let out = eventstream.encode(eventstream.Message(List[date, eventstream.Header(sys.lit(":chunk-signature"), 6, 0, signature)], event))
+            let out = eventstream.encode(eventstream.Message(List[date, eventstream.Header(":chunk-signature".bytes(), 6, 0, signature)], event))
             if last { b.over = true }
             match st.send(out, last, time.after(wait)) {
                 Ok(_) => Ok(())

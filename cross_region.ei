@@ -6,7 +6,6 @@
 //! DocumentDB. EC2's input names the source region. The others' doesn't: it is the one in the
 //! source's ARN, which those services want for a source in another region.
 
-import core.sys
 import std.bytes
 import std.time
 import aws.identity
@@ -84,7 +83,7 @@ fn needed(id: String, op: String, region: String, form: List[u8]) -> Result[Opti
     let fs = fields(form)
     if field(fs, "PreSignedUrl").is_some() { return Ok(None) }
     let arn = bytes.split(field(fs, name).unwrap_or(String.from("")).bytes(), 58)
-    if arn.len() < 6 || !bytes.eq(arn[0], sys.lit("arn")) || arn[3].len() == 0 || bytes.eq(arn[3], region.bytes()) { return Ok(None) }
+    if arn.len() < 6 || !bytes.eq(arn[0], "arn".bytes()) || arn[3].len() == 0 || bytes.eq(arn[3], region.bytes()) { return Ok(None) }
     if !is_region(arn[3]) { return Err(String.from("the region in the source's ARN is not a region's name")) }
     Ok(Some(Copy(text(arn[3].copy()), String.from("PreSignedUrl"))))
 }
@@ -102,12 +101,12 @@ fn with_url(form: List[u8], copy: Copy, base: String, host: List[u8], path: List
     let mut req = sigv4.request("GET", "", "")
     req.path = path.copy()
     req.query = codec.form_body(there)
-    req.headers.push(sigv4.Header(sys.lit("host"), host))
+    req.headers.push(sigv4.Header("host".bytes(), host))
     let mut p = sigv4.params(creds.access_key_id.bytes(), creds.secret_access_key.bytes(), identity.token_bytes(creds), signing_region.bytes(), service.bytes(), at)
     p.expires_secs = EXPIRES_SECS
     let mut url = base.bytes()
     // `https://host` alone has the path `/`
-    if bytes.eq(path, sys.lit("/")) && url[url.len() - 1] != 47 { url.push(47) }
+    if bytes.eq(path, "/".bytes()) && url[url.len() - 1] != 47 { url.push(47) }
     url.push(63)
     bytes.append(inout url, sigv4.presign(req, p).request.query)
     // EC2 wants the destination in the call too; the others don't know the field

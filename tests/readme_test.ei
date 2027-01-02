@@ -1,7 +1,6 @@
 // Examples of README.md (`put_and_get` and `serve`) and of docs/reference.md (those two,
 // `configured` and `signed`), word for word, compiled and run.
 
-import core.sys
 import std.bytes
 import std.io
 import std.ioerror
@@ -61,8 +60,8 @@ fn serve() uses io, net, clock, threads {
 
 fn signed(at: time.Timestamp) -> sigv4.Request {
     let mut req = sigv4.request("GET", "/", "Action=GetCallerIdentity&Version=2011-06-15")
-    req.headers.push(sigv4.Header(sys.lit("Host"), sys.lit("sts.us-east-1.amazonaws.com")))
-    let p = sigv4.params(sys.lit("AKIDEXAMPLE"), sys.lit("secret"), List.new(), sys.lit("us-east-1"), sys.lit("sts"), at)
+    req.headers.push(sigv4.Header("Host".bytes(), "sts.us-east-1.amazonaws.com".bytes()))
+    let p = sigv4.params("AKIDEXAMPLE".bytes(), "secret".bytes(), List.new(), "us-east-1".bytes(), "sts".bytes(), at)
     sigv4.sign(req, p).request      // with X-Amz-Date and Authorization added
 }
 
@@ -79,7 +78,7 @@ fn main() uses io {
         bytes.append(inout l, h.value)
         io.outln(l)
     }
-    match account(sys.lit("<R><GetCallerIdentityResult><Account>1</Account></GetCallerIdentityResult></R>")) {
+    match account("<R><GetCallerIdentityResult><Account>1</Account></GetCallerIdentityResult></R>".bytes()) {
         Ok(Some(id)) => print(if id == 2 { "account element 2" } else { "another element" })
         Ok(None) => print("none")
         Err(e) => io.outln(xml.error_text(e))

@@ -1,7 +1,6 @@
 //! What some services need beyond their model: S3 Control's host, Glacier's headers and tree hash, API
 //! Gateway's `Accept`, Route 53's IDs, Machine Learning's `Predict` host, calls without credentials and calls with a bearer token.
 
-import core.sys
 import std.bytes
 import aws.apigateway
 import aws.bedrock
@@ -31,8 +30,8 @@ fn show(o: transport.Outgoing) -> Result[sc.Response, sc.Error] uses io {
             print("  {n}: {v}")
         }
     }
-    let xml = bytes.find(u.bytes(), sys.lit("s3-control"), 0).is_some() || bytes.find(u.bytes(), sys.lit("route53"), 0).is_some()
-    Ok(sc.Response(200, List.new(), sys.lit(if xml { "<r/>" } else { r"{}" })))
+    let xml = bytes.find(u.bytes(), "s3-control".bytes(), 0).is_some() || bytes.find(u.bytes(), "route53".bytes(), 0).is_some()
+    Ok(sc.Response(200, List.new(), if xml { "<r/>".bytes() } else { r"{}".bytes() }))
 }
 
 fn settings(vars: Map[String, String]) -> client.Config uses fs, io {

@@ -2,7 +2,6 @@
 // an HTTP/2 server here that checks the request, the chain of signatures and each event, and answers
 // while the client is still sending. No keys but the tests' own, no network but loopback.
 
-import core.sys
 import std.bytes
 import std.encoding
 import std.fd
@@ -58,8 +57,8 @@ type Incoming = { log: Log, stream: h2.Stream, buf: List[u8], signer: sigv4.Even
 
 fn incoming(log: Log, s: h2.Stream, hs: List[http.Header], service: str) -> Incoming {
     let auth = field(hs, "authorization").bytes()
-    let at = bytes.find(auth, sys.lit("Signature="), 0).unwrap()
-    let p = sigv4.params(sys.lit("AKIDEXAMPLE"), sys.lit(SECRET), List.new(), sys.lit("us-east-1"), sys.lit(service), time.unix(0))
+    let at = bytes.find(auth, "Signature=".bytes(), 0).unwrap()
+    let p = sigv4.params("AKIDEXAMPLE".bytes(), SECRET.bytes(), List.new(), "us-east-1".bytes(), service.bytes(), time.unix(0))
     Incoming(log, s, List.new(), sigv4.events(p, bytes.slice(auth, at + 10, auth.len())))
 }
 
@@ -109,11 +108,11 @@ fn show(log: Log, m: eventstream.Message) {
 
 fn event(kind: str, name: str, payload: String) -> List[u8] {
     let header = if kind == "event" { ":event-type" } else { ":exception-type" }
-    eventstream.encode(eventstream.Message(List[eventstream.string_header(":message-type", sys.lit(kind)), eventstream.string_header(header, sys.lit(name))], payload.bytes()))
+    eventstream.encode(eventstream.Message(List[eventstream.string_header(":message-type", kind.bytes()), eventstream.string_header(header, name.bytes())], payload.bytes()))
 }
 
 fn answer(s: h2.Stream, status: str, extra: List[http.Header]) uses io, clock {
-    let mut hs = List[http.Header(":status".bytes(), sys.lit(status)), http.Header("content-type".bytes(), "application/vnd.amazon.eventstream".bytes())]
+    let mut hs = List[http.Header(":status".bytes(), status.bytes()), http.Header("content-type".bytes(), "application/vnd.amazon.eventstream".bytes())]
     for h in extra { hs.push(h) }
     s.send_headers(hs, false).unwrap()
 }
@@ -182,7 +181,7 @@ fn open(cfg: runtime.Config, what: str) -> Result[transcribe.StartStreamTranscri
     transcribe.start_stream_transcription(transcribe.new(cfg).unwrap(), input)
 }
 
-fn audio(b: str) -> transcribe.AudioStream { transcribe.AudioStream_AudioEvent(transcribe.AudioEvent(Some(sys.lit(b)))) }
+fn audio(b: str) -> transcribe.AudioStream { transcribe.AudioStream_AudioEvent(transcribe.AudioEvent(Some(b.bytes()))) }
 
 fn said(e: Option[transcribe.TranscriptResultStream]) -> String {
     match e {

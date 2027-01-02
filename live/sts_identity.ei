@@ -1,6 +1,5 @@
 // Live check, not run by scripts/test.sh: resolves credentials with the default chain
 // (set AWS_PROFILE) and calls STS GetCallerIdentity. Prints the account and ARN, never keys.
-import core.sys
 import std.bytes
 import std.time
 import aws.config
@@ -25,8 +24,8 @@ fn main() uses io, fs, net, clock, threads {
         Err(m) => { print("client: {m}"); return }
     }
     let mut o = transport.outgoing("POST", credentials.sts_url(e))
-    o.headers.push(transport.header("Content-Type", sys.lit("application/x-www-form-urlencoded; charset=utf-8")))
-    o.body = sys.lit("Action=GetCallerIdentity&Version=2011-06-15")
+    o.headers.push(transport.header("Content-Type", "application/x-www-form-urlencoded; charset=utf-8".bytes()))
+    o.body = "Action=GetCallerIdentity&Version=2011-06-15".bytes()
     let region = config.region(e).unwrap_or(String.from("us-east-1"))
     match transport.send(client, o, Some(transport.signing(c, region, String.from("sts"))), time_s()) {
         Ok(r) => {

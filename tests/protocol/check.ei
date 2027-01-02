@@ -6,7 +6,6 @@
 //! it found any other way: it ends the call with `Invalid("checked")` when the request matches,
 //! or `Invalid("mismatch: ...")`, which `report` prints.
 
-import core.sys
 import std.bytes
 import std.sort
 import std.time
@@ -82,20 +81,20 @@ fn report[T](id: str, r: Result[T, runtime.Error]) uses io {
 private fn target(o: transport.Outgoing) -> List[u8] {
     // https://host/path?query
     let u = o.url.bytes()
-    let start = match bytes.find(u, sys.lit("://"), 0) {
+    let start = match bytes.find(u, "://".bytes(), 0) {
         Some(k) => k + 3
         None => 0
     }
     match bytes.find_byte(u, 47, start) {
         Some(k) => bytes.slice(u, k, u.len())
-        None => sys.lit("/")
+        None => "/".bytes()
     }
 }
 
 /// The URL's host.
 fn host_of(o: transport.Outgoing) -> List[u8] {
     let u = o.url.bytes()
-    let start = match bytes.find(u, sys.lit("://"), 0) {
+    let start = match bytes.find(u, "://".bytes(), 0) {
         Some(k) => k + 3
         None => 0
     }
@@ -136,38 +135,38 @@ private fn key_of(kv: List[u8]) -> List[u8] {
 // ------------------------------------------------------------------ checks
 
 fn method(inout f: Found, o: transport.Outgoing, want: str) {
-    if o.method != String.from(want) { problem(inout f, "method", sys.lit(want), o.method.bytes()) }
+    if o.method != String.from(want) { problem(inout f, "method", want.bytes(), o.method.bytes()) }
 }
 
 fn path(inout f: Found, o: transport.Outgoing, want: str) {
     let got = path_of(o)
-    if !bytes.eq(got.copy(), sys.lit(want)) { problem(inout f, "path", sys.lit(want), got) }
+    if !bytes.eq(got.copy(), want.bytes()) { problem(inout f, "path", want.bytes(), got) }
 }
 
 fn host(inout f: Found, o: transport.Outgoing, want: str) {
     let got = host_of(o)
-    if !bytes.eq(got.copy(), sys.lit(want)) { problem(inout f, "host", sys.lit(want), got) }
+    if !bytes.eq(got.copy(), want.bytes()) { problem(inout f, "host", want.bytes(), got) }
 }
 
 /// The query has `kv` (`name=value`, as encoded; or a bare `name`).
 fn query(inout f: Found, o: transport.Outgoing, kv: str) {
     for x in query_of(o.copy()) {
-        if bytes.eq(x, sys.lit(kv)) { return }
+        if bytes.eq(x, kv.bytes()) { return }
     }
-    problem(inout f, "query parameter", sys.lit(kv), bytes.join(query_of(o), sys.lit("&")))
+    problem(inout f, "query parameter", kv.bytes(), bytes.join(query_of(o), "&".bytes()))
 }
 
 fn query_absent(inout f: Found, o: transport.Outgoing, name: str) {
     for x in query_of(o.copy()) {
-        if bytes.eq(key_of(x), sys.lit(name)) { problem(inout f, "forbidden query parameter", sys.lit(name), bytes.join(query_of(o), sys.lit("&"))) }
+        if bytes.eq(key_of(x), name.bytes()) { problem(inout f, "forbidden query parameter", name.bytes(), bytes.join(query_of(o), "&".bytes())) }
     }
 }
 
 fn query_present(inout f: Found, o: transport.Outgoing, name: str) {
     for x in query_of(o.copy()) {
-        if bytes.eq(key_of(x), sys.lit(name)) { return }
+        if bytes.eq(key_of(x), name.bytes()) { return }
     }
-    problem(inout f, "required query parameter", sys.lit(name), bytes.join(query_of(o), sys.lit("&")))
+    problem(inout f, "required query parameter", name.bytes(), bytes.join(query_of(o), "&".bytes()))
 }
 
 private fn header_values(o: transport.Outgoing, name: str) -> List[List[u8]] {
@@ -180,8 +179,8 @@ private fn header_values(o: transport.Outgoing, name: str) -> List[List[u8]] {
 
 fn header(inout f: Found, o: transport.Outgoing, name: str, want: str) {
     let vs = header_values(o, name)
-    let got = bytes.join(vs, sys.lit(", "))
-    if !bytes.eq(got.copy(), sys.lit(want)) {
+    let got = bytes.join(vs, ", ".bytes())
+    if !bytes.eq(got.copy(), want.bytes()) {
         let mut w = String.from(name)
         w.push_str(": ")
         w.push_str(want)
@@ -193,11 +192,11 @@ fn header(inout f: Found, o: transport.Outgoing, name: str, want: str) {
 }
 
 fn header_absent(inout f: Found, o: transport.Outgoing, name: str) {
-    if header_values(o, name).len() > 0 { problem(inout f, "forbidden header", sys.lit(name), sys.lit("present")) }
+    if header_values(o, name).len() > 0 { problem(inout f, "forbidden header", name.bytes(), "present".bytes()) }
 }
 
 fn header_present(inout f: Found, o: transport.Outgoing, name: str) {
-    if header_values(o, name).len() == 0 { problem(inout f, "required header", sys.lit(name), sys.lit("absent")) }
+    if header_values(o, name).len() == 0 { problem(inout f, "required header", name.bytes(), "absent".bytes()) }
 }
 
 /// The body, byte for byte (no media type, or one compared as bytes).
@@ -355,7 +354,7 @@ fn response(status: i32, headers: List[http.Header], body: List[u8]) -> Result[r
     Ok(sc.Response(status, headers, body))
 }
 
-fn h(name: str, value: str) -> http.Header { http.Header(sys.lit(name), sys.lit(value)) }
+fn h(name: str, value: str) -> http.Header { http.Header(name.bytes(), value.bytes()) }
 
 /// Infinity and its negative (Smithy's "Infinity" and "-Infinity").
 fn inf() -> f64 {

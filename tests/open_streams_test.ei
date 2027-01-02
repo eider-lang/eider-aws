@@ -2,7 +2,6 @@
 // InvokeWithResponseStream give each event as it arrives, S3 GetObject its body piece by piece
 // (`aws.streaming`). The body is handed out in place of the network, each read printed.
 
-import core.sys
 import std.bytes
 import std.ioerror
 import std.strings
@@ -21,9 +20,9 @@ import aws.lambda_
 
 fn event(kind: str, header: str, name: str, payload: str) -> List[u8] {
     let mut h: List[eventstream.Header] = List.new()
-    h.push(eventstream.string_header(":message-type", sys.lit(kind)))
-    h.push(eventstream.string_header(header, sys.lit(name)))
-    eventstream.encode(eventstream.Message(h, sys.lit(payload)))
+    h.push(eventstream.string_header(":message-type", kind.bytes()))
+    h.push(eventstream.string_header(header, name.bytes()))
+    eventstream.encode(eventstream.Message(h, payload.bytes()))
 }
 
 /// The pieces a body hands out; an empty one is a read that times out; then the body ends.
@@ -54,7 +53,7 @@ fn body_of(pieces: List[List[u8]]) -> pool.Incoming uses io {
 
 fn opened(status: i32, name: str, value: str, pieces: List[List[u8]]) -> Result[pool.Opened, runtime.Error] uses io {
     let mut head = http.response(status)
-    head.headers.push(transport.header(name, sys.lit(value)))
+    head.headers.push(transport.header(name, value.bytes()))
     Ok(pool.Opened(head, body_of(pieces)))
 }
 

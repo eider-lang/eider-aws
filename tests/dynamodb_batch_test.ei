@@ -2,7 +2,6 @@
 // table: batches are cut to DynamoDB's sizes, what it leaves unprocessed is sent again, and a batch
 // that can't be finished says what is left; the reasons of a canceled transaction.
 
-import core.sys
 import std.bytes
 import std.sync
 import http
@@ -34,7 +33,7 @@ fn id_of(d: json.Doc, item: u32) -> i64 {
 fn service(o: transport.Outgoing, t: sync.Lock[Table]) -> Result[runtime.Response, runtime.Error] uses io {
     let d = json.parse(o.body).unwrap()
     let items = json.field(d, d.root, "RequestItems").unwrap()
-    let write = http.eq_s(o.headers[0].name, "x") || bytes.find(o.body, sys.lit("PutRequest"), 0).is_some() || bytes.find(o.body, sys.lit("DeleteRequest"), 0).is_some()
+    let write = http.eq_s(o.headers[0].name, "x") || bytes.find(o.body, "PutRequest".bytes(), 0).is_some() || bytes.find(o.body, "DeleteRequest".bytes(), 0).is_some()
     let (n, take, fail) = t.modify(|inout x: Table| -> (i32, usize, bool) {
         x.calls += 1
         (x.calls, x.take, x.calls == x.fail_at)
@@ -78,7 +77,7 @@ fn service(o: transport.Outgoing, t: sync.Lock[Table]) -> Result[runtime.Respons
             found.append("\"{name}\":[{here}]")
         }
     }
-    let consistent = bytes.find(o.body, sys.lit("\"ConsistentRead\":true"), 0).is_some()
+    let consistent = bytes.find(o.body, "\"ConsistentRead\":true".bytes(), 0).is_some()
     if n <= 4 { print("  call {n}: {size} entries, {done} done, consistent {consistent}") }
     if fail { return check.response(400, List.new(), "{{\"__type\":\"ResourceNotFoundException\",\"message\":\"no table\"}}".bytes()) }
     let field = if write { "UnprocessedItems" } else { "UnprocessedKeys" }

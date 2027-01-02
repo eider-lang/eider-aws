@@ -15,7 +15,6 @@
 //! hold: 64-bit integers exactly, an `f64` its 17 digits of DynamoDB's 38. The names in the item follow
 //! `@[serialization(name = "..", rename_all = "..")]`.
 
-import core.sys
 import std.bytes
 import std.serialization
 import std.strings
@@ -42,8 +41,8 @@ private const SET: str = "\u{e000}set"
 impl[T: serialization.Serialize] serialization.Serialize for Set[T] {
     fn serialize[S: serialization.Serializer](self, inout s: S) -> Result[(), serialization.Error] {
         if s.format() != FORMAT { return self.items.serialize(inout s) }
-        s.begin_variant(sys.lit(SET), List.new(), 1)?
-        s.field(sys.lit("items"))?
+        s.begin_variant(SET.bytes(), List.new(), 1)?
+        s.field("items".bytes())?
         self.items.serialize(inout s)?
         s.end_variant()
     }
@@ -148,7 +147,7 @@ private fn attribute(v: serialization.Value, path: List[u8]) -> Result[Option[dy
             Ok(Some(dynamodb.AttributeValue_L(out)))
         }
         serialization.VMap(es) => {
-            if es.len() == 1 && es[0].key == sys.lit(SET) { return set_of(es[0].value, path) }
+            if es.len() == 1 && es[0].key == SET.bytes() { return set_of(es[0].value, path) }
             let mut out: Item = Map.deterministic()
             for e in es {
                 match e.value {

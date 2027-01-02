@@ -3,7 +3,6 @@
 // service refuses it; not asked for with an endpoint of the caller's own. The service is a function in
 // place of the network, which prints each request.
 
-import core.sys
 import std.bytes
 import std.sync
 import std.time
@@ -30,7 +29,7 @@ fn service(o: transport.Outgoing, plan: sync.Lock[Plan]) -> Result[runtime.Respo
         x.refuse = false
         was
     })
-    if bytes.ends_with(op.bytes(), sys.lit("DescribeEndpoints")) {
+    if bytes.ends_with(op.bytes(), "DescribeEndpoints".bytes()) {
         // a refusal is for the next operation
         plan.modify(|inout x: Plan| -> () { x.refuse = p.refuse })
         if p.down { return check.response(400, List.new(), "{{\"__type\":\"AccessDeniedException\",\"message\":\"not you\"}}".bytes()) }

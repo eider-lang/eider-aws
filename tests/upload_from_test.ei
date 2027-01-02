@@ -3,7 +3,6 @@
 // an unsigned one (MediaStore Data). Retries start the body again; one that can be read only once
 // ends with the first attempt's error.
 
-import core.sys
 import std.bytes
 import std.encoding
 import std.fs
@@ -35,7 +34,7 @@ fn letters(n: usize) -> List[u8] {
 }
 
 fn after(b: List[u8], what: str) -> List[u8] {
-    match bytes.find(b, sys.lit(what), 0) {
+    match bytes.find(b, what.bytes(), 0) {
         Some(k) => bytes.slice(b, k + what.len(), b.len())
         None => List.new()
     }
@@ -66,10 +65,10 @@ fn unchunked(r: http.Request) -> Result[List[u8], String] uses io {
     let b = r.body
     let mut at: usize = 0
     while true {
-        let semi = bytes.find(b, sys.lit(";"), at).unwrap()
+        let semi = bytes.find(b, ";".bytes(), at).unwrap()
         let size = hex(bytes.slice(b, at, semi))
         if size == 0 { break }
-        let start = bytes.find(b, sys.lit("\r\n"), at).unwrap() + 2
+        let start = bytes.find(b, "\r\n".bytes(), at).unwrap() + 2
         let data = bytes.slice(b, start, start + size)
         n += 1
         if c.chunk(data) != bytes.slice(b, at, start + size + 2) { return Err("chunk {n}: wrong") }
@@ -101,7 +100,7 @@ fn answer(r: http.Request, want: List[u8], asked: sync.Lock[i32]) -> http.Respon
             print("  body right: {same}") }
         Err(m) => print("  {m}")
     }
-    if bytes.find(r.target, sys.lit("flaky"), 0).is_some() && n == 1 { return http.respond(503, "application/xml", "<Error><Code>SlowDown</Code><Message>wait</Message></Error>".bytes()) }
+    if bytes.find(r.target, "flaky".bytes(), 0).is_some() && n == 1 { return http.respond(503, "application/xml", "<Error><Code>SlowDown</Code><Message>wait</Message></Error>".bytes()) }
     let mut x = http.respond(200, "application/json", "{{}}".bytes())
     x.set_header("ETag", "\"e1\"".bytes())
     x
@@ -168,7 +167,7 @@ fn main() uses net, io, clock, threads, fs {
     let sums = conf.with_sender(|o: transport.Outgoing| -> Result[runtime.Response, runtime.Error] {
         for h in o.headers {
             let l = "  {String.from_bytes(h.name).unwrap()}: {String.from_bytes(h.value).unwrap()}"
-            if bytes.find(l.bytes(), sys.lit("checksum"), 0).is_some() { print("{l}") }
+            if bytes.find(l.bytes(), "checksum".bytes(), 0).is_some() { print("{l}") }
         }
         check.response(200, List.new(), List.new())
     })

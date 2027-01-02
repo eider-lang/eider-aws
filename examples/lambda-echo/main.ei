@@ -1,7 +1,6 @@
 // A Lambda function in Eider: answers {"echo": <event>, "remaining_ms_positive": bool}, and
 // fails for an event that is not a JSON object. Build it as `bootstrap` for
 // provided.al2023 (docs/reference.md, "Running on Lambda").
-import core.sys
 import std.bytes
 import json
 import aws.lambda_runtime
@@ -12,7 +11,7 @@ fn handle(event: List[u8]) -> Result[List[u8], String] {
         Err(_) => return Err(String.from("the event is not JSON"))
     }
     if json.kind(d, d.root) != json.OBJECT { return Err(String.from("the event is not a JSON object")) }
-    let mut out = sys.lit("{{\"echo\":")
+    let mut out = "{{\"echo\":".bytes()
     bytes.append(inout out, event)
     out.push(125)
     Ok(out)

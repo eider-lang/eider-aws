@@ -17,7 +17,6 @@
 //!
 //! Pure but for `load`, which `uses io, fs`.
 
-import core.sys
 import std.bytes
 import std.env
 import std.fs
@@ -153,25 +152,25 @@ private fn parse(text: List[u8], is_config: bool, inout warnings: List[Warning])
                     let mut is_plain_default = false
                     let words = bytes.split(inner, 32)
                     if is_config {
-                        if bytes.eq(inner, sys.lit("default")) {
+                        if bytes.eq(inner, "default".bytes()) {
                             kind = Profile
-                            name = sys.lit("default")
+                            name = "default".bytes()
                             is_plain_default = true
-                        } else if bytes.starts_with(inner, sys.lit("profile ")) || bytes.starts_with(inner, sys.lit("profile\t")) {
+                        } else if bytes.starts_with(inner, "profile ".bytes()) || bytes.starts_with(inner, "profile\t".bytes()) {
                             kind = Profile
                             name = trim(bytes.slice(inner, 8, inner.len()))
-                            if bytes.eq(name, sys.lit("default")) { has_profile_default = true }
-                        } else if bytes.starts_with(inner, sys.lit("sso-session ")) {
+                            if bytes.eq(name, "default".bytes()) { has_profile_default = true }
+                        } else if bytes.starts_with(inner, "sso-session ".bytes()) {
                             kind = SsoSession
                             name = trim(bytes.slice(inner, 12, inner.len()))
-                        } else if bytes.starts_with(inner, sys.lit("services ")) {
+                        } else if bytes.starts_with(inner, "services ".bytes()) {
                             kind = Services
                             name = trim(bytes.slice(inner, 9, inner.len()))
                         } else {
                             warnings.push(Warning(n, String.from("a config file section must be [default], [profile name], [sso-session name] or [services name]: ignored")))
                         }
                     } else {
-                        if bytes.starts_with(inner, sys.lit("profile ")) {
+                        if bytes.starts_with(inner, "profile ".bytes()) {
                             warnings.push(Warning(n, String.from("[profile name] is for the config file; the credentials file uses [name]: ignored")))
                         } else {
                             kind = Profile
@@ -344,7 +343,7 @@ private fn files_or_empty(r: Result[List[u8], ioerror.Error]) -> List[u8] {
 /// `~/` at the start of `p` with the home directory.
 private fn expand_home(p: String, vars: Map[String, String]) -> List[u8] {
     let b = p.bytes()
-    if bytes.starts_with(b, sys.lit("~/")) || bytes.eq(b, sys.lit("~")) {
+    if bytes.starts_with(b, "~/".bytes()) || bytes.eq(b, "~".bytes()) {
         let home = match vars.get(String.from("HOME")) {
             Some(h) => h
             None => match vars.get(String.from("USERPROFILE")) {
@@ -379,7 +378,7 @@ fn vars_only(vars: Map[String, String]) -> Env {
 fn load() -> Env uses io, fs {
     let mut vars: Map[String, String] = Map.new()
     for v in vars_read() {
-        match env.get(sys.lit(v)) {
+        match env.get(v.bytes()) {
             Some(x) => vars.insert(String.from(v), s(x))
             None => {}
         }
@@ -519,7 +518,7 @@ private fn truthy(v: Option[String]) -> bool {
     match v {
         Some(x) => {
             let b = lower(x.bytes())
-            bytes.eq(b, sys.lit("true")) || bytes.eq(b, sys.lit("1"))
+            bytes.eq(b, "true".bytes()) || bytes.eq(b, "1".bytes())
         }
         None => false
     }
@@ -561,7 +560,7 @@ fn retry_mode(e: Env) -> String {
 }
 
 /// The service id as the environment variable names it: upper case, `_` for spaces and `-`.
-fn env_service_id(service_id: str) -> String { env_id(sys.lit(service_id)) }
+fn env_service_id(service_id: str) -> String { env_id(service_id.bytes()) }
 
 private fn env_id(service_id: List[u8]) -> String {
     let mut out = String.from("")
@@ -578,7 +577,7 @@ private fn env_id(service_id: List[u8]) -> String {
 }
 
 /// The service id as a `[services]` section's key names it: lower case, `_` for spaces and `-`.
-fn profile_service_id(service_id: str) -> String { profile_id(sys.lit(service_id)) }
+fn profile_service_id(service_id: str) -> String { profile_id(service_id.bytes()) }
 
 private fn profile_id(service_id: List[u8]) -> String {
     let up = env_id(service_id)
@@ -590,7 +589,7 @@ private fn profile_id(service_id: List[u8]) -> String {
 /// `AWS_ENDPOINT_URL`, the `[services]` section the profile names, the profile's
 /// `endpoint_url`. None when there is none or `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` (or the
 /// profile's `ignore_configured_endpoint_urls`) is true.
-fn endpoint_url(e: Env, service_id: str) -> Option[String] { endpoint_url_of(e, sys.lit(service_id)) }
+fn endpoint_url(e: Env, service_id: str) -> Option[String] { endpoint_url_of(e, service_id.bytes()) }
 
 /// `endpoint_url` with the service id as bytes.
 fn endpoint_url_of(e: Env, service_id: List[u8]) -> Option[String] {

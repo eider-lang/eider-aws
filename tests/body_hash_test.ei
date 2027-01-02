@@ -2,7 +2,6 @@
 //! be sent. A local server works out each signature again from what it got. Also SHA-256 and Glacier's tree
 //! hash of data in pieces, against the same of it whole.
 
-import core.sys
 import crypto
 import std.bytes
 import std.net
@@ -39,8 +38,8 @@ fn data(n: usize) -> List[u8] {
 }
 
 fn between(b: List[u8], from: str, to: str) -> List[u8] {
-    let i = bytes.find(b, sys.lit(from), 0).unwrap() + from.len()
-    let j = bytes.find(b, sys.lit(to), i).unwrap_or(b.len())
+    let i = bytes.find(b, from.bytes(), 0).unwrap() + from.len()
+    let j = bytes.find(b, to.bytes(), i).unwrap_or(b.len())
     bytes.slice(b, i, j)
 }
 
@@ -80,7 +79,7 @@ fn answer(r: http.Request, asked: sync.Lock[i32]) -> http.Response uses io {
     print("  {m} {u}: {size} bytes, signature right: {signature_right(r)}")
     let tree = head(r, "x-amz-sha256-tree-hash")
     if tree != s("-") { print("  tree hash {tree}, right: {tree == tree_hash.hex(r.body)}") }
-    if bytes.find(r.target, sys.lit("flaky"), 0).is_some() && n == 1 { return http.respond(503, "application/json", r"{}".bytes()) }
+    if bytes.find(r.target, "flaky".bytes(), 0).is_some() && n == 1 { return http.respond(503, "application/json", r"{}".bytes()) }
     http.respond(200, "application/json", r"{}".bytes())
 }
 

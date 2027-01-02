@@ -1,7 +1,6 @@
 // Event streams read as they arrive (CloudWatch Logs StartLiveTail, `aws.streaming`): the
 // body is given piece by piece in place of the network, and each step says what was read.
 
-import core.sys
 import std.bytes
 import std.ioerror
 import std.sync
@@ -19,9 +18,9 @@ import aws.logs
 
 fn event(kind: str, header: str, name: str, payload: str) -> List[u8] {
     let mut h: List[eventstream.Header] = List.new()
-    h.push(eventstream.string_header(":message-type", sys.lit(kind)))
-    h.push(eventstream.string_header(header, sys.lit(name)))
-    eventstream.encode(eventstream.Message(h, sys.lit(payload)))
+    h.push(eventstream.string_header(":message-type", kind.bytes()))
+    h.push(eventstream.string_header(header, name.bytes()))
+    eventstream.encode(eventstream.Message(h, payload.bytes()))
 }
 
 fn start() -> List[u8] { event("event", ":event-type", "sessionStart", "{{\"sessionId\":\"s1\"}}") }
@@ -31,8 +30,8 @@ fn update(text: str) -> List[u8] {
     p.push_str(text)
     p.push_str("\",\"timestamp\":7}}]}}")
     let mut h: List[eventstream.Header] = List.new()
-    h.push(eventstream.string_header(":message-type", sys.lit("event")))
-    h.push(eventstream.string_header(":event-type", sys.lit("sessionUpdate")))
+    h.push(eventstream.string_header(":message-type", "event".bytes()))
+    h.push(eventstream.string_header(":event-type", "sessionUpdate".bytes()))
     eventstream.encode(eventstream.Message(h, p.bytes()))
 }
 
@@ -79,7 +78,7 @@ fn body_of(pieces: List[List[u8]]) -> pool.Incoming uses io {
 
 fn opened(status: i32, pieces: List[List[u8]]) -> Result[pool.Opened, runtime.Error] uses io {
     let mut head = http.response(status)
-    head.headers.push(transport.header("x-amzn-requestid", sys.lit("r1")))
+    head.headers.push(transport.header("x-amzn-requestid", "r1".bytes()))
     Ok(pool.Opened(head, body_of(pieces)))
 }
 
@@ -160,9 +159,9 @@ fn exception(o: transport.Outgoing) -> Result[pool.Opened, runtime.Error] uses i
 
 fn errored(o: transport.Outgoing) -> Result[pool.Opened, runtime.Error] uses io {
     let mut h: List[eventstream.Header] = List.new()
-    h.push(eventstream.string_header(":message-type", sys.lit("error")))
-    h.push(eventstream.string_header(":error-code", sys.lit("InternalError")))
-    h.push(eventstream.string_header(":error-message", sys.lit("broke")))
+    h.push(eventstream.string_header(":message-type", "error".bytes()))
+    h.push(eventstream.string_header(":error-code", "InternalError".bytes()))
+    h.push(eventstream.string_header(":error-message", "broke".bytes()))
     opened(200, List[eventstream.encode(eventstream.Message(h, List.new()))])
 }
 
@@ -188,13 +187,13 @@ fn huge(o: transport.Outgoing) -> Result[pool.Opened, runtime.Error] uses io {
 }
 
 fn refused(o: transport.Outgoing) -> Result[pool.Opened, runtime.Error] uses io {
-    opened(400, List[sys.lit("{{\"__type\":\"ResourceNotFoundException\",\"message\":\"no such group\"}}")])
+    opened(400, List["{{\"__type\":\"ResourceNotFoundException\",\"message\":\"no such group\"}}".bytes()])
 }
 
 fn busy(o: transport.Outgoing) -> Result[pool.Opened, runtime.Error] uses io {
     let attempt = header_of(o.headers, "amz-sdk-request")
     print("{attempt}")
-    opened(503, List[sys.lit("{{}}")])
+    opened(503, List["{{}}".bytes()])
 }
 
 fn whole(o: transport.Outgoing) -> Result[runtime.Response, runtime.Error] {

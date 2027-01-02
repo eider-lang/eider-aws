@@ -14,7 +14,6 @@
 //! 4. turns a failed answer into `ServiceError(code, message, status, request_id)`, reading the
 //!    error as the service's protocol writes it.
 
-import core.sys
 import std.bytes
 import std.encoding
 import std.fs
@@ -244,7 +243,7 @@ fn endpoint(c: Config, svc: Service, req: Request) -> Result[endpoints.Endpoint,
         match config.var(c.env, "AWS_S3_FORCE_PATH_STYLE") {
             Some(v) => {
                 names.push(String.from("ForcePathStyle"))
-                vals.push(endpoints.Bool(bytes.eq(v.bytes(), sys.lit("true"))))
+                vals.push(endpoints.Bool(bytes.eq(v.bytes(), "true".bytes())))
             }
             None => {}
         }
@@ -270,7 +269,7 @@ fn endpoint(c: Config, svc: Service, req: Request) -> Result[endpoints.Endpoint,
 /// `prefix` put before the URL's host.
 private fn with_host_prefix(url: String, prefix: String) -> String {
     let u = url.bytes()
-    match bytes.find(u, sys.lit("://"), 0) {
+    match bytes.find(u, "://".bytes(), 0) {
         Some(k) => {
             let mut out = bytes.slice(u, 0, k + 3)
             bytes.append(inout out, prefix.bytes())
@@ -308,14 +307,14 @@ private fn compressed(c: Config, req: Request) -> Request {
     for h in req.headers {
         if http.eq_ci_s(h.name, "content-encoding") {
             let mut v = h.value.copy()
-            bytes.append(inout v, sys.lit(", gzip"))
+            bytes.append(inout v, ", gzip".bytes())
             hs.push(http.Header(h.name.copy(), v))
             found = true
         } else {
             hs.push(h.copy())
         }
     }
-    if !found { hs.push(http.Header(sys.lit("Content-Encoding"), sys.lit("gzip"))) }
+    if !found { hs.push(http.Header("Content-Encoding".bytes(), "gzip".bytes())) }
     out.headers = hs
     out
 }
@@ -345,7 +344,7 @@ private fn join_url(base: String, path: String, query: List[(String, String)]) -
 private fn throttling(code: String) -> bool {
     let b = code.bytes()
     for c in List["Throttling", "ThrottlingException", "ThrottledException", "RequestThrottledException", "TooManyRequestsException", "ProvisionedThroughputExceededException", "TransactionInProgressException", "RequestLimitExceeded", "BandwidthLimitExceeded", "LimitExceededException", "RequestThrottled", "SlowDown", "PriorRequestNotComplete", "EC2ThrottledException"] {
-        if bytes.eq(b, sys.lit(c)) { return true }
+        if bytes.eq(b, c.bytes()) { return true }
     }
     false
 }
@@ -354,14 +353,14 @@ private fn transient(code: String, status: i32) -> bool {
     if status == 500 || status == 502 || status == 503 || status == 504 { return true }
     let b = code.bytes()
     for c in List["RequestTimeout", "RequestTimeoutException", "InternalError", "InternalFailure", "ServiceUnavailable", "IDPCommunicationError"] {
-        if bytes.eq(b, sys.lit(c)) { return true }
+        if bytes.eq(b, c.bytes()) { return true }
     }
     false
 }
 
 private fn expired(code: String) -> bool {
     let b = code.bytes()
-    bytes.eq(b, sys.lit("ExpiredToken")) || bytes.eq(b, sys.lit("ExpiredTokenException")) || bytes.eq(b, sys.lit("RequestExpired"))
+    bytes.eq(b, "ExpiredToken".bytes()) || bytes.eq(b, "ExpiredTokenException".bytes()) || bytes.eq(b, "RequestExpired".bytes())
 }
 
 private fn backoff(attempt: u32) uses io, clock {
@@ -404,13 +403,13 @@ private fn invocation_id() -> List[u8] uses io {
 }
 
 private fn user_agent(c: Config, svc: Service) -> List[u8] {
-    let mut ua = sys.lit("eider-aws/")
-    bytes.append(inout ua, sys.lit(VERSION))
-    bytes.append(inout ua, sys.lit(" lang/eider api/"))
+    let mut ua = "eider-aws/".bytes()
+    bytes.append(inout ua, VERSION.bytes())
+    bytes.append(inout ua, " lang/eider api/".bytes())
     bytes.append(inout ua, svc.id.bytes())
     match c.app_id {
         Some(a) => {
-            bytes.append(inout ua, sys.lit(" app/"))
+            bytes.append(inout ua, " app/".bytes())
             bytes.append(inout ua, a.bytes())
         }
         None => {}
@@ -471,7 +470,7 @@ fn invoke_from(c: Config, svc: Service, req0: Request, src: pool.Source, checksu
     let mut req = req0.copy()
     req.body = List.new()
     req.compress = false
-    if sc.header_value(req, "Content-Type").is_none() { req.header("Content-Type", sys.lit("application/octet-stream")) }
+    if sc.header_value(req, "Content-Type").is_none() { req.header("Content-Type", "application/octet-stream".bytes()) }
     calling(c, svc, req, Some(src), checksum && !has_checksum(req), None)
 }
 
@@ -479,7 +478,7 @@ fn invoke_from(c: Config, svc: Service, req0: Request, src: pool.Source, checksu
 fn has_checksum(req: Request) -> bool {
     for h in req.headers {
         let n = http.lower(h.name)
-        if !bytes.starts_with(n, sys.lit("x-amz-checksum-")) { continue }
+        if !bytes.starts_with(n, "x-amz-checksum-".bytes()) { continue }
         if !(http.eq_s(n, "x-amz-checksum-type") || http.eq_s(n, "x-amz-checksum-algorithm") || http.eq_s(n, "x-amz-checksum-mode")) { return true }
     }
     false
@@ -567,7 +566,7 @@ private fn described(c: Config, svc: Service) -> Result[Found, Error] uses net, 
         sc.AwsJson1_1 => "application/x-amz-json-1.1"
         _ => "application/x-amz-json-1.0"
     }
-    req.header("Content-Type", sys.lit(ct))
+    req.header("Content-Type", ct.bytes())
     let target = "{svc.target_prefix}.DescribeEndpoints"
     req.header("X-Amz-Target", target.bytes())
     req.body = "{{}}".bytes()
@@ -913,10 +912,10 @@ private fn authorize(c: Config, svc: Service, req: Request, inout o: transport.O
     }
     match token {
         Some(t) => {
-            if !bytes.starts_with(o.url.bytes(), sys.lit("https://")) {
+            if !bytes.starts_with(o.url.bytes(), "https://".bytes()) {
                 return Err(sc.Auth(String.from("a bearer token is only sent over https")))
             }
-            let mut v = sys.lit("Bearer ")
+            let mut v = "Bearer ".bytes()
             bytes.append(inout v, t.bytes())
             o.headers.push(transport.header("Authorization", v))
             return Ok(None)
@@ -929,7 +928,7 @@ private fn authorize(c: Config, svc: Service, req: Request, inout o: transport.O
     }
     let mut sg = transport.signing(creds, region, name)
     sg.s3 = svc.s3 || !double
-    if req.unsigned_payload { sg.payload_hash = sys.lit("UNSIGNED-PAYLOAD") }
+    if req.unsigned_payload { sg.payload_hash = "UNSIGNED-PAYLOAD".bytes() }
     Ok(Some(sg))
 }
 
@@ -937,7 +936,7 @@ private fn authorize(c: Config, svc: Service, req: Request, inout o: transport.O
 fn short_id(id: String) -> String {
     let b = id.bytes()
     for p in ["/hostedzone/", "/change/", "/delegationset/"] {
-        if bytes.starts_with(b, sys.lit(p)) { return txt(bytes.slice(b, p.len(), b.len())) }
+        if bytes.starts_with(b, p.bytes()) { return txt(bytes.slice(b, p.len(), b.len())) }
     }
     id
 }
@@ -950,9 +949,9 @@ private fn outgoing_of(c: Config, svc: Service, req: Request, url: String, ep: e
     }
     o.headers.push(transport.header("User-Agent", user_agent(c, svc)))
     o.headers.push(transport.header("amz-sdk-invocation-id", inv))
-    let mut rq = sys.lit("attempt=")
+    let mut rq = "attempt=".bytes()
     bytes.append(inout rq, bytes.from_i64(attempt as i64))
-    bytes.append(inout rq, sys.lit("; max="))
+    bytes.append(inout rq, "; max=".bytes())
     bytes.append(inout rq, bytes.from_i64(c.max_attempts as i64))
     o.headers.push(transport.header("amz-sdk-request", rq))
     o
@@ -976,14 +975,14 @@ private fn error_in_success(svc: Service, op: String, body: List[u8]) -> bool {
     if !svc.s3 { return false }
     if !(op == String.from("CopyObject") || op == String.from("UploadPartCopy") || op == String.from("CompleteMultipartUpload")) { return false }
     let mut at = skip_space(body, 0)
-    if bytes.starts_with(bytes.slice(body, at, body.len()), sys.lit("<?xml")) {
-        match bytes.find(body, sys.lit("?>"), at) {
+    if bytes.starts_with(bytes.slice(body, at, body.len()), "<?xml".bytes()) {
+        match bytes.find(body, "?>".bytes(), at) {
             Some(k) => { at = skip_space(body, k + 2) }
             None => return false
         }
     }
     let rest = bytes.slice(body, at, body.len())
-    bytes.starts_with(rest, sys.lit("<Error>")) || bytes.starts_with(rest, sys.lit("<Error "))
+    bytes.starts_with(rest, "<Error>".bytes()) || bytes.starts_with(rest, "<Error ".bytes())
 }
 
 private fn skip_space(b: List[u8], from: usize) -> usize {

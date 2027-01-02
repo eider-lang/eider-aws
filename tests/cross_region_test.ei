@@ -1,7 +1,6 @@
 //! The presigned URL in copies from another region (`aws.cross_region`): which calls get one, what is in it, and its
 //! signature, which is AWS's Python client's for the same call at the same time.
 
-import core.sys
 import std.bytes
 import std.time
 import aws.client
@@ -49,7 +48,7 @@ fn show(o: transport.Outgoing) -> Result[sc.Response, sc.Error] uses io {
     let u = o.url.copy()
     print("  {u}")
     fields(o.body, "    ")
-    Ok(sc.Response(200, List.new(), sys.lit("<r/>")))
+    Ok(sc.Response(200, List.new(), "<r/>".bytes()))
 }
 
 fn result[T](what: str, r: Result[T, client.Error]) uses io {
@@ -64,12 +63,12 @@ fn result[T](what: str, r: Result[T, client.Error]) uses io {
 
 /// The signature of `form`'s URL as made at 2026-01-02T03:04:05Z.
 fn signature(what: str, id: str, op: str, form: str, host: str, service: str, creds: identity.Credentials) uses io {
-    let copy = cross_region.needed(s(id), s(op), s("us-east-1"), sys.lit(form)).unwrap().unwrap()
+    let copy = cross_region.needed(s(id), s(op), s("us-east-1"), form.bytes()).unwrap().unwrap()
     let region = copy.source_region.copy()
     let mut base = s("https://")
     base.push_str(host)
-    let out = cross_region.with_url(sys.lit(form), copy, base, sys.lit(host), sys.lit("/"), s("us-east-1"), creds, region, s(service), time.unix(1767323045))
-    let key = sys.lit("X-Amz-Signature%3D")
+    let out = cross_region.with_url(form.bytes(), copy, base, host.bytes(), "/".bytes(), s("us-east-1"), creds, region, s(service), time.unix(1767323045))
+    let key = "X-Amz-Signature%3D".bytes()
     let i = bytes.find(out, key, 0).unwrap() + key.len()
     let sig = text(bytes.slice(out, i, i + 64))
     print("{what}: {sig}")

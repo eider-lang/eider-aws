@@ -2,7 +2,6 @@
 // is another day's) and the last one empty, the end of a stream. The expected signatures are those of
 // AWS's amazon-transcribe package for Python (its `EventSigner`).
 
-import core.sys
 import std.bytes
 import std.encoding
 import std.time
@@ -10,14 +9,14 @@ import smithy.eventstream
 import aws.sigv4
 
 fn main() uses io {
-    let p = sigv4.params(sys.lit("AKIDEXAMPLE"), sys.lit("wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"), List.new(), sys.lit("us-east-1"), sys.lit("transcribe"), time.parse_timestamp(sys.lit("2026-12-24T23:59:58Z")).unwrap())
+    let p = sigv4.params("AKIDEXAMPLE".bytes(), "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY".bytes(), List.new(), "us-east-1".bytes(), "transcribe".bytes(), time.parse_timestamp("2026-12-24T23:59:58Z".bytes()).unwrap())
     let mut before = String.from("")
     for i in 0..32 { before.push_str("ab") }
     let mut s = sigv4.events(p, before.bytes())
     for (at, payload) in List[("2026-12-24T23:59:58Z", "first"), ("2026-12-24T23:59:59Z", "second"), ("2026-12-25T00:00:00Z", "after midnight"), ("2026-12-25T00:00:01Z", "")] {
-        let t = time.parse_timestamp(sys.lit(at)).unwrap()
-        let m = eventstream.encode(eventstream.Message(List[eventstream.Header(sys.lit(":date"), 8, t.unix_seconds() * 1000, List.new())], List.new()))
-        let signature = encoding.hex(s.sign(t, bytes.slice(m, 12, m.len() - 4), sys.lit(payload)))
+        let t = time.parse_timestamp(at.bytes()).unwrap()
+        let m = eventstream.encode(eventstream.Message(List[eventstream.Header(":date".bytes(), 8, t.unix_seconds() * 1000, List.new())], List.new()))
+        let signature = encoding.hex(s.sign(t, bytes.slice(m, 12, m.len() - 4), payload.bytes()))
         print("{signature}")
     }
 }
